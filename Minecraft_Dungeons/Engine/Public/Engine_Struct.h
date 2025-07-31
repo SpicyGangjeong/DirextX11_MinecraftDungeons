@@ -13,4 +13,9 @@ typedef struct tagEngineDesc
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 
+typedef struct tagVertexPositionTexcoord {
+	XMFLOAT3	vPosition;
+	XMFLOAT2	vTexcoord;
+}VTXPOSTEX;
+
 NS_END

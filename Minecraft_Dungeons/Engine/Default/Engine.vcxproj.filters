@@ -115,6 +115,12 @@
     <Filter Include="99.Define\DEFAULT">
       <UniqueIdentifier>{93d9e237-01eb-450f-8000-f377f07255d7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\03.Shader">
+      <UniqueIdentifier>{f076bed5-1eda-4c3f-a520-e3afcc3baf17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\FX11">
+      <UniqueIdentifier>{afe951d8-7e7c-4b43-98fb-30c78736b729}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -315,6 +321,15 @@
     <ClInclude Include="..\Public\pch.h">
       <Filter>99.Define\DEFAULT</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Shader.h">
+      <Filter>02.Element\03.Component\03.Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FX11\d3dx11effect.h">
+      <Filter>99.Define\FX11</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FX11\d3dxGlobal.h">
+      <Filter>99.Define\FX11</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -403,6 +418,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\MyTools.cpp">
       <Filter>99.Define\DEFAULT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Shader.cpp">
+      <Filter>02.Element\03.Component\03.Shader</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

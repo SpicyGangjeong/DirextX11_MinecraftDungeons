@@ -21,8 +21,8 @@ protected:
 
 
 protected:
-	_vector Get_UIPos() { return XMVectorSet(m_fX, m_fY, 0.f, 0.f); }
-	_vector Get_UISize() { return XMVectorSet(m_fSizeX, m_fSizeY, 0.f, 0.f); }
+	_vector Get_UIPos() const { return XMVectorSet(m_fX, m_fY, 0.f, 0.f); }
+	_vector Get_UISize() const { return XMVectorSet(m_fSizeX, m_fSizeY, 0.f, 0.f); }
 
 	void Set_UIPos(_float _fX, _float _fY) { m_fX = _fX; m_fY = _fY; }
 	void Set_UISize(_float _fSizeX, _float _fSizeY) { m_fSizeX = _fSizeX; m_fSizeY = _fSizeY; }

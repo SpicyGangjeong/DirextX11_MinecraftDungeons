@@ -3,17 +3,30 @@
 
 NS_BEGIN(Engine)
 
-class CVIBuffer abstract:
+class ENGINE_DLL CVIBuffer abstract:
     public CComponent
 {
 protected:
 	CVIBuffer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CVIBuffer(const CComponent& rhs);
+	CVIBuffer(const CVIBuffer& rhs);
 	virtual ~CVIBuffer() = default;
 
+public:
+	HRESULT Bind_Resources();
+	HRESULT Render();
+
 protected:
-	ID3D11Buffer* m_pVB = { nullptr };
-	ID3D11Buffer* m_pIB = { nullptr };
+	ID3D11Buffer*					m_pVB = { nullptr };
+	ID3D11Buffer*					m_pIB = { nullptr };
+	_float3*						m_pVertexPosition = {};
+	_uint							m_iNumVertexBuffers = {};
+	_uint							m_iNumVertices = {};
+	_uint							m_iVertexStride = {};
+	_uint							m_iNumIndices = {};
+	_uint							m_iIndexStride = {};
+	DXGI_FORMAT						m_eIndexFormat = {};
+	D3D11_PRIMITIVE_TOPOLOGY		m_ePrimitive = {};
+
 
 public:
 	virtual void Free();

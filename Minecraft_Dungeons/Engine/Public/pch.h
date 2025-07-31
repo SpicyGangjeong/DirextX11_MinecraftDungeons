@@ -5,6 +5,7 @@
 #include <DirectXCollision.h>
 #include "DDSTextureLoader.h"
 #include "WICTextureLoader.h"
+#include "d3dx11effect.h"
 using namespace DirectX;
 
 
@@ -15,9 +16,7 @@ using namespace DirectX;
 #include <unordered_map>
 #include <set>
 #include <algorithm>
-#include <functional>
 #include <string>
-#include <unordered_map>
 #include <ctime>
 #include <cassert>
 #include <random>
