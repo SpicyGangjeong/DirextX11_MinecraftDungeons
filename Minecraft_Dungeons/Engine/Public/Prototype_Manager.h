@@ -1,6 +1,12 @@
 ﻿#pragma once
 #include "Transform.h"
 #include "Texture.h"
+#include "Canvas.h"
+#include "Panel.h"
+#include "Text.h"
+#include "Button.h"
+#include "Shader.h"
+#include "VIBuffer_Rect.h"
 
 NS_BEGIN(Engine)
 
