@@ -14,28 +14,24 @@
 # Linker files
 *.ilk
 
-# Debugger Files
-*.pdb
-
 # Compiled Dynamic libraries
 *.so
 *.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
 
 # Compiled Static libraries
 *.lai
 *.la
 *.a
-*.lib
 
 # Executables
 *.exe
 *.out
 *.app
 
-# debug information files
-*.dwo
+# Visual Studio 관련 임시 파일
+.vs/
+*.ipch
+x64/
+Release/
+Debug/
+Inc/

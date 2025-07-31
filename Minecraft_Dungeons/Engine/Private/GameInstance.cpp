@@ -1,0 +1,260 @@
+﻿#include "pch.h"
+#include "GameInstance.h"
+
+#include "Prototype_Manager.h"
+#include "GameObject_Manager.h"
+#include "Graphic_Device.h"
+#include "Level_Manager.h"
+#include "Timer_Manager.h"
+#include "Renderer.h"
+#include "Sound_Manager.h"
+#include "Asset_Manager.h"
+
+IMPLEMENT_SINGLETON(CGameInstance)
+
+
+CGameInstance::CGameInstance()
+{
+}
+
+HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11Device** ppDevice, ID3D11DeviceContext** ppContext)
+{
+	g_iStaticLevel = EngineDesc.iStaticLevel;
+	g_iBackUpLevel = EngineDesc.iBackUpLevel;
+
+	m_pGraphic_Device = CGraphic_Device::Create(EngineDesc.hWnd, EngineDesc.eWindowMode, EngineDesc.iWinSizeX, EngineDesc.iWinSizeY, ppDevice, ppContext);
+	if (nullptr == m_pGraphic_Device) {
+		return E_FAIL;
+	}
+	m_pTimer_Manager = CTimer_Manager::Create();
+	if (nullptr == m_pTimer_Manager) {
+		return E_FAIL;
+	}
+	m_pPrototype_Manager = CPrototype_Manager::Create(EngineDesc.iNumLevels, *ppDevice, *ppContext);
+	if (nullptr == m_pPrototype_Manager) {
+		return E_FAIL;
+	}
+	m_pObject_Manager = CGameObject_Manager::Create(EngineDesc.iNumLevels);
+	if (nullptr == m_pObject_Manager) {
+		return E_FAIL;
+	}
+	m_pLevel_Manager = CLevel_Manager::Create();
+	if (nullptr == m_pLevel_Manager) {
+		return E_FAIL;
+	}
+	m_pRenderer = CRenderer::Create(*ppDevice, *ppContext);
+	if (nullptr == m_pRenderer) {
+		return E_FAIL;
+	}
+	m_pSound_Manager = CSound_Manager::Create(*ppDevice, *ppContext);
+	if (nullptr == m_pSound_Manager) {
+		return E_FAIL;
+	}
+	m_pAsset_Manager = CAsset_Manager::Create(*ppDevice, *ppContext);
+	if (nullptr == m_pAsset_Manager) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
+void CGameInstance::Update_Engine(_float fTimeDelta)
+{
+	m_pObject_Manager->Priority_Update(fTimeDelta);
+
+	m_pObject_Manager->Update(fTimeDelta);
+
+	m_pObject_Manager->Late_Update(fTimeDelta);
+
+	m_pObject_Manager->Clear_DeadObj();
+
+	m_pLevel_Manager->Update(fTimeDelta);
+}
+
+HRESULT CGameInstance::Draw()
+{
+#ifdef _DEBUG
+	Compute_TimeDelta(TEXT("Timer_DrawCall"));
+#endif // _DEBUG
+	m_pRenderer->Render();
+
+	m_pLevel_Manager->Render();
+#ifdef _DEBUG
+	Compute_TimeDelta(TEXT("Timer_DrawCall"));
+#endif // _DEBUG
+	return S_OK;
+}
+
+void CGameInstance::Clear_Resources(_uint iLevelIndex)
+{
+	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
+	m_pObject_Manager->Clear(iLevelIndex);
+}
+
+void CGameInstance::Render_Begin(const _float4* pClearColor)
+{
+	m_pGraphic_Device->Clear_BackBuffer_View(pClearColor);
+	m_pGraphic_Device->Clear_DepthStencil_View();
+}
+
+void CGameInstance::Render_End()
+{
+#ifdef _DEBUG
+	Compute_TimeDelta(TEXT("Timer_Present"));
+#endif // _DEBUG
+	m_pGraphic_Device->Present();
+#ifdef _DEBUG
+	Compute_TimeDelta(TEXT("Timer_Present"));
+#endif // _DEBUG
+}
+
+_float CGameInstance::Get_TimeDelta(const _wstring& strTimerTag)
+{
+	return m_pTimer_Manager->Get_TimeDelta(strTimerTag);
+}
+
+HRESULT CGameInstance::Add_Timer(const _wstring& strTimerTag)
+{
+	return m_pTimer_Manager->Add_Timer(strTimerTag);
+}
+
+void CGameInstance::Compute_TimeDelta(const _wstring& strTimerTag)
+{
+	m_pTimer_Manager->Compute_TimeDelta(strTimerTag);
+}
+
+void CGameInstance::Compute_FrameCount()
+{
+	m_fTimer_PriorityUpdate = Get_TimeDelta(TEXT("Timer_PriorityUpdate"));
+	m_fTimer_Update = Get_TimeDelta(TEXT("Timer_Update"));
+	m_fTimer_LateUpdate = Get_TimeDelta(TEXT("Timer_LateUpdate"));
+	m_fTimer_DrawCall = Get_TimeDelta(TEXT("Timer_DrawCall"));
+	m_fTimer_Present = Get_TimeDelta(TEXT("Timer_Present"));
+	m_fTimer_FrameCount = Get_TimeDelta(TEXT("Timer_FrameCount"));
+}
+
+void CGameInstance::Present_TimeCost()
+{
+#ifndef _DEBUG
+	return;
+#endif // !_DEBUG
+	_float fTotal = m_fTimer_PriorityUpdate
+		+ m_fTimer_Update
+		+ m_fTimer_LateUpdate
+		+ m_fTimer_DrawCall
+		+ m_fTimer_Present;
+
+	GUI::Begin("Previous_Frame_Timer");
+	{
+		GUI::ProgressBar(m_fTimer_PriorityUpdate / fTotal, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("Priority_Update %d", int(m_fTimer_PriorityUpdate / fTotal * 100.f));
+	}
+	{
+		GUI::ProgressBar(m_fTimer_Update / fTotal, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("Update %d", int(m_fTimer_Update / fTotal * 100.f));
+	}
+	{
+		GUI::ProgressBar(m_fTimer_LateUpdate / fTotal, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("Late_Update %d", int(m_fTimer_LateUpdate / fTotal * 100.f));
+	}
+	{
+		GUI::ProgressBar(m_fTimer_DrawCall / fTotal, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("DrawCall %d", int(m_fTimer_DrawCall / fTotal * 100.f));
+	}
+	{
+		GUI::ProgressBar(m_fTimer_Present / fTotal, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("Present %d", int(m_fTimer_Present / fTotal * 100.f));
+	}
+	{
+		GUI::ProgressBar(fTotal / m_fTimer_FrameCount, ImVec2(200.f, 0.f));
+		GUI::SameLine(0.f, GUI::GetStyle().ItemInnerSpacing.x);
+		GUI::Text("Timer_Occupancy %d", int(m_fTimer_Present / fTotal * 100.f));
+	}
+
+	static float values[60] = {};
+	static int values_offset = 0;
+	static double refresh_time = 0.0;
+	if (refresh_time == 0.0)
+		refresh_time = ImGui::GetTime();
+	while (refresh_time < ImGui::GetTime()) // Create data at fixed 60 Hz rate for the demo
+	{
+		values[values_offset] = m_fTimer_FrameCount;
+		values_offset = (values_offset + 1) % IM_ARRAYSIZE(values);
+		refresh_time += 1.0f / 60.0f;
+	}
+	{
+		float average = 0.0f;
+		for (int n = 0; n < IM_ARRAYSIZE(values); n++)
+			average += values[n];
+		average /= (float)IM_ARRAYSIZE(values);
+		char overlay[32];
+		sprintf_s(overlay, "avg %f", average);
+		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
+	}
+	GUI::End();
+}
+
+HRESULT CGameInstance::Change_Level(CLevel* pNewLevel)
+{
+	return m_pLevel_Manager->Change_Level(pNewLevel);
+}
+
+_uint CGameInstance::Get_CurrentLevelID()
+{
+	return m_pLevel_Manager->Get_Current_LevelID();
+}
+
+CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag)
+{
+	return m_pObject_Manager->Get_Layer(iLayerLevelIndex, strLayerTag);
+}
+
+void CGameInstance::Clear_Objects_With_Layers(_uint iLevelIndex)
+{
+	m_pObject_Manager->Clear(iLevelIndex);
+}
+
+HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject)
+{
+	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject);
+}
+
+HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
+{
+	return m_pAsset_Manager->Load_Texture(eType, pTextureFilePath, wstrTextureKey, iNumTextures);
+}
+
+vector<ID3D11ShaderResourceView*>* CGameInstance::Find_Textures(_wstring wstrTextureKey)
+{
+	return m_pAsset_Manager->Find_Textures(wstrTextureKey);
+}
+
+HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
+{
+	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
+}
+
+void CGameInstance::Release_Engine()
+{
+	DestroyInstance();
+
+	SAFE_RELEASE(m_pSound_Manager);
+	SAFE_RELEASE(m_pTimer_Manager);
+	SAFE_RELEASE(m_pRenderer);
+	SAFE_RELEASE(m_pPrototype_Manager);
+	SAFE_RELEASE(m_pObject_Manager);
+	SAFE_RELEASE(m_pLevel_Manager);
+	SAFE_RELEASE(m_pAsset_Manager);
+	SAFE_RELEASE(m_pGraphic_Device);
+}
+
+void CGameInstance::Free()
+{
+	__super::Free();
+
+}

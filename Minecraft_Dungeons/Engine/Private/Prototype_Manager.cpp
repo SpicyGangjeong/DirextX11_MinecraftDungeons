@@ -1,0 +1,77 @@
+﻿#include "pch.h"
+#include "Prototype_Manager.h"
+
+CPrototype_Manager::CPrototype_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	: m_pDevice(pDevice),
+	m_pContext(pContext)
+{
+	SAFE_ADDREF(m_pDevice);
+	SAFE_ADDREF(m_pContext);
+}
+
+HRESULT CPrototype_Manager::Initialize(_uint iNumLevels)
+{
+	m_iLevelNumber = iNumLevels;
+
+	m_pPrototypes = new map<size_t, CBase*>[iNumLevels];
+
+	if (FAILED(Ready_StaticComponents())) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
+HRESULT CPrototype_Manager::Clear_Resource(_uint _iLevelindex)
+{
+	for (auto& Pair : m_pPrototypes[_iLevelindex]) {
+		SAFE_RELEASE(Pair.second);
+	}
+
+	m_pPrototypes[_iLevelindex].clear();
+	return S_OK;
+}
+
+HRESULT CPrototype_Manager::Ready_StaticComponents()
+{
+	if (FAILED(Add_Prototype<CTransform>(g_iStaticLevel, CTransform::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Add_Prototype<CTexture>(g_iStaticLevel, CTexture::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+
+
+	return S_OK;
+}
+
+CPrototype_Manager* CPrototype_Manager::Create(_uint iNumLevels, ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CPrototype_Manager* pInstance = new CPrototype_Manager(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize(iNumLevels)))
+	{
+		MSG_BOX("Failed to Created : CPrototype_Manager");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+void CPrototype_Manager::Free()
+{
+	__super::Free();
+
+	for (size_t i = 0; i < m_iLevelNumber; i++)
+	{
+		for (auto& Pair : m_pPrototypes[i]) {
+			SAFE_RELEASE(Pair.second);
+		}
+		m_pPrototypes[i].clear();
+	}
+	Safe_Delete_Array(m_pPrototypes);
+
+	SAFE_RELEASE(m_pDevice);
+	SAFE_RELEASE(m_pContext);
+}

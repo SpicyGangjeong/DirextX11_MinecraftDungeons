@@ -1,0 +1,73 @@
+﻿#pragma once
+#include "Transform.h"
+#include "Texture.h"
+
+NS_BEGIN(Engine)
+
+class CPrototype_Manager final : public CBase
+{
+private:
+	CPrototype_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual ~CPrototype_Manager() = default;
+
+public:
+	HRESULT Clear_Resource(_uint _iLevelindex);
+
+public:
+	template<typename T>
+	HRESULT Add_Prototype(_uint _iLevelNumber, T* _pPrototype)
+	{
+		assert(m_iLevelNumber > _iLevelNumber);
+		if (nullptr == _pPrototype) {
+			return E_FAIL;
+		}
+
+		if (nullptr != Find_Prototype<T>(_iLevelNumber)) {
+			return E_FAIL;
+		}
+
+		m_pPrototypes[_iLevelNumber].emplace(typeid(T).hash_code(), _pPrototype);
+
+		return S_OK;
+	}
+	template<typename T>
+	T* Clone_Prototype(_uint _iLevelNumber, void* _pArg, class CGameObject* pOwner = nullptr)
+	{
+		assert(m_iLevelNumber > _iLevelNumber);
+
+		T* pObject = { nullptr };
+		pObject = CPrototype_Manager::Find_Prototype<T>(_iLevelNumber);
+
+		if (pObject == nullptr)
+			return nullptr;
+
+		return dynamic_cast<T*>(pObject->Clone(_pArg, pOwner));
+	}
+private:
+	_uint										m_iLevelNumber = { };
+	ID3D11Device*								m_pDevice = { nullptr };
+	ID3D11DeviceContext*						m_pContext = { nullptr };
+	map<size_t, class CBase*>*					m_pPrototypes = { nullptr };
+
+private:
+	HRESULT Initialize(_uint iNumLevels);
+	HRESULT Ready_StaticComponents();
+
+	template<typename T>
+	T* Find_Prototype(_uint _iLevelNumber)
+	{
+		size_t ihash = typeid(T).hash_code();
+		auto iter = m_pPrototypes[_iLevelNumber].find(ihash);
+
+		if (iter != m_pPrototypes[_iLevelNumber].end()) {
+			return dynamic_cast<T*>((*iter).second);
+		}
+		return nullptr;
+	}
+
+public:
+	static CPrototype_Manager* Create(_uint iNumLevels, ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual void Free() override;
+};
+
+NS_END

@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="00.System">
+      <UniqueIdentifier>{3f97a1c6-e10e-420a-ae60-408b23ab84d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element">
+      <UniqueIdentifier>{0012101e-b1a2-46c2-a51f-e97d7daefeac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define">
+      <UniqueIdentifier>{3725b254-10f9-423e-b18a-9dd35177411d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management">
+      <UniqueIdentifier>{c0522986-0bb7-4040-bfac-236f0bd41731}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility">
+      <UniqueIdentifier>{2c54f355-99ec-4dff-8492-709eaa072cb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\00.Device">
+      <UniqueIdentifier>{ae740469-e3e5-40f4-b334-ec05bffa93b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\00.Device\Graphic">
+      <UniqueIdentifier>{215c7cf7-8455-4159-880e-7c7250f655d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\00.Device\Input">
+      <UniqueIdentifier>{ee33fe6f-fefa-4997-a805-211a6abaef3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\01.Timer">
+      <UniqueIdentifier>{2867993c-f9e5-4c73-922b-16efdabbdf58}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\99.BaseClass">
+      <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\01.Timer\Manager">
+      <UniqueIdentifier>{609b4d98-4b52-4ef3-8147-46de5a8d4de9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\00.GameInstance">
+      <UniqueIdentifier>{506f94c8-461f-4df9-a17d-914b79dc2b81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\00.GameObject_Manager">
+      <UniqueIdentifier>{26dcc81e-cfad-434e-8025-8bc022b13288}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\22.Mouse_Manager">
+      <UniqueIdentifier>{588bcad7-d8fb-4249-979e-0b0520a2385b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\23.Sound_Manager">
+      <UniqueIdentifier>{e1614553-eb9f-4731-bb3d-9bd72356e3c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\24.Asset_Manager">
+      <UniqueIdentifier>{d8f1edb7-ecb8-4855-b22b-b86b5a147c4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\01.Prototype_Manager">
+      <UniqueIdentifier>{f51db641-0eae-404d-a7cc-ef4116a6056b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\01.Level">
+      <UniqueIdentifier>{792f425a-ba97-45b0-85cf-d75ec16df039}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\01.Level\Manager">
+      <UniqueIdentifier>{44b4048f-89f9-4c8d-b7cf-249251556235}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject">
+      <UniqueIdentifier>{89de85a8-9357-4495-a70a-f646a602e805}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component">
+      <UniqueIdentifier>{2a3155a6-b6d8-4fd3-b308-a15131a316be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\02.Colliderer">
+      <UniqueIdentifier>{ba8b0cc1-e992-4f9a-9633-46ad8eb69f8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\01.Renderer">
+      <UniqueIdentifier>{d8a8bfd5-6675-4f23-aaba-6b94946a68d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\00.GameObject_Manager\Layer">
+      <UniqueIdentifier>{b3586aaa-fa92-4688-b756-7b89820e64a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\00.Transform">
+      <UniqueIdentifier>{9e182e8f-bc76-4b56-805a-e024ff7318fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\FMOD">
+      <UniqueIdentifier>{8136209a-c48f-49d0-9953-16f140184c91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\IMGUI">
+      <UniqueIdentifier>{6fc4b3c7-e617-4319-96d3-5ebb680c0768}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\20.UIComponent">
+      <UniqueIdentifier>{e58b636b-b3b2-46bb-b34d-c6aa6905b78f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\20.UIComponent\00.Canvas">
+      <UniqueIdentifier>{ce2378bc-e7f2-4f6e-a373-d3228dc3722f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\20.UIComponent\01.Panel">
+      <UniqueIdentifier>{2b7bd638-55b5-4084-b36f-603c7282afbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\20.UIComponent\02.Text">
+      <UniqueIdentifier>{af382178-f438-4f02-8917-18b2c5065e0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\20.UIComponent\03.Button">
+      <UniqueIdentifier>{42aad9a7-a76b-42e1-990e-c4aeb88caaf2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\21.Key_Manager">
+      <UniqueIdentifier>{df18eaf2-0d75-4d62-a6e5-fb36ec6c00ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\DXTK">
+      <UniqueIdentifier>{5fe7e362-9481-4123-8440-e77d91fbe2c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer">
+      <UniqueIdentifier>{8b29e1b9-883d-4ac7-ba21-f56dc77584f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\01.Texture">
+      <UniqueIdentifier>{087c6ddf-1f03-48bb-b9a6-b18c588dc2be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Rect">
+      <UniqueIdentifier>{a60e6225-6754-4223-8bae-82d27d51a011}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\DEFAULT">
+      <UniqueIdentifier>{93d9e237-01eb-450f-8000-f377f07255d7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\Engine_Define.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Engine_Typedef.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Engine_Enum.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Engine_Macro.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Engine_Struct.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Engine_Function.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Base.h">
+      <Filter>00.System\99.BaseClass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Graphic_Device.h">
+      <Filter>00.System\00.Device\Graphic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Timer.h">
+      <Filter>00.System\01.Timer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Timer_Manager.h">
+      <Filter>00.System\01.Timer\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Manager.h">
+      <Filter>02.Element\01.Level\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level.h">
+      <Filter>02.Element\01.Level</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\GameInstance.h">
+      <Filter>01.Utility\00.GameInstance</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Component.h">
+      <Filter>02.Element\03.Component</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Prototype_Manager.h">
+      <Filter>03.Management\01.Prototype_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\GameObject.h">
+      <Filter>02.Element\02.GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\GameObject_Manager.h">
+      <Filter>03.Management\00.GameObject_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Layer.h">
+      <Filter>03.Management\00.GameObject_Manager\Layer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Renderer.h">
+      <Filter>01.Utility\01.Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Transform.h">
+      <Filter>02.Element\03.Component\00.Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\UIComponent.h">
+      <Filter>02.Element\03.Component\20.UIComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Sound_Manager.h">
+      <Filter>03.Management\23.Sound_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod.hpp">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_codec.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_common.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_dsp.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_dsp_effects.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_errors.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\fMod\fmod_output.h">
+      <Filter>99.Define\FMOD</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imconfig.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imgui.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imgui_impl_dx11.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imgui_impl_win32.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imgui_internal.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imstb_rectpack.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imstb_textedit.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IMGUI\imstb_truetype.h">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\Audio.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\BufferHelpers.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\CommonStates.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\DDSTextureLoader.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\DirectXHelpers.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\Effects.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\GamePad.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\GeometricPrimitive.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\GraphicsMemory.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\Keyboard.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\Model.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\Mouse.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\PostProcess.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\PrimitiveBatch.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\ScreenGrab.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\SimpleMath.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\SpriteBatch.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\SpriteFont.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\VertexTypes.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\WICTextureLoader.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DirectXTK\XboxDDSTextureLoader.h">
+      <Filter>99.Define\DXTK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Asset_Manager.h">
+      <Filter>03.Management\24.Asset_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\MyTools.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Texture.h">
+      <Filter>02.Element\03.Component\01.Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer.h">
+      <Filter>02.Element\03.Component\02.VIBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Rect.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Rect</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>99.Define\DEFAULT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\pch.h">
+      <Filter>99.Define\DEFAULT</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\Base.cpp">
+      <Filter>00.System\99.BaseClass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Graphic_Device.cpp">
+      <Filter>00.System\00.Device\Graphic</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Timer.cpp">
+      <Filter>00.System\01.Timer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Timer_Manager.cpp">
+      <Filter>00.System\01.Timer\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Manager.cpp">
+      <Filter>02.Element\01.Level\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level.cpp">
+      <Filter>02.Element\01.Level</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\GameInstance.cpp">
+      <Filter>01.Utility\00.GameInstance</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Component.cpp">
+      <Filter>02.Element\03.Component</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Prototype_Manager.cpp">
+      <Filter>03.Management\01.Prototype_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\GameObject.cpp">
+      <Filter>02.Element\02.GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Layer.cpp">
+      <Filter>03.Management\00.GameObject_Manager\Layer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Renderer.cpp">
+      <Filter>01.Utility\01.Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Transform.cpp">
+      <Filter>02.Element\03.Component\00.Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_widgets.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_demo.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_draw.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_impl_dx11.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_impl_win32.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\imgui_tables.cpp">
+      <Filter>99.Define\IMGUI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\UIComponent.cpp">
+      <Filter>02.Element\03.Component\20.UIComponent</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\GameObject_Manager.cpp">
+      <Filter>03.Management\00.GameObject_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Sound_Manager.cpp">
+      <Filter>03.Management\23.Sound_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Asset_Manager.cpp">
+      <Filter>03.Management\24.Asset_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Texture.cpp">
+      <Filter>02.Element\03.Component\01.Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Rect.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Rect</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\pch.cpp">
+      <Filter>99.Define\DEFAULT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MyTools.cpp">
+      <Filter>99.Define\DEFAULT</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Public\fMod\fmod_errors.cs">
+      <Filter>99.Define\FMOD</Filter>
+    </None>
+    <None Include="..\Public\fMod\fmod.cs">
+      <Filter>99.Define\FMOD</Filter>
+    </None>
+    <None Include="..\Public\fMod\fmod_dsp.cs">
+      <Filter>99.Define\FMOD</Filter>
+    </None>
+    <None Include="..\Public\DirectXTK\SimpleMath.inl">
+      <Filter>99.Define\DXTK</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Engine.rc">
+      <Filter>99.Define\DEFAULT</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

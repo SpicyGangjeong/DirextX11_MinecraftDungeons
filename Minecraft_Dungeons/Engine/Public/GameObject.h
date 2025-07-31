@@ -1,0 +1,80 @@
+﻿#pragma once
+
+#include "Transform.h"
+#include "GameInstance.h"
+
+NS_BEGIN(Engine)
+
+class ENGINE_DLL CGameObject abstract 
+	: public CBase
+{
+protected:
+	CGameObject(ID3D11Device * pDevice, ID3D11DeviceContext * pContext);
+	CGameObject(const CGameObject& rhs);
+	virtual ~CGameObject() = default;
+
+public:
+	virtual void Priority_Update(_float fTimeDelta);
+	virtual void Update(_float fTimeDelta);
+	virtual void Late_Update(_float fTimeDelta);
+	virtual HRESULT Render();
+
+	_bool isDead() const {
+		return m_isDead;
+	}
+
+public:
+	template<typename T>
+	HRESULT Add_Component(_uint iPrototypeLevelIndex, T** ppOut, void* pArg = nullptr) {
+
+		if (nullptr != Get_Component<T>()) {
+			return E_FAIL;
+		}
+
+		T* pComponent = m_pGameInstance->Clone_Prototype<T>(iPrototypeLevelIndex, pArg, this);
+
+		if (nullptr == pComponent) {
+			return E_FAIL;
+		}
+		
+		m_Components.emplace(typeid(T).hash_code(), pComponent);
+
+		*ppOut = pComponent;
+		SAFE_ADDREF(pComponent);
+
+		return S_OK;
+	}
+	template<typename T>
+	T* Get_Component() {
+
+		size_t ihash = typeid(T).hash_code();
+		auto iter = m_Components.find(ihash);
+
+		if (iter != m_Components.end()) {
+			return dynamic_cast<T*>((*iter).second);
+		}
+		return nullptr;
+	}
+
+protected:
+	virtual HRESULT Initialize_Prototype();
+	virtual HRESULT Initialize(void* pArg);
+
+protected:
+	ID3D11Device*				m_pDevice = { nullptr };
+	ID3D11DeviceContext*		m_pContext = { nullptr };
+	class CGameInstance*		m_pGameInstance = { nullptr };
+	_bool						m_isDead = { false };
+	class CGameObject*			m_pOwner = { nullptr };
+	class CTransform*			m_pTransformCom = { nullptr };
+
+	map<size_t, class CComponent*>		m_Components;
+protected:
+	virtual HRESULT Ready_Components(void* pArg);
+public:
+	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner = nullptr)PURE;
+	virtual void Free() override;
+	virtual void Describe_Entity()PURE;
+};
+
+NS_END

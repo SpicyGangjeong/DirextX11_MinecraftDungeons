@@ -1,0 +1,116 @@
+﻿#pragma once
+#include "Prototype_Manager.h"
+#include "GameObject_Manager.h"
+
+NS_BEGIN(Engine)
+
+class ENGINE_DLL CGameInstance final : public CBase
+{
+	DECLARE_SINGLETON(CGameInstance);
+
+private:
+	CGameInstance();
+	virtual ~CGameInstance() = default;
+
+public:
+	HRESULT Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11Device** ppDevice, ID3D11DeviceContext** ppContext);
+	void Update_Engine(_float fTimeDelta);
+	HRESULT Draw();
+	void Clear_Resources(_uint iLevelIndex);
+
+#pragma region GRAPHIC_DEVICE
+public:
+	void Render_Begin(const _float4* pClearColor);
+	void Render_End();
+
+#pragma endregion
+
+#pragma region TIMER_MANAGER
+	_float	Get_TimeDelta(const _wstring& strTimerTag);
+	HRESULT	Add_Timer(const _wstring& strTimerTag);
+	void	Compute_TimeDelta(const _wstring& strTimerTag);
+	void	Compute_FrameCount();
+	void	Present_TimeCost();
+#pragma endregion
+
+#pragma region LEVEL_MANAGER
+public:
+	HRESULT Change_Level(class CLevel* pNewLevel);
+	_uint	Get_CurrentLevelID();
+#pragma endregion
+
+#pragma region PROTOTYPE_MANAGER
+	template<typename T>
+	HRESULT Add_Prototype(_uint _iLevelNumber, T* _pPrototype)
+	{
+		if (FAILED(m_pPrototype_Manager->CPrototype_Manager::Add_Prototype<T>(_iLevelNumber, _pPrototype)))
+			return E_FAIL;
+
+		return S_OK;
+	}
+	template<typename T>
+	T* Clone_Prototype(_uint _iLevelNumber, void* _pArg, class CGameObject* pOwner = nullptr)
+	{
+		return m_pPrototype_Manager->CPrototype_Manager::Clone_Prototype<T>(_iLevelNumber, _pArg, pOwner);
+	}
+#pragma endregion
+
+#pragma region OBJECT_MANAGER
+	template<typename T>
+	HRESULT Add_GameObject_ToLayer(_uint iPrototypeLevelIndex, _uint iLayerLevelIndex, const _wstring& strLayerTag, void* pArg = nullptr, class CGameObject* pOwner = nullptr) {
+
+		T* pGameObject = Clone_Prototype<T>(iPrototypeLevelIndex, pArg, pOwner);
+		if (nullptr == pGameObject) {
+			return E_FAIL;
+		}
+
+		return m_pObject_Manager->CGameObject_Manager::Add_GameObject_ToLayer(iLayerLevelIndex, strLayerTag, pGameObject);
+	}
+
+	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);
+
+	//void MoveLayerTo(_uint SourceLevel, _uint DestinationLevel, const _wstring& strLayerTag);
+	//void MovePlayerReosorcesToLayer(_uint SourceLevel, _uint DestinationLevel);
+	void Clear_Objects_With_Layers(_uint iLevelIndex);
+	//void Clear_Designated_Layer(_uint iLayerLevelIndex, _wstring strLayerTag);
+#pragma endregion
+
+
+#pragma region RENDERER
+	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+#pragma endregion
+
+#pragma region ASSET_MANAGER
+	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
+	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
+	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
+#pragma endregion
+
+
+
+private:
+	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
+	class CTimer_Manager*			m_pTimer_Manager = { nullptr };
+	class CLevel_Manager*			m_pLevel_Manager = { nullptr };
+	class CPrototype_Manager*		m_pPrototype_Manager = { nullptr };
+	class CGameObject_Manager*		m_pObject_Manager = { nullptr };
+	class CRenderer*				m_pRenderer = { nullptr };
+	class CSound_Manager*			m_pSound_Manager = { nullptr };
+	class CAsset_Manager*			m_pAsset_Manager = { nullptr };
+
+#ifdef _DEBUG
+private:
+	_float							m_fTimer_PriorityUpdate = { 0.f };
+	_float							m_fTimer_Update = { 0.f };
+	_float							m_fTimer_LateUpdate = { 0.f };
+	_float							m_fTimer_DrawCall = { 0.f };
+	_float							m_fTimer_Present = { 0.f };
+	_float							m_fTimer_FrameCount = { 0.f };
+#endif // _DEBUG
+
+public:
+	void Release_Engine();
+	virtual void Free() override;
+};
+
+NS_END

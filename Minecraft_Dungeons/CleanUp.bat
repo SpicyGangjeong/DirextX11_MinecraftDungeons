@@ -1,0 +1,18 @@
+﻿
+rmdir	.\EngineSDK\Inc\				/s /q
+rmdir	.\EngineSDK\Lib\Debug\			/s /q
+rmdir	.\EngineSDK\Lib\Release\		/s /q
+
+rmdir	.\Engine\Default\x64\			/s /q
+rmdir	.\Client\Default\x64\			/s /q
+
+rmdir	.\Engine\Bin\Debug\				/s /q
+rmdir	.\Client\Bin\Debug\				/s /q
+
+rmdir	.\Engine\Bin\Release\			/s /q
+rmdir	.\Client\Bin\Release\			/s /q
+rmdir	.\.vs\							/s /q
+
+
+xcopy			/y	.\Engine\ThirdPartyLib\DirectXTK\DirectXTKd.pdb					.\Engine\Default\x64\Debug\
+xcopy			/y	.\Engine\ThirdPartyLib\DirectXTK\DirectXTK.pdb					.\Engine\Default\x64\Release\
