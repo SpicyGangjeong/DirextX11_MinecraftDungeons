@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "Base.h"
 
 NS_BEGIN(Engine)
@@ -10,8 +10,8 @@ private:
 	virtual ~CAsset_Manager() = default;
 
 public:
-	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
-	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
+	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures);
+	vector<ID3D11ShaderResourceView*>* Find_Textures(const _wstring& wstrTextureKey);
 
 public:
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);

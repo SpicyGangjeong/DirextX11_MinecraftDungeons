@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 NS_BEGIN(Engine)
 
@@ -8,6 +8,7 @@ enum class STATE { RIGHT, UP, LOOK, POSITION, END };
 enum class RENDER { PRIORITY, NONBLEND, BLEND, UI, END };
 enum class TEXTURE { PLANE, CUBE, END };
 enum class RAY { LOCAL, WORLD, END };
+enum class RENDERSTATE{ RASTERIZE, BLEND, DEPTHSTENCIL };
 
 
 enum class SD_CHANNEL_GROUP {

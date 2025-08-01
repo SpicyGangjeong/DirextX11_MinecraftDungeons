@@ -13,6 +13,16 @@ CShader::CShader(const CShader& rhs)
 
 HRESULT CShader::Initialize_Prototype(const _tchar* pShaderFilePath, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
+	UINT HLSLFlags = D3DCOMPILE_ENABLE_STRICTNESS;
+	#ifdef _DEBUG
+		HLSLFlags |= D3DCOMPILE_DEBUG;
+	#endif
+	D3DX11CompileEffectFromFile(pShaderFilePath, nullptr, nullptr, HLSLFlags, 0, m_pDevice,  &m_pEffect, nullptr);
+
+
+
+	m_pEffect->GetTechniqueByIndex(0);
+
     return S_OK;
 }
 

@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "Base.h"
 
@@ -13,13 +13,20 @@ private:
 public:
 	HRESULT Initialize();
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void* pDesc);
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag);
 	void Render();
 
 private:
-	ID3D11Device* m_pDevice = { nullptr };
-	ID3D11DeviceContext* m_pContext = { nullptr };
-	list<class CGameObject*>			m_RenderObjects[ENUM_CLASS(RENDER::END)];
+	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void** ppOut);
 
+private:
+	ID3D11Device*											m_pDevice = { nullptr };
+	ID3D11DeviceContext*									m_pContext = { nullptr };
+	list<class CGameObject*>								m_RenderObjects[ENUM_CLASS(RENDER::END)];
+	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {}; 
+	//unordered_map<const _wstring, ID3D11BlendState*> m_mapRasterizerStates= {};
+	//unordered_map<const _wstring, ID3D11DepthStencilState*> m_mapRasterizerStates= {};
 
 private:
 	void Render_Priority();

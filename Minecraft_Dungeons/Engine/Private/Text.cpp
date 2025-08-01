@@ -2,7 +2,7 @@
 #include "Text.h"
 
 CText::CText(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CText(pDevice, pContext)
+	:CUIComponent(pDevice, pContext)
 {
 }
 

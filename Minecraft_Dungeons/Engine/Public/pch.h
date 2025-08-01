@@ -3,6 +3,7 @@
 #include <d3d11.h>
 #include <DirectXMath.h>
 #include <DirectXCollision.h>
+#include <d3dcompiler.h>
 #include "DDSTextureLoader.h"
 #include "WICTextureLoader.h"
 #include "d3dx11effect.h"

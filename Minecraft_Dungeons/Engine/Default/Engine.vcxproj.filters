@@ -103,14 +103,8 @@
     <Filter Include="99.Define\DXTK">
       <UniqueIdentifier>{5fe7e362-9481-4123-8440-e77d91fbe2c7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\02.VIBuffer">
-      <UniqueIdentifier>{8b29e1b9-883d-4ac7-ba21-f56dc77584f9}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\01.Texture">
       <UniqueIdentifier>{087c6ddf-1f03-48bb-b9a6-b18c588dc2be}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\03.Component\02.VIBuffer\Rect">
-      <UniqueIdentifier>{a60e6225-6754-4223-8bae-82d27d51a011}</UniqueIdentifier>
     </Filter>
     <Filter Include="99.Define\DEFAULT">
       <UniqueIdentifier>{93d9e237-01eb-450f-8000-f377f07255d7}</UniqueIdentifier>
@@ -120,6 +114,12 @@
     </Filter>
     <Filter Include="99.Define\FX11">
       <UniqueIdentifier>{afe951d8-7e7c-4b43-98fb-30c78736b729}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer">
+      <UniqueIdentifier>{8b29e1b9-883d-4ac7-ba21-f56dc77584f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Rect">
+      <UniqueIdentifier>{a60e6225-6754-4223-8bae-82d27d51a011}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

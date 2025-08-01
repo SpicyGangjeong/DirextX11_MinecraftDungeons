@@ -37,7 +37,22 @@ HRESULT CVIBuffer::Bind_Resources()
 	m_pContext->IASetVertexBuffers(0, m_iNumVertexBuffers, VertexBuffers, VertexStrides, Offsets);
 	m_pContext->IASetIndexBuffer(m_pIB, m_eIndexFormat, 0);
 	m_pContext->IASetPrimitiveTopology(m_ePrimitive);
-	//
+	
+	D3D11_INPUT_ELEMENT_DESC Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+	};
+
+	//ID3D11InputLayout* pInputLayout = { nullptr };
+	//m_pDevice->CreateInputLayout(
+	//	Elements,
+	//	2,
+	//	,
+	//	2,
+	//	&pInputLayout
+	//);
+	//m_pContext->IASetInputLayout(pInputLayout);
+
 	return S_OK;
 }
 

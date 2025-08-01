@@ -2,7 +2,7 @@
 #include "Canvas.h"
 
 CCanvas::CCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CCanvas(pDevice, pContext)
+	:CUIComponent(pDevice, pContext)
 {
 }
 

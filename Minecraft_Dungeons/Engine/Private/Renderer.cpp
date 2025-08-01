@@ -14,6 +14,25 @@ CRenderer::CRenderer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 HRESULT CRenderer::Initialize()
 {
+	/*
+		D3D11_FILL_MODE FillMode;
+		D3D11_CULL_MODE CullMode;
+		BOOL FrontCounterClockwise;
+		INT DepthBias;
+		FLOAT DepthBiasClamp;
+		FLOAT SlopeScaledDepthBias;
+		BOOL DepthClipEnable;
+		BOOL ScissorEnable;
+		BOOL MultisampleEnable;
+		BOOL AntialiasedLineEnable;
+	*/
+	D3D11_RASTERIZER_DESC rsDesc = {};
+	rsDesc.FillMode = D3D11_FILL_SOLID;
+	rsDesc.CullMode = D3D11_CULL_NONE;
+	rsDesc.FrontCounterClockwise = false;
+	rsDesc.DepthClipEnable = true;
+	Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
+
 	return S_OK;
 }
 
@@ -29,12 +48,98 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	return S_OK;
 }
 
+HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void* pDesc)
+{
+	void* pResult = { nullptr };
+	if (FAILED(Find_RenderState(eRenderState, strRenderStateTag, &pResult))) {
+		// 없음
+		switch (eRenderState) {
+		case RENDERSTATE::RASTERIZE:
+		{
+			ID3D11RasterizerState* pOut = { nullptr };
+			m_pDevice->CreateRasterizerState(static_cast<D3D11_RASTERIZER_DESC*>(pDesc), &pOut);
+			m_mapRasterizerStates.emplace(strRenderStateTag, pOut);
+		}
+		break;
+		case RENDERSTATE::BLEND:
+			break;
+		case RENDERSTATE::DEPTHSTENCIL:
+			break;
+		default:
+			return E_FAIL;
+			break;
+		}
+	}
+	else {
+		if (nullptr == pResult) {
+			assert(false); // 찾았는데 없으면? 어?
+		}
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CRenderer::Set_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag)
+{
+	void* pResult = { nullptr };
+	if (FAILED(Find_RenderState(eRenderState, strRenderStateTag, &pResult))) {
+		return E_FAIL;
+	}
+	else {
+		if (nullptr == pResult) {
+			assert(false); // 찾았는데 없으면? 어?
+			return E_FAIL;
+		}
+		switch (eRenderState) {
+		case RENDERSTATE::RASTERIZE:
+			m_pContext->RSSetState(static_cast<ID3D11RasterizerState*>(pResult));
+			return S_OK;
+			break;
+		case RENDERSTATE::BLEND:
+			// m_pContext->OMSetBlendState();
+			return S_OK;
+			break;
+		case RENDERSTATE::DEPTHSTENCIL:
+			// m_pContext->OMSetDepthStencilState();
+			return S_OK;
+			break;
+		default:
+			return E_FAIL;
+			break;
+		}
+	}
+}
+
 void CRenderer::Render()
 {
 	Render_Priority();
 	Render_NonBlend();
 	Render_Blend();
 	Render_UI();
+}
+
+HRESULT CRenderer::Find_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void** ppOut)
+{
+	HRESULT hr = E_FAIL;
+	switch (eRenderState) {
+	case RENDERSTATE::RASTERIZE:
+	{
+		unordered_map<_wstring, ID3D11RasterizerState*>::iterator iter = m_mapRasterizerStates.find(strRenderStateTag);
+		if (iter != m_mapRasterizerStates.end()) {
+			*ppOut = (*iter).second;
+			hr = S_OK;
+		}
+	}
+		break;
+	case RENDERSTATE::BLEND:
+		break;
+	case RENDERSTATE::DEPTHSTENCIL:
+		break;
+	default:
+		return hr;
+		break;
+	}
+	return hr;
 }
 
 void CRenderer::Render_Priority()
@@ -117,6 +222,13 @@ void CRenderer::Free()
 			SAFE_RELEASE(pRenderObject);
 		RenderObjects.clear();
 	}
+	
+	for (auto& iter : m_mapRasterizerStates) {
+		SAFE_RELEASE((iter).second);
+	} 
+	m_mapRasterizerStates.clear();
+		
+
 
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);

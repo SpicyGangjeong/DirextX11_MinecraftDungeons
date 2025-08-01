@@ -10,7 +10,7 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
     SAFE_ADDREF(pContext);
 }
 
-HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
+HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
         return S_OK;
@@ -56,7 +56,7 @@ HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePa
     return S_OK;
 }
 
-vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(_wstring wstrTextureKey)
+vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(const _wstring& wstrTextureKey)
 {
     unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.find(wstrTextureKey);
     if (iter == m_mapSRVs.end()) {

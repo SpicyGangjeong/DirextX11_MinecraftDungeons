@@ -2,7 +2,7 @@
 #include "Button.h"
 
 CButton::CButton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CButton(pDevice, pContext)
+	:CUIComponent(pDevice, pContext)
 {
 }
 
