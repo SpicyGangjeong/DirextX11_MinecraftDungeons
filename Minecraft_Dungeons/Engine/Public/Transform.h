@@ -18,6 +18,7 @@ private:
 	CTransform(const CTransform& rhs);
 	virtual ~CTransform() = default;
 public:
+	void Set_Transform_ToDevice();
 	_vector Get_State(STATE eState) const {
 		return XMLoadFloat4(reinterpret_cast<const _float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]));
 	}

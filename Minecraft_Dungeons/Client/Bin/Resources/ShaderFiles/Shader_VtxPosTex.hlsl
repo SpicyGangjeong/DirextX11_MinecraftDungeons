@@ -21,7 +21,7 @@ VS_OUT VS_MAIN(VS_IN In)
     matWV = mul(g_matWorld, g_matView);
     matWVP = mul(matWV, g_matProj);
     
-    Out.vPosition = mul(vector(In.vPosition, 1.f), matWV);
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
     Out.vTexCoord = In.vTexCoord;
     
     return Out;
@@ -42,7 +42,8 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = 1.f;
+    Out.vColor = float4(1.f, 1.f, 1.f, 1.f);
+    
     
     return Out;
 }

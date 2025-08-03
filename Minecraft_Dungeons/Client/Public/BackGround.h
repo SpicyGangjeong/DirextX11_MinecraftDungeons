@@ -5,6 +5,8 @@
 
 NS_BEGIN(Engine)
 class CTexture;
+class CShader;
+class CVIBuffer_Rect;
 NS_END
 
 NS_BEGIN(Client)
@@ -23,13 +25,14 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	HRESULT Ready_Components(void* pArg);
+	HRESULT			Ready_Components(void* pArg);
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 
 private:
 	CTexture*						m_pTextureCom = { nullptr };
-
+	CShader*						m_pShaderCom = { nullptr };
+	CVIBuffer_Rect*					m_pVIBuffer = { nullptr };
 
 public:
 	static CBackGround* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -78,11 +78,15 @@ public:
 
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #pragma endregion
 
 #pragma region ASSET_MANAGER
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
+	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
+	ID3DX11Effect* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 #pragma endregion
 

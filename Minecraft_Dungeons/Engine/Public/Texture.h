@@ -10,7 +10,7 @@ private:
 	CTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CTexture(const CTexture& rhs);
 	virtual ~CTexture() = default;
-
+		 
 
 public:
 	HRESULT Set_Texture(_uint iTextureIndex);

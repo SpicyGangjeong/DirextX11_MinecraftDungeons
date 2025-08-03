@@ -2,7 +2,6 @@
 #include "BackGround.h"
 
 #include "GameInstance.h"
-#include "Texture.h"
 
 CBackGround::CBackGround(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
@@ -49,7 +48,10 @@ void CBackGround::Late_Update(_float fTimeDelta)
 
 HRESULT CBackGround::Render()
 {
-
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
+	m_pVIBuffer->Bind_Resources();
+	m_pShaderCom->Bind_Resources();
+	m_pVIBuffer->Render();
 
 	return S_OK;
 }
@@ -63,6 +65,15 @@ HRESULT CBackGround::Ready_Components(void* pArg)
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("BackGrounds"))))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pShaderCom,
+		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pVIBuffer))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -99,6 +110,8 @@ void CBackGround::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pTextureCom);
+	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pVIBuffer);
 }
 
 void CBackGround::Describe_Entity()

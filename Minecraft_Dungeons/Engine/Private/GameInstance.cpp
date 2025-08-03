@@ -223,6 +223,10 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject);
 }
+HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
+{
+	return m_pRenderer->Set_RenderState(eRenderState, wstrRenderStateTag);
+}
 
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
 {
@@ -232,6 +236,15 @@ HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePat
 vector<ID3D11ShaderResourceView*>* CGameInstance::Find_Textures(_wstring wstrTextureKey)
 {
 	return m_pAsset_Manager->Find_Textures(wstrTextureKey);
+}
+
+HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements) 
+{
+	return m_pAsset_Manager->Load_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
+}
+ID3DX11Effect* CGameInstance::Find_Effects(const _wstring& wstrEffectKey) 
+{
+	return m_pAsset_Manager->Find_Effects(wstrEffectKey);
 }
 
 HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)

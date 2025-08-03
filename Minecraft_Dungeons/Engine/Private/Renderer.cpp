@@ -48,17 +48,17 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	return S_OK;
 }
 
-HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void* pDesc)
+HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc)
 {
 	void* pResult = { nullptr };
-	if (FAILED(Find_RenderState(eRenderState, strRenderStateTag, &pResult))) {
+	if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
 		// 없음
 		switch (eRenderState) {
 		case RENDERSTATE::RASTERIZE:
 		{
 			ID3D11RasterizerState* pOut = { nullptr };
 			m_pDevice->CreateRasterizerState(static_cast<D3D11_RASTERIZER_DESC*>(pDesc), &pOut);
-			m_mapRasterizerStates.emplace(strRenderStateTag, pOut);
+			m_mapRasterizerStates.emplace(wstrRenderStateTag, pOut);
 		}
 		break;
 		case RENDERSTATE::BLEND:
@@ -79,10 +79,10 @@ HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& str
 	return S_OK;
 }
 
-HRESULT CRenderer::Set_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag)
+HRESULT CRenderer::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {
 	void* pResult = { nullptr };
-	if (FAILED(Find_RenderState(eRenderState, strRenderStateTag, &pResult))) {
+	if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
 		return E_FAIL;
 	}
 	else {
@@ -118,13 +118,13 @@ void CRenderer::Render()
 	Render_UI();
 }
 
-HRESULT CRenderer::Find_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void** ppOut)
+HRESULT CRenderer::Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut)
 {
 	HRESULT hr = E_FAIL;
 	switch (eRenderState) {
 	case RENDERSTATE::RASTERIZE:
 	{
-		unordered_map<_wstring, ID3D11RasterizerState*>::iterator iter = m_mapRasterizerStates.find(strRenderStateTag);
+		unordered_map<_wstring, ID3D11RasterizerState*>::iterator iter = m_mapRasterizerStates.find(wstrRenderStateTag);
 		if (iter != m_mapRasterizerStates.end()) {
 			*ppOut = (*iter).second;
 			hr = S_OK;
@@ -173,8 +173,6 @@ void CRenderer::Render_NonBlend()
 
 void CRenderer::Render_Blend()
 {
-
-
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::BLEND)])
 	{
 		if (nullptr != pRenderObject)
