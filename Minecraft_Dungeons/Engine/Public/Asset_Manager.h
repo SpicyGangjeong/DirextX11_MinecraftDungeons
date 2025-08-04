@@ -15,7 +15,7 @@ public:
 
 public:
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
-	ID3DX11Effect* Find_Effects(const _wstring& wstrEffectKey);
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 
 public:
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
@@ -24,7 +24,7 @@ private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*> m_mapSRVs = {};
-	unordered_map<_wstring, ID3DX11Effect*> m_mapEffects = {};
+	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>> m_mapEffects = {};
 
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };

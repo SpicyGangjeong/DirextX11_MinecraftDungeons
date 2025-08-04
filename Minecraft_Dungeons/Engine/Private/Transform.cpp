@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Transform.h"
+#include "Shader.h"
 
 CTransform::CTransform(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent{ pDevice, pContext }
@@ -13,6 +14,11 @@ CTransform::CTransform(const CTransform& rhs)
 
 }
 
+HRESULT CTransform::Bind_ShaderResource(CShader* pShader, const _char* pConstantName)
+{
+	return pShader->Bind_Matrix(pConstantName, &m_WorldMatrix);
+}
+
 _float3 CTransform::Get_Scale() const
 {
 	return _float3(
@@ -22,7 +28,7 @@ _float3 CTransform::Get_Scale() const
 	);
 }
 
-void CTransform::Set_Scale(_float3 vScale)
+void CTransform::Set_Scale(_float3& vScale)
 {
 	_vector vRight = XMVector4Normalize(Get_State(STATE::RIGHT));
 	_vector vUp = XMVector4Normalize(Get_State(STATE::UP));
@@ -48,6 +54,8 @@ HRESULT CTransform::Initialize(void* pArg)
 
 	m_fSpeedPerSec = pDesc->fSpeedPerSec;
 	m_fRotationPerSec = pDesc->fRotationPerSec;
+
+	XMStoreFloat4x4(&m_WorldMatrix, XMMatrixIdentity());
 
 	return S_OK;
 }

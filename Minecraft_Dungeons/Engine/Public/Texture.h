@@ -13,7 +13,7 @@ private:
 		 
 
 public:
-	HRESULT Set_Texture(_uint iTextureIndex);
+	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName, _uint iTextureIndex);
 	vector<ID3D11ShaderResourceView*>** Get_Texture() { return &m_pSRVs; }
 
 private:

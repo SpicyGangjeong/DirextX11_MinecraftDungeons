@@ -67,18 +67,23 @@ vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(const _wstring&
 
 HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
-    ID3DX11Effect* pEffect = Find_Effects(wstrEffectKey);
-    if (nullptr != pEffect) {
+
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Effects(wstrEffectKey);
+    if (nullptr != pShaderInfo) {
         return E_FAIL;
     }
-
+    ID3DX11Effect* pEffect = { nullptr };
     UINT HLSLFlags = 0;
+
 #ifdef _DEBUG
-    HLSLFlags |= D3DCOMPILE_DEBUG;
+    HLSLFlags = D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION;
+#else
+    HLSLFlags = D3DCOMPILE_OPTIMIZATION_LEVEL1;
 #endif
+
     ID3DBlob* pErrorBlob = { nullptr };
     if (FAILED(D3DX11CompileEffectFromFile(pShaderFilePath, 
-        nullptr, nullptr, HLSLFlags, 
+        nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, HLSLFlags,
         0, m_pDevice, &pEffect, &pErrorBlob))) {
 
         if (pErrorBlob) {
@@ -89,18 +94,52 @@ HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstri
         return E_FAIL;
     }
 
-    m_mapEffects.emplace(wstrEffectKey, pEffect);
+    ID3DX11EffectTechnique* pTechnique = pEffect->GetTechniqueByIndex(0);
+    if (nullptr == pTechnique) {
+        return E_FAIL;
+    }
+
+    D3DX11_TECHNIQUE_DESC TechniqueDesc = {};
+    if (FAILED(pTechnique->GetDesc(&TechniqueDesc))) {
+        return E_FAIL;
+    }
+
+    _uint iNumPasses = TechniqueDesc.Passes;
+    vector<ID3D11InputLayout*>* pLayouts = new vector<ID3D11InputLayout*>();
+    for (_uint i = 0; i < iNumPasses; ++i) {
+        ID3D11InputLayout* pInputLayout = { nullptr };
+        ID3DX11EffectPass* pPass = pTechnique->GetPassByIndex(i);
+        if (nullptr == pPass) {
+            return E_FAIL;
+        }
+        D3DX11_PASS_DESC PassDesc = {};
+        if (FAILED(pPass->GetDesc(&PassDesc))) {
+            return E_FAIL;
+        }
+        if (FAILED(m_pDevice->CreateInputLayout(
+            pElements, iNumElements,
+            PassDesc.pIAInputSignature, PassDesc.IAInputSignatureSize,
+            &pInputLayout
+        ))) {
+            return E_FAIL;
+        }
+        pLayouts->push_back(pInputLayout);
+    }
+
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> Result = { pEffect, pLayouts };
+    m_mapEffects.emplace(wstrEffectKey, Result);
 
     return S_OK;
 }
 
-ID3DX11Effect* CAsset_Manager::Find_Effects(const _wstring& wstrEffectKey)
+
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Effects(const _wstring& wstrEffectKey)
 {
-    unordered_map<_wstring, ID3DX11Effect*>::iterator iter = m_mapEffects.find(wstrEffectKey);
+    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.find(wstrEffectKey);
     if (iter == m_mapEffects.end()) {
         return nullptr;
     }
-    return (*iter).second;
+    return &(*iter).second;
 }
 
 HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
@@ -135,7 +174,7 @@ void CAsset_Manager::Free()
 {
 	__super::Free();
 
-    {
+    { // Release SRV
         unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.begin();
         for (; iter != m_mapSRVs.end();) {
             vector<ID3D11ShaderResourceView*>* pTextures = (*iter).second;
@@ -150,10 +189,21 @@ void CAsset_Manager::Free()
         }
         m_mapSRVs.clear();
     }
-    {
-        unordered_map<_wstring, ID3DX11Effect*>::iterator iter = m_mapEffects.begin();
+    { // Release ShaderInfo
+        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.begin();
         for (; iter != m_mapEffects.end();) {
-            SAFE_RELEASE((*iter).second);
+            pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> pairShaderInfo = (*iter).second;
+            vector<ID3D11InputLayout*>::iterator vecIter = pairShaderInfo.second->begin();
+            for (; vecIter != pairShaderInfo.second->end();) {
+                SAFE_RELEASE((*vecIter));
+                vecIter = pairShaderInfo.second->erase(vecIter);
+            }
+            pairShaderInfo.second->clear();
+            SAFE_RELEASE(pairShaderInfo.first);
+            if (pairShaderInfo.second->size() > 0) {
+                assert(false);
+            }
+            Safe_Delete(pairShaderInfo.second);
             iter = m_mapEffects.erase(iter);
         }
         m_mapEffects.clear();

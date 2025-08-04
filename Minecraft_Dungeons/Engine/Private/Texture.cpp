@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Texture.h"
+#include "Shader.h"
 
 CTexture::CTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent(pDevice, pContext)
@@ -12,9 +13,10 @@ CTexture::CTexture(const CTexture& rhs)
 {
 }
 
-HRESULT CTexture::Set_Texture(_uint iTextureIndex)
+
+HRESULT CTexture::Bind_ShaderResource(CShader* pShader, const _char* pConstantName, _uint iTextureIndex)
 {
-	return E_NOTIMPL;
+	return pShader->Bind_SRV(pConstantName, (*m_pSRVs)[iTextureIndex]);
 }
 
 HRESULT CTexture::Initialize_Prototype()
@@ -69,7 +71,7 @@ void CTexture::Free()
 		for (auto& pSRV : *m_pSRVs) {
 			SAFE_RELEASE(pSRV);
 		}
-		//m_pSRVs->clear();
+		//m_pSRVs->clear(); 이거 부르면 원본의 배열정보가 클리어돼서 하면 안댐
 	}
 
 }

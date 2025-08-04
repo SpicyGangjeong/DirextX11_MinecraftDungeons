@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Canvas.h"
+#include "Transform.h"
 
 CCanvas::CCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CUIComponent(pDevice, pContext)
@@ -18,6 +19,11 @@ HRESULT CCanvas::Initialize_Prototype()
 
 HRESULT CCanvas::Initialize(void* pArg)
 {
+	if (FAILED(__super::Initialize(pArg))) {
+		return E_FAIL;
+	}
+	XMStoreFloat4x4(&m_ProjMatrix, XMMatrixOrthographicLH(m_fViewPortSizeX, m_fViewPortSizeY, 0.f, 1.f));
+
 	return S_OK;
 }
 

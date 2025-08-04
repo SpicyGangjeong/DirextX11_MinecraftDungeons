@@ -7,6 +7,7 @@ NS_BEGIN(Engine)
 class CTexture;
 class CShader;
 class CVIBuffer_Rect;
+class CCanvas;
 NS_END
 
 NS_BEGIN(Client)
@@ -26,13 +27,16 @@ public:
 
 private:
 	HRESULT			Ready_Components(void* pArg);
+	HRESULT			Bind_ShaderResources();
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 
 private:
 	CTexture*						m_pTextureCom = { nullptr };
 	CShader*						m_pShaderCom = { nullptr };
-	CVIBuffer_Rect*					m_pVIBuffer = { nullptr };
+	CVIBuffer_Rect*					m_pVIBufferCom = { nullptr };
+	CCanvas*						m_pCanvasCom = { nullptr };
+	_float4x4						m_matView = { };
 
 public:
 	static CBackGround* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

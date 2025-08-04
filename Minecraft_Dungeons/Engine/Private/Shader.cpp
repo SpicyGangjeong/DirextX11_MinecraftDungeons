@@ -11,26 +11,43 @@ CShader::CShader(const CShader& rhs)
 {
 }
 
-HRESULT CShader::Bind_Resources()
+HRESULT CShader::Bind_Matrix(const _char* pConstantName, const _float4x4* pMatrix)
 {
-	ID3DX11EffectMatrixVariable* pfxWvar = m_pEffect->GetVariableByName("g_matWorld")->AsMatrix();
-	ID3DX11EffectMatrixVariable* pfxVvar = m_pEffect->GetVariableByName("g_matView")->AsMatrix();
-	ID3DX11EffectMatrixVariable* pfxPvar = m_pEffect->GetVariableByName("g_matProj")->AsMatrix();
+	ID3DX11EffectVariable* pVariable = m_pEffect->GetVariableByName(pConstantName);
+	if (nullptr == pVariable)
+		return E_FAIL;
 
-	XMMATRIX matWorld = XMMatrixTranspose(XMMatrixIdentity());
-	XMMATRIX matView = XMMatrixTranspose(XMMatrixIdentity());
-	XMMATRIX matProj = XMMatrixTranspose(XMMatrixOrthographicLH(1280, 720, 0.0f, 1.0f));
+	ID3DX11EffectMatrixVariable* pMatrixVariable = pVariable->AsMatrix();
+	if (nullptr == pMatrixVariable)
+		return E_FAIL;
 
-	pfxWvar->SetMatrix(reinterpret_cast<const float*>(&(matWorld)));
-	pfxVvar->SetMatrix(reinterpret_cast<const float*>(&(matView)));
-	pfxPvar->SetMatrix(reinterpret_cast<const float*>(&(matProj)));
+	return pMatrixVariable->SetMatrix(reinterpret_cast<const _float*>(pMatrix));
+}
 
-	m_pContext->IASetInputLayout(m_pInputLayout);
-	m_pEffect->GetTechniqueByIndex(0)->GetPassByIndex(0)->Apply(0, m_pContext);
+HRESULT CShader::Bind_SRV(const _char* pConstantName, ID3D11ShaderResourceView* pSRV)
+{
+	ID3DX11EffectVariable* pVariable = m_pEffect->GetVariableByName(pConstantName);
+	if (nullptr == pVariable)
+		return E_FAIL;
+
+	ID3DX11EffectShaderResourceVariable* pSRVariable = pVariable->AsShaderResource();
+	if (nullptr == pSRVariable)
+		return E_FAIL;
+
+	return pSRVariable->SetResource(pSRV);
+}
+
+HRESULT CShader::Begin(_uint iPassIndex)
+{
+	if (iPassIndex >= m_iPassNum)
+		return E_FAIL;
+
+	m_pContext->IASetInputLayout((*m_pLayouts)[iPassIndex]);
+
+	m_pEffect->GetTechniqueByIndex(0)->GetPassByIndex(iPassIndex)->Apply(0, m_pContext);
 
 	return S_OK;
 }
-
 
 HRESULT CShader::Initialize_Prototype()
 {
@@ -39,32 +56,22 @@ HRESULT CShader::Initialize_Prototype()
 
 HRESULT CShader::Initialize(void* pArg)
 {
-	m_pEffect = static_cast<ID3DX11Effect*>(pArg);
 	if (nullptr == pArg) {
 		return E_FAIL;
 	}
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pPairInputs = static_cast<pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>*> (pArg);
+	m_pEffect = pPairInputs->first;
+	m_pLayouts = pPairInputs->second;
 	SAFE_ADDREF(m_pEffect);
-
+	for (ID3D11InputLayout* iter : *m_pLayouts) {
+		SAFE_ADDREF(iter);
+		m_iPassNum++;
+	}
 
 	D3D11_INPUT_ELEMENT_DESC Elements[] = {
-	{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-	{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
 	};
-
-	ID3DX11EffectTechnique* pTech = { nullptr };
-	ID3DX11EffectPass* pPass = { nullptr };
-	D3DX11_PASS_DESC passDesc = {};
-	pTech = m_pEffect->GetTechniqueByIndex(0);
-	pPass = pTech->GetPassByIndex(0);
-	pPass->GetDesc(&passDesc);
-
-	m_pDevice->CreateInputLayout(
-		Elements,
-		2,
-		passDesc.pIAInputSignature,
-		passDesc.IAInputSignatureSize,
-		&m_pInputLayout
-	);
 
 	return S_OK;
 }
@@ -99,9 +106,12 @@ CComponent* CShader::Clone(void* pArg, CGameObject* pOwner)
 void CShader::Free()
 {
 	__super::Free();
-
-	SAFE_RELEASE(m_pInputLayout);
-	SAFE_RELEASE(m_pEffect);
+	if (m_bCloned) {
+		for (ID3D11InputLayout* iter : *m_pLayouts) {
+			SAFE_RELEASE(iter);
+		}
+		SAFE_RELEASE(m_pEffect);
+	}
 }
 
 void CShader::Describe_Entity()

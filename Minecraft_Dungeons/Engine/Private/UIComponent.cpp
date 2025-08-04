@@ -23,13 +23,12 @@ HRESULT CUIComponent::Initialize(void* pArg)
 
     m_fX = pDesc->fX;
     m_fY = pDesc->fY;
-    m_fSizeX = pDesc->fSizeX;
-    m_fSizeY = pDesc->fSizeY;
+    m_vScale = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
     m_iRenderOrderAsc = pDesc->iRenderOrderAsc;
 
     D3D11_VIEWPORT vp{};
-    _uint a = 0;
-    m_pContext->RSGetViewports(&a, &vp);
+    _uint iDestViewPort = 1;
+    m_pContext->RSGetViewports(&iDestViewPort, &vp);
 
     m_fViewPortSizeX = (FLOAT)vp.Width;
     m_fViewPortSizeY = (FLOAT)vp.Height;
@@ -39,8 +38,11 @@ HRESULT CUIComponent::Initialize(void* pArg)
 
 void CUIComponent::Update_Transform(CTransform* pTransform)
 {
-    pTransform->Set_Scale(_float3(m_fSizeX, m_fSizeY, 1.f));
-    pTransform->Set_State(STATE::POSITION, XMVectorSet(m_fX - m_fViewPortSizeX * 0.5f, -m_fY + m_fViewPortSizeY * 0.5f, m_iRenderOrderAsc / 10.f, 1.f));
+    pTransform->Set_Scale(m_vScale);
+    pTransform->Set_State(STATE::POSITION, 
+        XMVectorSet(m_fX - m_fViewPortSizeX * 0.5f,
+            -m_fY + m_fViewPortSizeY * 0.5f, 
+            m_iRenderOrderAsc / 10.f, 1.f));
 }
 
 void CUIComponent::Free()

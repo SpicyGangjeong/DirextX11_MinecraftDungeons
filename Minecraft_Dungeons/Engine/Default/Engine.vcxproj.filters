@@ -121,6 +121,9 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Rect">
       <UniqueIdentifier>{a60e6225-6754-4223-8bae-82d27d51a011}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\02.GameObject\UIObject">
+      <UniqueIdentifier>{07ef6948-2fec-4e0d-962c-ad3e335e060e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">

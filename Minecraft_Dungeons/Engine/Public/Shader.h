@@ -12,14 +12,15 @@ private:
     virtual ~CShader() = default;
 
 public:
-    HRESULT Bind_Resources();
-    ID3DX11Effect* Get_Texture() { return m_pEffect; }
+    HRESULT Bind_Matrix(const _char* pConstantName, const _float4x4* pMatrix);
+    HRESULT Bind_SRV(const _char* pConstantName, ID3D11ShaderResourceView* pSRV);
+    HRESULT Begin(_uint iPassIndex);
 
 private:
     ID3DX11Effect* m_pEffect = { nullptr };
-    ID3D11InputLayout* m_pInputLayout = { nullptr };
-    _uint m_iTechniqueNum = {};
+    vector<ID3D11InputLayout*>* m_pLayouts = { nullptr };
     _uint m_iPassNum = {};
+
 private:
     virtual HRESULT Initialize_Prototype();
     virtual HRESULT Initialize(void* pArg);

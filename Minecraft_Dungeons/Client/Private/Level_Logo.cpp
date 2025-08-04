@@ -69,6 +69,7 @@ HRESULT CLevel_Logo::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_Logo::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+	CTransform::TRANSFORM_DESC TransformDesc = { 5.f, };
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CBackGround>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), strLayerTag)))
 		return E_FAIL;
 

@@ -90,6 +90,9 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 
 HRESULT CMainApp::Ready_Prototypes()
 {
+
+
+
 	return S_OK;
 }
 

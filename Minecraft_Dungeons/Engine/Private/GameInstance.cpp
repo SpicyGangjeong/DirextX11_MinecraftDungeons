@@ -242,7 +242,8 @@ HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstrin
 {
 	return m_pAsset_Manager->Load_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
 }
-ID3DX11Effect* CGameInstance::Find_Effects(const _wstring& wstrEffectKey) 
+
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Effects(const _wstring& wstrEffectKey)
 {
 	return m_pAsset_Manager->Find_Effects(wstrEffectKey);
 }
