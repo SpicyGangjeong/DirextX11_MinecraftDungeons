@@ -1,7 +1,8 @@
 ﻿#include "pch.h"
 #include "Loader.h"
 
-#include "BackGround.h"
+#include "LogoCanvas.h"
+
 //#include "Effect.h"
 //#include "Terrain.h"
 //#include "Player.h"
@@ -86,6 +87,10 @@ HRESULT CLoader::Loading_For_Logo()
 		TEXT("../Bin/Resources/Textures/Default%d.png"), TEXT("BackGrounds"), 2))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.png"), TEXT("LoadingScreen"), 40))) {
+		return E_FAIL;
+	}
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
@@ -101,7 +106,7 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CBackGround>(ENUM_CLASS(LEVEL::LOGO), CBackGround::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

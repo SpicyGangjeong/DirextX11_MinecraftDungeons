@@ -30,9 +30,8 @@ HRESULT CRenderer::Initialize()
 	rsDesc.FillMode = D3D11_FILL_SOLID;
 	rsDesc.CullMode = D3D11_CULL_NONE;
 	rsDesc.FrontCounterClockwise = false;
-	rsDesc.DepthClipEnable = true;
+	rsDesc.DepthClipEnable = false;
 	Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
-
 	return S_OK;
 }
 
@@ -186,6 +185,20 @@ void CRenderer::Render_Blend()
 
 void CRenderer::Render_UI()
 {
+	m_RenderObjects[ENUM_CLASS(RENDER::UI)].sort([](CGameObject* pDest, CGameObject* pSrc)->_bool {
+
+		_float3 vDstPos = {};
+		_float3 vSrcPos = {};
+		XMStoreFloat3(&vDstPos, pDest->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+		XMStoreFloat3(&vSrcPos, pSrc->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+
+		return vDstPos.z > vSrcPos.z;
+		}); // z 소팅
+
+	ID3D11RasterizerState* pRSOld = { nullptr };
+	m_pContext->RSGetState(&pRSOld);
+	Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
+
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::UI)])
 	{
 		if (nullptr != pRenderObject)
@@ -193,6 +206,8 @@ void CRenderer::Render_UI()
 
 		SAFE_RELEASE(pRenderObject);
 	}
+
+	m_pContext->RSSetState(pRSOld);
 
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].clear();
 }

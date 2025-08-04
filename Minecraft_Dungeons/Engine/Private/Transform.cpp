@@ -193,4 +193,38 @@ void CTransform::Free()
 
 void CTransform::Describe_Entity()
 {
+	if (GUI::TreeNode("Transform")) {
+		GUI::SeparatorText("Component's Members");
+		GUI::SeparatorText("Transform's Members");
+		_float tempArr[3] = { m_WorldMatrix._41, m_WorldMatrix._42, m_WorldMatrix._43 };
+		_vector tempVec = {};
+		_float3 tempFloat3 = {};
+
+		GUI::PushID(0); // position
+		GUI::InputFloat3("Position01", tempArr);
+		GUI::DragFloat3("Position02", tempArr, 0.25f, -10.f, 40.f);
+		GUI::PopID();
+		tempVec = XMLoadFloat3(reinterpret_cast<_float3*>(tempArr));
+		Set_State(STATE::POSITION, tempVec);
+		tempFloat3 = Get_Scale();
+		memcpy(&tempArr, &tempFloat3, sizeof(_float3)); // scale
+		GUI::InputFloat3("Scale", tempArr); 
+		tempFloat3 = *(reinterpret_cast<_float3*>(tempArr));
+		Set_Scale(tempFloat3);
+
+		tempVec = Get_State(STATE::RIGHT);// right
+		memcpy(&tempArr, &tempVec, sizeof(_float3)); 
+		GUI::InputFloat3("Right", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
+		tempVec = Get_State(STATE::UP); // up
+		memcpy(&tempArr, &tempVec, sizeof(_float3));
+		GUI::InputFloat3("Up", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
+		tempVec = Get_State(STATE::LOOK);// look
+		memcpy(&tempArr, &tempVec, sizeof(_float3)); 
+		GUI::InputFloat3("Look", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
+
+		GUI::InputFloat("SpeedPerSec", &m_fSpeedPerSec);
+		GUI::InputFloat("RotationPerSec", &m_fRotationPerSec);
+		GUI::TreePop();
+		GUI::Spacing();
+	}
 }

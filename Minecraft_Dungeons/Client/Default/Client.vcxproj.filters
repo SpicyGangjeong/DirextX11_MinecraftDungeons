@@ -16,9 +16,6 @@
     <Filter Include="02.GameObjects">
       <UniqueIdentifier>{9019859f-0483-4b95-95e6-0d942a018ee5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\BackGround">
-      <UniqueIdentifier>{ae076e2c-fcd0-4df2-bad4-169a629bb074}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Levels\GamePlay">
       <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
     </Filter>
@@ -33,6 +30,18 @@
     </Filter>
     <Filter Include="97.ShaderFiles">
       <UniqueIdentifier>{5bbcc407-e96c-4a62-bfbc-d07ff5646123}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI">
+      <UniqueIdentifier>{fe974493-300c-4cd6-8121-b97a871eb387}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Button">
+      <UniqueIdentifier>{f2a955b6-91f9-4b45-8988-d347d04e7249}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas">
+      <UniqueIdentifier>{1277182b-7daa-4539-b798-8347bc50f1b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas\LogoCanvas">
+      <UniqueIdentifier>{ae076e2c-fcd0-4df2-bad4-169a629bb074}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -57,8 +66,8 @@
     <ClInclude Include="..\Public\MainApp.h">
       <Filter>00.MainApp</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\BackGround.h">
-      <Filter>02.GameObjects\BackGround</Filter>
+    <ClInclude Include="..\Public\LogoCanvas.h">
+      <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_GamePlay.h">
       <Filter>01.Levels\GamePlay</Filter>
@@ -71,6 +80,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\Level_Logo.h">
       <Filter>01.Levels\Logo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Button.h">
+      <Filter>02.GameObjects\UI\Button</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Canvas.h">
+      <Filter>02.GameObjects\UI\Canvas</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -96,8 +111,8 @@
     <ClCompile Include="..\Private\pch.cpp">
       <Filter>98.Default</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\BackGround.cpp">
-      <Filter>02.GameObjects\BackGround</Filter>
+    <ClCompile Include="..\Private\LogoCanvas.cpp">
+      <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
       <Filter>01.Levels\GamePlay</Filter>
@@ -110,6 +125,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_Logo.cpp">
       <Filter>01.Levels\Logo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Button.cpp">
+      <Filter>02.GameObjects\UI\Button</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Canvas.cpp">
+      <Filter>02.GameObjects\UI\Canvas</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

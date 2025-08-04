@@ -9,6 +9,8 @@
 #include "Renderer.h"
 #include "Sound_Manager.h"
 #include "Asset_Manager.h"
+#include "Key_Manager.h"
+#include "Mouse_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -54,6 +56,14 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pAsset_Manager) {
 		return E_FAIL;
 	}
+	m_pMouse_Manager = CMouse_Manager::Create(EngineDesc.hWnd, *ppDevice, *ppContext);
+	if (nullptr == m_pMouse_Manager) {
+		return E_FAIL;
+	}
+	m_pKey_Manager = CKey_Manager::Create();
+	if (nullptr == m_pKey_Manager) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -69,6 +79,10 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pObject_Manager->Clear_DeadObj();
 
 	m_pLevel_Manager->Update(fTimeDelta);
+
+	m_pMouse_Manager->Update();
+
+	m_pKey_Manager->Update();
 }
 
 HRESULT CGameInstance::Draw()
@@ -253,10 +267,70 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
 
+bool		CGameInstance::Key_Pressing(int _iKey)
+{
+	return m_pKey_Manager->Key_Pressing(_iKey);
+}
+bool		CGameInstance::Key_Up(int _iKey)
+{
+	return m_pKey_Manager->Key_Up(_iKey);
+}
+bool		CGameInstance::Key_Down(int _iKey)
+{
+	return m_pKey_Manager->Key_Down(_iKey);
+}
+_float2 CGameInstance::Get_MouseMove()
+{
+	return m_pMouse_Manager->Get_MouseMove();
+}
+
+void    CGameInstance::Picking()
+{
+	return m_pMouse_Manager->Picking();
+}
+
+HRESULT CGameInstance::Ray_WorldToLocal(_float4x4* _InvWorldMatrix)
+{
+	return m_pMouse_Manager->Ray_WorldToLocal(_InvWorldMatrix);
+}
+
+_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
+{
+	return m_pMouse_Manager->MousePicking_InLocalSapce(_vPointA, _vPointB, _vPointC, pOut);
+}
+_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
+{
+	return m_pMouse_Manager->MousePicking_InWorldSapce(_vPointA, _vPointB, _vPointC, pOut);
+}
+
+POINT	CGameInstance::Get_MouseViewPortPos()
+{
+	return m_pMouse_Manager->Get_MouseViewPortPos();
+}
+_bool	CGameInstance::Toggle_MouseCenter()
+{
+	return m_pMouse_Manager->Toggle_MouseCenter();
+}
+_bool   CGameInstance::Set_MouseCenter(_bool _isLock)
+{
+	return m_pMouse_Manager->Set_MouseCenter(_isLock);
+}
+
+void	CGameInstance::Set_MouseObject(class CGameObject* _pMouse)
+{
+	return m_pMouse_Manager->Set_MouseObject(_pMouse);
+}
+void    CGameInstance::Change_MouseVisible(_bool _bVisible)
+{
+	return m_pMouse_Manager->Change_MouseVisible(_bVisible);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pKey_Manager);
+	SAFE_RELEASE(m_pMouse_Manager);
 	SAFE_RELEASE(m_pSound_Manager);
 	SAFE_RELEASE(m_pTimer_Manager);
 	SAFE_RELEASE(m_pRenderer);

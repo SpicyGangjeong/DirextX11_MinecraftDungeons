@@ -3,12 +3,11 @@
 
 #include "GameInstance.h"
 #include "Level_Loading.h"
-#include "BackGround.h"
+#include "LogoCanvas.h"
 
 
 CLevel_Logo::CLevel_Logo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 	: CLevel{ pDevice, pContext, ENUM_CLASS(eLevelID) }
-
 {
 
 }
@@ -18,7 +17,7 @@ HRESULT CLevel_Logo::Initialize()
 	//if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
 	//	return E_FAIL;	
 
-	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
+	if (FAILED(Ready_Layer_UI(LAYER_UI)))
 		return E_FAIL;
 
 	return S_OK;
@@ -35,7 +34,7 @@ void CLevel_Logo::Update(_float fTimeDelta)
 
 HRESULT CLevel_Logo::Render()
 {
-	SetWindowText(g_hWnd, TEXT("로고레벨이빈다"));
+	SetWindowText(g_hWnd, TEXT("로고레벨입니다"));
 	GUI::Begin("Helllo_GUI");
 	GUI::Text("FPS: %f", GUI::GetIO().Framerate);
 	static int iFlag = 0;
@@ -67,11 +66,19 @@ HRESULT CLevel_Logo::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_Logo::Ready_Layer_BackGround(const _wstring& strLayerTag)
+HRESULT CLevel_Logo::Ready_Layer_UI(const _wstring& strLayerTag)
 {
-	CTransform::TRANSFORM_DESC TransformDesc = { 5.f, };
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CBackGround>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), strLayerTag)))
+	CUIObject::UIOBJECT_DESC UIDesc = {};
+	UIDesc.fSizeX = (_float)g_iWinSizeX;
+	UIDesc.fSizeY = (_float)g_iWinSizeY;
+	UIDesc.fX = _float(g_iWinSizeX >> 1);
+	UIDesc.fY = _float(g_iWinSizeY >> 1);
+	UIDesc.iRenderOrderAsc = 9;
+	UIDesc.fSpeedPerSec = 5.f;
+	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), strLayerTag, &UIDesc))) {
 		return E_FAIL;
+	}
 
 	return S_OK;
 }

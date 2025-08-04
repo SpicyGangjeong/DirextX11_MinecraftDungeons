@@ -35,6 +35,12 @@ public:
 		return &m_WorldMatrixInv;
 	}
 
+	_float3* Get_ViewSpacePos() {
+		_vector vPos = Get_State(STATE::POSITION);
+		//m_pContext->GetTran
+		return nullptr;
+	}
+
 public:
 	void Go_Straight(_float fTimeDelta);
 	void Go_Backward(_float fTimeDelta);

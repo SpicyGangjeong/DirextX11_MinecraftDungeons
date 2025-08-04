@@ -4,6 +4,8 @@
 #include "GameInstance.h"
 
 #include "Level_Loading.h"
+#include "Button.h"
+#include "LogoCanvas.h"
 
 
 CMainApp::CMainApp()
@@ -90,9 +92,13 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 
 HRESULT CMainApp::Ready_Prototypes()
 {
+	if (FAILED(m_pGameInstance->Add_Prototype<CButton>(ENUM_CLASS(LEVEL::STATIC), CButton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 
-
-
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::STATIC), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

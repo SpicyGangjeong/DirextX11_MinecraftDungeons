@@ -4,6 +4,11 @@
 #define			GUI	ImGui
 #endif // !GUI
 
+#ifndef VK_MAX
+#define VK_MAX 0XFF
+#endif // !VK_MAX
+
+
 #ifndef PURE
 #define PURE = 0
 #endif
