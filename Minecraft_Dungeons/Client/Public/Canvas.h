@@ -38,6 +38,7 @@ protected:
 	virtual HRESULT	Ready_Components(void* pArg) override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 	list<class CPannel*>	m_PannelList = {};
 	list<CUIObject*>*	m_pUIProjectionList = {};

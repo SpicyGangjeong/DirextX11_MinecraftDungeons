@@ -22,6 +22,8 @@ public:
 protected:
 	virtual HRESULT	Ready_Components(void* pArg) override;
 	virtual HRESULT Initialize(void* pArg) override;
+	virtual HRESULT	Register_List(CUIObject* pObject) override;
+
 
 	list<CUIObject*> m_UIList = {};
 

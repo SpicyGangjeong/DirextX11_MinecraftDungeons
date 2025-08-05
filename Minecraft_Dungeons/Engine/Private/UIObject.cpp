@@ -39,18 +39,21 @@ HRESULT CUIObject::Initialize(void* pArg)
 	}
 
 	UIOBJECT_DESC* pDesc = static_cast<UIOBJECT_DESC*>(pArg);
+	D3D11_VIEWPORT vp{};
+	_uint iDestViewPort = 1;
 
 	m_fX = pDesc->fX;
 	m_fY = pDesc->fY;
 	m_vScale = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
-
-	D3D11_VIEWPORT vp{};
-	_uint iDestViewPort = 1;
 	m_pContext->RSGetViewports(&iDestViewPort, &vp);
-
 	m_fViewPortSizeX = (FLOAT)vp.Width;
 	m_fViewPortSizeY = (FLOAT)vp.Height;
 
+	if (m_pOwner != nullptr) {
+		if (FAILED(static_cast<CUIObject*>(m_pOwner)->Register_List(this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

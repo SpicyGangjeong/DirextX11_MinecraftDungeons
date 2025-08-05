@@ -31,6 +31,7 @@ private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT	Organize_UI() override;
+	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 private:
 	CTexture*						m_pTextureCom = { nullptr };

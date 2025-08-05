@@ -6,6 +6,7 @@
 
 #include "Level_Logo.h"
 #include "Level_GamePlay.h"
+#include "LoadingCanvas.h"
 
 CLevel_Loading::CLevel_Loading(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 	: CLevel{ pDevice, pContext, ENUM_CLASS(eLevelID) }
@@ -17,13 +18,11 @@ HRESULT CLevel_Loading::Initialize(LEVEL eNextLevelID)
 {
 	m_eNextLevelID = eNextLevelID;
 
-	/* 다음 레벨에 대한 자원을 로드하여 준비해둔다. */
 	m_pLoader = CLoader::Create(m_pDevice, m_pContext, eNextLevelID);
 	if (nullptr == m_pLoader)
 		return E_FAIL;
 
-	/* 이 레벨을 구성하기위한 객체를 만든다. */
-	if (FAILED(Ready_Layer_BackGround()))
+	if (FAILED(Ready_Layer_BackGround(LAYER_UI)))
 		return E_FAIL;
 
 	return S_OK;
@@ -41,7 +40,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		case LEVEL::LOGO:
 			pNewLevel = CLevel_Logo::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
-		case LEVEL::GAMEPLAY:
+		case LEVEL::VILLAGE:
 			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		}
@@ -58,8 +57,18 @@ HRESULT CLevel_Loading::Render()
 	return S_OK;
 }
 
-HRESULT CLevel_Loading::Ready_Layer_BackGround()
+HRESULT CLevel_Loading::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+	CUIObject::UIOBJECT_DESC UIDesc = {};
+	UIDesc.fSizeX = (_float)g_iWinSizeX;
+	UIDesc.fSizeY = (_float)g_iWinSizeY;
+	UIDesc.fX = _float(g_iWinSizeX >> 1);
+	UIDesc.fY = _float(g_iWinSizeY >> 1);
+	UIDesc.fSpeedPerSec = 5.f;
+	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), strLayerTag, &UIDesc))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

@@ -16,18 +16,6 @@
     <Filter Include="02.GameObjects">
       <UniqueIdentifier>{9019859f-0483-4b95-95e6-0d942a018ee5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\GamePlay">
-      <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Levels\Loading">
-      <UniqueIdentifier>{2ac3f751-30be-4de4-a0af-452f47e4f926}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Levels\Logo">
-      <UniqueIdentifier>{90c4bb2d-7b3c-4e77-bbe5-caf3e8916733}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Levels\Loading\Loader">
-      <UniqueIdentifier>{a4aa6ad6-6fd1-4040-bd0e-efae0a918e12}</UniqueIdentifier>
-    </Filter>
     <Filter Include="97.ShaderFiles">
       <UniqueIdentifier>{5bbcc407-e96c-4a62-bfbc-d07ff5646123}</UniqueIdentifier>
     </Filter>
@@ -46,8 +34,41 @@
     <Filter Include="02.GameObjects\UI\Pannel">
       <UniqueIdentifier>{3923299b-7c8e-4544-b48d-44498eead34c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\LogoPannel">
+    <Filter Include="02.GameObjects\UI\Canvas\LoadingCanvas">
+      <UniqueIdentifier>{a19cf0ab-7835-46d8-83d4-a8bc1abb1775}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas\GamePlayCanvas">
+      <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\03.GamePlay">
+      <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\02.Village">
+      <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\00.Loading">
+      <UniqueIdentifier>{2ac3f751-30be-4de4-a0af-452f47e4f926}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\00.Loading\Loader">
+      <UniqueIdentifier>{a4aa6ad6-6fd1-4040-bd0e-efae0a918e12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\01.Logo">
+      <UniqueIdentifier>{90c4bb2d-7b3c-4e77-bbe5-caf3e8916733}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\00.LoadingPannel">
+      <UniqueIdentifier>{4aab4981-da2e-48ca-baa6-f12989b31479}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\01.LogoPannel">
       <UniqueIdentifier>{4f006ecc-0649-4bca-8812-c3d507c159ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\02.InventoryPannel">
+      <UniqueIdentifier>{848f1e50-5302-4daf-88b2-579815cda3b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\03.GearSlotPannel">
+      <UniqueIdentifier>{bdfd8a37-f15d-4d98-8239-505daa2202fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Text">
+      <UniqueIdentifier>{cde38e60-65f8-4144-a634-55613664e38a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -76,16 +97,16 @@
       <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_GamePlay.h">
-      <Filter>01.Levels\GamePlay</Filter>
+      <Filter>01.Levels\03.GamePlay</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_Loading.h">
-      <Filter>01.Levels\Loading</Filter>
+      <Filter>01.Levels\00.Loading</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Loader.h">
-      <Filter>01.Levels\Loading\Loader</Filter>
+      <Filter>01.Levels\00.Loading\Loader</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_Logo.h">
-      <Filter>01.Levels\Logo</Filter>
+      <Filter>01.Levels\01.Logo</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Button.h">
       <Filter>02.GameObjects\UI\Button</Filter>
@@ -97,7 +118,25 @@
       <Filter>02.GameObjects\UI\Pannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\LogoPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\LogoPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\01.LogoPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\LoadingPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\00.LoadingPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\LoadingCanvas.h">
+      <Filter>02.GameObjects\UI\Canvas\LoadingCanvas</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\GamePlayCanvas.h">
+      <Filter>02.GameObjects\UI\Canvas\GamePlayCanvas</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\InventoryPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\GearSlotPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\03.GearSlotPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Text.h">
+      <Filter>02.GameObjects\UI\Text</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -127,16 +166,16 @@
       <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
-      <Filter>01.Levels\GamePlay</Filter>
+      <Filter>01.Levels\03.GamePlay</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_Loading.cpp">
-      <Filter>01.Levels\Loading</Filter>
+      <Filter>01.Levels\00.Loading</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Loader.cpp">
-      <Filter>01.Levels\Loading\Loader</Filter>
+      <Filter>01.Levels\00.Loading\Loader</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_Logo.cpp">
-      <Filter>01.Levels\Logo</Filter>
+      <Filter>01.Levels\01.Logo</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Button.cpp">
       <Filter>02.GameObjects\UI\Button</Filter>
@@ -148,7 +187,25 @@
       <Filter>02.GameObjects\UI\Pannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\LogoPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\LogoPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\01.LogoPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LoadingPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\00.LoadingPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LoadingCanvas.cpp">
+      <Filter>02.GameObjects\UI\Canvas\LoadingCanvas</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\GamePlayCanvas.cpp">
+      <Filter>02.GameObjects\UI\Canvas\GamePlayCanvas</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\InventoryPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\GearSlotPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\03.GearSlotPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Text.cpp">
+      <Filter>02.GameObjects\UI\Text</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

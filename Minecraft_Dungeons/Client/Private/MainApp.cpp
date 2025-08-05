@@ -5,7 +5,8 @@
 
 #include "Level_Loading.h"
 #include "Button.h"
-#include "LogoCanvas.h"
+#include "LoadingPannel.h"
+#include "LoadingCanvas.h"
 
 
 CMainApp::CMainApp()
@@ -92,13 +93,36 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 
 HRESULT CMainApp::Ready_Prototypes()
 {
-	if (FAILED(m_pGameInstance->Add_Prototype<CButton>(ENUM_CLASS(LEVEL::STATIC), CButton::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Default%d.png"), TEXT("BackGrounds"), 2))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.png"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::STATIC), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
+	D3D11_INPUT_ELEMENT_DESC		Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0}
+	};
+
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
+		TEXT("FX_POSTEX"), Elements, 2))) {
 		return E_FAIL;
 	}
+
+	if (FAILED(m_pGameInstance->Add_Prototype<CButton>(ENUM_CLASS(LEVEL::STATIC), CButton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), CLoadingPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), CLoadingCanvas::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+
+
 	return S_OK;
 }
 

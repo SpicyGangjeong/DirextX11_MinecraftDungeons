@@ -22,8 +22,8 @@ HRESULT CMouse_Manager::Initialize()
 	_uint TargetViewPort = 1;
 	m_pContext->RSGetViewports(&TargetViewPort, &viewPort);
 	
-	m_iWinCX = viewPort.Width;
-	m_iWinCY = viewPort.Height;
+	m_iWinCX = (_uint)viewPort.Width;
+	m_iWinCY = (_uint)viewPort.Height;
 
 	return S_OK;
 }

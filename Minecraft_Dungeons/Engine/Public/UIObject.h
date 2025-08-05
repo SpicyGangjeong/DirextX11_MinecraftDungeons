@@ -43,7 +43,7 @@ protected:
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT	Organize_UI()PURE;
-
+	virtual HRESULT Register_List(CUIObject* pObject)PURE;
 
 protected:
 	_float3		m_vScale = { };

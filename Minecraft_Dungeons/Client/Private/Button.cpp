@@ -24,7 +24,9 @@ void CButton::Update(_float fTimeDelta)
 
 void CButton::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	if (m_bVisible) {
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
 }
 
 HRESULT CButton::Render()
@@ -101,6 +103,11 @@ HRESULT CButton::Initialize(void* pArg)
 }
 
 HRESULT CButton::Organize_UI()
+{
+	return S_OK;
+}
+
+HRESULT CButton::Register_List(CUIObject* pObject)
 {
 	return S_OK;
 }

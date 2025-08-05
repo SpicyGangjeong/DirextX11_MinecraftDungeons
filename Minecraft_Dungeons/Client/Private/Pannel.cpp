@@ -57,6 +57,12 @@ HRESULT CPannel::Initialize(void* pArg)
     return S_OK;
 }
 
+HRESULT CPannel::Register_List(CUIObject* pObject)
+{
+    m_UIList.push_front(pObject);
+    return S_OK;
+}
+
 void CPannel::Free()
 {
     __super::Free();

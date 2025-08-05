@@ -42,8 +42,8 @@ HRESULT CCanvas::SortUI()
 	for (list<CPannel*>::iterator iter = m_PannelList.begin(); iter != m_PannelList.end(); iter++) {
 		(*iter)->Add_UIToShow(m_pUIProjectionList);
 	}
-	_uint iSize = m_pUIProjectionList->size();
-	_uint fZPos = 1.f;
+	_uint iSize = (_uint)m_pUIProjectionList->size();
+	_float fZPos = 1.f;
 	for (list<CUIObject*>::iterator iter = m_pUIProjectionList->begin(); iter != m_pUIProjectionList->end(); iter++) {
 		(*iter)->Set_ZPos(fZPos / iSize);
 		fZPos++;
@@ -81,6 +81,16 @@ HRESULT CCanvas::Initialize(void* pArg)
 
 	return S_OK;
 }
+
+HRESULT CCanvas::Register_List(CUIObject* pObject)
+{
+	CPannel* pPannel = dynamic_cast<CPannel*>(pObject);
+	if (nullptr != pPannel) {
+		m_PannelList.push_front(pPannel);
+	}
+	return S_OK;
+}
+
 
 void CCanvas::Free()
 {
