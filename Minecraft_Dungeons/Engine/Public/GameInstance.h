@@ -98,20 +98,8 @@ public:
 
 #pragma region MOUSE_MANAGER
 	_float2 Get_MouseMove();
-
-	void    Picking();
-
-	HRESULT Ray_WorldToLocal(_float4x4* _InvWorldMatrix);
-
-	_bool   MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
-	_bool   MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
-
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
-	_bool   Set_MouseCenter(_bool _isLock);
-
-	void	Set_MouseObject(class CGameObject* _pMouse);
-	void    Change_MouseVisible(_bool _bVisible);
 #pragma endregion
 
 

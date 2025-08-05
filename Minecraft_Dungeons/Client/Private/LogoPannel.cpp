@@ -19,6 +19,14 @@ void CLogoPannel::Priority_Update(_float fTimeDelta)
 }
 void CLogoPannel::Update(_float fTimeDelta) 
 {
+	if (m_pGameInstance->Key_Down(VK_MBUTTON)) {
+		m_bVisible = false;
+	}
+	GUI::DragFloat("POSX", &m_fX, 0.1f, -1280.f, +1280.f);
+	GUI::DragFloat("POSY", &m_fY, 0.1f, -1280.f, +1280.f);
+	RECT rect = Get_UIRect();
+	GUI::Text("LTRB, %d, %d, %d, %d", rect.left, rect.top, rect.right, rect.bottom);
+	m_pTransformCom->Describe_Entity();
 	Update_Transform(m_pTransformCom);
 }
 void CLogoPannel::Late_Update(_float fTimeDelta) 
@@ -101,13 +109,19 @@ HRESULT			CLogoPannel::Initialize(void* pArg)
 }
 HRESULT			CLogoPannel::Organize_UI()
 {
-	CUIObject::UIOBJECT_DESC UIDesc = {};
+	CButton::BUTTONDESC UIDesc = {};
 	UIDesc.fSizeX = 100.f;
 	UIDesc.fSizeY = 100.f;
 	UIDesc.fX = _float(g_iWinSizeX >> 1);
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	_uint iFuncEnd = ENUM_CLASS(CButton::BUTTONFUNC::END);
+	for (_uint i = 0; i < iFuncEnd; ++i) {
+		UIDesc.m_func[i] = {};
+	}
+	//UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::HOVERED)] = [this]() { m_bVisible = true; };
+	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::CLICKED)] = [this]() { m_bVisible = true; };
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CButton>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
 		return E_FAIL;
 	}

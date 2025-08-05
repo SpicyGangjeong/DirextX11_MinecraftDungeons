@@ -36,6 +36,8 @@ public:
 
 	virtual void Update_Transform(class CTransform* pTransform);
 
+	RECT Get_UIRect();
+
 
 protected:
 	virtual HRESULT	Bind_ShaderResources() override;

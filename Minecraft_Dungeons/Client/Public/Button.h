@@ -4,7 +4,6 @@
 #include "UIObject.h"
 
 NS_BEGIN(Engine)
-class CTexture;
 class CShader;
 class CVIBuffer_Rect;
 NS_END
@@ -13,7 +12,11 @@ NS_BEGIN(Client)
 
 class CButton final : public CUIObject
 {
-	// 함수, 위치, 텍스쳐,
+public:
+	typedef enum class ButtonFunction { HOVERED, CLICKED, DRAGGED, END }BUTTONFUNC;
+	typedef struct tagButtonDesc : public CUIObject::UIOBJECT_DESC {
+		function<void()>	m_func[ENUM_CLASS(BUTTONFUNC::END)] = {};
+	}BUTTONDESC;
 private:
 	CButton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CButton(const CButton& rhs);
@@ -24,6 +27,9 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	bool	Hovered();
+	bool	Clicked();
+	bool	Dragged();
 
 private:
 	virtual HRESULT	Bind_ShaderResources() override;
@@ -34,11 +40,11 @@ private:
 	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 private:
-	CTexture*						m_pTextureCom = { nullptr };
-	CShader*						m_pShaderCom = { nullptr };
 	CVIBuffer_Rect*					m_pVIBufferCom = { nullptr };
-	_float4x4						m_matView = { };
 
+	function<void()>	m_func[ENUM_CLASS(BUTTONFUNC::END)] = {};
+	_bool				m_bCondition[ENUM_CLASS(BUTTONFUNC::END)] = {};
+	
 public:
 	static CButton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;

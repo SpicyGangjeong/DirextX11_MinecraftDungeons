@@ -20,6 +20,9 @@ void CLogoCanvas::Priority_Update(_float fTimeDelta)
 
 void CLogoCanvas::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Down(VK_RBUTTON)) {
+		m_pGameInstance->Toggle_MouseCenter();
+	}
 	GUI::Begin("Canvas_Logo");
 	GUI::Text("%f", m_fZPos);
 	GUI::Text("m_PannelList.size %d", m_PannelList.size());

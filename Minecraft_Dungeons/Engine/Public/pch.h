@@ -17,6 +17,7 @@ using namespace DirectX;
 #include <unordered_map>
 #include <set>
 #include <algorithm>
+#include <functional>
 #include <string>
 #include <ctime>
 #include <cassert>

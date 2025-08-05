@@ -15,6 +15,17 @@ CButton::CButton(const CButton& rhs)
 
 void CButton::Priority_Update(_float fTimeDelta)
 {
+	m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)] = Hovered();
+	m_bCondition[ENUM_CLASS(BUTTONFUNC::CLICKED)] = Clicked();
+	m_bCondition[ENUM_CLASS(BUTTONFUNC::DRAGGED)] = Dragged();
+	_uint iFuncEnd = ENUM_CLASS(BUTTONFUNC::END);
+	for (_uint i = 0; i < iFuncEnd; ++i) {
+		if (m_bCondition[i]) {
+			if (m_func[i]) {
+				m_func[i]();
+			}
+		}
+	}
 }
 
 void CButton::Update(_float fTimeDelta)
@@ -31,21 +42,33 @@ void CButton::Late_Update(_float fTimeDelta)
 
 HRESULT CButton::Render()
 {
-	if (FAILED(Bind_ShaderResources())) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pVIBufferCom->Render())) {
-		return E_FAIL;
-	}
-
-
 	return S_OK;
+}
+
+bool CButton::Hovered()
+{
+	RECT rc = static_cast<CUIObject*>(m_pOwner)->Get_UIRect();
+	POINT pt = m_pGameInstance->Get_MouseViewPortPos();
+	if (PtInRect(&rc, pt)) {
+		return true;
+	}
+	return false;
+}
+
+bool CButton::Clicked()
+{
+	if (m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)]) {
+		if (m_pGameInstance->Key_Down(VK_LBUTTON)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CButton::Dragged()
+{
+
+	return false;
 }
 
 HRESULT CButton::Ready_Components(void* pArg)
@@ -58,28 +81,13 @@ HRESULT CButton::Ready_Components(void* pArg)
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
-		return E_FAIL;
-	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
-		return E_FAIL;
-	}
+
 	return S_OK;
 }
 
 HRESULT CButton::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
-		return E_FAIL;
-	}
 
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 1))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -97,7 +105,13 @@ HRESULT CButton::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	XMStoreFloat4x4(&m_matView, XMMatrixIdentity());
+
+	BUTTONDESC* pDesc = static_cast<BUTTONDESC*>(pArg);
+
+	_uint iFuncEnd = ENUM_CLASS(BUTTONFUNC::END);
+	for (_uint i = 0; i < iFuncEnd; ++i) {
+		m_func[i] = pDesc->m_func[i];
+	}
 
 	return S_OK;
 }
@@ -143,8 +157,6 @@ void CButton::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pTextureCom);
-	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
 }
 

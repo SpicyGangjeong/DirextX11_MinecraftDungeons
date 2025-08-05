@@ -63,6 +63,11 @@ void CUIObject::Update_Transform(class CTransform* pTransform) {
 	pTransform->Set_State(STATE::POSITION, XMVectorSet(m_fX - m_fViewPortSizeX * 0.5f, -m_fY + m_fViewPortSizeY * 0.5f, 0.f, 1.f));
 }
 
+RECT CUIObject::Get_UIRect()
+{
+	return { LONG(m_fX - (m_vScale.x * 0.5f)), LONG(m_fY - (m_vScale.y * 0.5f)) , LONG(m_fX + (m_vScale.x * 0.5f)) , LONG(m_fY + (m_vScale.y * 0.5f)) };
+}
+
 
 HRESULT CUIObject::Ready_Components(void* pArg)
 {

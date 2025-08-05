@@ -284,25 +284,6 @@ _float2 CGameInstance::Get_MouseMove()
 	return m_pMouse_Manager->Get_MouseMove();
 }
 
-void    CGameInstance::Picking()
-{
-	return m_pMouse_Manager->Picking();
-}
-
-HRESULT CGameInstance::Ray_WorldToLocal(_float4x4* _InvWorldMatrix)
-{
-	return m_pMouse_Manager->Ray_WorldToLocal(_InvWorldMatrix);
-}
-
-_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
-{
-	return m_pMouse_Manager->MousePicking_InLocalSapce(_vPointA, _vPointB, _vPointC, pOut);
-}
-_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
-{
-	return m_pMouse_Manager->MousePicking_InWorldSapce(_vPointA, _vPointB, _vPointC, pOut);
-}
-
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
 	return m_pMouse_Manager->Get_MouseViewPortPos();
@@ -310,19 +291,6 @@ POINT	CGameInstance::Get_MouseViewPortPos()
 _bool	CGameInstance::Toggle_MouseCenter()
 {
 	return m_pMouse_Manager->Toggle_MouseCenter();
-}
-_bool   CGameInstance::Set_MouseCenter(_bool _isLock)
-{
-	return m_pMouse_Manager->Set_MouseCenter(_isLock);
-}
-
-void	CGameInstance::Set_MouseObject(class CGameObject* _pMouse)
-{
-	return m_pMouse_Manager->Set_MouseObject(_pMouse);
-}
-void    CGameInstance::Change_MouseVisible(_bool _bVisible)
-{
-	return m_pMouse_Manager->Change_MouseVisible(_bVisible);
 }
 
 void CGameInstance::Release_Engine()
