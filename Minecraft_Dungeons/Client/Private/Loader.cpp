@@ -3,6 +3,7 @@
 
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
+#include "InventoryPannel.h"
 
 //#include "Effect.h"
 //#include "Terrain.h"
@@ -91,6 +92,9 @@ HRESULT CLoader::Loading_For_Logo()
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 	if (FAILED(m_pGameInstance->Add_Prototype<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), CLogoPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CInventoryPannel>(ENUM_CLASS(LEVEL::LOGO), CInventoryPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), CLogoCanvas::Create(m_pDevice, m_pContext)))) {

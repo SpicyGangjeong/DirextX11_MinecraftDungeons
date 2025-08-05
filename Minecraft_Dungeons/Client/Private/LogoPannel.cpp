@@ -2,6 +2,7 @@
 #include "LogoPannel.h"
 
 #include "Button.h"
+#include "Canvas.h"
 
 CLogoPannel::CLogoPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -24,9 +25,11 @@ void CLogoPannel::Update(_float fTimeDelta)
 	}
 	GUI::DragFloat("POSX", &m_fX, 0.1f, -1280.f, +1280.f);
 	GUI::DragFloat("POSY", &m_fY, 0.1f, -1280.f, +1280.f);
+	GUI::Text("POSZ, %f", &m_fZPos);
 	RECT rect = Get_UIRect();
 	GUI::Text("LTRB, %d, %d, %d, %d", rect.left, rect.top, rect.right, rect.bottom);
 	m_pTransformCom->Describe_Entity();
+
 	Update_Transform(m_pTransformCom);
 }
 void CLogoPannel::Late_Update(_float fTimeDelta) 
@@ -121,12 +124,24 @@ HRESULT			CLogoPannel::Organize_UI()
 		UIDesc.m_func[i] = {};
 	}
 	//UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::HOVERED)] = [this]() { m_bVisible = true; };
-	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::CLICKED)] = [this]() { m_bVisible = true; };
+	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::CLICKED)] = [this]() {
+		m_bVisible = true;
+		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
+	};
+	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::DRAGGED)] = [this]() { 
+		_float2 fMove = m_pGameInstance->Get_MouseMove();
+		Add_UIPos(fMove.x, fMove.y);
+		for (auto& iter : m_UIList) {
+			iter->Add_UIPos(fMove.x, fMove.y);
+		}
+	};
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CButton>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
 		return E_FAIL;
 	}
 	return S_OK;
 }
+
+
 
 CLogoPannel* CLogoPannel::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {

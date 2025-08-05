@@ -31,6 +31,7 @@ public:
 	void Set_UIPos(_float _fX, _float _fY) { m_fX = _fX; m_fY = _fY; }
 	void Add_UIPos(_float _fX, _float _fY) { m_fX += _fX; m_fY += _fY; }
 	void Set_ZPos(_float fZPos) { m_fZPos = fZPos; }
+	_float Get_ZPos() { return m_fZPos; }
 
 	void Set_UISize(_float _fSizeX, _float _fSizeY) { m_vScale.x = _fSizeX; m_vScale.y = _fSizeY; }
 

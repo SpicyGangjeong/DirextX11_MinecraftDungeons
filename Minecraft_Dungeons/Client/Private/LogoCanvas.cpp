@@ -3,6 +3,7 @@
 
 #include "GameInstance.h"
 #include "LogoPannel.h"
+#include "InventoryPannel.h"
 
 CLogoCanvas::CLogoCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCanvas{ pDevice, pContext }
@@ -125,15 +126,29 @@ HRESULT CLogoCanvas::Initialize(void* pArg)
 
 HRESULT CLogoCanvas::Organize_UI()
 {
-	CUIObject::UIOBJECT_DESC UIDesc = {};
-	UIDesc.fSizeX = 600.f;
-	UIDesc.fSizeY = 200.f;
-	UIDesc.fX = _float(g_iWinSizeX >> 1);
-	UIDesc.fY = _float(g_iWinSizeY >> 1);
-	UIDesc.fSpeedPerSec = 5.f;
-	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
-		return E_FAIL;
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 600.f;
+		UIDesc.fSizeY = 200.f;
+		UIDesc.fX = _float(g_iWinSizeX >> 1);
+		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 200.f;
+		UIDesc.fSizeY = 400.f;
+		UIDesc.fX = _float(g_iWinSizeX >> 1);
+		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
 	}
 	return S_OK;
 }

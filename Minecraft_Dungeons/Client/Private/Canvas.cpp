@@ -44,15 +44,29 @@ HRESULT CCanvas::SortUI()
 	}
 	_uint iSize = (_uint)m_pUIProjectionList->size();
 	_float fZPos = 1.f;
+	GUI::Begin("Canvas_UnSorted");
+	for (auto& iter : *m_pUIProjectionList) {
+		GUI::Text(iter->GetType().c_str());
+		GUI::SameLine();
+		GUI::Text("\t%f", iter->Get_ZPos());
+	}
+	GUI::End();
 	for (list<CUIObject*>::iterator iter = m_pUIProjectionList->begin(); iter != m_pUIProjectionList->end(); iter++) {
 		(*iter)->Set_ZPos(fZPos / iSize);
 		fZPos++;
 	}
+	GUI::Begin("Canvas_Sorted");
+	for (auto& iter : *m_pUIProjectionList) {
+		GUI::Text(iter->GetType().c_str());
+		GUI::SameLine();
+		GUI::Text("\t%f", iter->Get_ZPos());
+	}
+	GUI::End();
 	Safe_Delete(m_pUIProjectionList);
 	return S_OK;
 }
 
-HRESULT CCanvas::Erase_Pannel(class CPannel* pPannel)
+HRESULT CCanvas::Remove_Pannel(class CPannel* pPannel)
 {
 	m_PannelList.remove(pPannel);
 	return S_OK;
@@ -77,7 +91,7 @@ HRESULT CCanvas::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	XMStoreFloat4x4(&m_ViewMatrix, XMMatrixIdentity());
-	XMStoreFloat4x4(&m_ProjMatrix, XMMatrixOrthographicLH(m_fViewPortSizeX, m_fViewPortSizeY, 0.f, 1.f));
+	XMStoreFloat4x4(&m_ProjMatrix, XMMatrixOrthographicLH(m_fViewPortSizeX, m_fViewPortSizeY, 0.f, 1.f + FLT_EPSILON));
 
 	return S_OK;
 }
@@ -88,6 +102,20 @@ HRESULT CCanvas::Register_List(CUIObject* pObject)
 	if (nullptr != pPannel) {
 		m_PannelList.push_front(pPannel);
 	}
+	return S_OK;
+}
+
+HRESULT CCanvas::ReorderPannel_Front(CPannel* pObject)
+{
+	m_PannelList.remove(pObject);
+	m_PannelList.push_front(pObject);
+	return S_OK;
+}
+
+HRESULT CCanvas::ReorderPannel_Back(CPannel* pObject)
+{
+	m_PannelList.remove(pObject);
+	m_PannelList.push_back(pObject);
 	return S_OK;
 }
 

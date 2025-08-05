@@ -29,7 +29,10 @@ public:
 	_float4x4* Get_ProjMatrix() { return &m_ProjMatrix; }
 	HRESULT Add_Pannel(class CPannel* pPannel);
 	HRESULT SortUI();
-	HRESULT Erase_Pannel(class CPannel* pPannel);
+	HRESULT Remove_Pannel(class CPannel* pPannel);
+	virtual HRESULT ReorderPannel_Front(class CPannel* pObject);
+	virtual HRESULT ReorderPannel_Back(class CPannel* pObject);
+	virtual _string GetType() const override { return "Canvas"; }
 protected:
 	_float4x4	m_ProjMatrix = { };
 	_float4x4	m_ViewMatrix = { };

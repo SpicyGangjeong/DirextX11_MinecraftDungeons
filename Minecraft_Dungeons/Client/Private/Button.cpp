@@ -15,6 +15,8 @@ CButton::CButton(const CButton& rhs)
 
 void CButton::Priority_Update(_float fTimeDelta)
 {
+	m_bCurrentPressed = false;
+	m_bCurrentClicked = false;
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)] = Hovered();
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::CLICKED)] = Clicked();
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::DRAGGED)] = Dragged();
@@ -26,6 +28,7 @@ void CButton::Priority_Update(_float fTimeDelta)
 			}
 		}
 	}
+	m_bBeforePressed = m_bCurrentPressed;
 }
 
 void CButton::Update(_float fTimeDelta)
@@ -59,6 +62,8 @@ bool CButton::Clicked()
 {
 	if (m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)]) {
 		if (m_pGameInstance->Key_Down(VK_LBUTTON)) {
+			m_bCurrentPressed = true;
+			m_bCurrentClicked = true;
 			return true;
 		}
 	}
@@ -67,7 +72,16 @@ bool CButton::Clicked()
 
 bool CButton::Dragged()
 {
+	if ((m_bCurrentClicked && m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)]) || m_bBeforePressed) {
+		if (m_pGameInstance->Key_Pressing(VK_LBUTTON)) {
+			m_bCurrentPressed = true;
+			_float2 fMove = m_pGameInstance->Get_MouseMove();
+			if (sqrtf(fMove.x * fMove.x + fMove.y * fMove.y) > FLT_EPSILON) {
+				return true;
+			}
+		}
 
+	}
 	return false;
 }
 

@@ -18,6 +18,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	void Add_UIToShow(list<CUIObject*>* pDestList);
+	virtual _string GetType() const override { return "Pannel"; }
 
 protected:
 	virtual HRESULT	Ready_Components(void* pArg) override;

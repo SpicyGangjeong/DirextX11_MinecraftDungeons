@@ -44,6 +44,9 @@ private:
 
 	function<void()>	m_func[ENUM_CLASS(BUTTONFUNC::END)] = {};
 	_bool				m_bCondition[ENUM_CLASS(BUTTONFUNC::END)] = {};
+	_bool				m_bCurrentPressed = { false };
+	_bool				m_bBeforePressed = { false };
+	_bool				m_bCurrentClicked = { false };
 	
 public:
 	static CButton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
