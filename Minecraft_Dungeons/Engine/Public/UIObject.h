@@ -10,13 +10,14 @@ public:
 	typedef struct tagUIObject : public CTransform::TRANSFORM_DESC
 	{
 		_float		fX{}, fY{}, fSizeX{}, fSizeY{};
-		_uint		iRenderOrderAsc{};
 	}UIOBJECT_DESC;
 protected:
 	CUIObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CUIObject(const CUIObject& rhs);
 	virtual ~CUIObject() = default;
 
+public:
+	_bool		m_bVisible = { false };
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
@@ -29,6 +30,7 @@ public:
 
 	void Set_UIPos(_float _fX, _float _fY) { m_fX = _fX; m_fY = _fY; }
 	void Add_UIPos(_float _fX, _float _fY) { m_fX += _fX; m_fY += _fY; }
+	void Set_ZPos(_float fZPos) { m_fZPos = fZPos; }
 
 	void Set_UISize(_float _fSizeX, _float _fSizeY) { m_vScale.x = _fSizeX; m_vScale.y = _fSizeY; }
 
@@ -36,16 +38,18 @@ public:
 
 
 protected:
+	virtual HRESULT	Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
+	virtual HRESULT	Organize_UI()PURE;
 
 
 protected:
 	_float3		m_vScale = { };
 	_float		m_fX{}, m_fY{};
 	_float		m_fViewPortSizeX{}, m_fViewPortSizeY{};
-	_uint       m_iRenderOrderAsc = { 0 };
+	_float      m_fZPos = { 1.1f };
 
 
 public:

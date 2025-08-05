@@ -73,7 +73,6 @@ HRESULT CLevel_Logo::Ready_Layer_UI(const _wstring& strLayerTag)
 	UIDesc.fSizeY = (_float)g_iWinSizeY;
 	UIDesc.fX = _float(g_iWinSizeX >> 1);
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
-	UIDesc.iRenderOrderAsc = 9;
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), strLayerTag, &UIDesc))) {

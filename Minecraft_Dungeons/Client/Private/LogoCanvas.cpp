@@ -20,13 +20,19 @@ void CLogoCanvas::Priority_Update(_float fTimeDelta)
 
 void CLogoCanvas::Update(_float fTimeDelta)
 {
+	GUI::Begin("Canvas_Logo");
+	GUI::Text("%f", m_fZPos);
+	GUI::Text("m_PannelList.size %d", m_PannelList.size());
+	GUI::End();
 	Update_Transform(m_pTransformCom);
 }
 
 void CLogoCanvas::Late_Update(_float fTimeDelta)
 {
-
-	m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	if (m_bVisible) {
+		SortUI();
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
 }
 
 HRESULT CLogoCanvas::Render()
@@ -110,7 +116,7 @@ HRESULT CLogoCanvas::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-
+	m_bVisible = true;
 
 	return S_OK;
 }
@@ -122,7 +128,6 @@ HRESULT CLogoCanvas::Organize_UI()
 	UIDesc.fSizeY = 100.f;
 	UIDesc.fX = _float(g_iWinSizeX >> 1);
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
-	UIDesc.iRenderOrderAsc = 1;
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CButton>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
@@ -138,7 +143,7 @@ CLogoCanvas* CLogoCanvas::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CLogoCanvas");
 		SAFE_RELEASE(pInstance);
 	}
 

@@ -25,11 +25,11 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	HRESULT			Bind_ShaderResources();
-	HRESULT			Ready_Components(void* pArg) override;
+	virtual HRESULT	Bind_ShaderResources() override;
+	virtual HRESULT	Ready_Components(void* pArg) override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	HRESULT			Organize_UI();
+	virtual HRESULT	Organize_UI() override;
 
 private:
 	CTexture*						m_pTextureCom = { nullptr };

@@ -24,6 +24,10 @@ HRESULT CUIObject::Render()
 {
 	return S_OK;
 }
+HRESULT CUIObject::Bind_ShaderResources()
+{
+	return S_OK;
+}
 HRESULT CUIObject::Initialize_Prototype()
 {
 	return S_OK;
@@ -39,7 +43,6 @@ HRESULT CUIObject::Initialize(void* pArg)
 	m_fX = pDesc->fX;
 	m_fY = pDesc->fY;
 	m_vScale = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
-	m_iRenderOrderAsc = pDesc->iRenderOrderAsc;
 
 	D3D11_VIEWPORT vp{};
 	_uint iDestViewPort = 1;

@@ -43,6 +43,12 @@
     <Filter Include="02.GameObjects\UI\Canvas\LogoCanvas">
       <UniqueIdentifier>{ae076e2c-fcd0-4df2-bad4-169a629bb074}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel">
+      <UniqueIdentifier>{3923299b-7c8e-4544-b48d-44498eead34c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\LogoPannel">
+      <UniqueIdentifier>{4f006ecc-0649-4bca-8812-c3d507c159ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -86,6 +92,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\Canvas.h">
       <Filter>02.GameObjects\UI\Canvas</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Pannel.h">
+      <Filter>02.GameObjects\UI\Pannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\LogoPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\LogoPannel</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -131,6 +143,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Canvas.cpp">
       <Filter>02.GameObjects\UI\Canvas</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Pannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LogoPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\LogoPannel</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

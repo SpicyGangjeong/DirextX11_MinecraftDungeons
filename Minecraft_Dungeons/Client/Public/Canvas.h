@@ -27,15 +27,20 @@ public:
 public:
 	_float4x4* Get_ViewMatrix() { return &m_ViewMatrix; }
 	_float4x4* Get_ProjMatrix() { return &m_ProjMatrix; }
-
+	HRESULT Add_Pannel(class CPannel* pPannel);
+	HRESULT SortUI();
+	HRESULT Erase_Pannel(class CPannel* pPannel);
 protected:
 	_float4x4	m_ProjMatrix = { };
 	_float4x4	m_ViewMatrix = { };
 
 protected:
-	HRESULT			Ready_Components(void* pArg) override;
+	virtual HRESULT	Ready_Components(void* pArg) override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+
+	list<class CPannel*>	m_PannelList = {};
+	list<CUIObject*>*	m_pUIProjectionList = {};
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

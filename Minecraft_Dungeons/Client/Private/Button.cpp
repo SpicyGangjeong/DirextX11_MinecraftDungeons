@@ -100,6 +100,11 @@ HRESULT CButton::Initialize(void* pArg)
 	return S_OK;
 }
 
+HRESULT CButton::Organize_UI()
+{
+	return S_OK;
+}
+
 
 CButton* CButton::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
