@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Base.h"
 
@@ -13,12 +13,12 @@ private:
 public:
 	HRESULT Initialize();
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
-	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void* pDesc);
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag);
+	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 	void Render();
 
 private:
-	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void** ppOut);
+	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
 
 private:
 	ID3D11Device*											m_pDevice = { nullptr };

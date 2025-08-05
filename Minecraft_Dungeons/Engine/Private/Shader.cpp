@@ -11,34 +11,79 @@ CShader::CShader(const CShader& rhs)
 {
 }
 
-HRESULT CShader::Initialize_Prototype(const _tchar* pShaderFilePath, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+HRESULT CShader::Bind_Matrix(const _char* pConstantName, const _float4x4* pMatrix)
 {
-	UINT HLSLFlags = D3DCOMPILE_ENABLE_STRICTNESS;
-	#ifdef _DEBUG
-		HLSLFlags |= D3DCOMPILE_DEBUG;
-	#endif
-	D3DX11CompileEffectFromFile(pShaderFilePath, nullptr, nullptr, HLSLFlags, 0, m_pDevice,  &m_pEffect, nullptr);
+	ID3DX11EffectVariable* pVariable = m_pEffect->GetVariableByName(pConstantName);
+	if (nullptr == pVariable)
+		return E_FAIL;
 
+	ID3DX11EffectMatrixVariable* pMatrixVariable = pVariable->AsMatrix();
+	if (nullptr == pMatrixVariable)
+		return E_FAIL;
 
+	return pMatrixVariable->SetMatrix(reinterpret_cast<const _float*>(pMatrix));
+}
 
-	m_pEffect->GetTechniqueByIndex(0);
+HRESULT CShader::Bind_SRV(const _char* pConstantName, ID3D11ShaderResourceView* pSRV)
+{
+	ID3DX11EffectVariable* pVariable = m_pEffect->GetVariableByName(pConstantName);
+	if (nullptr == pVariable)
+		return E_FAIL;
 
+	ID3DX11EffectShaderResourceVariable* pSRVariable = pVariable->AsShaderResource();
+	if (nullptr == pSRVariable)
+		return E_FAIL;
+
+	return pSRVariable->SetResource(pSRV);
+}
+
+HRESULT CShader::Begin(_uint iPassIndex)
+{
+	if (iPassIndex >= m_iPassNum)
+		return E_FAIL;
+
+	m_pContext->IASetInputLayout((*m_pLayouts)[iPassIndex]);
+
+	m_pEffect->GetTechniqueByIndex(0)->GetPassByIndex(iPassIndex)->Apply(0, m_pContext);
+
+	return S_OK;
+}
+
+HRESULT CShader::Initialize_Prototype()
+{
     return S_OK;
 }
 
 HRESULT CShader::Initialize(void* pArg)
 {
-    return S_OK;
+	if (nullptr == pArg) {
+		return E_FAIL;
+	}
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pPairInputs = static_cast<pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>*> (pArg);
+	m_pEffect = pPairInputs->first;
+	m_pLayouts = pPairInputs->second;
+	SAFE_ADDREF(m_pEffect);
+	for (ID3D11InputLayout* iter : *m_pLayouts) {
+		SAFE_ADDREF(iter);
+		m_iPassNum++;
+	}
+
+	D3D11_INPUT_ELEMENT_DESC Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+	};
+
+	return S_OK;
 }
 
-CShader* CShader::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _tchar* pShaderFilePath, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+CShader* CShader::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CShader* pInstance = new CShader(pDevice, pContext);
 
-	if (FAILED(pInstance->Initialize_Prototype(pShaderFilePath, pElements, iNumElements)))
+	if (FAILED(pInstance->Initialize_Prototype()))
 	{
 		MSG_BOX("Failed to Created : CShader");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -52,7 +97,7 @@ CComponent* CShader::Clone(void* pArg, CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CShader");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -61,8 +106,12 @@ CComponent* CShader::Clone(void* pArg, CGameObject* pOwner)
 void CShader::Free()
 {
 	__super::Free();
-
-	SAFE_RELEASE(m_pEffect);
+	if (m_bCloned) {
+		for (ID3D11InputLayout* iter : *m_pLayouts) {
+			SAFE_RELEASE(iter);
+		}
+		SAFE_RELEASE(m_pEffect);
+	}
 }
 
 void CShader::Describe_Entity()

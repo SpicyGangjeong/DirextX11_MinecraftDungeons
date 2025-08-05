@@ -1,10 +1,6 @@
 ﻿#pragma once
 #include "Transform.h"
 #include "Texture.h"
-#include "Canvas.h"
-#include "Panel.h"
-#include "Text.h"
-#include "Button.h"
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
 
@@ -44,8 +40,15 @@ public:
 		T* pObject = { nullptr };
 		pObject = CPrototype_Manager::Find_Prototype<T>(_iLevelNumber);
 
-		if (pObject == nullptr)
+
+		if (pObject == nullptr) {
+			_string out = "Failed to Cloned : No_Prototype : ";
+			out.append(typeid(T).name());
+			MessageBox(NULL, CMyTools::ToWstring(out).c_str(), L"System Message", MB_OK);
+
 			return nullptr;
+		}
+
 
 		return dynamic_cast<T*>(pObject->Clone(_pArg, pOwner));
 	}

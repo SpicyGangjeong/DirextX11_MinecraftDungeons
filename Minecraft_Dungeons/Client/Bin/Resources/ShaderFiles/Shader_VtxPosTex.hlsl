@@ -1,4 +1,16 @@
+
 matrix g_matWorld, g_matView, g_matProj;
+
+texture2D g_Texture;
+
+
+// D3D11_FILTER_MIN_MAG_MIP_POINT;
+// D3D11_FILTER;
+sampler DefaultSampler = sampler_state
+{
+    Filter = MIN_MAG_MIP_LINEAR;
+    
+};
 
 struct VS_IN
 {
@@ -21,7 +33,7 @@ VS_OUT VS_MAIN(VS_IN In)
     matWV = mul(g_matWorld, g_matView);
     matWVP = mul(matWV, g_matProj);
     
-    Out.vPosition = mul(vector(In.vPosition, 1.f), matWV);
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
     Out.vTexCoord = In.vTexCoord;
     
     return Out;
@@ -42,7 +54,8 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = 1.f;
+    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
+    
     
     return Out;
 }

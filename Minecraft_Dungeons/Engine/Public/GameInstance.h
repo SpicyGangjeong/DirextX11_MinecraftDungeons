@@ -78,14 +78,41 @@ public:
 
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #pragma endregion
 
 #pragma region ASSET_MANAGER
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
+	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 #pragma endregion
 
+#pragma region KEY_MANAGER
+	bool		Key_Pressing(int _iKey);
+	bool		Key_Up(int _iKey);
+	bool		Key_Down(int _iKey);
+#pragma endregion
+
+#pragma region MOUSE_MANAGER
+	_float2 Get_MouseMove();
+
+	void    Picking();
+
+	HRESULT Ray_WorldToLocal(_float4x4* _InvWorldMatrix);
+
+	_bool   MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
+	_bool   MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
+
+	POINT	Get_MouseViewPortPos();
+	_bool	Toggle_MouseCenter();
+	_bool   Set_MouseCenter(_bool _isLock);
+
+	void	Set_MouseObject(class CGameObject* _pMouse);
+	void    Change_MouseVisible(_bool _bVisible);
+#pragma endregion
 
 
 private:
@@ -97,6 +124,14 @@ private:
 	class CRenderer*				m_pRenderer = { nullptr };
 	class CSound_Manager*			m_pSound_Manager = { nullptr };
 	class CAsset_Manager*			m_pAsset_Manager = { nullptr };
+	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
+	class CKey_Manager*				m_pKey_Manager = { nullptr };
+
+
+	_float4x4*							m_pCamera_WorldMatrix = { nullptr };
+	_bool								m_bisUIVisible = { false };
+	_bool								m_bPause = { false };
+
 
 #ifdef _DEBUG
 private:

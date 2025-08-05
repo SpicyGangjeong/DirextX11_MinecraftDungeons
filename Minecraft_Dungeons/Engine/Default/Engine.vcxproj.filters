@@ -82,21 +82,6 @@
     <Filter Include="99.Define\IMGUI">
       <UniqueIdentifier>{6fc4b3c7-e617-4319-96d3-5ebb680c0768}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\20.UIComponent">
-      <UniqueIdentifier>{e58b636b-b3b2-46bb-b34d-c6aa6905b78f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\03.Component\20.UIComponent\00.Canvas">
-      <UniqueIdentifier>{ce2378bc-e7f2-4f6e-a373-d3228dc3722f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\03.Component\20.UIComponent\01.Panel">
-      <UniqueIdentifier>{2b7bd638-55b5-4084-b36f-603c7282afbc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\03.Component\20.UIComponent\02.Text">
-      <UniqueIdentifier>{af382178-f438-4f02-8917-18b2c5065e0f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\03.Component\20.UIComponent\03.Button">
-      <UniqueIdentifier>{42aad9a7-a76b-42e1-990e-c4aeb88caaf2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="03.Management\21.Key_Manager">
       <UniqueIdentifier>{df18eaf2-0d75-4d62-a6e5-fb36ec6c00ff}</UniqueIdentifier>
     </Filter>
@@ -120,6 +105,9 @@
     </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\Rect">
       <UniqueIdentifier>{a60e6225-6754-4223-8bae-82d27d51a011}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\UIObject">
+      <UniqueIdentifier>{07ef6948-2fec-4e0d-962c-ad3e335e060e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -182,9 +170,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\Transform.h">
       <Filter>02.Element\03.Component\00.Transform</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\UIComponent.h">
-      <Filter>02.Element\03.Component\20.UIComponent</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Sound_Manager.h">
       <Filter>03.Management\23.Sound_Manager</Filter>
@@ -330,17 +315,14 @@
     <ClInclude Include="..\Public\FX11\d3dxGlobal.h">
       <Filter>99.Define\FX11</Filter>
     </ClInclude>
-    <ClInclude Include="..\public\Button.h">
-      <Filter>02.Element\03.Component\20.UIComponent\03.Button</Filter>
+    <ClInclude Include="..\Public\Key_Manager.h">
+      <Filter>03.Management\21.Key_Manager</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Text.h">
-      <Filter>02.Element\03.Component\20.UIComponent\02.Text</Filter>
+    <ClInclude Include="..\Public\Mouse_Manager.h">
+      <Filter>03.Management\22.Mouse_Manager</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Panel.h">
-      <Filter>02.Element\03.Component\20.UIComponent\01.Panel</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Canvas.h">
-      <Filter>02.Element\03.Component\20.UIComponent\00.Canvas</Filter>
+    <ClInclude Include="..\Public\UIObject.h">
+      <Filter>02.Element\02.GameObject\UIObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -404,9 +386,6 @@
     <ClCompile Include="..\Private\imgui_tables.cpp">
       <Filter>99.Define\IMGUI</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\UIComponent.cpp">
-      <Filter>02.Element\03.Component\20.UIComponent</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\GameObject_Manager.cpp">
       <Filter>03.Management\00.GameObject_Manager</Filter>
     </ClCompile>
@@ -434,17 +413,14 @@
     <ClCompile Include="..\Private\Shader.cpp">
       <Filter>02.Element\03.Component\03.Shader</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Button.cpp">
-      <Filter>02.Element\03.Component\20.UIComponent\03.Button</Filter>
+    <ClCompile Include="..\Private\Key_Manager.cpp">
+      <Filter>03.Management\21.Key_Manager</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Text.cpp">
-      <Filter>02.Element\03.Component\20.UIComponent\02.Text</Filter>
+    <ClCompile Include="..\Private\Mouse_Manager.cpp">
+      <Filter>03.Management\22.Mouse_Manager</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Panel.cpp">
-      <Filter>02.Element\03.Component\20.UIComponent\01.Panel</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Canvas.cpp">
-      <Filter>02.Element\03.Component\20.UIComponent\00.Canvas</Filter>
+    <ClCompile Include="..\Private\UIObject.cpp">
+      <Filter>02.Element\02.GameObject\UIObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

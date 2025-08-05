@@ -1,7 +1,9 @@
 ﻿#include "pch.h"
 #include "Loader.h"
 
-#include "BackGround.h"
+#include "LogoCanvas.h"
+#include "LogoPannel.h"
+
 //#include "Effect.h"
 //#include "Terrain.h"
 //#include "Player.h"
@@ -36,12 +38,8 @@ HRESULT CLoader::Initialize(LEVEL eNextLevelID)
 {
 	m_eNextLevelID = eNextLevelID;
 
-	/* 세마포어, 뮤텍스, 크리티컬섹션 */
-
-	/* 임계영역(힙, 데이터, 코드)에 접근하기위한 키를 생성한다. */
 	InitializeCriticalSection(&m_CriticalSection);
 
-	/* 실제 로딩을 수행하기위한 스레드를 생성한다. */
 	m_hThread = (HANDLE)_beginthreadex(nullptr, 0, LoadingMain, this, 0, nullptr);
 	if (0 == m_hThread)
 		return E_FAIL;
@@ -52,7 +50,9 @@ HRESULT CLoader::Initialize(LEVEL eNextLevelID)
 HRESULT CLoader::Loading()
 {
 
-	CoInitializeEx(nullptr, 0);
+	if (FAILED(CoInitializeEx(nullptr, 0))) {
+		return E_FAIL;
+	}
 
 	EnterCriticalSection(&m_CriticalSection);
 
@@ -63,7 +63,7 @@ HRESULT CLoader::Loading()
 	case LEVEL::LOGO:
 		hr = Loading_For_Logo();
 		break;
-	case LEVEL::GAMEPLAY:
+	case LEVEL::VILLAGE:
 		hr = Loading_For_GamePlay();
 		break;
 	}
@@ -84,17 +84,16 @@ void CLoader::Output()
 HRESULT CLoader::Loading_For_Logo()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Default%d.png"), TEXT("BackGrounds"), 2))) {
-		return E_FAIL;
-	}
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CBackGround>(ENUM_CLASS(LEVEL::LOGO), CBackGround::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), CLogoPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

@@ -18,21 +18,28 @@ private:
 	CTransform(const CTransform& rhs);
 	virtual ~CTransform() = default;
 public:
+	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
+
 	_vector Get_State(STATE eState) const {
 		return XMLoadFloat4(reinterpret_cast<const _float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]));
 	}
 
 	_float3 Get_Scale() const;
-	void	Set_Scale(_float3 vScale);
+	void	Set_Scale(_float3& vScale);
 
 	void Set_State(STATE eState, _fvector vState) {
 		XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState);
 	}
+	_float4x4* Get_WorldMatrixInvPtr() {
+		XMStoreFloat4x4(&m_WorldMatrixInv, XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix)));
+		return &m_WorldMatrixInv;
+	}
 
-
-private:
-	virtual HRESULT Initialize_Prototype() override;
-	virtual HRESULT Initialize(void* pArg) override;
+	_float3* Get_ViewSpacePos() {
+		_vector vPos = Get_State(STATE::POSITION);
+		//m_pContext->GetTran
+		return nullptr;
+	}
 
 public:
 	void Go_Straight(_float fTimeDelta);
@@ -49,7 +56,14 @@ public:
 private:
 	_float				m_fSpeedPerSec = {};
 	_float				m_fRotationPerSec = {};
-	_float4x4			m_WorldMatrix{};
+	_float4x4			m_WorldMatrix = {};
+	_float4x4			m_WorldMatrixInv = {};
+
+
+private:
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+
 
 public:
 	static CTransform* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

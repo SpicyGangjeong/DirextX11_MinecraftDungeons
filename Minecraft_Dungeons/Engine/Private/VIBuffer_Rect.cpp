@@ -18,9 +18,9 @@ HRESULT CVIBuffer_Rect::Initialize_Prototype()
 	m_iVertexStride = sizeof(VTXPOSTEX);
 
 	m_iNumIndices = 6;
-	m_iIndexStride = 2;
+	m_iIndexStride = 4;
 
-	m_eIndexFormat = DXGI_FORMAT_R16_UINT;
+	m_eIndexFormat = DXGI_FORMAT_R32_UINT;
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 #pragma region VTX_BUFFER

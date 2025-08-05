@@ -65,6 +65,83 @@ vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(const _wstring&
     return (*iter).second;
 }
 
+HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+{
+
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Effects(wstrEffectKey);
+    if (nullptr != pShaderInfo) {
+        return E_FAIL;
+    }
+    ID3DX11Effect* pEffect = { nullptr };
+    UINT HLSLFlags = 0;
+
+#ifdef _DEBUG
+    HLSLFlags = D3DCOMPILE_DEBUG | D3DCOMPILE_SKIP_OPTIMIZATION;
+#else
+    HLSLFlags = D3DCOMPILE_OPTIMIZATION_LEVEL1;
+#endif
+
+    ID3DBlob* pErrorBlob = { nullptr };
+    if (FAILED(D3DX11CompileEffectFromFile(pShaderFilePath, 
+        nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, HLSLFlags,
+        0, m_pDevice, &pEffect, &pErrorBlob))) {
+
+        if (pErrorBlob) {
+            OutputDebugStringA((char*)pErrorBlob->GetBufferPointer());
+            pErrorBlob->Release();
+        }
+
+        return E_FAIL;
+    }
+
+    ID3DX11EffectTechnique* pTechnique = pEffect->GetTechniqueByIndex(0);
+    if (nullptr == pTechnique) {
+        return E_FAIL;
+    }
+
+    D3DX11_TECHNIQUE_DESC TechniqueDesc = {};
+    if (FAILED(pTechnique->GetDesc(&TechniqueDesc))) {
+        return E_FAIL;
+    }
+
+    _uint iNumPasses = TechniqueDesc.Passes;
+    vector<ID3D11InputLayout*>* pLayouts = new vector<ID3D11InputLayout*>();
+    for (_uint i = 0; i < iNumPasses; ++i) {
+        ID3D11InputLayout* pInputLayout = { nullptr };
+        ID3DX11EffectPass* pPass = pTechnique->GetPassByIndex(i);
+        if (nullptr == pPass) {
+            return E_FAIL;
+        }
+        D3DX11_PASS_DESC PassDesc = {};
+        if (FAILED(pPass->GetDesc(&PassDesc))) {
+            return E_FAIL;
+        }
+        if (FAILED(m_pDevice->CreateInputLayout(
+            pElements, iNumElements,
+            PassDesc.pIAInputSignature, PassDesc.IAInputSignatureSize,
+            &pInputLayout
+        ))) {
+            return E_FAIL;
+        }
+        pLayouts->push_back(pInputLayout);
+    }
+
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> Result = { pEffect, pLayouts };
+    m_mapEffects.emplace(wstrEffectKey, Result);
+
+    return S_OK;
+}
+
+
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Effects(const _wstring& wstrEffectKey)
+{
+    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.find(wstrEffectKey);
+    if (iter == m_mapEffects.end()) {
+        return nullptr;
+    }
+    return &(*iter).second;
+}
+
 HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
 {
     //// 사운드 생성, 파일 불러오기
@@ -88,7 +165,7 @@ CAsset_Manager* CAsset_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 {
     CAsset_Manager* pInstance = new CAsset_Manager(pDevice, pContext);
     if (FAILED(pInstance->Initialize())) {
-        Safe_Release(pInstance);
+        SAFE_RELEASE(pInstance);
     }
     return pInstance;
 }
@@ -97,19 +174,41 @@ void CAsset_Manager::Free()
 {
 	__super::Free();
 
-    unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.begin();
-    for (; iter != m_mapSRVs.end();) {
-        vector<ID3D11ShaderResourceView*>* pTextures = (*iter).second;
-        vector<ID3D11ShaderResourceView*>::iterator vecIter = pTextures->begin();
-        for (; vecIter != pTextures->end();) {
-            Safe_Release((*vecIter));
-            vecIter = pTextures->erase(vecIter);
+    { // Release SRV
+        unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.begin();
+        for (; iter != m_mapSRVs.end();) {
+            vector<ID3D11ShaderResourceView*>* pTextures = (*iter).second;
+            vector<ID3D11ShaderResourceView*>::iterator vecIter = pTextures->begin();
+            for (; vecIter != pTextures->end();) {
+                SAFE_RELEASE((*vecIter));
+                vecIter = pTextures->erase(vecIter);
+            }
+            pTextures->clear();
+            Safe_Delete(pTextures);
+            iter = m_mapSRVs.erase(iter);
         }
-        pTextures->clear();
-        Safe_Delete(pTextures);
-        iter = m_mapSRVs.erase(iter);
+        m_mapSRVs.clear();
     }
-    m_mapSRVs.clear();
+    { // Release ShaderInfo
+        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.begin();
+        for (; iter != m_mapEffects.end();) {
+            pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> pairShaderInfo = (*iter).second;
+            vector<ID3D11InputLayout*>::iterator vecIter = pairShaderInfo.second->begin();
+            for (; vecIter != pairShaderInfo.second->end();) {
+                SAFE_RELEASE((*vecIter));
+                vecIter = pairShaderInfo.second->erase(vecIter);
+            }
+            pairShaderInfo.second->clear();
+            SAFE_RELEASE(pairShaderInfo.first);
+            if (pairShaderInfo.second->size() > 0) {
+                assert(false);
+            }
+            Safe_Delete(pairShaderInfo.second);
+            iter = m_mapEffects.erase(iter);
+        }
+        m_mapEffects.clear();
+    }
+
 
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

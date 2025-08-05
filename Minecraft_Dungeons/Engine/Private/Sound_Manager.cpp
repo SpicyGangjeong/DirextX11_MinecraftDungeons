@@ -211,7 +211,7 @@ CSound_Manager* CSound_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
     if (FAILED(pInstance->Initialize()))
     {
         MSG_BOX("Failed to Created : CSound_Manager");
-        Safe_Release(pInstance);
+        SAFE_RELEASE(pInstance);
     }
 
     return pInstance;

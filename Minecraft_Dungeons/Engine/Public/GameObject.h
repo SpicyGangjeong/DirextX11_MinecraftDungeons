@@ -70,7 +70,8 @@ protected:
 
 	map<size_t, class CComponent*>		m_Components;
 protected:
-	virtual HRESULT Ready_Components(void* pArg);
+	virtual HRESULT		Bind_ShaderResources()PURE;
+	virtual HRESULT		Ready_Components(void* pArg);
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner = nullptr)PURE;
 	virtual void Free() override;

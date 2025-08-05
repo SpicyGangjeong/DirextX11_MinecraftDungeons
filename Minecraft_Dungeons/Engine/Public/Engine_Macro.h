@@ -4,6 +4,15 @@
 #define			GUI	ImGui
 #endif // !GUI
 
+#ifndef VK_MAX
+#define VK_MAX 0XFF
+#endif // !VK_MAX
+
+
+#ifndef PURE
+#define PURE = 0
+#endif
+
 #define			CUBE_RIGHT			0
 #define			CUBE_LEFT			1
 #define			CUBE_TOP			2

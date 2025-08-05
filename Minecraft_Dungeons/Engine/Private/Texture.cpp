@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Texture.h"
+#include "Shader.h"
 
 CTexture::CTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent(pDevice, pContext)
@@ -12,9 +13,10 @@ CTexture::CTexture(const CTexture& rhs)
 {
 }
 
-HRESULT CTexture::Set_Texture(_uint iTextureIndex)
+
+HRESULT CTexture::Bind_ShaderResource(CShader* pShader, const _char* pConstantName, _uint iTextureIndex)
 {
-	return E_NOTIMPL;
+	return pShader->Bind_SRV(pConstantName, (*m_pSRVs)[iTextureIndex]);
 }
 
 HRESULT CTexture::Initialize_Prototype()
@@ -30,7 +32,7 @@ HRESULT CTexture::Initialize(void* pArg)
 	}
 
 	for (auto& iter : *m_pSRVs) {
-	    Safe_AddRef(iter);
+	    SAFE_ADDREF(iter);
 	}
 	return S_OK;
 }
@@ -42,7 +44,7 @@ CTexture* CTexture::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
 		MSG_BOX("Failed to Created : CTexture");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -56,7 +58,7 @@ CComponent* CTexture::Clone(void* pArg, CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CTexture");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -67,9 +69,9 @@ void CTexture::Free()
 	__super::Free();
 	if (m_bCloned) {
 		for (auto& pSRV : *m_pSRVs) {
-			Safe_Release(pSRV);
+			SAFE_RELEASE(pSRV);
 		}
-		//m_pSRVs->clear();
+		//m_pSRVs->clear(); 이거 부르면 원본의 배열정보가 클리어돼서 하면 안댐
 	}
 
 }
