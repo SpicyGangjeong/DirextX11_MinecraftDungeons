@@ -101,14 +101,17 @@ HRESULT CMainApp::Ready_Prototypes()
 		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.png"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
-
-	D3D11_INPUT_ELEMENT_DESC		Elements[] = {
-		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0}
-	};
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/grass_block_top.png"), TEXT("Terrain"), 1))) {
+		return E_FAIL;
+	}
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
-		TEXT("FX_POSTEX"), Elements, 2))) {
+		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
+		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
 		return E_FAIL;
 	}
 

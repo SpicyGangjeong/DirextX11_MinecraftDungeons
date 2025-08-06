@@ -109,6 +109,15 @@
     <Filter Include="02.Element\02.GameObject\UIObject">
       <UniqueIdentifier>{07ef6948-2fec-4e0d-962c-ad3e335e060e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Utility\03.PipeLine">
+      <UniqueIdentifier>{2936100f-75a8-4d7b-8873-2bfbd9a5a201}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Camera">
+      <UniqueIdentifier>{e529d5e7-e39c-42dd-a5d7-5dcf5cedb8bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Terrain">
+      <UniqueIdentifier>{535e7399-1e18-4cf7-b9da-8294e195a0f5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -324,6 +333,15 @@
     <ClInclude Include="..\Public\UIObject.h">
       <Filter>02.Element\02.GameObject\UIObject</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\PipeLine.h">
+      <Filter>01.Utility\03.PipeLine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Terrain.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Camera.h">
+      <Filter>02.Element\02.GameObject\Camera</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -421,6 +439,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\UIObject.cpp">
       <Filter>02.Element\02.GameObject\UIObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\PipeLine.cpp">
+      <Filter>01.Utility\03.PipeLine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Terrain.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Camera.cpp">
+      <Filter>02.Element\02.GameObject\Camera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

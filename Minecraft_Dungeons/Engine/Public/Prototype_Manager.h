@@ -3,6 +3,7 @@
 #include "Texture.h"
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
+#include "VIBuffer_Terrain.h"
 
 NS_BEGIN(Engine)
 

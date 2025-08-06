@@ -40,9 +40,6 @@
     <Filter Include="02.GameObjects\UI\Canvas\GamePlayCanvas">
       <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\03.GamePlay">
-      <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Levels\02.Village">
       <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
     </Filter>
@@ -70,6 +67,15 @@
     <Filter Include="02.GameObjects\UI\Text">
       <UniqueIdentifier>{cde38e60-65f8-4144-a634-55613664e38a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Terrain">
+      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field">
+      <UniqueIdentifier>{78c34696-ad41-413b-8992-365598105613}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\02.Village\03.GamePlay">
+      <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -95,9 +101,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\LogoCanvas.h">
       <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Level_GamePlay.h">
-      <Filter>01.Levels\03.GamePlay</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_Loading.h">
       <Filter>01.Levels\00.Loading</Filter>
@@ -138,6 +141,12 @@
     <ClInclude Include="..\Public\Text.h">
       <Filter>02.GameObjects\UI\Text</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_GamePlay.h">
+      <Filter>01.Levels\02.Village\03.GamePlay</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -164,9 +173,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\LogoCanvas.cpp">
       <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Level_GamePlay.cpp">
-      <Filter>01.Levels\03.GamePlay</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_Loading.cpp">
       <Filter>01.Levels\00.Loading</Filter>
@@ -207,9 +213,18 @@
     <ClCompile Include="..\Private\Text.cpp">
       <Filter>02.GameObjects\UI\Text</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_GamePlay.cpp">
+      <Filter>01.Levels\02.Village\03.GamePlay</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
+      <Filter>97.ShaderFiles</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
       <Filter>97.ShaderFiles</Filter>
     </FxCompile>
   </ItemGroup>
