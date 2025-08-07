@@ -19,8 +19,6 @@ protected:
 	virtual ~CCamera() = default;
 
 public:
-	virtual HRESULT Initialize_Prototype() override;
-	virtual HRESULT Initialize(void* pArg) override;
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -32,9 +30,10 @@ protected:
 	_float		m_fAspect = {};
 	_float		m_fNear = {};
 	_float		m_fFar = {};
-	_float4x4	m_matProj = {};
-	_bool		m_bMouseMove = { false };
-	_float		m_fSensor = { 0.04f };
+protected:
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Bind_Matrices();
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

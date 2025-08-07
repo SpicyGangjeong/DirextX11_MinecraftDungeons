@@ -171,7 +171,7 @@
     <ClInclude Include="..\Public\LogoPannel.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Pannel.h" />
-    <ClInclude Include="..\Public\PerspectiveCamera.h" />
+    <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Text.h" />
     <ClInclude Include="Client.h" />
@@ -202,7 +202,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\Private\PerspectiveCamera.cpp" />
+    <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Text.cpp" />
     <ClCompile Include="Client.cpp" />

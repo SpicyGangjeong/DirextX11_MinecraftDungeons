@@ -11,6 +11,7 @@
 #include "Asset_Manager.h"
 #include "Key_Manager.h"
 #include "Mouse_Manager.h"
+#include "PipeLine.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -64,6 +65,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pKey_Manager) {
 		return E_FAIL;
 	}
+	m_pPipeLine = CPipeLine::Create();
+	if (nullptr == m_pPipeLine) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -71,8 +76,11 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 void CGameInstance::Update_Engine(_float fTimeDelta)
 {
 	m_pKey_Manager->Update();
+	m_pMouse_Manager->Update();
 
 	m_pObject_Manager->Priority_Update(fTimeDelta);
+	
+	m_pPipeLine->Update();
 
 	m_pObject_Manager->Update(fTimeDelta);
 
@@ -81,9 +89,6 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pObject_Manager->Clear_DeadObj();
 
 	m_pLevel_Manager->Update(fTimeDelta);
-
-	m_pMouse_Manager->Update();
-
 }
 
 HRESULT CGameInstance::Draw()
@@ -318,10 +323,28 @@ _bool	CGameInstance::Toggle_MouseCenter()
 	return m_pMouse_Manager->Toggle_MouseCenter();
 }
 
+void CGameInstance::Set_Transform(D3DTS eState, _fmatrix TransformStateMatrix)
+{
+	return m_pPipeLine->Set_Transform(eState, TransformStateMatrix);
+}
+const _float4x4* CGameInstance::Get_Transform_Float4x4(D3DTS eState)
+{
+	return m_pPipeLine->Get_Transform_Float4x4(eState);
+}
+_matrix CGameInstance::Get_Transform_Matrix(D3DTS eState)
+{
+	return m_pPipeLine->Get_Transform_Matrix(eState);
+}
+const _float4* CGameInstance::Get_CamPosition()
+{
+	return m_pPipeLine->Get_CamPosition();
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);
 	SAFE_RELEASE(m_pMouse_Manager);
 	SAFE_RELEASE(m_pSound_Manager);

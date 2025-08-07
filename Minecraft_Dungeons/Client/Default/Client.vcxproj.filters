@@ -76,9 +76,6 @@
     <Filter Include="01.Levels\02.Village\03.GamePlay">
       <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\PerspectiveCamera">
-      <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\04.HotBarPannel">
       <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
     </Filter>
@@ -87,6 +84,9 @@
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\06.ArrowSlotPannel">
       <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DebugCamera">
+      <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -159,8 +159,8 @@
     <ClInclude Include="..\Public\Level_GamePlay.h">
       <Filter>01.Levels\02.Village\03.GamePlay</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\PerspectiveCamera.h">
-      <Filter>02.GameObjects\PerspectiveCamera</Filter>
+    <ClInclude Include="..\Public\DebugCamera.h">
+      <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HotBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>
@@ -243,8 +243,8 @@
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
       <Filter>01.Levels\02.Village\03.GamePlay</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\PerspectiveCamera.cpp">
-      <Filter>02.GameObjects\PerspectiveCamera</Filter>
+    <ClCompile Include="..\Private\DebugCamera.cpp">
+      <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HotBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>

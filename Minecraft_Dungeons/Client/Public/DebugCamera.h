@@ -3,18 +3,19 @@
 #include "Client_Define.h"
 #include "Camera.h"
 
-NS_BEGIN(Engine)
-class CShader;
-NS_END
-
 NS_BEGIN(Client)
 
-class CPerspectiveCamera final : public CCamera
+class CDebugCamera final : public CCamera
 {
+public:
+	typedef struct tagCamera_Debug : public CCamera::CAMERA_DESC
+	{
+		_float		fMouseSensor;
+	}CAMERA_DEBUG_DESC;
 private:
-	CPerspectiveCamera(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CPerspectiveCamera(const CPerspectiveCamera& rhs);
-	virtual ~CPerspectiveCamera() = default;
+	CDebugCamera(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CDebugCamera(const CDebugCamera& rhs);
+	virtual ~CDebugCamera() = default;
 
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
@@ -23,19 +24,20 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	CShader* m_pShaderCom = { nullptr };
+	_float m_fMouseSensor = {};
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
-	virtual HRESULT Bind_ShaderResources() override;
+	HRESULT Bind_ShaderResources() override;
 
 public:
-	static CPerspectiveCamera* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CDebugCamera* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
+
 };
 
 NS_END

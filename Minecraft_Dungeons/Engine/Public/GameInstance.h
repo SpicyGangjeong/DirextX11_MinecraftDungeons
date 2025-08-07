@@ -108,6 +108,12 @@ public:
 	_bool	Toggle_MouseCenter();
 #pragma endregion
 
+#pragma region PIPELINE
+	void Set_Transform(D3DTS eState, _fmatrix TransformStateMatrix);
+	const _float4x4* Get_Transform_Float4x4(D3DTS eState);
+	_matrix Get_Transform_Matrix(D3DTS eState);
+	const _float4* Get_CamPosition();
+#pragma endregion
 
 private:
 	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
@@ -120,12 +126,7 @@ private:
 	class CAsset_Manager*			m_pAsset_Manager = { nullptr };
 	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
 	class CKey_Manager*				m_pKey_Manager = { nullptr };
-
-
-	_float4x4*							m_pCamera_WorldMatrix = { nullptr };
-	_bool								m_bisUIVisible = { false };
-	_bool								m_bPause = { false };
-
+	class CPipeLine*				m_pPipeLine = { nullptr };
 
 #ifdef _DEBUG
 private:

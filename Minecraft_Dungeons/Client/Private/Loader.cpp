@@ -5,7 +5,7 @@
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
 #include "Terrain.h"
-#include "PerspectiveCamera.h"
+#include "DebugCamera.h"
 
 //#include "Effect.h"
 //#include "Terrain.h"
@@ -123,7 +123,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(ENUM_CLASS(LEVEL::VILLAGE), CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CPerspectiveCamera>(ENUM_CLASS(LEVEL::VILLAGE), CPerspectiveCamera::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::VILLAGE), CDebugCamera::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

@@ -11,7 +11,7 @@ private:
 public:
 	void	Update();
 	void    Render();
-	_float2 Get_MouseMove() { return m_vMove; }
+	//_float2 Get_MouseMove() { return m_vMove; }
 	POINT	Get_MouseViewPortPos();
 	POINT	Get_MouseScreenPos();
 
