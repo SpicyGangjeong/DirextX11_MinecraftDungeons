@@ -34,7 +34,13 @@ void CPannel::Add_UIToShow(list<CUIObject*>* pDestList)
         pDestList->push_front(this);
         for (list<CUIObject*>::iterator iter = m_UIList.begin(); iter != m_UIList.end(); iter++) {
             if ((*iter)->m_bVisible) {
-                pDestList->push_front(*iter);
+                CPannel* pPannel = dynamic_cast<CPannel*>(*iter);
+                if (nullptr != pPannel) {
+                    pPannel->Add_UIToShow(pDestList);
+                }
+                else {
+                    pDestList->push_front(*iter);
+                }
             }
         }
     }

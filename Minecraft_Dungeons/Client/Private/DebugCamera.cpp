@@ -47,6 +47,9 @@ void CDebugCamera::Update(_float fTimeDelta)
 
 #pragma endregion
 
+	if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
+		m_pGameInstance->Toggle_MouseCenter();
+	}
 	__super::Bind_Matrices();
 }
 

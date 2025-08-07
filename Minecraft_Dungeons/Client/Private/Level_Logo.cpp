@@ -35,14 +35,6 @@ void CLevel_Logo::Update(_float fTimeDelta)
 HRESULT CLevel_Logo::Render()
 {
 	SetWindowText(g_hWnd, TEXT("로고레벨입니다"));
-	GUI::Begin("Helllo_GUI");
-	GUI::Text("FPS: %f", GUI::GetIO().Framerate);
-	static int iFlag = 0;
-	if (GUI::Button("Flags")) {
-		iFlag++;
-	}
-	GUI::Text("FlagCNT: %d", iFlag);
-	GUI::End();
 	return S_OK;
 }
 

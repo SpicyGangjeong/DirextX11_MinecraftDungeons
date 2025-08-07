@@ -119,8 +119,8 @@ HRESULT CLoadingCanvas::Initialize(void* pArg)
 HRESULT CLoadingCanvas::Organize_UI()
 {
 	CUIObject::UIOBJECT_DESC UIDesc = {};
-	UIDesc.fSizeX = 64.f;
-	UIDesc.fSizeY = 64.f;
+	UIDesc.fSizeX = 120.f;
+	UIDesc.fSizeY = 120.f;
 	UIDesc.fX = _float(g_iWinSizeX  * 0.1f); // 1280
 	UIDesc.fY = _float(g_iWinSizeY * 0.8f); // 720
 	UIDesc.fSpeedPerSec = 5.f;

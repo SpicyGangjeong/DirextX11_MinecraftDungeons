@@ -135,10 +135,10 @@ HRESULT			CHotBarPannel::Organize_UI()
 
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 343.f;
-		UIDesc.fSizeY = 160.f;
-		UIDesc.fX = _float(g_iWinSizeX >> 1);
-		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fSizeX = 155.f;
+		UIDesc.fSizeY = 147.f;
+		UIDesc.fX = m_fX;
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
@@ -148,10 +148,10 @@ HRESULT			CHotBarPannel::Organize_UI()
 
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 171.f;
-		UIDesc.fSizeY = 99.f;
-		UIDesc.fX = _float(g_iWinSizeX >> 1);
-		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fSizeX = 81.f;
+		UIDesc.fSizeY = 98.f;
+		UIDesc.fX = m_fX + (m_vScale.x * 0.5f) - 150.f;
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {

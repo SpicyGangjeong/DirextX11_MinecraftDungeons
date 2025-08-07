@@ -50,8 +50,12 @@ HRESULT			CLoadingPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 4))) {
+
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", m_iLoadingNum++))) {
 		return E_FAIL;
+	}
+	if (m_iLoadingNum >= m_iLoadingMax) {
+		m_iLoadingNum = 0;
 	}
 	return S_OK;
 }
@@ -66,7 +70,7 @@ HRESULT			CLoadingPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
+		m_pGameInstance->Find_Textures(TEXT("loader"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),

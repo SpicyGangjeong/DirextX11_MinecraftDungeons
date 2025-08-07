@@ -88,6 +88,9 @@
     <Filter Include="02.GameObjects\DebugCamera">
       <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\05.HPBarPannel\HPBar">
+      <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -171,6 +174,7 @@
     <ClInclude Include="..\Public\ArrowSlotPannel.h">
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\HPProgressBar.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -255,6 +259,7 @@
     <ClCompile Include="..\Private\ArrowSlotPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\HPProgressBar.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">

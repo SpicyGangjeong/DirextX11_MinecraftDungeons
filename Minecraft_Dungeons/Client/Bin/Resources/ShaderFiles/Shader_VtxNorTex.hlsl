@@ -57,6 +57,7 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
     
+    clip(Out.vColor.a - 0.01f);
     
     return Out;
 }

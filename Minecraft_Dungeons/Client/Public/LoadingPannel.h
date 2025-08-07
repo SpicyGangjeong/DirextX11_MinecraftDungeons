@@ -35,6 +35,8 @@ private:
 	virtual HRESULT			Initialize_Prototype() override;
 	virtual HRESULT			Initialize(void* pArg) override;
 	virtual HRESULT			Organize_UI() override;
+	_uint					m_iLoadingNum = 0;
+	_uint					m_iLoadingMax = 59;
 
 public:
 	static CLoadingPannel* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

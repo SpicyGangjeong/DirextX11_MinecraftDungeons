@@ -23,12 +23,6 @@ void CLogoPannel::Update(_float fTimeDelta)
 	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_bVisible = false;
 	}
-	GUI::DragFloat("POSX", &m_fX, 0.1f, -1280.f, +1280.f);
-	GUI::DragFloat("POSY", &m_fY, 0.1f, -1280.f, +1280.f);
-	GUI::Text("POSZ, %f", &m_fZPos);
-	RECT rect = Get_UIRect();
-	GUI::Text("LTRB, %d, %d, %d, %d", rect.left, rect.top, rect.right, rect.bottom);
-	m_pTransformCom->Describe_Entity();
 
 	Update_Transform(m_pTransformCom);
 }
