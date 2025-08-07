@@ -4,7 +4,6 @@
 #include "GameInstance.h"
 
 #include "Level_Loading.h"
-#include "Button.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
 #include "HotBarPannel.h"
@@ -136,10 +135,6 @@ HRESULT CMainApp::Ready_Prototypes()
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
 		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(m_pGameInstance->Add_Prototype<CButton>(ENUM_CLASS(LEVEL::STATIC), CButton::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), CLoadingPannel::Create(m_pDevice, m_pContext)))) {

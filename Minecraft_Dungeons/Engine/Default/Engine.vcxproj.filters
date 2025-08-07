@@ -118,6 +118,18 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Terrain">
       <UniqueIdentifier>{535e7399-1e18-4cf7-b9da-8294e195a0f5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\04.UIComponents">
+      <UniqueIdentifier>{fc218235-c2a6-49e7-b72a-97e462deefc2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\04.UIComponents\Button">
+      <UniqueIdentifier>{84e6bbd7-8860-49fb-a37b-3ee4350c9628}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\04.UIComponents\ProgressBar">
+      <UniqueIdentifier>{d0a6eb1d-7573-4507-8b19-48de1cda2e02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\04.UIComponents\Text">
+      <UniqueIdentifier>{2046ba93-f120-4bd1-a7a6-252cf3163b88}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -342,6 +354,9 @@
     <ClInclude Include="..\Public\Camera.h">
       <Filter>02.Element\02.GameObject\Camera</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\UIButton.h">
+      <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -448,6 +463,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Camera.cpp">
       <Filter>02.Element\02.GameObject\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\UIButton.cpp">
+      <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -22,9 +22,6 @@
     <Filter Include="02.GameObjects\UI">
       <UniqueIdentifier>{fe974493-300c-4cd6-8121-b97a871eb387}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Button">
-      <UniqueIdentifier>{f2a955b6-91f9-4b45-8988-d347d04e7249}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Canvas">
       <UniqueIdentifier>{1277182b-7daa-4539-b798-8347bc50f1b4}</UniqueIdentifier>
     </Filter>
@@ -61,12 +58,6 @@
     <Filter Include="02.GameObjects\UI\Pannel\02.InventoryPannel">
       <UniqueIdentifier>{848f1e50-5302-4daf-88b2-579815cda3b9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\03.GearSlotPannel">
-      <UniqueIdentifier>{bdfd8a37-f15d-4d98-8239-505daa2202fa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Text">
-      <UniqueIdentifier>{cde38e60-65f8-4144-a634-55613664e38a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Terrain">
       <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
     </Filter>
@@ -75,9 +66,6 @@
     </Filter>
     <Filter Include="01.Levels\02.Village\03.GamePlay">
       <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\04.HotBarPannel">
-      <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\05.HPBarPannel">
       <UniqueIdentifier>{5d838780-421f-4587-b025-597e9624f776}</UniqueIdentifier>
@@ -88,7 +76,10 @@
     <Filter Include="02.GameObjects\DebugCamera">
       <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\05.HPBarPannel\HPBar">
+    <Filter Include="02.GameObjects\UI\Pannel\03.HotBarPannel">
+      <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\HPProgressBar">
       <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -126,9 +117,6 @@
     <ClInclude Include="..\Public\Level_Logo.h">
       <Filter>01.Levels\01.Logo</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Button.h">
-      <Filter>02.GameObjects\UI\Button</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Canvas.h">
       <Filter>02.GameObjects\UI\Canvas</Filter>
     </ClInclude>
@@ -150,12 +138,6 @@
     <ClInclude Include="..\Public\InventoryPannel.h">
       <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\GearSlotPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\03.GearSlotPannel</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Text.h">
-      <Filter>02.GameObjects\UI\Text</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Terrain</Filter>
     </ClInclude>
@@ -166,7 +148,7 @@
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HotBarPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\03.HotBarPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HpBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\05.HPBarPannel</Filter>
@@ -174,7 +156,9 @@
     <ClInclude Include="..\Public\ArrowSlotPannel.h">
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\HPProgressBar.h" />
+    <ClInclude Include="..\Public\HPProgressBar.h">
+      <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -211,9 +195,6 @@
     <ClCompile Include="..\Private\Level_Logo.cpp">
       <Filter>01.Levels\01.Logo</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Button.cpp">
-      <Filter>02.GameObjects\UI\Button</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Canvas.cpp">
       <Filter>02.GameObjects\UI\Canvas</Filter>
     </ClCompile>
@@ -235,12 +216,6 @@
     <ClCompile Include="..\Private\InventoryPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\GearSlotPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\03.GearSlotPannel</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Text.cpp">
-      <Filter>02.GameObjects\UI\Text</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Terrain</Filter>
     </ClCompile>
@@ -251,7 +226,7 @@
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HotBarPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\03.HotBarPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HpBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\05.HPBarPannel</Filter>
@@ -259,7 +234,9 @@
     <ClCompile Include="..\Private\ArrowSlotPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\HPProgressBar.cpp" />
+    <ClCompile Include="..\Private\HPProgressBar.cpp">
+      <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">

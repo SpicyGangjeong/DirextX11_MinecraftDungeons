@@ -152,10 +152,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\ArrowSlotPannel.h" />
-    <ClInclude Include="..\Public\Button.h" />
     <ClInclude Include="..\Public\Canvas.h" />
     <ClInclude Include="..\Public\GamePlayCanvas.h" />
-    <ClInclude Include="..\Public\GearSlotPannel.h" />
     <ClInclude Include="..\Public\HotBarPannel.h" />
     <ClInclude Include="..\Public\HpBarPannel.h" />
     <ClInclude Include="..\Public\HPProgressBar.h" />
@@ -174,7 +172,6 @@
     <ClInclude Include="..\Public\Pannel.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Terrain.h" />
-    <ClInclude Include="..\Public\Text.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -182,10 +179,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\ArrowSlotPannel.cpp" />
-    <ClCompile Include="..\Private\Button.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
     <ClCompile Include="..\Private\GamePlayCanvas.cpp" />
-    <ClCompile Include="..\Private\GearSlotPannel.cpp" />
     <ClCompile Include="..\Private\HotBarPannel.cpp" />
     <ClCompile Include="..\Private\HpBarPannel.cpp" />
     <ClCompile Include="..\Private\HPProgressBar.cpp" />
@@ -206,7 +201,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
-    <ClCompile Include="..\Private\Text.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

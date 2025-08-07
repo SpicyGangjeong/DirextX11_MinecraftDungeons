@@ -42,8 +42,6 @@ HRESULT CCanvas::SortUI()
 	for (list<CPannel*>::iterator iter = m_PannelList.begin(); iter != m_PannelList.end(); iter++) {
 		(*iter)->Add_UIToShow(m_pUIProjectionList);
 	}
-	_uint iSize = (_uint)m_pUIProjectionList->size();
-	_float fZPos = 1.f;
 	GUI::Begin("Canvas_UnSorted");
 	for (auto& iter : *m_pUIProjectionList) {
 		GUI::Text(iter->GetType().c_str());
@@ -51,6 +49,8 @@ HRESULT CCanvas::SortUI()
 		GUI::Text("\t%f", iter->Get_ZPos());
 	}
 	GUI::End();
+	_uint iSize = (_uint)m_pUIProjectionList->size();
+	_float fZPos = 1.f;
 	for (list<CUIObject*>::iterator iter = m_pUIProjectionList->begin(); iter != m_pUIProjectionList->end(); iter++) {
 		(*iter)->Set_ZPos(fZPos / iSize);
 		fZPos++;
@@ -98,10 +98,7 @@ HRESULT CCanvas::Initialize(void* pArg)
 
 HRESULT CCanvas::Register_List(CUIObject* pObject)
 {
-	CPannel* pPannel = dynamic_cast<CPannel*>(pObject);
-	if (nullptr != pPannel) {
-		m_PannelList.push_front(pPannel);
-	}
+	m_PannelList.push_front(static_cast<CPannel*>(pObject));
 	return S_OK;
 }
 

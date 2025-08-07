@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "HpBarPannel.h"
 
-#include "Button.h"
 #include "Canvas.h"
 #include "HPProgressBar.h"
 
@@ -103,33 +102,6 @@ HRESULT	CHpBarPannel::Initialize(void* pArg)
 }
 HRESULT			CHpBarPannel::Organize_UI()
 {
-	CButton::BUTTONDESC UIDesc = {};
-	UIDesc.fSizeX = 100.f;
-	UIDesc.fSizeY = 100.f;
-	UIDesc.fX = _float(g_iWinSizeX >> 1);
-	UIDesc.fY = _float(g_iWinSizeY >> 1);
-	UIDesc.fSpeedPerSec = 5.f;
-	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	_uint iFuncEnd = ENUM_CLASS(CButton::BUTTONFUNC::END);
-	for (_uint i = 0; i < iFuncEnd; ++i) {
-		UIDesc.m_func[i] = {};
-	}
-	//UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::HOVERED)] = [this]() { m_bVisible = true; };
-	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::CLICKED)] = [this]() {
-		m_bVisible = true;
-		static_cast<CPannel*>(m_pOwner)->ReorderPannel_Back(this);
-		};
-	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::DRAGGED)] = [this]() {
-		_float3 fMove = m_pGameInstance->Get_MouseMove();
-		Add_UIPos(fMove.x, fMove.y);
-		for (auto& iter : m_UIList) {
-			iter->Add_UIPos(fMove.x, fMove.y);
-		}
-		};
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CButton>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
-		return E_FAIL;
-	}
-
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 155.f;

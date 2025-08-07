@@ -7,6 +7,7 @@ NS_BEGIN(Engine)
 class CTexture;
 class CShader;
 class CVIBuffer_Rect;
+class CUIButton;
 NS_END
 
 NS_BEGIN(Client)
@@ -29,6 +30,7 @@ private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
+	CUIButton* m_pUIButtonCom = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

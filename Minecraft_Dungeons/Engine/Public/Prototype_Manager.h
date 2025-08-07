@@ -4,6 +4,7 @@
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
 #include "VIBuffer_Terrain.h"
+#include "UIButton.h"
 
 NS_BEGIN(Engine)
 

@@ -1,8 +1,6 @@
 ﻿#include "pch.h"
 #include "LoadingPannel.h"
 
-#include "Button.h"
-
 CLoadingPannel::CLoadingPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
 {

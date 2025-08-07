@@ -28,7 +28,7 @@ protected:
 	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 
-	list<CUIObject*> m_UIList = {};
+	list<CPannel*> m_SubUIList = {};
 
 public:
 	virtual void Free() override;
