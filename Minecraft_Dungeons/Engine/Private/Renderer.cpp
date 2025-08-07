@@ -33,6 +33,9 @@ HRESULT CRenderer::Initialize()
 	rsDesc.FrontCounterClockwise = false;
 	rsDesc.DepthClipEnable = false;
 	Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
+
+	//D3D11_BLEND_DESC;
+
 	return S_OK;
 }
 

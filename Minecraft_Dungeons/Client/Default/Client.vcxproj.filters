@@ -76,6 +76,18 @@
     <Filter Include="01.Levels\02.Village\03.GamePlay">
       <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\PerspectiveCamera">
+      <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\04.HotBarPannel">
+      <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\05.HPBarPannel">
+      <UniqueIdentifier>{5d838780-421f-4587-b025-597e9624f776}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\06.ArrowSlotPannel">
+      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -146,6 +158,18 @@
     </ClInclude>
     <ClInclude Include="..\Public\Level_GamePlay.h">
       <Filter>01.Levels\02.Village\03.GamePlay</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\PerspectiveCamera.h">
+      <Filter>02.GameObjects\PerspectiveCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\HotBarPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\HpBarPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\05.HPBarPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ArrowSlotPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -218,6 +242,18 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
       <Filter>01.Levels\02.Village\03.GamePlay</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\PerspectiveCamera.cpp">
+      <Filter>02.GameObjects\PerspectiveCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HotBarPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\04.HotBarPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HpBarPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\05.HPBarPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ArrowSlotPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

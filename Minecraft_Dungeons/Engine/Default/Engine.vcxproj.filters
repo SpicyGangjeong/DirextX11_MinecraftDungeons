@@ -463,6 +463,9 @@
     <None Include="..\Public\DirectXTK\SimpleMath.inl">
       <Filter>99.Define\DXTK</Filter>
     </None>
+    <None Include="cpp.hint">
+      <Filter>99.Define\DEFAULT</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Engine.rc">

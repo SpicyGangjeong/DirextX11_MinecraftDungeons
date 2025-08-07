@@ -30,7 +30,7 @@ public:
 	HRESULT	Add_Timer(const _wstring& strTimerTag);
 	void	Compute_TimeDelta(const _wstring& strTimerTag);
 	void	Compute_FrameCount();
-	void	Present_TimeCost();
+	void	Present_TimeCost() const;
 #pragma endregion
 
 #pragma region LEVEL_MANAGER
@@ -94,10 +94,16 @@ public:
 	bool		Key_Pressing(int _iKey);
 	bool		Key_Up(int _iKey);
 	bool		Key_Down(int _iKey);
+	_bool		Mouse_Pressing(int _iKey);
+	_bool		Mouse_Up(int _iKey);
+	_bool		Mouse_Down(int _iKey);
+	_bool		Mouse_StartMove();
+	_bool		Mouse_Moving();
+	_bool		Mouse_StopMove();
+	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region MOUSE_MANAGER
-	_float2 Get_MouseMove();
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
 #pragma endregion

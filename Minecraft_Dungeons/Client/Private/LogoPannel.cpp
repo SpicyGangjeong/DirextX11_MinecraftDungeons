@@ -20,7 +20,7 @@ void CLogoPannel::Priority_Update(_float fTimeDelta)
 }
 void CLogoPannel::Update(_float fTimeDelta) 
 {
-	if (m_pGameInstance->Key_Down(VK_MBUTTON)) {
+	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_bVisible = false;
 	}
 	GUI::DragFloat("POSX", &m_fX, 0.1f, -1280.f, +1280.f);
@@ -129,7 +129,7 @@ HRESULT			CLogoPannel::Organize_UI()
 		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
 	};
 	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::DRAGGED)] = [this]() { 
-		_float2 fMove = m_pGameInstance->Get_MouseMove();
+		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
 		for (auto& iter : m_UIList) {
 			iter->Add_UIPos(fMove.x, fMove.y);

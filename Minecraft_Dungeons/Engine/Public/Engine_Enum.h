@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 NS_BEGIN(Engine)
 
@@ -9,6 +9,9 @@ enum class RENDER { PRIORITY, NONBLEND, BLEND, UI, END };
 enum class TEXTURE { PLANE, CUBE, END };
 enum class RAY { LOCAL, WORLD, END };
 enum class RENDERSTATE{ RASTERIZE, BLEND, DEPTHSTENCIL };
+enum class MOUSEKEYSTATE { LBUTTON, RBUTTON, WBUTTON, XBUTTON };
+enum class MOUSEMOVESTATE { X, Y, W };
+enum class D3DTS { VIEW, PROJ, END };
 
 
 enum class SD_CHANNEL_GROUP {

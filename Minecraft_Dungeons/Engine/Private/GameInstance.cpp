@@ -60,7 +60,7 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pMouse_Manager) {
 		return E_FAIL;
 	}
-	m_pKey_Manager = CKey_Manager::Create();
+	m_pKey_Manager = CKey_Manager::Create(EngineDesc.hInstance, EngineDesc.hWnd);
 	if (nullptr == m_pKey_Manager) {
 		return E_FAIL;
 	}
@@ -70,6 +70,8 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 
 void CGameInstance::Update_Engine(_float fTimeDelta)
 {
+	m_pKey_Manager->Update();
+
 	m_pObject_Manager->Priority_Update(fTimeDelta);
 
 	m_pObject_Manager->Update(fTimeDelta);
@@ -82,7 +84,6 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 
 	m_pMouse_Manager->Update();
 
-	m_pKey_Manager->Update();
 }
 
 HRESULT CGameInstance::Draw()
@@ -147,7 +148,7 @@ void CGameInstance::Compute_FrameCount()
 	m_fTimer_FrameCount = Get_TimeDelta(TEXT("Timer_FrameCount"));
 }
 
-void CGameInstance::Present_TimeCost()
+void CGameInstance::Present_TimeCost() const
 {
 #ifndef _DEBUG
 	return;
@@ -279,9 +280,33 @@ bool		CGameInstance::Key_Down(int _iKey)
 {
 	return m_pKey_Manager->Key_Down(_iKey);
 }
-_float2 CGameInstance::Get_MouseMove()
+_bool CGameInstance::Mouse_Pressing(int _iKey)
 {
-	return m_pMouse_Manager->Get_MouseMove();
+	return m_pKey_Manager->Mouse_Pressing(_iKey);
+}
+_bool CGameInstance::Mouse_Up(int _iKey)
+{
+	return m_pKey_Manager->Mouse_Up(_iKey);
+}
+_bool CGameInstance::Mouse_Down(int _iKey)
+{
+	return m_pKey_Manager->Mouse_Down(_iKey);
+}
+_bool CGameInstance::Mouse_StartMove()
+{
+	return m_pKey_Manager->Mouse_StartMove();
+}
+_bool CGameInstance::Mouse_Moving()
+{
+	return m_pKey_Manager->Mouse_Moving();
+}
+_bool CGameInstance::Mouse_StopMove()
+{
+	return m_pKey_Manager->Mouse_StopMove();
+}
+_float3 CGameInstance::Get_MouseMove()
+{
+	return m_pKey_Manager->Get_MouseMove();
 }
 
 POINT	CGameInstance::Get_MouseViewPortPos()

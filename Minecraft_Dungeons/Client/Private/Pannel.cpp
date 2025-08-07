@@ -39,7 +39,19 @@ void CPannel::Add_UIToShow(list<CUIObject*>* pDestList)
         }
     }
 }
+HRESULT CPannel::ReorderPannel_Front(CPannel* pObject)
+{
+    m_UIList.remove(pObject);
+    m_UIList.push_front(pObject);
+    return S_OK;
+}
 
+HRESULT CPannel::ReorderPannel_Back(CPannel* pObject)
+{
+    m_UIList.remove(pObject);
+    m_UIList.push_back(pObject);
+    return S_OK;
+}
 HRESULT CPannel::Ready_Components(void* pArg)
 {
     if (FAILED(__super::Ready_Components(pArg))) {

@@ -7,7 +7,10 @@
 #include "Button.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
-
+#include "HotBarPannel.h"
+#include "HpBarPannel.h"
+#include "ArrowSlotPannel.h"
+#include "GamePlayCanvas.h"
 
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
@@ -105,6 +108,18 @@ HRESULT CMainApp::Ready_Prototypes()
 		TEXT("../Bin/Resources/Textures/grass_block_top.png"), TEXT("Terrain"), 1))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/hotbarBackground0.png"), TEXT("hotbarBackground"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/octagon_frame.png"), TEXT("octagon_frame"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/heart_frame.png"), TEXT("heart_frame"), 1))) {
+		return E_FAIL;
+	}
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
@@ -124,7 +139,18 @@ HRESULT CMainApp::Ready_Prototypes()
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), CLoadingCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
+	if (FAILED(m_pGameInstance->Add_Prototype<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHotBarPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHpBarPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), CArrowSlotPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), CGamePlayCanvas::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }

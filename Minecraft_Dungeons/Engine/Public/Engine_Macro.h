@@ -4,10 +4,37 @@
 #define			GUI	ImGui
 #endif // !GUI
 
-#ifndef VK_MAX
-#define VK_MAX 0XFF
-#endif // !VK_MAX
 
+#pragma region DINPUT
+#ifndef DIK_MAX
+#define DIK_MAX 0XFF
+#endif // !DIK_MAX
+
+#ifndef DIM_LBUTTON 
+#define DIM_LBUTTON 0
+#endif // !DIM_LBUTTON 
+#ifndef DIM_RBUTTON
+#define DIM_RBUTTON 1
+#endif // !DIM_RBUTTON
+#ifndef DIM_MBUTTON
+#define DIM_MBUTTON 2
+#endif // !DIM_MBUTTON
+#ifndef DIM_3
+#define DIM_3 3
+#endif // !DIM_3
+#ifndef DIM_4
+#define DIM_4 4
+#endif // !DIM_4
+#ifndef DIM_5
+#define DIM_5 5
+#endif // !DIM_5
+#ifndef DIM_6
+#define DIM_6 6
+#endif // !DIM_6
+#ifndef DIM_7
+#define DIM_7 7
+#endif // !DIM_7
+#pragma endregion
 
 #ifndef PURE
 #define PURE = 0

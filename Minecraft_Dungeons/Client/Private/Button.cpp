@@ -61,7 +61,7 @@ bool CButton::Hovered()
 bool CButton::Clicked()
 {
 	if (m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)]) {
-		if (m_pGameInstance->Key_Down(VK_LBUTTON)) {
+		if (m_pGameInstance->Mouse_Down(DIM_LBUTTON)) {
 			m_bCurrentPressed = true;
 			m_bCurrentClicked = true;
 			return true;
@@ -73,9 +73,9 @@ bool CButton::Clicked()
 bool CButton::Dragged()
 {
 	if ((m_bCurrentClicked && m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)]) || m_bBeforePressed) {
-		if (m_pGameInstance->Key_Pressing(VK_LBUTTON)) {
+		if (m_pGameInstance->Mouse_Pressing(DIM_LBUTTON)) {
 			m_bCurrentPressed = true;
-			_float2 fMove = m_pGameInstance->Get_MouseMove();
+			_float3 fMove = m_pGameInstance->Get_MouseMove();
 			if (sqrtf(fMove.x * fMove.x + fMove.y * fMove.y) > FLT_EPSILON) {
 				return true;
 			}

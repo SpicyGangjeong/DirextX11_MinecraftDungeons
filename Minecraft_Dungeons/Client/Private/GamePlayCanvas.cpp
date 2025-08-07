@@ -2,7 +2,7 @@
 #include "GamePlayCanvas.h"
 
 #include "GameInstance.h"
-#include "LogoPannel.h"
+#include "HotBarPannel.h"
 
 CGamePlayCanvas::CGamePlayCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCanvas{ pDevice, pContext }
@@ -39,24 +39,12 @@ HRESULT CGamePlayCanvas::Render()
 	if (FAILED(m_pShaderCom->Begin(0))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pVIBufferCom->Render())) {
-		return E_FAIL;
-	}
-
-
 	return S_OK;
 }
 
 HRESULT CGamePlayCanvas::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(&pArg))) {
-		return E_FAIL;
-	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -109,16 +97,16 @@ HRESULT CGamePlayCanvas::Initialize(void* pArg)
 
 HRESULT CGamePlayCanvas::Organize_UI()
 {
-	//CUIObject::UIOBJECT_DESC UIDesc = {};
-	//UIDesc.fSizeX = 600.f;
-	//UIDesc.fSizeY = 200.f;
-	//UIDesc.fX = _float(g_iWinSizeX >> 1);
-	//UIDesc.fY = _float(g_iWinSizeY >> 1);
-	//UIDesc.fSpeedPerSec = 5.f;
-	//UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
-	//	return E_FAIL;
-	//}
+	CUIObject::UIOBJECT_DESC UIDesc = {};
+	UIDesc.fSizeX = 960.f;
+	UIDesc.fSizeY = 80.f;
+	UIDesc.fX = _float(g_iWinSizeX >> 1);
+	UIDesc.fY = _float(g_iWinSizeY >> 1);
+	UIDesc.fSpeedPerSec = 5.f;
+	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -155,7 +143,6 @@ void CGamePlayCanvas::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pShaderCom);
-	SAFE_RELEASE(m_pVIBufferCom);
 }
 
 void CGamePlayCanvas::Describe_Entity()

@@ -11,21 +11,48 @@ private:
 	virtual ~CKey_Manager() = default;
 
 public:
+
+	/* Keyboard */
 	// 꾹 누를 때
-	bool		Key_Pressing(int _iKey);
+	_bool		Key_Pressing(int _iKey) const;
 	// 눌렀다가 뗐을 때
-	bool		Key_Up(int _iKey);
+	_bool		Key_Up(int _iKey) const;
 	// 누른 타이밍 딱 한 번 만
-	bool		Key_Down(int _iKey);
+	_bool		Key_Down(int _iKey) const;
+
+	/* Mouse */
+	// 꾹 누를 때
+	_bool		Mouse_Pressing(int _iKey) const;
+	// 눌렀다가 뗐을 때
+	_bool		Mouse_Up(int _iKey) const;
+	// 누른 타이밍 딱 한 번 만
+	_bool		Mouse_Down(int _iKey) const;
+
+	_bool		Mouse_StartMove() const;
+	_bool		Mouse_Moving() const;
+	_bool		Mouse_StopMove() const;
+	_float3		Get_MouseMove() const;
 
 	void		Update();
 private:
-	bool		m_bKeyState[VK_MAX];
-	bool		m_bNewState[VK_MAX];
+	LPDIRECTINPUT8	m_pInputSDK = { nullptr };
+	LPDIRECTINPUTDEVICE8 m_pKeyBoard = { nullptr };
+	LPDIRECTINPUTDEVICE8 m_pMouse = { nullptr };
+
+
+private:
+	_byte		m_byOldKeyState[DIK_MAX+1]; // 255 + 1
+	_byte		m_byNewKeyState[DIK_MAX+1];
+
+	DIMOUSESTATE2	m_tOldMouseState = {};
+	DIMOUSESTATE2	m_tNewMouseState = {};
+
+private:
+	HRESULT Initialize(HINSTANCE hInst, HWND hWnd);
 
 
 public:
-	static CKey_Manager*	Create();
+	static CKey_Manager*	Create(HINSTANCE hInstance, HWND hWnd);
 	virtual void			Free() override;
 };
 

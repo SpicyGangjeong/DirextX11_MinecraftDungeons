@@ -7,7 +7,7 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CCamera abstract : public CGameObject
 {
 public:
-	typedef struct tagCameraDesc
+	typedef struct tagCameraDesc : public CTransform::TRANSFORM_DESC
 	{
 		_float3		vEye{}, vAt{};
 		_float		fFovy{}, fNear{}, fFar{};
@@ -25,17 +25,19 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT	Ready_Components(void* pArg)override;
 
 protected:
-	_float							m_fFovy = {};
-	_float							m_fAspect = {};
-	_float							m_fNear = {};
-	_float							m_fFar = {};
-
-	class CGameInstance* m_pGameInstance = { nullptr };
+	_float		m_fFovy = {};
+	_float		m_fAspect = {};
+	_float		m_fNear = {};
+	_float		m_fFar = {};
+	_float4x4	m_matProj = {};
+	_bool		m_bMouseMove = { false };
+	_float		m_fSensor = { 0.04f };
 
 public:
-	virtual CGameObject* Clone(void* pArg) = 0;
+	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;
 	virtual void Free() override;
 };
 

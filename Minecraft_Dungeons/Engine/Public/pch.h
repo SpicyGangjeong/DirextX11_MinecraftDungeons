@@ -1,6 +1,9 @@
 ﻿#pragma once
 
 #include <d3d11.h>
+#define DIRECTINPUT_VERSION	0x0800
+#include <dinput.h>
+#pragma warning(disable : 4251)
 #include <DirectXMath.h>
 #include <DirectXCollision.h>
 #include <d3dcompiler.h>
@@ -38,10 +41,6 @@ using namespace FMOD;
 
 
 
-#define DIRECTINPUT_VERSION	0x0800
-#include <dinput.h>
-
-#pragma warning(disable : 4251)
 
 #ifdef _DEBUG
 

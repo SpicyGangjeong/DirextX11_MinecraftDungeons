@@ -33,7 +33,6 @@ HRESULT CTerrain::Initialize(void* pArg)
 
 void CTerrain::Priority_Update(_float fTimeDelta)
 {
-	int a = 10;
 }
 
 void CTerrain::Update(_float fTimeDelta)
@@ -105,8 +104,6 @@ HRESULT CTerrain::Bind_ShaderResources()
 		return E_FAIL;
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0)))
 		return E_FAIL;
-
-
 
 	return S_OK;
 }

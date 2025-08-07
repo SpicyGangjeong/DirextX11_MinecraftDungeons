@@ -119,7 +119,7 @@ HRESULT			CInventoryPannel::Organize_UI()
 		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
 		};
 	UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::DRAGGED)] = [this]() {
-		_float2 fMove = m_pGameInstance->Get_MouseMove();
+		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
 		for (auto& iter : m_UIList) {
 			iter->Add_UIPos(fMove.x, fMove.y);

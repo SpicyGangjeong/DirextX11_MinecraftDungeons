@@ -151,10 +151,13 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\ArrowSlotPannel.h" />
     <ClInclude Include="..\Public\Button.h" />
     <ClInclude Include="..\Public\Canvas.h" />
     <ClInclude Include="..\Public\GamePlayCanvas.h" />
     <ClInclude Include="..\Public\GearSlotPannel.h" />
+    <ClInclude Include="..\Public\HotBarPannel.h" />
+    <ClInclude Include="..\Public\HpBarPannel.h" />
     <ClInclude Include="..\Public\InventoryPannel.h" />
     <ClInclude Include="..\Public\LoadingCanvas.h" />
     <ClInclude Include="..\Public\LoadingPannel.h" />
@@ -168,6 +171,7 @@
     <ClInclude Include="..\Public\LogoPannel.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Pannel.h" />
+    <ClInclude Include="..\Public\PerspectiveCamera.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Text.h" />
     <ClInclude Include="Client.h" />
@@ -176,10 +180,13 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\ArrowSlotPannel.cpp" />
     <ClCompile Include="..\Private\Button.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
     <ClCompile Include="..\Private\GamePlayCanvas.cpp" />
     <ClCompile Include="..\Private\GearSlotPannel.cpp" />
+    <ClCompile Include="..\Private\HotBarPannel.cpp" />
+    <ClCompile Include="..\Private\HpBarPannel.cpp" />
     <ClCompile Include="..\Private\InventoryPannel.cpp" />
     <ClCompile Include="..\Private\LoadingCanvas.cpp" />
     <ClCompile Include="..\Private\LoadingPannel.cpp" />
@@ -195,6 +202,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="..\Private\PerspectiveCamera.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Text.cpp" />
     <ClCompile Include="Client.cpp" />

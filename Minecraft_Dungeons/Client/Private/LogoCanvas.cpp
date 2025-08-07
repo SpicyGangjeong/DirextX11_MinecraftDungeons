@@ -21,7 +21,7 @@ void CLogoCanvas::Priority_Update(_float fTimeDelta)
 
 void CLogoCanvas::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Down(VK_RBUTTON)) {
+	if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
 		m_pGameInstance->Toggle_MouseCenter();
 	}
 	GUI::Begin("Canvas_Logo");
