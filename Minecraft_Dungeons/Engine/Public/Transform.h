@@ -30,9 +30,9 @@ public:
 	void Set_State(STATE eState, _fvector vState) {
 		XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState);
 	}
-	_float4x4* Get_WorldMatrixInvPtr() {
-		XMStoreFloat4x4(&m_WorldMatrixInv, XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix)));
-		return &m_WorldMatrixInv;
+
+	const _float4x4* Get_WorldMatrixPtr() const {
+		return &m_WorldMatrix;
 	}
 
 	_float3* Get_ViewSpacePos() {
@@ -46,6 +46,8 @@ public:
 	void Go_Backward(_float fTimeDelta);
 	void Go_Left(_float fTimeDelta);
 	void Go_Right(_float fTimeDelta);
+	void Go_Up(_float fTimeDelta);
+	void Go_Down(_float fTimeDelta);
 
 	void Turn(_fvector vAxis, _float fTimeDelta);
 	void Rotation(_fvector vAxis, _float fRadian);
@@ -57,7 +59,6 @@ private:
 	_float				m_fSpeedPerSec = {};
 	_float				m_fRotationPerSec = {};
 	_float4x4			m_WorldMatrix = {};
-	_float4x4			m_WorldMatrixInv = {};
 
 
 private:

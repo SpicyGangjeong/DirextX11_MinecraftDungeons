@@ -18,7 +18,7 @@ public:
 protected:
 	ID3D11Buffer*					m_pVB = { nullptr };
 	ID3D11Buffer*					m_pIB = { nullptr };
-	_float3*						m_pVertexPosition = {};
+	_float3*						m_pVertexPositions = {};
 	_uint							m_iNumVertexBuffers = {};
 	_uint							m_iNumVertices = {};
 	_uint							m_iVertexStride = {};

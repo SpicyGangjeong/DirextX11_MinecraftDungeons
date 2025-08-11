@@ -93,6 +93,22 @@ void CTransform::Go_Right(_float fTimeDelta)
 	Set_State(STATE::POSITION, vPos);
 }
 
+void CTransform::Go_Up(_float fTimeDelta)
+{
+	_vector vPos = Get_State(STATE::POSITION);
+	_vector vUp = Get_State(STATE::UP);
+	vPos += XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	Set_State(STATE::POSITION, vPos);
+}
+
+void CTransform::Go_Down(_float fTimeDelta)
+{
+	_vector vPos = Get_State(STATE::POSITION);
+	_vector vUp = Get_State(STATE::UP);
+	vPos -= XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	Set_State(STATE::POSITION, vPos);
+}
+
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)
 {
 	_vector vRight = Get_State(STATE::RIGHT);

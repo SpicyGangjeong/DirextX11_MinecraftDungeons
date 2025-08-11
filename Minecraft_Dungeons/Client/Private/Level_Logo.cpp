@@ -25,7 +25,7 @@ HRESULT CLevel_Logo::Initialize()
 
 void CLevel_Logo::Update(_float fTimeDelta)
 {
-	if (GetKeyState(VK_SPACE) & 0x8000)
+	if (m_pGameInstance->Key_Down(DIK_SPACE))
 	{
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::VILLAGE))))
 			return;
@@ -35,14 +35,6 @@ void CLevel_Logo::Update(_float fTimeDelta)
 HRESULT CLevel_Logo::Render()
 {
 	SetWindowText(g_hWnd, TEXT("로고레벨입니다"));
-	GUI::Begin("Helllo_GUI");
-	GUI::Text("FPS: %f", GUI::GetIO().Framerate);
-	static int iFlag = 0;
-	if (GUI::Button("Flags")) {
-		iFlag++;
-	}
-	GUI::Text("FlagCNT: %d", iFlag);
-	GUI::End();
 	return S_OK;
 }
 

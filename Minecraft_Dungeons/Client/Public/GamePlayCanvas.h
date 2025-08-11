@@ -32,7 +32,6 @@ private:
 
 private:
 	CShader* m_pShaderCom = { nullptr };
-	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 
 public:
 	static CGamePlayCanvas* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

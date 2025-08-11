@@ -32,14 +32,24 @@ void CPannel::Add_UIToShow(list<CUIObject*>* pDestList)
 {
     if (m_bVisible) {
         pDestList->push_front(this);
-        for (list<CUIObject*>::iterator iter = m_UIList.begin(); iter != m_UIList.end(); iter++) {
-            if ((*iter)->m_bVisible) {
-                pDestList->push_front(*iter);
-            }
+        for (list<CPannel*>::iterator iter = m_SubUIList.begin(); iter != m_SubUIList.end(); iter++) {
+            (*iter)->Add_UIToShow(pDestList);
         }
     }
 }
+HRESULT CPannel::ReorderPannel_Front(CPannel* pObject)
+{
+    m_SubUIList.remove(pObject);
+    m_SubUIList.push_front(pObject);
+    return S_OK;
+}
 
+HRESULT CPannel::ReorderPannel_Back(CPannel* pObject)
+{
+    m_SubUIList.remove(pObject);
+    m_SubUIList.push_back(pObject);
+    return S_OK;
+}
 HRESULT CPannel::Ready_Components(void* pArg)
 {
     if (FAILED(__super::Ready_Components(pArg))) {
@@ -59,7 +69,7 @@ HRESULT CPannel::Initialize(void* pArg)
 
 HRESULT CPannel::Register_List(CUIObject* pObject)
 {
-    m_UIList.push_front(pObject);
+    m_SubUIList.push_front(static_cast<CPannel*>(pObject));
     return S_OK;
 }
 

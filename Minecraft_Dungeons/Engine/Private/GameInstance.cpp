@@ -11,6 +11,7 @@
 #include "Asset_Manager.h"
 #include "Key_Manager.h"
 #include "Mouse_Manager.h"
+#include "PipeLine.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -60,8 +61,12 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pMouse_Manager) {
 		return E_FAIL;
 	}
-	m_pKey_Manager = CKey_Manager::Create();
+	m_pKey_Manager = CKey_Manager::Create(EngineDesc.hInstance, EngineDesc.hWnd);
 	if (nullptr == m_pKey_Manager) {
+		return E_FAIL;
+	}
+	m_pPipeLine = CPipeLine::Create();
+	if (nullptr == m_pPipeLine) {
 		return E_FAIL;
 	}
 
@@ -70,7 +75,12 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 
 void CGameInstance::Update_Engine(_float fTimeDelta)
 {
+	m_pKey_Manager->Update();
+	m_pMouse_Manager->Update();
+
 	m_pObject_Manager->Priority_Update(fTimeDelta);
+	
+	m_pPipeLine->Update();
 
 	m_pObject_Manager->Update(fTimeDelta);
 
@@ -79,10 +89,6 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pObject_Manager->Clear_DeadObj();
 
 	m_pLevel_Manager->Update(fTimeDelta);
-
-	m_pMouse_Manager->Update();
-
-	m_pKey_Manager->Update();
 }
 
 HRESULT CGameInstance::Draw()
@@ -139,19 +145,19 @@ void CGameInstance::Compute_TimeDelta(const _wstring& strTimerTag)
 
 void CGameInstance::Compute_FrameCount()
 {
+#ifdef _DEBUG
 	m_fTimer_PriorityUpdate = Get_TimeDelta(TEXT("Timer_PriorityUpdate"));
 	m_fTimer_Update = Get_TimeDelta(TEXT("Timer_Update"));
 	m_fTimer_LateUpdate = Get_TimeDelta(TEXT("Timer_LateUpdate"));
 	m_fTimer_DrawCall = Get_TimeDelta(TEXT("Timer_DrawCall"));
 	m_fTimer_Present = Get_TimeDelta(TEXT("Timer_Present"));
 	m_fTimer_FrameCount = Get_TimeDelta(TEXT("Timer_FrameCount"));
+#endif // _DEBUG
 }
 
-void CGameInstance::Present_TimeCost()
+void CGameInstance::Present_TimeCost() const
 {
-#ifndef _DEBUG
-	return;
-#endif // !_DEBUG
+#ifdef _DEBUG
 	_float fTotal = m_fTimer_PriorityUpdate
 		+ m_fTimer_Update
 		+ m_fTimer_LateUpdate
@@ -211,6 +217,7 @@ void CGameInstance::Present_TimeCost()
 		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
 	}
 	GUI::End();
+#endif // _DEBUG
 }
 
 HRESULT CGameInstance::Change_Level(CLevel* pNewLevel)
@@ -266,7 +273,14 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-
+HRESULT CGameInstance::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+{
+	return m_pAsset_Manager->Load_Meshes(pMeshesFilePath, wstrMeshesKey);
+}
+vector<class CMesh*>* CGameInstance::Find_Meshes(const _wstring& wstrMeshesKey)
+{
+	return m_pAsset_Manager->Find_Meshes(wstrMeshesKey);
+}
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	return m_pKey_Manager->Key_Pressing(_iKey);
@@ -279,28 +293,33 @@ bool		CGameInstance::Key_Down(int _iKey)
 {
 	return m_pKey_Manager->Key_Down(_iKey);
 }
-_float2 CGameInstance::Get_MouseMove()
+_bool CGameInstance::Mouse_Pressing(int _iKey)
 {
-	return m_pMouse_Manager->Get_MouseMove();
+	return m_pKey_Manager->Mouse_Pressing(_iKey);
 }
-
-void    CGameInstance::Picking()
+_bool CGameInstance::Mouse_Up(int _iKey)
 {
-	return m_pMouse_Manager->Picking();
+	return m_pKey_Manager->Mouse_Up(_iKey);
 }
-
-HRESULT CGameInstance::Ray_WorldToLocal(_float4x4* _InvWorldMatrix)
+_bool CGameInstance::Mouse_Down(int _iKey)
 {
-	return m_pMouse_Manager->Ray_WorldToLocal(_InvWorldMatrix);
+	return m_pKey_Manager->Mouse_Down(_iKey);
 }
-
-_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
+_bool CGameInstance::Mouse_StartMove()
 {
-	return m_pMouse_Manager->MousePicking_InLocalSapce(_vPointA, _vPointB, _vPointC, pOut);
+	return m_pKey_Manager->Mouse_StartMove();
 }
-_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
+_bool CGameInstance::Mouse_Moving()
 {
-	return m_pMouse_Manager->MousePicking_InWorldSapce(_vPointA, _vPointB, _vPointC, pOut);
+	return m_pKey_Manager->Mouse_Moving();
+}
+_bool CGameInstance::Mouse_StopMove()
+{
+	return m_pKey_Manager->Mouse_StopMove();
+}
+_float3 CGameInstance::Get_MouseMove()
+{
+	return m_pKey_Manager->Get_MouseMove();
 }
 
 POINT	CGameInstance::Get_MouseViewPortPos()
@@ -311,24 +330,29 @@ _bool	CGameInstance::Toggle_MouseCenter()
 {
 	return m_pMouse_Manager->Toggle_MouseCenter();
 }
-_bool   CGameInstance::Set_MouseCenter(_bool _isLock)
-{
-	return m_pMouse_Manager->Set_MouseCenter(_isLock);
-}
 
-void	CGameInstance::Set_MouseObject(class CGameObject* _pMouse)
+void CGameInstance::Set_Transform(D3DTS eState, _fmatrix TransformStateMatrix)
 {
-	return m_pMouse_Manager->Set_MouseObject(_pMouse);
+	return m_pPipeLine->Set_Transform(eState, TransformStateMatrix);
 }
-void    CGameInstance::Change_MouseVisible(_bool _bVisible)
+const _float4x4* CGameInstance::Get_Transform_Float4x4(D3DTS eState)
 {
-	return m_pMouse_Manager->Change_MouseVisible(_bVisible);
+	return m_pPipeLine->Get_Transform_Float4x4(eState);
+}
+_matrix CGameInstance::Get_Transform_Matrix(D3DTS eState)
+{
+	return m_pPipeLine->Get_Transform_Matrix(eState);
+}
+const _float4* CGameInstance::Get_CamPosition()
+{
+	return m_pPipeLine->Get_CamPosition();
 }
 
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);
 	SAFE_RELEASE(m_pMouse_Manager);
 	SAFE_RELEASE(m_pSound_Manager);

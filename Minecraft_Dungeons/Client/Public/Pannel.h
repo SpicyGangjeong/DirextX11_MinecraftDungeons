@@ -18,6 +18,9 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	void Add_UIToShow(list<CUIObject*>* pDestList);
+	virtual HRESULT ReorderPannel_Front(class CPannel* pObject);
+	virtual HRESULT ReorderPannel_Back(class CPannel* pObject);
+	virtual _string GetType() const override { return "Pannel"; }
 
 protected:
 	virtual HRESULT	Ready_Components(void* pArg) override;
@@ -25,7 +28,7 @@ protected:
 	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 
-	list<CUIObject*> m_UIList = {};
+	list<CPannel*> m_SubUIList = {};
 
 public:
 	virtual void Free() override;

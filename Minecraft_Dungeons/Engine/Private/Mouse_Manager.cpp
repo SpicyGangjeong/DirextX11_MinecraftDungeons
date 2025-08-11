@@ -32,7 +32,6 @@ void CMouse_Manager::Update()
 {
 	/* 뷰포트 마우스 좌표*/
 	GetCursorPos(&m_ptCurrentMouseCur);
-	//ScreenToClient(m_ghWnd, &m_ptCurrentMouseCur);
 
 	m_vMove = { _float(m_ptCurrentMouseCur.x - m_ptOldMouseCur.x), _float(m_ptCurrentMouseCur.y - m_ptOldMouseCur.y) };
 	if (m_bLockMouseToCenter) {
@@ -40,123 +39,28 @@ void CMouse_Manager::Update()
 	}
 	m_ptOldMouseCur = m_ptCurrentMouseCur;
 
-	Picking();
-}
+	GUI::Begin("Mouse_Manager");
+	GUI::Text("Move %f, %f", m_vMove.x, m_vMove.y);
+	GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
+	GUI::Text("Lock %d", m_bLockMouseToCenter);
+	POINT pt = Get_MouseViewPortPos();
+	GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
+	pt = Get_MouseScreenPos();
+	GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
 
-void CMouse_Manager::Picking()
-{
-
-	//_float4  vMousePos = {};
-	//POINT  vViewPortMousePos = {};
-
-	//GetCursorPos(&vViewPortMousePos);
-	//ScreenToClient(m_ghWnd, &vViewPortMousePos);
-
-	///* 뷰포트 좌표를 투영 스페이스 좌표로 바꾸는 작업 */
-	//vMousePos.x = vViewPortMousePos.x / (m_iWinCX * 0.5f) - 1.f;
-	//vMousePos.y = vViewPortMousePos.y / -(m_iWinCY * 0.5f) + 1.f;
-	//vMousePos.z = 0.f; // 근평면상의 좌표이기 때문에 0
-	//vMousePos.w = 1.f; // W 나누기를 수행한 상태이기 때문에 1
-
-	///* 투영스페이스 좌표 -> 뷰스페이스 좌표*/
-
-	//_float4x4  projSpace_Inv_Matrix{};
-
-	//m_pGraphic_Device->GetTransform(D3DTS_PROJECTION, &projSpace_Inv_Matrix);
-	//D3DXMatrixInverse(&projSpace_Inv_Matrix, nullptr, &projSpace_Inv_Matrix);
-
-	//D3DXVec4Transform(&vMousePos, &vMousePos, &projSpace_Inv_Matrix);
-
-	///* 뷰스페이스 좌표  -> 월드 스페이스 좌표*/
-
-	//_float3    vRayPos, vRayDir = {};
-
-	//vRayPos = _float3{ 0.f,0.f,0.f }; // 뷰포트 상에서 카메라의 위치는 0,0,0
-	//vRayDir = _float3{ vMousePos.x - 0.f, vMousePos.y - 0.f , vMousePos.z - 0.f }; // 레이의 방향벡터는 마우스위치에서 카메라 위치 뺀 값
-
-	//_float4x4  viewSpace_Inv_Matrix{};
-
-	//m_pGraphic_Device->GetTransform(D3DTS_VIEW, &viewSpace_Inv_Matrix);
-	//D3DXMatrixInverse(&viewSpace_Inv_Matrix, nullptr, &viewSpace_Inv_Matrix);
-
-	//D3DXVec3TransformCoord(&m_vRayPos[ENUM_CLASS(RAY::WORLD)], &vRayPos, &viewSpace_Inv_Matrix);
-	//D3DXVec3TransformNormal(&m_vRayDir[ENUM_CLASS(RAY::WORLD)], &vRayDir, &viewSpace_Inv_Matrix);
-
-
-	//D3DXVec3Normalize(&m_vRayDir[ENUM_CLASS(RAY::WORLD)], &m_vRayDir[ENUM_CLASS(RAY::WORLD)]);
-}
-
-HRESULT CMouse_Manager::Ray_WorldToLocal(_float4x4* _InvWorldMatrix)
-{
-	if (_InvWorldMatrix == nullptr)
-		return E_FAIL;
-
-	//D3DXVec3TransformCoord(&m_vRayPos[ENUM_CLASS(RAY::LOCAL)], &m_vRayPos[ENUM_CLASS(RAY::WORLD)], _InvWorldMatrix);
-	//D3DXVec3TransformNormal(&m_vRayDir[ENUM_CLASS(RAY::LOCAL)], &m_vRayDir[ENUM_CLASS(RAY::WORLD)], _InvWorldMatrix);
-
-	//D3DXVec3Normalize(&m_vRayDir[ENUM_CLASS(RAY::LOCAL)], &m_vRayDir[ENUM_CLASS(RAY::LOCAL)]);
-
-	return S_OK;
-}
-
-_bool CMouse_Manager::MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
-{
-	_bool isCollision = {};
-
-	//_float fU, fV, fDest = {};
-
-	//isCollision = D3DXIntersectTri(&_vPointA, &_vPointB, &_vPointC, &m_vRayPos[ENUM_CLASS(RAY::LOCAL)], &m_vRayDir[ENUM_CLASS(RAY::LOCAL)],
-	//	&fU, &fV, &fDest);
-
-	//if (isCollision == true)
-	//{
-	//	*pOut = m_vRayPos[ENUM_CLASS(RAY::LOCAL)] + m_vRayDir[ENUM_CLASS(RAY::LOCAL)] * fDest;
-	//}
-
-	return isCollision;
-}
-
-_bool CMouse_Manager::MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut)
-{
-	_bool isCollision = {};
-
-	//_float fU, fV, fDest = {};
-
-	//isCollision = D3DXIntersectTri(&_vPointA, &_vPointB, &_vPointC, &m_vRayPos[ENUM_CLASS(RAY::WORLD)], &m_vRayDir[ENUM_CLASS(RAY::WORLD)],
-	//	&fU, &fV, &fDest);
-
-	//if (isCollision == true)
-	//{
-	//	*pOut = m_vRayPos[ENUM_CLASS(RAY::WORLD)] + m_vRayDir[ENUM_CLASS(RAY::WORLD)] * fDest;
-	//}
-
-	return isCollision;
+	GUI::End();
 }
 
 POINT CMouse_Manager::Get_MouseViewPortPos()
 {
-	POINT ptViewportPos = {};
-	GetCursorPos(&ptViewportPos);
+	POINT ptViewportPos = m_ptCurrentMouseCur;
 	ScreenToClient(m_ghWnd, &ptViewportPos);
 	return ptViewportPos;
 }
 
 POINT CMouse_Manager::Get_MouseScreenPos()
 {
-	POINT ptScreenPos = {};
-	GetCursorPos(&ptScreenPos);
-	return ptScreenPos;
-}
-
-void CMouse_Manager::Set_MouseObject(CGameObject* _pMouse)
-{
-	if (_pMouse != nullptr && m_pMouseObject == nullptr)
-		m_pMouseObject = _pMouse;
-}
-
-void CMouse_Manager::Change_MouseVisible(_bool _bVisible)
-{
-	//m_pMouseObject->Set_Visible(_bVisible);
+	return m_ptCurrentMouseCur;
 }
 
 POINT CMouse_Manager::Get_ScreenCenterPos()
@@ -173,7 +77,6 @@ POINT CMouse_Manager::Get_ScreenCenterPos()
 void CMouse_Manager::Lock_MouseToCenter()
 {
 	m_ptCurrentMouseCur = Get_ScreenCenterPos();
-	//ScreenToClient(m_ghWnd, &m_ptCurrentMouseCur);
 	SetCursorPos(m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
 }
 

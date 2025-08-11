@@ -45,12 +45,18 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CVIBuffer_Rect>(g_iStaticLevel, CVIBuffer_Rect::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
+	if (FAILED(Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Height1.bmp"))))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CShader>(g_iStaticLevel, CShader::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
-
+	if (FAILED(Add_Prototype<CUIButton>(g_iStaticLevel, CUIButton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CModel>(g_iStaticLevel, CModel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

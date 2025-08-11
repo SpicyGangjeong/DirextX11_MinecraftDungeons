@@ -1,0 +1,170 @@
+﻿#include "pch.h"
+#include "HotBarPannel.h"
+
+#include "Canvas.h"
+#include "HpBarPannel.h"
+#include "ArrowSlotPannel.h"
+
+CHotBarPannel::CHotBarPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	: CPannel(pDevice, pContext)
+{
+}
+CHotBarPannel::CHotBarPannel(const CHotBarPannel& rhs)
+	: CPannel(rhs)
+{
+
+}
+
+void CHotBarPannel::Priority_Update(_float fTimeDelta)
+{
+
+}
+void CHotBarPannel::Update(_float fTimeDelta)
+{
+	Update_Transform(m_pTransformCom);
+}
+void CHotBarPannel::Late_Update(_float fTimeDelta)
+{
+	if (m_bVisible) {
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
+}
+HRESULT CHotBarPannel::Render()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Begin(0))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pVIBufferCom->Render())) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+
+HRESULT			CHotBarPannel::Bind_ShaderResources()
+{
+	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+HRESULT			CHotBarPannel::Ready_Components(void* pArg)
+{
+	if (FAILED(__super::Ready_Components(&pArg))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pVIBufferCom))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pTextureCom,
+		m_pGameInstance->Find_Textures(TEXT("hotbarBackground"))))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pShaderCom,
+		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+HRESULT	CHotBarPannel::Initialize_Prototype()
+{
+	return S_OK;
+}
+HRESULT	CHotBarPannel::Initialize(void* pArg)
+{
+	if (FAILED(__super::Initialize(pArg))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Organize_UI())) {
+		return E_FAIL;
+	}
+
+	m_bVisible = true;
+
+	return S_OK;
+}
+HRESULT			CHotBarPannel::Organize_UI()
+{
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 155.f;
+		UIDesc.fSizeY = 147.f;
+		UIDesc.fX = m_fX;
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 81.f;
+		UIDesc.fSizeY = 98.f;
+		UIDesc.fX = m_fX + (m_vScale.x * 0.5f) - 150.f;
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+
+	return S_OK;
+}
+
+CHotBarPannel* CHotBarPannel::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CHotBarPannel* pInstance = new CHotBarPannel(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CHotBarPannel");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+CGameObject* CHotBarPannel::Clone(void* pArg, class CGameObject* pOwner)
+{
+	CHotBarPannel* pInstance = new CHotBarPannel(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CHotBarPannel");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+void CHotBarPannel::Free()
+{
+	__super::Free();
+
+	SAFE_RELEASE(m_pTextureCom);
+	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pVIBufferCom);
+}
+void CHotBarPannel::Describe_Entity()
+{
+
+}

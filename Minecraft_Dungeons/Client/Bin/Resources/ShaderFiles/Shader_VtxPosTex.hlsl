@@ -56,6 +56,11 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
     
+    if (Out.vColor.a < 0.3f)
+    {
+        discard;
+    }
+
     
     return Out;
 }

@@ -30,7 +30,7 @@ public:
 	HRESULT	Add_Timer(const _wstring& strTimerTag);
 	void	Compute_TimeDelta(const _wstring& strTimerTag);
 	void	Compute_FrameCount();
-	void	Present_TimeCost();
+	void	Present_TimeCost() const;
 #pragma endregion
 
 #pragma region LEVEL_MANAGER
@@ -88,32 +88,34 @@ public:
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
+	HRESULT Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey);
+	vector<class CMesh*>* Find_Meshes(const _wstring& wstrMeshesKey);
 #pragma endregion
 
 #pragma region KEY_MANAGER
 	bool		Key_Pressing(int _iKey);
 	bool		Key_Up(int _iKey);
 	bool		Key_Down(int _iKey);
+	_bool		Mouse_Pressing(int _iKey);
+	_bool		Mouse_Up(int _iKey);
+	_bool		Mouse_Down(int _iKey);
+	_bool		Mouse_StartMove();
+	_bool		Mouse_Moving();
+	_bool		Mouse_StopMove();
+	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region MOUSE_MANAGER
-	_float2 Get_MouseMove();
-
-	void    Picking();
-
-	HRESULT Ray_WorldToLocal(_float4x4* _InvWorldMatrix);
-
-	_bool   MousePicking_InLocalSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
-	_bool   MousePicking_InWorldSapce(const _float3& _vPointA, const _float3& _vPointB, const _float3& _vPointC, _float3* pOut);
-
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
-	_bool   Set_MouseCenter(_bool _isLock);
-
-	void	Set_MouseObject(class CGameObject* _pMouse);
-	void    Change_MouseVisible(_bool _bVisible);
 #pragma endregion
 
+#pragma region PIPELINE
+	void Set_Transform(D3DTS eState, _fmatrix TransformStateMatrix);
+	const _float4x4* Get_Transform_Float4x4(D3DTS eState);
+	_matrix Get_Transform_Matrix(D3DTS eState);
+	const _float4* Get_CamPosition();
+#pragma endregion
 
 private:
 	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
@@ -126,12 +128,7 @@ private:
 	class CAsset_Manager*			m_pAsset_Manager = { nullptr };
 	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
 	class CKey_Manager*				m_pKey_Manager = { nullptr };
-
-
-	_float4x4*							m_pCamera_WorldMatrix = { nullptr };
-	_bool								m_bisUIVisible = { false };
-	_bool								m_bPause = { false };
-
+	class CPipeLine*				m_pPipeLine = { nullptr };
 
 #ifdef _DEBUG
 private:
