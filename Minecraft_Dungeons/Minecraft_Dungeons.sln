@@ -18,9 +18,19 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "98.Batch", "98.Batch", "{C7
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "97.Config", "97.Config", "{7B74F89B-893D-49CC-8A58-2D00FDD54BF0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SOL", "SOL", "{F1154CA3-0ECE-42C7-AD56-D31318F78437}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ENGINE_SDK", "ENGINE_SDK", "{29ED121F-D05B-47F6-8998-A8DC42D2D272}"
+	ProjectSection(SolutionItems) = preProject
 		EngineSDK\.editorconfig = EngineSDK\.editorconfig
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ASSIMP", "ASSIMP", "{CEFE987F-64B2-4AF2-ADBA-CF6611079B3C}"
+	ProjectSection(SolutionItems) = preProject
 		Engine\Public\Assimp\.editorconfig = Engine\Public\Assimp\.editorconfig
 	EndProjectSection
 EndProject
@@ -55,6 +65,9 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{5B2140E0-FA17-42F2-9D3E-8AF1A269633E} = {C8D5274F-AC00-46C7-1F8D-E88E81087A52}
 		{A244CA8D-8D89-4706-B0EB-50B742C632CA} = {3E87BAD2-5A72-4BE4-B844-4983F93BE03D}
+		{F1154CA3-0ECE-42C7-AD56-D31318F78437} = {7B74F89B-893D-49CC-8A58-2D00FDD54BF0}
+		{29ED121F-D05B-47F6-8998-A8DC42D2D272} = {7B74F89B-893D-49CC-8A58-2D00FDD54BF0}
+		{CEFE987F-64B2-4AF2-ADBA-CF6611079B3C} = {7B74F89B-893D-49CC-8A58-2D00FDD54BF0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8FBDA0A0-3E62-4D5B-B1FB-C31C52728D38}
