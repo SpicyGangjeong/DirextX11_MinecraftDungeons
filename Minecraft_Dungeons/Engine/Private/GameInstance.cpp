@@ -358,9 +358,9 @@ void CGameInstance::Release_Engine()
 	SAFE_RELEASE(m_pSound_Manager);
 	SAFE_RELEASE(m_pTimer_Manager);
 	SAFE_RELEASE(m_pRenderer);
-	SAFE_RELEASE(m_pPrototype_Manager);
 	SAFE_RELEASE(m_pObject_Manager);
 	SAFE_RELEASE(m_pLevel_Manager);
+	SAFE_RELEASE(m_pPrototype_Manager);
 	SAFE_RELEASE(m_pAsset_Manager);
 	SAFE_RELEASE(m_pGraphic_Device);
 }

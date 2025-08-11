@@ -37,9 +37,6 @@
     <Filter Include="02.GameObjects\UI\Canvas\GamePlayCanvas">
       <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\02.Village">
-      <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Levels\00.Loading">
       <UniqueIdentifier>{2ac3f751-30be-4de4-a0af-452f47e4f926}</UniqueIdentifier>
     </Filter>
@@ -64,9 +61,6 @@
     <Filter Include="01.Levels\10.Field">
       <UniqueIdentifier>{78c34696-ad41-413b-8992-365598105613}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\02.Village\03.GamePlay">
-      <UniqueIdentifier>{88a976cc-6d0e-4330-8882-f8d9271ca518}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\05.HPBarPannel">
       <UniqueIdentifier>{5d838780-421f-4587-b025-597e9624f776}</UniqueIdentifier>
     </Filter>
@@ -84,6 +78,9 @@
     </Filter>
     <Filter Include="02.GameObjects\Fiona">
       <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\03.GamePlay">
+      <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -144,9 +141,6 @@
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Terrain</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Level_GamePlay.h">
-      <Filter>01.Levels\02.Village\03.GamePlay</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
@@ -164,6 +158,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\Fiona.h">
       <Filter>02.GameObjects\Fiona</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_GamePlay.h">
+      <Filter>01.Levels\03.GamePlay</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -225,9 +222,6 @@
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Terrain</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Level_GamePlay.cpp">
-      <Filter>01.Levels\02.Village\03.GamePlay</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
@@ -245,6 +239,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Fiona.cpp">
       <Filter>02.GameObjects\Fiona</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_GamePlay.cpp">
+      <Filter>01.Levels\03.GamePlay</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
