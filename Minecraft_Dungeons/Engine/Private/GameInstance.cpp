@@ -145,19 +145,19 @@ void CGameInstance::Compute_TimeDelta(const _wstring& strTimerTag)
 
 void CGameInstance::Compute_FrameCount()
 {
+#ifdef _DEBUG
 	m_fTimer_PriorityUpdate = Get_TimeDelta(TEXT("Timer_PriorityUpdate"));
 	m_fTimer_Update = Get_TimeDelta(TEXT("Timer_Update"));
 	m_fTimer_LateUpdate = Get_TimeDelta(TEXT("Timer_LateUpdate"));
 	m_fTimer_DrawCall = Get_TimeDelta(TEXT("Timer_DrawCall"));
 	m_fTimer_Present = Get_TimeDelta(TEXT("Timer_Present"));
 	m_fTimer_FrameCount = Get_TimeDelta(TEXT("Timer_FrameCount"));
+#endif // _DEBUG
 }
 
 void CGameInstance::Present_TimeCost() const
 {
-#ifndef _DEBUG
-	return;
-#endif // !_DEBUG
+#ifdef _DEBUG
 	_float fTotal = m_fTimer_PriorityUpdate
 		+ m_fTimer_Update
 		+ m_fTimer_LateUpdate
@@ -217,6 +217,7 @@ void CGameInstance::Present_TimeCost() const
 		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
 	}
 	GUI::End();
+#endif // _DEBUG
 }
 
 HRESULT CGameInstance::Change_Level(CLevel* pNewLevel)
@@ -272,7 +273,14 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-
+HRESULT CGameInstance::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+{
+	return m_pAsset_Manager->Load_Meshes(pMeshesFilePath, wstrMeshesKey);
+}
+vector<class CMesh*>* CGameInstance::Find_Meshes(const _wstring& wstrMeshesKey)
+{
+	return m_pAsset_Manager->Find_Meshes(wstrMeshesKey);
+}
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	return m_pKey_Manager->Key_Pressing(_iKey);

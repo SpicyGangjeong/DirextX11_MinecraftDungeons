@@ -82,6 +82,9 @@
     <Filter Include="02.GameObjects\UI\Pannel\HPProgressBar">
       <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Fiona">
+      <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -158,6 +161,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\HPProgressBar.h">
       <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Fiona.h">
+      <Filter>02.GameObjects\Fiona</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -237,12 +243,18 @@
     <ClCompile Include="..\Private\HPProgressBar.cpp">
       <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\Fiona.cpp">
+      <Filter>02.GameObjects\Fiona</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
       <Filter>97.ShaderFiles</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <Filter>97.ShaderFiles</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
       <Filter>97.ShaderFiles</Filter>
     </FxCompile>
   </ItemGroup>

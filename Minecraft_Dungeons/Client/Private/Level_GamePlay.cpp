@@ -4,6 +4,7 @@
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
+#include "Fiona.h"
 
 
 
@@ -94,6 +95,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::VILLAGE), ENUM_CLASS(LEVEL::VILLAGE), strLayerTag))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

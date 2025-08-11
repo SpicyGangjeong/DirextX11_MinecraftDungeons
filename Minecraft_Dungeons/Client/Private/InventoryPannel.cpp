@@ -157,6 +157,7 @@ void CInventoryPannel::Free()
 	SAFE_RELEASE(m_pTextureCom);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
+	SAFE_RELEASE(m_pUIButtonCom);
 }
 void CInventoryPannel::Describe_Entity()
 {

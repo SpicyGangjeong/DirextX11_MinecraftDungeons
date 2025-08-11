@@ -130,6 +130,15 @@
     <Filter Include="02.Element\03.Component\04.UIComponents\Text">
       <UniqueIdentifier>{2046ba93-f120-4bd1-a7a6-252cf3163b88}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\ASSIMP">
+      <UniqueIdentifier>{15c0acea-f714-4f50-9d2f-b65b71f00d24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model">
+      <UniqueIdentifier>{e32e9931-e2dd-42eb-b9d7-0b693c81c94c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\06.Mesh">
+      <UniqueIdentifier>{1a56ae82-6d7d-4764-a354-63e29ed70934}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -357,6 +366,264 @@
     <ClInclude Include="..\Public\UIButton.h">
       <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Assimp\aabb.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ai_assert.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\anim.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\AssertHandler.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Base64.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\BaseImporter.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Bitmap.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\BlobIOSystem.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ByteSwapper.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\camera.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\cexport.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\cfileio.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\cimport.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ColladaMetaData.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\color4.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\commonMetaData.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\config.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\CreateAnimMesh.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\DefaultIOStream.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\DefaultIOSystem.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\DefaultLogger.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\defs.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Exceptional.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Exporter.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\fast_atof.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\GenericProperty.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\GltfMaterial.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Hash.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Importer.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\importerdesc.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\IOStream.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\IOStreamBuffer.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\IOSystem.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\light.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\LineSplitter.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\LogAux.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Logger.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\LogStream.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\material.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\MathFunctions.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\matrix3x3.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\matrix4x4.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\MemoryIOWrapper.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\mesh.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\metadata.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\NullLogger.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ObjMaterial.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ParsingUtils.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\pbrmaterial.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\postprocess.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Profiler.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ProgressHandler.hpp">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\qnan.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\quaternion.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\RemoveComments.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\revision.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\scene.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SceneCombiner.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SGSpatialSort.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SkeletonMeshBuilder.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SmallVector.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SmoothingGroups.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\SpatialSort.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\StandardShapes.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\StreamReader.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\StreamWriter.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\StringComparison.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\StringUtils.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Subdivision.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\texture.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\TinyFormatter.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\types.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\vector2.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\vector3.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\version.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Vertex.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\XmlParser.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\XMLTools.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\ZipArchiveIOSystem.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\port\AndroidJNI\AndroidJNIIOSystem.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\port\AndroidJNI\BundledAssetIOSystem.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Compiler\poppack1.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Compiler\pstdint.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Assimp\Compiler\pushpack1.h">
+      <Filter>99.Define\ASSIMP</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Mesh.h">
+      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Model.h">
+      <Filter>02.Element\03.Component\05.Model</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -467,6 +734,12 @@
     <ClCompile Include="..\Private\UIButton.cpp">
       <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\Mesh.cpp">
+      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Model.cpp">
+      <Filter>02.Element\03.Component\05.Model</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">
@@ -483,6 +756,39 @@
     </None>
     <None Include="cpp.hint">
       <Filter>99.Define\DEFAULT</Filter>
+    </None>
+    <None Include="..\Public\Assimp\color4.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\config.h.in">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\material.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\matrix3x3.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\matrix4x4.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\module.modulemap">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\quaternion.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\revision.h.in">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\SmoothingGroups.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\vector2.inl">
+      <Filter>99.Define\ASSIMP</Filter>
+    </None>
+    <None Include="..\Public\Assimp\vector3.inl">
+      <Filter>99.Define\ASSIMP</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

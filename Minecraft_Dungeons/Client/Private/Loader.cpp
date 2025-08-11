@@ -6,6 +6,7 @@
 #include "InventoryPannel.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
+#include "Fiona.h"
 
 //#include "Effect.h"
 //#include "Terrain.h"
@@ -124,6 +125,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::VILLAGE), CDebugCamera::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::VILLAGE), CFiona::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 
