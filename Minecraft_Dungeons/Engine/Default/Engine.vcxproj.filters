@@ -624,6 +624,9 @@
     <ClInclude Include="..\Public\Model.h">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\UIProgressBar.h">
+      <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -739,6 +742,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Model.cpp">
       <Filter>02.Element\03.Component\05.Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\UIProgressBar.cpp">
+      <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
