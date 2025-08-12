@@ -1,0 +1,47 @@
+﻿#pragma once
+
+#include "Client_Define.h"
+#include "Pannel.h"
+
+NS_BEGIN(Engine)
+class CTexture;
+class CShader;
+class CVIBuffer_Rect;
+NS_END
+
+NS_BEGIN(Client)
+
+class CSkillSlot final : public CPannel
+{
+private:
+	CSkillSlot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CSkillSlot(const CSkillSlot& rhs);
+	virtual ~CSkillSlot() = default;
+
+public:
+	virtual void Priority_Update(_float fTimeDelta) override;
+	virtual void Update(_float fTimeDelta) override;
+	virtual void Late_Update(_float fTimeDelta) override;
+	virtual HRESULT Render() override;
+	virtual _string GetType() const override { return "SkillSlot_Pannel"; }
+
+private:
+	CTexture* m_pTextureCom = { nullptr };
+	CShader* m_pShaderCom = { nullptr };
+	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
+
+private:
+	virtual HRESULT			Bind_ShaderResources() override;
+	virtual HRESULT			Ready_Components(void* pArg) override;
+	virtual HRESULT			Initialize_Prototype() override;
+	virtual HRESULT			Initialize(void* pArg) override;
+	virtual HRESULT			Organize_UI() override;
+
+public:
+	static CSkillSlot* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
+	virtual void Free() override;
+	void Describe_Entity() override;
+};
+
+NS_END

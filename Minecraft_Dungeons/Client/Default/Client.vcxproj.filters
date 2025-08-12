@@ -73,14 +73,23 @@
     <Filter Include="02.GameObjects\UI\Pannel\03.HotBarPannel">
       <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HPProgressBar">
-      <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Fiona">
       <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
     </Filter>
     <Filter Include="01.Levels\03.GamePlay">
       <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\07.HPProgressBar">
+      <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\08.SkillSlot">
+      <UniqueIdentifier>{2aa34d36-8a71-461d-b168-a407ef894e06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.InfoContainer">
+      <UniqueIdentifier>{35b87bb4-2af1-4034-8bab-e07ff91e1375}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.InfoContainer\00.PlayerInfo">
+      <UniqueIdentifier>{1d144e73-a0ce-4dba-bc61-6905ad0f4b2e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -154,13 +163,19 @@
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HPProgressBar.h">
-      <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
+      <Filter>02.GameObjects\UI\Pannel\07.HPProgressBar</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fiona.h">
       <Filter>02.GameObjects\Fiona</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_GamePlay.h">
       <Filter>01.Levels\03.GamePlay</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\SkillSlot.h">
+      <Filter>02.GameObjects\UI\Pannel\08.SkillSlot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\PlayerInfo.h">
+      <Filter>03.InfoContainer\00.PlayerInfo</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -235,13 +250,19 @@
       <Filter>02.GameObjects\UI\Pannel\06.ArrowSlotPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HPProgressBar.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HPProgressBar</Filter>
+      <Filter>02.GameObjects\UI\Pannel\07.HPProgressBar</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Fiona.cpp">
       <Filter>02.GameObjects\Fiona</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
       <Filter>01.Levels\03.GamePlay</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SkillSlot.cpp">
+      <Filter>02.GameObjects\UI\Pannel\08.SkillSlot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\PlayerInfo.cpp">
+      <Filter>03.InfoContainer\00.PlayerInfo</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -225,8 +225,11 @@ void CRenderer::Render_Priority()
 {
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::PRIORITY)])
 	{
-		if (nullptr != pRenderObject)
-			pRenderObject->Render();
+		if (nullptr != pRenderObject) {
+			if (FAILED(pRenderObject->Render())) {
+				assert(false);
+			}
+		}
 
 		SAFE_RELEASE(pRenderObject);
 	}
@@ -238,8 +241,11 @@ void CRenderer::Render_NonBlend()
 {
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::NONBLEND)])
 	{
-		if (nullptr != pRenderObject)
-			pRenderObject->Render();
+		if (nullptr != pRenderObject) {
+			if (FAILED(pRenderObject->Render())) {
+				assert(false);
+			}
+		}
 
 		SAFE_RELEASE(pRenderObject);
 	}
@@ -251,8 +257,11 @@ void CRenderer::Render_Blend()
 {
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::BLEND)])
 	{
-		if (nullptr != pRenderObject)
-			pRenderObject->Render();
+		if (nullptr != pRenderObject) {
+			if (FAILED(pRenderObject->Render())) {
+				assert(false);
+			}
+		}
 
 		SAFE_RELEASE(pRenderObject);
 	}
@@ -262,13 +271,13 @@ void CRenderer::Render_Blend()
 
 void CRenderer::Render_UI()
 {
-	GUI::Begin("Renderer_UnSorted");
-	for (auto& iter : m_RenderObjects[ENUM_CLASS(RENDER::UI)]) {
-		GUI::Text(iter->GetType().c_str());
-		GUI::SameLine();
-		GUI::Text("\t%f", static_cast<CUIObject*>(iter)->Get_ZPos());
-	}
-	GUI::End();
+	//GUI::Begin("Renderer_UnSorted");
+	//for (auto& iter : m_RenderObjects[ENUM_CLASS(RENDER::UI)]) {
+	//	GUI::Text(iter->GetType().c_str());
+	//	GUI::SameLine();
+	//	GUI::Text("\t%f", static_cast<CUIObject*>(iter)->Get_ZPos());
+	//}
+	//GUI::End();
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].sort([](CGameObject* pDest, CGameObject* pSrc)->_bool {
 
 		_float3 vDstPos = {};
@@ -279,13 +288,13 @@ void CRenderer::Render_UI()
 		return vDstPos.z > vSrcPos.z;
 		}); // z 소팅
 
-	GUI::Begin("Renderer_Sorted");
-	for (auto& iter : m_RenderObjects[ENUM_CLASS(RENDER::UI)]) {
-		GUI::Text(iter->GetType().c_str());
-		GUI::SameLine();
-		GUI::Text("\t%f", static_cast<CUIObject*>(iter)->Get_ZPos());
-	}
-	GUI::End();
+	//GUI::Begin("Renderer_Sorted");
+	//for (auto& iter : m_RenderObjects[ENUM_CLASS(RENDER::UI)]) {
+	//	GUI::Text(iter->GetType().c_str());
+	//	GUI::SameLine();
+	//	GUI::Text("\t%f", static_cast<CUIObject*>(iter)->Get_ZPos());
+	//}
+	//GUI::End();
 
 	ID3D11RasterizerState* pRSOld = { nullptr };
 	m_pContext->RSGetState(&pRSOld);
@@ -304,8 +313,11 @@ void CRenderer::Render_UI()
 
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::UI)])
 	{
-		if (nullptr != pRenderObject)
-			pRenderObject->Render();
+		if (nullptr != pRenderObject) {
+			if (FAILED(pRenderObject->Render())) {
+				assert(false);
+			}
+		}
 
 		SAFE_RELEASE(pRenderObject);
 	}
