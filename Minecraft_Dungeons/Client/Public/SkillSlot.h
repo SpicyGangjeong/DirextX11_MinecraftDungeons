@@ -13,6 +13,11 @@ NS_BEGIN(Client)
 
 class CSkillSlot final : public CPannel
 {
+public:
+	typedef struct tagSkillDesc {
+		void* pSkill = { nullptr };
+		_int iInputKey = { -1 };
+	}SKILLDESC;
 private:
 	CSkillSlot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CSkillSlot(const CSkillSlot& rhs);

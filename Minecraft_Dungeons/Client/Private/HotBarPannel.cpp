@@ -1,9 +1,10 @@
 ﻿#include "pch.h"
 #include "HotBarPannel.h"
-
 #include "Canvas.h"
 #include "HpBarPannel.h"
 #include "ArrowSlotPannel.h"
+#include "SteveSkillPannel.h"
+#include "ReaperSkillPannel.h"
 
 CHotBarPannel::CHotBarPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -103,7 +104,7 @@ HRESULT	CHotBarPannel::Initialize(void* pArg)
 }
 HRESULT			CHotBarPannel::Organize_UI()
 {
-	{
+	{ // CHpBarPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 155.f;
 		UIDesc.fSizeY = 147.f;
@@ -111,12 +112,11 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
-
-	{
+	{ // CArrowSlotPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 81.f;
 		UIDesc.fSizeY = 98.f;
@@ -124,7 +124,31 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{ // CSteveSkillPannel
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 280.f;
+		UIDesc.fSizeY = 110.f;
+		UIDesc.fX = m_fX - (UIDesc.fSizeX * 0.5f + 20.f);
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{ // CReaperSkillPannel
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 280.f;
+		UIDesc.fSizeY = 110.f;
+		UIDesc.fX = m_fX + (UIDesc.fSizeX * 0.5f + 20.f);
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}

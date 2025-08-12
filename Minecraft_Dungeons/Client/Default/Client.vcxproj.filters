@@ -91,6 +91,12 @@
     <Filter Include="03.InfoContainer\00.PlayerInfo">
       <UniqueIdentifier>{1d144e73-a0ce-4dba-bc61-6905ad0f4b2e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\09.SteaveSkillPannel">
+      <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.ReaperSkillPannel">
+      <UniqueIdentifier>{6544fa82-88d6-46ed-900b-cb39cc212420}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -176,6 +182,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\PlayerInfo.h">
       <Filter>03.InfoContainer\00.PlayerInfo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\SteveSkillPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\09.SteaveSkillPannel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ReaperSkillPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\10.ReaperSkillPannel</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -263,6 +275,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\PlayerInfo.cpp">
       <Filter>03.InfoContainer\00.PlayerInfo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SteveSkillPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\09.SteaveSkillPannel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ReaperSkillPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\10.ReaperSkillPannel</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

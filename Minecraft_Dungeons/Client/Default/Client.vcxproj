@@ -175,7 +175,9 @@
     <ClInclude Include="..\Public\Pannel.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\PlayerInfo.h" />
+    <ClInclude Include="..\Public\ReaperSkillPannel.h" />
     <ClInclude Include="..\Public\SkillSlot.h" />
+    <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
@@ -207,7 +209,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\PlayerInfo.cpp" />
+    <ClCompile Include="..\Private\ReaperSkillPannel.cpp" />
     <ClCompile Include="..\Private\SkillSlot.cpp" />
+    <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
