@@ -1,8 +1,6 @@
 ﻿#include "pch.h"
 #include "HPProgressBar.h"
 
-#include "Canvas.h"
-
 CHPProgressBar::CHPProgressBar(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
 {
@@ -19,6 +17,9 @@ void CHPProgressBar::Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::Update(_float fTimeDelta)
 {
+	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_fInitialValue);
+	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
+	m_vScale.y = fRatio * m_fInitialValue;
 	Update_Transform(m_pTransformCom);
 }
 void CHPProgressBar::Late_Update(_float fTimeDelta)
@@ -75,6 +76,15 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
+	CUIProgressBar::PROGRESSBARDESC UIDesc = {};
+	UIDesc.fMax = m_vScale.y;
+	UIDesc.fMin = 0.f;
+	UIDesc.fValue = m_vScale.y;
+	m_fInitialValue = m_vScale.y;
+	m_fValue = m_vScale.y;
+	if (FAILED(Add_Component<CUIProgressBar>(ENUM_CLASS(LEVEL::STATIC), &m_pUIProgressBar, &UIDesc))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT	CHPProgressBar::Initialize_Prototype()
@@ -135,6 +145,7 @@ void CHPProgressBar::Free()
 	SAFE_RELEASE(m_pTextureCom);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
+	SAFE_RELEASE(m_pUIProgressBar);
 }
 void CHPProgressBar::Describe_Entity()
 {

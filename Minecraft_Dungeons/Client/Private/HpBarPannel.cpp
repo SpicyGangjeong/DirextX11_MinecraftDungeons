@@ -106,8 +106,8 @@ HRESULT			CHpBarPannel::Organize_UI()
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 155.f;
 		UIDesc.fSizeY = 147.f;
-		UIDesc.fX = _float(g_iWinSizeX >> 1);
-		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fX = m_fX;
+		UIDesc.fY = m_fY;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHPProgressBar>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {

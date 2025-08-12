@@ -54,6 +54,9 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CUIButton>(g_iStaticLevel, CUIButton::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(Add_Prototype<CUIProgressBar>(g_iStaticLevel, CUIProgressBar::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CModel>(g_iStaticLevel, CModel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

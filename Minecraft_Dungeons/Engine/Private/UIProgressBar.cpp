@@ -16,7 +16,7 @@ _float CUIProgressBar::Get_Ratio(_float fValue)
 	m_fValue = fValue;
 	_float fOut = (m_fValue - m_fMin) / (m_fMax - m_fMin);
 	if (fOut <= 0.f) {
-		return 0.f
+		return 0.f;
 	}
 	else {
 		return fOut;
@@ -30,7 +30,7 @@ HRESULT CUIProgressBar::Initialize_Prototype()
 
 HRESULT CUIProgressBar::Initialize(void* pArg)
 {
-	BUTTONDESC* pDesc = static_cast<BUTTONDESC*>(pArg);
+	PROGRESSBARDESC* pDesc = static_cast<PROGRESSBARDESC*>(pArg);
 	m_fMax = pDesc->fMax;
 	m_fMin = pDesc->fMin;
 	m_fValue = pDesc->fValue;

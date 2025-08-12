@@ -7,9 +7,9 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CUIProgressBar final : public CComponent
 {
 public:
-	typedef struct tagUIButtonDesc {
+	typedef struct tagUIProgressBarDesc{
 		_float fMin{}, fMax{ 1.f }, fValue{ 0.5f };
-	}BUTTONDESC;
+	}PROGRESSBARDESC;
 private:
 	CUIProgressBar(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CUIProgressBar(const CUIProgressBar& rhs);

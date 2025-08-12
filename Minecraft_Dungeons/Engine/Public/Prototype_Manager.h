@@ -6,6 +6,7 @@
 #include "VIBuffer_Rect.h"
 #include "VIBuffer_Terrain.h"
 #include "UIButton.h"
+#include "UIProgressBar.h"
 #include "Model.h"
 #include "Mesh.h"
 
