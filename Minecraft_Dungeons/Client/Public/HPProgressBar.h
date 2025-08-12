@@ -32,7 +32,7 @@ private:
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 	CUIProgressBar* m_pUIProgressBar = { nullptr };
 	_float	m_fValue = { 0.f };
-	_float m_fInitialValue = { 0.f };
+	_float m_fRealSize = { 0.f };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

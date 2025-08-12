@@ -17,9 +17,9 @@ void CHPProgressBar::Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::Update(_float fTimeDelta)
 {
-	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_fInitialValue);
+	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vScale.y);
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
-	m_vScale.y = fRatio * m_fInitialValue;
+	m_fRealSize = fRatio * m_vScale.y;
 	Update_Transform(m_pTransformCom);
 }
 void CHPProgressBar::Late_Update(_float fTimeDelta)
@@ -30,6 +30,24 @@ void CHPProgressBar::Late_Update(_float fTimeDelta)
 }
 HRESULT CHPProgressBar::Render()
 {
+	_uint iOld = 0;
+	m_pContext->RSGetScissorRects(&iOld, nullptr);
+	vector<D3D11_RECT> rcOlds = {};
+
+	if (iOld > 0) {
+		rcOlds.resize(iOld);
+		m_pContext->RSGetScissorRects(&iOld, &rcOlds[0]);
+	}
+
+	D3D11_RECT rc = Get_UIRect();
+	rc.top = rc.bottom - (LONG)m_fRealSize;
+	m_pContext->RSSetScissorRects(1, &rc);
+
+	ID3D11RasterizerState* pRsOld = {};
+	m_pContext->RSGetState(&pRsOld);
+
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"));
+
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -42,6 +60,14 @@ HRESULT CHPProgressBar::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
+	if (iOld > 0) {
+		m_pContext->RSSetScissorRects(iOld, &rcOlds[0]);
+	}
+	else {
+		m_pContext->RSSetScissorRects(iOld, nullptr);
+	}
+	m_pContext->RSSetState(pRsOld);
+	SAFE_RELEASE(pRsOld);
 	return S_OK;
 }
 
@@ -80,7 +106,7 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	UIDesc.fMax = m_vScale.y;
 	UIDesc.fMin = 0.f;
 	UIDesc.fValue = m_vScale.y;
-	m_fInitialValue = m_vScale.y;
+	m_fRealSize = m_vScale.y;
 	m_fValue = m_vScale.y;
 	if (FAILED(Add_Component<CUIProgressBar>(ENUM_CLASS(LEVEL::STATIC), &m_pUIProgressBar, &UIDesc))) {
 		return E_FAIL;

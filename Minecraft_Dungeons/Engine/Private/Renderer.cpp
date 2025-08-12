@@ -24,6 +24,15 @@ HRESULT CRenderer::Initialize()
 		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
 	}
 	{
+		D3D11_RASTERIZER_DESC rsDesc = {};
+		rsDesc.FillMode = D3D11_FILL_SOLID;
+		rsDesc.CullMode = D3D11_CULL_BACK;
+		rsDesc.FrontCounterClockwise = false;
+		rsDesc.DepthClipEnable = true;
+		rsDesc.ScissorEnable = true;
+		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"), &rsDesc);
+	}
+	{
 		D3D11_BLEND_DESC bsDesc = {};
 		bsDesc.AlphaToCoverageEnable = FALSE;
 		bsDesc.IndependentBlendEnable = FALSE;
@@ -41,7 +50,37 @@ HRESULT CRenderer::Initialize()
 		bsDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
 		Add_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC"), &bsDesc);
 	}
+	{
+		//typedef struct D3D11_DEPTH_STENCIL_DESC
+		//{
+		//	BOOL DepthEnable;
+		//	D3D11_DEPTH_WRITE_MASK DepthWriteMask;
+		//	D3D11_COMPARISON_FUNC DepthFunc;
+		//	BOOL StencilEnable;
+		//	UINT8 StencilReadMask;
+		//	UINT8 StencilWriteMask;
+		//	D3D11_DEPTH_STENCILOP_DESC FrontFace;
+		//	D3D11_DEPTH_STENCILOP_DESC BackFace;
+		//} 	D3D11_DEPTH_STENCIL_DESC;
 
+		//D3D11_DEPTH_STENCILOP_DESC allFaceDesc = {};
+		//allFaceDesc.StencilFailOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+		//allFaceDesc.StencilDepthFailOp= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+		//allFaceDesc.StencilPassOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+		//allFaceDesc.StencilFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_ALWAYS;
+
+		//D3D11_DEPTH_STENCIL_DESC dsDesc = {};
+		//dsDesc.DepthEnable = FALSE;
+		//dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK::D3D11_DEPTH_WRITE_MASK_ZERO;
+		//dsDesc.DepthFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_LESS;
+		//dsDesc.StencilEnable = TRUE;
+		//dsDesc.StencilReadMask = 0xff;
+		//dsDesc.StencilWriteMask = 0xff;
+		//dsDesc.FrontFace = allFaceDesc;
+		//dsDesc.BackFace = allFaceDesc;
+
+		//Add_RenderState(RENDERSTATE::DEPTHSTENCIL, TEXT("DS_UI"), &dsDesc);
+	}
 	return S_OK;
 }
 
@@ -82,11 +121,11 @@ HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& wst
 		}
 			break;
 		case RENDERSTATE::DEPTHSTENCIL:
-		//{
-		//	ID3D11DepthStencilState* pOut = { nullptr };
-		//	m_pDevice->CreateDepthStencilState(static_cast<D3D11_DEPTH_STENCIL_DESC*>(pDesc), &pOut);
-		//	m_mapDepthStencilState.emplace(wstrRenderStateTag, pOut);
-		//}
+		{
+			ID3D11DepthStencilState* pOut = { nullptr };
+			m_pDevice->CreateDepthStencilState(static_cast<D3D11_DEPTH_STENCIL_DESC*>(pDesc), &pOut);
+			m_mapDepthStencilState.emplace(wstrRenderStateTag, pOut);
+		}
 			break;
 		default:
 			return E_FAIL;
@@ -126,7 +165,7 @@ HRESULT CRenderer::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wst
 		}
 			break;
 		case RENDERSTATE::DEPTHSTENCIL:
-			 //m_pContext->OMSetDepthStencilState(static_cast<ID3D11DepthStencilState*>(pResult));
+			 //m_pContext->OMSetDepthStencilState(static_cast<ID3D11DepthStencilState*>(pResult), 1);
 			return S_OK;
 			break;
 		default:
@@ -272,6 +311,7 @@ void CRenderer::Render_UI()
 	}
 
 	m_pContext->RSSetState(pRSOld);
+	SAFE_RELEASE(pRSOld);
 	m_pContext->OMSetBlendState(pBSOld, blendfactor, r);
 
 
