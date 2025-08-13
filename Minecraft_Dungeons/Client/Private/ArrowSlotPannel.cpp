@@ -13,18 +13,21 @@ CArrowSlotPannel::CArrowSlotPannel(const CArrowSlotPannel& rhs)
 
 }
 
-void CArrowSlotPannel::Priority_Update(_float fTimeDelta)
+void CArrowSlotPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CArrowSlotPannel::Update(_float fTimeDelta)
+void CArrowSlotPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CArrowSlotPannel::Late_Update(_float fTimeDelta)
+void CArrowSlotPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CArrowSlotPannel::Render()

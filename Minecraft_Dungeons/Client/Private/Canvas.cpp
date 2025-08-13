@@ -14,14 +14,17 @@ CCanvas::CCanvas(const CCanvas& rhs)
 
 void CCanvas::Priority_Update(_float fTimeDelta)
 {
+	UI_Priority_Update(fTimeDelta);
 }
 
 void CCanvas::Update(_float fTimeDelta)
 {
+	UI_Update(fTimeDelta);
 }
 
 void CCanvas::Late_Update(_float fTimeDelta)
 {
+	UI_Late_Update(fTimeDelta);
 }
 
 HRESULT CCanvas::Render()

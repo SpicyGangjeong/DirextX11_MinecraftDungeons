@@ -14,18 +14,21 @@ CHpBarPannel::CHpBarPannel(const CHpBarPannel& rhs)
 
 }
 
-void CHpBarPannel::Priority_Update(_float fTimeDelta)
+void CHpBarPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CHpBarPannel::Update(_float fTimeDelta)
+void CHpBarPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CHpBarPannel::Late_Update(_float fTimeDelta)
+void CHpBarPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CHpBarPannel::Render()
@@ -106,8 +109,8 @@ HRESULT			CHpBarPannel::Organize_UI()
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 130.f;
 		UIDesc.fSizeY = 96.f;
-		UIDesc.fX = m_fX;
-		UIDesc.fY = m_fY - 3.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f - 3.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHPProgressBar>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {

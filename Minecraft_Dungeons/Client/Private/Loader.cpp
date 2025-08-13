@@ -7,6 +7,7 @@
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "Fiona.h"
+#include "SkillSlot.h"
 
 
 #include "HotBarPannel.h"
@@ -135,6 +136,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSlot%d.png"), TEXT("SkillSlot"), 4))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Models/Fiona/fiona_D.png"), TEXT("fiona_D"), 1))) {
 		return E_FAIL;
 	}
@@ -186,6 +191,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CReaperSkillPannel>(ENUM_CLASS(LEVEL::STATIC), CReaperSkillPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), CSkillSlot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

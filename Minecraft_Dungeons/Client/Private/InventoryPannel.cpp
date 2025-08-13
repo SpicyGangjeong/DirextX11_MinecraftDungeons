@@ -13,19 +13,22 @@ CInventoryPannel::CInventoryPannel(const CInventoryPannel& rhs)
 
 }
 
-void CInventoryPannel::Priority_Update(_float fTimeDelta)
+void CInventoryPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CInventoryPannel::Update(_float fTimeDelta)
+void CInventoryPannel::UI_Update(_float fTimeDelta)
 {
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CInventoryPannel::Late_Update(_float fTimeDelta)
+void CInventoryPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CInventoryPannel::Render()

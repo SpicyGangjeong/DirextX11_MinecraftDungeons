@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "SteveSkillPannel.h"
-#include "Canvas.h"
+#include "SkillSlot.h"
 
 CSteveSkillPannel::CSteveSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -12,18 +12,21 @@ CSteveSkillPannel::CSteveSkillPannel(const CSteveSkillPannel& rhs)
 
 }
 
-void CSteveSkillPannel::Priority_Update(_float fTimeDelta)
+void CSteveSkillPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CSteveSkillPannel::Update(_float fTimeDelta)
+void CSteveSkillPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CSteveSkillPannel::Late_Update(_float fTimeDelta)
+void CSteveSkillPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CSteveSkillPannel::Render()
@@ -100,6 +103,19 @@ HRESULT	CSteveSkillPannel::Initialize(void* pArg)
 }
 HRESULT			CSteveSkillPannel::Organize_UI()
 {
+	for (int i = 0; i < 3; ++i)
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 92.f;
+		UIDesc.fSizeY = 92.f;
+		UIDesc.fX = -(m_vTexSize.x * 0.5f) + 8.f + (UIDesc.fSizeX * 0.5f) + 100.f * i;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

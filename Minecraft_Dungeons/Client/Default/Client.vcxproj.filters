@@ -25,17 +25,8 @@
     <Filter Include="02.GameObjects\UI\Canvas">
       <UniqueIdentifier>{1277182b-7daa-4539-b798-8347bc50f1b4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Canvas\LogoCanvas">
-      <UniqueIdentifier>{ae076e2c-fcd0-4df2-bad4-169a629bb074}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel">
       <UniqueIdentifier>{3923299b-7c8e-4544-b48d-44498eead34c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Canvas\LoadingCanvas">
-      <UniqueIdentifier>{a19cf0ab-7835-46d8-83d4-a8bc1abb1775}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Canvas\GamePlayCanvas">
-      <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
     </Filter>
     <Filter Include="01.Levels\00.Loading">
       <UniqueIdentifier>{2ac3f751-30be-4de4-a0af-452f47e4f926}</UniqueIdentifier>
@@ -91,11 +82,20 @@
     <Filter Include="03.InfoContainer\00.PlayerInfo">
       <UniqueIdentifier>{1d144e73-a0ce-4dba-bc61-6905ad0f4b2e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\09.SteaveSkillPannel">
-      <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\10.ReaperSkillPannel">
       <UniqueIdentifier>{6544fa82-88d6-46ed-900b-cb39cc212420}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\09.SteveSkillPannel">
+      <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas\00.LoadingCanvas">
+      <UniqueIdentifier>{a19cf0ab-7835-46d8-83d4-a8bc1abb1775}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas\01.LogoCanvas">
+      <UniqueIdentifier>{ae076e2c-fcd0-4df2-bad4-169a629bb074}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Canvas\02.GamePlayCanvas">
+      <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -121,7 +121,7 @@
       <Filter>00.MainApp</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\LogoCanvas.h">
-      <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\01.LogoCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_Loading.h">
       <Filter>01.Levels\00.Loading</Filter>
@@ -145,10 +145,10 @@
       <Filter>02.GameObjects\UI\Pannel\00.LoadingPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\LoadingCanvas.h">
-      <Filter>02.GameObjects\UI\Canvas\LoadingCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\00.LoadingCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\GamePlayCanvas.h">
-      <Filter>02.GameObjects\UI\Canvas\GamePlayCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\02.GamePlayCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\InventoryPannel.h">
       <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
@@ -184,7 +184,7 @@
       <Filter>03.InfoContainer\00.PlayerInfo</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SteveSkillPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\09.SteaveSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\09.SteveSkillPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\ReaperSkillPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.ReaperSkillPannel</Filter>
@@ -214,7 +214,7 @@
       <Filter>98.Default</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\LogoCanvas.cpp">
-      <Filter>02.GameObjects\UI\Canvas\LogoCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\01.LogoCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_Loading.cpp">
       <Filter>01.Levels\00.Loading</Filter>
@@ -238,10 +238,10 @@
       <Filter>02.GameObjects\UI\Pannel\00.LoadingPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\LoadingCanvas.cpp">
-      <Filter>02.GameObjects\UI\Canvas\LoadingCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\00.LoadingCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\GamePlayCanvas.cpp">
-      <Filter>02.GameObjects\UI\Canvas\GamePlayCanvas</Filter>
+      <Filter>02.GameObjects\UI\Canvas\02.GamePlayCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\InventoryPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\02.InventoryPannel</Filter>
@@ -277,7 +277,7 @@
       <Filter>03.InfoContainer\00.PlayerInfo</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SteveSkillPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\09.SteaveSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\09.SteveSkillPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.ReaperSkillPannel</Filter>

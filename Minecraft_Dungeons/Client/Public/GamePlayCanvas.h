@@ -18,9 +18,9 @@ private:
 	virtual ~CGamePlayCanvas() = default;
 
 public:
-	virtual void Priority_Update(_float fTimeDelta) override;
-	virtual void Update(_float fTimeDelta) override;
-	virtual void Late_Update(_float fTimeDelta) override;
+	virtual void UI_Priority_Update(_float fTimeDelta) override;
+	virtual void UI_Update(_float fTimeDelta) override;
+	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
 private:

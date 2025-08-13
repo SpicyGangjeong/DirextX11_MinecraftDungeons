@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "LogoPannel.h"
-
 #include "Canvas.h"
 
 CLogoPannel::CLogoPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -13,22 +12,31 @@ CLogoPannel::CLogoPannel(const CLogoPannel& rhs)
 
 }
 
-void CLogoPannel::Priority_Update(_float fTimeDelta) 
+void CLogoPannel::UI_Priority_Update(_float fTimeDelta) 
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CLogoPannel::Update(_float fTimeDelta) 
+void CLogoPannel::UI_Update(_float fTimeDelta) 
 {
+	GUI::Begin("LOGOPANNEL");
+	GUI::DragFloat("m_fX", &m_fX);
+	GUI::DragFloat("m_fY", &m_fY);
+	RECT rc = Get_UIRect();
+	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
+	GUI::End();
 	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_bVisible = false;
 	}
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CLogoPannel::Late_Update(_float fTimeDelta) 
+void CLogoPannel::UI_Late_Update(_float fTimeDelta) 
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CLogoPannel::Render() 
