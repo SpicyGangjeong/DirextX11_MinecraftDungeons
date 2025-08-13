@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "ReaperSkillPannel.h"
-#include "Canvas.h"
+#include "SkillSlot.h"
+#include "SkillPannelCover.h"
 
 CReaperSkillPannel::CReaperSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -52,7 +53,7 @@ HRESULT			CReaperSkillPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 8))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -68,7 +69,7 @@ HRESULT			CReaperSkillPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
+		m_pGameInstance->Find_Textures(TEXT("SkillSide"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -103,6 +104,33 @@ HRESULT	CReaperSkillPannel::Initialize(void* pArg)
 }
 HRESULT			CReaperSkillPannel::Organize_UI()
 {
+	for (int i = 0; i < 2; ++i) {
+		for (int j = 0; j < 4; ++j)
+		{
+			CUIObject::UIOBJECT_DESC UIDesc = {};
+			UIDesc.fSizeX = 46.f;
+			UIDesc.fSizeY = 46.f;
+			UIDesc.fX = -(m_vTexSize.x * 0.5f) + 4.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 4.f) * j;
+			UIDesc.fY = -(m_vTexSize.y * 0.5f) + 4.f + (UIDesc.fSizeY * 0.5f) + (UIDesc.fSizeY + 4.f) * i;
+			UIDesc.fSpeedPerSec = 5.f;
+			UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+				return E_FAIL;
+			}
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x;
+		UIDesc.fSizeY = m_vTexSize.y;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

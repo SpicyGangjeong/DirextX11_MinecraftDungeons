@@ -229,6 +229,10 @@ _uint CGameInstance::Get_CurrentLevelID()
 {
 	return m_pLevel_Manager->Get_Current_LevelID();
 }
+_uint CGameInstance::Get_NextLevelID()
+{
+	return m_pLevel_Manager->Get_NextLevelID();
+}
 
 CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag)
 {

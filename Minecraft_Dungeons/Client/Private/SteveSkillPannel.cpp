@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "SteveSkillPannel.h"
 #include "SkillSlot.h"
+#include "SkillPannelCover.h"
 
 CSteveSkillPannel::CSteveSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -18,6 +19,7 @@ void CSteveSkillPannel::UI_Priority_Update(_float fTimeDelta)
 }
 void CSteveSkillPannel::UI_Update(_float fTimeDelta)
 {
+	//GUI::DragFloat3("SteveSkillScale", reinterpret_cast<_float*>(&m_vScale.x), 0.05f);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
@@ -52,7 +54,7 @@ HRESULT			CSteveSkillPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 6))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -68,7 +70,7 @@ HRESULT			CSteveSkillPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
+		m_pGameInstance->Find_Textures(TEXT("SkillSide"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -108,11 +110,23 @@ HRESULT			CSteveSkillPannel::Organize_UI()
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 92.f;
 		UIDesc.fSizeY = 92.f;
-		UIDesc.fX = -(m_vTexSize.x * 0.5f) + 8.f + (UIDesc.fSizeX * 0.5f) + 100.f * i;
+		UIDesc.fX = -(m_vTexSize.x * 0.5f) + 8.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 8.f) * i;
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x;
+		UIDesc.fSizeY = m_vTexSize.y;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
