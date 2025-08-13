@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="98.Default">
-      <UniqueIdentifier>{43b5ea39-b026-4059-b39a-7627f16a03f1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="99.Define">
       <UniqueIdentifier>{fbb57fa9-3ce6-4e8d-84ae-262457268ff0}</UniqueIdentifier>
     </Filter>
@@ -15,9 +12,6 @@
     </Filter>
     <Filter Include="02.GameObjects">
       <UniqueIdentifier>{9019859f-0483-4b95-95e6-0d942a018ee5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="97.ShaderFiles">
-      <UniqueIdentifier>{5bbcc407-e96c-4a62-bfbc-d07ff5646123}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\UI">
       <UniqueIdentifier>{fe974493-300c-4cd6-8121-b97a871eb387}</UniqueIdentifier>
@@ -51,12 +45,6 @@
     </Filter>
     <Filter Include="01.Levels\03.GamePlay">
       <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="03.InfoContainer">
-      <UniqueIdentifier>{35b87bb4-2af1-4034-8bab-e07ff91e1375}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="03.InfoContainer\00.PlayerInfo">
-      <UniqueIdentifier>{1d144e73-a0ce-4dba-bc61-6905ad0f4b2e}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\UI\Canvas\00.LoadingCanvas">
       <UniqueIdentifier>{a19cf0ab-7835-46d8-83d4-a8bc1abb1775}</UniqueIdentifier>
@@ -109,19 +97,46 @@
     <Filter Include="02.GameObjects\UI\Pannel\HotBar\06.ArrowSlotPannel">
       <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator">
+      <UniqueIdentifier>{63a41a54-bb18-4bbd-a962-3097ae6021d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DummyPlayer">
+      <UniqueIdentifier>{3aa09ef0-f0c2-461c-a495-c17d23c614c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic">
+      <UniqueIdentifier>{d63875f9-7f2c-4936-8f5c-6990bbf653f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\01.SHADER">
+      <UniqueIdentifier>{5bbcc407-e96c-4a62-bfbc-d07ff5646123}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\00.DEFAULT">
+      <UniqueIdentifier>{43b5ea39-b026-4059-b39a-7627f16a03f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Information">
+      <UniqueIdentifier>{35b87bb4-2af1-4034-8bab-e07ff91e1375}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Information\00.PlayerInfo">
+      <UniqueIdentifier>{1d144e73-a0ce-4dba-bc61-6905ad0f4b2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill">
+      <UniqueIdentifier>{15bcd061-8407-4309-a77a-00c056fdc9af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Item">
+      <UniqueIdentifier>{c8ba99e1-520d-47a3-98ce-575406683d26}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClInclude>
     <ClInclude Include="framework.h">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClInclude>
     <ClInclude Include="targetver.h">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Client_Define.h">
       <Filter>99.Define</Filter>
@@ -193,7 +208,7 @@
       <Filter>02.GameObjects\UI\Pannel\HotBar\13.SkillSlot</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\PlayerInfo.h">
-      <Filter>03.InfoContainer\00.PlayerInfo</Filter>
+      <Filter>03.Information\00.PlayerInfo</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SteveSkillPannel.h">
       <Filter>02.GameObjects\UI\Pannel\HotBar\10.SteveSkillPannel</Filter>
@@ -204,29 +219,38 @@
     <ClInclude Include="..\Public\SkillPannelCover.h">
       <Filter>02.GameObjects\UI\Pannel\HotBar\12.SkillPannelCover</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SkillIndicator.h">
+      <Filter>02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyPlayer.h">
+      <Filter>02.GameObjects\DummyPlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill.h">
+      <Filter>04.Mechanic\Skill</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </Image>
     <Image Include="small.ico">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </Image>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Client.cpp">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\MainApp.cpp">
       <Filter>00.MainApp</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\pch.cpp">
-      <Filter>98.Default</Filter>
+      <Filter>99.Define\00.DEFAULT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\LogoCanvas.cpp">
       <Filter>02.GameObjects\UI\Canvas\01.LogoCanvas</Filter>
@@ -289,7 +313,7 @@
       <Filter>02.GameObjects\UI\Pannel\HotBar\13.SkillSlot</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\PlayerInfo.cpp">
-      <Filter>03.InfoContainer\00.PlayerInfo</Filter>
+      <Filter>03.Information\00.PlayerInfo</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SteveSkillPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\HotBar\10.SteveSkillPannel</Filter>
@@ -300,16 +324,25 @@
     <ClCompile Include="..\Private\SkillPannelCover.cpp">
       <Filter>02.GameObjects\UI\Pannel\HotBar\12.SkillPannelCover</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\SkillIndicator.cpp">
+      <Filter>02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyPlayer.cpp">
+      <Filter>02.GameObjects\DummyPlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill.cpp">
+      <Filter>04.Mechanic\Skill</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
-      <Filter>97.ShaderFiles</Filter>
+      <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
-      <Filter>97.ShaderFiles</Filter>
+      <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
-      <Filter>97.ShaderFiles</Filter>
+      <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

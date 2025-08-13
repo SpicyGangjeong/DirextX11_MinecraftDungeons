@@ -84,7 +84,7 @@
 		static CLASSNAME*	m_pInstance;				\
 		public:											\
 		static CLASSNAME*	GetInstance( void );		\
-		static unsigned int DestroyInstance( void );			
+		static unsigned int DestroyInstance( void );
 
 #define IMPLEMENT_SINGLETON(CLASSNAME)							\
 		CLASSNAME*	CLASSNAME::m_pInstance = nullptr;			\
@@ -103,5 +103,3 @@
 			}													\
 			return iRefCnt;										\
 		}
-
-

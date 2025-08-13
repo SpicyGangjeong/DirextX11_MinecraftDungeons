@@ -409,7 +409,6 @@
     <None Include="..\Public\fMod\fmod.cs" />
     <None Include="..\Public\fMod\fmod_dsp.cs" />
     <None Include="..\Public\fMod\fmod_errors.cs" />
-    <None Include="cpp.hint" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Engine.rc" />

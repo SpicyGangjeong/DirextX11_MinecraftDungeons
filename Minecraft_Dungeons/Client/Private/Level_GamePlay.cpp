@@ -4,7 +4,7 @@
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
-#include "Fiona.h"
+#include "DummyPlayer.h"
 
 
 
@@ -16,23 +16,29 @@ CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 
 HRESULT CLevel_GamePlay::Initialize()
 {
-	if (FAILED(Ready_Lights()))
+	if (FAILED(Ready_Lights())) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
+	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
+	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player")))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player"))))
+	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_Monster(TEXT("Layer_Monster"))))
+	if (FAILED(Ready_Layer_Monster(TEXT("Layer_Monster")))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_Effect(TEXT("Layer_Effect"))))
+	if (FAILED(Ready_Layer_Effect(TEXT("Layer_Effect")))) {
 		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -94,9 +100,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-	//	return E_FAIL;
-	//}
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

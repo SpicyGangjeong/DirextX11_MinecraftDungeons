@@ -34,10 +34,8 @@ HRESULT CPlayerInfo::Initialize() {
     m_iStats[ENUM_CLASS(STAT::SPEED)] = 10;
     m_iStats[ENUM_CLASS(STAT::RAGE)] = 0;
 
-    m_eStance = STANCE::STEAVE;
+    m_eStance = STANCE::STEVE;
     m_eCamPos = CAMERAPOS::TOP;
-
-    memset(m_iSkillCoolTime, 0, sizeof(m_iSkillCoolTime));
 
     return S_OK;
 }

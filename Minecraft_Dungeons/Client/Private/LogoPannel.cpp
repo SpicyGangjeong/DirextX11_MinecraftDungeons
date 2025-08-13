@@ -101,9 +101,6 @@ HRESULT			CLogoPannel::Ready_Components(void* pArg)
 	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::DRAGGED)] = [this]() {
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
-		for (auto& iter : m_SubUIList) {
-			iter->Add_UIPos(fMove.x, fMove.y);
-		}
 		};
 	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;

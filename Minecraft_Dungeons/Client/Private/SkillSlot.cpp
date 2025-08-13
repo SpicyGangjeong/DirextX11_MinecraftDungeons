@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "SkillSlot.h"
-#include "Canvas.h"
+#include "SkillIndicator.h"
 
 CSkillSlot::CSkillSlot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -103,6 +103,18 @@ HRESULT	CSkillSlot::Initialize(void* pArg)
 }
 HRESULT			CSkillSlot::Organize_UI()
 {
+	{ // CSkillIndicator
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x * 0.92f;
+		UIDesc.fSizeY = m_vTexSize.y * 0.92f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillIndicator>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

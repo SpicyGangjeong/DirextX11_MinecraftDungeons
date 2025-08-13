@@ -23,6 +23,7 @@ void CHotBarPannel::UI_Priority_Update(_float fTimeDelta)
 
 void CHotBarPannel::UI_Update(_float fTimeDelta)
 {
+	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
@@ -84,6 +85,23 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
+	CUIButton::BUTTONDESC UIDesc = {};
+	_uint iFuncEnd = ENUM_CLASS(CUIButton::BUTTONFUNC::END);
+	for (_uint i = 0; i < iFuncEnd; ++i) {
+		UIDesc.m_func[i] = {};
+	}
+	//UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::HOVERED)] = [this]() { m_bVisible = true; };
+	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::CLICKED)] = [this]() {
+		m_bVisible = true;
+		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
+		};
+	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::DRAGGED)] = [this]() {
+		_float3 fMove = m_pGameInstance->Get_MouseMove();
+		Add_UIPos(fMove.x, fMove.y);
+		};
+	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT	CHotBarPannel::Initialize_Prototype()
@@ -193,6 +211,7 @@ void CHotBarPannel::Free()
 	SAFE_RELEASE(m_pTextureCom);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
+	SAFE_RELEASE(m_pUIButtonCom);
 }
 void CHotBarPannel::Describe_Entity()
 {

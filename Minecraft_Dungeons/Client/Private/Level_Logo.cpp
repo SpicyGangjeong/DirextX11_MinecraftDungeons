@@ -14,9 +14,9 @@ CLevel_Logo::CLevel_Logo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, L
 
 HRESULT CLevel_Logo::Initialize()
 {
-	if (FAILED(Ready_Layer_UI(LAYER_UI)))
+	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
 		return E_FAIL;
-
+	}
 	return S_OK;
 }
 

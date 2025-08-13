@@ -67,20 +67,20 @@ HRESULT CFiona::Ready_Components(void* pArg)
 
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pModelCom, 
+		&m_pModelCom,
 		m_pGameInstance->Find_Meshes(TEXT("Meshes_Fiona"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Texture */
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC), 
+	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("fiona_D"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC), 
+	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
 		return E_FAIL;

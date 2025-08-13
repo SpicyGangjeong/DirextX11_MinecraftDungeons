@@ -19,12 +19,13 @@ HRESULT CLevel_Loading::Initialize(LEVEL eNextLevelID)
 	m_eNextLevelID = eNextLevelID;
 
 	m_pLoader = CLoader::Create(m_pDevice, m_pContext, eNextLevelID);
-	if (nullptr == m_pLoader)
+	if (nullptr == m_pLoader) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_BackGround(LAYER_UI)))
+	if (FAILED(Ready_Layer_BackGround(LAYER_UI))) {
 		return E_FAIL;
-
+	}
 	return S_OK;
 }
 

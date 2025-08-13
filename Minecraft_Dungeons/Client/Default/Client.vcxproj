@@ -155,6 +155,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\ArrowSlotPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
+    <ClInclude Include="..\Public\DummyPlayer.h" />
     <ClInclude Include="..\Public\Fiona.h" />
     <ClInclude Include="..\Public\GamePlayCanvas.h" />
     <ClInclude Include="..\Public\HotBarPannel.h" />
@@ -176,6 +177,8 @@
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\PlayerInfo.h" />
     <ClInclude Include="..\Public\ReaperSkillPannel.h" />
+    <ClInclude Include="..\Public\Skill.h" />
+    <ClInclude Include="..\Public\SkillIndicator.h" />
     <ClInclude Include="..\Public\SkillPannelCover.h" />
     <ClInclude Include="..\Public\SkillSlot.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
@@ -188,6 +191,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\ArrowSlotPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
+    <ClCompile Include="..\Private\DummyPlayer.cpp" />
     <ClCompile Include="..\Private\Fiona.cpp" />
     <ClCompile Include="..\Private\GamePlayCanvas.cpp" />
     <ClCompile Include="..\Private\HotBarPannel.cpp" />
@@ -211,6 +215,8 @@
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\PlayerInfo.cpp" />
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp" />
+    <ClCompile Include="..\Private\Skill.cpp" />
+    <ClCompile Include="..\Private\SkillIndicator.cpp" />
     <ClCompile Include="..\Private\SkillPannelCover.cpp" />
     <ClCompile Include="..\Private\SkillSlot.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />

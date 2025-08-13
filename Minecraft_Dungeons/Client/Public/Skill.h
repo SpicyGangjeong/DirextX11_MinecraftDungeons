@@ -1,0 +1,55 @@
+﻿#pragma once
+
+#include "Client_Define.h"
+#include "Base.h"
+
+NS_BEGIN(Engine)
+
+class CSkill abstract : public CBase
+{
+public:
+	enum SKILLKIND {
+		SKILLKIND_ACTIVE = 0x01, // default = passive
+		SKILLKIND_RANGE = 0x02, // default = melee
+		SKILLKIND_MULTI_TARGET = 0x04, // default = single
+		SKILLKIND_CASTING = 0x08, // default = immediate
+		SKILLKIND_OTHER_TARGET = 0x10, // default = self
+		SKILLKIND_NO_IMPL0 = 0x20,
+		SKILLKIND_NO_IMPL1 = 0x40,
+		SKILLKIND_NO_INITIALIZED  = 0x80, // 이게 기본값
+	};
+
+	typedef struct tagSkillDesc {
+		_uint		iSerialCode;
+	}SKILLDESC;
+
+protected:
+	CSkill(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual ~CSkill() = default;
+	NO_COPY(CSkill)
+
+public:
+	virtual void Update(_float fTimeDelta)PURE;
+
+private:
+	ID3D11Device* m_pDevice = { nullptr };
+	ID3D11DeviceContext* m_pContext = { nullptr };
+	class CGameInstance* m_pGameInstance = { nullptr };
+
+	_int		m_iInputKey = { 0 };
+	_uint		m_iKind = { 0x80 };
+	_uint		m_iSerialCode = { UINT_MAX }; // 텍스쳐 인덱스에 쓰이는거
+	_float		m_fRemainingCoolTime = { FLT_MAX };
+	_float		m_fInitialCoolTime = { FLT_MAX };
+	_bool		m_bEquipped = { false };
+
+
+private:
+	virtual HRESULT Initialize(void* pArg)PURE;
+
+public:
+	virtual void Free() override;
+	virtual void Describe_Entity()PURE;
+};
+
+NS_END

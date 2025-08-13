@@ -760,9 +760,6 @@
     <None Include="..\Public\DirectXTK\SimpleMath.inl">
       <Filter>99.Define\DXTK</Filter>
     </None>
-    <None Include="cpp.hint">
-      <Filter>99.Define\DEFAULT</Filter>
-    </None>
     <None Include="..\Public\Assimp\color4.inl">
       <Filter>99.Define\ASSIMP</Filter>
     </None>
