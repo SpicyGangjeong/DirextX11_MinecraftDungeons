@@ -26,15 +26,16 @@ public:
 
 public:
 	_vector Get_UIPos() const { return XMVectorSet(m_fX, m_fY, 0.f, 0.f); }
-	_vector Get_UISize() const { return XMVectorSet(m_vScale.x, m_vScale.y, m_vScale.z, 0.f); }
+	_vector Get_UISize() const { return XMVectorSet(m_vTexSize.x, m_vTexSize.y, m_vTexSize.z, 0.f); }
 
-	void Set_UIPos(_float _fX, _float _fY) { m_fX = _fX; m_fY = _fY; }
-	void Add_UIPos(_float _fX, _float _fY) { m_fX += _fX; m_fY += _fY; }
+	void Set_UIPos(_float fX, _float fY) { m_fX = fX; m_fY = fY; }
+	void Add_UIPos(_float fX, _float fY) { m_fX += fX; m_fY += fY; }
 	void Set_ZPos(_float fZPos) { m_fZPos = fZPos; }
 	_float Get_ZPos() { return m_fZPos; }
 
-	void Set_UISize(_float _fSizeX, _float _fSizeY) { m_vScale.x = _fSizeX; m_vScale.y = _fSizeY; }
-
+	void Set_UISize(_float fSizeX, _float fSizeY) { m_vTexSize.x = fSizeX; m_vTexSize.y = fSizeY; }
+	void Set_UIScale(_float fX, _float fY) { m_vScale = { fX, fY, 1.f }; }
+	_float3 Get_UIScale() { return m_vScale; }
 	virtual void Update_Transform(class CTransform* pTransform);
 
 	RECT Get_UIRect();
@@ -49,7 +50,8 @@ protected:
 	virtual HRESULT Register_List(CUIObject* pObject)PURE;
 
 protected:
-	_float3		m_vScale = { };
+	_float3		m_vTexSize = { };
+	_float3		m_vScale = { 1.f, 1.f, 1.f };
 	_float		m_fX{}, m_fY{};
 	_float		m_fViewPortSizeX{}, m_fViewPortSizeY{};
 	_float      m_fZPos = { 1.1f };

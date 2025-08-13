@@ -121,8 +121,8 @@ HRESULT CLoadingCanvas::Organize_UI()
 	CUIObject::UIOBJECT_DESC UIDesc = {};
 	UIDesc.fSizeX = 120.f;
 	UIDesc.fSizeY = 120.f;
-	UIDesc.fX = _float(g_iWinSizeX  * 0.1f); // 1280
-	UIDesc.fY = _float(g_iWinSizeY * 0.8f); // 720
+	UIDesc.fX = -(m_fX * 0.8f);
+	UIDesc.fY = (m_fY * 0.75f);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), LAYER_UI, &UIDesc, this))) {

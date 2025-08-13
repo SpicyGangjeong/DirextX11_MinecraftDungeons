@@ -44,7 +44,7 @@ HRESULT CUIObject::Initialize(void* pArg)
 
 	m_fX = pDesc->fX;
 	m_fY = pDesc->fY;
-	m_vScale = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
+	m_vTexSize = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
 	m_pContext->RSGetViewports(&iDestViewPort, &vp);
 	m_fViewPortSizeX = (FLOAT)vp.Width;
 	m_fViewPortSizeY = (FLOAT)vp.Height;
@@ -58,14 +58,40 @@ HRESULT CUIObject::Initialize(void* pArg)
 }
 
 
-void CUIObject::Update_Transform(class CTransform* pTransform) {
-	pTransform->Set_Scale(m_vScale);
-	pTransform->Set_State(STATE::POSITION, XMVectorSet(m_fX - m_fViewPortSizeX * 0.5f, -m_fY + m_fViewPortSizeY * 0.5f, m_fZPos, 1.f));
+void CUIObject::Update_Transform(class CTransform* pTransform) 
+{
+	_vector vScale = XMLoadFloat3(&m_vScale);
+	_vector vPos = Get_UIPos();
+	if (nullptr != m_pOwner) { // 캔버스가 아닌 경우
+		// 부모매트릭스에는 부모텍스사이즈가 있기 때문에 스케일이랑 포지션만 따로 떼서 곱해주고 더해줌
+		CUIObject* pOwner = static_cast<CUIObject*>(m_pOwner);
+		_float3 vOwnerScale = pOwner->Get_UIScale();
+		vScale *= XMLoadFloat3(&vOwnerScale);
+		vPos += pOwner->Get_UIPos();
+	}
+	
+	_float3 vResultSize = {};
+	XMStoreFloat3(&vResultSize, (XMVectorSet(m_vTexSize.x, m_vTexSize.y, m_vTexSize.z, 0.f) * vScale));
+	pTransform->Set_Scale(vResultSize);
+
+	_float3 vResultPos = {};
+	XMStoreFloat3(&vResultPos, vPos);
+	pTransform->Set_State(STATE::POSITION, XMVectorSet(
+		vResultPos.x - m_fViewPortSizeX * 0.5f, 
+		- vResultPos.y + m_fViewPortSizeY * 0.5f, 
+		m_fZPos, 1.f));
+	// 뷰포트 중심이 가운데인걸로 저장
 }
 
 RECT CUIObject::Get_UIRect()
 {
-	return { LONG(m_fX - (m_vScale.x * 0.5f)), LONG(m_fY - (m_vScale.y * 0.5f)) , LONG(m_fX + (m_vScale.x * 0.5f)) , LONG(m_fY + (m_vScale.y * 0.5f)) };
+	// 뷰포트 중심이 좌상단인 위치의 렉트를 출력
+	_float3 vScale = m_pTransformCom->Get_Scale();
+	_float3 vPos = {};
+	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	vPos.x += m_fViewPortSizeX * 0.5f;
+	vPos.y = -vPos.y + m_fViewPortSizeY * 0.5f;
+	return { LONG(vPos.x - (vScale.x * 0.5f)), LONG(vPos.y - (vScale.y * 0.5f)) , LONG(vPos.x + (vScale.x * 0.5f)) , LONG(vPos.y+ (vScale.y * 0.5f)) };
 }
 
 

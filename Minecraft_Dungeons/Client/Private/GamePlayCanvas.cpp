@@ -100,8 +100,8 @@ HRESULT CGamePlayCanvas::Organize_UI()
 	CUIObject::UIOBJECT_DESC UIDesc = {};
 	UIDesc.fSizeX = 960.f;
 	UIDesc.fSizeY = 80.f;
-	UIDesc.fX = _float(g_iWinSizeX >> 1);
-	UIDesc.fY = _float(g_iWinSizeY - (UIDesc.fSizeY * 0.5f));
+	UIDesc.fX = 0.f;
+	UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.5f);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {

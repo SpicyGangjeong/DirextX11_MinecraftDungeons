@@ -17,9 +17,9 @@ void CHPProgressBar::Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::Update(_float fTimeDelta)
 {
-	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vScale.y);
+	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
-	m_fRealSize = fRatio * m_vScale.y;
+	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
 }
 void CHPProgressBar::Late_Update(_float fTimeDelta)
@@ -103,11 +103,11 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	}
 
 	CUIProgressBar::PROGRESSBARDESC UIDesc = {};
-	UIDesc.fMax = m_vScale.y;
+	UIDesc.fMax = m_vTexSize.y;
 	UIDesc.fMin = 0.f;
-	UIDesc.fValue = m_vScale.y;
-	m_fRealSize = m_vScale.y;
-	m_fValue = m_vScale.y;
+	UIDesc.fValue = m_vTexSize.y;
+	m_fRealSize = m_vTexSize.y;
+	m_fValue = m_vTexSize.y;
 	if (FAILED(Add_Component<CUIProgressBar>(ENUM_CLASS(LEVEL::STATIC), &m_pUIProgressBar, &UIDesc))) {
 		return E_FAIL;
 	}

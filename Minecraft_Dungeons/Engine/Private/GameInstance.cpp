@@ -319,7 +319,7 @@ _bool CGameInstance::Mouse_StopMove()
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	return m_pKey_Manager->Get_MouseMove();
+	return m_pMouse_Manager->Get_MouseMove();
 }
 
 POINT	CGameInstance::Get_MouseViewPortPos()

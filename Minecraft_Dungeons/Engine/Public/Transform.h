@@ -34,6 +34,9 @@ public:
 	const _float4x4* Get_WorldMatrixPtr() const {
 		return &m_WorldMatrix;
 	}
+	void Set_WorldMatrix(_float4x4* pMatrix) {
+		memcpy_s(&m_WorldMatrix, sizeof(m_WorldMatrix), pMatrix, sizeof(pMatrix));
+	}
 
 	_float3* Get_ViewSpacePos() {
 		_vector vPos = Get_State(STATE::POSITION);

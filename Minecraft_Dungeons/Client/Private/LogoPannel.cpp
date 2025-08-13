@@ -19,6 +19,12 @@ void CLogoPannel::Priority_Update(_float fTimeDelta)
 }
 void CLogoPannel::Update(_float fTimeDelta) 
 {
+	GUI::Begin("LOGOPANNEL");
+	GUI::DragFloat("m_fX", &m_fX);
+	GUI::DragFloat("m_fY", &m_fY);
+	RECT rc = Get_UIRect();
+	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
+	GUI::End();
 	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_bVisible = false;
 	}

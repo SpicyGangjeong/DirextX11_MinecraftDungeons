@@ -33,22 +33,22 @@ void CMouse_Manager::Update()
 	/* 뷰포트 마우스 좌표*/
 	GetCursorPos(&m_ptCurrentMouseCur);
 
-	m_vMove = { _float(m_ptCurrentMouseCur.x - m_ptOldMouseCur.x), _float(m_ptCurrentMouseCur.y - m_ptOldMouseCur.y) };
+	m_vMove = { _float(m_ptCurrentMouseCur.x - m_ptOldMouseCur.x), _float(m_ptCurrentMouseCur.y - m_ptOldMouseCur.y) , 0.f };
 	if (m_bLockMouseToCenter) {
 		Lock_MouseToCenter();
 	}
 	m_ptOldMouseCur = m_ptCurrentMouseCur;
 
-	//GUI::Begin("Mouse_Manager");
-	//GUI::Text("Move %f, %f", m_vMove.x, m_vMove.y);
-	//GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
-	//GUI::Text("Lock %d", m_bLockMouseToCenter);
-	//POINT pt = Get_MouseViewPortPos();
-	//GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
-	//pt = Get_MouseScreenPos();
-	//GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
+	GUI::Begin("Mouse_Manager");
+	GUI::Text("Move %f, %f", m_vMove.x, m_vMove.y);
+	GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
+	GUI::Text("Lock %d", m_bLockMouseToCenter);
+	POINT pt = Get_MouseViewPortPos();
+	GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
+	pt = Get_MouseScreenPos();
+	GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
 
-	//GUI::End();
+	GUI::End();
 }
 
 POINT CMouse_Manager::Get_MouseViewPortPos()

@@ -123,8 +123,8 @@ HRESULT CLogoCanvas::Organize_UI()
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 600.f;
 		UIDesc.fSizeY = 200.f;
-		UIDesc.fX = _float(g_iWinSizeX >> 1);
-		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
@@ -135,8 +135,8 @@ HRESULT CLogoCanvas::Organize_UI()
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 200.f;
 		UIDesc.fSizeY = 400.f;
-		UIDesc.fX = _float(g_iWinSizeX >> 1);
-		UIDesc.fY = _float(g_iWinSizeY >> 1);
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {

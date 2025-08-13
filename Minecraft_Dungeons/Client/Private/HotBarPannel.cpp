@@ -109,49 +109,49 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fSizeX = 155.f;
 		UIDesc.fSizeY = 147.f;
 		UIDesc.fX = m_fX;
-		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fY = m_fY/* - (UIDesc.fSizeY * 0.25f)*/;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
-	{ // CArrowSlotPannel
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 81.f;
-		UIDesc.fSizeY = 98.f;
-		UIDesc.fX = m_fX + (m_vScale.x * 0.5f) - 150.f;
-		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
-	{ // CSteveSkillPannel
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 280.f;
-		UIDesc.fSizeY = 110.f;
-		UIDesc.fX = m_fX - (UIDesc.fSizeX * 0.5f + 20.f);
-		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
-	{ // CReaperSkillPannel
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 280.f;
-		UIDesc.fSizeY = 110.f;
-		UIDesc.fX = m_fX + (UIDesc.fSizeX * 0.5f + 20.f);
-		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
+	//{ // CArrowSlotPannel
+	//	CUIObject::UIOBJECT_DESC UIDesc = {};
+	//	UIDesc.fSizeX = 81.f;
+	//	UIDesc.fSizeY = 98.f;
+	//	UIDesc.fX = m_fX + (m_vTexSize.x * 0.5f) - 150.f;
+	//	UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+	//	UIDesc.fSpeedPerSec = 5.f;
+	//	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
+	//		return E_FAIL;
+	//	}
+	//}
+	//{ // CSteveSkillPannel
+	//	CUIObject::UIOBJECT_DESC UIDesc = {};
+	//	UIDesc.fSizeX = 280.f;
+	//	UIDesc.fSizeY = 110.f;
+	//	UIDesc.fX = m_fX - (UIDesc.fSizeX * 0.5f + 20.f);
+	//	UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+	//	UIDesc.fSpeedPerSec = 5.f;
+	//	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
+	//		return E_FAIL;
+	//	}
+	//}
+	//{ // CReaperSkillPannel
+	//	CUIObject::UIOBJECT_DESC UIDesc = {};
+	//	UIDesc.fSizeX = 280.f;
+	//	UIDesc.fSizeY = 110.f;
+	//	UIDesc.fX = m_fX + (UIDesc.fSizeX * 0.5f + 20.f);
+	//	UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.25f);
+	//	UIDesc.fSpeedPerSec = 5.f;
+	//	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc, this))) {
+	//		return E_FAIL;
+	//	}
+	//}
 
 	return S_OK;
 }

@@ -102,12 +102,12 @@ public:
 	_bool		Mouse_StartMove();
 	_bool		Mouse_Moving();
 	_bool		Mouse_StopMove();
-	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region MOUSE_MANAGER
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
+	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region PIPELINE
