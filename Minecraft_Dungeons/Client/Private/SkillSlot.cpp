@@ -12,18 +12,21 @@ CSkillSlot::CSkillSlot(const CSkillSlot& rhs)
 
 }
 
-void CSkillSlot::Priority_Update(_float fTimeDelta)
+void CSkillSlot::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CSkillSlot::Update(_float fTimeDelta)
+void CSkillSlot::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CSkillSlot::Late_Update(_float fTimeDelta)
+void CSkillSlot::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CSkillSlot::Render()
@@ -65,7 +68,7 @@ HRESULT			CSkillSlot::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("octagon_frame"))))) {
+		m_pGameInstance->Find_Textures(TEXT("SkillSlot"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),

@@ -12,18 +12,21 @@ CReaperSkillPannel::CReaperSkillPannel(const CReaperSkillPannel& rhs)
 
 }
 
-void CReaperSkillPannel::Priority_Update(_float fTimeDelta)
+void CReaperSkillPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CReaperSkillPannel::Update(_float fTimeDelta)
+void CReaperSkillPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CReaperSkillPannel::Late_Update(_float fTimeDelta)
+void CReaperSkillPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CReaperSkillPannel::Render()

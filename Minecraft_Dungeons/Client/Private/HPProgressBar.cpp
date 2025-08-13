@@ -11,21 +11,24 @@ CHPProgressBar::CHPProgressBar(const CHPProgressBar& rhs)
 
 }
 
-void CHPProgressBar::Priority_Update(_float fTimeDelta)
+void CHPProgressBar::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CHPProgressBar::Update(_float fTimeDelta)
+void CHPProgressBar::UI_Update(_float fTimeDelta)
 {
 	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CHPProgressBar::Late_Update(_float fTimeDelta)
+void CHPProgressBar::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CHPProgressBar::Render()
@@ -42,6 +45,10 @@ HRESULT CHPProgressBar::Render()
 	D3D11_RECT rc = Get_UIRect();
 	rc.top = rc.bottom - (LONG)m_fRealSize;
 	m_pContext->RSSetScissorRects(1, &rc);
+
+	GUI::Begin("HPProgressbar");
+	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
+	GUI::End();
 
 	ID3D11RasterizerState* pRsOld = {};
 	m_pContext->RSGetState(&pRsOld);

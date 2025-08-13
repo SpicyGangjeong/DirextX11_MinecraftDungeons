@@ -14,20 +14,33 @@ CGamePlayCanvas::CGamePlayCanvas(const CGamePlayCanvas& rhs)
 {
 }
 
-void CGamePlayCanvas::Priority_Update(_float fTimeDelta)
+void CGamePlayCanvas::UI_Priority_Update(_float fTimeDelta)
 {
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Priority_Update(fTimeDelta);
+	}
 }
 
-void CGamePlayCanvas::Update(_float fTimeDelta)
+void CGamePlayCanvas::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Update(fTimeDelta);
+	}
+	Apply_RenderTexture();
 }
 
-void CGamePlayCanvas::Late_Update(_float fTimeDelta)
+void CGamePlayCanvas::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		SortUI();
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Late_Update(fTimeDelta);
 	}
 }
 

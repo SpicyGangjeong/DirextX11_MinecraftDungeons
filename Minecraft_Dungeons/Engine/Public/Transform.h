@@ -26,6 +26,7 @@ public:
 
 	_float3 Get_Scale() const;
 	void	Set_Scale(_float3& vScale);
+	void	Mult_Scale(_float3& vScale);
 
 	void Set_State(STATE eState, _fvector vState) {
 		XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState);
@@ -35,7 +36,7 @@ public:
 		return &m_WorldMatrix;
 	}
 	void Set_WorldMatrix(_float4x4* pMatrix) {
-		memcpy_s(&m_WorldMatrix, sizeof(m_WorldMatrix), pMatrix, sizeof(pMatrix));
+		memcpy_s(&m_WorldMatrix, sizeof(_float4x4), pMatrix, sizeof(_float4x4));
 	}
 
 	_float3* Get_ViewSpacePos() {

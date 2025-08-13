@@ -39,6 +39,17 @@ void CTransform::Set_Scale(_float3& vScale)
 	Set_State(STATE::LOOK, vLook * vScale.z);
 }
 
+void CTransform::Mult_Scale(_float3& vScale)
+{
+	_vector vRight = (Get_State(STATE::RIGHT));
+	_vector vUp = (Get_State(STATE::UP));
+	_vector vLook = (Get_State(STATE::LOOK));
+
+	Set_State(STATE::RIGHT, vRight * vScale.x);
+	Set_State(STATE::UP, vUp * vScale.y);
+	Set_State(STATE::LOOK, vLook * vScale.z);
+}
+
 HRESULT CTransform::Initialize_Prototype()
 {
 

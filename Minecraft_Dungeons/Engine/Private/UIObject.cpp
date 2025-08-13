@@ -62,36 +62,37 @@ void CUIObject::Update_Transform(class CTransform* pTransform)
 {
 	_vector vScale = XMLoadFloat3(&m_vScale);
 	_vector vPos = Get_UIPos();
-	if (nullptr != m_pOwner) { // 캔버스가 아닌 경우
-		// 부모매트릭스에는 부모텍스사이즈가 있기 때문에 스케일이랑 포지션만 따로 떼서 곱해주고 더해줌
-		CUIObject* pOwner = static_cast<CUIObject*>(m_pOwner);
-		_float3 vOwnerScale = pOwner->Get_UIScale();
-		vScale *= XMLoadFloat3(&vOwnerScale);
-		vPos += pOwner->Get_UIPos();
+	_matrix matInheritted = XMMatrixIdentity();
+	if (nullptr != m_pOwner) {
+		matInheritted = XMMatrixMultiply(matInheritted, XMLoadFloat4x4(m_pOwner->Get_Component<CTransform>()->Get_WorldMatrixPtr()));
 	}
-	
-	_float3 vResultSize = {};
-	XMStoreFloat3(&vResultSize, (XMVectorSet(m_vTexSize.x, m_vTexSize.y, m_vTexSize.z, 0.f) * vScale));
-	pTransform->Set_Scale(vResultSize);
+	_matrix matScale = XMMatrixScalingFromVector(vScale);
+	_matrix matPos = XMMatrixTranslationFromVector(vPos);
 
-	_float3 vResultPos = {};
-	XMStoreFloat3(&vResultPos, vPos);
-	pTransform->Set_State(STATE::POSITION, XMVectorSet(
-		vResultPos.x - m_fViewPortSizeX * 0.5f, 
-		- vResultPos.y + m_fViewPortSizeY * 0.5f, 
-		m_fZPos, 1.f));
-	// 뷰포트 중심이 가운데인걸로 저장
+	matInheritted = (matScale * matPos) * matInheritted;
+	_float4x4 matResult = {};
+	XMStoreFloat4x4(&matResult, matInheritted);
+	m_pTransformCom->Set_WorldMatrix(&matResult);
+}
+
+void CUIObject::Apply_RenderTexture()
+{
+	_float3 vNewPos = {};
+	XMStoreFloat3(&vNewPos, m_pTransformCom->Get_State(STATE::POSITION));
+	vNewPos.x = vNewPos.x - m_fViewPortSizeX * 0.5f;
+	vNewPos.y = -vNewPos.y + m_fViewPortSizeY * 0.5f;
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(vNewPos.x, vNewPos.y, m_fZPos, 1.f));
+	m_pTransformCom->Mult_Scale(m_vTexSize);
 }
 
 RECT CUIObject::Get_UIRect()
 {
-	// 뷰포트 중심이 좌상단인 위치의 렉트를 출력
-	_float3 vScale = m_pTransformCom->Get_Scale();
+	// 뷰포트 중심이 좌상단인 위치의 렉트를 출력 (이유 : 시저렉트는 좌상단이 0, 0인걸로 자르고, 마우스피킹도 좌상단이 0,0인걸로 침)
 	_float3 vPos = {};
 	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	vPos.x += m_fViewPortSizeX * 0.5f;
 	vPos.y = -vPos.y + m_fViewPortSizeY * 0.5f;
-	return { LONG(vPos.x - (vScale.x * 0.5f)), LONG(vPos.y - (vScale.y * 0.5f)) , LONG(vPos.x + (vScale.x * 0.5f)) , LONG(vPos.y+ (vScale.y * 0.5f)) };
+	return { LONG(vPos.x - (m_vTexSize.x * 0.5f)), LONG(vPos.y - (m_vTexSize.y * 0.5f)) , LONG(vPos.x + (m_vTexSize.x * 0.5f)) , LONG(vPos.y+ (m_vTexSize.y * 0.5f)) };
 }
 
 

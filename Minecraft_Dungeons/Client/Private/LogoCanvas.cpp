@@ -15,20 +15,33 @@ CLogoCanvas::CLogoCanvas(const CLogoCanvas& rhs)
 {
 }
 
-void CLogoCanvas::Priority_Update(_float fTimeDelta)
+void CLogoCanvas::UI_Priority_Update(_float fTimeDelta)
 {
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Priority_Update(fTimeDelta);
+	}
 }
 
-void CLogoCanvas::Update(_float fTimeDelta)
+void CLogoCanvas::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Update(fTimeDelta);
+	}
+	Apply_RenderTexture();
 }
 
-void CLogoCanvas::Late_Update(_float fTimeDelta)
+void CLogoCanvas::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		SortUI();
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Late_Update(fTimeDelta);
 	}
 }
 
@@ -76,7 +89,6 @@ HRESULT CLogoCanvas::Ready_Components(void* pArg)
 
 HRESULT CLogoCanvas::Bind_ShaderResources()
 {
-
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}

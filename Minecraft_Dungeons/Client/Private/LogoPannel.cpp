@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "LogoPannel.h"
-
 #include "Canvas.h"
 
 CLogoPannel::CLogoPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -13,11 +12,11 @@ CLogoPannel::CLogoPannel(const CLogoPannel& rhs)
 
 }
 
-void CLogoPannel::Priority_Update(_float fTimeDelta) 
+void CLogoPannel::UI_Priority_Update(_float fTimeDelta) 
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CLogoPannel::Update(_float fTimeDelta) 
+void CLogoPannel::UI_Update(_float fTimeDelta) 
 {
 	GUI::Begin("LOGOPANNEL");
 	GUI::DragFloat("m_fX", &m_fX);
@@ -30,11 +29,14 @@ void CLogoPannel::Update(_float fTimeDelta)
 	}
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CLogoPannel::Late_Update(_float fTimeDelta) 
+void CLogoPannel::UI_Late_Update(_float fTimeDelta) 
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CLogoPannel::Render() 
