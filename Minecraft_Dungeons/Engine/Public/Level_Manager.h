@@ -14,6 +14,7 @@ private:
 public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
 	_uint	Get_Current_LevelID();
+	_uint	Get_NextLevelID();
 	void	Update(_float fTimeDelta);
 	HRESULT Render();
 

@@ -17,6 +17,7 @@
 #include "HPProgressBar.h"
 #include "SteveSkillPannel.h"
 #include "ReaperSkillPannel.h"
+#include "SkillPannelCover.h"
 
 #include "GameInstance.h"
 
@@ -140,6 +141,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSide%d.png"), TEXT("SkillSide"), 2))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Models/Fiona/fiona_D.png"), TEXT("fiona_D"), 1))) {
 		return E_FAIL;
 	}
@@ -191,6 +196,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CReaperSkillPannel>(ENUM_CLASS(LEVEL::STATIC), CReaperSkillPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), CSkillPannelCover::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), CSkillSlot::Create(m_pDevice, m_pContext)))) {

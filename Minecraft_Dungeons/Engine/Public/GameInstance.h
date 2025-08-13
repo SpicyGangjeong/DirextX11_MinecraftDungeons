@@ -37,6 +37,7 @@ public:
 public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
 	_uint	Get_CurrentLevelID();
+	_uint	Get_NextLevelID();
 #pragma endregion
 
 #pragma region PROTOTYPE_MANAGER
