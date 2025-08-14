@@ -58,14 +58,17 @@ public:
 
 #pragma region OBJECT_MANAGER
 	template<typename T>
-	HRESULT Add_GameObject_ToLayer(_uint iPrototypeLevelIndex, _uint iLayerLevelIndex, const _wstring& strLayerTag, void* pArg = nullptr, class CGameObject* pOwner = nullptr) {
+	HRESULT Add_GameObject_ToLayer(_uint iPrototypeLevelIndex, _uint iLayerLevelIndex, const _wstring& strLayerTag, void* pArg = nullptr, class CGameObject* pOwner = nullptr, class CGameObject** ppOut = nullptr) {
 
 		T* pGameObject = Clone_Prototype<T>(iPrototypeLevelIndex, pArg, pOwner);
 		if (nullptr == pGameObject) {
 			return E_FAIL;
 		}
-
-		return m_pObject_Manager->CGameObject_Manager::Add_GameObject_ToLayer(iLayerLevelIndex, strLayerTag, pGameObject);
+		HRESULT hr = m_pObject_Manager->CGameObject_Manager::Add_GameObject_ToLayer(iLayerLevelIndex, strLayerTag, pGameObject);
+		if (hr == S_OK && nullptr != ppOut) {
+			*ppOut = pGameObject;
+		}
+		return hr;
 	}
 
 	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);

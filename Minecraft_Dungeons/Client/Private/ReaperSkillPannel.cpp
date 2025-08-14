@@ -2,6 +2,7 @@
 #include "ReaperSkillPannel.h"
 #include "SkillSlot.h"
 #include "SkillPannelCover.h"
+#include "PlayerInfo.h"
 
 CReaperSkillPannel::CReaperSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -107,13 +108,14 @@ HRESULT			CReaperSkillPannel::Organize_UI()
 	for (int i = 0; i < 2; ++i) {
 		for (int j = 0; j < 4; ++j)
 		{
-			CUIObject::UIOBJECT_DESC UIDesc = {};
+			CSkillSlot::SKILLDESC UIDesc = {};
 			UIDesc.fSizeX = 46.f;
 			UIDesc.fSizeY = 46.f;
 			UIDesc.fX = -(m_vTexSize.x * 0.5f) + 4.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 4.f) * j;
 			UIDesc.fY = -(m_vTexSize.y * 0.5f) + 4.f + (UIDesc.fSizeY * 0.5f) + (UIDesc.fSizeY + 4.f) * i;
 			UIDesc.fSpeedPerSec = 5.f;
 			UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+			UIDesc.iInputKey = ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0) + (i * 4) + j;
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 				return E_FAIL;
 			}

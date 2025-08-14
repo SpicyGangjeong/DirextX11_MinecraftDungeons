@@ -1,9 +1,12 @@
 ﻿#pragma once
-
 #include "Client_Define.h"
-#include "Base.h"
+#include "GameInstance.h"
 
 NS_BEGIN(Engine)
+class CTexture;
+NS_END
+
+NS_BEGIN(Client)
 
 class CSkill abstract : public CBase
 {
@@ -30,11 +33,15 @@ protected:
 
 public:
 	virtual void Update(_float fTimeDelta)PURE;
-
-private:
+	virtual void Set_Equip(_int iKey) { m_iInputKey = iKey; m_bEquipped = true; }
+	virtual void Set_UnEquip() { m_iInputKey = 0; m_bEquipped = false; }
+	void Reduce_CoolTime(_float fTimeDelta);
+	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
+protected:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
-	class CGameInstance* m_pGameInstance = { nullptr };
+	CGameInstance* m_pGameInstance = { nullptr };
+	CTexture* m_pTextureCom = { nullptr };
 
 	_int		m_iInputKey = { 0 };
 	_uint		m_iKind = { 0x80 };
@@ -44,8 +51,8 @@ private:
 	_bool		m_bEquipped = { false };
 
 
-private:
-	virtual HRESULT Initialize(void* pArg)PURE;
+protected:
+	virtual HRESULT Initialize(void* pArg);
 
 public:
 	virtual void Free() override;

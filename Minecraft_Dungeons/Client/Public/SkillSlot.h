@@ -13,6 +13,10 @@ NS_BEGIN(Client)
 
 class CSkillSlot final : public CPannel
 {
+public:
+	typedef struct tagSkillDesc : public CUIObject::UIOBJECT_DESC {
+		_int iInputKey = { -1 };
+	}SKILLDESC;
 private:
 	CSkillSlot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CSkillSlot(const CSkillSlot& rhs);
@@ -29,6 +33,8 @@ private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
+
+	_int m_iInputKey = { -1 };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

@@ -93,6 +93,9 @@ HRESULT	CSkillSlot::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	CSkillSlot::SKILLDESC* pDesc = static_cast<SKILLDESC*>(pArg);
+	m_iInputKey = pDesc->iInputKey;
+
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
@@ -104,13 +107,14 @@ HRESULT	CSkillSlot::Initialize(void* pArg)
 HRESULT			CSkillSlot::Organize_UI()
 {
 	{ // CSkillIndicator
-		CUIObject::UIOBJECT_DESC UIDesc = {};
+		CSkillIndicator::SKILLDESC UIDesc = {};
 		UIDesc.fSizeX = m_vTexSize.x * 0.92f;
 		UIDesc.fSizeY = m_vTexSize.y * 0.92f;
 		UIDesc.fX = 0.f;
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		UIDesc.iInputKey = m_iInputKey;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillIndicator>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}

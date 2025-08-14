@@ -4,7 +4,6 @@
 #include "Pannel.h"
 
 NS_BEGIN(Engine)
-class CTexture;
 class CShader;
 class CVIBuffer_Rect;
 NS_END
@@ -14,8 +13,7 @@ NS_BEGIN(Client)
 class CSkillIndicator final : public CPannel
 {
 public:
-	typedef struct tagSkillDesc {
-		void* pSkill = { nullptr };
+	typedef struct tagSkillDesc : public CUIObject::UIOBJECT_DESC {
 		_int iInputKey = { -1 };
 	}SKILLDESC;
 private:
@@ -30,11 +28,15 @@ public:
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "SkillIndicator_Pannel"; }
 
+	void Subscribe_Skill(class CSkill* pSkill);
+	void DeSubscribe_Skill();
+
 private:
-	CTexture* m_pTextureCom = { nullptr };
+	class CSkill* m_pAllocatedSkill = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
-	_uint m_iIcon = rand() % 32;
+
+	_int m_iInputKey = { -1 };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

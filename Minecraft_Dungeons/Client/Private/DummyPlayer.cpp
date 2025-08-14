@@ -4,13 +4,17 @@
 
 
 CDummyPlayer::CDummyPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	: CGameObject{ pDevice, pContext }
+	: CGameObject{ pDevice, pContext },
+	m_pInfo{ CPlayerInfo::Get_Instance(pDevice, pContext) }
 {
+	SAFE_ADDREF(m_pInfo);
 }
 
 CDummyPlayer::CDummyPlayer(const CDummyPlayer& rhs)
-	: CGameObject(rhs)
+	: CGameObject(rhs),
+	m_pInfo{ rhs.m_pInfo }
 {
+	SAFE_ADDREF(m_pInfo);
 }
 
 HRESULT CDummyPlayer::Initialize_Prototype()
@@ -20,7 +24,6 @@ HRESULT CDummyPlayer::Initialize_Prototype()
 
 HRESULT CDummyPlayer::Initialize(void* pArg)
 {
-	m_pInfo = CPlayerInfo::Get_Instance();
 
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -40,7 +43,14 @@ void CDummyPlayer::Priority_Update(_float fTimeDelta)
 
 void CDummyPlayer::Update(_float fTimeDelta)
 {
+	m_pInfo->Update(fTimeDelta);
 
+	if (m_pGameInstance->Key_Up(DIK_I)) {
+		m_pInfo->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+	}
+	if (m_pGameInstance->Key_Up(DIK_J)) {
+		m_pInfo->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+	}
 }
 
 void CDummyPlayer::Late_Update(_float fTimeDelta)
@@ -100,7 +110,7 @@ CGameObject* CDummyPlayer::Clone(void* pArg, CGameObject* pOwner)
 void CDummyPlayer::Free()
 {
 	__super::Free();
-
+	SAFE_RELEASE(m_pInfo);
 }
 
 void CDummyPlayer::Describe_Entity()

@@ -124,6 +124,12 @@
     <Filter Include="04.Mechanic\Item">
       <UniqueIdentifier>{c8ba99e1-520d-47a3-98ce-575406683d26}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\Skill\31.Skill_Empty">
+      <UniqueIdentifier>{e0d03b13-e9b8-40e3-af0a-2ea18355149b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\26.Skill_SetBlock">
+      <UniqueIdentifier>{5f27e4af-77fb-4067-97a1-375bc8dab4e0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -227,6 +233,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\Skill.h">
       <Filter>04.Mechanic\Skill</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_SetBlock.h">
+      <Filter>04.Mechanic\Skill\26.Skill_SetBlock</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Empty.h">
+      <Filter>04.Mechanic\Skill\31.Skill_Empty</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -332,6 +344,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Skill.cpp">
       <Filter>04.Mechanic\Skill</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_SetBlock.cpp">
+      <Filter>04.Mechanic\Skill\26.Skill_SetBlock</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Empty.cpp">
+      <Filter>04.Mechanic\Skill\31.Skill_Empty</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

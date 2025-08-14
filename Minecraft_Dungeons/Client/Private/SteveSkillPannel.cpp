@@ -2,6 +2,7 @@
 #include "SteveSkillPannel.h"
 #include "SkillSlot.h"
 #include "SkillPannelCover.h"
+#include "PlayerInfo.h"
 
 CSteveSkillPannel::CSteveSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -107,16 +108,19 @@ HRESULT			CSteveSkillPannel::Organize_UI()
 {
 	for (int i = 0; i < 3; ++i)
 	{
-		CUIObject::UIOBJECT_DESC UIDesc = {};
+		CSkillSlot::SKILLDESC UIDesc = {};
 		UIDesc.fSizeX = 92.f;
 		UIDesc.fSizeY = 92.f;
 		UIDesc.fX = -(m_vTexSize.x * 0.5f) + 8.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 8.f) * i;
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		UIDesc.iInputKey = ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0) + i;
+		CSkillSlot** ppResult = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this, reinterpret_cast<CGameObject**>(ppResult)))) {
 			return E_FAIL;
 		}
+		//(*ppResult)
 	}
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};

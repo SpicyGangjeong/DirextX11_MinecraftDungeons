@@ -181,6 +181,8 @@
     <ClInclude Include="..\Public\SkillIndicator.h" />
     <ClInclude Include="..\Public\SkillPannelCover.h" />
     <ClInclude Include="..\Public\SkillSlot.h" />
+    <ClInclude Include="..\Public\Skill_Empty.h" />
+    <ClInclude Include="..\Public\Skill_SetBlock.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="Client.h" />
@@ -219,6 +221,8 @@
     <ClCompile Include="..\Private\SkillIndicator.cpp" />
     <ClCompile Include="..\Private\SkillPannelCover.cpp" />
     <ClCompile Include="..\Private\SkillSlot.cpp" />
+    <ClCompile Include="..\Private\Skill_Empty.cpp" />
+    <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="Client.cpp" />

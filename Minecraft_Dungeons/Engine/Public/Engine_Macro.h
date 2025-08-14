@@ -66,6 +66,9 @@
 
 #define			USING(NAMESPACE)	using namespace NAMESPACE;
 
+#ifndef NOT
+#define NOT(BOOLVALUE) !(BOOLVALUE)
+#endif
 
 #ifdef	ENGINE_EXPORTS
 #define ENGINE_DLL		_declspec(dllexport)

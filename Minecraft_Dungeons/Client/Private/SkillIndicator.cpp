@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "SkillIndicator.h"
-#include "Canvas.h"
+#include "Skill.h"
+#include "PlayerInfo.h"
 
 CSkillIndicator::CSkillIndicator(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -31,6 +32,10 @@ void CSkillIndicator::UI_Late_Update(_float fTimeDelta)
 }
 HRESULT CSkillIndicator::Render()
 {
+	if (nullptr == m_pAllocatedSkill) {
+		return S_OK;
+	}
+
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -46,13 +51,29 @@ HRESULT CSkillIndicator::Render()
 	return S_OK;
 }
 
+void CSkillIndicator::Subscribe_Skill(CSkill* pSkill)
+{
+	if (nullptr == pSkill) {
+		assert(false);
+	}
+	DeSubscribe_Skill();
+	m_pAllocatedSkill = pSkill;
+	SAFE_ADDREF(pSkill);
+}
+
+void CSkillIndicator::DeSubscribe_Skill()
+{
+	SAFE_RELEASE(m_pAllocatedSkill);
+	m_pAllocatedSkill = nullptr;
+}
+
 
 HRESULT			CSkillIndicator::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", m_iIcon))) {
+	if (FAILED(m_pAllocatedSkill->Bind_ShaderResource(m_pShaderCom, "g_Texture"))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -64,11 +85,6 @@ HRESULT			CSkillIndicator::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pVIBufferCom))) {
-		return E_FAIL;
-	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("Skill"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -93,10 +109,14 @@ HRESULT	CSkillIndicator::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	SKILLDESC* pDesc = static_cast<SKILLDESC*>(pArg);
+	m_iInputKey = pDesc->iInputKey;
+	CPlayerInfo::Get_Instance()->Designate_Slot(m_iInputKey, this);
+
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
-
+	
 	m_bVisible = true;
 
 	return S_OK;
@@ -134,7 +154,7 @@ void CSkillIndicator::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pTextureCom);
+	SAFE_RELEASE(m_pAllocatedSkill);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
 }

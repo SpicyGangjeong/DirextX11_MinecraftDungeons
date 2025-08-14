@@ -6,6 +6,7 @@
 #include "Level_Loading.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
+#include "PlayerInfo.h"
 
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
@@ -168,6 +169,7 @@ void CMainApp::Free()
 {
 	__super::Free();
 
+	CPlayerInfo::Destroy_Instance();
 	Release_IMGUI();
 
 	SAFE_RELEASE(m_pDevice);
