@@ -30,9 +30,6 @@ private:
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
 
-private:
-	class CPlayerInfo* m_pInfo = { nullptr };
-
 public:
 	static CDummyPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;

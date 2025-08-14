@@ -4,51 +4,6 @@
 #include "SkillIndicator.h"
 #include "Skill_SetBlock.h"
 
-
-CPlayerInfo* CPlayerInfo::s_pInstance = nullptr;
-
-void CPlayerInfo::Free()
-{
-    __super::Free();
-
-
-    for (CSkillIndicator* pSlot : m_pSlots) {
-        SAFE_RELEASE(pSlot);
-    }
-    for (CSkill* pEquippedSkill : m_pEquippedSkills) {
-        SAFE_RELEASE(pEquippedSkill);
-    }
-    for (CSkill* pSkill : m_pSkills) {
-        SAFE_RELEASE(pSkill);
-    }
-
-
-    SAFE_RELEASE(m_pDevice);
-    SAFE_RELEASE(m_pContext);
-}
-
-CPlayerInfo* CPlayerInfo::Get_Instance(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-{
-    if (nullptr == s_pInstance) {
-        s_pInstance = new CPlayerInfo(pDevice, pContext);
-        if (FAILED(s_pInstance->Initialize())) {
-            SAFE_RELEASE(s_pInstance);
-        }
-    }
-    return s_pInstance;
-}
-
-_uint CPlayerInfo::Destroy_Instance() {
-    unsigned int iRefCnt = {}; 
-    if (nullptr != s_pInstance) {
-        iRefCnt = s_pInstance->Release(); 
-        if (0 == iRefCnt) {
-            s_pInstance = nullptr;
-        }
-    } return iRefCnt;
-};
-
-
 CPlayerInfo::CPlayerInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
     m_pContext(pContext)
@@ -144,4 +99,38 @@ HRESULT CPlayerInfo::Initialize() {
     m_pSkills[26] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
 
     return S_OK;
+}
+
+
+CPlayerInfo* CPlayerInfo::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+    CPlayerInfo* pInstance = new CPlayerInfo(pDevice, pContext);
+
+    if (FAILED(pInstance->Initialize()))
+    {
+        MSG_BOX("Failed to Created : CPlayerInfo");
+        SAFE_RELEASE(pInstance);
+    }
+
+    return pInstance;
+}
+
+void CPlayerInfo::Free()
+{
+    __super::Free();
+
+
+    for (CSkillIndicator* pSlot : m_pSlots) {
+        SAFE_RELEASE(pSlot);
+    }
+    for (CSkill* pEquippedSkill : m_pEquippedSkills) {
+        SAFE_RELEASE(pEquippedSkill);
+    }
+    for (CSkill* pSkill : m_pSkills) {
+        SAFE_RELEASE(pSkill);
+    }
+
+
+    SAFE_RELEASE(m_pDevice);
+    SAFE_RELEASE(m_pContext);
 }

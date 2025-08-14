@@ -37,6 +37,7 @@ public:
 	virtual void Set_UnEquip() { m_iInputKey = 0; m_bEquipped = false; }
 	void Reduce_CoolTime(_float fTimeDelta);
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
+
 protected:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };

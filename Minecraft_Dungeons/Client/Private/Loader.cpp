@@ -22,6 +22,7 @@
 
 #include "DummyPlayer.h"
 #include "GameInstance.h"
+#include "MainApp.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -216,6 +217,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkillIndicator>(ENUM_CLASS(LEVEL::STATIC), CSkillIndicator::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+	
+	CMainApp::Initialize_Information(m_pDevice, m_pContext);
 
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 

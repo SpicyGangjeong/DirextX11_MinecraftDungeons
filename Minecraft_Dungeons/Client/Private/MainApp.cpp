@@ -6,7 +6,9 @@
 #include "Level_Loading.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
-#include "PlayerInfo.h"
+
+
+CInfoInstance* CMainApp::s_pInfoInstance = { nullptr };
 
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
@@ -54,6 +56,10 @@ void CMainApp::Update(_float fTimeDelta)
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
 #endif // _DEBUG
+	if (nullptr != s_pInfoInstance) {
+		s_pInfoInstance->Update(fTimeDelta);
+	}
+
 	m_pGameInstance->Update_Engine(fTimeDelta);
 }
 
@@ -74,6 +80,22 @@ HRESULT CMainApp::Render()
 void CMainApp::Compute_FrameCount()
 {
 	m_pGameInstance->Compute_FrameCount();
+}
+
+HRESULT CMainApp::Initialize_Information(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	if (nullptr != s_pInfoInstance) {
+		return E_FAIL;
+	}
+	s_pInfoInstance = CInfoInstance::GetInstance();
+	if (nullptr == s_pInfoInstance) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(s_pInfoInstance);
+	if (FAILED(s_pInfoInstance->Initialize_Informations(pDevice, pContext))) {
+		return E_FAIL;
+	}
+	return S_OK;
 }
 
 HRESULT CMainApp::Ready_Default_Setting()
@@ -169,7 +191,9 @@ void CMainApp::Free()
 {
 	__super::Free();
 
-	CPlayerInfo::Destroy_Instance();
+	s_pInfoInstance->Release_Informations();
+	SAFE_RELEASE(s_pInfoInstance);
+
 	Release_IMGUI();
 
 	SAFE_RELEASE(m_pDevice);
