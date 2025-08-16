@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "SkillIndicator.h"
 #include "Skill.h"
-#include "PlayerInfo.h"
 
 CSkillIndicator::CSkillIndicator(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -35,7 +34,6 @@ HRESULT CSkillIndicator::Render()
 	if (nullptr == m_pAllocatedSkill) {
 		return S_OK;
 	}
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -48,6 +46,10 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, 0, m_pVIBufferCom, "g_Texture"))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 
@@ -111,7 +113,7 @@ HRESULT	CSkillIndicator::Initialize(void* pArg)
 
 	SKILLDESC* pDesc = static_cast<SKILLDESC*>(pArg);
 	m_iInputKey = pDesc->iInputKey;
-	CPlayerInfo::Get_Instance()->Designate_Slot(m_iInputKey, this);
+	CInfoInstance::GetInstance()->Designate_Slot(m_iInputKey, this);
 
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;

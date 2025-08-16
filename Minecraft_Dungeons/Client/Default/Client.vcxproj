@@ -161,6 +161,7 @@
     <ClInclude Include="..\Public\HotBarPannel.h" />
     <ClInclude Include="..\Public\HpBarPannel.h" />
     <ClInclude Include="..\Public\HPProgressBar.h" />
+    <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\InventoryPannel.h" />
     <ClInclude Include="..\Public\LoadingCanvas.h" />
     <ClInclude Include="..\Public\LoadingPannel.h" />
@@ -199,6 +200,7 @@
     <ClCompile Include="..\Private\HotBarPannel.cpp" />
     <ClCompile Include="..\Private\HpBarPannel.cpp" />
     <ClCompile Include="..\Private\HPProgressBar.cpp" />
+    <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\InventoryPannel.cpp" />
     <ClCompile Include="..\Private\LoadingCanvas.cpp" />
     <ClCompile Include="..\Private\LoadingPannel.cpp" />

@@ -19,6 +19,11 @@ HRESULT CTexture::Bind_ShaderResource(CShader* pShader, const _char* pConstantNa
 	return pShader->Bind_SRV(pConstantName, (*m_pSRVs)[iTextureIndex]);
 }
 
+ID3D11ShaderResourceView* CTexture::Get_SRV(_uint iTextureIndex)
+{
+	return (*m_pSRVs)[iTextureIndex];
+}
+
 HRESULT CTexture::Initialize_Prototype()
 {
 	return S_OK;

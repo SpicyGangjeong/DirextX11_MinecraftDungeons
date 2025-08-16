@@ -11,6 +11,10 @@ NS_BEGIN(Client)
 
 class CMainApp final : public CBase
 {
+	static class CInfoInstance* s_pInfoInstance;
+
+public:
+	static HRESULT Initialize_Information(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 private:
 	CMainApp();
 	virtual ~CMainApp() = default;
@@ -20,6 +24,7 @@ public:
 	void Update(_float fTimeDelta);
 	HRESULT Render();
 	void Compute_FrameCount();
+
 
 private:
 	CGameInstance* m_pGameInstance = { nullptr };

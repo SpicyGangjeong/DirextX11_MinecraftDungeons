@@ -8,10 +8,9 @@ NS_BEGIN(Client)
 class CPlayerInfo final : public CBase
 {
 private:
-	static CPlayerInfo* s_pInstance;
 	NO_COPY(CPlayerInfo)
 	CPlayerInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	~CPlayerInfo() = default;
+	virtual ~CPlayerInfo() = default;
 
 public:
 	enum class STAT { POWER, AGILITY, INTELLIGENT, MAXHP, HP, ARMOR, SPEED, RAGE, END };
@@ -42,9 +41,8 @@ private:
 	HRESULT Initialize();
 
 public:
+	static CPlayerInfo* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free() override;
-	static CPlayerInfo* Get_Instance(ID3D11Device* pDevice = nullptr, ID3D11DeviceContext* pContext = nullptr);
-	static _uint Destroy_Instance();
 };
 
 NS_END

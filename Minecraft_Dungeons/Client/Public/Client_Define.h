@@ -3,6 +3,7 @@
 #include <process.h>
 #include "../Default/framework.h"
 #include "Client_Macro.h"
+#include "InfoInstance.h"
 
 namespace Client
 {

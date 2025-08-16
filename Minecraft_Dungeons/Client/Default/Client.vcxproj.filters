@@ -240,6 +240,9 @@
     <ClInclude Include="..\Public\Skill_Empty.h">
       <Filter>04.Mechanic\Skill\31.Skill_Empty</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\InfoInstance.h">
+      <Filter>03.Information</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -350,6 +353,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Skill_Empty.cpp">
       <Filter>04.Mechanic\Skill\31.Skill_Empty</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\InfoInstance.cpp">
+      <Filter>03.Information</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
