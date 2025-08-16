@@ -4,6 +4,7 @@
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
+#include "InventorySlot.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "Fiona.h"
@@ -105,9 +106,6 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), CLogoPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CInventoryPannel>(ENUM_CLASS(LEVEL::LOGO), CInventoryPannel::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -152,6 +150,14 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.png"), TEXT("Inventory"), 2))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Item/Item%d.png"), TEXT("Item"),95))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Models/Fiona/fiona_D.png"), TEXT("fiona_D"), 1))) {
 		return E_FAIL;
 	}
@@ -186,8 +192,13 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(m_pGameInstance->Add_Prototype<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHotBarPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CInventoryPannel>(ENUM_CLASS(LEVEL::STATIC), CInventoryPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CInventorySlot>(ENUM_CLASS(LEVEL::STATIC), CInventorySlot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHpBarPannel::Create(m_pDevice, m_pContext)))) {

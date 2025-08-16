@@ -1,8 +1,10 @@
 ﻿#include "pch.h"
 #include "PlayerInfo.h"
-#include "Skill.h"
 #include "SkillIndicator.h"
 #include "Skill_SetBlock.h"
+#include "Item.h"
+
+#include "InventorySlot.h"
 
 CPlayerInfo::CPlayerInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -36,7 +38,7 @@ HRESULT CPlayerInfo::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
     }
 
     pSkill->Set_Equip(iDestSlot); // 장착 이벤트 불러주고
-    m_pSlots[iDestSlot]->Subscribe_Skill(pSkill); // 슬롯에 넣어주고
+    m_pSkillSlots[iDestSlot]->Subscribe_Skill(pSkill); // 슬롯에 넣어주고
     m_pEquippedSkills[iDestSlot] = pSkill; // 채워준 다음에
     SAFE_ADDREF(pSkill); // 레퍼카운터 올려줌
 
@@ -48,35 +50,50 @@ HRESULT CPlayerInfo::Skill_UnEquip(_uint iDestSlot)
     CSkill* pExistedSkill = m_pEquippedSkills[iDestSlot]; // 기존 스킬을
     if (nullptr != pExistedSkill) {
         pExistedSkill->Set_UnEquip(); // 탈착이벤트 불러주고
-        m_pSlots[iDestSlot]->DeSubscribe_Skill(); // 슬롯에서 빼주고
+        m_pSkillSlots[iDestSlot]->DeSubscribe_Skill(); // 슬롯에서 빼주고
         m_pEquippedSkills[iDestSlot] = nullptr; // 비워준 다음에
         SAFE_RELEASE(pExistedSkill); // 레퍼카운터 내려줌
     }
     return S_OK;
 }
 
-HRESULT CPlayerInfo::Designate_Slot(_uint iKey, CSkillIndicator* pIndicator)
+HRESULT CPlayerInfo::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
-    if (nullptr != m_pSlots[iKey] || nullptr == pIndicator) {
+    if (nullptr != m_pSkillSlots[iKey] || nullptr == pSlot) {
         assert(false);
         return E_FAIL;
     }
 
-    m_pSlots[iKey] = pIndicator;
-    SAFE_ADDREF(pIndicator);
+    m_pSkillSlots[iKey] = pSlot;
+    SAFE_ADDREF(pSlot);
     if (nullptr != m_pEquippedSkills[iKey]) {
-        m_pSlots[iKey]->Subscribe_Skill(m_pEquippedSkills[iKey]);
+        m_pSkillSlots[iKey]->Subscribe_Skill(m_pEquippedSkills[iKey]);
     }
+    return S_OK;
+}
+
+HRESULT CPlayerInfo::Designate_Slot(_uint iIndex, CInventorySlot* pSlot)
+{
+    if (nullptr == m_InventoryItems[iIndex] || nullptr == pSlot) {
+        assert(false);
+        return E_FAIL;
+    }
+    if (iIndex >= INVEN_SIZE) {
+        assert(false);
+        return E_FAIL;
+    }
+    pSlot->Designate_Item(&m_InventoryItems[iIndex]);
+
     return S_OK;
 }
 
 void CPlayerInfo::Change_Level()
 {
-    for (CSkillIndicator* pSlot : m_pSlots) {
+    for (CSkillIndicator* pSlot : m_pSkillSlots) {
         pSlot->DeSubscribe_Skill();
         SAFE_RELEASE(pSlot);
     }
-    memset(m_pSlots, 0, sizeof(m_pSlots));
+    memset(m_pSkillSlots, 0, sizeof(m_pSkillSlots));
 }
 
 HRESULT CPlayerInfo::Initialize() {
@@ -97,6 +114,13 @@ HRESULT CPlayerInfo::Initialize() {
     CSkill_SetBlock::SKILLDESC_SetBlock SkillDesc = {};
     SkillDesc.iSerialCode = 26;
     m_pSkills[26] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
+
+    m_InventoryItems.reserve(INVEN_SIZE);
+    CItem::ITEMDESC ItemDesc = {};
+    for (int i = 0; i < INVEN_SIZE; ++i) {
+        ItemDesc.iSerialCode = i;
+        m_InventoryItems.push_back(CItem::Create(m_pDevice, m_pContext, &ItemDesc));
+    }
 
     return S_OK;
 }
@@ -120,7 +144,7 @@ void CPlayerInfo::Free()
     __super::Free();
 
 
-    for (CSkillIndicator* pSlot : m_pSlots) {
+    for (CSkillIndicator* pSlot : m_pSkillSlots) {
         SAFE_RELEASE(pSlot);
     }
     for (CSkill* pEquippedSkill : m_pEquippedSkills) {
@@ -129,7 +153,9 @@ void CPlayerInfo::Free()
     for (CSkill* pSkill : m_pSkills) {
         SAFE_RELEASE(pSkill);
     }
-
+    for (CItem* pItem : m_InventoryItems) {
+        SAFE_RELEASE(pItem);
+    }
 
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

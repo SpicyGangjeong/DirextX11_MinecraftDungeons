@@ -3,6 +3,7 @@
 
 #include "GameInstance.h"
 #include "HotBarPannel.h"
+#include "InventoryPannel.h"
 
 CGamePlayCanvas::CGamePlayCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCanvas{ pDevice, pContext }
@@ -110,15 +111,29 @@ HRESULT CGamePlayCanvas::Initialize(void* pArg)
 
 HRESULT CGamePlayCanvas::Organize_UI()
 {
-	CUIObject::UIOBJECT_DESC UIDesc = {};
-	UIDesc.fSizeX = 960.f;
-	UIDesc.fSizeY = 80.f;
-	UIDesc.fX = 0.f;
-	UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.5f);
-	UIDesc.fSpeedPerSec = 5.f;
-	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
-		return E_FAIL;
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 960.f;
+		UIDesc.fSizeY = 80.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.5f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 400.f;
+		UIDesc.fSizeY = 400.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
 	}
 	return S_OK;
 }

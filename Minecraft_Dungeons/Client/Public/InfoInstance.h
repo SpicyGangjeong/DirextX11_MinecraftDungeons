@@ -22,7 +22,8 @@ public:
 public: // INFO_PLAYER
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
-	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pIndicator);
+	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 
 private:
 	ID3D11Device* m_pDevice = { nullptr };

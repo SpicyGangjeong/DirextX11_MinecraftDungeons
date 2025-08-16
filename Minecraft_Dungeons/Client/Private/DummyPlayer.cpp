@@ -39,7 +39,7 @@ void CDummyPlayer::Priority_Update(_float fTimeDelta)
 
 void CDummyPlayer::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_I)) {
+	if (m_pGameInstance->Key_Up(DIK_H)) {
 		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
 	}
 	if (m_pGameInstance->Key_Up(DIK_J)) {

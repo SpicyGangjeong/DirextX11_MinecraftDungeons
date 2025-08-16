@@ -22,7 +22,10 @@ public:
 	HRESULT Update(_float fTimeDelta);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
-	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pIndicator);
+
+	// UI랑  실제 정보랑 링크
+	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
 
 private:
@@ -34,9 +37,11 @@ private:
 
 	_int		m_iStats[ENUM_CLASS(STAT::END)] = {};
 
-	class CSkillIndicator* m_pSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
+	class CSkillIndicator* m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
 	class CSkill* m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
 	class CSkill* m_pSkills[32] = { nullptr };
+	vector<class CItem*> m_InventoryItems = {};
+
 private:
 	HRESULT Initialize();
 

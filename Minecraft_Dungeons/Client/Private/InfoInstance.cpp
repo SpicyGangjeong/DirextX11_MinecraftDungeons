@@ -42,9 +42,15 @@ HRESULT CInfoInstance::Skill_UnEquip(_uint iDestSlot)
 	return S_OK;
 }
 
-HRESULT CInfoInstance::Designate_Slot(_uint iKey, class CSkillIndicator* pIndicator)
+HRESULT CInfoInstance::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
-	m_pPlayerInfo->Designate_Slot(iKey, pIndicator);
+	m_pPlayerInfo->Designate_Slot(iKey, pSlot);
+	return S_OK;
+}
+
+HRESULT CInfoInstance::Designate_Slot(_uint iKey, CInventorySlot* pSlot)
+{
+	m_pPlayerInfo->Designate_Slot(iKey, pSlot);
 	return S_OK;
 }
 

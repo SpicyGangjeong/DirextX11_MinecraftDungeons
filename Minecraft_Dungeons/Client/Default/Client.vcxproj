@@ -163,6 +163,8 @@
     <ClInclude Include="..\Public\HPProgressBar.h" />
     <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\InventoryPannel.h" />
+    <ClInclude Include="..\Public\InventorySlot.h" />
+    <ClInclude Include="..\Public\Item.h" />
     <ClInclude Include="..\Public\LoadingCanvas.h" />
     <ClInclude Include="..\Public\LoadingPannel.h" />
     <ClInclude Include="..\Public\LogoCanvas.h" />
@@ -186,6 +188,7 @@
     <ClInclude Include="..\Public\Skill_SetBlock.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -202,6 +205,8 @@
     <ClCompile Include="..\Private\HPProgressBar.cpp" />
     <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\InventoryPannel.cpp" />
+    <ClCompile Include="..\Private\InventorySlot.cpp" />
+    <ClCompile Include="..\Private\Item.cpp" />
     <ClCompile Include="..\Private\LoadingCanvas.cpp" />
     <ClCompile Include="..\Private\LoadingPannel.cpp" />
     <ClCompile Include="..\Private\LogoCanvas.cpp" />
@@ -227,6 +232,7 @@
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
+    <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

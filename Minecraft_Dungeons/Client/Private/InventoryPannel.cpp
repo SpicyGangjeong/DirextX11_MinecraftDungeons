@@ -2,6 +2,7 @@
 #include "InventoryPannel.h"
 
 #include "Canvas.h"
+#include "InventorySlot.h"
 
 CInventoryPannel::CInventoryPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -19,6 +20,12 @@ void CInventoryPannel::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventoryPannel::UI_Update(_float fTimeDelta)
 {
+	GUI::DragFloat("Elements Interval : %f", &m_fInterval);
+	for (auto& iter : m_pSlots) {
+		_float2 vPos = {};
+		XMStoreFloat2(&vPos, iter->Get_UIPos());
+		iter->Set_UIPos(vPos.x, vPos.y + m_fInterval);
+	}
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
@@ -54,7 +61,7 @@ HRESULT			CInventoryPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 4))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -70,7 +77,7 @@ HRESULT			CInventoryPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
+		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -90,9 +97,16 @@ HRESULT			CInventoryPannel::Ready_Components(void* pArg)
 		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
 		};
 	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::DRAGGED)] = [this]() {
+		if (m_rcSlotArea.top < m_pGameInstance->Get_MouseViewPortPos().y - m_fViewPortSizeY * 0.5f) {
+			return;
+		}
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
-		};
+		m_rcSlotArea.left		+= (LONG)fMove.x;
+		m_rcSlotArea.right		+= (LONG)fMove.x;
+		m_rcSlotArea.top		+= (LONG)fMove.y;
+		m_rcSlotArea.bottom		+= (LONG)fMove.y;
+	};
 	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
@@ -123,6 +137,38 @@ HRESULT	CInventoryPannel::Initialize(void* pArg)
 }
 HRESULT			CInventoryPannel::Organize_UI()
 {
+	m_rcSlotArea = { LONG(-m_vTexSize.x * 0.40f), LONG(-m_vTexSize.y * 0.35f), LONG(m_vTexSize.x * 0.40f) , LONG(m_vTexSize.x * 0.40f) };
+	_uint iPadding = 4;
+	{
+		CInventorySlot::INVENTORYSLOTDESC UIDesc = {};
+		UIDesc.fSizeX = 32.f;
+		UIDesc.fSizeY = 32.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		UIDesc.iIndex = 0;
+		UIDesc.iRow = 0;
+		UIDesc.iCol = 0;
+		for (UIDesc.iRow = 0; UIDesc.iRow < 20; ++UIDesc.iRow) {
+			for (UIDesc.iCol = 0; UIDesc.iCol < 7; ++UIDesc.iCol, ++UIDesc.iIndex) {
+				if (UIDesc.iIndex >= INVEN_SIZE) { // PlayerInfo의 슬롯벡터 갯수만큼
+					break;
+				}
+				UIDesc.fX = (m_rcSlotArea.left + UIDesc.fSizeX * 0.5f) + ((iPadding + UIDesc.fSizeX) * UIDesc.iCol);
+				UIDesc.fY = (m_rcSlotArea.top + UIDesc.fSizeY * 0.5f) + ((iPadding + UIDesc.fSizeY) * UIDesc.iRow);
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this
+					, reinterpret_cast<CGameObject**>(&m_pSlots[UIDesc.iIndex])
+				))) {
+					return E_FAIL;
+				}
+			}
+			if (UIDesc.iIndex >= INVEN_SIZE) { // PlayerInfo의 슬롯벡터 갯수만큼
+				break;
+			}
+		}
+	}
+
 	return S_OK;
 }
 

@@ -55,9 +55,6 @@
     <Filter Include="02.GameObjects\UI\Canvas\02.GamePlayCanvas">
       <UniqueIdentifier>{6e5479a8-8a85-45e3-9a85-28b2d653b062}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar">
-      <UniqueIdentifier>{c28dbf61-ee2f-4755-8cee-3e3b3f3e8126}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\00.Loading">
       <UniqueIdentifier>{8c9d63a9-24e5-4d33-94dc-70df61a871fd}</UniqueIdentifier>
     </Filter>
@@ -69,36 +66,6 @@
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\01.Logo\01.LogoPannel">
       <UniqueIdentifier>{4f006ecc-0649-4bca-8812-c3d507c159ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\01.Logo\02.InventoryPannel">
-      <UniqueIdentifier>{848f1e50-5302-4daf-88b2-579815cda3b9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\00.HotBarPannel">
-      <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\01.HPBarPannel">
-      <UniqueIdentifier>{5d838780-421f-4587-b025-597e9624f776}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\02.HPProgressBar">
-      <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\13.SkillSlot">
-      <UniqueIdentifier>{2aa34d36-8a71-461d-b168-a407ef894e06}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\12.SkillPannelCover">
-      <UniqueIdentifier>{0a43c4a5-2f34-4ad7-852e-59a527d6dfd7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\11.ReaperSkillPannel">
-      <UniqueIdentifier>{6544fa82-88d6-46ed-900b-cb39cc212420}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\10.SteveSkillPannel">
-      <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\06.ArrowSlotPannel">
-      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator">
-      <UniqueIdentifier>{63a41a54-bb18-4bbd-a962-3097ae6021d6}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\DummyPlayer">
       <UniqueIdentifier>{3aa09ef0-f0c2-461c-a495-c17d23c614c7}</UniqueIdentifier>
@@ -129,6 +96,48 @@
     </Filter>
     <Filter Include="04.Mechanic\Skill\26.Skill_SetBlock">
       <UniqueIdentifier>{5f27e4af-77fb-4067-97a1-375bc8dab4e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar">
+      <UniqueIdentifier>{c28dbf61-ee2f-4755-8cee-3e3b3f3e8126}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel">
+      <UniqueIdentifier>{7f5f0b7e-216e-47cd-980e-217e6f0db6ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel">
+      <UniqueIdentifier>{5d838780-421f-4587-b025-597e9624f776}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar">
+      <UniqueIdentifier>{ce935155-19f7-441f-befc-a91b2faff0ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\13.SkillSlot">
+      <UniqueIdentifier>{2aa34d36-8a71-461d-b168-a407ef894e06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\12.SkillPannelCover">
+      <UniqueIdentifier>{0a43c4a5-2f34-4ad7-852e-59a527d6dfd7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\11.ReaperSkillPannel">
+      <UniqueIdentifier>{6544fa82-88d6-46ed-900b-cb39cc212420}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\10.SteveSkillPannel">
+      <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel">
+      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator">
+      <UniqueIdentifier>{63a41a54-bb18-4bbd-a962-3097ae6021d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory">
+      <UniqueIdentifier>{f6a48cd7-7d0f-4dab-9fd4-ebb2dbcb9b54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel">
+      <UniqueIdentifier>{848f1e50-5302-4daf-88b2-579815cda3b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot">
+      <UniqueIdentifier>{e03ac2e3-92a0-466a-b6b1-970015184b28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\40.VerticalSlider">
+      <UniqueIdentifier>{85cb2f1b-0d61-49fe-a5c2-9b19d2e80593}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -184,7 +193,7 @@
       <Filter>02.GameObjects\UI\Canvas\02.GamePlayCanvas</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\InventoryPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\01.Logo\02.InventoryPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Terrain</Filter>
@@ -193,16 +202,16 @@
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HotBarPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\00.HotBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HpBarPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\01.HPBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\ArrowSlotPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\06.ArrowSlotPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HPProgressBar.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\02.HPProgressBar</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fiona.h">
       <Filter>02.GameObjects\Fiona</Filter>
@@ -211,22 +220,22 @@
       <Filter>01.Levels\03.GamePlay</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SkillSlot.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\13.SkillSlot</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\13.SkillSlot</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\PlayerInfo.h">
       <Filter>03.Information\00.PlayerInfo</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SteveSkillPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\10.SteveSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\10.SteveSkillPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\ReaperSkillPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\11.ReaperSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\11.ReaperSkillPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SkillPannelCover.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\12.SkillPannelCover</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\12.SkillPannelCover</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SkillIndicator.h">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyPlayer.h">
       <Filter>02.GameObjects\DummyPlayer</Filter>
@@ -242,6 +251,15 @@
     </ClInclude>
     <ClInclude Include="..\Public\InfoInstance.h">
       <Filter>03.Information</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\InventorySlot.h">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Item.h">
+      <Filter>04.Mechanic\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VerticalSlider.h">
+      <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -298,7 +316,7 @@
       <Filter>02.GameObjects\UI\Canvas\02.GamePlayCanvas</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\InventoryPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\01.Logo\02.InventoryPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Terrain</Filter>
@@ -307,16 +325,16 @@
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HotBarPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\00.HotBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HpBarPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\01.HPBarPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\ArrowSlotPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\06.ArrowSlotPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HPProgressBar.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\02.HPProgressBar</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Fiona.cpp">
       <Filter>02.GameObjects\Fiona</Filter>
@@ -325,22 +343,22 @@
       <Filter>01.Levels\03.GamePlay</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SkillSlot.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\13.SkillSlot</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\13.SkillSlot</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\PlayerInfo.cpp">
       <Filter>03.Information\00.PlayerInfo</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SteveSkillPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\10.SteveSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\10.SteveSkillPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\11.ReaperSkillPannel</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\11.ReaperSkillPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SkillPannelCover.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\12.SkillPannelCover</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\12.SkillPannelCover</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SkillIndicator.cpp">
-      <Filter>02.GameObjects\UI\Pannel\HotBar\14.SkillIndicator</Filter>
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyPlayer.cpp">
       <Filter>02.GameObjects\DummyPlayer</Filter>
@@ -356,6 +374,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\InfoInstance.cpp">
       <Filter>03.Information</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\InventorySlot.cpp">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Item.cpp">
+      <Filter>04.Mechanic\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VerticalSlider.cpp">
+      <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

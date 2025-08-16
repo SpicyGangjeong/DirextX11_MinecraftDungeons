@@ -3,7 +3,6 @@
 
 #include "GameInstance.h"
 #include "LogoPannel.h"
-#include "InventoryPannel.h"
 
 CLogoCanvas::CLogoCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCanvas{ pDevice, pContext }
@@ -143,18 +142,7 @@ HRESULT CLogoCanvas::Organize_UI()
 			return E_FAIL;
 		}
 	}
-	{
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 200.f;
-		UIDesc.fSizeY = 400.f;
-		UIDesc.fX = 0.f;
-		UIDesc.fY = 0.f;
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
+
 	return S_OK;
 }
 

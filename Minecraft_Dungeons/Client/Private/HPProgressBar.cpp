@@ -17,7 +17,7 @@ void CHPProgressBar::UI_Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::UI_Update(_float fTimeDelta)
 {
-	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
+	//GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
@@ -46,9 +46,9 @@ HRESULT CHPProgressBar::Render()
 	rc.top = rc.bottom - (LONG)m_fRealSize;
 	m_pContext->RSSetScissorRects(1, &rc);
 
-	GUI::Begin("HPProgressbar");
-	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
-	GUI::End();
+	//GUI::Begin("HPProgressbar");
+	//GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
+	//GUI::End();
 
 	ID3D11RasterizerState* pRsOld = {};
 	m_pContext->RSGetState(&pRsOld);

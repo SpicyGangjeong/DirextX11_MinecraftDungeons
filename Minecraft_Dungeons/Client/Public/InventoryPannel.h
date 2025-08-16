@@ -24,13 +24,17 @@ public:
 	virtual void UI_Update(_float fTimeDelta) override;
 	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-	virtual _string GetType() const override { return "Inventory_Pannel"; }
+	virtual _string GetType() const override { return "InventoryPannel"; }
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 	CUIButton* m_pUIButtonCom = { nullptr };
+	RECT	m_rcSlotArea = {};
+	_float m_fInterval = {};
+
+	class CInventorySlot* m_pSlots[INVEN_SIZE] = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;
