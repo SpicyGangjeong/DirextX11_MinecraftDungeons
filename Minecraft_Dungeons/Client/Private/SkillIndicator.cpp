@@ -34,7 +34,6 @@ HRESULT CSkillIndicator::Render()
 	if (nullptr == m_pAllocatedSkill) {
 		return S_OK;
 	}
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -47,6 +46,10 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, 0, m_pVIBufferCom, "g_Texture"))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 

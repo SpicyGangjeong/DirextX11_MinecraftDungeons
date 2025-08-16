@@ -24,6 +24,7 @@ public:
 
 	typedef struct tagSkillDesc {
 		_uint		iSerialCode;
+		_float2		vSize;
 	}SKILLDESC;
 
 protected:
@@ -37,12 +38,14 @@ public:
 	virtual void Set_UnEquip() { m_iInputKey = 0; m_bEquipped = false; }
 	void Reduce_CoolTime(_float fTimeDelta);
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
+	HRESULT Render_CoolTime(class CTransform* pTransform, const _char* pConstantTransformName, class CShader* pShader, _uint iPassIndex, class CVIBuffer* pVIBuffer, const _char* pConstantTextureName);
 
 protected:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 	CGameInstance* m_pGameInstance = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
+	CTexture* m_pCoverTextureCom = { nullptr };
 
 	_int		m_iInputKey = { 0 };
 	_uint		m_iKind = { 0x80 };
@@ -50,6 +53,8 @@ protected:
 	_float		m_fRemainingCoolTime = { FLT_MAX };
 	_float		m_fInitialCoolTime = { FLT_MAX };
 	_bool		m_bEquipped = { false };
+	_float		m_fSizeX = {};
+	_float		m_fSizeY = {};
 
 
 protected:

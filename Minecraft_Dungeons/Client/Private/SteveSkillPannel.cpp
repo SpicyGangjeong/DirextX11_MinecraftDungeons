@@ -123,16 +123,16 @@ HRESULT			CSteveSkillPannel::Organize_UI()
 		//(*ppResult)
 	}
 	{
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = m_vTexSize.x;
-		UIDesc.fSizeY = m_vTexSize.y;
-		UIDesc.fX = 0.f;
-		UIDesc.fY = 0.f;
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
+		//CUIObject::UIOBJECT_DESC UIDesc = {};
+		//UIDesc.fSizeX = m_vTexSize.x;
+		//UIDesc.fSizeY = m_vTexSize.y;
+		//UIDesc.fX = 0.f;
+		//UIDesc.fY = 0.f;
+		//UIDesc.fSpeedPerSec = 5.f;
+		//UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		//	return E_FAIL;
+		//}
 	}
 	return S_OK;
 }

@@ -39,14 +39,12 @@ void CDummyPlayer::Priority_Update(_float fTimeDelta)
 
 void CDummyPlayer::Update(_float fTimeDelta)
 {
-	//m_pInfo->Update(fTimeDelta);
-
-	//if (m_pGameInstance->Key_Up(DIK_I)) {
-	//	m_pInfo->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-	//}
-	//if (m_pGameInstance->Key_Up(DIK_J)) {
-	//	m_pInfo->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-	//}
+	if (m_pGameInstance->Key_Up(DIK_I)) {
+		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+	}
+	if (m_pGameInstance->Key_Up(DIK_J)) {
+		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+	}
 }
 
 void CDummyPlayer::Late_Update(_float fTimeDelta)
