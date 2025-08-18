@@ -1,36 +1,36 @@
 ﻿#include "pch.h"
-#include "ArrowSlotPannel.h"
+#include "IdentityPannel.h"
 
 #include "Canvas.h"
 
-CArrowSlotPannel::CArrowSlotPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CIdentityPannel::CIdentityPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
 {
 }
-CArrowSlotPannel::CArrowSlotPannel(const CArrowSlotPannel& rhs)
+CIdentityPannel::CIdentityPannel(const CIdentityPannel& rhs)
 	: CPannel(rhs)
 {
 
 }
 
-void CArrowSlotPannel::UI_Priority_Update(_float fTimeDelta)
+void CIdentityPannel::UI_Priority_Update(_float fTimeDelta)
 {
 	__super::UI_Priority_Update(fTimeDelta);
 }
-void CArrowSlotPannel::UI_Update(_float fTimeDelta)
+void CIdentityPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
 }
-void CArrowSlotPannel::UI_Late_Update(_float fTimeDelta)
+void CIdentityPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }
-HRESULT CArrowSlotPannel::Render()
+HRESULT CIdentityPannel::Render()
 {
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
@@ -48,7 +48,7 @@ HRESULT CArrowSlotPannel::Render()
 }
 
 
-HRESULT			CArrowSlotPannel::Bind_ShaderResources()
+HRESULT			CIdentityPannel::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
@@ -58,7 +58,7 @@ HRESULT			CArrowSlotPannel::Bind_ShaderResources()
 	}
 	return S_OK;
 }
-HRESULT			CArrowSlotPannel::Ready_Components(void* pArg)
+HRESULT			CIdentityPannel::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
@@ -80,11 +80,11 @@ HRESULT			CArrowSlotPannel::Ready_Components(void* pArg)
 
 	return S_OK;
 }
-HRESULT	CArrowSlotPannel::Initialize_Prototype()
+HRESULT	CIdentityPannel::Initialize_Prototype()
 {
 	return S_OK;
 }
-HRESULT	CArrowSlotPannel::Initialize(void* pArg)
+HRESULT	CIdentityPannel::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -102,36 +102,36 @@ HRESULT	CArrowSlotPannel::Initialize(void* pArg)
 
 	return S_OK;
 }
-HRESULT			CArrowSlotPannel::Organize_UI()
+HRESULT			CIdentityPannel::Organize_UI()
 {
 	return S_OK;
 }
 
-CArrowSlotPannel* CArrowSlotPannel::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CIdentityPannel* CIdentityPannel::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CArrowSlotPannel* pInstance = new CArrowSlotPannel(pDevice, pContext);
+	CIdentityPannel* pInstance = new CIdentityPannel(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CArrowSlotPannel");
+		MSG_BOX("Failed to Created : CIdentityPannel");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
-CGameObject* CArrowSlotPannel::Clone(void* pArg, class CGameObject* pOwner)
+CGameObject* CIdentityPannel::Clone(void* pArg, class CGameObject* pOwner)
 {
-	CArrowSlotPannel* pInstance = new CArrowSlotPannel(*this);
+	CIdentityPannel* pInstance = new CIdentityPannel(*this);
 	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CArrowSlotPannel");
+		MSG_BOX("Failed to Cloned : CIdentityPannel");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
-void CArrowSlotPannel::Free()
+void CIdentityPannel::Free()
 {
 	__super::Free();
 
@@ -139,7 +139,7 @@ void CArrowSlotPannel::Free()
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
 }
-void CArrowSlotPannel::Describe_Entity()
+void CIdentityPannel::Describe_Entity()
 {
 
 }

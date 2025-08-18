@@ -11,19 +11,19 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CArrowSlotPannel final : public CPannel
+class CIdentityPannel final : public CPannel
 {
 private:
-	CArrowSlotPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CArrowSlotPannel(const CArrowSlotPannel& rhs);
-	virtual ~CArrowSlotPannel() = default;
+	CIdentityPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CIdentityPannel(const CIdentityPannel& rhs);
+	virtual ~CIdentityPannel() = default;
 
 public:
 	virtual void UI_Priority_Update(_float fTimeDelta) override;
 	virtual void UI_Update(_float fTimeDelta) override;
 	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-	virtual _string GetType() const override { return "ArrowSlot_Pannel"; }
+	virtual _string GetType() const override { return "IdentityPannel"; }
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
@@ -38,7 +38,7 @@ private:
 	virtual HRESULT			Organize_UI() override;
 
 public:
-	static CArrowSlotPannel* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CIdentityPannel* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;

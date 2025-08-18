@@ -121,9 +121,6 @@
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\10.SteveSkillPannel">
       <UniqueIdentifier>{0b4b6e07-4a77-499d-b94a-9f57e453f24b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel">
-      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator">
       <UniqueIdentifier>{63a41a54-bb18-4bbd-a962-3097ae6021d6}</UniqueIdentifier>
     </Filter>
@@ -138,6 +135,9 @@
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\40.VerticalSlider">
       <UniqueIdentifier>{85cb2f1b-0d61-49fe-a5c2-9b19d2e80593}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel">
+      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -207,8 +207,8 @@
     <ClInclude Include="..\Public\HpBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\ArrowSlotPannel.h">
-      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel</Filter>
+    <ClInclude Include="..\Public\IdentityPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HPProgressBar.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>
@@ -330,8 +330,8 @@
     <ClCompile Include="..\Private\HpBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\ArrowSlotPannel.cpp">
-      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.ArrowSlotPannel</Filter>
+    <ClCompile Include="..\Private\IdentityPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HPProgressBar.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>

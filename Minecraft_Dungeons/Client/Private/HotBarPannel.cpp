@@ -2,7 +2,7 @@
 #include "HotBarPannel.h"
 #include "Canvas.h"
 #include "HpBarPannel.h"
-#include "ArrowSlotPannel.h"
+#include "IdentityPannel.h"
 #include "SteveSkillPannel.h"
 #include "SkillPannelCover.h"
 #include "ReaperSkillPannel.h"
@@ -158,7 +158,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 			return E_FAIL;
 		}
 	}
-	{ // CArrowSlotPannel
+	{ // CIdentityPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
 		UIDesc.fSizeX = 81.f;
 		UIDesc.fSizeY = 98.f;
@@ -166,7 +166,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}

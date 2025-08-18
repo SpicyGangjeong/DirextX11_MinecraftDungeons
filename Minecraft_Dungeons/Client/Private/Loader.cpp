@@ -13,7 +13,7 @@
 
 #include "HotBarPannel.h"
 #include "HpBarPannel.h"
-#include "ArrowSlotPannel.h"
+#include "IdentityPannel.h"
 #include "GamePlayCanvas.h"
 #include "HPProgressBar.h"
 #include "SteveSkillPannel.h"
@@ -207,7 +207,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CHPProgressBar>(ENUM_CLASS(LEVEL::STATIC), CHPProgressBar::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), CArrowSlotPannel::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CIdentityPannel>(ENUM_CLASS(LEVEL::STATIC), CIdentityPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), CGamePlayCanvas::Create(m_pDevice, m_pContext)))) {
