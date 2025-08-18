@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "VerticalSlider.h"
 #include "InfoInstance.h"
+#include "VerticalButton.h"
 #include "Item.h"
 
 CVerticalSlider::CVerticalSlider(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -47,12 +48,16 @@ HRESULT CVerticalSlider::Render()
 	return S_OK;
 }
 
+_float CVerticalSlider::Get_Ratio() {
+	return m_pScrollButton->Get_Ratio();
+}
+
 HRESULT			CVerticalSlider::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 1))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -68,7 +73,7 @@ HRESULT			CVerticalSlider::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
+		m_pGameInstance->Find_Textures(TEXT("Scroll"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -103,6 +108,20 @@ HRESULT	CVerticalSlider::Initialize(void* pArg)
 }
 HRESULT			CVerticalSlider::Organize_UI()
 {
+	{
+		CVerticalButton::VERTICALSLIDERBUTTON_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x;
+		UIDesc.fSizeY = m_vTexSize.y * 0.2f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = -(m_vTexSize.y * 0.5f - UIDesc.fSizeY * 0.5f);
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		UIDesc.iMinPosY = (_int)UIDesc.fY;
+		UIDesc.iMaxPosY = -(_int)UIDesc.fY;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalButton>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

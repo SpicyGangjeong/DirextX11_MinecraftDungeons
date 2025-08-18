@@ -65,6 +65,7 @@ HRESULT			CInventorySlot::Bind_ShaderResources()
 	}
 	return S_OK;
 }
+
 HRESULT			CInventorySlot::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(&pArg))) {

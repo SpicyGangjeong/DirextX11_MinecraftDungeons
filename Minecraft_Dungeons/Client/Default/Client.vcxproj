@@ -153,6 +153,7 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\CharacterPannel.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
     <ClInclude Include="..\Public\DummyPlayer.h" />
@@ -162,8 +163,10 @@
     <ClInclude Include="..\Public\HpBarPannel.h" />
     <ClInclude Include="..\Public\HPProgressBar.h" />
     <ClInclude Include="..\Public\InfoInstance.h" />
+    <ClInclude Include="..\Public\InventoryHeader.h" />
     <ClInclude Include="..\Public\InventoryPannel.h" />
     <ClInclude Include="..\Public\InventorySlot.h" />
+    <ClInclude Include="..\Public\InventorySlotContainer.h" />
     <ClInclude Include="..\Public\Item.h" />
     <ClInclude Include="..\Public\LoadingCanvas.h" />
     <ClInclude Include="..\Public\LoadingPannel.h" />
@@ -188,6 +191,7 @@
     <ClInclude Include="..\Public\Skill_SetBlock.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
@@ -195,6 +199,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\CharacterPannel.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
     <ClCompile Include="..\Private\DummyPlayer.cpp" />
@@ -204,8 +209,10 @@
     <ClCompile Include="..\Private\HpBarPannel.cpp" />
     <ClCompile Include="..\Private\HPProgressBar.cpp" />
     <ClCompile Include="..\Private\InfoInstance.cpp" />
+    <ClCompile Include="..\Private\InventoryHeader.cpp" />
     <ClCompile Include="..\Private\InventoryPannel.cpp" />
     <ClCompile Include="..\Private\InventorySlot.cpp" />
+    <ClCompile Include="..\Private\InventorySlotContainer.cpp" />
     <ClCompile Include="..\Private\Item.cpp" />
     <ClCompile Include="..\Private\LoadingCanvas.cpp" />
     <ClCompile Include="..\Private\LoadingPannel.cpp" />
@@ -232,6 +239,7 @@
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
+    <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>

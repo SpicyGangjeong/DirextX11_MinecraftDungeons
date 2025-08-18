@@ -130,14 +130,26 @@
     <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel">
       <UniqueIdentifier>{848f1e50-5302-4daf-88b2-579815cda3b9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot">
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel">
+      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer">
+      <UniqueIdentifier>{710bb693-50ab-4a9e-bdf1-c697d0c6c5b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\01.InventoryHeader">
+      <UniqueIdentifier>{7bcffcec-db09-4934-adeb-4a3052c86d93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer\00.InventorySlot">
       <UniqueIdentifier>{e03ac2e3-92a0-466a-b6b1-970015184b28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\12.Character">
+      <UniqueIdentifier>{75fb3b93-e27c-4f88-acf3-370633b76239}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\40.VerticalSlider">
       <UniqueIdentifier>{85cb2f1b-0d61-49fe-a5c2-9b19d2e80593}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel">
-      <UniqueIdentifier>{57960afa-b04d-462e-9ca5-f010118019c2}</UniqueIdentifier>
+    <Filter Include="02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton">
+      <UniqueIdentifier>{f69d3b5f-d3ee-499c-be06-a58a796f85df}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -253,13 +265,25 @@
       <Filter>03.Information</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\InventorySlot.h">
-      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot</Filter>
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer\00.InventorySlot</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Item.h">
       <Filter>04.Mechanic\Item</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\VerticalSlider.h">
       <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\InventoryHeader.h">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventoryHeader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\InventorySlotContainer.h">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CharacterPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\12.Character</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VerticalButton.h">
+      <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -376,13 +400,25 @@
       <Filter>03.Information</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\InventorySlot.cpp">
-      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventorySlot</Filter>
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer\00.InventorySlot</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Item.cpp">
       <Filter>04.Mechanic\Item</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\VerticalSlider.cpp">
       <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\InventoryHeader.cpp">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\01.InventoryHeader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\InventorySlotContainer.cpp">
+      <Filter>02.GameObjects\UI\Pannel\11.Inventory\02.SlotContainer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CharacterPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\12.Character</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VerticalButton.cpp">
+      <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

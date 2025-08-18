@@ -125,8 +125,8 @@ HRESULT CGamePlayCanvas::Organize_UI()
 	}
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 400.f;
-		UIDesc.fSizeY = 400.f;
+		UIDesc.fSizeX = 300.f;
+		UIDesc.fSizeY = 450.f;
 		UIDesc.fX = 0.f;
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;

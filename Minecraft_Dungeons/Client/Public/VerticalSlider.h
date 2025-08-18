@@ -24,16 +24,14 @@ public:
 	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "VerticalSlider_Pannel"; }
+	_float Get_Ratio();
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 
-	RECT* m_pDestRect = { nullptr };
-	_int m_iButtonMinPos = {};
-	_int m_iButtonMaxPos = {};
-	_float m_fRatio = { 1.f };
+	class CVerticalButton* m_pScrollButton = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

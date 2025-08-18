@@ -7,7 +7,6 @@ NS_BEGIN(Engine)
 class CTexture;
 class CShader;
 class CVIBuffer_Rect;
-class CUIButton;
 NS_END
 
 NS_BEGIN(Client)
@@ -30,11 +29,9 @@ private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
-	CUIButton* m_pUIButtonCom = { nullptr };
-	RECT	m_rcSlotArea = {};
-	_float m_fInterval = {};
 
-	class CInventorySlot* m_pSlots[INVEN_SIZE] = { nullptr };
+	class CInventorySlotContainer* m_pSlotContainer = { nullptr };
+	class CVerticalSlider* m_pSliderBar = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

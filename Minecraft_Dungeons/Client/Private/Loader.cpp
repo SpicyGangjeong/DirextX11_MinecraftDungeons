@@ -4,7 +4,11 @@
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
+#include "InventoryHeader.h"
+#include "InventorySlotContainer.h"
 #include "InventorySlot.h"
+#include "VerticalButton.h"
+#include "VerticalSlider.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "Fiona.h"
@@ -150,7 +154,11 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.png"), TEXT("Inventory"), 2))) {
+		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.png"), TEXT("Inventory"), 3))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Misc/Scroll%d.png"), TEXT("Scroll"), 4))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
@@ -196,6 +204,18 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CInventoryPannel>(ENUM_CLASS(LEVEL::STATIC), CInventoryPannel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CInventoryHeader>(ENUM_CLASS(LEVEL::STATIC), CInventoryHeader::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CInventorySlotContainer>(ENUM_CLASS(LEVEL::STATIC), CInventorySlotContainer::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CVerticalButton>(ENUM_CLASS(LEVEL::STATIC), CVerticalButton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CVerticalSlider>(ENUM_CLASS(LEVEL::STATIC), CVerticalSlider::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CInventorySlot>(ENUM_CLASS(LEVEL::STATIC), CInventorySlot::Create(m_pDevice, m_pContext)))) {
