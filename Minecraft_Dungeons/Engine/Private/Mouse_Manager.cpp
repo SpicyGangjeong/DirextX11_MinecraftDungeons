@@ -48,6 +48,12 @@ void CMouse_Manager::Update()
 	pt = Get_MouseScreenPos();
 	GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
 
+	pt = Get_MouseViewPortPos();
+	D3D11_VIEWPORT	viewPort;
+	_uint TargetViewPort = 1;
+	m_pContext->RSGetViewports(&TargetViewPort, &viewPort);
+	GUI::Text("INV_VPPOS: %f, %f", pt.x - (viewPort.Width * 0.5f), pt.y -(viewPort.Height* 0.5f));
+
 	GUI::End();
 }
 

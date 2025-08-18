@@ -21,12 +21,7 @@ void CInventoryPannel::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventoryPannel::UI_Update(_float fTimeDelta)
 {
-	//GUI::DragFloat("Elements Interval : %f", &m_fInterval);
-	//for (auto& iter : m_pSlots) {
-	//	_float2 vPos = {};
-	//	XMStoreFloat2(&vPos, iter->Get_UIPos());
-	//	iter->Set_UIPos(vPos.x, vPos.y + m_fInterval);
-	//}
+	m_pSlotContainer->Calc_RenderStartingPos(m_pSliderBar->Get_Ratio());
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();

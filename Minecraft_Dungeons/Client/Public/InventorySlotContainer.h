@@ -24,12 +24,17 @@ public:
 	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "InventorySlotContainer"; }
+	void Calc_RenderStartingPos(_float fRatio);
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 
+	_float	m_fMinPosY = {};
+	_float	m_fMaxPosY = {};
+	_float	m_fRenderStartPosY = {};
+	RECT	m_rcScissor = {};
 	class CInventorySlot* m_pSlots[INVEN_SIZE] = { nullptr };
 
 private:
@@ -38,6 +43,7 @@ private:
 	virtual HRESULT			Initialize_Prototype() override;
 	virtual HRESULT			Initialize(void* pArg) override;
 	virtual HRESULT			Organize_UI() override;
+	void Calc_ScissoringRect();
 
 public:
 	static CInventorySlotContainer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

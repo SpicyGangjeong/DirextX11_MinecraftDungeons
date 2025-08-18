@@ -118,7 +118,10 @@ HRESULT			CVerticalSlider::Organize_UI()
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		UIDesc.iMinPosY = (_int)UIDesc.fY;
 		UIDesc.iMaxPosY = -(_int)UIDesc.fY;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalButton>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalButton>(ENUM_CLASS(LEVEL::STATIC), 
+			NEXT_LEVEL, LAYER_UI, &UIDesc, this, 
+			reinterpret_cast<CGameObject**>(&m_pScrollButton)))) 
+		{
 			return E_FAIL;
 		}
 	}

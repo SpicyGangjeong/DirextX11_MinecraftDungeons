@@ -32,5 +32,17 @@ public:
 
 		return wstrTo;
 	}
+
+	static _float Lerp_f1D(_float fA, _float fB, _float fRatio)
+	{
+		return fA + (fB - fA) * fRatio;
+	}
+
+	static _float InverseLerp_f1D(_float fA, _float fB, _float fValue)
+	{
+		if (fA == fB) return 0.0f;
+		return (fValue - fA) / (fB - fA);
+	}
+
 };
 NS_END

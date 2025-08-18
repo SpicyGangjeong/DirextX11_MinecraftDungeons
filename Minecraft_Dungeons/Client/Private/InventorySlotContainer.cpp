@@ -18,6 +18,7 @@ void CInventorySlotContainer::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventorySlotContainer::UI_Update(_float fTimeDelta)
 {
+	GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
@@ -26,7 +27,16 @@ void CInventorySlotContainer::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
-		__super::UI_Late_Update(fTimeDelta);
+		Calc_ScissoringRect();
+		RECT rcCollision = { };
+		/* __super::UI_Late_Update(fTimeDelta) */
+		list<CPannel*> TempPannelList = m_SubUIList;
+		for (auto& iter : TempPannelList) {
+			RECT rcIter = iter->Get_UIRect();
+			if (IntersectRect(&rcCollision, &m_rcScissor, &rcIter)) { // 사각충돌로 스크롤 구현
+				iter->UI_Late_Update(fTimeDelta);
+			}
+		}
 	}
 }
 HRESULT CInventorySlotContainer::Render()
@@ -46,6 +56,11 @@ HRESULT CInventorySlotContainer::Render()
 	return S_OK;
 }
 
+void CInventorySlotContainer::Calc_RenderStartingPos(_float fRatio)
+{
+	m_fRenderStartPosY = CMyTools::Lerp_f1D(m_fMinPosY, m_fMaxPosY, fRatio);
+	m_fY = -m_fRenderStartPosY;
+}
 
 HRESULT			CInventorySlotContainer::Bind_ShaderResources()
 {
@@ -93,6 +108,8 @@ HRESULT			CInventorySlotContainer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	m_rcScissor = Get_UIRect();
+
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
@@ -132,10 +149,26 @@ HRESULT			CInventorySlotContainer::Organize_UI()
 				break;
 			}
 		}
+		// 마지막 슬롯의 Y값 + 슬롯의 y크기 절반 -> 마지막 슬롯의 RECT_BOTTOM 값
+		// 마지막슬롯의 RECT_BOTTOM값 - 내 텍스쳐사이즈의 절반 = 마지막슬롯이 보이는 값?
+		m_fMaxPosY = UIDesc.fY + (UIDesc.fSizeY * 0.5f) - (m_vTexSize.y * 0.5f); 
+		m_fMinPosY = -m_fY;
 	}
 	return S_OK;
 }
-
+void CInventorySlotContainer::Calc_ScissoringRect()
+{
+	// UI_RECT에서 조금 바꾼 것
+	_float3 vPos = {};
+	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	vPos.x += m_fViewPortSizeX * 0.5f;
+	vPos.y = -vPos.y + m_fViewPortSizeY * 0.5f + m_fRenderStartPosY;
+	m_rcScissor ={ LONG(vPos.x - (m_vTexSize.x * 0.5f)), 
+		LONG(vPos.y - (m_vTexSize.y * 0.6f)), 
+		LONG(vPos.x + (m_vTexSize.x * 0.5f)), 
+		LONG(vPos.y + (m_vTexSize.y * 0.6f))
+	};
+}
 
 
 CInventorySlotContainer* CInventorySlotContainer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
