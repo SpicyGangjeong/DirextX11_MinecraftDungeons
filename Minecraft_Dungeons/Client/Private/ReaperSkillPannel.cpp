@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "ReaperSkillPannel.h"
 #include "SkillSlot.h"
-#include "SkillPannelCover.h"
 #include "PlayerInfo.h"
 
 CReaperSkillPannel::CReaperSkillPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -109,10 +108,10 @@ HRESULT			CReaperSkillPannel::Organize_UI()
 		for (int j = 0; j < 4; ++j)
 		{
 			CSkillSlot::SKILLDESC UIDesc = {};
-			UIDesc.fSizeX = 46.f;
-			UIDesc.fSizeY = 46.f;
-			UIDesc.fX = -(m_vTexSize.x * 0.5f) + 4.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 4.f) * j;
-			UIDesc.fY = -(m_vTexSize.y * 0.5f) + 4.f + (UIDesc.fSizeY * 0.5f) + (UIDesc.fSizeY + 4.f) * i;
+			UIDesc.fSizeX = 64.f;
+			UIDesc.fSizeY = 64.f;
+			UIDesc.fX = -(m_vTexSize.x * 0.5f) + 15.f + (UIDesc.fSizeX * 0.5f) + (UIDesc.fSizeX + 4.f) * j;
+			UIDesc.fY = -(m_vTexSize.y * 0.5f) + (UIDesc.fSizeY * 0.5f) + (UIDesc.fSizeY + 4.f) * i;
 			UIDesc.fSpeedPerSec = 5.f;
 			UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 			UIDesc.iInputKey = ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0) + (i * 4) + j;
@@ -121,18 +120,7 @@ HRESULT			CReaperSkillPannel::Organize_UI()
 			}
 		}
 	}
-	{
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = m_vTexSize.x;
-		UIDesc.fSizeY = m_vTexSize.y;
-		UIDesc.fX = 0.f;
-		UIDesc.fY = 0.f;
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
+
 	return S_OK;
 }
 

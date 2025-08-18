@@ -9,7 +9,7 @@ class ENGINE_DLL CUIObject abstract : public CGameObject
 public:
 	typedef struct tagUIObject : public CTransform::TRANSFORM_DESC
 	{
-		_float		fX{}, fY{}, fSizeX{}, fSizeY{};
+		_float		fX{}, fY{}, fSizeX{}, fSizeY{}, fScaleX{1.f}, fScaleY{1.f};
 	}UIOBJECT_DESC;
 protected:
 	CUIObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -59,7 +59,7 @@ protected:
 
 protected:
 	_float3		m_vTexSize = { };
-	_float3		m_vScale = { 1.f, 1.f, 1.f };
+	_float3		m_vScale = { };
 	_float		m_fX{}, m_fY{};
 	_float		m_fViewPortSizeX{}, m_fViewPortSizeY{};
 	_float      m_fZPos = { 1.1f };

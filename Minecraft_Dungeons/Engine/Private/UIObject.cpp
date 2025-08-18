@@ -44,6 +44,7 @@ HRESULT CUIObject::Initialize(void* pArg)
 
 	m_fX = pDesc->fX;
 	m_fY = pDesc->fY;
+	m_vScale = { pDesc->fScaleX , pDesc->fScaleY, 1.f };
 	m_vTexSize = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
 	m_pContext->RSGetViewports(&iDestViewPort, &vp);
 	m_fViewPortSizeX = (FLOAT)vp.Width;

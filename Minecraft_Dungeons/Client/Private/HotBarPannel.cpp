@@ -4,6 +4,7 @@
 #include "HpBarPannel.h"
 #include "ArrowSlotPannel.h"
 #include "SteveSkillPannel.h"
+#include "SkillPannelCover.h"
 #include "ReaperSkillPannel.h"
 
 CHotBarPannel::CHotBarPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -62,13 +63,13 @@ void CHotBarPannel::Check_Stance()
 	if (m_iCurrentStance != iCurrStance) {
 		m_iCurrentStance = iCurrStance;
 		swap(m_PairSkillPannels_fPos.first, m_PairSkillPannels_fPos.second);
-		swap(m_PairSkillPannels_fSize.first, m_PairSkillPannels_fSize.first);
+		swap(m_PairSkillPannels_fScale.first, m_PairSkillPannels_fScale.second);
 
 		m_PairSkillPannels_PTR.first->Set_UIPos(m_PairSkillPannels_fPos.first.x, m_PairSkillPannels_fPos.first.y);
-		m_PairSkillPannels_PTR.first->Set_UISize(m_PairSkillPannels_fSize.first.x, m_PairSkillPannels_fSize.first.y);
+		m_PairSkillPannels_PTR.first->Set_UIScale(m_PairSkillPannels_fScale.first.x, m_PairSkillPannels_fScale.first.y);
 
 		m_PairSkillPannels_PTR.second->Set_UIPos(m_PairSkillPannels_fPos.second.x, m_PairSkillPannels_fPos.second.y);
-		m_PairSkillPannels_PTR.second->Set_UISize(m_PairSkillPannels_fSize.second.x, m_PairSkillPannels_fSize.second.y);
+		m_PairSkillPannels_PTR.second->Set_UIScale(m_PairSkillPannels_fScale.second.x, m_PairSkillPannels_fScale.second.y);
 	}
 }
 
@@ -171,10 +172,12 @@ HRESULT			CHotBarPannel::Organize_UI()
 	}
 	{ // CSteveSkillPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = m_PairSkillPannels_fSize.first.x = 308.f;
-		UIDesc.fSizeY = m_PairSkillPannels_fSize.first.y = 110.f;
+		UIDesc.fSizeX = 300.f;
+		UIDesc.fSizeY = 137.f;
 		UIDesc.fX = m_PairSkillPannels_fPos.first.x = 0.f - (UIDesc.fSizeX * 0.5f + 90.f);
-		UIDesc.fY = m_PairSkillPannels_fPos.first.y = 0.f - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fY = m_PairSkillPannels_fPos.first.y = 0.f - (UIDesc.fSizeY * 0.45f);
+		UIDesc.fScaleX = m_PairSkillPannels_fScale.first.x = 1.f;
+		UIDesc.fScaleY = m_PairSkillPannels_fScale.first.y = 1.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED((m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(
@@ -186,10 +189,12 @@ HRESULT			CHotBarPannel::Organize_UI()
 	}
 	{ // CReaperSkillPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = m_PairSkillPannels_fSize.second.x = 204.f;
-		UIDesc.fSizeY = m_PairSkillPannels_fSize.second.y = 110.f;
-		UIDesc.fX = m_PairSkillPannels_fPos.second.x = 0.f + (UIDesc.fSizeX * 0.5f + 85.f);
+		UIDesc.fSizeX = 300.f;
+		UIDesc.fSizeY = 137.f;
+		UIDesc.fX = m_PairSkillPannels_fPos.second.x = 0.f + (UIDesc.fSizeX * 0.5f + 32.5f);
 		UIDesc.fY = m_PairSkillPannels_fPos.second.y = 0.f - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fScaleX = m_PairSkillPannels_fScale.second.x = 0.67f;
+		UIDesc.fScaleY = m_PairSkillPannels_fScale.second.y = 0.67f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(
@@ -199,7 +204,20 @@ HRESULT			CHotBarPannel::Organize_UI()
 			return E_FAIL;
 		}
 	}
-
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 308.f;
+		UIDesc.fSizeY = 147.f;
+		UIDesc.fX = m_PairSkillPannels_fPos.second.x = 0.f + (UIDesc.fSizeX * 0.5f + 32.5f);
+		UIDesc.fY = m_PairSkillPannels_fPos.second.y = 0.f - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fScaleX = m_PairSkillPannels_fScale.second.x = 0.67f;
+		UIDesc.fScaleY = m_PairSkillPannels_fScale.second.y = 0.67f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

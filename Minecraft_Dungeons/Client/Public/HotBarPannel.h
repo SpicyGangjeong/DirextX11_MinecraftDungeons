@@ -34,7 +34,7 @@ private:
 	CUIButton* m_pUIButtonCom = { nullptr };
 	pair<CPannel*, CPannel*> m_PairSkillPannels_PTR = { nullptr, nullptr };
 	pair<_float2, _float2> m_PairSkillPannels_fPos = {};
-	pair<_float2, _float2> m_PairSkillPannels_fSize = {};
+	pair<_float2, _float2> m_PairSkillPannels_fScale = {};
 
 	_int m_iCurrentStance = { -1 };
 private:
