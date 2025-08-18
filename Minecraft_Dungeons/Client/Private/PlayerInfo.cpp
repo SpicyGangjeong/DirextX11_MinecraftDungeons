@@ -14,15 +14,16 @@ CPlayerInfo::CPlayerInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     SAFE_ADDREF(m_pContext);
 }
 
-HRESULT CPlayerInfo::Update(_float fTimeDelta) {
-
+HRESULT CPlayerInfo::Update(_float fTimeDelta) 
+{
+    m_fStats[ENUM_CLASS(STAT::RAGE)] -= fTimeDelta;
+    Clipping_Rage();
     for (CSkill* pSkill : m_pEquippedSkills) {
         if (nullptr == pSkill) {
             continue;
         }
         pSkill->Update(fTimeDelta);
     }
-
     return S_OK;
 }
 
@@ -96,17 +97,39 @@ void CPlayerInfo::Change_Level()
     memset(m_pSkillSlots, 0, sizeof(m_pSkillSlots));
 }
 
+void CPlayerInfo::Change_Stance()
+{
+    switch (m_eStance) {
+    case STANCE::STEVE:
+        m_eStance = STANCE::RAGE;
+    break;
+    case STANCE::RAGE:
+        m_eStance = STANCE::STEVE;
+    break;
+    }
+}
+
+pair<_float, _int> CPlayerInfo::Get_RageInfo()
+{
+    Clipping_Rage();
+    return { m_fStats[ENUM_CLASS(STAT::RAGE)], m_iRageLevel, };
+}
+
+void CPlayerInfo::Add_Rage(_float fAmount)
+{
+    m_fStats[ENUM_CLASS(STAT::RAGE)] += fAmount;
+    Clipping_Rage();
+}
+
 HRESULT CPlayerInfo::Initialize() {
-
-
-    m_iStats[ENUM_CLASS(STAT::POWER)] = 10;
-    m_iStats[ENUM_CLASS(STAT::AGILITY)] = 10;
-    m_iStats[ENUM_CLASS(STAT::INTELLIGENT)] = 10;
-    m_iStats[ENUM_CLASS(STAT::MAXHP)] = 100;
-    m_iStats[ENUM_CLASS(STAT::HP)] = 90;
-    m_iStats[ENUM_CLASS(STAT::ARMOR)] = 10;
-    m_iStats[ENUM_CLASS(STAT::SPEED)] = 10;
-    m_iStats[ENUM_CLASS(STAT::RAGE)] = 0;
+    m_fStats[ENUM_CLASS(STAT::POWER)] = 10;
+    m_fStats[ENUM_CLASS(STAT::AGILITY)] = 10;
+    m_fStats[ENUM_CLASS(STAT::INTELLIGENT)] = 10;
+    m_fStats[ENUM_CLASS(STAT::MAXHP)] = 100;
+    m_fStats[ENUM_CLASS(STAT::HP)] = 90;
+    m_fStats[ENUM_CLASS(STAT::ARMOR)] = 10;
+    m_fStats[ENUM_CLASS(STAT::SPEED)] = 10;
+    m_fStats[ENUM_CLASS(STAT::RAGE)] = 0;
 
     m_eStance = STANCE::STEVE;
     m_eCamPos = CAMERAPOS::TOP;
@@ -123,6 +146,30 @@ HRESULT CPlayerInfo::Initialize() {
     }
 
     return S_OK;
+}
+
+void CPlayerInfo::Clipping_Rage()
+{
+    _uint indexRage = ENUM_CLASS(STAT::RAGE);
+    _float fRage = m_fStats[indexRage];
+    
+    if (fRage < 0.f) { //Clipping
+        m_fStats[indexRage] = 0.f;
+        m_iRageLevel = 0;
+    }
+    else if (fRage > 300.f) {
+        m_fStats[indexRage] = 300.f;
+        m_iRageLevel = 2;
+    }
+    else if (fRage > 200.f) {
+        m_iRageLevel = 2;
+    }
+    else if (fRage > 100.f) {
+        m_iRageLevel = 1;
+    }
+    else {
+        m_iRageLevel = 0;
+    }
 }
 
 

@@ -216,6 +216,9 @@ void CGameInstance::Present_TimeCost() const
 		sprintf_s(overlay, "avg %f", average);
 		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
 	}
+	{
+		GUI::Text("%f\t%f", GUI::GetIO().Framerate, GUI::GetIO().DeltaTime);
+	}
 	GUI::End();
 #endif // _DEBUG
 }

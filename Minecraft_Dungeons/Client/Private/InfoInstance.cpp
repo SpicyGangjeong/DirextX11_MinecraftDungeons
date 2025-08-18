@@ -59,6 +59,22 @@ void CInfoInstance::Change_Level()
 	m_pPlayerInfo->Change_Level();
 }
 
+void CInfoInstance::Change_Stance()
+{
+	return m_pPlayerInfo->Change_Stance();
+}
+_int CInfoInstance::Get_Stance()
+{
+	return m_pPlayerInfo->Get_Stance();
+}
+pair<_float, _int> CInfoInstance::Get_RageInfo()
+{
+	return m_pPlayerInfo->Get_RageInfo();
+}
+void CInfoInstance::Add_Rage(_float fAmount)
+{
+	return m_pPlayerInfo->Add_Rage(fAmount);
+}
 
 void CInfoInstance::Free()
 {

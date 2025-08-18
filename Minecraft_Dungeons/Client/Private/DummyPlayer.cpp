@@ -45,6 +45,12 @@ void CDummyPlayer::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_J)) {
 		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
 	}
+	if (m_pGameInstance->Key_Up(DIK_B)) {
+		CInfoInstance::GetInstance()->Change_Stance();
+	}
+	if (m_pGameInstance->Key_Up(DIK_N)) {
+		CInfoInstance::GetInstance()->Add_Rage(26.f);
+	}
 }
 
 void CDummyPlayer::Late_Update(_float fTimeDelta)

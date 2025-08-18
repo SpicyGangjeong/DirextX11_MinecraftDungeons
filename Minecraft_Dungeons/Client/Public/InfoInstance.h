@@ -3,6 +3,7 @@
 #include "Base.h"
 
 NS_BEGIN(Client)
+class CPlayerInfo;
 
 class CInfoInstance final : public CBase
 {
@@ -24,11 +25,14 @@ public: // INFO_PLAYER
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-
+	void Change_Stance();
+	_int Get_Stance();
+	pair<_float, _int> Get_RageInfo();
+	void Add_Rage(_float fAmount);
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
-	class CPlayerInfo* m_pPlayerInfo = { nullptr };
+	CPlayerInfo* m_pPlayerInfo = { nullptr };
 
 public:
 	virtual void Free() override;

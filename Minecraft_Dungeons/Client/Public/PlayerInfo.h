@@ -14,7 +14,7 @@ private:
 
 public:
 	enum class STAT { POWER, AGILITY, INTELLIGENT, MAXHP, HP, ARMOR, SPEED, RAGE, END };
-	enum class STANCE { STEVE, RAGE0, RAGE1, RAGE2, END};
+	enum class STANCE { STEVE, RAGE, END};
 	enum class CAMERAPOS { TOP, LSHOULDER, RSHOULDER, END};
 	enum class SKILLSLOT { STEVE0, STEVE1, STEVE2, REAPER0, REAPER1, REAPER2, REAPER3, REAPER4, REAPER5, REAPER6, REAPER7, END };
 
@@ -27,6 +27,10 @@ public:
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
+	void Change_Stance();
+	_int Get_Stance() { return ENUM_CLASS(m_eStance); }
+	pair<_float, _int> Get_RageInfo();
+	void Add_Rage(_float fAmount);
 
 private:
 	ID3D11Device* m_pDevice = { nullptr };
@@ -35,7 +39,8 @@ private:
 	STANCE		m_eStance = STANCE::STEVE;
 	CAMERAPOS	m_eCamPos = CAMERAPOS::TOP;
 
-	_int		m_iStats[ENUM_CLASS(STAT::END)] = {};
+	_float		m_fStats[ENUM_CLASS(STAT::END)] = {};
+	_int		m_iRageLevel = { 0 };
 
 	class CSkillIndicator* m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
 	class CSkill* m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
@@ -44,7 +49,7 @@ private:
 
 private:
 	HRESULT Initialize();
-
+	void Clipping_Rage();
 public:
 	static CPlayerInfo* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free() override;

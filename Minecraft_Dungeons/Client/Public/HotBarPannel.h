@@ -25,13 +25,18 @@ public:
 	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "HotBar_Pannel"; }
+	void Check_Stance();
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 	CUIButton* m_pUIButtonCom = { nullptr };
+	pair<CPannel*, CPannel*> m_PairSkillPannels_PTR = { nullptr, nullptr };
+	pair<_float2, _float2> m_PairSkillPannels_fPos = {};
+	pair<_float2, _float2> m_PairSkillPannels_fSize = {};
 
+	_int m_iCurrentStance = { -1 };
 private:
 	virtual HRESULT			Bind_ShaderResources() override;
 	virtual HRESULT			Ready_Components(void* pArg) override;
