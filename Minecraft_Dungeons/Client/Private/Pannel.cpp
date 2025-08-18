@@ -11,16 +11,28 @@ CPannel::CPannel(const CPannel& rhs)
 {
 }
 
-void CPannel::Priority_Update(_float fTimeDelta)
+void CPannel::UI_Priority_Update(_float fTimeDelta)
 {
+    list<CPannel*> TempPannelList = m_SubUIList;
+    for (auto& iter : TempPannelList) {
+        iter->UI_Priority_Update(fTimeDelta);
+    }
 }
 
-void CPannel::Update(_float fTimeDelta)
+void CPannel::UI_Update(_float fTimeDelta)
 {
+    list<CPannel*> TempPannelList = m_SubUIList;
+    for (auto& iter : TempPannelList) {
+        iter->UI_Update(fTimeDelta);
+    }
 }
 
-void CPannel::Late_Update(_float fTimeDelta)
+void CPannel::UI_Late_Update(_float fTimeDelta)
 {
+    list<CPannel*> TempPannelList = m_SubUIList;
+    for (auto& iter : TempPannelList) {
+        iter->UI_Late_Update(fTimeDelta);
+    }
 }
 
 HRESULT CPannel::Render()

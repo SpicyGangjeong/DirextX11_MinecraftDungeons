@@ -44,7 +44,8 @@ HRESULT CUIObject::Initialize(void* pArg)
 
 	m_fX = pDesc->fX;
 	m_fY = pDesc->fY;
-	m_vScale = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
+	m_vScale = { pDesc->fScaleX , pDesc->fScaleY, 1.f };
+	m_vTexSize = { pDesc->fSizeX, pDesc->fSizeY, 1.f };
 	m_pContext->RSGetViewports(&iDestViewPort, &vp);
 	m_fViewPortSizeX = (FLOAT)vp.Width;
 	m_fViewPortSizeY = (FLOAT)vp.Height;
@@ -58,14 +59,41 @@ HRESULT CUIObject::Initialize(void* pArg)
 }
 
 
-void CUIObject::Update_Transform(class CTransform* pTransform) {
-	pTransform->Set_Scale(m_vScale);
-	pTransform->Set_State(STATE::POSITION, XMVectorSet(m_fX - m_fViewPortSizeX * 0.5f, -m_fY + m_fViewPortSizeY * 0.5f, m_fZPos, 1.f));
+void CUIObject::Update_Transform(class CTransform* pTransform) 
+{
+	_vector vScale = XMLoadFloat3(&m_vScale);
+	_vector vPos = Get_UIPos();
+	_matrix matInheritted = XMMatrixIdentity();
+	if (nullptr != m_pOwner) {
+		matInheritted = XMMatrixMultiply(matInheritted, XMLoadFloat4x4(m_pOwner->Get_Component<CTransform>()->Get_WorldMatrixPtr()));
+	}
+	_matrix matScale = XMMatrixScalingFromVector(vScale);
+	_matrix matPos = XMMatrixTranslationFromVector(vPos);
+
+	matInheritted = (matScale * matPos) * matInheritted;
+	_float4x4 matResult = {};
+	XMStoreFloat4x4(&matResult, matInheritted);
+	m_pTransformCom->Set_WorldMatrix(&matResult);
+}
+
+void CUIObject::Apply_RenderTexture()
+{
+	_float3 vNewPos = {};
+	XMStoreFloat3(&vNewPos, m_pTransformCom->Get_State(STATE::POSITION));
+	vNewPos.x = vNewPos.x - m_fViewPortSizeX * 0.5f;
+	vNewPos.y = -vNewPos.y + m_fViewPortSizeY * 0.5f;
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(vNewPos.x, vNewPos.y, m_fZPos, 1.f));
+	m_pTransformCom->Mult_Scale(m_vTexSize);
 }
 
 RECT CUIObject::Get_UIRect()
 {
-	return { LONG(m_fX - (m_vScale.x * 0.5f)), LONG(m_fY - (m_vScale.y * 0.5f)) , LONG(m_fX + (m_vScale.x * 0.5f)) , LONG(m_fY + (m_vScale.y * 0.5f)) };
+	// 뷰포트 중심이 좌상단인 위치의 렉트를 출력 (이유 : 시저렉트는 좌상단이 0, 0인걸로 자르고, 마우스피킹도 좌상단이 0,0인걸로 침)
+	_float3 vPos = {};
+	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	vPos.x += m_fViewPortSizeX * 0.5f;
+	vPos.y = -vPos.y + m_fViewPortSizeY * 0.5f;
+	return { LONG(vPos.x - (m_vTexSize.x * 0.5f)), LONG(vPos.y - (m_vTexSize.y * 0.5f)) , LONG(vPos.x + (m_vTexSize.x * 0.5f)) , LONG(vPos.y+ (m_vTexSize.y * 0.5f)) };
 }
 
 

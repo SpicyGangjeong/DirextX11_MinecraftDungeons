@@ -7,7 +7,6 @@ NS_BEGIN(Engine)
 class CTexture;
 class CShader;
 class CVIBuffer_Rect;
-class CUIButton;
 NS_END
 
 NS_BEGIN(Client)
@@ -20,17 +19,19 @@ private:
 	virtual ~CInventoryPannel() = default;
 
 public:
-	virtual void Priority_Update(_float fTimeDelta) override;
-	virtual void Update(_float fTimeDelta) override;
-	virtual void Late_Update(_float fTimeDelta) override;
+	virtual void UI_Priority_Update(_float fTimeDelta) override;
+	virtual void UI_Update(_float fTimeDelta) override;
+	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-	virtual _string GetType() const override { return "Inventory_Pannel"; }
+	virtual _string GetType() const override { return "InventoryPannel"; }
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
-	CUIButton* m_pUIButtonCom = { nullptr };
+
+	class CInventorySlotContainer* m_pSlotContainer = { nullptr };
+	class CVerticalSlider* m_pSliderBar = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

@@ -14,11 +14,11 @@ rmdir	.\Client\Bin\Release\			/s /q
 rmdir	.\.vs\							/s /q
 
 
+:: 정적라이브러리의 pdb는 심볼만 가져올 수 있도록 x64에 섞어서 보냄
+:: 그러면 디버깅할 때 해당 라이브러리의 내부에서 터졌을 때 함수주소를 이름이랑 매칭해서 볼 수 있음
+:: 안그러면 내부에서 터지면 함수 주소만 보임
 xcopy			/y	.\Engine\ThirdPartyLib\DirectXTK\DirectXTKd.pdb					.\Engine\Default\x64\Debug\
 xcopy			/y	.\Engine\ThirdPartyLib\DirectXTK\DirectXTK.pdb					.\Engine\Default\x64\Release\
 
-xcopy			/y	.\Engine\ThirdPartyLib\FX11\Effects11d.pdb					.\Engine\Default\x64\Debug\
-xcopy			/y	.\Engine\ThirdPartyLib\FX11\Effects11.pdb					.\Engine\Default\x64\Release\
-
-xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mtd.pdb					.\Engine\Default\x64\Debug\
-xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mt.pdb					.\Engine\Default\x64\Release\
+xcopy			/y	.\Engine\ThirdPartyLib\FX11\Effects11d.pdb						.\Engine\Default\x64\Debug\
+xcopy			/y	.\Engine\ThirdPartyLib\FX11\Effects11.pdb						.\Engine\Default\x64\Release\

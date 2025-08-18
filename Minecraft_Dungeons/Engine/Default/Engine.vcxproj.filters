@@ -624,6 +624,9 @@
     <ClInclude Include="..\Public\Model.h">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\UIProgressBar.h">
+      <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -740,6 +743,9 @@
     <ClCompile Include="..\Private\Model.cpp">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\UIProgressBar.cpp">
+      <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">
@@ -753,9 +759,6 @@
     </None>
     <None Include="..\Public\DirectXTK\SimpleMath.inl">
       <Filter>99.Define\DXTK</Filter>
-    </None>
-    <None Include="cpp.hint">
-      <Filter>99.Define\DEFAULT</Filter>
     </None>
     <None Include="..\Public\Assimp\color4.inl">
       <Filter>99.Define\ASSIMP</Filter>

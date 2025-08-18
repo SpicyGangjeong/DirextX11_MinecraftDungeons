@@ -14,14 +14,17 @@ CCanvas::CCanvas(const CCanvas& rhs)
 
 void CCanvas::Priority_Update(_float fTimeDelta)
 {
+	UI_Priority_Update(fTimeDelta);
 }
 
 void CCanvas::Update(_float fTimeDelta)
 {
+	UI_Update(fTimeDelta);
 }
 
 void CCanvas::Late_Update(_float fTimeDelta)
 {
+	UI_Late_Update(fTimeDelta);
 }
 
 HRESULT CCanvas::Render()
@@ -42,26 +45,26 @@ HRESULT CCanvas::SortUI()
 	for (list<CPannel*>::iterator iter = m_PannelList.begin(); iter != m_PannelList.end(); iter++) {
 		(*iter)->Add_UIToShow(m_pUIProjectionList);
 	}
-	GUI::Begin("Canvas_UnSorted");
-	for (auto& iter : *m_pUIProjectionList) {
-		GUI::Text(iter->GetType().c_str());
-		GUI::SameLine();
-		GUI::Text("\t%f", iter->Get_ZPos());
-	}
-	GUI::End();
+	//GUI::Begin("Canvas_UnSorted");
+	//for (auto& iter : *m_pUIProjectionList) {
+	//	GUI::Text(iter->GetType().c_str());
+	//	GUI::SameLine();
+	//	GUI::Text("\t%f", iter->Get_ZPos());
+	//}
+	//GUI::End();
 	_uint iSize = (_uint)m_pUIProjectionList->size();
 	_float fZPos = 1.f;
 	for (list<CUIObject*>::iterator iter = m_pUIProjectionList->begin(); iter != m_pUIProjectionList->end(); iter++) {
 		(*iter)->Set_ZPos(fZPos / iSize);
 		fZPos++;
 	}
-	GUI::Begin("Canvas_Sorted");
-	for (auto& iter : *m_pUIProjectionList) {
-		GUI::Text(iter->GetType().c_str());
-		GUI::SameLine();
-		GUI::Text("\t%f", iter->Get_ZPos());
-	}
-	GUI::End();
+	//GUI::Begin("Canvas_Sorted");
+	//for (auto& iter : *m_pUIProjectionList) {
+	//	GUI::Text(iter->GetType().c_str());
+	//	GUI::SameLine();
+	//	GUI::Text("\t%f", iter->Get_ZPos());
+	//}
+	//GUI::End();
 	Safe_Delete(m_pUIProjectionList);
 	return S_OK;
 }

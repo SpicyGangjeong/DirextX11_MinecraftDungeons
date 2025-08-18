@@ -15,6 +15,7 @@ private:
 public:
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName, _uint iTextureIndex);
 	vector<ID3D11ShaderResourceView*>** Get_Texture() { return &m_pSRVs; }
+	ID3D11ShaderResourceView* Get_SRV(_uint iTextureIndex);
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

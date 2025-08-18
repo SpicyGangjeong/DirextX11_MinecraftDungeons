@@ -33,7 +33,7 @@ void CMouse_Manager::Update()
 	/* 뷰포트 마우스 좌표*/
 	GetCursorPos(&m_ptCurrentMouseCur);
 
-	m_vMove = { _float(m_ptCurrentMouseCur.x - m_ptOldMouseCur.x), _float(m_ptCurrentMouseCur.y - m_ptOldMouseCur.y) };
+	m_vMove = { _float(m_ptCurrentMouseCur.x - m_ptOldMouseCur.x), _float(m_ptCurrentMouseCur.y - m_ptOldMouseCur.y) , 0.f };
 	if (m_bLockMouseToCenter) {
 		Lock_MouseToCenter();
 	}
@@ -47,6 +47,12 @@ void CMouse_Manager::Update()
 	GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
 	pt = Get_MouseScreenPos();
 	GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
+
+	pt = Get_MouseViewPortPos();
+	D3D11_VIEWPORT	viewPort;
+	_uint TargetViewPort = 1;
+	m_pContext->RSGetViewports(&TargetViewPort, &viewPort);
+	GUI::Text("INV_VPPOS: %f, %f", pt.x - (viewPort.Width * 0.5f), pt.y -(viewPort.Height* 0.5f));
 
 	GUI::End();
 }

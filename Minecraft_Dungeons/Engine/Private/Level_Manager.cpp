@@ -32,6 +32,14 @@ _uint CLevel_Manager::Get_Current_LevelID()
 	return m_pCurrentLevel->Get_LevelID();
 }
 
+_uint CLevel_Manager::Get_NextLevelID()
+{
+	if (m_pCurrentLevel == nullptr) {
+		return UINT_MAX;
+	}
+	return m_pCurrentLevel->Get_NextLevelID();
+}
+
 void CLevel_Manager::Update(_float fTimeDelta)
 {
 	if (nullptr == m_pCurrentLevel)

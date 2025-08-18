@@ -1,7 +1,7 @@
 ﻿# ENGINE_SDK
 root = true
 
-# 🚫 외부 헤더: 수정 금지 경고 유도
+#외부 헤더: 수정 금지 경고 유도
 [*.h]
 charset = utf-8
 indent_style = tab

@@ -199,8 +199,24 @@ void CSound_Manager::Sound_Test()
 
 HRESULT CSound_Manager::Initialize()
 {
-    System_Create(&s_pSystem);
-    s_pSystem->init(512, FMOD_INIT_NORMAL, 0);
+    FMOD_RESULT r = System_Create(&s_pSystem);
+    if (r != FMOD_OK) return E_FAIL;
+
+    int numDrivers = 0;
+    s_pSystem->getNumDrivers(&numDrivers);
+
+    if (numDrivers == 0) {
+        m_bNoSound = true;
+        s_pSystem->setOutput(FMOD_OUTPUTTYPE_NOSOUND);
+    }
+
+    r = s_pSystem->init(512, FMOD_INIT_NORMAL, nullptr);
+    if (r != FMOD_OK) {
+        m_bNoSound = true;
+        s_pSystem->setOutput(FMOD_OUTPUTTYPE_NOSOUND);
+        s_pSystem->init(512, FMOD_INIT_NORMAL, nullptr);
+    }
+
     return S_OK;
 }
 
@@ -220,52 +236,25 @@ CSound_Manager* CSound_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 void CSound_Manager::Free()
 {
     __super::Free();
-
-    // 채널 중지 및 클리어
-    for (int i = 0; i < ENUM_CLASS(SD_CHANNEL_GROUP::END); ++i)
-    {
-        auto& channelList = s_listChannel[i];
-        for (auto& pChannel : channelList)
-        {
-            if (pChannel)
-            {
-                FMOD_RESULT result = pChannel->stop();
-                if (result != FMOD_OK)
-                    printf("Channel Stop Error: %s\n", FMOD_ErrorString(result));
-            }
-        }
-        channelList.clear();
-    }
-
-    // 사운드 릴리스
-    for (int i = 0; i < ENUM_CLASS(SD_KIND::END); ++i)
-    {
+    Sound_StopAll();
+    for (int i = 0; i < ENUM_CLASS(SD_KIND::END); ++i) {
         if (s_ArrSounds[i]) {
-            FMOD_RESULT result = s_ArrSounds[i]->release();
-            if (result != FMOD_OK)
-                printf("Sound Release Error [%d]: %s\n", i, FMOD_ErrorString(result));
+            s_ArrSounds[i]->release();
             s_ArrSounds[i] = nullptr;
         }
     }
-
-    // 시스템 해제
-    if (s_pSystem)
-    {
-        FMOD_RESULT result = s_pSystem->update();
-        if (result != FMOD_OK)
-            printf("System Update Error: %s\n", FMOD_ErrorString(result));
-
-        result = s_pSystem->close();
-        if (result != FMOD_OK)
-            printf("System Close Error: %s\n", FMOD_ErrorString(result));
-
-        result = s_pSystem->release(); // 소리장치 전부 비활성화하고 끄면 여기서 터짐 (정상) 소리장치 키고 하면 안터짐
-        if (result != FMOD_OK)
-            printf("System Release Error: %s\n", FMOD_ErrorString(result));
-
+    // System 해제
+    if (s_pSystem) {
+        if (!m_bNoSound) {
+            s_pSystem->close();
+            s_pSystem->release();
+        }
+        else {
+            // 무음 모드면 그냥 close/release 없이 바로 포인터만 비움
+        }
         s_pSystem = nullptr;
     }
 
-	SAFE_RELEASE(m_pDevice);
-	SAFE_RELEASE(m_pContext);
+    SAFE_RELEASE(m_pDevice);
+    SAFE_RELEASE(m_pContext);
 }

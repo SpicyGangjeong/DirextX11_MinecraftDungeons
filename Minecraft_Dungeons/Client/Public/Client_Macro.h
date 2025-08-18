@@ -12,7 +12,8 @@ namespace Client {
 
 
 #pragma region MACRO_PROTOTYPE
-#define CURRENT_LEVEL		m_pGameInstance->Get_CurrentLevelID()
+#define CURRENT_LEVEL	m_pGameInstance->Get_CurrentLevelID()
+#define NEXT_LEVEL		m_pGameInstance->Get_NextLevelID()
 
 #pragma endregion
 #pragma region OBJECT
@@ -44,6 +45,8 @@ namespace Client {
 
 #pragma endregion
 #pragma region MACRO_EXTRA
+
+#define INVEN_SIZE			70
 
 #pragma endregion
 }

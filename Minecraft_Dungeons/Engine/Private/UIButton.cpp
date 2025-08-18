@@ -20,6 +20,8 @@ void CUIButton::Update(_float fTimeDelta)
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::HOVERED)] = Hovered();
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::CLICKED)] = Clicked();
 	m_bCondition[ENUM_CLASS(BUTTONFUNC::DRAGGED)] = Dragged();
+	m_bCondition[ENUM_CLASS(BUTTONFUNC::PRESSED)] = Pressed();
+	m_bCondition[ENUM_CLASS(BUTTONFUNC::UP)] = Up();
 	_uint iFuncEnd = ENUM_CLASS(BUTTONFUNC::END);
 	for (_uint i = 0; i < iFuncEnd; ++i) {
 		if (m_bCondition[i]) {
@@ -61,6 +63,27 @@ bool CUIButton::Dragged()
 			if (sqrtf(fMove.x * fMove.x + fMove.y * fMove.y) > FLT_EPSILON) {
 				return true;
 			}
+		}
+	}
+	return false;
+}
+
+bool CUIButton::Pressed()
+{
+	if (m_bBeforePressed) {
+		if (m_pGameInstance->Mouse_Pressing(DIM_LBUTTON)) {
+			m_bCurrentPressed = true;
+			return true;
+		}
+	}
+	return false;
+}
+
+bool CUIButton::Up()
+{
+	if (m_bBeforePressed) {
+		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+			return true;
 		}
 	}
 	return false;

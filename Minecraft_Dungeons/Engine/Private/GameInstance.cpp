@@ -216,6 +216,9 @@ void CGameInstance::Present_TimeCost() const
 		sprintf_s(overlay, "avg %f", average);
 		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
 	}
+	{
+		GUI::Text("%f\t%f", GUI::GetIO().Framerate, GUI::GetIO().DeltaTime);
+	}
 	GUI::End();
 #endif // _DEBUG
 }
@@ -228,6 +231,10 @@ HRESULT CGameInstance::Change_Level(CLevel* pNewLevel)
 _uint CGameInstance::Get_CurrentLevelID()
 {
 	return m_pLevel_Manager->Get_Current_LevelID();
+}
+_uint CGameInstance::Get_NextLevelID()
+{
+	return m_pLevel_Manager->Get_NextLevelID();
 }
 
 CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag)
@@ -319,7 +326,7 @@ _bool CGameInstance::Mouse_StopMove()
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	return m_pKey_Manager->Get_MouseMove();
+	return m_pMouse_Manager->Get_MouseMove();
 }
 
 POINT	CGameInstance::Get_MouseViewPortPos()
@@ -358,9 +365,9 @@ void CGameInstance::Release_Engine()
 	SAFE_RELEASE(m_pSound_Manager);
 	SAFE_RELEASE(m_pTimer_Manager);
 	SAFE_RELEASE(m_pRenderer);
-	SAFE_RELEASE(m_pPrototype_Manager);
 	SAFE_RELEASE(m_pObject_Manager);
 	SAFE_RELEASE(m_pLevel_Manager);
+	SAFE_RELEASE(m_pPrototype_Manager);
 	SAFE_RELEASE(m_pAsset_Manager);
 	SAFE_RELEASE(m_pGraphic_Device);
 }

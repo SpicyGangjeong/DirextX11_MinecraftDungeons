@@ -14,20 +14,33 @@ CLoadingCanvas::CLoadingCanvas(const CLoadingCanvas& rhs)
 {
 }
 
-void CLoadingCanvas::Priority_Update(_float fTimeDelta)
+void CLoadingCanvas::UI_Priority_Update(_float fTimeDelta)
 {
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Priority_Update(fTimeDelta);
+	}
 }
 
-void CLoadingCanvas::Update(_float fTimeDelta)
+void CLoadingCanvas::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Update(fTimeDelta);
+	}
+	Apply_RenderTexture();
 }
 
-void CLoadingCanvas::Late_Update(_float fTimeDelta)
+void CLoadingCanvas::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		SortUI();
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+	}
+	list<CPannel*> TempPannelList = m_PannelList;
+	for (auto& iter : TempPannelList) {
+		iter->UI_Late_Update(fTimeDelta);
 	}
 }
 
@@ -75,7 +88,6 @@ HRESULT CLoadingCanvas::Ready_Components(void* pArg)
 
 HRESULT CLoadingCanvas::Bind_ShaderResources()
 {
-
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
@@ -121,8 +133,8 @@ HRESULT CLoadingCanvas::Organize_UI()
 	CUIObject::UIOBJECT_DESC UIDesc = {};
 	UIDesc.fSizeX = 120.f;
 	UIDesc.fSizeY = 120.f;
-	UIDesc.fX = _float(g_iWinSizeX  * 0.1f); // 1280
-	UIDesc.fY = _float(g_iWinSizeY * 0.8f); // 720
+	UIDesc.fX = -(m_fX * 0.8f);
+	UIDesc.fY = (m_fY * 0.75f);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), LAYER_UI, &UIDesc, this))) {

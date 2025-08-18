@@ -7,7 +7,7 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CUIButton final : public CComponent
 {
 public:
-	typedef enum class UIButtonFunction { HOVERED, CLICKED, DRAGGED, END }BUTTONFUNC;
+	typedef enum class UIButtonFunction { HOVERED, CLICKED, DRAGGED, PRESSED, UP, END }BUTTONFUNC;
 	typedef struct tagUIButtonDesc {
 		function<void()>	m_func[ENUM_CLASS(BUTTONFUNC::END)] = {};
 	}BUTTONDESC;
@@ -30,6 +30,8 @@ private:
 	bool	Hovered();
 	bool	Clicked();
 	bool	Dragged();
+	bool	Pressed();
+	bool	Up();
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 

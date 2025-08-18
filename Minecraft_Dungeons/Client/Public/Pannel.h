@@ -13,9 +13,9 @@ protected:
 	virtual ~CPannel() = default;
 
 public:
-	virtual void Priority_Update(_float fTimeDelta) override;
-	virtual void Update(_float fTimeDelta) override;
-	virtual void Late_Update(_float fTimeDelta) override;
+	virtual void UI_Priority_Update(_float fTimeDelta) override;
+	virtual void UI_Update(_float fTimeDelta) override;
+	virtual void UI_Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	void Add_UIToShow(list<CUIObject*>* pDestList);
 	virtual HRESULT ReorderPannel_Front(class CPannel* pObject);

@@ -66,6 +66,9 @@
 
 #define			USING(NAMESPACE)	using namespace NAMESPACE;
 
+#ifndef NOT
+#define NOT(BOOLVALUE) !(BOOLVALUE)
+#endif
 
 #ifdef	ENGINE_EXPORTS
 #define ENGINE_DLL		_declspec(dllexport)
@@ -84,7 +87,7 @@
 		static CLASSNAME*	m_pInstance;				\
 		public:											\
 		static CLASSNAME*	GetInstance( void );		\
-		static unsigned int DestroyInstance( void );			
+		static unsigned int DestroyInstance( void );
 
 #define IMPLEMENT_SINGLETON(CLASSNAME)							\
 		CLASSNAME*	CLASSNAME::m_pInstance = nullptr;			\
@@ -103,5 +106,3 @@
 			}													\
 			return iRefCnt;										\
 		}
-
-

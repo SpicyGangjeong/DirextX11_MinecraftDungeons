@@ -6,7 +6,7 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CGameInstance final : public CBase
 {
-	DECLARE_SINGLETON(CGameInstance);
+	DECLARE_SINGLETON(CGameInstance)
 
 private:
 	CGameInstance();
@@ -37,6 +37,7 @@ public:
 public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
 	_uint	Get_CurrentLevelID();
+	_uint	Get_NextLevelID();
 #pragma endregion
 
 #pragma region PROTOTYPE_MANAGER
@@ -57,14 +58,17 @@ public:
 
 #pragma region OBJECT_MANAGER
 	template<typename T>
-	HRESULT Add_GameObject_ToLayer(_uint iPrototypeLevelIndex, _uint iLayerLevelIndex, const _wstring& strLayerTag, void* pArg = nullptr, class CGameObject* pOwner = nullptr) {
+	HRESULT Add_GameObject_ToLayer(_uint iPrototypeLevelIndex, _uint iLayerLevelIndex, const _wstring& strLayerTag, void* pArg = nullptr, class CGameObject* pOwner = nullptr, class CGameObject** ppOut = nullptr) {
 
 		T* pGameObject = Clone_Prototype<T>(iPrototypeLevelIndex, pArg, pOwner);
 		if (nullptr == pGameObject) {
 			return E_FAIL;
 		}
-
-		return m_pObject_Manager->CGameObject_Manager::Add_GameObject_ToLayer(iLayerLevelIndex, strLayerTag, pGameObject);
+		HRESULT hr = m_pObject_Manager->CGameObject_Manager::Add_GameObject_ToLayer(iLayerLevelIndex, strLayerTag, pGameObject);
+		if (hr == S_OK && nullptr != ppOut) {
+			*ppOut = pGameObject;
+		}
+		return hr;
 	}
 
 	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);
@@ -102,12 +106,12 @@ public:
 	_bool		Mouse_StartMove();
 	_bool		Mouse_Moving();
 	_bool		Mouse_StopMove();
-	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region MOUSE_MANAGER
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
+	_float3		Get_MouseMove();
 #pragma endregion
 
 #pragma region PIPELINE

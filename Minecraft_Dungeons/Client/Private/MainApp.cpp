@@ -6,11 +6,9 @@
 #include "Level_Loading.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
-#include "HotBarPannel.h"
-#include "HpBarPannel.h"
-#include "ArrowSlotPannel.h"
-#include "GamePlayCanvas.h"
-#include "HPProgressBar.h"
+
+
+CInfoInstance* CMainApp::s_pInfoInstance = { nullptr };
 
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
@@ -58,6 +56,10 @@ void CMainApp::Update(_float fTimeDelta)
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
 #endif // _DEBUG
+	if (nullptr != s_pInfoInstance) {
+		s_pInfoInstance->Update(fTimeDelta);
+	}
+
 	m_pGameInstance->Update_Engine(fTimeDelta);
 }
 
@@ -80,6 +82,22 @@ void CMainApp::Compute_FrameCount()
 	m_pGameInstance->Compute_FrameCount();
 }
 
+HRESULT CMainApp::Initialize_Information(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	if (nullptr != s_pInfoInstance) {
+		return E_FAIL;
+	}
+	s_pInfoInstance = CInfoInstance::GetInstance();
+	if (nullptr == s_pInfoInstance) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(s_pInfoInstance);
+	if (FAILED(s_pInfoInstance->Initialize_Informations(pDevice, pContext))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
 HRESULT CMainApp::Ready_Default_Setting()
 {
 
@@ -97,10 +115,6 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 HRESULT CMainApp::Ready_Prototypes()
 {
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Default%d.png"), TEXT("BackGrounds"), 2))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.png"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
@@ -112,40 +126,8 @@ HRESULT CMainApp::Ready_Prototypes()
 		TEXT("../Bin/Resources/Textures/Terrain.png"), TEXT("Terrain"), 1))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/hotbarBackground0.dds"), TEXT("hotbarBackground"), 1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/arrow_slot.dds"), TEXT("octagon_frame"), 1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/heart_frame.dds"), TEXT("heart_frame"), 1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/filled_heart.png"), TEXT("filled_heart"), 1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Models/Fiona/fiona_D.png"), TEXT("fiona_D"), 1))) {
-		return E_FAIL;
-	}
-
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
-		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
-		TEXT("FX_MESH"), VTXMESH::Elements, VTXMESH::iNumElements))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Meshes("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Meshes_Fiona")))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), CLoadingPannel::Create(m_pDevice, m_pContext)))) {
@@ -154,22 +136,6 @@ HRESULT CMainApp::Ready_Prototypes()
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), CLoadingCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHotBarPannel::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), CHpBarPannel::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CHPProgressBar>(ENUM_CLASS(LEVEL::STATIC), CHPProgressBar::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CArrowSlotPannel>(ENUM_CLASS(LEVEL::STATIC), CArrowSlotPannel::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), CGamePlayCanvas::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 
@@ -224,6 +190,9 @@ CMainApp* CMainApp::Create()
 void CMainApp::Free()
 {
 	__super::Free();
+
+	s_pInfoInstance->Release_Informations();
+	SAFE_RELEASE(s_pInfoInstance);
 
 	Release_IMGUI();
 

@@ -1,7 +1,9 @@
 ﻿#include "pch.h"
 #include "InventoryPannel.h"
-
-#include "Canvas.h"
+#include "InventoryHeader.h"
+#include "InventorySlotContainer.h"
+#include "InventorySlot.h"
+#include "VerticalSlider.h"
 
 CInventoryPannel::CInventoryPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -13,19 +15,22 @@ CInventoryPannel::CInventoryPannel(const CInventoryPannel& rhs)
 
 }
 
-void CInventoryPannel::Priority_Update(_float fTimeDelta)
+void CInventoryPannel::UI_Priority_Update(_float fTimeDelta)
 {
-
+	__super::UI_Priority_Update(fTimeDelta);
 }
-void CInventoryPannel::Update(_float fTimeDelta)
+void CInventoryPannel::UI_Update(_float fTimeDelta)
 {
-	m_pUIButtonCom->Update(fTimeDelta);
+	m_pSlotContainer->Calc_RenderStartingPos(m_pSliderBar->Get_Ratio());
 	Update_Transform(m_pTransformCom);
+	__super::UI_Update(fTimeDelta);
+	Apply_RenderTexture();
 }
-void CInventoryPannel::Late_Update(_float fTimeDelta)
+void CInventoryPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		__super::UI_Late_Update(fTimeDelta);
 	}
 }
 HRESULT CInventoryPannel::Render()
@@ -51,7 +56,7 @@ HRESULT			CInventoryPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 4))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -67,7 +72,7 @@ HRESULT			CInventoryPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
+		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
@@ -75,28 +80,6 @@ HRESULT			CInventoryPannel::Ready_Components(void* pArg)
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
 	}
-
-	CUIButton::BUTTONDESC UIDesc = {};
-	_uint iFuncEnd = ENUM_CLASS(CUIButton::BUTTONFUNC::END);
-	for (_uint i = 0; i < iFuncEnd; ++i) {
-		UIDesc.m_func[i] = {};
-	}
-	//UIDesc.m_func[ENUM_CLASS(CButton::BUTTONFUNC::HOVERED)] = [this]() { m_bVisible = true; };
-	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::CLICKED)] = [this]() {
-		m_bVisible = true;
-		static_cast<CCanvas*>(m_pOwner)->ReorderPannel_Back(this);
-		};
-	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::DRAGGED)] = [this]() {
-		_float3 fMove = m_pGameInstance->Get_MouseMove();
-		Add_UIPos(fMove.x, fMove.y);
-		for (auto& iter : m_SubUIList) {
-			iter->Add_UIPos(fMove.x, fMove.y);
-		}
-		};
-	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 HRESULT	CInventoryPannel::Initialize_Prototype()
@@ -123,6 +106,48 @@ HRESULT	CInventoryPannel::Initialize(void* pArg)
 }
 HRESULT			CInventoryPannel::Organize_UI()
 {
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x;
+		UIDesc.fSizeY = 30.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = -(m_vTexSize.y * 0.5f) + UIDesc.fSizeY * 0.5f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryHeader>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = m_vTexSize.x - 35.f;
+		UIDesc.fSizeY = m_vTexSize.y - 32.5f;
+		UIDesc.fX = -17.5f;
+		UIDesc.fY = 16.25f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlotContainer>(ENUM_CLASS(LEVEL::STATIC), 
+			NEXT_LEVEL, LAYER_UI, &UIDesc, this,
+			reinterpret_cast<CGameObject**>(&m_pSlotContainer)))) 
+		{
+			return E_FAIL;
+		}
+	}
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 35.f;
+		UIDesc.fSizeY = m_vTexSize.y - 32.5f;
+		UIDesc.fX = (m_vTexSize.x * 0.5f) - (UIDesc.fSizeX * 0.5f);
+		UIDesc.fY = 16.25f;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalSlider>(ENUM_CLASS(LEVEL::STATIC), 
+			NEXT_LEVEL, LAYER_UI, &UIDesc, this,
+			reinterpret_cast<CGameObject**>(&m_pSliderBar)))) 
+		{
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -157,7 +182,6 @@ void CInventoryPannel::Free()
 	SAFE_RELEASE(m_pTextureCom);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
-	SAFE_RELEASE(m_pUIButtonCom);
 }
 void CInventoryPannel::Describe_Entity()
 {
