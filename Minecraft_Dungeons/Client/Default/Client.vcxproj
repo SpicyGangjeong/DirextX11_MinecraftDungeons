@@ -187,6 +187,7 @@
     <ClInclude Include="..\Public\SkillIndicator.h" />
     <ClInclude Include="..\Public\SkillPannelCover.h" />
     <ClInclude Include="..\Public\SkillSlot.h" />
+    <ClInclude Include="..\Public\Skill_Distortion.h" />
     <ClInclude Include="..\Public\Skill_Empty.h" />
     <ClInclude Include="..\Public\Skill_SetBlock.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
@@ -235,6 +236,7 @@
     <ClCompile Include="..\Private\SkillIndicator.cpp" />
     <ClCompile Include="..\Private\SkillPannelCover.cpp" />
     <ClCompile Include="..\Private\SkillSlot.cpp" />
+    <ClCompile Include="..\Private\Skill_Distortion.cpp" />
     <ClCompile Include="..\Private\Skill_Empty.cpp" />
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />

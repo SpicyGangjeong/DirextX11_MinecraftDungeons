@@ -2,6 +2,7 @@
 #include "PlayerInfo.h"
 #include "SkillIndicator.h"
 #include "Skill_SetBlock.h"
+#include "Skill_Distortion.h"
 #include "Item.h"
 
 #include "InventorySlot.h"
@@ -134,10 +135,16 @@ HRESULT CPlayerInfo::Initialize() {
     m_eStance = STANCE::STEVE;
     m_eCamPos = CAMERAPOS::TOP;
 
-    CSkill_SetBlock::SKILLDESC_SetBlock SkillDesc = {};
-    SkillDesc.iSerialCode = 26;
-    m_pSkills[26] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
-
+    {
+        CSkill_SetBlock::SKILLDESC_SetBlock SkillDesc = {};
+        SkillDesc.iSerialCode = 26;
+        m_pSkills[26] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_Distortion::SKILLDESC_Distortion SkillDesc = {};
+        SkillDesc.iSerialCode = 8;
+        m_pSkills[8] = CSkill_Distortion::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
     m_InventoryItems.reserve(INVEN_SIZE);
     CItem::ITEMDESC ItemDesc = {};
     for (int i = 0; i < INVEN_SIZE; ++i) {

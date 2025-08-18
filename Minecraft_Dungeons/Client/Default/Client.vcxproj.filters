@@ -151,6 +151,9 @@
     <Filter Include="02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton">
       <UniqueIdentifier>{f69d3b5f-d3ee-499c-be06-a58a796f85df}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\Skill\08.Skill_Distortion">
+      <UniqueIdentifier>{cdd1cb21-400f-4e4e-9834-8ebb7d87f575}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -284,6 +287,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\VerticalButton.h">
       <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Distortion.h">
+      <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -419,6 +425,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\VerticalButton.cpp">
       <Filter>02.GameObjects\UI\Pannel\40.VerticalSlider\VerticalButton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Distortion.cpp">
+      <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
