@@ -56,10 +56,6 @@ void CMainApp::Update(_float fTimeDelta)
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
 #endif // _DEBUG
-	if (nullptr != s_pInfoInstance) {
-		s_pInfoInstance->Update(fTimeDelta);
-	}
-
 	m_pGameInstance->Update_Engine(fTimeDelta);
 }
 

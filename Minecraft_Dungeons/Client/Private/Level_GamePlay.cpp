@@ -45,6 +45,7 @@ HRESULT CLevel_GamePlay::Initialize()
 
 void CLevel_GamePlay::Update(_float fTimeDelta)
 {
+	CInfoInstance::GetInstance()->Update(fTimeDelta);
 }
 
 HRESULT CLevel_GamePlay::Render()
