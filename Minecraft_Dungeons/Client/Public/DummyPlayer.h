@@ -4,9 +4,8 @@
 #include "GameObject.h"
 
 NS_BEGIN(Engine)
-//class CModel;
-//class CTexture;
-//class CShader;
+class CModel;
+class CShader;
 NS_END
 
 NS_BEGIN(Client)
@@ -23,6 +22,10 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+
+private:
+	CModel* m_pModelCom = { nullptr };
+	CShader* m_pShaderCom = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "Loader.h"
-
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
@@ -13,8 +12,6 @@
 #include "DebugCamera.h"
 #include "Fiona.h"
 #include "SkillSlot.h"
-
-
 #include "HotBarPannel.h"
 #include "HpBarPannel.h"
 #include "IdentityPannel.h"
@@ -24,7 +21,6 @@
 #include "ReaperSkillPannel.h"
 #include "SkillPannelCover.h"
 #include "SkillIndicator.h"
-
 #include "DummyPlayer.h"
 #include "GameInstance.h"
 #include "MainApp.h"
@@ -182,6 +178,13 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor")))) {
+		return E_FAIL;
+	}
+
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
