@@ -25,8 +25,8 @@ private:
 	ID3D11DeviceContext*									m_pContext = { nullptr };
 	list<class CGameObject*>								m_RenderObjects[ENUM_CLASS(RENDER::END)];
 	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {}; 
-	unordered_map<_wstring, ID3D11BlendState*>		m_mapBlendStates = {};
-	unordered_map<_wstring, ID3D11DepthStencilState*> m_mapDepthStencilState = {};
+	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
+	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
 
 private:
 	void Render_Priority();

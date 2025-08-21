@@ -19,6 +19,10 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 }
 void CInfoInstance::Release_Informations()
 {
+	if (nullptr == m_pInstance) {
+		assert(false);
+		return;
+	}
 	DestroyInstance();
 
 	SAFE_RELEASE(m_pPlayerInfo);
