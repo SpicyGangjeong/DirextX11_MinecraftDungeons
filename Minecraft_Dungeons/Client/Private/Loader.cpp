@@ -179,9 +179,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	//if (FAILED(m_pGameInstance->Load_Meshes("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Meshes_Fiona")))) {
-	//	return E_FAIL;
-	//}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
@@ -204,7 +204,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), CFiona::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

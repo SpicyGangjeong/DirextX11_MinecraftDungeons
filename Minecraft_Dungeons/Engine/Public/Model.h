@@ -4,6 +4,11 @@
 
 NS_BEGIN(Engine)
 
+struct ENGINE_DLL MODEL_DESC {
+	vector<class CMesh*>* pMeshes;
+	vector<class CMaterial*>* pMaterials;
+};
+
 class ENGINE_DLL CModel final : public CComponent
 {
 private:
@@ -12,11 +17,20 @@ private:
 	virtual ~CModel() = default;
 
 public:
-	virtual HRESULT Render();
+	_uint Get_NumMeshes() const {
+		return m_iNumMeshes;
+	}
+
+public:
+	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, aiTextureType eType, _uint iTextureIndex);
+	virtual HRESULT Render(_uint iMeshIndex);
 
 private:
 	_uint					m_iNumMeshes = {};
 	vector<class CMesh*>	m_Meshes;
+
+	_uint						m_iNumMaterials = {};
+	vector<class CMaterial*>	m_Materials;
 
 
 private:

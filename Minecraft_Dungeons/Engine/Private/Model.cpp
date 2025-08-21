@@ -2,6 +2,7 @@
 #include "Model.h"
 
 #include "Mesh.h"
+#include "Material.h"
 
 CModel::CModel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent{ pDevice, pContext }
@@ -20,21 +21,38 @@ HRESULT CModel::Initialize_Prototype()
 
 HRESULT CModel::Initialize(void* pArg)
 {
-	m_Meshes = *(static_cast<vector<CMesh*>*>(pArg));
+	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
+	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
 	m_iNumMeshes = (_uint)m_Meshes.size();
 	for (auto& pMesh : m_Meshes) {
 		SAFE_ADDREF(pMesh);
 	}
+	m_Materials = *(static_cast<vector<CMaterial*>*>(pDesc->pMaterials));
+	m_iNumMaterials = (_uint)m_Materials.size();
+	for (auto& pMaterials : m_Materials) {
+		SAFE_ADDREF(pMaterials);
+	}
 	return S_OK;
 }
 
-HRESULT CModel::Render()
+HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* pConstantName, aiTextureType eType, _uint iTextureIndex)
 {
-	for (auto& pMesh : m_Meshes)
-	{
-		pMesh->Bind_Resources();
-		pMesh->Render();
+	if (iMeshIndex >= m_iNumMeshes) {
+		return E_FAIL;
 	}
+
+	_uint		iMaterialIndex = m_Meshes[iMeshIndex]->Get_MaterialIndex();
+
+	if (iMaterialIndex >= m_iNumMaterials) {
+		return E_FAIL;
+	}
+	return m_Materials[iMaterialIndex]->Bind_SRV(pShader, pConstantName, eType, iTextureIndex);
+}
+
+HRESULT CModel::Render(_uint iMeshIndex)
+{
+	m_Meshes[iMeshIndex]->Bind_Resources();
+	m_Meshes[iMeshIndex]->Render();
 
 	return S_OK;
 }
@@ -71,9 +89,13 @@ void CModel::Free()
 	__super::Free();
 
 	for (auto& pMesh : m_Meshes) {
-		Safe_Release(pMesh);
+		SAFE_RELEASE(pMesh);
 	}
 	m_Meshes.clear();
+	for (auto& pMaterial : m_Materials) {
+		SAFE_RELEASE(pMaterial);
+	}
+	m_Materials.clear();
 
 }
 

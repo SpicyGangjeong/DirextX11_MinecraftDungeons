@@ -136,8 +136,11 @@
     <Filter Include="02.Element\03.Component\05.Model">
       <UniqueIdentifier>{e32e9931-e2dd-42eb-b9d7-0b693c81c94c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\05.Model\06.Mesh">
+    <Filter Include="02.Element\03.Component\05.Model\Mesh">
       <UniqueIdentifier>{1a56ae82-6d7d-4764-a354-63e29ed70934}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Material">
+      <UniqueIdentifier>{042432b7-fda1-4047-a2f5-6b421aa07a5d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -619,13 +622,16 @@
       <Filter>99.Define\ASSIMP</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Mesh.h">
-      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+      <Filter>02.Element\03.Component\05.Model\Mesh</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Model.h">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\UIProgressBar.h">
       <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Material.h">
+      <Filter>02.Element\03.Component\05.Model\Material</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -738,13 +744,16 @@
       <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Mesh.cpp">
-      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+      <Filter>02.Element\03.Component\05.Model\Mesh</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Model.cpp">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\UIProgressBar.cpp">
       <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Material.cpp">
+      <Filter>02.Element\03.Component\05.Model\Material</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

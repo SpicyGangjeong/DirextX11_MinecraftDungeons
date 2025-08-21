@@ -20,16 +20,16 @@ public: // EFFECTS
 public: // SOUNDS
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 
-public: // MESHES
-	HRESULT Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey);
-	vector<class CMesh*>* Find_Meshes(const _wstring& wstrMeshesKey);
+public: // MODEL_DESC
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
+	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 
 
 private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, vector<class CMesh*>*>								m_mapMeshes= {};
+	unordered_map<_wstring, struct MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 
 

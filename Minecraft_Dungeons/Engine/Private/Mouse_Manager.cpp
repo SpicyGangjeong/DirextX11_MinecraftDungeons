@@ -93,7 +93,7 @@ CMouse_Manager* CMouse_Manager::Create(HWND _g_hWnd, ID3D11Device* pDevice, ID3D
 	if (FAILED(pInstance->Initialize()))
 	{
 		MSG_BOX("Failed to Created : CMouse_Manager");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

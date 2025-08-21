@@ -1,7 +1,7 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
-texture2D g_Texture;
+texture2D g_DiffuseTexture;
 
 
 // D3D11_FILTER_MIN_MAG_MIP_POINT;
@@ -56,7 +56,7 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
+    Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
     
     clip(Out.vColor.a - 0.01f);
     

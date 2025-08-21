@@ -1,7 +1,9 @@
 ﻿#include "pch.h"
 #include "Asset_Manager.h"
 #include "Sound_Manager.h"
+#include "Model.h"
 #include "Mesh.h"
+#include "Material.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -157,29 +159,32 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
     return E_FAIL;
 }
 
-HRESULT CAsset_Manager::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey)
 {
-    vector<class CMesh*>* pMeshes = Find_Meshes(wstrMeshesKey);
-    if (nullptr != pMeshes) {
+    MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
+    if (nullptr != pDesc) {
         return E_FAIL;
-    }
+    } 
+    pDesc = new MODEL_DESC;
 
     _uint			iFlag = {};
     iFlag = aiProcess_PreTransformVertices | aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
 
-
     Assimp::Importer Importer = {};
     const aiScene* pAIScene = { nullptr };
-    pAIScene = Importer.ReadFile(pMeshesFilePath, iFlag);
+
+    pAIScene = Importer.ReadFile(pModelFilePath, iFlag);
     if (nullptr == pAIScene) {
         return E_FAIL;
     }
 
+#pragma region Mesh
     _uint iNumMeshes = pAIScene->mNumMeshes;
-    pMeshes = new vector<CMesh*>;
+
+    vector<CMesh*>* pMeshes = pDesc->pMeshes = new vector<CMesh*>;
     pMeshes->reserve(iNumMeshes);
 
-    for (size_t i = 0; i < iNumMeshes; i++)
+    for (size_t i = 0; i < iNumMeshes; ++i)
     {
         CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i]);
         if (nullptr == pMesh) {
@@ -189,14 +194,29 @@ HRESULT CAsset_Manager::Load_Meshes(const _char* pMeshesFilePath, const _wstring
         pMeshes->push_back(pMesh);
     }
     pMeshes->shrink_to_fit();
-    m_mapMeshes.emplace(wstrMeshesKey,  pMeshes);
+#pragma endregion
+#pragma region Material
+    _uint iNumMaterials = pAIScene->mNumMaterials;
+    vector<CMaterial*>* pMaterials = pDesc->pMaterials = new vector<CMaterial*>;
+    pMaterials->reserve(iNumMaterials);
+    for (size_t i = 0; i < iNumMaterials; ++i) {
+        CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, pAIScene->mMaterials[i]);
+        if (nullptr == pMaterial) {
+            return E_FAIL;
+        }
+        pMaterials->push_back(pMaterial);
+    }
+    pMaterials->shrink_to_fit();
+#pragma endregion
+
+    m_mapModelDescription.emplace(wstrModelKey,  pDesc);
     return S_OK;
 }
 
-vector<CMesh*>* CAsset_Manager::Find_Meshes(const _wstring& wstrMeshesKey)
+MODEL_DESC* CAsset_Manager::Find_Model_Desc(const _wstring& wstrModelKey)
 {
-    unordered_map<_wstring, vector<CMesh*>*>::iterator iter = m_mapMeshes.find(wstrMeshesKey);
-    if (m_mapMeshes.end() == iter) {
+    unordered_map<_wstring, MODEL_DESC*>::iterator iter = m_mapModelDescription.find(wstrModelKey);
+    if (m_mapModelDescription.end() == iter) {
         return nullptr;
     }
     return (*iter).second;
@@ -255,21 +275,35 @@ void CAsset_Manager::Free()
         m_mapEffects.clear();
     }
     { // Release Models
-        unordered_map<_wstring, vector<CMesh*>*>::iterator iter = m_mapMeshes.begin();
-        for (; iter != m_mapMeshes.end();) {
-            vector<CMesh*>* pMeshes = (*iter).second;
-            vector<CMesh*>::iterator vecIter = pMeshes->begin();
-            for (; vecIter != pMeshes->end();) {
-                SAFE_RELEASE((*vecIter));
-                vecIter = pMeshes->erase(vecIter);
+        unordered_map<_wstring, MODEL_DESC*>::iterator outIter = m_mapModelDescription.begin();
+        for (; outIter != m_mapModelDescription.end();) {
+            { // Meshes
+                vector<CMesh*>* pMeshes = (*outIter).second->pMeshes;
+                vector<CMesh*>::iterator vecIter = pMeshes->begin();
+                for (; vecIter != pMeshes->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pMeshes->erase(vecIter);
+                }
+                pMeshes->clear();
+                Safe_Delete(pMeshes);
             }
-            pMeshes->clear();
-            Safe_Delete(pMeshes);
-            iter = m_mapMeshes.erase(iter);
+            { // Materials
+                vector<CMaterial*>* pMaterials = (*outIter).second->pMaterials;
+                vector<CMaterial*>::iterator vecIter = pMaterials->begin();
+                for (; vecIter != pMaterials->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pMaterials->erase(vecIter);
+                }
+                pMaterials->clear();
+                Safe_Delete(pMaterials);
+            }
+            (*outIter).second->pMeshes = {};
+            (*outIter).second->pMaterials = {};
+            Safe_Delete((*outIter).second);
+            outIter = m_mapModelDescription.erase(outIter);
         }
-        m_mapMeshes.clear();
+        m_mapModelDescription.clear();
     }
-
 
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

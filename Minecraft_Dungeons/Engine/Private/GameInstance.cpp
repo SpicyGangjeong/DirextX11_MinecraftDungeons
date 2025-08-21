@@ -280,13 +280,13 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-HRESULT CGameInstance::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey)
 {
-	return m_pAsset_Manager->Load_Meshes(pMeshesFilePath, wstrMeshesKey);
+	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey);
 }
-vector<class CMesh*>* CGameInstance::Find_Meshes(const _wstring& wstrMeshesKey)
+MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
-	return m_pAsset_Manager->Find_Meshes(wstrMeshesKey);
+	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
