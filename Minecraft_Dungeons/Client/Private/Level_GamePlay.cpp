@@ -5,6 +5,7 @@
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
 #include "DummyPlayer.h"
+#include "DummyCube.h"
 #include "Fiona.h"
 
 
@@ -77,8 +78,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc))) {
 		return E_FAIL;
 	}
-	return S_OK;
+	Ready_Blocks(strLayerTag);
 
+	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
@@ -110,14 +112,32 @@ HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
-	}
+	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+	//	return E_FAIL;
+	//}
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Blocks(const _wstring& strLayerTag)
+{
+	LPCWSTR path = TEXT("../Bin/Resources/Decompressed.txt");
+	ReadFileEx(path, )
+	HANDLE	hFile = CreateFile(path, GENERIC_WRITE, NULL, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	if (hFile == INVALID_HANDLE_VALUE) {
+		return;
+	}
+	DWORD	dwByte(0);
+	DWORD size = (DWORD)(sizeof(uint16_t) * vals.size());
+	WriteFile(hFile, &(vals[0]), size, &dwByte, nullptr);
+
 	return S_OK;
 }
 

@@ -18,10 +18,24 @@ HRESULT CRenderer::Initialize()
 	{
 		D3D11_RASTERIZER_DESC rsDesc = {};
 		rsDesc.FillMode = D3D11_FILL_SOLID;
-		rsDesc.CullMode = D3D11_CULL_BACK;
+		rsDesc.CullMode = D3D11_CULL_NONE;
 		rsDesc.FrontCounterClockwise = false;
 		rsDesc.DepthClipEnable = true;
 		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
+	}
+	{
+		D3D11_RASTERIZER_DESC rsDesc = {};
+		rsDesc.FillMode = D3D11_FILL_WIREFRAME;
+		rsDesc.CullMode = D3D11_CULL_NONE;
+		rsDesc.FrontCounterClockwise = false;
+		rsDesc.DepthBias = 0;
+		rsDesc.SlopeScaledDepthBias = 0.f;
+		rsDesc.DepthBiasClamp = 0.f;
+		rsDesc.DepthClipEnable = true;
+		rsDesc.ScissorEnable = false;
+		rsDesc.MultisampleEnable = false;
+		rsDesc.AntialiasedLineEnable = false;
+		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"), &rsDesc);
 	}
 	{
 		D3D11_RASTERIZER_DESC rsDesc = {};

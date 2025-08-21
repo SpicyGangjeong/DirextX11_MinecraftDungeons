@@ -154,6 +154,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\CharacterPannel.h" />
+    <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
     <ClInclude Include="..\Public\DummyPlayer.h" />
@@ -202,6 +203,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\CharacterPannel.cpp" />
+    <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
     <ClCompile Include="..\Private\DummyPlayer.cpp" />
