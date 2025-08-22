@@ -118,6 +118,9 @@ HRESULT CMainApp::Ready_Prototypes()
 		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.png"), TEXT("loader"), 59))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/MyHeight.bmp"))))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
