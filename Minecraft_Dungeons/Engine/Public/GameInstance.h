@@ -92,7 +92,7 @@ public:
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
-	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix = XMMatrixIdentity());
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType);
 	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 #pragma endregion
 

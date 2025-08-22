@@ -52,6 +52,9 @@
     <Filter Include="99.Define\SHADER">
       <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.GameObjects\DummyObject">
+      <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -105,6 +108,9 @@
     <ClInclude Include="..\Public\Level_ObjectViewer.h">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\DummyObject.h">
+      <Filter>01.GameObjects\DummyObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -153,6 +159,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp">
       <Filter>01.Level\03.ObjectViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyObject.cpp">
+      <Filter>01.GameObjects\DummyObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

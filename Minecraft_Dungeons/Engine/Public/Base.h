@@ -12,7 +12,7 @@ protected:
 	virtual ~CBase() = default;
 
 public:
-	virtual std::string GetType() const { return "Base"; }
+	virtual string GetType() const { return "Base"; }
 	_uint AddRef();
 	_uint Release();
 

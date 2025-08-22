@@ -280,9 +280,9 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix)
+HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey, MODEL eType)
 {
-	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey, eType, PreTransformMatrix);
+	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey, eType);
 }
 MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {

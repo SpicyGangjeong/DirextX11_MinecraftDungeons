@@ -5,9 +5,9 @@
 NS_BEGIN(Engine)
 
 struct ENGINE_DLL MODEL_DESC {
-	vector<class CMesh*>* pMeshes;
-	vector<class CMaterial*>* pMaterials;
-	MODEL eType;
+	vector<class CMesh*>* pMeshes = { nullptr };
+	vector<class CMaterial*>* pMaterials = { nullptr };
+	MODEL eType = {};
 	_float4x4 PreTransformMatrix = {};
 };
 
@@ -24,7 +24,7 @@ public:
 	}
 
 public:
-	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, aiTextureType eType, _uint iTextureIndex);
+	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
 	virtual HRESULT Render(_uint iMeshIndex);
 
 private:

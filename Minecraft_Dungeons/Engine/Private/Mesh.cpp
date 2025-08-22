@@ -100,6 +100,11 @@ HRESULT CMesh::Initialize_Prototype(const aiMesh* pAIMesh, _fmatrix& PreTransfor
 	return S_OK;
 }
 
+HRESULT CMesh::Initialize_Prototype(const _wstring& wstrPath)
+{
+	return E_NOTIMPL;
+}
+
 HRESULT CMesh::Initialize(void* pArg)
 {
 	return S_OK;
@@ -116,6 +121,73 @@ CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const
 	}
 
 	return pInstance;
+}
+
+HRESULT CMesh::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	// 멤버변수
+	WriteFile(hFile, &m_iMaterialIndex, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVertexBuffers, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVertices, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iVertexStride, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumIndices, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iIndexStride, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr);
+	WriteFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr);
+	{ // Vertex Buffer
+		D3D11_BUFFER_DESC VBDesc{};
+		m_pVB->GetDesc(&VBDesc);
+		WriteFile(hFile, &VBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr);
+
+		D3D11_BUFFER_DESC StagingDesc{};
+		StagingDesc.Usage = D3D11_USAGE_STAGING;
+		StagingDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+		StagingDesc.BindFlags = 0;
+		StagingDesc.MiscFlags = 0;
+
+		ID3D11Buffer* pStaging = nullptr;
+		if (FAILED(m_pDevice->CreateBuffer(&StagingDesc, nullptr, &pStaging)) || nullptr == pStaging) {
+			return E_FAIL;
+		}
+		m_pContext->CopyResource(pStaging, m_pVB);
+		
+		D3D11_MAPPED_SUBRESOURCE mapped{};
+		m_pContext->Map(pStaging, 0, D3D11_MAP_READ, 0, &mapped);
+		WriteFile(hFile, &mapped.pData, VBDesc.ByteWidth, &dwByte, nullptr);
+		
+		m_pContext->Unmap(pStaging, 0);
+		pStaging->Release();
+	}
+	{ // Vertex Buffer
+		D3D11_BUFFER_DESC IBDesc{};
+		m_pIB->GetDesc(&IBDesc);
+		WriteFile(hFile, &IBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr);
+
+		D3D11_BUFFER_DESC StagingDesc{};
+		StagingDesc.Usage = D3D11_USAGE_STAGING;
+		StagingDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+		StagingDesc.BindFlags = 0;
+		StagingDesc.MiscFlags = 0;
+
+		ID3D11Buffer* pStaging = nullptr;
+		if (FAILED(m_pDevice->CreateBuffer(&StagingDesc, nullptr, &pStaging)) || nullptr == pStaging) {
+			return E_FAIL;
+		}
+		m_pContext->CopyResource(pStaging, m_pIB);
+
+		D3D11_MAPPED_SUBRESOURCE mapped{};
+		m_pContext->Map(pStaging, 0, D3D11_MAP_READ, 0, &mapped);
+		WriteFile(hFile, &mapped.pData, IBDesc.ByteWidth, &dwByte, nullptr);
+
+		m_pContext->Unmap(pStaging, 0);
+		pStaging->Release();
+	}
+	return S_OK;
+}
+
+CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _wstring& wstrPath)
+{
+	return nullptr;
 }
 
 CComponent* CMesh::Clone(void* pArg, class CGameObject* pOwner)

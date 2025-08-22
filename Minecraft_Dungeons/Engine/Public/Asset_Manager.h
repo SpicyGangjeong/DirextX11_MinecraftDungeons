@@ -21,7 +21,7 @@ public: // SOUNDS
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 
 public: // MODEL_DESC
-	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix);
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType);
 	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 
 
@@ -29,7 +29,7 @@ private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, struct MODEL_DESC*>										m_mapModelDescription= {};
+	unordered_map<_wstring, struct MODEL_DESC*>									m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 
 

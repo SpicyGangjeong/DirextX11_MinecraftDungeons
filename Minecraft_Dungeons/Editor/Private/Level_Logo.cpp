@@ -17,16 +17,16 @@ HRESULT CLevel_Logo::Initialize()
 
 void CLevel_Logo::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Pressing(DIK_LCONTROL))
-	{
+	GUI::Begin("SelectEditor");
+	if (GUI::Button("Map Editor")) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::MAP))))
 			return;
 	}
-	else 	if (m_pGameInstance->Key_Down(DIK_SPACE))
-	{
+	else if (GUI::Button("Object Editor")) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::OBJECT))))
 			return;
 	}
+	GUI::End();
 }
 
 HRESULT CLevel_Logo::Render()

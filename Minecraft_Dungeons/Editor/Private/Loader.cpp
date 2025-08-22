@@ -7,6 +7,7 @@
 #include "GameInstance.h"
 #include "MainApp.h"
 #include "DummyCube.h"
+#include "DummyObject.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -93,23 +94,23 @@ HRESULT CLoader::Loading_For_Logo()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	_matrix matPreTransform = XMMatrixIdentity();
-	matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona"), MODEL::NONANIM, matPreTransform))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
+	//_matrix matPreTransform = XMMatrixIdentity();
+	//matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona"), MODEL::NONANIM, matPreTransform))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
@@ -134,15 +135,15 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), CDebugCamera::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::STATIC), CFiona::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
+	//if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::STATIC), CFiona::Create(m_pDevice, m_pContext)))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+	//	return E_FAIL;
+	//}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
@@ -176,7 +177,9 @@ HRESULT CLoader::Loading_For_ObjectViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), CDummyObject::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;

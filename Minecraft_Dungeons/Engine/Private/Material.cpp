@@ -15,11 +15,11 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 {
 	for (size_t i = 0; i < AI_TEXTURE_TYPE_MAX; i++)
 	{
-		m_iNumSRVs = pAIMaterial->GetTextureCount(static_cast<aiTextureType>(i));
+		_uint iNumSRVs = pAIMaterial->GetTextureCount(static_cast<aiTextureType>(i));
 
-		m_SRVs[i].reserve(m_iNumSRVs);
+		m_SRVs[i].reserve(iNumSRVs);
 
-		for (size_t j = 0; j < m_iNumSRVs; j++)
+		for (size_t j = 0; j < iNumSRVs; j++)
 		{
 			/*pModelFilePath : 모델파일이 저장되어있느 ㄴㄱ경로 + 모델파일이름 + 모델파일확장자. */
 			/* 추출한파일의경로 + 파일이름 + 확장자 */
@@ -47,6 +47,11 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 			MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
 				szPerfectPath, MAX_PATH);
 
+			_char szTextureName[MAX_PATH] = {};
+			strcpy_s(szTextureName, szFileName);
+			strcat_s(szTextureName, szEXT);
+			m_strPath[i].push_back(szTextureName);
+
 			ID3D11ShaderResourceView* pSRV = { nullptr };
 
 			HRESULT			hr = {};
@@ -68,10 +73,38 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 	return S_OK;
 }
 
-HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, aiTextureType eType, _uint iTextureIndex)
+HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
-	return pShader->Bind_SRV(pConstantName, m_SRVs[eType][iTextureIndex]);
+	return pShader->Bind_SRV(pConstantName, m_SRVs[iType][iTextureIndex]);
 }
+
+HRESULT CMaterial::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	// 실제 값을 저장하지 않고 파일이름.확장자명의 문자열을 저장해서 수정하기 편하게 만들기
+	// 대신 리소스를 공유해야함
+	for (int i = 0; i < AI_TEXTURE_TYPE_MAX; ++i) {
+		_uint iNumSrv = (_uint)m_strPath[i].size();
+		WriteFile(hFile, &i, sizeof(_uint), &dwByte, nullptr); // 종류 저장
+		WriteFile(hFile, &iNumSrv, sizeof(_uint), &dwByte, nullptr); // 종류의 갯수 저장
+		for (_uint j = 0; j < iNumSrv; ++j) {
+			m_strPath[i][j].shrink_to_fit();
+			_uint strLength = (_uint)(sizeof(_char) * m_strPath[i][j].length());
+			WriteFile(hFile, &strLength, sizeof(_uint), &dwByte, nullptr); // 사이즈 저장
+			WriteFile(hFile, m_strPath[i][j].data(), strLength, &dwByte, nullptr); // 실제 값 저장
+		}
+	}
+	return S_OK;
+}
+
+HRESULT CMaterial::Initialize(void* pArg) {
+	return E_FAIL;
+}
+
+
+CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _wstring& wstrPath) {
+	return nullptr;
+}
+
 
 CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, const aiMaterial* pAIMaterial)
 {

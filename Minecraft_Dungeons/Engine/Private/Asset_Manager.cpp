@@ -159,63 +159,8 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
     return E_FAIL;
 }
 
-HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix)
+HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType)
 {
-    MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
-    if (nullptr != pDesc) {
-        return E_FAIL;
-    } 
-    pDesc = new MODEL_DESC;
-    pDesc->eType = eType;
-    XMStoreFloat4x4(&pDesc->PreTransformMatrix, PreTransformMatrix);
-
-    _uint			iFlag = {};
-    iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
-
-    if (MODEL::NONANIM == eType) {
-        iFlag |= aiProcess_PreTransformVertices;
-    }
-
-    Assimp::Importer Importer = {};
-    const aiScene* pAIScene = { nullptr };
-
-    pAIScene = Importer.ReadFile(pModelFilePath, iFlag);
-    if (nullptr == pAIScene) {
-        return E_FAIL;
-    }
-
-#pragma region Mesh
-    _uint iNumMeshes = pAIScene->mNumMeshes;
-
-    vector<CMesh*>* pMeshes = pDesc->pMeshes = new vector<CMesh*>;
-    pMeshes->reserve(iNumMeshes);
-
-    for (size_t i = 0; i < iNumMeshes; ++i)
-    {
-        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i], PreTransformMatrix);
-        if (nullptr == pMesh) {
-            return E_FAIL;
-        }
-
-        pMeshes->push_back(pMesh);
-    }
-    pMeshes->shrink_to_fit();
-#pragma endregion
-#pragma region Material
-    _uint iNumMaterials = pAIScene->mNumMaterials;
-    vector<CMaterial*>* pMaterials = pDesc->pMaterials = new vector<CMaterial*>;
-    pMaterials->reserve(iNumMaterials);
-    for (size_t i = 0; i < iNumMaterials; ++i) {
-        CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, pAIScene->mMaterials[i]);
-        if (nullptr == pMaterial) {
-            return E_FAIL;
-        }
-        pMaterials->push_back(pMaterial);
-    }
-    pMaterials->shrink_to_fit();
-#pragma endregion
-
-    m_mapModelDescription.emplace(wstrModelKey,  pDesc);
     return S_OK;
 }
 

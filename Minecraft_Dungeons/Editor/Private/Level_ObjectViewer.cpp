@@ -3,17 +3,10 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-
-
-const _wstring	CLevel_ObjectViewer::s_wstrSaveLevelsArr[ENUM_CLASS(LEVELPATH::END)] = {
-
-};
-_char 			CLevel_ObjectViewer::s_szFileName[32] = {
-
-};
-_uint			CLevel_ObjectViewer::s_iLevelSelected = { };
-_point			CLevel_ObjectViewer::s_ptPoint = { };
-CLevel_ObjectViewer::EDITOR_STATE		CLevel_ObjectViewer::s_eEditorState = { };
+#include "Material.h"
+#include "Model.h"
+#include "Mesh.h"
+#include "DummyObject.h"
 
 
 CLevel_ObjectViewer::CLevel_ObjectViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -43,7 +36,11 @@ HRESULT CLevel_ObjectViewer::Initialize()
 
 void CLevel_ObjectViewer::Update(_float fTimeDelta)
 {
-	//CInfoInstance::GetInstance()->Update(fTimeDelta);
+	if (m_bWelcome) {
+		Render_Welcome();
+		return;
+	}
+
 }
 
 HRESULT CLevel_ObjectViewer::Render()
@@ -88,6 +85,148 @@ HRESULT CLevel_ObjectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_ObjectViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 {
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Render_Welcome()
+{
+	GUI::Begin("option");
+	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))) );
+	if (GUI::Button("Load Object Binary")) {
+		m_bWelcome = false;
+	}
+	if (GUI::Button("Load Object Assimp")) {
+		m_bWelcome = false;
+		_matrix matPreTransform = XMMatrixIdentity();
+		Load_Model(m_szPath, MODEL::NONANIM, matPreTransform);
+	}
+	GUI::End();
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Render_ObjectOption()
+{
+	GUI::Begin("Object_Option");
+	
+	GUI::End();
+	return E_NOTIMPL;
+}
+
+HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix)
+{
+	MODEL_DESC m_Desc  = {};
+	m_Desc .eType = eType;
+	XMStoreFloat4x4(&m_Desc .PreTransformMatrix, PreTransformMatrix);
+
+	_uint			iFlag = {};
+	iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+
+	if (MODEL::NONANIM == eType) {
+		iFlag |= aiProcess_PreTransformVertices;
+	}
+
+	Assimp::Importer Importer = {};
+	const aiScene* pAIScene = { nullptr };
+
+	pAIScene = Importer.ReadFile(pModelFilePath, iFlag);
+	if (nullptr == pAIScene) {
+		return E_FAIL;
+	}
+
+#pragma region Mesh
+	_uint iNumMeshes = pAIScene->mNumMeshes;
+
+	vector<CMesh*>* pMeshes = m_Desc .pMeshes = new vector<CMesh*>;
+	pMeshes->reserve(iNumMeshes);
+
+	for (size_t i = 0; i < iNumMeshes; ++i)
+	{
+		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i], PreTransformMatrix);
+		if (nullptr == pMesh) {
+			return E_FAIL;
+		}
+
+		pMeshes->push_back(pMesh);
+	}
+	pMeshes->shrink_to_fit();
+#pragma endregion
+#pragma region Material
+	_uint iNumMaterials = pAIScene->mNumMaterials;
+	vector<CMaterial*>* pMaterials = m_Desc .pMaterials = new vector<CMaterial*>;
+	pMaterials->reserve(iNumMaterials);
+	for (size_t i = 0; i < iNumMaterials; ++i) {
+		CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, pAIScene->mMaterials[i]);
+		if (nullptr == pMaterial) {
+			return E_FAIL;
+		}
+		pMaterials->push_back(pMaterial);
+	}
+	pMaterials->shrink_to_fit();
+#pragma endregion
+#pragma region DUMMY_OBJECT
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+		return E_FAIL;
+	}
+	/* Com_Shader */
+	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pSelectedObject->m_pModelCom,
+		&m_Desc))) {
+		return E_FAIL;
+	}
+#pragma endregion
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
+{
+	_char		szTextureFilePath[MAX_PATH] = {};
+	char		szDrive[MAX_PATH] = {};
+	char		szDir[MAX_PATH] = {};
+	char		szFileName[MAX_PATH] = {};
+	_splitpath_s(m_szPath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, nullptr, MAX_PATH);
+
+
+	strcpy_s(szTextureFilePath, szDrive);
+	strcat_s(szTextureFilePath, szDir);
+	strcat_s(szTextureFilePath, szFileName);
+	strcat_s(szTextureFilePath, "bin");
+
+	_wstring wstrPath = CMyTools::ToWstring(string(szTextureFilePath));
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iNumMesh = (_uint)m_Desc.pMeshes->size();
+	_uint iNumMaterial = (_uint)m_Desc.pMaterials->size();
+	WriteFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_Desc.eType, sizeof(MODEL), &dwByte, nullptr);
+	WriteFile(hFile, &m_Desc.PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
+	for (_uint i = 0; i < iNumMesh; ++i) {
+		if (FAILED((*m_Desc.pMeshes)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+	for (_uint i = 0; i < iNumMaterial; ++i) {
+		if (FAILED((*m_Desc.pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+
+	CloseHandle(hFile);
+
+	MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
+
 	return S_OK;
 }
 
