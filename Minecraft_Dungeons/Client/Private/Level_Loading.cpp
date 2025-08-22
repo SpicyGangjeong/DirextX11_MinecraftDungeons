@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "Level_Loading.h"
-#include "Level_Editor.h"
 
 #include "Loader.h"
 #include "GameInstance.h"
@@ -44,9 +43,6 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::GAMEPLAY:
 			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID);
-			break;
-		case LEVEL::EDITOR:
-			pNewLevel = CLevel_Editor::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		}
 

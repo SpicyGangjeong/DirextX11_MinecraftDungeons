@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="00.MainApp">
+      <UniqueIdentifier>{c3b09d2d-b6f3-4252-bb17-c20e1445cf82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects">
+      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define">
+      <UniqueIdentifier>{dae8b92c-c9ae-409a-9e12-27d5f5f49db2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\Default">
+      <UniqueIdentifier>{913bef30-f3b0-45ee-bb0e-e3068f86355d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level">
+      <UniqueIdentifier>{c48e506e-e775-4577-acda-d62b148bb99b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\01.Logo">
+      <UniqueIdentifier>{928283cf-4e04-4138-babd-c55781d59fe9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\02.MapViewer">
+      <UniqueIdentifier>{de72dcf1-db9e-42da-99c6-6323687c7ff8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\03.ObjectViewer">
+      <UniqueIdentifier>{e4c7edfd-593f-48d5-a7a3-74d14280315a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading">
+      <UniqueIdentifier>{fbe0c266-80a9-4012-8925-896ca3c29231}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="WIP">
+      <UniqueIdentifier>{94acc014-0172-47f3-b44d-2d5964d0650f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects\DebugCamera">
+      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects\DummyCube">
+      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects\DummyPlayer">
+      <UniqueIdentifier>{778dac8b-4d0c-4459-8c64-55f529646b04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects\Fiona">
+      <UniqueIdentifier>{0ce830d3-28d7-422c-b109-1ef589a256a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.GameObjects\Terrain">
+      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading\Loader">
+      <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Editor.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\MainApp.h">
+      <Filter>00.MainApp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Editor_Macro.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Editor_Define.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Logo.h">
+      <Filter>01.Level\01.Logo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Loading.h">
+      <Filter>01.Level\00.Loading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_MapViewer.h">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DebugCamera.h">
+      <Filter>01.GameObjects\DebugCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyCube.h">
+      <Filter>01.GameObjects\DummyCube</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyPlayer.h">
+      <Filter>01.GameObjects\DummyPlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Fiona.h">
+      <Filter>01.GameObjects\Fiona</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>01.GameObjects\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Loader.h">
+      <Filter>01.Level\00.Loading\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_ObjectViewer.h">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Editor.ico">
+      <Filter>99.Define\Default</Filter>
+    </Image>
+    <Image Include="small.ico">
+      <Filter>99.Define\Default</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Editor.cpp">
+      <Filter>99.Define\Default</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MainApp.cpp">
+      <Filter>00.MainApp</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>99.Define\Default</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Loader.cpp">
+      <Filter>01.Level\00.Loading\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Loading.cpp">
+      <Filter>01.Level\00.Loading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Logo.cpp">
+      <Filter>01.Level\01.Logo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_MapViewer.cpp">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Fiona.cpp">
+      <Filter>01.GameObjects\Fiona</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>01.GameObjects\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DebugCamera.cpp">
+      <Filter>01.GameObjects\DebugCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyCube.cpp">
+      <Filter>01.GameObjects\DummyCube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyPlayer.cpp">
+      <Filter>01.GameObjects\DummyPlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_ObjectViewer.cpp">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Editor.rc">
+      <Filter>99.Define\Default</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

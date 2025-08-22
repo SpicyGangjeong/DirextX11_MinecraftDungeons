@@ -80,9 +80,6 @@ HRESULT CLoader::Loading()
 	case LEVEL::GAMEPLAY:
 		hr = Loading_For_GamePlay();
 		break;
-	case LEVEL::EDITOR:
-		hr = Loading_For_Editor();
-		break;
 	}
 
 	LeaveCriticalSection(&m_CriticalSection);
@@ -271,43 +268,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
-
-	m_strMessage = TEXT("로딩이 완료되었습니다..");
-
-	m_isFinished = true;
-
-	return S_OK;
-}
-
-HRESULT CLoader::Loading_For_Editor()
-{
-	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
-
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Terrain.png"), TEXT("Terrain"), 1))) {
-		return E_FAIL;
-	}
-	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
-
-	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
-
-
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
-		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
-		TEXT("FX_MESH"), VTXMESH::Elements, VTXMESH::iNumElements))) {
-		return E_FAIL;
-	}
-	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-
-	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(ENUM_CLASS(LEVEL::EDITOR), CTerrain::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::EDITOR), CDebugCamera::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 

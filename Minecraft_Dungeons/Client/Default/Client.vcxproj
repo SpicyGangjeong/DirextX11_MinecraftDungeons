@@ -169,7 +169,6 @@
     <ClInclude Include="..\Public\InventorySlot.h" />
     <ClInclude Include="..\Public\InventorySlotContainer.h" />
     <ClInclude Include="..\Public\Item.h" />
-    <ClInclude Include="..\Public\Level_Editor.h" />
     <ClInclude Include="..\Public\LoadingCanvas.h" />
     <ClInclude Include="..\Public\LoadingPannel.h" />
     <ClInclude Include="..\Public\LogoCanvas.h" />
@@ -218,7 +217,6 @@
     <ClCompile Include="..\Private\InventorySlot.cpp" />
     <ClCompile Include="..\Private\InventorySlotContainer.cpp" />
     <ClCompile Include="..\Private\Item.cpp" />
-    <ClCompile Include="..\Private\Level_Editor.cpp" />
     <ClCompile Include="..\Private\LoadingCanvas.cpp" />
     <ClCompile Include="..\Private\LoadingPannel.cpp" />
     <ClCompile Include="..\Private\LogoCanvas.cpp" />

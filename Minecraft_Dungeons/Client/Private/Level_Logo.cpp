@@ -26,10 +26,6 @@ void CLevel_Logo::Update(_float fTimeDelta)
 	{
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::GAMEPLAY))))
 			return;
-	} else 	if (m_pGameInstance->Key_Down(DIK_SPACE))
-	{
-		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::EDITOR))))
-			return;
 	}
 }
 
