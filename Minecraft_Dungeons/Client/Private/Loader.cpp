@@ -172,20 +172,21 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
-
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona")))) {
-	//	return E_FAIL;
-	//}
+	_matrix matParameter = XMMatrixIdentity();
+	matParameter = XMMatrixRotationY(XMConvertToRadians(180.f));
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona"), MODEL::NONANIM, matParameter))) {
+		return E_FAIL;
+	}
 	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player")))) {
 	//	return E_FAIL;
 	//}
 	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor")))) {
 	//	return E_FAIL;
 	//}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box")))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue")))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
 		return E_FAIL;
 	}
 
@@ -208,9 +209,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::GAMEPLAY), CDebugCamera::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), CFiona::Create(m_pDevice, m_pContext)))) {
-	//	return E_FAIL;
-	//}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), CFiona::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

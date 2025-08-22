@@ -22,6 +22,8 @@ HRESULT CModel::Initialize_Prototype()
 HRESULT CModel::Initialize(void* pArg)
 {
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
+	m_eType = pDesc->eType;
+	m_PreTransformMatrix = pDesc->PreTransformMatrix;
 	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
 	m_iNumMeshes = (_uint)m_Meshes.size();
 	for (auto& pMesh : m_Meshes) {

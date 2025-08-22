@@ -159,16 +159,22 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
     return E_FAIL;
 }
 
-HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey)
+HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix)
 {
     MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
     if (nullptr != pDesc) {
         return E_FAIL;
     } 
     pDesc = new MODEL_DESC;
+    pDesc->eType = eType;
+    XMStoreFloat4x4(&pDesc->PreTransformMatrix, PreTransformMatrix);
 
     _uint			iFlag = {};
-    iFlag = aiProcess_PreTransformVertices | aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+    iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+
+    if (MODEL::NONANIM == eType) {
+        iFlag |= aiProcess_PreTransformVertices;
+    }
 
     Assimp::Importer Importer = {};
     const aiScene* pAIScene = { nullptr };
@@ -186,7 +192,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
 
     for (size_t i = 0; i < iNumMeshes; ++i)
     {
-        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i]);
+        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i], PreTransformMatrix);
         if (nullptr == pMesh) {
             return E_FAIL;
         }

@@ -7,6 +7,8 @@ NS_BEGIN(Engine)
 struct ENGINE_DLL MODEL_DESC {
 	vector<class CMesh*>* pMeshes;
 	vector<class CMaterial*>* pMaterials;
+	MODEL eType;
+	_float4x4 PreTransformMatrix = {};
 };
 
 class ENGINE_DLL CModel final : public CComponent
@@ -26,6 +28,9 @@ public:
 	virtual HRESULT Render(_uint iMeshIndex);
 
 private:
+	MODEL					m_eType = {};
+	_float4x4				m_PreTransformMatrix = {};
+
 	_uint					m_iNumMeshes = {};
 	vector<class CMesh*>	m_Meshes;
 

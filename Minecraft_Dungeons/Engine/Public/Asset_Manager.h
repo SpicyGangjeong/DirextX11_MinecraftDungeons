@@ -21,7 +21,7 @@ public: // SOUNDS
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 
 public: // MODEL_DESC
-	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType, _fmatrix& PreTransformMatrix);
 	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 
 

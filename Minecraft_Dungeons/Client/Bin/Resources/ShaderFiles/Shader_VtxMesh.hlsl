@@ -9,7 +9,8 @@ texture2D g_DiffuseTexture;
 sampler DefaultSampler = sampler_state
 {
     Filter = MIN_MAG_MIP_LINEAR;
-    
+    AddressU = wrap;
+    AddressV = wrap;
 };
 
 struct VS_IN
@@ -58,7 +59,10 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
     
-    clip(Out.vColor.a - 0.01f);
+    if (Out.vColor.a < 0.3f)
+    {
+        discard;
+    }
     
     return Out;
 }

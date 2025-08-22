@@ -49,6 +49,9 @@
     <Filter Include="01.Level\00.Loading\Loader">
       <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\SHADER">
+      <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -156,5 +159,16 @@
     <ResourceCompile Include="Editor.rc">
       <Filter>99.Define\Default</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
