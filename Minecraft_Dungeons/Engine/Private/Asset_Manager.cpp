@@ -161,6 +161,73 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
 
 HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType)
 {
+    MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
+    if (pDesc != nullptr) {
+        return E_FAIL;
+    }
+    pDesc = new MODEL_DESC;
+
+    _char		szTextureFilePath[MAX_PATH] = {};
+    char		szDrive[MAX_PATH] = {};
+    char		szDir[MAX_PATH] = {};
+    char		szFileName[MAX_PATH] = {};
+    _splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, nullptr, 0);
+
+
+    strcpy_s(szTextureFilePath, szDrive);
+    strcat_s(szTextureFilePath, szDir);
+    strcat_s(szTextureFilePath, szFileName);
+    strcat_s(szTextureFilePath, "bin");
+
+    _wstring wstrPath = CMyTools::ToWstring(string(szTextureFilePath));
+    HANDLE	hFile = CreateFile(wstrPath.c_str(),
+        GENERIC_READ, NULL,
+        NULL, OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL, NULL
+    );
+
+    if (hFile == INVALID_HANDLE_VALUE)
+    {
+        return E_FAIL;
+    }
+
+    DWORD	dwByte(0);
+    _uint iNumMesh = {};
+    _uint iNumMaterial = {};
+    if (!ReadFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    pDesc->pMeshes = new vector<CMesh*>; pDesc->pMeshes->reserve(iNumMesh);
+    pDesc->pMaterials = new vector<CMaterial*>; pDesc->pMaterials->reserve(iNumMaterial);
+    if (!ReadFile(hFile, &pDesc->eType, sizeof(MODEL), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    for (_uint i = 0; i < iNumMesh; ++i) {
+        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
+        if (dwByte == 0 || pMesh == nullptr) {
+            assert(false);
+        }
+        pDesc->pMeshes->push_back(pMesh);
+    }
+    for (_uint i = 0; i < iNumMaterial; ++i) {
+        CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, hFile, dwByte);
+        if (dwByte == 0 || pMaterial == nullptr) {
+            assert(false);
+        }
+        pDesc->pMaterials->push_back(pMaterial);
+    }
+
+    CloseHandle(hFile);
+
+    m_mapModelDescription.emplace(wstrModelKey, pDesc);
     return S_OK;
 }
 

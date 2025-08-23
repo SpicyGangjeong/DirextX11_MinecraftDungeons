@@ -28,11 +28,11 @@ private:
 	HRESULT Initialize(const _char* pModelFilePath, const aiMaterial* pAIMaterial);
 #endif // ASSIMP_IMPORT
 
-	virtual HRESULT Initialize(void* pArg);
+	virtual HRESULT Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte);
 
 
 public:
-	static CMaterial* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _wstring& wstrPath);
+	static CMaterial* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte);
 	virtual void Free() override;
 };
 

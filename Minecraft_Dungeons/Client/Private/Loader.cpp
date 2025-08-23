@@ -174,7 +174,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 	_matrix matParameter = XMMatrixIdentity();
 	matParameter = XMMatrixRotationY(XMConvertToRadians(180.f));
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona"), MODEL::NONANIM, matParameter))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona"), MODEL::NONANIM))) {
 		return E_FAIL;
 	}
 	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player")))) {
@@ -183,12 +183,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor")))) {
 	//	return E_FAIL;
 	//}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 

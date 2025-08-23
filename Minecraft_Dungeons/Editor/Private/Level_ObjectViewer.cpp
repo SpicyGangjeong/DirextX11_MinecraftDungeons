@@ -40,7 +40,7 @@ void CLevel_ObjectViewer::Update(_float fTimeDelta)
 		Render_Welcome();
 		return;
 	}
-
+	Render_ObjectOption();
 }
 
 HRESULT CLevel_ObjectViewer::Render()
@@ -94,10 +94,12 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))) );
 	if (GUI::Button("Load Object Binary")) {
 		m_bWelcome = false;
+		Load_Model(m_szPath);
 	}
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
+		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
 		Load_Model(m_szPath, MODEL::NONANIM, matPreTransform);
 	}
 	GUI::End();
@@ -107,14 +109,16 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 HRESULT CLevel_ObjectViewer::Render_ObjectOption()
 {
 	GUI::Begin("Object_Option");
-	
+	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
+	if (GUI::Button("SaveObjectToBinary")) {
+		Save_Model(m_szPath);
+	}
 	GUI::End();
 	return E_NOTIMPL;
 }
 
 HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix)
 {
-	MODEL_DESC m_Desc  = {};
 	m_Desc .eType = eType;
 	XMStoreFloat4x4(&m_Desc .PreTransformMatrix, PreTransformMatrix);
 
@@ -177,13 +181,33 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	return S_OK;
 }
 
+HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
+{
+	if (FAILED(m_pGameInstance->Load_Model_Desc(m_szPath, TEXT("Desc_Fiona"), MODEL::NONANIM))) {
+		return E_FAIL;
+	}
+	m_Desc = *m_pGameInstance->Find_Model_Desc(TEXT("Desc_Fiona"));
+#pragma region DUMMY_OBJECT
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+		return E_FAIL;
+	}
+	/* Com_Shader */
+	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pSelectedObject->m_pModelCom,
+		&m_Desc))) {
+		return E_FAIL;
+	}
+#pragma endregion
+	return S_OK;
+}
+
 HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 {
 	_char		szTextureFilePath[MAX_PATH] = {};
-	char		szDrive[MAX_PATH] = {};
-	char		szDir[MAX_PATH] = {};
-	char		szFileName[MAX_PATH] = {};
-	_splitpath_s(m_szPath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, nullptr, MAX_PATH);
+	_char		szDrive[MAX_PATH] = {};
+	_char		szDir[MAX_PATH] = {};
+	_char		szFileName[MAX_PATH] = {};
+	_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, nullptr, 0);
 
 
 	strcpy_s(szTextureFilePath, szDrive);
@@ -201,6 +225,7 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	if (hFile == INVALID_HANDLE_VALUE)
 	{
 		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		CloseHandle(hFile);
 		return E_FAIL;
 	}
 
@@ -212,12 +237,12 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_Desc.eType, sizeof(MODEL), &dwByte, nullptr);
 	WriteFile(hFile, &m_Desc.PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
-	for (_uint i = 0; i < iNumMesh; ++i) {
+	for (_uint i = 0; i < iNumMesh; ++i) { // 메시 저장구문
 		if (FAILED((*m_Desc.pMeshes)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
-	for (_uint i = 0; i < iNumMaterial; ++i) {
+	for (_uint i = 0; i < iNumMaterial; ++i) { // 머테리얼 저장구문
 		if (FAILED((*m_Desc.pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}

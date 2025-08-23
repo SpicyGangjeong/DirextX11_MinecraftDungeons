@@ -25,14 +25,14 @@ public:
 #endif // ASSIMP_IMPORT
 
 private:
-	virtual HRESULT Initialize_Prototype(const _wstring& wstrPath);
+	virtual HRESULT Initialize_Prototype(HANDLE hFile, DWORD& dwByte);
 	virtual HRESULT Initialize(void* pArg) override;
 
 private:
 	_uint	m_iMaterialIndex = {};
 
 public:
-	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _wstring& wstrPath);
+	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, HANDLE hFile, DWORD& dwByte);
 	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner = nullptr) override;
 	virtual void Free() override;
 	void Describe_Entity() override;

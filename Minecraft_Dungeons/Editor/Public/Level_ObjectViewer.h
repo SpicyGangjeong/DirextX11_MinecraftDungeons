@@ -27,7 +27,7 @@ private:
 	_bool							m_bWelcome = { true };
 
 	class CDummyObject* m_pSelectedObject = { nullptr };
-	_char m_szPath[_MAX_PATH] = {};
+	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
 
 private:
 	virtual HRESULT Initialize() override;
@@ -40,6 +40,7 @@ private:
 
 private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix);
+	HRESULT Load_Model(const _char* pModelFilePath);
 	HRESULT Save_Model(const _char* pModelFilePath);
 
 public:

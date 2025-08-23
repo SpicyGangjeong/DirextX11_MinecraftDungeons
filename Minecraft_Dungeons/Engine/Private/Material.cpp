@@ -82,6 +82,8 @@ HRESULT CMaterial::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	// 실제 값을 저장하지 않고 파일이름.확장자명의 문자열을 저장해서 수정하기 편하게 만들기
 	// 대신 리소스를 공유해야함
+	// 텍스쳐를 저장하지 않고
+	// 텍스쳐 경로만 ( "이름.확장자" ) 만 저장함
 	for (int i = 0; i < AI_TEXTURE_TYPE_MAX; ++i) {
 		_uint iNumSrv = (_uint)m_strPath[i].size();
 		WriteFile(hFile, &i, sizeof(_uint), &dwByte, nullptr); // 종류 저장
@@ -96,13 +98,77 @@ HRESULT CMaterial::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
-HRESULT CMaterial::Initialize(void* pArg) {
-	return E_FAIL;
+HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte)
+{
+	for (int i = 0; i < AI_TEXTURE_TYPE_MAX; ++i) {
+		_uint iNumSrv = { 0 };
+		if (!ReadFile(hFile, &i, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &iNumSrv, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (iNumSrv == 0) {
+			continue;
+		}
+		m_SRVs[i].reserve(iNumSrv);
+
+		for (_uint j = 0; j < iNumSrv; ++j) {
+			_uint strLength = { };
+			if (!ReadFile(hFile, &strLength, sizeof(_uint), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			_char szTextureName[MAX_PATH] = {};
+			if (!ReadFile(hFile, szTextureName, strLength, &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+
+			_char		szTextureFilePath[MAX_PATH] = {};
+			_char		szDrive[MAX_PATH] = {};
+			_char		szDir[MAX_PATH] = {};
+			_char		szFileName[MAX_PATH] = {};
+			_char		szEXT[MAX_PATH] = {};
+			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
+			strcpy_s(szTextureFilePath, szDrive);
+			strcat_s(szTextureFilePath, szDir);
+			strcat_s(szTextureFilePath, szTextureName);
+			_splitpath_s(szTextureName, nullptr, 0, nullptr, 0, szFileName, MAX_PATH, szEXT, MAX_PATH);
+			
+			_tchar		szPerfectPath[MAX_PATH] = {};
+			MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
+				szPerfectPath, MAX_PATH);
+
+			ID3D11ShaderResourceView* pSRV = { nullptr };
+
+			HRESULT			hr = {};
+
+			if (false == strcmp(".dds", szEXT))
+				hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
+			else if (false == strcmp(".tga", szEXT))
+				hr = S_OK;
+			else
+				hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
+
+			if (FAILED(hr))
+				return E_FAIL;
+
+			m_SRVs[i].push_back(pSRV);
+		}
+	}
+	return S_OK;
 }
 
 
-CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _wstring& wstrPath) {
-	return nullptr;
+CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte) {
+	CMaterial* pInstance = new CMaterial(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize(pModelFilePath, hFile, dwByte)))
+	{
+		MSG_BOX("Failed to Created : CMaterial");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
 }
 
 
