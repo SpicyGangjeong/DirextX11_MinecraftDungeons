@@ -145,6 +145,9 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Cube">
       <UniqueIdentifier>{2bae563a-a828-4ed7-9a7e-00ddbd0e599d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\01.Level\Chunk">
+      <UniqueIdentifier>{ba531358-7f99-4f6e-9eec-b0980c1eb10b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -639,6 +642,9 @@
     <ClInclude Include="..\Public\VIBuffer_Cube.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Chunk.h">
+      <Filter>02.Element\01.Level\Chunk</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -763,6 +769,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_Cube.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk.cpp">
+      <Filter>02.Element\01.Level\Chunk</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

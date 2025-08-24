@@ -94,21 +94,19 @@ HRESULT CLoader::Loading_For_Logo()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	//_matrix matPreTransform = XMMatrixIdentity();
-	//matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.fbx", TEXT("Desc_Fiona"), MODEL::NONANIM, matPreTransform))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona"), MODEL::NONANIM))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player"), MODEL::NONANIM))) {
+		return E_FAIL;
+	}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor"), MODEL::NONANIM))) {
 	//	return E_FAIL;
 	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx", TEXT("Desc_AssassinArmor"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.fbx", TEXT("Desc_Box"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box"), MODEL::NONANIM))) {
+		return E_FAIL;
+	}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
 	//	return E_FAIL;
 	//}
 

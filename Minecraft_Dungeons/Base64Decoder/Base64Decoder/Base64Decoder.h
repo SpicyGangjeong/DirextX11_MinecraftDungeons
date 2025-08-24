@@ -194,17 +194,17 @@ inline vector<uint16_t> Unpack12Bits(const vector<uint8_t>& bytes, size_t countN
 }
 
 // 4) blocks 전체 디코드 → (x,y,z) 순서로 저장 (X-빠름 → Z → Y)
-inline vector<uint16_t> DecodeBlocks12_X_Z_Y(const string& b64, int X, int Y, int Z)
+inline vector<uint8_t> DecodeBlocks12_X_Z_Y(const string& b64, int X, int Y, int Z)
 {
     auto b64raw = Base64Decode_WinCrypt(b64);
     auto decomp = ZlibInflate(b64raw);
 
-    const size_t N = (size_t)X * (size_t)Y * (size_t)Z;
-    auto vals = Unpack12Bits(decomp, N);
+    //const size_t N = (size_t)X * (size_t)Y * (size_t)Z;
+    //auto vals = Unpack12Bits(decomp, N);
 
-    // (선택) 인덱스 매핑 유지: idx = y*(X*Z) + z*X + x
-    // vals가 이미 그 순서라고 가정 → 그대로 반환
-    return vals;
+    //// (선택) 인덱스 매핑 유지: idx = y*(X*Z) + z*X + x
+    //// vals가 이미 그 순서라고 가정 → 그대로 반환
+    return decomp;
 }
 inline vector<uint8_t> DecodePlane_XZ_BytePerCell(const string& b64, int X, int Z)
 {
