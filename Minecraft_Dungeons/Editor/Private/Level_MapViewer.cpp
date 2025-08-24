@@ -112,29 +112,62 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	if (hFile == INVALID_HANDLE_VALUE) {
 		return E_FAIL;
 	}
-	_uint iSize[3] = { 66, 10, 69 };
+	_uint iSize[3] = { 38, 13, 42 };
 	DWORD dwByte = {};
-	DWORD size = (DWORD)(sizeof(_byte) * iSize[0] * iSize[1] * iSize[2]);
-	vector<_byte> vals = {};
-	vals.resize(size);
-	if (!ReadFile(hFile, vals.data(), size, &dwByte, nullptr)) {
+	DWORD dwNumElements = iSize[0] * iSize[1] * iSize[2];
+	DWORD dwSizeElements = (DWORD)(sizeof(_byte));
+	DWORD dwReadSize = (DWORD)(dwNumElements * 1.5f);
+	vector<_byte> vTempContainer = {};
+	vTempContainer.resize(dwReadSize + 1);
+	vector<DECOMPRESSED_BLOCKINFO> vInfo= {};
+	vInfo.reserve(dwNumElements);
+	DWORD dwRealFileSize = GetFileSize(hFile, nullptr);
+	if (!ReadFile(hFile, vTempContainer.data(), dwReadSize, &dwByte, nullptr)) {
 		DWORD dwErr = GetLastError();
 		CloseHandle(hFile);
 		return E_FAIL;
 	}
 	CloseHandle(hFile);
 
+	DWORD dwBitPos = { 0 };
+	for (DWORD i = 0; i < dwNumElements; ++i) {
+		DECOMPRESSED_BLOCKINFO tagInfo{};
+		
+		DWORD bytePos = dwBitPos / 8; // 시작위치
+		DWORD bitOffset = dwBitPos % 8;
+
+		DWORD raw = vTempContainer[bytePos] | (vTempContainer[bytePos + 1] << 8) | (vTempContainer[bytePos + 2] << 16);
+
+		// 원하는 위치로 시프트
+		raw >>= bitOffset;
+
+		// 12비트 값 추출
+		BYTE blockInfo = (BYTE)(raw & 0xFF);       // 하위 8비트
+		BYTE blockMask = (BYTE)((raw >> 8) & 0x0F); // 상위 4비트
+
+		tagInfo.cBlockID = blockInfo;
+		tagInfo.cBlockMask = blockMask;
+
+		dwBitPos += 12;
+		vInfo.push_back(tagInfo);
+	}
+
+
 	for (_uint iIndexY = 0; iIndexY < iSize[1]; ++iIndexY) {
 		for (_uint iIndexZ = 0; iIndexZ < iSize[2]; ++iIndexZ) {
 			for (_uint iIndexX = 0; iIndexX < iSize[0]; ++iIndexX) {
-				if (0 < vals[Get_FastIndex(iIndexX, iIndexY, iIndexZ, iSize[0], iSize[1], iSize[2])]) {
+				_uint index = iIndexY * (iSize[0] * iSize[2]) + iIndexZ * iSize[0] + iIndexX;
+				_char szResult[100] = {};
+				sprintf_s(szResult, "%d\n", index);
+				OutputDebugStringA(szResult);
+				if (0 < vTempContainer[index]) {
 					CDummyCube* pObject = nullptr;
 					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
 						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 						return E_FAIL;
 					}
 					CTransform* pTransform = pObject->Get_Component<CTransform>();
-					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX *2.f, (_float)iIndexY*2.f, (_float)iIndexZ * 2.f, 1.f));
+					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX *2.f, (_float)iIndexY*2.f, -(_float)iIndexZ * 2.f, 1.f));
 				}
 			}
 		}
