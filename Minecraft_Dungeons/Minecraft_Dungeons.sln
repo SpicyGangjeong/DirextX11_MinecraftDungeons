@@ -15,6 +15,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "98.Batch", "98.Batch", "{C7
 	ProjectSection(SolutionItems) = preProject
 		CleanUp.bat = CleanUp.bat
 		Update_Lib.bat = Update_Lib.bat
+		Update_Resources.bat = Update_Resources.bat
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "97.Config", "97.Config", "{7B74F89B-893D-49CC-8A58-2D00FDD54BF0}"
