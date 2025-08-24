@@ -99,8 +99,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		// matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
 		Load_Model(m_szPath, MODEL::NONANIM, matPreTransform);
 	}
 	GUI::End();
@@ -273,5 +272,28 @@ void CLevel_ObjectViewer::Free()
 {
 	__super::Free();
 
-
+	{ // Release Models
+		{ // Meshes
+			vector<CMesh*>* pMeshes = m_Desc.pMeshes;
+			vector<CMesh*>::iterator vecIter = pMeshes->begin();
+			for (; vecIter != pMeshes->end();) {
+				SAFE_RELEASE((*vecIter));
+				vecIter = pMeshes->erase(vecIter);
+			}
+			pMeshes->clear();
+			Safe_Delete(pMeshes);
+		}
+		{ // Materials
+			vector<CMaterial*>* pMaterials = m_Desc.pMaterials;
+			vector<CMaterial*>::iterator vecIter = pMaterials->begin();
+			for (; vecIter != pMaterials->end();) {
+				SAFE_RELEASE((*vecIter));
+				vecIter = pMaterials->erase(vecIter);
+			}
+			pMaterials->clear();
+			Safe_Delete(pMaterials);
+		}
+		m_Desc.pMeshes = {};
+		m_Desc.pMaterials = {};
+	}
 }

@@ -3,6 +3,7 @@
 
 #include "GameInstance.h"
 
+
 CDummyCube::CDummyCube(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
 {
@@ -46,37 +47,6 @@ void CDummyCube::Late_Update(_float fTimeDelta)
 
 HRESULT CDummyCube::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
-
-	if (FAILED(Bind_ShaderResources()))
-		return E_FAIL;
-
-
-	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
-
-	for (size_t i = 0; i < iNumMeshes; i++)
-	{
-		if (FAILED(m_pModelCom->Bind_Material((_uint)i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
-			return E_FAIL;
-		}
-		if (FAILED(m_pShaderCom->Begin(0))) {
-			return E_FAIL;
-		}
-
-
-		if (FAILED(m_pModelCom->Render((_uint)i))) {
-			return E_FAIL;
-		}
-	}
-
-
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
-
-
 	return S_OK;
 }
 
@@ -105,15 +75,6 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 
 HRESULT CDummyCube::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 

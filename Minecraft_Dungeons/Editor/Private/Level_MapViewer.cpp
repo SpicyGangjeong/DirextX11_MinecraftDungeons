@@ -113,7 +113,7 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	if (hFile == INVALID_HANDLE_VALUE) {
 		return E_FAIL;
 	}
-	_uint iSize[3] = { 93, 49, 114 };
+	_uint iSize[3] = { 17, 4, 25 };
 	DWORD dwByte = {};
 	DWORD size = (DWORD)(sizeof(_ushort) * iSize[0] * iSize[1] * iSize[2]);
 	vector<_ushort> vals = {};
@@ -127,18 +127,17 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	}
 	CloseHandle(hFile);
 
-	_uint iMaxIndex = iSize[0] * iSize[1] * iSize[2];
 	for (_uint iIndexY = 0; iIndexY < iSize[1]; ++iIndexY) {
 		for (_uint iIndexZ = 0; iIndexZ < iSize[2]; ++iIndexZ) {
-			for (_uint iIndexX = 0; iIndexX < iSize[2]; ++iIndexX) {
-				if (0 < vals[Get_FastIndex(iIndexX, iIndexY, iIndexZ, iSize[0], iSize[1], iSize[2])]) {
+			for (_uint iIndexX = 0; iIndexX < iSize[0]; ++iIndexX) {
+				if (65 < vals[Get_FastIndex(iIndexX, iIndexY, iIndexZ, iSize[0], iSize[1], iSize[2])]) {
 					CDummyCube* pObject = nullptr;
 					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
 						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 						return E_FAIL;
 					}
 					CTransform* pTransform = pObject->Get_Component<CTransform>();
-					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX, (_float)iIndexY, (_float)iIndexZ, 1.f));
+					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX *2.f, -(_float)iIndexY*2.f, (_float)iIndexZ * 2.f, 1.f));
 				}
 			}
 		}

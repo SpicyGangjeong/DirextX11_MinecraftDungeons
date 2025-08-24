@@ -108,15 +108,17 @@ inline vector<uint8_t> Base64Decode_WinCrypt(const string& b64) {
     if (!CryptStringToBinaryA(
         b64.c_str(),
         static_cast<DWORD>(b64.size()),     // 140K도 충분히 들어갑니다(최대 DWORD)
-        CRYPT_STRING_BASE64,                // 필요 시 CRYPT_STRING_BASE64_ANY/ANY
-        nullptr, &outLen, nullptr, nullptr))
+        CRYPT_STRING_BASE64_ANY,                // 필요 시 CRYPT_STRING_BASE64_ANY/ANY
+        nullptr, &outLen, nullptr, nullptr)) {
+        DWORD err = GetLastError();
         throw runtime_error("CryptStringToBinaryA length query failed");
 
+    }
     vector<uint8_t> out(outLen);
     if (!CryptStringToBinaryA(
         b64.c_str(),
         static_cast<DWORD>(b64.size()),
-        CRYPT_STRING_BASE64,
+        CRYPT_STRING_BASE64_ANY,
         out.data(), &outLen, nullptr, nullptr))
         throw runtime_error("CryptStringToBinaryA decode failed");
     out.resize(outLen);
