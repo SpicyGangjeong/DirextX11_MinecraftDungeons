@@ -177,7 +177,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     strcpy_s(szTextureFilePath, szDrive);
     strcat_s(szTextureFilePath, szDir);
     strcat_s(szTextureFilePath, szFileName);
-    strcat_s(szTextureFilePath, "bin");
+    strcat_s(szTextureFilePath, ".bin");
 
     _wstring wstrPath = CMyTools::ToWstring(string(szTextureFilePath));
     HANDLE	hFile = CreateFile(wstrPath.c_str(),

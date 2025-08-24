@@ -3,17 +3,11 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-
-
-const _wstring	CLevel_MapViewer::s_wstrSaveLevelsArr[ENUM_CLASS(LEVELPATH::END)] = {
-
-};
-_char 			CLevel_MapViewer::s_szFileName[32] = {
-
-};
-_uint			CLevel_MapViewer::s_iLevelSelected = { };
-_point			CLevel_MapViewer::s_ptPoint = { };
-CLevel_MapViewer::EDITOR_STATE		CLevel_MapViewer::s_eEditorState = { };
+#include "Material.h"
+#include "Model.h"
+#include "Mesh.h"
+#include "DummyObject.h"
+#include "DummyCube.h"
 
 
 CLevel_MapViewer::CLevel_MapViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -43,7 +37,11 @@ HRESULT CLevel_MapViewer::Initialize()
 
 void CLevel_MapViewer::Update(_float fTimeDelta)
 {
-	//CInfoInstance::GetInstance()->Update(fTimeDelta);
+	if (m_bWelcome) {
+		Render_Welcome();
+		return;
+	}
+	Render_MapOption();
 }
 
 HRESULT CLevel_MapViewer::Render()
@@ -61,7 +59,7 @@ HRESULT CLevel_MapViewer::Ready_Lights()
 
 HRESULT CLevel_MapViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::MAP), strLayerTag))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -79,7 +77,7 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::MAP), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
@@ -89,6 +87,74 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 HRESULT CLevel_MapViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 {
 	return S_OK;
+}
+
+HRESULT CLevel_MapViewer::Render_Welcome()
+{
+	GUI::Begin("Map_Option");
+	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
+	if (GUI::Button("Load Map Binary")) {
+		m_bWelcome = false;
+		Load_Map(m_szPath);
+	}
+	GUI::End();
+	return S_OK;
+}
+
+HRESULT CLevel_MapViewer::Render_MapOption()
+{
+	return S_OK;
+}
+
+HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
+{
+	_wstring wstrPath = CMyTools::ToWstring(pMapFilePath);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(), GENERIC_READ, NULL, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+	if (hFile == INVALID_HANDLE_VALUE) {
+		return E_FAIL;
+	}
+	_uint iSize[3] = { 93, 49, 114 };
+	DWORD dwByte = {};
+	DWORD size = (DWORD)(sizeof(_ushort) * iSize[0] * iSize[1] * iSize[2]);
+	vector<_ushort> vals = {};
+	vals.resize(size);
+	//ReadFile(hFile, vals.data(), size, &dwByte, nullptr);
+	DWORD dwFileSize = GetFileSize(hFile, nullptr);
+	if (!ReadFile(hFile, vals.data(), size, &dwByte, nullptr)) {
+		DWORD dwErr = GetLastError();
+		CloseHandle(hFile);
+		return E_FAIL;
+	}
+	CloseHandle(hFile);
+
+	_uint iMaxIndex = iSize[0] * iSize[1] * iSize[2];
+	for (_uint iIndexY = 0; iIndexY < iSize[1]; ++iIndexY) {
+		for (_uint iIndexZ = 0; iIndexZ < iSize[2]; ++iIndexZ) {
+			for (_uint iIndexX = 0; iIndexX < iSize[2]; ++iIndexX) {
+				if (0 < vals[Get_FastIndex(iIndexX, iIndexY, iIndexZ, iSize[0], iSize[1], iSize[2])]) {
+					CDummyCube* pObject = nullptr;
+					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+						return E_FAIL;
+					}
+					CTransform* pTransform = pObject->Get_Component<CTransform>();
+					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX, (_float)iIndexY, (_float)iIndexZ, 1.f));
+				}
+			}
+		}
+	}
+
+	return S_OK;
+}
+
+HRESULT CLevel_MapViewer::Save_Map(const _char* pMapFilePath)
+{
+	return S_OK;
+}
+
+size_t CLevel_MapViewer::Get_FastIndex(int x, int y, int z, int X, int Y, int Z)
+{
+	return (size_t)y * (size_t)(X * Z) + (size_t)z * (size_t)X + (size_t)x;
 }
 
 CLevel_MapViewer* CLevel_MapViewer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)

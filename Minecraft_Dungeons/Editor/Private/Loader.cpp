@@ -157,9 +157,15 @@ HRESULT CLoader::Loading_For_MapViewer()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_DummyBox"), MODEL::NONANIM))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 

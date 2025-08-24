@@ -31,7 +31,6 @@ HRESULT CDummyCube::Initialize(void* pArg)
 
 void CDummyCube::Priority_Update(_float fTimeDelta)
 {
-	int a = 10;
 }
 
 void CDummyCube::Update(_float fTimeDelta)
@@ -86,13 +85,11 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	_float3 vScale = { 0.01f, 0.01f, 0.01f };
-	m_pTransformCom->Set_Scale(vScale);
 
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pModelCom,
-		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {
+		m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyBox"))))) {
 		return E_FAIL;
 	}
 
@@ -126,7 +123,7 @@ CDummyCube* CDummyCube::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CDummyCube");
 		SAFE_RELEASE(pInstance);
 	}
 

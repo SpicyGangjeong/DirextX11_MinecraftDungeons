@@ -4,9 +4,6 @@
     <Filter Include="00.MainApp">
       <UniqueIdentifier>{c3b09d2d-b6f3-4252-bb17-c20e1445cf82}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.GameObjects">
-      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
-    </Filter>
     <Filter Include="99.Define">
       <UniqueIdentifier>{dae8b92c-c9ae-409a-9e12-27d5f5f49db2}</UniqueIdentifier>
     </Filter>
@@ -31,28 +28,34 @@
     <Filter Include="WIP">
       <UniqueIdentifier>{94acc014-0172-47f3-b44d-2d5964d0650f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.GameObjects\DebugCamera">
-      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.GameObjects\DummyCube">
-      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.GameObjects\DummyPlayer">
-      <UniqueIdentifier>{778dac8b-4d0c-4459-8c64-55f529646b04}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.GameObjects\Fiona">
-      <UniqueIdentifier>{0ce830d3-28d7-422c-b109-1ef589a256a4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.GameObjects\Terrain">
-      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Level\00.Loading\Loader">
       <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
     </Filter>
     <Filter Include="99.Define\SHADER">
       <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.GameObjects\DummyObject">
+    <Filter Include="01.Level\04.LevelViewer">
+      <UniqueIdentifier>{a3edc2cd-144d-495e-a190-61a5964d26f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects">
+      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DebugCamera">
+      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DummyCube">
+      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DummyPlayer">
+      <UniqueIdentifier>{778dac8b-4d0c-4459-8c64-55f529646b04}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Fiona">
+      <UniqueIdentifier>{0ce830d3-28d7-422c-b109-1ef589a256a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Terrain">
+      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DummyObject">
       <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -88,19 +91,19 @@
       <Filter>01.Level\02.MapViewer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
-      <Filter>01.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCube.h">
-      <Filter>01.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\DummyCube</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyPlayer.h">
-      <Filter>01.GameObjects\DummyPlayer</Filter>
+      <Filter>02.GameObjects\DummyPlayer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fiona.h">
-      <Filter>01.GameObjects\Fiona</Filter>
+      <Filter>02.GameObjects\Fiona</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
-      <Filter>01.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Loader.h">
       <Filter>01.Level\00.Loading\Loader</Filter>
@@ -109,7 +112,10 @@
       <Filter>01.Level\03.ObjectViewer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyObject.h">
-      <Filter>01.GameObjects\DummyObject</Filter>
+      <Filter>02.GameObjects\DummyObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_LevelViewer.h">
+      <Filter>01.Level\04.LevelViewer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -143,25 +149,28 @@
       <Filter>01.Level\02.MapViewer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Fiona.cpp">
-      <Filter>01.GameObjects\Fiona</Filter>
+      <Filter>02.GameObjects\Fiona</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>01.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
-      <Filter>01.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
-      <Filter>01.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\DummyCube</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyPlayer.cpp">
-      <Filter>01.GameObjects\DummyPlayer</Filter>
+      <Filter>02.GameObjects\DummyPlayer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyObject.cpp">
-      <Filter>01.GameObjects\DummyObject</Filter>
+      <Filter>02.GameObjects\DummyObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_LevelViewer.cpp">
+      <Filter>01.Level\04.LevelViewer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

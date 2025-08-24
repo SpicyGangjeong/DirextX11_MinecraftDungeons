@@ -99,7 +99,8 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		// matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 		Load_Model(m_szPath, MODEL::NONANIM, matPreTransform);
 	}
 	GUI::End();
@@ -183,10 +184,10 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 
 HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 {
-	if (FAILED(m_pGameInstance->Load_Model_Desc(m_szPath, TEXT("Desc_Fiona"), MODEL::NONANIM))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc(m_szPath, TEXT("Desc_DummyObject"), MODEL::NONANIM))) {
 		return E_FAIL;
 	}
-	m_Desc = *m_pGameInstance->Find_Model_Desc(TEXT("Desc_Fiona"));
+	m_Desc = *m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));
 #pragma region DUMMY_OBJECT
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 		return E_FAIL;
@@ -213,7 +214,7 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	strcpy_s(szTextureFilePath, szDrive);
 	strcat_s(szTextureFilePath, szDir);
 	strcat_s(szTextureFilePath, szFileName);
-	strcat_s(szTextureFilePath, "bin");
+	strcat_s(szTextureFilePath, ".bin");
 
 	_wstring wstrPath = CMyTools::ToWstring(string(szTextureFilePath));
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
