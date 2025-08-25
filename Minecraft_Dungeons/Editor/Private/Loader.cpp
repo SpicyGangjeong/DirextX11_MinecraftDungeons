@@ -66,6 +66,9 @@ HRESULT CLoader::Loading()
 	case LEVEL::OBJECT:
 		hr = Loading_For_ObjectViewer();
 		break;
+	case LEVEL::COMBINED:
+		hr = Loading_For_CombinedViewer();
+		break;
 	}
 
 	LeaveCriticalSection(&m_CriticalSection);
@@ -117,7 +120,11 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
-		TEXT("FX_MESH"), VTXMESH::Elements, VTXMESH::iNumElements))) {
+		FX_MESH, VTXMESH::Elements, VTXMESH::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
+		FX_ANIMMESH, VTXANIMMESH::Elements, VTXANIMMESH::iNumElements))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
@@ -155,7 +162,19 @@ HRESULT CLoader::Loading_For_MapViewer()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_DummyBox"), MODEL::NONANIM))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
+		return E_FAIL;
+	}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
+	//	return E_FAIL;
+	//}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
@@ -165,6 +184,9 @@ HRESULT CLoader::Loading_For_MapViewer()
 		return E_FAIL;
 	}
 
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
@@ -177,7 +199,21 @@ HRESULT CLoader::Loading_For_ObjectViewer()
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
-
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
@@ -188,6 +224,45 @@ HRESULT CLoader::Loading_For_ObjectViewer()
 
 	m_isFinished = true;
 
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_CombinedViewer()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
 	return S_OK;
 }
 

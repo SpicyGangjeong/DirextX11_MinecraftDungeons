@@ -58,6 +58,9 @@
     <Filter Include="02.GameObjects\DummyObject">
       <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\ImmotileObjects">
+      <UniqueIdentifier>{5c8aa92c-0e16-4100-97f0-5ae76854cff8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -117,6 +120,12 @@
     <ClInclude Include="..\Public\Level_LevelViewer.h">
       <Filter>01.Level\04.LevelViewer</Filter>
     </ClInclude>
+    <ClInclude Include="BlockBitMap.py">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ImmotileObjects.h">
+      <Filter>02.GameObjects\ImmotileObjects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -172,6 +181,9 @@
     <ClCompile Include="..\Private\Level_LevelViewer.cpp">
       <Filter>01.Level\04.LevelViewer</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\ImmotileObjects.cpp">
+      <Filter>02.GameObjects\ImmotileObjects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Editor.rc">
@@ -188,7 +200,7 @@
     <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
-    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
   </ItemGroup>
@@ -196,5 +208,10 @@
     <Text Include="ObjectParse.csv">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BlockMap.json">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </None>
   </ItemGroup>
 </Project>

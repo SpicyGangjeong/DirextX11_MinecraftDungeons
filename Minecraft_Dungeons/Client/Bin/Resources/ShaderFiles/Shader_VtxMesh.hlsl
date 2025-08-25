@@ -9,8 +9,7 @@ texture2D g_DiffuseTexture;
 sampler DefaultSampler = sampler_state
 {
     Filter = MIN_MAG_MIP_LINEAR;
-    AddressU = wrap;
-    AddressV = wrap;
+    
 };
 
 struct VS_IN
@@ -59,17 +58,15 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
     
-    if (Out.vColor.a < 0.3f)
-    {
-        discard;
-    }
+    clip(Out.vColor.a - 0.01f);
     
     return Out;
 }
 
-technique11 PosTexTechnique11
+
+technique11 DefaultTechnique
 {
-    pass PosTexPass
+    pass Default
     {
         VertexShader = compile vs_5_0 VS_MAIN();
         PixelShader = compile ps_5_0 PS_MAIN();

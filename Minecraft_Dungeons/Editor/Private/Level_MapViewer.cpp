@@ -3,6 +3,7 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
+#include "DummyPlayer.h"
 #include "Material.h"
 #include "Model.h"
 #include "Mesh.h"
@@ -32,6 +33,9 @@ HRESULT CLevel_MapViewer::Initialize()
 	if (FAILED(Ready_Layer_Cubes(TEXT("Layer_Cubes")))) {
 		return E_FAIL;
 	}
+	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player")))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -59,7 +63,7 @@ HRESULT CLevel_MapViewer::Ready_Lights()
 
 HRESULT CLevel_MapViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTerrain)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -77,7 +81,7 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
@@ -88,14 +92,19 @@ HRESULT CLevel_MapViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 {
 	return S_OK;
 }
-
+HRESULT CLevel_MapViewer::Ready_Layer_Player(const _wstring& strLayerTag)
+{
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, nullptr, nullptr, &m_pObject))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 HRESULT CLevel_MapViewer::Render_Welcome()
 {
 	GUI::Begin("Map_Option");
-	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
 	if (GUI::Button("Load Map Binary")) {
 		m_bWelcome = false;
-		Load_Map(m_szPath);
+		Load_Map(m_strPath);
 	}
 	GUI::End();
 	return S_OK;
@@ -103,6 +112,49 @@ HRESULT CLevel_MapViewer::Render_Welcome()
 
 HRESULT CLevel_MapViewer::Render_MapOption()
 {
+	static _uint s_iIndexY = { 0 };
+	static _bool s_bShowMask = { false };
+	if (GUI::Button("Y_Up")) {
+		s_iIndexY++;
+		if (s_iIndexY == m_iSize[1]) {
+			s_iIndexY = 0;
+		}
+	}
+	GUI::SameLine();
+	if (GUI::Button("Y_Down")) {
+		if (s_iIndexY != 0) {
+			s_iIndexY--;
+		}
+	}
+	GUI::SameLine();
+	if (GUI::Button("Toggle_Mask")) {
+		s_bShowMask = !s_bShowMask;
+	}
+	if (GUI::BeginTable("BlockMasks", m_iSize[2]))
+	{
+		for (_uint iIndexZ = 0; iIndexZ < m_iSize[2]; iIndexZ++)
+		{
+			GUI::TableNextRow();
+			for (_uint  iIndexX = 0; iIndexX < m_iSize[0]; iIndexX++)
+			{
+				GUI::TableSetColumnIndex(iIndexX);
+				if (s_bShowMask) {
+					_byte byteMask = m_pBlockMasks[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX];
+					GUI::Text("%d%d%d%d",
+						((byteMask & 0b1000) ? 1 : 0),
+						((byteMask & 0b0100) ? 1 : 0),
+						((byteMask & 0b0010) ? 1 : 0),
+						((byteMask & 0b0001) ? 1 : 0));
+				}
+				else {
+					_ubyte iBlockID = m_vInfo[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX].BlockID;
+
+					GUI::Text("%u", iBlockID);
+				}
+			}
+		}
+		GUI::EndTable();
+	}
 	return S_OK;
 }
 HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
@@ -112,15 +164,14 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	if (hFile == INVALID_HANDLE_VALUE) {
 		return E_FAIL;
 	}
-	_uint iSize[3] = { 38, 13, 42 };
 	DWORD dwByte = {};
-	DWORD dwNumElements = iSize[0] * iSize[1] * iSize[2];
+	DWORD dwNumElements = m_iSize[0] * m_iSize[1] * m_iSize[2];
+	m_pBlockMasks = new _byte[dwNumElements];
 	DWORD dwReadSize = (DWORD)(dwNumElements * 1.5f);
 
 	vector<_byte> vTempContainer = {};
-	vector<DECOMPRESSED_BLOCKINFO> vInfo= {};
 	vTempContainer.resize(dwReadSize);
-	vInfo.resize(dwNumElements);
+	m_vInfo.resize(dwNumElements);
 
 	if (!ReadFile(hFile, vTempContainer.data(), dwReadSize, &dwByte, nullptr)) {
 		DWORD dwErr = GetLastError();
@@ -129,15 +180,15 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	}
 	CloseHandle(hFile);
 
-	for (_uint iIndexY = 0; iIndexY < iSize[1]; ++iIndexY) {
-		for (_uint iIndexZ = 0; iIndexZ < iSize[2]; ++iIndexZ) {
-			for (_uint iIndexX = 0; iIndexX < iSize[0]; ++iIndexX) {
-				_uint index = iIndexY * (iSize[0] * iSize[2]) + iIndexZ * iSize[0] + iIndexX;
+	for (_uint iIndexY = 0; iIndexY < m_iSize[1]; ++iIndexY) {
+		for (_uint iIndexZ = 0; iIndexZ < m_iSize[2]; ++iIndexZ) {
+			for (_uint iIndexX = 0; iIndexX < m_iSize[0]; ++iIndexX) {
+				_uint index = iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX;
 				_char szResult[100] = {};
 				sprintf_s(szResult, "%d\n", index);
 				OutputDebugStringA(szResult);
 
-				vInfo[index].BlockID = vTempContainer[index];
+				m_vInfo[index].BlockID = vTempContainer[index];
 
 				if (0 < vTempContainer[index]) {
 					CDummyCube* pObject = nullptr;
@@ -160,8 +211,10 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 		unsigned char high = (byte >> 4) & 0x0F;
 		unsigned char low = byte & 0x0F;
 
-		vInfo[iNextIndex++].BlockMask = high;
-		vInfo[iNextIndex++].BlockMask = low;
+		m_pBlockMasks[iNextIndex] = high;
+		m_vInfo[iNextIndex++].BlockMask = high;
+		m_pBlockMasks[iNextIndex] = low;
+		m_vInfo[iNextIndex++].BlockMask = low;
 	}
 
 	return S_OK;

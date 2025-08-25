@@ -26,8 +26,8 @@ private:
 	_bool							m_bWelcome = { true };
 
 	class CDummyObject* m_pSelectedObject = { nullptr };
-	_char m_szPathMap[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
-	_char m_szPathHeightMap[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
+	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
 	
 
@@ -38,7 +38,7 @@ private:
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
 	HRESULT Render_Welcome();
-	HRESULT Render_ObjectOption();
+	HRESULT Render_Objects();
 
 private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath);

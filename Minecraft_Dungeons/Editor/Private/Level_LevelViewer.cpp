@@ -24,7 +24,6 @@ HRESULT CLevel_LevelViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
 		return E_FAIL;
 	}
@@ -40,7 +39,7 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 		Render_Welcome();
 		return;
 	}
-	Render_ObjectOption();
+	Render_Objects();
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -100,11 +99,11 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	return S_OK;
 }
 
-HRESULT CLevel_LevelViewer::Render_ObjectOption()
+HRESULT CLevel_LevelViewer::Render_Objects()
 {
+	m_pGameInstance->Render_Describe();
 	GUI::Begin("Object_Option");
-	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
-
+	// GUI::Button();
 	GUI::End();
 	return E_NOTIMPL;
 }

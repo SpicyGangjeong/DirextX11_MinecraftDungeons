@@ -31,7 +31,6 @@ HRESULT CFiona::Initialize(void* pArg)
 
 void CFiona::Priority_Update(_float fTimeDelta)
 {
-	int a = 10;
 }
 
 void CFiona::Update(_float fTimeDelta)
@@ -88,7 +87,7 @@ HRESULT CFiona::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(FX_ANIMMESH)))) {
 		return E_FAIL;
 	}
 

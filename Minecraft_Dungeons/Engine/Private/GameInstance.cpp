@@ -241,6 +241,10 @@ CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLaye
 {
 	return m_pObject_Manager->Get_Layer(iLayerLevelIndex, strLayerTag);
 }
+void CGameInstance::Render_Describe()
+{
+	m_pObject_Manager->Render_Describe();
+}
 
 void CGameInstance::Clear_Objects_With_Layers(_uint iLevelIndex)
 {
@@ -280,9 +284,9 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey, MODEL eType)
+HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey)
 {
-	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey, eType);
+	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey);
 }
 MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {

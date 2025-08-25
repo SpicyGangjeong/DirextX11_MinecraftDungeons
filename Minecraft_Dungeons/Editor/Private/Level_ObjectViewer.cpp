@@ -96,29 +96,38 @@ HRESULT CLevel_ObjectViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 HRESULT CLevel_ObjectViewer::Render_Welcome()
 {
 	GUI::Begin("option");
-	const _char* szPaths[] = {
+
+	const _char* szModelPaths[] = {
 		"../Bin/Resources/Models/Player/player.fbx",
 		"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
 		"../Bin/Resources/Models/Fiona/Fiona.fbx",
 		"../Bin/Resources/Models/Box/Box.fbx",
 		"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
 	};
-	_string strKeys[] = {
+	_string strModelKeys[] = {
 		"Desc_Player",
 		"Desc_AssassinArmor",
 		"Desc_Fiona",
 		"Desc_Box",
 		"Desc_Coral_Blue",
 	};
+	MODEL eModelTypes[] = {
+		MODEL::ANIM,
+		MODEL::NONANIM,
+		MODEL::ANIM,
+		MODEL::NONANIM,
+		MODEL::NONANIM,
+	};
+
 	static int item_current = 1;
-	GUI::ListBox("Object_Path", &item_current, szPaths, IM_ARRAYSIZE(szPaths));
-	m_strPath = szPaths[item_current];
-	//if (GUI::Button("Parse All_Object")) {
-	//	m_bWelcome = false;
-	//	if (FAILED(Load_Model())){
-	//		return E_FAIL;
-	//	}
-	//}
+	GUI::ListBox("Object_Path", &item_current, szModelPaths, IM_ARRAYSIZE(szModelPaths));
+	m_strPath = szModelPaths[item_current];
+	if (GUI::Button("Parse All_Object")) {
+		m_bWelcome = false;
+		if (FAILED(Load_Model())){
+			return E_FAIL;
+		}
+	}
 	if (GUI::Button("Load Object Binary")) {
 		m_bWelcome = false;
 		if (FAILED(Load_Model(m_strPath.c_str()))) {
@@ -128,8 +137,8 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
-		if (FAILED(Load_Model(m_strPath.c_str(), MODEL::NONANIM, matPreTransform))) {
+		//matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		if (FAILED(Load_Model(m_strPath.c_str(), eModelTypes[item_current], matPreTransform))) {
 			return E_FAIL;
 		}
 	}
@@ -203,7 +212,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 
 HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 {
-	if (FAILED(m_pGameInstance->Load_Model_Desc(m_strPath.c_str(), TEXT("Desc_DummyObject"), MODEL::NONANIM))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc(m_strPath.c_str(), TEXT("Desc_DummyObject")))) {
 		return E_FAIL;
 	}
 	m_pDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));

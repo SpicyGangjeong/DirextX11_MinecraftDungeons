@@ -87,7 +87,7 @@ HRESULT CDummyObject::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 

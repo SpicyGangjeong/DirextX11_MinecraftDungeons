@@ -21,6 +21,7 @@ struct VS_IN
     float3 vNoraml : NORMAL;
     float3 vTangent : TANGENT;
     float2 vTexCoord : TEXCOORD0;
+    
     uint4 vBlendIndex : BLENDINDEX;
     float4 vBlendWeight : BLENDWEIGHT;
 };
@@ -78,9 +79,9 @@ PS_OUT PS_MAIN(PS_IN In)
     return Out;
 }
 
-technique11 PosTexTechnique11
+technique11 DefaultTechnique
 {
-    pass PosTexPass
+    pass Default
     {
         VertexShader = compile vs_5_0 VS_MAIN();
         PixelShader = compile ps_5_0 PS_MAIN();

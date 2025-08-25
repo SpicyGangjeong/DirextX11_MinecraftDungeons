@@ -2,6 +2,7 @@
 #include "Level_Loading.h"
 #include "Level_MapViewer.h"
 #include "Level_ObjectViewer.h"
+#include "Level_LevelViewer.h"
 #include "Loader.h"
 #include "GameInstance.h"
 
@@ -45,6 +46,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::OBJECT:
 			pNewLevel = CLevel_ObjectViewer::Create(m_pDevice, m_pContext, m_eNextLevelID);
+			break;
+		case LEVEL::COMBINED:
+			pNewLevel = CLevel_LevelViewer::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		}
 

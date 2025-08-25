@@ -72,7 +72,7 @@ public:
 	}
 
 	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);
-
+	void Render_Describe();
 	//void MoveLayerTo(_uint SourceLevel, _uint DestinationLevel, const _wstring& strLayerTag);
 	//void MovePlayerReosorcesToLayer(_uint SourceLevel, _uint DestinationLevel);
 	void Clear_Objects_With_Layers(_uint iLevelIndex);
@@ -92,7 +92,7 @@ public:
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
-	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType);
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 #ifdef ASSIMP_IMPORT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, struct MODEL_DESC* pDesc);

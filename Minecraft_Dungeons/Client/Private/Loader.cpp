@@ -174,9 +174,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 	_matrix matParameter = XMMatrixIdentity();
 	matParameter = XMMatrixRotationY(XMConvertToRadians(180.f));
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona"), MODEL::NONANIM))) {
-		return E_FAIL;
-	}
+	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona"), MODEL::NONANIM))) {
+	//	return E_FAIL;
+	//}
 	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.fbx", TEXT("Desc_Player")))) {
 	//	return E_FAIL;
 	//}

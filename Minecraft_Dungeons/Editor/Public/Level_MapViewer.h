@@ -21,12 +21,19 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	MODEL_DESC						m_Desc = {};
-	_bool							m_bOpenLoadMenu = { false };
-	_bool							m_bOpenSaveMenu = { false };
-	_bool							m_bWelcome = { true };
+	MODEL_DESC	m_Desc = {};
+	_bool		m_bOpenLoadMenu = { false };
+	_bool		m_bOpenSaveMenu = { false };
+	_bool		m_bWelcome = { true };
 
-	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
+	_uint		m_iSize[3] = { 38, 13, 42 };
+	_byte*		m_pBlockMasks	= { nullptr };
+
+	vector<DECOMPRESSED_BLOCKINFO> m_vInfo = {};
+	_char m_strPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
+
+	class CGameObject*	m_pObject = { nullptr };
+	class CTerrain*		m_pTerrain = { nullptr };
 
 private:
 	virtual HRESULT Initialize() override;
@@ -34,6 +41,7 @@ private:
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
+	HRESULT Ready_Layer_Player(const _wstring& strLayerTag);
 	HRESULT Render_Welcome();
 	HRESULT Render_MapOption();
 

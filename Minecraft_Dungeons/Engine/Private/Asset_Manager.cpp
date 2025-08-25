@@ -160,7 +160,7 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
     return E_FAIL;
 }
 
-HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType)
+HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey)
 {
     MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
     if (pDesc != nullptr) {

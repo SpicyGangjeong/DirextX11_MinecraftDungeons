@@ -92,7 +92,7 @@ HRESULT CTerrain::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_NORTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -154,4 +154,5 @@ void CTerrain::Free()
 
 void CTerrain::Describe_Entity()
 {
+	GUI::Text("terr");
 }

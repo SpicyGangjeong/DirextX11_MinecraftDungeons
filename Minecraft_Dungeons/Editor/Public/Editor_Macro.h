@@ -1,5 +1,5 @@
 ﻿#pragma once
-namespace Editor {
+namespace Client {
 
 #ifndef __TEXT
 #define __TEXT(quote) L##quote
@@ -10,7 +10,13 @@ namespace Editor {
 
 
 
+#pragma region FX_NAME
+#define FX_ANIMMESH			TEXT("FX_ANIMMESH")
+#define FX_MESH				TEXT("FX_MESH")
+#define FX_POSTEX			TEXT("FX_POSTEX")
+#define FX_NORTEX			TEXT("FX_NORTEX")
 
+#pragma endregion
 #pragma region MACRO_PROTOTYPE
 #define CURRENT_LEVEL	m_pGameInstance->Get_CurrentLevelID()
 #define NEXT_LEVEL		m_pGameInstance->Get_NextLevelID()

@@ -117,7 +117,7 @@ HRESULT CMainApp::Ready_IMGUI()
 	ifile.open(strFontTag);
 	if (ifile)
 	{
-		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 16.f, NULL, io.Fonts->GetGlyphRangesKorean());
+		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 10.f, NULL, io.Fonts->GetGlyphRangesKorean());
 	}
 	IM_ASSERT(font != NULL);
 	return S_OK;

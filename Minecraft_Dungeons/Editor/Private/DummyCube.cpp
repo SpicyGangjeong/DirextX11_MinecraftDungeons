@@ -88,14 +88,14 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pModelCom,
-		m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyBox"))))) {
+		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 

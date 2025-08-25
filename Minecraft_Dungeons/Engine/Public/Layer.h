@@ -16,6 +16,7 @@ public:
 	HRESULT Add_GameObject(class CGameObject* _pGameObject);
 	void	Clear_DeadObj();
 	HRESULT Clear_Layer();
+	void Render_Describe();
 public:
 	virtual void Free() override;
 	static CLayer* Create();
