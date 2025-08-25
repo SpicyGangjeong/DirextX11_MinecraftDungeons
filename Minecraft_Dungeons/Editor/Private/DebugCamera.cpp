@@ -19,23 +19,27 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 void CDebugCamera::Update(_float fTimeDelta)
 {
 #pragma region Position
+	_float fSpeed = 3.5f;
 	if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		m_pTransformCom->Go_Straight(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
 	}
 	if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		m_pTransformCom->Go_Left(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Left(fTimeDelta * fSpeed);
 	}
 	if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		m_pTransformCom->Go_Backward(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Backward(fTimeDelta * fSpeed);
 	}
 	if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		m_pTransformCom->Go_Right(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Right(fTimeDelta * fSpeed);
 	}
 	if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
-		m_pTransformCom->Go_Up(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
 	}
 	if (m_pGameInstance->Key_Pressing(DIK_C)) {
-		m_pTransformCom->Go_Down(fTimeDelta * 2.5f);
+		m_pTransformCom->Go_Down(fTimeDelta * fSpeed);
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_TAB)) {
+		Set_InitialPos();
 	}
 
 #pragma endregion
@@ -79,6 +83,8 @@ HRESULT CDebugCamera::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
+
+	m_matInitial = *m_pTransformCom->Get_WorldMatrixPtr();
 	return S_OK;
 }
 
@@ -94,6 +100,11 @@ HRESULT CDebugCamera::Ready_Components(void* pArg)
 HRESULT CDebugCamera::Bind_ShaderResources()
 {
 	return S_OK;
+}
+
+void CDebugCamera::Set_InitialPos()
+{
+	m_pTransformCom->Set_WorldMatrix(&m_matInitial);
 }
 
 CDebugCamera* CDebugCamera::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
