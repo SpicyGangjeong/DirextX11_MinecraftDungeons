@@ -5,8 +5,9 @@
 NS_BEGIN(Engine)
 
 struct ENGINE_DLL MODEL_DESC {
-	vector<class CMesh*>* pMeshes = { nullptr };
-	vector<class CMaterial*>* pMaterials = { nullptr };
+	vector<class CMesh*>*		pMeshes = { nullptr };
+	vector<class CMaterial*>*	pMaterials = { nullptr };
+	vector<class CBone*>*		pBones = { nullptr };
 	MODEL eType = {};
 	_float4x4 PreTransformMatrix = {};
 };
@@ -25,6 +26,7 @@ public:
 
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
+	void Play_Animation(_float fTimeDelta);
 	virtual HRESULT Render(_uint iMeshIndex);
 
 private:
@@ -37,7 +39,7 @@ private:
 	_uint						m_iNumMaterials = {};
 	vector<class CMaterial*>	m_Materials;
 
-
+	vector<class CBone*>		m_Bones;
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

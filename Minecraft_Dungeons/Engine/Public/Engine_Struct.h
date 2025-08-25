@@ -13,6 +13,11 @@ typedef struct tagEngineDesc
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 
+typedef struct tagDecompressedBlockInfo {
+	_byte BlockID;
+	_byte BlockMask;
+}DECOMPRESSED_BLOCKINFO;
+
 typedef struct tagVertexPositionTexcoord {
 	XMFLOAT3	vPosition;
 	XMFLOAT2	vTexcoord;

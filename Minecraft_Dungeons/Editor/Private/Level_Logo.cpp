@@ -32,6 +32,7 @@ void CLevel_Logo::Update(_float fTimeDelta)
 HRESULT CLevel_Logo::Render()
 {
 	SetWindowText(g_hWnd, TEXT("로고레벨입니다"));
+	GUI::ShowDemoWindow();
 	return S_OK;
 }
 

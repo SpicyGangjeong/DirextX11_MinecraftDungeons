@@ -21,13 +21,14 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	MODEL_DESC						m_Desc = {};
+	MODEL_DESC*						m_pDesc = {};
 	_bool							m_bOpenLoadMenu = { false };
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
 
 	class CDummyObject* m_pSelectedObject = { nullptr };
-	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
+	_string m_strPath = "../Bin/Resources/Models/Fiona/Fiona.fbx";
+	_string m_strKey = "Desc_DummyObject";
 
 private:
 	virtual HRESULT Initialize() override;
@@ -41,7 +42,11 @@ private:
 private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix);
 	HRESULT Load_Model(const _char* pModelFilePath);
+	HRESULT Load_Model();
 	HRESULT Save_Model(const _char* pModelFilePath);
+	HRESULT Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix);
+	HRESULT Ready_Materials(const aiScene* pAIScene, const _char* pModelFilePath);
+	HRESULT Ready_Bones(const aiNode* pAINode, _int iParentIndex);
 
 public:
 	static CLevel_ObjectViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

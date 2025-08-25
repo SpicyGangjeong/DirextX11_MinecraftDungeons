@@ -6,6 +6,7 @@
 #include "Material.h"
 #include "Model.h"
 #include "Mesh.h"
+#include "Bone.h"
 #include "DummyObject.h"
 
 
@@ -37,10 +38,14 @@ HRESULT CLevel_ObjectViewer::Initialize()
 void CLevel_ObjectViewer::Update(_float fTimeDelta)
 {
 	if (m_bWelcome) {
-		Render_Welcome();
+		if (FAILED(Render_Welcome())) {
+			assert(false);
+		}
 		return;
 	}
-	Render_ObjectOption();
+	if (FAILED(Render_ObjectOption())) {
+		assert(false);
+	}
 }
 
 HRESULT CLevel_ObjectViewer::Render()
@@ -91,16 +96,42 @@ HRESULT CLevel_ObjectViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 HRESULT CLevel_ObjectViewer::Render_Welcome()
 {
 	GUI::Begin("option");
-	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))) );
+	const _char* szPaths[] = {
+		"../Bin/Resources/Models/Player/player.fbx",
+		"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
+		"../Bin/Resources/Models/Fiona/Fiona.fbx",
+		"../Bin/Resources/Models/Box/Box.fbx",
+		"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
+	};
+	_string strKeys[] = {
+		"Desc_Player",
+		"Desc_AssassinArmor",
+		"Desc_Fiona",
+		"Desc_Box",
+		"Desc_Coral_Blue",
+	};
+	static int item_current = 1;
+	GUI::ListBox("Object_Path", &item_current, szPaths, IM_ARRAYSIZE(szPaths));
+	m_strPath = szPaths[item_current];
+	//if (GUI::Button("Parse All_Object")) {
+	//	m_bWelcome = false;
+	//	if (FAILED(Load_Model())){
+	//		return E_FAIL;
+	//	}
+	//}
 	if (GUI::Button("Load Object Binary")) {
 		m_bWelcome = false;
-		Load_Model(m_szPath);
+		if (FAILED(Load_Model(m_strPath.c_str()))) {
+			return E_FAIL;
+		}
 	}
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
-		Load_Model(m_szPath, MODEL::NONANIM, matPreTransform);
+		if (FAILED(Load_Model(m_strPath.c_str(), MODEL::NONANIM, matPreTransform))) {
+			return E_FAIL;
+		}
 	}
 	GUI::End();
 	return S_OK;
@@ -109,18 +140,21 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 HRESULT CLevel_ObjectViewer::Render_ObjectOption()
 {
 	GUI::Begin("Object_Option");
-	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
 	if (GUI::Button("SaveObjectToBinary")) {
-		Save_Model(m_szPath);
+		if (FAILED(Save_Model(m_strPath.c_str()))) {
+			return E_FAIL;
+		}
 	}
 	GUI::End();
-	return E_NOTIMPL;
+	return S_OK;
 }
 
 HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix)
 {
-	m_Desc .eType = eType;
-	XMStoreFloat4x4(&m_Desc .PreTransformMatrix, PreTransformMatrix);
+	m_pDesc = new MODEL_DESC;
+	m_pGameInstance->Load_Model_Desc(CMyTools::ToWstring(m_strKey).c_str(), m_pDesc);
+	m_pDesc->eType = eType;
+	XMStoreFloat4x4(&m_pDesc->PreTransformMatrix, PreTransformMatrix);
 
 	_uint			iFlag = {};
 	iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
@@ -138,34 +172,20 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	}
 
 #pragma region Mesh
-	_uint iNumMeshes = pAIScene->mNumMeshes;
-
-	vector<CMesh*>* pMeshes = m_Desc .pMeshes = new vector<CMesh*>;
-	pMeshes->reserve(iNumMeshes);
-
-	for (size_t i = 0; i < iNumMeshes; ++i)
-	{
-		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i], PreTransformMatrix);
-		if (nullptr == pMesh) {
-			return E_FAIL;
-		}
-
-		pMeshes->push_back(pMesh);
+	if (FAILED(Ready_Meshes(eType, pAIScene, PreTransformMatrix))) {
+		return E_FAIL;
 	}
-	pMeshes->shrink_to_fit();
 #pragma endregion
 #pragma region Material
-	_uint iNumMaterials = pAIScene->mNumMaterials;
-	vector<CMaterial*>* pMaterials = m_Desc .pMaterials = new vector<CMaterial*>;
-	pMaterials->reserve(iNumMaterials);
-	for (size_t i = 0; i < iNumMaterials; ++i) {
-		CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, pAIScene->mMaterials[i]);
-		if (nullptr == pMaterial) {
-			return E_FAIL;
-		}
-		pMaterials->push_back(pMaterial);
+	if (FAILED(Ready_Materials(pAIScene, pModelFilePath))) {
+		return E_FAIL;
 	}
-	pMaterials->shrink_to_fit();
+#pragma endregion
+#pragma region Bone
+	m_pDesc->pBones = new vector<CBone*>;
+	if (FAILED(Ready_Bones(pAIScene->mRootNode, -1))) {
+		return E_FAIL;
+	}
 #pragma endregion
 #pragma region DUMMY_OBJECT
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
@@ -174,7 +194,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	/* Com_Shader */
 	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pSelectedObject->m_pModelCom,
-		&m_Desc))) {
+		m_pDesc))) {
 		return E_FAIL;
 	}
 #pragma endregion
@@ -183,10 +203,13 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 
 HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 {
-	if (FAILED(m_pGameInstance->Load_Model_Desc(m_szPath, TEXT("Desc_DummyObject"), MODEL::NONANIM))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc(m_strPath.c_str(), TEXT("Desc_DummyObject"), MODEL::NONANIM))) {
 		return E_FAIL;
 	}
-	m_Desc = *m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));
+	m_pDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));
+	if (nullptr == m_pDesc) {
+		return E_FAIL;
+	}
 #pragma region DUMMY_OBJECT
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 		return E_FAIL;
@@ -194,11 +217,17 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 	/* Com_Shader */
 	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pSelectedObject->m_pModelCom,
-		&m_Desc))) {
+		m_pDesc))) {
 		return E_FAIL;
 	}
 #pragma endregion
 	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Load_Model()
+{
+
+	return E_NOTIMPL;
 }
 
 HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
@@ -231,19 +260,26 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	DWORD	dwByte(0);
 
-	_uint iNumMesh = (_uint)m_Desc.pMeshes->size();
-	_uint iNumMaterial = (_uint)m_Desc.pMaterials->size();
+	_uint iNumMesh = (_uint)m_pDesc->pMeshes->size();
+	_uint iNumMaterial = (_uint)m_pDesc->pMaterials->size();
+	_uint iNumBone = (_uint)m_pDesc->pBones->size();
 	WriteFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_Desc.eType, sizeof(MODEL), &dwByte, nullptr);
-	WriteFile(hFile, &m_Desc.PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
+	WriteFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_pDesc->eType, sizeof(MODEL), &dwByte, nullptr);
+	WriteFile(hFile, &m_pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
 	for (_uint i = 0; i < iNumMesh; ++i) { // 메시 저장구문
-		if (FAILED((*m_Desc.pMeshes)[i]->SaveAsBinary(hFile, dwByte))) {
+		if (FAILED((*m_pDesc->pMeshes)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
 	for (_uint i = 0; i < iNumMaterial; ++i) { // 머테리얼 저장구문
-		if (FAILED((*m_Desc.pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
+		if (FAILED((*m_pDesc->pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+	for (_uint i = 0; i < iNumBone; ++i) { // 머테리얼 저장구문
+		if (FAILED((*m_pDesc->pBones)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
@@ -251,6 +287,61 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	CloseHandle(hFile);
 
 	MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
+
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix)
+{
+	_uint iNumMeshes = pAIScene->mNumMeshes;
+
+	vector<CMesh*>* pMeshes = m_pDesc->pMeshes = new vector<CMesh*>;
+	pMeshes->reserve(iNumMeshes);
+
+	for (size_t i = 0; i < iNumMeshes; ++i)
+	{
+		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, eType, pAIScene->mMeshes[i], PreTransformMatrix);
+		if (nullptr == pMesh) {
+			return E_FAIL;
+		}
+
+		pMeshes->push_back(pMesh);
+	}
+	pMeshes->shrink_to_fit();
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Ready_Materials(const aiScene* pAIScene, const _char* pModelFilePath)
+{
+	_uint iNumMaterials = pAIScene->mNumMaterials;
+	vector<CMaterial*>* pMaterials = m_pDesc->pMaterials = new vector<CMaterial*>;
+	pMaterials->reserve(iNumMaterials);
+	for (size_t i = 0; i < iNumMaterials; ++i) {
+		CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, pAIScene->mMaterials[i]);
+		if (nullptr == pMaterial) {
+			return E_FAIL;
+		}
+		pMaterials->push_back(pMaterial);
+	}
+	pMaterials->shrink_to_fit();
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Ready_Bones(const aiNode* pAINode, _int iParentIndex)
+{
+	CBone* pBone = CBone::Create(pAINode, iParentIndex);
+	if (nullptr == pBone) {
+		return E_FAIL;
+	}
+
+	m_pDesc->pBones->push_back(pBone);
+
+	_int	iParent = (_int)(m_pDesc->pBones->size() - 1);
+
+	for (size_t i = 0; i < pAINode->mNumChildren; i++)
+	{
+		Ready_Bones(pAINode->mChildren[i], iParent);
+	}
 
 	return S_OK;
 }
@@ -272,28 +363,5 @@ void CLevel_ObjectViewer::Free()
 {
 	__super::Free();
 
-	{ // Release Models
-		{ // Meshes
-			vector<CMesh*>* pMeshes = m_Desc.pMeshes;
-			vector<CMesh*>::iterator vecIter = pMeshes->begin();
-			for (; vecIter != pMeshes->end();) {
-				SAFE_RELEASE((*vecIter));
-				vecIter = pMeshes->erase(vecIter);
-			}
-			pMeshes->clear();
-			Safe_Delete(pMeshes);
-		}
-		{ // Materials
-			vector<CMaterial*>* pMaterials = m_Desc.pMaterials;
-			vector<CMaterial*>::iterator vecIter = pMaterials->begin();
-			for (; vecIter != pMaterials->end();) {
-				SAFE_RELEASE((*vecIter));
-				vecIter = pMaterials->erase(vecIter);
-			}
-			pMaterials->clear();
-			Safe_Delete(pMaterials);
-		}
-		m_Desc.pMeshes = {};
-		m_Desc.pMaterials = {};
-	}
+
 }

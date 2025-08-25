@@ -137,7 +137,7 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 				sprintf_s(szResult, "%d\n", index);
 				OutputDebugStringA(szResult);
 
-				vInfo[index].cBlockID = vTempContainer[index];
+				vInfo[index].BlockID = vTempContainer[index];
 
 				if (0 < vTempContainer[index]) {
 					CDummyCube* pObject = nullptr;
@@ -160,8 +160,8 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 		unsigned char high = (byte >> 4) & 0x0F;
 		unsigned char low = byte & 0x0F;
 
-		vInfo[iNextIndex++].cBlockMask = high;
-		vInfo[iNextIndex++].cBlockMask = low;
+		vInfo[iNextIndex++].BlockMask = high;
+		vInfo[iNextIndex++].BlockMask = low;
 	}
 
 	return S_OK;

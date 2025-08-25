@@ -4,6 +4,7 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "Material.h"
+#include "Bone.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -194,6 +195,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     DWORD	dwByte(0);
     _uint iNumMesh = {};
     _uint iNumMaterial = {};
+    _uint iNumBone = {};
     if (!ReadFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr))
     {
         return E_FAIL;
@@ -202,8 +204,13 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     {
         return E_FAIL;
     }
+    if (!ReadFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
     pDesc->pMeshes = new vector<CMesh*>; pDesc->pMeshes->reserve(iNumMesh);
     pDesc->pMaterials = new vector<CMaterial*>; pDesc->pMaterials->reserve(iNumMaterial);
+    pDesc->pBones = new vector<CBone*>; pDesc->pBones->reserve(iNumMaterial);
     if (!ReadFile(hFile, &pDesc->eType, sizeof(MODEL), &dwByte, nullptr)) {
         return E_FAIL;
     }
@@ -224,6 +231,13 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
         }
         pDesc->pMaterials->push_back(pMaterial);
     }
+    for (_uint i = 0; i < iNumBone; ++i) {
+        CBone* pBone = CBone::Create(hFile, dwByte);
+        if (dwByte == 0 || pBone == nullptr) {
+            assert(false);
+        }
+        pDesc->pBones->push_back(pBone);
+    }
 
     CloseHandle(hFile);
 
@@ -238,6 +252,16 @@ MODEL_DESC* CAsset_Manager::Find_Model_Desc(const _wstring& wstrModelKey)
         return nullptr;
     }
     return (*iter).second;
+}
+
+HRESULT CAsset_Manager::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
+{
+    MODEL_DESC* pSearchDesc = Find_Model_Desc(wstrModelKey);
+    if (pSearchDesc != nullptr) {
+        return E_FAIL;
+    }
+    m_mapModelDescription.emplace(wstrModelKey, pDesc);
+    return S_OK;
 }
 
 HRESULT CAsset_Manager::Initialize()
@@ -315,8 +339,19 @@ void CAsset_Manager::Free()
                 pMaterials->clear();
                 Safe_Delete(pMaterials);
             }
+            { // Bone
+                vector<CBone*>* pBones = (*outIter).second->pBones;
+                vector<CBone*>::iterator vecIter= pBones->begin();
+                for (; vecIter != pBones->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pBones->erase(vecIter);
+                }
+                pBones->clear();
+                Safe_Delete(pBones);
+            }
             (*outIter).second->pMeshes = {};
             (*outIter).second->pMaterials = {};
+            (*outIter).second->pBones = {};
             Safe_Delete((*outIter).second);
             outIter = m_mapModelDescription.erase(outIter);
         }

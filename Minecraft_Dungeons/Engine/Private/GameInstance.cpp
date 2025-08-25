@@ -288,6 +288,10 @@ MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
 	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
+HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, struct MODEL_DESC* pDesc)
+{
+	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
+}
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	return m_pKey_Manager->Key_Pressing(_iKey);

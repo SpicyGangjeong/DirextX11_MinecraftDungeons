@@ -23,6 +23,11 @@ public: // SOUNDS
 public: // MODEL_DESC
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey, MODEL eType);
 	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+	
+#ifdef ASSIMP_IMPORT
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, struct MODEL_DESC* pDesc);
+#endif // ASSIMP_IMPORT
+
 
 
 private:

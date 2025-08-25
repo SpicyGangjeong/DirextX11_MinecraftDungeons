@@ -148,6 +148,9 @@
     <Filter Include="02.Element\01.Level\Chunk">
       <UniqueIdentifier>{ba531358-7f99-4f6e-9eec-b0980c1eb10b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Bone">
+      <UniqueIdentifier>{5d4fcf70-c79c-4571-a2f9-e2fe2e930c02}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -645,6 +648,9 @@
     <ClInclude Include="..\Public\Chunk.h">
       <Filter>02.Element\01.Level\Chunk</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Bone.h">
+      <Filter>02.Element\03.Component\05.Model\Bone</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -772,6 +778,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk.cpp">
       <Filter>02.Element\01.Level\Chunk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Bone.cpp">
+      <Filter>02.Element\03.Component\05.Model\Bone</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

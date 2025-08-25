@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Model.h"
-
+#include "Bone.h"
 #include "Mesh.h"
 #include "Material.h"
 
@@ -24,16 +24,25 @@ HRESULT CModel::Initialize(void* pArg)
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;
+	
 	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
 	m_iNumMeshes = (_uint)m_Meshes.size();
 	for (auto& pMesh : m_Meshes) {
 		SAFE_ADDREF(pMesh);
 	}
+	
 	m_Materials = *(static_cast<vector<CMaterial*>*>(pDesc->pMaterials));
 	m_iNumMaterials = (_uint)m_Materials.size();
 	for (auto& pMaterials : m_Materials) {
 		SAFE_ADDREF(pMaterials);
 	}
+
+	_uint iNumBones = (_uint)(pDesc->pBones->size());
+	m_Bones.reserve(iNumBones);
+	for (_uint i = 0; i < iNumBones; ++i) {
+		m_Bones.push_back(new CBone(*(*pDesc->pBones)[i]));
+	}
+
 	return S_OK;
 }
 
@@ -49,6 +58,14 @@ HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* p
 		return E_FAIL;
 	}
 	return m_Materials[iMaterialIndex]->Bind_SRV(pShader, pConstantName, iType, iTextureIndex);
+}
+
+void CModel::Play_Animation(_float fTimeDelta)
+{
+	for (auto& pBone : m_Bones)
+	{
+		pBone->Update_CombinedTransformationMatrix();
+	}
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)
@@ -98,6 +115,10 @@ void CModel::Free()
 		SAFE_RELEASE(pMaterial);
 	}
 	m_Materials.clear();
+	for (auto& pBone : m_Bones) {
+		SAFE_RELEASE(pBone);
+	}
+	m_Bones.clear();
 
 }
 

@@ -12,12 +12,11 @@ CMesh::CMesh(const CMesh& rhs)
 
 }
 
-HRESULT CMesh::Initialize_Prototype(const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
+HRESULT CMesh::Initialize_Prototype(MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	m_iMaterialIndex = pAIMesh->mMaterialIndex;
 	m_iNumVertexBuffers = 1;
 	m_iNumVertices = pAIMesh->mNumVertices;
-	m_iVertexStride = sizeof(VTXMESH);
 
 	m_iNumIndices = pAIMesh->mNumFaces * 3;
 	m_iIndexStride = 4;
@@ -26,38 +25,10 @@ HRESULT CMesh::Initialize_Prototype(const aiMesh* pAIMesh, _fmatrix& PreTransfor
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 #pragma region VERTEX_BUFFER
-	D3D11_BUFFER_DESC		VBDesc{};
-	VBDesc.ByteWidth = m_iVertexStride * m_iNumVertices;
-	VBDesc.Usage = D3D11_USAGE_DEFAULT;
-	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	VBDesc.StructureByteStride = m_iVertexStride;
-	VBDesc.CPUAccessFlags = 0;
-	VBDesc.MiscFlags = 0;
 
-	VTXMESH* pVertices = new VTXMESH[m_iNumVertices];
-	ZeroMemory(pVertices, sizeof(VTXMESH) * m_iNumVertices);
-
-	m_pVertexPositions = new _float3[m_iNumVertices];
-	ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
-
-	for (_uint i = 0; i < m_iNumVertices; ++i)
-	{
-		memcpy(&pVertices[i].vPosition, &pAIMesh->mVertices[i], sizeof(_float3));
-		XMStoreFloat3(&pVertices[i].vPosition, XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vPosition), PreTransformMatrix));
-		memcpy(&pVertices[i].vNormal, &pAIMesh->mNormals[i], sizeof(_float3));
-		XMStoreFloat3(&pVertices[i].vNormal, XMVector3Normalize(XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vNormal), PreTransformMatrix)));
-		memcpy(&pVertices[i].vTangent, &pAIMesh->mTangents[i], sizeof(_float3));
-		XMStoreFloat3(&pVertices[i].vTangent, XMVector3Normalize(XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vTangent), PreTransformMatrix)));
-		memcpy(&pVertices[i].vTexcoord, &pAIMesh->mTextureCoords[0][i], sizeof(_float2));
-	}
-
-	D3D11_SUBRESOURCE_DATA	InitialVBData{};
-	InitialVBData.pSysMem = pVertices;
-
-	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB)))
-		return E_FAIL;
-
-	Safe_Delete_Array(pVertices);
+	HRESULT hr = (eType == MODEL::NONANIM) ?
+		Ready_VertexBuffer_For_NonAnim(pAIMesh, PreTransformMatrix) :
+		Ready_VertexBuffer_For_Anim(pAIMesh);
 
 #pragma endregion
 
@@ -102,56 +73,41 @@ HRESULT CMesh::Initialize_Prototype(const aiMesh* pAIMesh, _fmatrix& PreTransfor
 
 HRESULT CMesh::Initialize_Prototype(HANDLE hFile, DWORD& dwByte)
 {
-	// 멤버변수
-	if (!ReadFile(hFile, &m_iMaterialIndex, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iNumVertexBuffers, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iNumVertices, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iVertexStride, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iNumIndices, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iIndexStride, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr)) {
-		return E_FAIL;
+	{ // 멤버변수
+		if (!ReadFile(hFile, &m_iMaterialIndex, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iNumVertexBuffers, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iNumVertices, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iVertexStride, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iNumIndices, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iIndexStride, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_iNumBones, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
 	}
 	{ // Vertex Buffer
-		D3D11_BUFFER_DESC VBDesc{};
-		if (!ReadFile(hFile, &VBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr)) {
-			return E_FAIL;
-		}
-		VTXMESH* pVertices = new VTXMESH[m_iNumVertices]{};
-		ZeroMemory(pVertices, sizeof(VTXMESH) * m_iNumVertices);
-		
-		m_pVertexPositions = new _float3[m_iNumVertices];
-		ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
-		if (!ReadFile(hFile, pVertices, VBDesc.ByteWidth, &dwByte, nullptr)) {
-			return E_FAIL;
-		}
-		for (_uint i = 0; i < m_iNumVertices; ++i) {
-			m_pVertexPositions[i] = pVertices[i].vPosition;
-		}
-		D3D11_SUBRESOURCE_DATA	InitialVBData{};
-		InitialVBData.pSysMem = pVertices;
-
-		if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB)))
-			return E_FAIL;
-
-		Safe_Delete_Array(pVertices);
+		HRESULT hr = (m_iVertexStride == sizeof(VTXMESH)) ?
+			Ready_VertexBuffer_For_NonAnim(hFile, dwByte) :
+			Ready_VertexBuffer_For_Anim(hFile, dwByte);
 	}
-	{ // Vertex Buffer
+	{ // Index Buffer
 		D3D11_BUFFER_DESC IBDesc{};
 		if (!ReadFile(hFile, &IBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr)) {
 			return E_FAIL;
@@ -167,11 +123,70 @@ HRESULT CMesh::Initialize_Prototype(HANDLE hFile, DWORD& dwByte)
 		D3D11_SUBRESOURCE_DATA	InitialIBData{};
 		InitialIBData.pSysMem = pIndices;
 
-		if (FAILED(m_pDevice->CreateBuffer(&IBDesc, &InitialIBData, &m_pIB)))
+		if (FAILED(m_pDevice->CreateBuffer(&IBDesc, &InitialIBData, &m_pIB))) {
 			return E_FAIL;
+		}
 
 		Safe_Delete_Array(pIndices);
 	}
+	return S_OK;
+}
+
+HRESULT CMesh::Ready_VertexBuffer_For_NonAnim(HANDLE hFile, DWORD& dwByte)
+{
+	D3D11_BUFFER_DESC VBDesc{};
+	if (!ReadFile(hFile, &VBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	VTXMESH* pVertices = new VTXMESH[m_iNumVertices]{};
+	ZeroMemory(pVertices, sizeof(VTXMESH) * m_iNumVertices);
+
+	m_pVertexPositions = new _float3[m_iNumVertices];
+	ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
+	if (!ReadFile(hFile, pVertices, VBDesc.ByteWidth, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	for (_uint i = 0; i < m_iNumVertices; ++i) {
+		m_pVertexPositions[i] = pVertices[i].vPosition;
+	}
+	D3D11_SUBRESOURCE_DATA	InitialVBData{};
+	InitialVBData.pSysMem = pVertices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB))) {
+		return E_FAIL;
+	}
+
+	Safe_Delete_Array(pVertices);
+
+	return S_OK;
+}
+
+HRESULT CMesh::Ready_VertexBuffer_For_Anim(HANDLE hFile, DWORD& dwByte)
+{
+	D3D11_BUFFER_DESC VBDesc{};
+	if (!ReadFile(hFile, &VBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	VTXANIMMESH* pVertices = new VTXANIMMESH[m_iNumVertices]{};
+	ZeroMemory(pVertices, sizeof(VTXANIMMESH) * m_iNumVertices);
+
+	m_pVertexPositions = new _float3[m_iNumVertices];
+	ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
+	if (!ReadFile(hFile, pVertices, VBDesc.ByteWidth, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	for (_uint i = 0; i < m_iNumVertices; ++i) {
+		m_pVertexPositions[i] = pVertices[i].vPosition;
+	}
+	D3D11_SUBRESOURCE_DATA	InitialVBData{};
+	InitialVBData.pSysMem = pVertices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB))) {
+		return E_FAIL;
+	}
+
+	Safe_Delete_Array(pVertices);
+
 	return S_OK;
 }
 
@@ -180,11 +195,11 @@ HRESULT CMesh::Initialize(void* pArg)
 	return S_OK;
 }
 
-CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
+CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	CMesh* pInstance = new CMesh(pDevice, pContext);
 
-	if (FAILED(pInstance->Initialize_Prototype(pAIMesh, PreTransformMatrix)))
+	if (FAILED(pInstance->Initialize_Prototype(eType, pAIMesh, PreTransformMatrix)))
 	{
 		MSG_BOX("Failed to Created : CMesh");
 		SAFE_RELEASE(pInstance);
@@ -195,15 +210,17 @@ CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const
 
 HRESULT CMesh::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	// 멤버변수
-	WriteFile(hFile, &m_iMaterialIndex, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_iNumVertexBuffers, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_iNumVertices, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_iVertexStride, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_iNumIndices, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_iIndexStride, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr);
-	WriteFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr);
+	{ // 멤버변수
+		WriteFile(hFile, &m_iMaterialIndex, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iNumVertexBuffers, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iNumVertices, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iVertexStride, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iNumIndices, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iIndexStride, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_iNumBones, sizeof(_uint), &dwByte, nullptr);
+		WriteFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr);
+		WriteFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr);
+	}
 	{ // Vertex Buffer
 		D3D11_BUFFER_DESC VBDesc{};
 		m_pVB->GetDesc(&VBDesc); // 버퍼 디스크립션 저장
@@ -229,7 +246,7 @@ HRESULT CMesh::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 		m_pContext->Unmap(pStaging, 0);
 		pStaging->Release();
 	}
-	{ // Vertex Buffer
+	{ // Index Buffer
 		D3D11_BUFFER_DESC IBDesc{};
 		m_pIB->GetDesc(&IBDesc);
 		WriteFile(hFile, &IBDesc, sizeof(D3D11_BUFFER_DESC), &dwByte, nullptr);
@@ -254,6 +271,108 @@ HRESULT CMesh::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 		m_pContext->Unmap(pStaging, 0);
 		pStaging->Release();
 	}
+	return S_OK;
+}
+
+HRESULT CMesh::Ready_VertexBuffer_For_NonAnim(const aiMesh* pAIMesh, _fmatrix PreTransformMatrix)
+{
+	m_iVertexStride = sizeof(VTXMESH);
+	D3D11_BUFFER_DESC		VBDesc{};
+	VBDesc.ByteWidth = m_iVertexStride * m_iNumVertices;
+	VBDesc.Usage = D3D11_USAGE_DEFAULT;
+	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	VBDesc.StructureByteStride = m_iVertexStride;
+	VBDesc.CPUAccessFlags = 0;
+	VBDesc.MiscFlags = 0;
+
+	VTXMESH* pVertices = new VTXMESH[m_iNumVertices];
+	ZeroMemory(pVertices, sizeof(VTXMESH) * m_iNumVertices);
+
+	m_pVertexPositions = new _float3[m_iNumVertices];
+	ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
+
+	for (_uint i = 0; i < m_iNumVertices; ++i)
+	{
+		memcpy(&pVertices[i].vPosition, &pAIMesh->mVertices[i], sizeof(_float3));
+		XMStoreFloat3(&pVertices[i].vPosition, XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vPosition), PreTransformMatrix));
+		memcpy(&pVertices[i].vNormal, &pAIMesh->mNormals[i], sizeof(_float3));
+		XMStoreFloat3(&pVertices[i].vNormal, XMVector3Normalize(XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vNormal), PreTransformMatrix)));
+		memcpy(&pVertices[i].vTangent, &pAIMesh->mTangents[i], sizeof(_float3));
+		XMStoreFloat3(&pVertices[i].vTangent, XMVector3Normalize(XMVector3TransformCoord(XMLoadFloat3(&pVertices[i].vTangent), PreTransformMatrix)));
+		memcpy(&pVertices[i].vTexcoord, &pAIMesh->mTextureCoords[0][i], sizeof(_float2));
+	}
+
+	D3D11_SUBRESOURCE_DATA	InitialVBData{};
+	InitialVBData.pSysMem = pVertices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB)))
+		return E_FAIL;
+
+	Safe_Delete_Array(pVertices);
+
+	return S_OK;
+}
+
+HRESULT CMesh::Ready_VertexBuffer_For_Anim(const aiMesh* pAIMesh)
+{
+	m_iVertexStride = sizeof(VTXANIMMESH);
+	D3D11_BUFFER_DESC		VBDesc{};
+	VBDesc.ByteWidth = m_iVertexStride * m_iNumVertices;
+	VBDesc.Usage = D3D11_USAGE_DEFAULT;
+	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	VBDesc.StructureByteStride = m_iVertexStride;
+	VBDesc.CPUAccessFlags = 0;
+	VBDesc.MiscFlags = 0;
+
+	VTXANIMMESH* pVertices = new VTXANIMMESH[m_iNumVertices];
+	ZeroMemory(pVertices, sizeof(VTXANIMMESH) * m_iNumVertices);
+
+	m_pVertexPositions = new _float3[m_iNumVertices];
+	ZeroMemory(m_pVertexPositions, sizeof(_float3) * m_iNumVertices);
+
+	for (_uint i = 0; i < m_iNumVertices; ++i)
+	{
+		memcpy(&pVertices[i].vPosition, &pAIMesh->mVertices[i], sizeof(_float3));
+		memcpy(&pVertices[i].vNormal, &pAIMesh->mNormals[i], sizeof(_float3));
+		memcpy(&pVertices[i].vTangent, &pAIMesh->mTangents[i], sizeof(_float3));
+		memcpy(&pVertices[i].vTexcoord, &pAIMesh->mTextureCoords[0][i], sizeof(_float2));
+	}
+
+	m_iNumBones = pAIMesh->mNumBones;
+
+	for (_uint i = 0; i < m_iNumBones; ++i) {
+		aiBone* pAIBone = pAIMesh->mBones[i];
+		_uint iNumWeight = pAIBone->mNumWeights;
+
+		for (_uint j = 0; j < iNumWeight; ++j) {
+			aiVertexWeight AIWeight = pAIBone->mWeights[j];
+			if (0.f == pVertices[AIWeight.mVertexId].vBlendWeight.x) {
+				pVertices[AIWeight.mVertexId].vBlendIndex.x = i;
+				pVertices[AIWeight.mVertexId].vBlendWeight.x = AIWeight.mWeight;
+			} 
+			else if (0.f == pVertices[AIWeight.mVertexId].vBlendWeight.y) {
+				pVertices[AIWeight.mVertexId].vBlendIndex.y = i;
+				pVertices[AIWeight.mVertexId].vBlendWeight.y = AIWeight.mWeight;
+			} 
+			else if (0.f == pVertices[AIWeight.mVertexId].vBlendWeight.z) {
+				pVertices[AIWeight.mVertexId].vBlendIndex.z = i;
+				pVertices[AIWeight.mVertexId].vBlendWeight.z = AIWeight.mWeight;
+			} 
+			else {
+				pVertices[AIWeight.mVertexId].vBlendIndex.w = i;
+				pVertices[AIWeight.mVertexId].vBlendWeight.w = AIWeight.mWeight;
+			} 
+		}
+	}
+
+	D3D11_SUBRESOURCE_DATA	InitialVBData{};
+	InitialVBData.pSysMem = pVertices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_pVB)))
+		return E_FAIL;
+
+	Safe_Delete_Array(pVertices);
+
 	return S_OK;
 }
 
