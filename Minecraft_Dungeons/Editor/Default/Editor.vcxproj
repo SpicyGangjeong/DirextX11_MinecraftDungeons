@@ -161,6 +161,7 @@
     <ClInclude Include="..\Public\Level_ObjectViewer.h" />
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
+    <ClInclude Include="..\Public\nLohmann\json.hpp" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\ZLib\zconf.h" />
     <ClInclude Include="..\Public\ZLib\zlib.h" />

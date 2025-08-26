@@ -67,6 +67,9 @@
     <Filter Include="99.Define\ZLib">
       <UniqueIdentifier>{ac72b926-57f5-4a8a-bdd1-8658ba2bff27}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\json">
+      <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -140,6 +143,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\ZLib\zconf.h">
       <Filter>99.Define\ZLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\nLohmann\json.hpp">
+      <Filter>99.Define\json</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
