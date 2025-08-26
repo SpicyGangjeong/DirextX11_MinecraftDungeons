@@ -25,7 +25,6 @@ public:
 	virtual HRESULT Render() override;
 
 	CModel* m_pModelCom = { nullptr };
-private:
 	CShader* m_pShaderCom = { nullptr };
 
 private:

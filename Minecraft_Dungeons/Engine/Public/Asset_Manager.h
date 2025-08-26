@@ -22,10 +22,10 @@ public: // SOUNDS
 
 public: // MODEL_DESC
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
-	struct MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 	
 #ifdef ASSIMP_IMPORT
-	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, struct MODEL_DESC* pDesc);
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
 #endif // ASSIMP_IMPORT
 
 
@@ -34,7 +34,7 @@ private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, struct MODEL_DESC*>									m_mapModelDescription= {};
+	unordered_map<_wstring, MODEL_DESC*>									m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 
 

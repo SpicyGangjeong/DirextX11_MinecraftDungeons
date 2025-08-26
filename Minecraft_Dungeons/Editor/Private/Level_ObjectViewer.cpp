@@ -137,7 +137,8 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		//matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		//matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
 		if (FAILED(Load_Model(m_strPath.c_str(), eModelTypes[item_current], matPreTransform))) {
 			return E_FAIL;
 		}
@@ -180,6 +181,12 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		return E_FAIL;
 	}
 
+#pragma region Bone
+	m_pDesc->pBones = new vector<CBone*>;
+	if (FAILED(Ready_Bones(pAIScene->mRootNode, -1))) {
+		return E_FAIL;
+	}
+#pragma endregion
 #pragma region Mesh
 	if (FAILED(Ready_Meshes(eType, pAIScene, PreTransformMatrix))) {
 		return E_FAIL;
@@ -190,17 +197,17 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		return E_FAIL;
 	}
 #pragma endregion
-#pragma region Bone
-	m_pDesc->pBones = new vector<CBone*>;
-	if (FAILED(Ready_Bones(pAIScene->mRootNode, -1))) {
-		return E_FAIL;
-	}
-#pragma endregion
 #pragma region DUMMY_OBJECT
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 		return E_FAIL;
 	}
 	/* Com_Shader */
+	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pSelectedObject->m_pShaderCom,
+		m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+		return E_FAIL;
+	}
+	/* Com_Model */
 	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pSelectedObject->m_pModelCom,
 		m_pDesc))) {
@@ -224,6 +231,12 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 	/* Com_Shader */
+	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pSelectedObject->m_pShaderCom,
+		m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+		return E_FAIL;
+	}
+	/* Com_Model */
 	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pSelectedObject->m_pModelCom,
 		m_pDesc))) {
@@ -269,14 +282,19 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	DWORD	dwByte(0);
 
+	_uint iNumBone = (_uint)m_pDesc->pBones->size();
 	_uint iNumMesh = (_uint)m_pDesc->pMeshes->size();
 	_uint iNumMaterial = (_uint)m_pDesc->pMaterials->size();
-	_uint iNumBone = (_uint)m_pDesc->pBones->size();
+	WriteFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->eType, sizeof(MODEL), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
+	for (_uint i = 0; i < iNumBone; ++i) { // 본 저장구문
+		if (FAILED((*m_pDesc->pBones)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
 	for (_uint i = 0; i < iNumMesh; ++i) { // 메시 저장구문
 		if (FAILED((*m_pDesc->pMeshes)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
@@ -284,11 +302,6 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	}
 	for (_uint i = 0; i < iNumMaterial; ++i) { // 머테리얼 저장구문
 		if (FAILED((*m_pDesc->pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
-			return E_FAIL;
-		}
-	}
-	for (_uint i = 0; i < iNumBone; ++i) { // 머테리얼 저장구문
-		if (FAILED((*m_pDesc->pBones)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
@@ -309,7 +322,7 @@ HRESULT CLevel_ObjectViewer::Ready_Meshes(MODEL eType, const aiScene* pAIScene, 
 
 	for (size_t i = 0; i < iNumMeshes; ++i)
 	{
-		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, eType, pAIScene->mMeshes[i], PreTransformMatrix);
+		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, eType, *(m_pDesc->pBones), pAIScene->mMeshes[i], PreTransformMatrix);
 		if (nullptr == pMesh) {
 			return E_FAIL;
 		}

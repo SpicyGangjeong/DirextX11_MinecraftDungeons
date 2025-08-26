@@ -1,5 +1,8 @@
 ﻿#include "pch.h"
 #include "Mesh.h"
+#include "Model.h"
+#include "Bone.h"
+#include "Shader.h"
 
 CMesh::CMesh(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CVIBuffer{ pDevice, pContext }
@@ -12,8 +15,28 @@ CMesh::CMesh(const CMesh& rhs)
 
 }
 
-HRESULT CMesh::Initialize_Prototype(MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
+HRESULT CMesh::Bind_BoneMatrices(const vector<class CBone*>& Bones, CShader* pShader, const _char* pConstantName)
 {
+	if (m_iNumBones >= 512) {
+		return E_FAIL;
+	}
+
+	for (size_t i = 0; i < m_iNumBones; ++i) {
+		XMStoreFloat4x4(&m_pBoneMatrices[i], 
+			XMLoadFloat4x4(&m_offsetMatrices[i]) * Bones[m_BoneIndices[i]]->Get_CombinedTransformationMatrix());
+	}
+	if (0 == m_iNumBones) {
+		assert(false);
+		return S_OK;
+	}
+
+	return pShader->Bind_Matrices(pConstantName, m_pBoneMatrices, m_iNumBones);
+}
+
+HRESULT CMesh::Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
+{
+	strcpy_s(m_szName, pAIMesh->mName.data);
+
 	m_iMaterialIndex = pAIMesh->mMaterialIndex;
 	m_iNumVertexBuffers = 1;
 	m_iNumVertices = pAIMesh->mNumVertices;
@@ -28,7 +51,7 @@ HRESULT CMesh::Initialize_Prototype(MODEL eType, const aiMesh* pAIMesh, _fmatrix
 
 	HRESULT hr = (eType == MODEL::NONANIM) ?
 		Ready_VertexBuffer_For_NonAnim(pAIMesh, PreTransformMatrix) :
-		Ready_VertexBuffer_For_Anim(pAIMesh);
+		Ready_VertexBuffer_For_Anim(Bones, pAIMesh);
 
 #pragma endregion
 
@@ -101,6 +124,25 @@ HRESULT CMesh::Initialize_Prototype(HANDLE hFile, DWORD& dwByte)
 		if (!ReadFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr)) {
 			return E_FAIL;
 		}
+		DWORD iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_BoneIndices.resize(iSize / sizeof(_int));
+		if (!ReadFile(hFile, m_BoneIndices.data(), iSize, &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_offsetMatrices.resize(iSize / sizeof(_float4x4));
+		if (!ReadFile(hFile, m_offsetMatrices.data(), iSize, &dwByte, nullptr)) {
+			DWORD err = GetLastError();
+			return E_FAIL;
+		}
+
+		m_pBoneMatrices = new _float4x4[0 == m_iNumBones ? 1 : m_iNumBones];
+		ZeroMemory(m_pBoneMatrices, sizeof(_float4x4) * m_iNumBones);
 	}
 	{ // Vertex Buffer
 		HRESULT hr = (m_iVertexStride == sizeof(VTXMESH)) ?
@@ -195,11 +237,11 @@ HRESULT CMesh::Initialize(void* pArg)
 	return S_OK;
 }
 
-CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
+CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	CMesh* pInstance = new CMesh(pDevice, pContext);
 
-	if (FAILED(pInstance->Initialize_Prototype(eType, pAIMesh, PreTransformMatrix)))
+	if (FAILED(pInstance->Initialize_Prototype(eType, Bones, pAIMesh, PreTransformMatrix)))
 	{
 		MSG_BOX("Failed to Created : CMesh");
 		SAFE_RELEASE(pInstance);
@@ -220,6 +262,14 @@ HRESULT CMesh::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 		WriteFile(hFile, &m_iNumBones, sizeof(_uint), &dwByte, nullptr);
 		WriteFile(hFile, &m_eIndexFormat, sizeof(DXGI_FORMAT), &dwByte, nullptr);
 		WriteFile(hFile, &m_ePrimitive, sizeof(D3D_PRIMITIVE_TOPOLOGY), &dwByte, nullptr);
+
+		DWORD iSize = (DWORD)(sizeof(_int) * m_BoneIndices.size());
+		WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
+		WriteFile(hFile, m_BoneIndices.data(), iSize, &dwByte, nullptr);
+
+		iSize = (DWORD)(sizeof(_float4x4) * m_offsetMatrices.size());
+		WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
+		WriteFile(hFile, m_offsetMatrices.data(), iSize, &dwByte, nullptr);
 	}
 	{ // Vertex Buffer
 		D3D11_BUFFER_DESC VBDesc{};
@@ -313,7 +363,7 @@ HRESULT CMesh::Ready_VertexBuffer_For_NonAnim(const aiMesh* pAIMesh, _fmatrix Pr
 	return S_OK;
 }
 
-HRESULT CMesh::Ready_VertexBuffer_For_Anim(const aiMesh* pAIMesh)
+HRESULT CMesh::Ready_VertexBuffer_For_Anim(vector<class CBone*>& Bones, const aiMesh* pAIMesh)
 {
 	m_iVertexStride = sizeof(VTXANIMMESH);
 	D3D11_BUFFER_DESC		VBDesc{};
@@ -340,9 +390,29 @@ HRESULT CMesh::Ready_VertexBuffer_For_Anim(const aiMesh* pAIMesh)
 
 	m_iNumBones = pAIMesh->mNumBones;
 
+	m_offsetMatrices.reserve(m_iNumBones);
+
+	m_pBoneMatrices = new _float4x4[0 == m_iNumBones ? 1 : m_iNumBones];
+	ZeroMemory(m_pBoneMatrices, sizeof(_float4x4) * m_iNumBones);
+
+	_float4x4 OffSetMatrix;
+	XMStoreFloat4x4(&OffSetMatrix, XMMatrixIdentity());
+
 	for (_uint i = 0; i < m_iNumBones; ++i) {
 		aiBone* pAIBone = pAIMesh->mBones[i];
 		_uint iNumWeight = pAIBone->mNumWeights;
+
+		memcpy(&OffSetMatrix, &pAIBone->mOffsetMatrix, sizeof(_float4x4));
+		XMStoreFloat4x4(&OffSetMatrix, XMMatrixTranspose(XMLoadFloat4x4(&OffSetMatrix)));
+
+		_int	iBoneIndex = CModel::Get_BoneIndex(Bones, pAIBone->mName.data);
+
+		if (-1 == iBoneIndex) {
+			return E_FAIL;
+		}
+
+		m_offsetMatrices.push_back(OffSetMatrix);
+		m_BoneIndices.push_back(iBoneIndex);
 
 		for (_uint j = 0; j < iNumWeight; ++j) {
 			aiVertexWeight AIWeight = pAIBone->mWeights[j];
@@ -363,6 +433,11 @@ HRESULT CMesh::Ready_VertexBuffer_For_Anim(const aiMesh* pAIMesh)
 				pVertices[AIWeight.mVertexId].vBlendWeight.w = AIWeight.mWeight;
 			} 
 		}
+	}
+	if (0 == m_iNumBones) {
+		m_iNumBones = 1;
+		m_BoneIndices.push_back(CModel::Get_BoneIndex(Bones, m_szName));
+		m_offsetMatrices.push_back(OffSetMatrix);
 	}
 
 	D3D11_SUBRESOURCE_DATA	InitialVBData{};
@@ -389,7 +464,7 @@ CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, HANDL
 	return pInstance;
 }
 
-CComponent* CMesh::Clone(void* pArg, class CGameObject* pOwner)
+CMesh* CMesh::Clone(void* pArg, class CGameObject* pOwner)
 {
 	CMesh* pInstance = new CMesh(*this);
 	pInstance->m_pOwner = pOwner;
@@ -405,7 +480,7 @@ void CMesh::Free()
 {
 	__super::Free();
 
-
+	Safe_Delete_Array(m_pBoneMatrices);
 }
 
 void CMesh::Describe_Entity()

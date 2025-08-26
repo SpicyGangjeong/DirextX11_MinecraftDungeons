@@ -40,9 +40,9 @@ private:
 	HRESULT Render_ObjectOption();
 
 private: // MODEL_DESC
-	HRESULT Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix);
-	HRESULT Load_Model(const _char* pModelFilePath);
-	HRESULT Load_Model();
+	HRESULT Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix); // load_assimp
+	HRESULT Load_Model(const _char* pModelFilePath); // load_binary
+	HRESULT Load_Model(); // load_all_model
 	HRESULT Save_Model(const _char* pModelFilePath);
 	HRESULT Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix);
 	HRESULT Ready_Materials(const aiScene* pAIScene, const _char* pModelFilePath);

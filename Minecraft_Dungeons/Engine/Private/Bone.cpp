@@ -27,8 +27,16 @@ CBone& CBone::operator=(const CBone& rhs)
 	return *this;
 }
 
-void CBone::Update_CombinedTransformationMatrix()
+void CBone::Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix)
 {
+	if (-1 == m_iParentBoneIndex) {
+		XMStoreFloat4x4(&m_CombinedTransformationMatrix, 
+			XMLoadFloat4x4(&m_TransformationMatrix) * PreTransformMatrix);
+	}
+	else {
+		XMStoreFloat4x4(&m_CombinedTransformationMatrix, 
+			XMLoadFloat4x4(&m_TransformationMatrix) * Bones[m_iParentBoneIndex]->Get_CombinedTransformationMatrix());
+	}
 }
 HRESULT CBone::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
@@ -65,13 +73,12 @@ HRESULT CBone::Initialize(const aiNode* pAINode, _int iParentIndex)
 
 	XMStoreFloat4x4(&m_CombinedTransformationMatrix, XMMatrixIdentity());
 
-
 	return S_OK;
 }
 
 HRESULT CBone::Initialize(HANDLE hFile, DWORD& dwByte)
 {
-	_uint iLength = {};
+	_uint iLength = { 0 };
 	if (!ReadFile(hFile, &iLength, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
 	}

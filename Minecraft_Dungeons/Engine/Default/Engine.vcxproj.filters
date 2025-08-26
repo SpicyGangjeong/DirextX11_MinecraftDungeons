@@ -139,9 +139,6 @@
     <Filter Include="02.Element\03.Component\05.Model\Mesh">
       <UniqueIdentifier>{1a56ae82-6d7d-4764-a354-63e29ed70934}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\05.Model\Material">
-      <UniqueIdentifier>{042432b7-fda1-4047-a2f5-6b421aa07a5d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\Cube">
       <UniqueIdentifier>{2bae563a-a828-4ed7-9a7e-00ddbd0e599d}</UniqueIdentifier>
     </Filter>
@@ -150,6 +147,9 @@
     </Filter>
     <Filter Include="02.Element\03.Component\05.Model\Bone">
       <UniqueIdentifier>{5d4fcf70-c79c-4571-a2f9-e2fe2e930c02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Material">
+      <UniqueIdentifier>{042432b7-fda1-4047-a2f5-6b421aa07a5d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

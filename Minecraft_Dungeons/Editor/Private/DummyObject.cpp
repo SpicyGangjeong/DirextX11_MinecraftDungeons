@@ -34,7 +34,7 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
-
+	m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
@@ -57,15 +57,23 @@ HRESULT CDummyObject::Render()
 
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
-			return E_FAIL;
+		if (m_pModelCom->Get_Type() == MODEL::ANIM) {
+			if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+				return E_FAIL;
+			}
+		}
 
-		if (FAILED(m_pShaderCom->Begin(0)))
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
+		}
 
-
-		if (FAILED(m_pModelCom->Render(i)))
+		if (FAILED(m_pShaderCom->Begin(0))) {
 			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
 	}
 
 
@@ -83,13 +91,6 @@ HRESULT CDummyObject::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
-
-	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_MESH)))) {
-		return E_FAIL;
-	}
 
 	return S_OK;
 }

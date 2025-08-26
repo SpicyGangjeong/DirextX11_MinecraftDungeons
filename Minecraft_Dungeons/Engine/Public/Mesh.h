@@ -16,13 +16,15 @@ public:
 		return m_iMaterialIndex;
 	}
 
+	HRESULT Bind_BoneMatrices(const vector<class CBone*>& Bones, class CShader* pShader, const _char* pConstantName);
+
 #ifdef ASSIMP_IMPORT
 private:
-	virtual HRESULT Initialize_Prototype(MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
+	virtual HRESULT Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
 	HRESULT Ready_VertexBuffer_For_NonAnim(const aiMesh* pAIMesh, _fmatrix PreTransformMatrix);
-	HRESULT Ready_VertexBuffer_For_Anim(const aiMesh* pAIMesh);
+	HRESULT Ready_VertexBuffer_For_Anim(vector<class CBone*>& Bones, const aiMesh* pAIMesh);
 public:
-	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
+	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 #endif // ASSIMP_IMPORT
 
@@ -33,12 +35,17 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 
 private:
+	_char	m_szName[MAX_PATH] = {};
 	_uint	m_iMaterialIndex = {};
 	_uint	m_iNumBones = { };
 
+	vector<_int>		m_BoneIndices;
+	_float4x4*			m_pBoneMatrices = { nullptr };
+	vector<_float4x4>	m_offsetMatrices;
+
 public:
 	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, HANDLE hFile, DWORD& dwByte);
-	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner = nullptr) override;
+	virtual CMesh* Clone(void* pArg, class CGameObject* pOwner = nullptr) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

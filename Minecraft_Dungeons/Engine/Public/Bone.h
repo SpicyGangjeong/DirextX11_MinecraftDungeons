@@ -10,10 +10,17 @@ private:
 	CBone();
 	CBone& operator = (const CBone& rhs);
 	virtual ~CBone() = default;
+public:
+	_matrix Get_CombinedTransformationMatrix() const {
+		return XMLoadFloat4x4(&m_CombinedTransformationMatrix);
+	}
+	_bool Compare_Name(const _char* pBoneName) const {
+		return !strcmp(pBoneName, m_szName);
+	}
 
 public:
 	CBone(const CBone& rhs);
-	void Update_CombinedTransformationMatrix();
+	void Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix);
 
 #ifdef ASSIMP_IMPORT
 public:
@@ -28,6 +35,7 @@ private:
 	_float4x4 m_TransformationMatrix = {};
 	_float4x4 m_CombinedTransformationMatrix = {};
 	_int m_iParentBoneIndex = { -1 };
+
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
 

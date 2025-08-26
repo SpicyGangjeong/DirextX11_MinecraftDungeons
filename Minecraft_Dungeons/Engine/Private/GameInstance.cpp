@@ -292,7 +292,7 @@ MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
 	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
-HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, struct MODEL_DESC* pDesc)
+HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }

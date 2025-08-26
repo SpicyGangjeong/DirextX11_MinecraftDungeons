@@ -193,18 +193,18 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     }
 
     DWORD	dwByte(0);
+    _uint iNumBone = {};
     _uint iNumMesh = {};
     _uint iNumMaterial = {};
-    _uint iNumBone = {};
+    if (!ReadFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
     if (!ReadFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr))
     {
         return E_FAIL;
     }
     if (!ReadFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr))
-    {
-        return E_FAIL;
-    }
-    if (!ReadFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr))
     {
         return E_FAIL;
     }
@@ -216,6 +216,13 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     }
     if (!ReadFile(hFile, &pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
         return E_FAIL;
+    }
+    for (_uint i = 0; i < iNumBone; ++i) {
+        CBone* pBone = CBone::Create(hFile, dwByte);
+        if (dwByte == 0 || pBone == nullptr) {
+            assert(false);
+        }
+        pDesc->pBones->push_back(pBone);
     }
     for (_uint i = 0; i < iNumMesh; ++i) {
         CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
@@ -230,13 +237,6 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
             assert(false);
         }
         pDesc->pMaterials->push_back(pMaterial);
-    }
-    for (_uint i = 0; i < iNumBone; ++i) {
-        CBone* pBone = CBone::Create(hFile, dwByte);
-        if (dwByte == 0 || pBone == nullptr) {
-            assert(false);
-        }
-        pDesc->pBones->push_back(pBone);
     }
 
     CloseHandle(hFile);

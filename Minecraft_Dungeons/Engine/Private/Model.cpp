@@ -24,7 +24,13 @@ HRESULT CModel::Initialize(void* pArg)
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;
-	
+
+	_uint iNumBones = (_uint)(pDesc->pBones->size());
+	m_Bones.reserve(iNumBones);
+	for (_uint i = 0; i < iNumBones; ++i) {
+		m_Bones.push_back(new CBone(*(*pDesc->pBones)[i]));
+	}
+
 	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
 	m_iNumMeshes = (_uint)m_Meshes.size();
 	for (auto& pMesh : m_Meshes) {
@@ -37,13 +43,25 @@ HRESULT CModel::Initialize(void* pArg)
 		SAFE_ADDREF(pMaterials);
 	}
 
-	_uint iNumBones = (_uint)(pDesc->pBones->size());
-	m_Bones.reserve(iNumBones);
-	for (_uint i = 0; i < iNumBones; ++i) {
-		m_Bones.push_back(new CBone(*(*pDesc->pBones)[i]));
+	return S_OK;
+}
+
+_int CModel::Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName)
+{
+	_int iBoneIndex = {};
+	vector<CBone*>::const_iterator iter = find_if(Bones.begin(), Bones.end(), [&](CBone* pBone)->_bool {
+		if (true == pBone->Compare_Name(pBoneName)) {
+			return true;
+		}
+		++iBoneIndex;
+		return false;
+		});
+	if (iter == Bones.end()) {
+
+		return -1;
 	}
 
-	return S_OK;
+	return iBoneIndex;
 }
 
 HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
@@ -60,11 +78,19 @@ HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* p
 	return m_Materials[iMaterialIndex]->Bind_SRV(pShader, pConstantName, iType, iTextureIndex);
 }
 
+HRESULT CModel::Bind_BoneMatrices(_uint iMeshIndex, CShader* pShader, const _char* pConstantName)
+{
+	if (iMeshIndex >= m_iNumMeshes) {
+		return E_FAIL;
+	}
+	return m_Meshes[iMeshIndex]->Bind_BoneMatrices(m_Bones, pShader, pConstantName);
+}
+
 void CModel::Play_Animation(_float fTimeDelta)
 {
 	for (auto& pBone : m_Bones)
 	{
-		pBone->Update_CombinedTransformationMatrix();
+		pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
 	}
 }
 

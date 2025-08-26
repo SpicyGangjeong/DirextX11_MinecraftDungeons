@@ -4,14 +4,6 @@
 
 NS_BEGIN(Engine)
 
-struct ENGINE_DLL MODEL_DESC {
-	vector<class CMesh*>*		pMeshes = { nullptr };
-	vector<class CMaterial*>*	pMaterials = { nullptr };
-	vector<class CBone*>*		pBones = { nullptr };
-	MODEL eType = {};
-	_float4x4 PreTransformMatrix = {};
-};
-
 class ENGINE_DLL CModel final : public CComponent
 {
 private:
@@ -20,12 +12,17 @@ private:
 	virtual ~CModel() = default;
 
 public:
+	static _int Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName);
 	_uint Get_NumMeshes() const {
 		return m_iNumMeshes;
+	}
+	MODEL Get_Type() {
+		return m_eType;
 	}
 
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
+	HRESULT Bind_BoneMatrices(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName);
 	void Play_Animation(_float fTimeDelta);
 	virtual HRESULT Render(_uint iMeshIndex);
 
