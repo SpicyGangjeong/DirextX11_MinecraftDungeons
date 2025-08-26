@@ -3,8 +3,10 @@
 #include <vector>
 #include <string>
 #include <stdexcept>
+#include <algorithm>
+#include <cctype>
+
 #include <cstdint>
-using namespace std;
 #include <zlib.h>
 #ifdef _WIN32
 #include <windows.h>
@@ -14,6 +16,7 @@ using namespace std;
 #include <iostream>
 #include <fstream>
 
+using namespace std;
 inline bool SaveHeightMapBMP32_ForTerrain(
     const vector<uint8_t>& heights,
     int width, int height,

@@ -132,28 +132,31 @@ HRESULT CLevel_MapViewer::Render_MapOption()
 	}
 	if (GUI::BeginTable("BlockMasks", m_iSize[2]))
 	{
-		for (_uint iIndexZ = 0; iIndexZ < m_iSize[2]; iIndexZ++)
-		{
-			GUI::TableNextRow();
-			for (_uint  iIndexX = 0; iIndexX < m_iSize[0]; iIndexX++)
-			{
-				GUI::TableSetColumnIndex(iIndexX);
-				if (s_bShowMask) {
-					_byte byteMask = m_pBlockMasks[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX];
-					GUI::Text("%d%d%d%d",
-						((byteMask & 0b1000) ? 1 : 0),
-						((byteMask & 0b0100) ? 1 : 0),
-						((byteMask & 0b0010) ? 1 : 0),
-						((byteMask & 0b0001) ? 1 : 0));
-				}
-				else {
-					_ubyte iBlockID = m_vInfo[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX].BlockID;
+		//for (_uint iIndexZ = 0; iIndexZ < m_iSize[2]; iIndexZ++)
+		//{
+		//	GUI::TableNextRow();
+		//	for (_uint  iIndexX = 0; iIndexX < m_iSize[0]; iIndexX++)
+		//	{
+		//		GUI::TableSetColumnIndex(iIndexX);
+		//		if (s_bShowMask) {
+		//			_byte byteMask = m_pBlockMasks[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX];
+		//			GUI::Text("%d%d%d%d",
+		//				((byteMask & 0b1000) ? 1 : 0),
+		//				((byteMask & 0b0100) ? 1 : 0),
+		//				((byteMask & 0b0010) ? 1 : 0),
+		//				((byteMask & 0b0001) ? 1 : 0));
+		//		}
+		//		else {
+		//			_ubyte iBlockID = m_vInfo[s_iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX].BlockID;
 
-					GUI::Text("%u", iBlockID);
-				}
-			}
-		}
+		//			GUI::Text("%u", iBlockID);
+		//		}
+		//	}
+		//}
 		GUI::EndTable();
+		for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
+			GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
+		}
 	}
 	return S_OK;
 }
@@ -166,10 +169,10 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 	}
 	DWORD dwByte = {};
 	DWORD dwNumElements = m_iSize[0] * m_iSize[1] * m_iSize[2];
-	m_pBlockMasks = new _byte[dwNumElements];
+	m_pBlockMasks = new _ubyte[dwNumElements];
 	DWORD dwReadSize = (DWORD)(dwNumElements * 1.5f);
 
-	vector<_byte> vTempContainer = {};
+	vector<_ubyte> vTempContainer = {};
 	vTempContainer.resize(dwReadSize);
 	m_vInfo.resize(dwNumElements);
 
@@ -189,6 +192,12 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 				OutputDebugStringA(szResult);
 
 				m_vInfo[index].BlockID = vTempContainer[index];
+				if (m_BlocksSet.find(vTempContainer[index]) == m_BlocksSet.end()) {
+					m_BlocksSet.emplace(vTempContainer[index], 1);
+				}
+				else {
+					m_BlocksSet[vTempContainer[index]]++;
+				}
 
 				if (0 < vTempContainer[index]) {
 					CDummyCube* pObject = nullptr;
@@ -199,8 +208,8 @@ HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 
 					CTransform* pTransform = pObject->Get_Component<CTransform>();
 					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX *2.f, (_float)iIndexY*2.f, -(_float)iIndexZ * 2.f, 1.f));
+					pObject->m_iCubeID = vTempContainer[index];
 				}
-
 			}
 		}
 	}

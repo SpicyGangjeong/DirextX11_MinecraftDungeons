@@ -57,10 +57,14 @@ HRESULT CDummyCube::Render()
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
 
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iCubeID))) {
+		return E_FAIL;
+	}
+
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
-			return E_FAIL;
+		//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
+		//	return E_FAIL;
 
 		if (FAILED(m_pShaderCom->Begin(0)))
 			return E_FAIL;
@@ -89,6 +93,13 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {
+		return E_FAIL;
+	}
+
+	/* Com_Texture */
+	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pTextureCom,
+		m_pGameInstance->Find_Textures(TEXT("Block"))))) {
 		return E_FAIL;
 	}
 
@@ -148,6 +159,7 @@ void CDummyCube::Free()
 
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pTextureCom);
 }
 
 void CDummyCube::Describe_Entity()

@@ -3,6 +3,7 @@
 #include <process.h>
 #include "../Default/framework.h"
 #include "Editor_Macro.h"
+#include "./ZLib/zlib.h"
 
 namespace Editor
 {

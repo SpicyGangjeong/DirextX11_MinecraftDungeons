@@ -137,33 +137,7 @@
     </Text>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="zlib\blast.h" />
-    <ClInclude Include="zlib\crc32.h" />
-    <ClInclude Include="zlib\crypt.h" />
-    <ClInclude Include="zlib\deflate.h" />
-    <ClInclude Include="zlib\gzguts.h" />
-    <ClInclude Include="zlib\gzlog.h" />
-    <ClInclude Include="zlib\infback9.h" />
-    <ClInclude Include="zlib\inffast.h" />
-    <ClInclude Include="zlib\inffix9.h" />
-    <ClInclude Include="zlib\inffixed.h" />
-    <ClInclude Include="zlib\inflate.h" />
-    <ClInclude Include="zlib\inflate9.h" />
-    <ClInclude Include="zlib\inftree9.h" />
-    <ClInclude Include="zlib\inftrees.h" />
-    <ClInclude Include="zlib\ioapi.h" />
-    <ClInclude Include="zlib\iowin32.h" />
-    <ClInclude Include="zlib\mztools.h" />
-    <ClInclude Include="zlib\puff.h" />
-    <ClInclude Include="zlib\trees.h" />
-    <ClInclude Include="zlib\unzip.h" />
-    <ClInclude Include="zlib\zconf.h" />
-    <ClInclude Include="zlib\zfstream.h" />
-    <ClInclude Include="zlib\zip.h" />
     <ClInclude Include="zlib\zlib.h" />
-    <ClInclude Include="zlib\zran.h" />
-    <ClInclude Include="zlib\zstream.h" />
-    <ClInclude Include="zlib\zutil.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,0 +1,53 @@
+﻿#include "pch.h"
+#include "Information.h"
+
+IMPLEMENT_SINGLETON(CInformation)
+
+CInformation::CInformation()
+{
+}
+
+void CInformation::DecodeJson_Level(_string strPath)
+{
+
+}
+
+void CInformation::DecodeJson_ObjectGroups(_string strPath)
+{
+}
+
+void CInformation::DecodeJson_Blocks(_string strPath)
+{
+}
+
+void CInformation::MakeTexture_Blocks()
+{
+}
+
+void CInformation::WriteBMP_Height(_string& strHeight)
+{
+}
+
+void CInformation::ParseBlocks(_string& value)
+{
+}
+
+vector<uint8_t> CInformation::DecodeBlocks12_X_Z_Y(const string& b64)
+{
+	return vector<uint8_t>();
+}
+
+vector<uint8_t> CInformation::Base64Decode_WinCrypt(const string& b64)
+{
+	return vector<uint8_t>();
+}
+
+vector<uint8_t> CInformation::ZlibInflate(const vector<uint8_t>& in)
+{
+	return vector<uint8_t>();
+}
+
+vector<uint8_t> CInformation::SaveHeightMapBMP32_ForTerrain(const vector<uint8_t>& in)
+{
+	return vector<uint8_t>();
+}

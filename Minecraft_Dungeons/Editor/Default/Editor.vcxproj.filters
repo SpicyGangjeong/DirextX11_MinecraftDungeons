@@ -61,6 +61,9 @@
     <Filter Include="02.GameObjects\ImmotileObjects">
       <UniqueIdentifier>{5c8aa92c-0e16-4100-97f0-5ae76854cff8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="03.Information">
+      <UniqueIdentifier>{db8e2464-4d23-4888-9550-1b5802053555}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -126,6 +129,9 @@
     <ClInclude Include="..\Public\ImmotileObjects.h">
       <Filter>02.GameObjects\ImmotileObjects</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Information.h">
+      <Filter>03.Information</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -183,6 +189,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\ImmotileObjects.cpp">
       <Filter>02.GameObjects\ImmotileObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Information.cpp">
+      <Filter>03.Information</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

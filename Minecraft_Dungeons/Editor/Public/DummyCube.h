@@ -23,9 +23,11 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
+	_uint	m_iCubeID = { 0 };
 private:
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
+	CTexture* m_pTextureCom = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
