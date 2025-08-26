@@ -160,6 +160,8 @@
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\ZLib\zconf.h" />
+    <ClInclude Include="..\Public\ZLib\zlib.h" />
     <ClInclude Include="BlockBitMap.py" />
     <ClInclude Include="Editor.h" />
     <ClInclude Include="framework.h" />

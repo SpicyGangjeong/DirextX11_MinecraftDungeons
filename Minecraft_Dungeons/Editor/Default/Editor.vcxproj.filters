@@ -64,6 +64,9 @@
     <Filter Include="03.Information">
       <UniqueIdentifier>{db8e2464-4d23-4888-9550-1b5802053555}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\ZLib">
+      <UniqueIdentifier>{ac72b926-57f5-4a8a-bdd1-8658ba2bff27}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -131,6 +134,12 @@
     </ClInclude>
     <ClInclude Include="..\Public\Information.h">
       <Filter>03.Information</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ZLib\zlib.h">
+      <Filter>99.Define\ZLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ZLib\zconf.h">
+      <Filter>99.Define\ZLib</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
