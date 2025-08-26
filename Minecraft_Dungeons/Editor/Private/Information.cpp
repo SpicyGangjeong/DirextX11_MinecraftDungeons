@@ -2,6 +2,14 @@
 #include "Information.h"
 
 IMPLEMENT_SINGLETON(CInformation)
+//
+//#pragma push_macro("new")
+//#undef new
+//#include "./nLohmann/json.hpp"
+//#pragma pop_macro("new")
+//
+
+#include <nlohmann/json.hpp>
 
 CInformation::CInformation()
 {
@@ -9,6 +17,17 @@ CInformation::CInformation()
 
 void CInformation::DecodeJson_Level(_string strPath)
 {
+	ifstream file(strPath.c_str(), std::ios::in);
+
+	if (!file.is_open())
+	{
+		assert(false);
+	}
+
+
+	nlohmann::json j;
+	file >> j;
+
 
 }
 

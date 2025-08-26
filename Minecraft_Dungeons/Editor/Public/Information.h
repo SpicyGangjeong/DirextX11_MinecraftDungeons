@@ -36,6 +36,17 @@ public:
 			MODEL::NONANIM
 	};
 
+	const char* const m_szLevelPaths[1] = {
+		"../Bin/Resources/Decode/lovika/levels/"
+	};
+	const char* const m_szObjectGroupPaths[1] = {
+		"../Bin/Resources/Decode/lovika/objectgroups/"
+	};
+	const char* const m_szResourcePackPaths[1] = {
+		"../Bin/Resources/Decode/resourcepacks/"
+	};
+
+
 public:
 	void DecodeJson_Level(_string strPath);
 	void DecodeJson_ObjectGroups(_string strPath);

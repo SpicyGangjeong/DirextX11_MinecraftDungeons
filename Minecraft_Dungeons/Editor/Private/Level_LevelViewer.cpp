@@ -7,6 +7,7 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "DummyObject.h"
+#include "Information.h"
 
 
 CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -93,7 +94,11 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
 	if (GUI::Button("Load Object Binary")) {
 		m_bWelcome = false;
-		Load_Model(m_szPath);
+		Load_Model(m_szPath); 
+		_char szPath[MAX_PATH] = {};
+		strcpy_s(szPath, CInformation::GetInstance()->m_szLevelPaths[0]);
+		strcat_s(szPath, "menudummy.json");
+		CInformation::GetInstance()->DecodeJson_Level(szPath);
 	}
 	GUI::End();
 	return S_OK;
