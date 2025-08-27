@@ -37,6 +37,7 @@ void CFiona::Priority_Update(_float fTimeDelta)
 void CFiona::Update(_float fTimeDelta)
 {
 
+	m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CFiona::Late_Update(_float fTimeDelta)
@@ -53,14 +54,17 @@ HRESULT CFiona::Render()
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
 
-	for (size_t i = 0; i < iNumMeshes; i++)
+	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (FAILED(m_pModelCom->Bind_Material((_uint)i, m_pShaderCom, "g_DiffuseTexture", 1, 0))) {
+		if (m_pModelCom->Get_Type() == MODEL::ANIM) {
+			if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+				return E_FAIL;
+			}
+		}
+
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
 		}
-		//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))){
-		//	return E_FAIL;
-		//}
 
 		if (FAILED(m_pShaderCom->Begin(0))) {
 			return E_FAIL;
@@ -91,7 +95,7 @@ HRESULT CFiona::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(TEXT("FX_ANIMMESH"))))) {
 		return E_FAIL;
 	}
 

@@ -63,10 +63,9 @@ PS_OUT PS_MAIN(PS_IN In)
     return Out;
 }
 
-
-technique11 DefaultTechnique
+technique11 PosTexTechnique11
 {
-    pass Default
+    pass PosTexPass
     {
         VertexShader = compile vs_5_0 VS_MAIN();
         PixelShader = compile ps_5_0 PS_MAIN();
