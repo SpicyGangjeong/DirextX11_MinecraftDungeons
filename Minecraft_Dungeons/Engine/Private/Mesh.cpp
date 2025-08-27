@@ -33,6 +33,12 @@ HRESULT CMesh::Bind_BoneMatrices(const vector<class CBone*>& Bones, CShader* pSh
 	return pShader->Bind_Matrices(pConstantName, m_pBoneMatrices, m_iNumBones);
 }
 
+HRESULT CMesh::Render_Indexed(_uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation)
+{
+	m_pContext->DrawIndexed(IndexCount, StartIndexLocation, BaseVertexLocation);
+	return S_OK;
+}
+
 HRESULT CMesh::Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	strcpy_s(m_szName, pAIMesh->mName.data);

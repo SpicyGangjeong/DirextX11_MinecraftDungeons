@@ -47,38 +47,35 @@ void CDummyCube::Late_Update(_float fTimeDelta)
 
 HRESULT CDummyCube::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
-
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
 
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
 
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iCubeID))) {
+	//if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iCubeID))) {
+	//	return E_FAIL;
+	//}
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_Info.BlockID))) {
 		return E_FAIL;
 	}
 
-	for (_uint i = 0; i < iNumMeshes; i++)
-	{
-		//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
+	//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
+	//	return E_FAIL;
+
+	if (FAILED(m_pShaderCom->Begin(0)))
+		return E_FAIL;
+
+	for (int j = 0; j < 6; ++j) {
+		if (0 < (m_Info.BlockRenderSpace & (1 << j))) {
+			if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
+				return E_FAIL;
+			}
+		}
+		//if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
 		//	return E_FAIL;
-
-		if (FAILED(m_pShaderCom->Begin(0)))
-			return E_FAIL;
-
-
-		if (FAILED(m_pModelCom->Render(i)))
-			return E_FAIL;
+		//}
 	}
-
-
-
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }

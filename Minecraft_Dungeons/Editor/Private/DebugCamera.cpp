@@ -19,7 +19,7 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 void CDebugCamera::Update(_float fTimeDelta)
 {
 #pragma region Position
-	_float fSpeed = 3.5f;
+	_float fSpeed = 5.5f;
 	if (m_pGameInstance->Key_Pressing(DIK_W)) {
 		m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
 	}

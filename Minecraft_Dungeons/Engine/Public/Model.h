@@ -25,6 +25,7 @@ public:
 	HRESULT Bind_BoneMatrices(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName);
 	void Play_Animation(_float fTimeDelta);
 	virtual HRESULT Render(_uint iMeshIndex);
+	virtual HRESULT Render_Indexed(_uint iMeshIndex, _uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation);
 
 private:
 	MODEL					m_eType = {};

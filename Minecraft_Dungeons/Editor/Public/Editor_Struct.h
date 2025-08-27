@@ -10,6 +10,20 @@ namespace Editor {
 		string message;
 	};
 
+	typedef struct tagBlockInfo{
+		int					BlockPos[3];
+		unsigned char		BlockID;
+		unsigned char		BlockRenderSpace;
+		list<unsigned char> BlockMasks;
+
+		// CUBE_RIGHT			0
+		// CUBE_LEFT			1
+		// CUBE_TOP				2
+		// CUBE_BOTTOM			3
+		// CUBE_FRONT			4
+		// CUBE_BACK			5
+	}BLOCKINFO;
+
 	struct LevelMember {
 		string strId;
 		nlohmann::basic_json<> Resourcepack;

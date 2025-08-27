@@ -11,6 +11,7 @@ public:
 	{
 		_float		fSpeedPerSec;
 		_float		fRotationPerSec;
+		_float		fRadius = 2.f;
 
 	}TRANSFORM_DESC;
 private:
@@ -45,6 +46,9 @@ public:
 		return nullptr;
 	}
 
+	_float Get_Radius() {
+		return m_fRadius;
+	}
 public:
 	void Go_Straight(_float fTimeDelta);
 	void Go_Backward(_float fTimeDelta);
@@ -63,6 +67,7 @@ private:
 	_float				m_fSpeedPerSec = {};
 	_float				m_fRotationPerSec = {};
 	_float4x4			m_WorldMatrix = {};
+	_float				m_fRadius = {};
 
 
 private:

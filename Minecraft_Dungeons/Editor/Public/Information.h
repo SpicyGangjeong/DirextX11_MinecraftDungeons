@@ -14,25 +14,28 @@ private:
 	virtual ~CInformation() = default;
 public:
 
-	const char* const	m_szModelPaths[5] = {
+	const char* const	m_szModelPaths[6] = {
 			"../Bin/Resources/Models/Player/player.fbx",
 			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
 			"../Bin/Resources/Models/Fiona/Fiona.fbx",
 			"../Bin/Resources/Models/Box/Box.fbx",
+			"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
 			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx"
 	};
-	const char* const	m_szModelKeys[5] = {
+	const char* const	m_szModelKeys[6] = {
 			"Desc_Player",
 			"Desc_AssassinArmor",
 			"Desc_Fiona",
 			"Desc_Box",
+			"Desc_VIAPET",
 			"Desc_Coral_Blue"
 	};
-	const MODEL	m_eModelTypes[5] = {
+	const MODEL	m_eModelTypes[6] = {
 			MODEL::ANIM,
 			MODEL::NONANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
 			MODEL::NONANIM
 	};
 
@@ -86,7 +89,7 @@ public:
 public:
 	void DecodeJson_Level(_string strPath);
 	void DecodeJson_ObjectGroups(_string strPath);
-	void DecodeJson_Blocks(_string strPath);
+	void Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut);
 
 private:
 	JsonLoadResult LoadJsonFile(_string strPath);

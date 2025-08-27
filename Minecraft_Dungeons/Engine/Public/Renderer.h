@@ -28,6 +28,13 @@ private:
 	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
 	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
 
+
+	_float3								m_CubeViewFrustum[8] = {};
+	_float3								m_CubeNDC[8] = {
+		{ -1.f, -1.f, 0.f }, { 1.f, -1.f, 0.f }, { 1.f, 1.f, 0.f }, { -1.f, 1.f, 0.f },
+		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
+	};
+
 private:
 	void Render_Priority();
 	void Render_NonBlend();

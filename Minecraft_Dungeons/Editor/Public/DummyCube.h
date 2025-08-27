@@ -24,6 +24,7 @@ public:
 	virtual HRESULT Render() override;
 
 	_uint	m_iCubeID = { 0 };
+	BLOCKINFO m_Info = {};
 private:
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };

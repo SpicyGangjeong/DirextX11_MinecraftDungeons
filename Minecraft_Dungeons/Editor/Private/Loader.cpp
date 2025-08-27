@@ -271,7 +271,6 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	m_isFinished = true;
 
 	return S_OK;
-	return S_OK;
 }
 
 CLoader* CLoader::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eNextLevelID)

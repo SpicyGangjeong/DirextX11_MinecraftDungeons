@@ -103,9 +103,30 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	if (nullptr == pRenderObject)
 		return E_FAIL;
 
-	m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
+	if (pRenderObject->isDead()) {
+		return E_FAIL;
+	}
+	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup || m_pGameInstance->Get_CurrentLevelID() == 3) {
+		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
+		SAFE_ADDREF(pRenderObject);
+		return S_OK;
+	}
+	_bool	bPossible = { true };
+	CTransform* pTransform = pRenderObject->Get_Component<CTransform>();
+	_float3 vPos = pTransform->Get_State(STATE::POSITION);
+	_float fCullRadius = pTransform->Get_CullRadius();
 
-	SAFE_ADDREF(pRenderObject);
+	for (int i = 0; i < 6; ++i) {
+		if ((m_Planes[i].a * vPos.x + m_Planes[i].b * vPos.y + m_Planes[i].c * vPos.z + m_Planes[i].d) + fCullRadius < 0) {
+			bPossible = false;
+			break;
+		}
+	}
+	if (bPossible) {
+		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
+		SAFE_ADDREF(pRenderObject);
+		return S_OK;
+	}
 
 	return S_OK;
 }

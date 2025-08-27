@@ -8,6 +8,7 @@
 #include "Mesh.h"
 #include "DummyObject.h"
 #include "Information.h"
+#include "DummyCube.h"
 #include "Chunk_Terrain.h"
 
 
@@ -42,10 +43,16 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 		return;
 	}
 	Render_Objects();
+
 	if (!m_bTerrainCreated) {
 		Ready_Terrains();
 	}
 	Render_Terrains();
+
+	if (!m_bMapCreated) {
+		Ready_Maps();
+	}
+	Render_Maps();
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -114,12 +121,18 @@ HRESULT CLevel_LevelViewer::Render_Terrains()
 	return E_NOTIMPL;
 }
 
+HRESULT CLevel_LevelViewer::Render_Maps()
+{
+	return E_NOTIMPL;
+}
+
 void CLevel_LevelViewer::Ready_Terrains()
 {
 	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
 	GUI::Begin(m_szLevelName);
-	if (GUI::Button("Create")) {
+	if (GUI::Button("Create_Terrain")) {
 		m_bTerrainCreated = true;
+		// Terrain
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 
 			if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
@@ -134,7 +147,8 @@ void CLevel_LevelViewer::Ready_Terrains()
 			}
 
 			CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
-				(*iter).second.ubyteWalkableplane,
+				(*iter).second.ubyteHeightplane,
+				//(*iter).second.ubyteWalkableplane,
 				{(*iter).second.Size[0], (*iter).second.Size[2]}
 			};
 
@@ -155,6 +169,40 @@ void CLevel_LevelViewer::Ready_Terrains()
 	}
 	GUI::End();
 	return ;
+}
+
+void CLevel_LevelViewer::Ready_Maps()
+{
+	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
+	GUI::Begin(m_szLevelName);
+	if (GUI::Button("Create_Maps")) {
+		m_bMapCreated = true;
+		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
+			// Block
+			for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
+				vector<BLOCKINFO> vBlockContainer = {};
+				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+				for (BLOCKINFO Info : vBlockContainer) {
+					CDummyCube* pObject = nullptr;
+					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+						return;
+					}
+
+					CTransform* pTransform = pObject->Get_Component<CTransform>();
+					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)Info.BlockPos[0], (_float)Info.BlockPos[1], (_float)Info.BlockPos[2], 1.f));
+					pObject->m_Info = Info;
+				}
+			}
+		}
+	}
+	else {
+		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
+			GUI::Text((*iter).first.c_str());
+		}
+	}
+	GUI::End();
+	return;
 }
 
 HRESULT CLevel_LevelViewer::Render_Objects()

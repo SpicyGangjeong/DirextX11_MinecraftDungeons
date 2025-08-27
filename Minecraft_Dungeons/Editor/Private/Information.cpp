@@ -1,7 +1,8 @@
 ﻿#include "pch.h"
 #include "Information.h"
+#include "DummyCube.h"
 
-IMPLEMENT_SINGLETON(CInformation)
+IMPLEMENT_SINGLETON(CInformation);
 
 
 CInformation::CInformation()
@@ -73,8 +74,127 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 	return;
 }
 
-void CInformation::DecodeJson_Blocks(_string strPath)
+void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 {
+	DWORD dwNumElements = in.Size[0] * in.Size[1] * in.Size[2];
+	vector<BLOCKINFO> vBlockContainer;
+	vBlockContainer.resize(dwNumElements);
+
+	// CUBE_RIGHT			0
+	// CUBE_LEFT			1
+	// CUBE_TOP				2
+	// CUBE_BOTTOM			3
+	// CUBE_FRONT			4
+	// CUBE_BACK			5
+	_int DirectionX[6] = { 1,-1,0,0,0,0 };
+	_int DirectionY[6] = { 0,0,1,-1,0,0 };
+	_int DirectionZ[6] = { 0,0,0,0,1,-1 };
+
+	// BlockID
+	// BlockPos
+	{
+		for (_int iIndexY = 0; iIndexY < in.Size[1]; ++iIndexY) {
+			for (_int iIndexZ = 0; iIndexZ < in.Size[2]; ++iIndexZ) {
+				for (_int iIndexX = 0; iIndexX < in.Size[0]; ++iIndexX) {
+					_int iIndex = iIndexY * (in.Size[0] * in.Size[2]) + iIndexZ * in.Size[0] + iIndexX;
+
+
+					if (0 == in.ubyteBlocks[iIndex]) {
+						continue;
+					}
+					vBlockContainer[iIndex].BlockID = in.ubyteBlocks[iIndex];
+					vBlockContainer[iIndex].BlockPos[0] = in.Pos[0] + iIndexX;
+					vBlockContainer[iIndex].BlockPos[1] = in.Pos[1] + iIndexY;
+					vBlockContainer[iIndex].BlockPos[2] = in.Pos[2] + iIndexZ;
+					int a = 0;
+				}
+			}
+		}
+	}
+
+	// BlockRenderSpace
+	{
+		vector<bool> visited(dwNumElements, false);
+		queue<pair<_uint, array<_int, 3>>> qNearBlocks = {}; // ID, Coord
+		//제일 끝에 있는 블럭을 고름 ( 전체순회해서 인접 블럭이 공기인걸 넣어버리면, 바닥블럭은 안보이는 지하도 렌더링 하기 때문에 )
+		// ( 공기임이 거의 확실한 블럭에서부터 치즈 알고리즘을 써서 블럭의 vUp 방향만 렌더
+		{
+			// 제일 끝 구석 블럭 좌표
+			_int x = in.Size[0] - 1;
+			_int y = in.Size[1] - 1;
+			_int z = in.Size[2] - 1;
+			_uint iIndex = y * (in.Size[0] * in.Size[2]) + z * in.Size[0] + x;
+			qNearBlocks.push({ in.ubyteBlocks[iIndex], { x, y, z } });
+		}
+
+		while (NOT(qNearBlocks.empty()))
+		{
+			pair<_uint, array<_int, 3>> PairInfo = qNearBlocks.front(); qNearBlocks.pop();
+
+			_int hash = PairInfo.second[1] * (in.Size[0] * in.Size[2]) + PairInfo.second[2] * in.Size[0] + PairInfo.second[0];
+
+			if (visited[hash]) { // 방문했다면
+				continue;
+			}
+			else { // 방문안했었다면
+				visited[hash] = true;
+				for (int i = 0; i < 6; ++i) { // 인접블럭 순회
+					_int nX = PairInfo.second[0] + DirectionX[i];
+					_int nY = PairInfo.second[1] + DirectionY[i];
+					_int nZ = PairInfo.second[2] + DirectionZ[i];
+
+					if (nX < 0 || nY < 0 || nZ < 0 || // 경계선을 넘어갔다면
+						nX >= in.Size[0] || nY >= in.Size[1] || nZ >= in.Size[2]) {
+						continue;
+					}
+
+					_uint iIndex = nY * (in.Size[0] * in.Size[2]) + nZ * in.Size[0] + nX;
+					_uint neighborID = in.ubyteBlocks[iIndex];
+
+					if (neighborID > 0) {
+						// 실체가 있는 블럭
+						vBlockContainer[iIndex].BlockRenderSpace |= (1 << i);
+						continue;
+					}
+					else {
+						// 공기
+						qNearBlocks.push({ neighborID, array<_int,3>{ nX, nY, nZ } });
+					}
+
+				}
+			}
+		}
+	}
+
+	// BlockMasks
+	// BlockCreate
+	for (_int iIndexY = 0; iIndexY < in.Size[1]; ++iIndexY) {
+		for (_int iIndexZ = 0; iIndexZ < in.Size[2]; ++iIndexZ) {
+			for (_int iIndexX = 0; iIndexX < in.Size[0]; ++iIndexX) {
+				_int iIndex = iIndexY * (in.Size[0] * in.Size[2]) + iIndexZ * in.Size[0] + iIndexX;
+
+				if (0 == vBlockContainer[iIndex].BlockID || 
+					0 == vBlockContainer[iIndex].BlockRenderSpace) { // 공기블럭과 렌더링 하지 않을 블럭은 객체생성 x
+					continue;
+				}
+				vOut.push_back(vBlockContainer[iIndex]);
+			}
+		}
+	} 
+
+	//size_t iNextIndex = { 0 };
+	//for (size_t i = 0; iNextIndex < dwNumElements; ++i) {
+	//	unsigned char byte = in.ubyteBlocks[dwNumElements + i];
+	//	unsigned char high = (byte >> 4) & 0x0F;
+	//	unsigned char low = byte & 0x0F;
+
+	//	m_pBlockMasks[iNextIndex] = high;
+	//	m_vInfo[iNextIndex++].BlockMask = high;
+	//	m_pBlockMasks[iNextIndex] = low;
+	//	m_vInfo[iNextIndex++].BlockMask = low;
+	//}
+
+	return;
 }
 
 JsonLoadResult CInformation::LoadJsonFile(_string strPath)

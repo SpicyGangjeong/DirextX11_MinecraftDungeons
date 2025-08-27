@@ -10,6 +10,7 @@ CTransform::CTransform(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 CTransform::CTransform(const CTransform& rhs)
 	: CComponent(rhs)
+	, m_fRadius(rhs.m_fRadius)
 {
 
 }
@@ -67,7 +68,7 @@ HRESULT CTransform::Initialize(void* pArg)
 
 	m_fSpeedPerSec = pDesc->fSpeedPerSec;
 	m_fRotationPerSec = pDesc->fRotationPerSec;
-
+	m_fRadius = pDesc->fRadius;
 
 	return S_OK;
 }
