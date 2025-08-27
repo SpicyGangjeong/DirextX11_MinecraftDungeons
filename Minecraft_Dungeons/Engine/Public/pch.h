@@ -29,6 +29,7 @@ using namespace DirectX;
 // STL
 #include <vector>
 #include <list>
+#include <array>
 #include <queue>
 #include <map>
 #include <unordered_map>

@@ -1,5 +1,5 @@
 ﻿#pragma once
-namespace Client {
+namespace Editor {
 
 #ifndef __TEXT
 #define __TEXT(quote) L##quote

@@ -151,6 +151,9 @@
     <Filter Include="02.Element\03.Component\05.Model\Material">
       <UniqueIdentifier>{042432b7-fda1-4047-a2f5-6b421aa07a5d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\ChunkTerrain">
+      <UniqueIdentifier>{d3b0d634-1e8c-4647-804f-e90207ca92cc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -651,6 +654,9 @@
     <ClInclude Include="..\Public\Bone.h">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_ChunkTerrain.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -781,6 +787,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Bone.cpp">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_ChunkTerrain.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

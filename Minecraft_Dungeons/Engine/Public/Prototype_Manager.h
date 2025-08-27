@@ -9,6 +9,7 @@
 #include "UIProgressBar.h"
 #include "Model.h"
 #include "Mesh.h"
+#include "VIBuffer_ChunkTerrain.h"
 
 NS_BEGIN(Engine)
 

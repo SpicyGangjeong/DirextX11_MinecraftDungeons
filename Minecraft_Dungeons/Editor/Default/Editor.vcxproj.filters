@@ -70,6 +70,9 @@
     <Filter Include="99.Define\json">
       <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Chunk_Terrrain">
+      <UniqueIdentifier>{e1cb81d7-4f4c-4aff-a462-0718c4e92892}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -147,6 +150,12 @@
     <ClInclude Include="..\Public\nLohmann\json.hpp">
       <Filter>99.Define\json</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Editor_Struct.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Terrain.h">
+      <Filter>02.GameObjects\Chunk_Terrrain</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -207,6 +216,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Information.cpp">
       <Filter>03.Information</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
+      <Filter>02.GameObjects\Chunk_Terrrain</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -2,8 +2,19 @@
 
 #include <process.h>
 #include "../Default/framework.h"
+
+
+#pragma push_macro("new")
+#undef new
+#include "./nLohmann/json.hpp"
+#pragma pop_macro("new")
+
+#include "wincrypt.h"
 #include "Editor_Macro.h"
+#include "Editor_Struct.h"
 #include "./ZLib/zlib.h"
+
+
 
 namespace Editor
 {

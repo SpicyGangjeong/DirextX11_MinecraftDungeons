@@ -8,6 +8,7 @@
 #include "Mesh.h"
 #include "DummyObject.h"
 #include "Information.h"
+#include "Chunk_Terrain.h"
 
 
 CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -41,6 +42,10 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 		return;
 	}
 	Render_Objects();
+	if (!m_bTerrainCreated) {
+		Ready_Terrains();
+	}
+	Render_Terrains();
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -91,17 +96,65 @@ HRESULT CLevel_LevelViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 HRESULT CLevel_LevelViewer::Render_Welcome()
 {
 	GUI::Begin("option");
-	GUI::InputText("Path", m_szPath, ((int)(sizeof(m_szPath) / sizeof(*(m_szPath)))));
 	if (GUI::Button("Load Object Binary")) {
 		m_bWelcome = false;
-		Load_Model(m_szPath); 
+
 		_char szPath[MAX_PATH] = {};
 		strcpy_s(szPath, CInformation::GetInstance()->m_szLevelPaths[0]);
-		strcat_s(szPath, "menudummy.json");
+		strcat_s(szPath, m_szLevelName);
 		CInformation::GetInstance()->DecodeJson_Level(szPath);
 	}
 	GUI::End();
 	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::Render_Terrains()
+{
+	
+	return E_NOTIMPL;
+}
+
+void CLevel_LevelViewer::Ready_Terrains()
+{
+	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
+	GUI::Begin(m_szLevelName);
+	if (GUI::Button("Create")) {
+		m_bTerrainCreated = true;
+		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
+
+			if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
+				continue;
+			}
+
+			CChunk_Terrain* pObject = { nullptr };
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC), 
+				CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+				assert(false);
+				return;
+			}
+
+			CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
+				(*iter).second.ubyteWalkableplane,
+				{(*iter).second.Size[0], (*iter).second.Size[2]}
+			};
+
+			if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+				&pObject->m_pVIBufferCom, &Desc))) {
+				assert(false);
+				return;
+			}
+			
+			CTransform* pTransform = static_cast<CTransform*>(pObject->Get_Component<CTransform>());
+			pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f));
+		}
+	}
+	else {
+		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
+			GUI::Text((*iter).first.c_str());
+		}
+	}
+	GUI::End();
+	return ;
 }
 
 HRESULT CLevel_LevelViewer::Render_Objects()

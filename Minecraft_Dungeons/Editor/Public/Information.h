@@ -39,6 +39,40 @@ public:
 	const char* const m_szLevelPaths[1] = {
 		"../Bin/Resources/Decode/lovika/levels/"
 	};
+
+	const char* const	m_szLevelMember[12] = {
+		"id",
+		"resource-packs",
+		"object-groups",
+		"objectives",
+		"stretches",
+		"mob-groups",
+		"props",
+		"tiles",
+		"prop-groups",
+		"tile-groups",
+		"challenges",
+		"dungeons",
+	};
+	const char* const	m_szObjectGroupMember[15] = {
+		"id",
+		"blocks",
+		"boundaries",
+		"walkable-plane",
+		"height-plane",
+		"region-plane",
+		"region-y-plane",
+		"pos",
+		"size",
+		"y",
+		"doors",
+		"is-leaky",
+		"locked",
+		"regions",
+		"tags"
+	};
+
+
 	const char* const m_szObjectGroupPaths[1] = {
 		"../Bin/Resources/Decode/lovika/objectgroups/"
 	};
@@ -46,20 +80,20 @@ public:
 		"../Bin/Resources/Decode/resourcepacks/"
 	};
 
+	set<_string> m_PathObjectGroupMember;
+	map<_string , ObjectGroupMember> m_ObjectGroupMember;
 
 public:
 	void DecodeJson_Level(_string strPath);
 	void DecodeJson_ObjectGroups(_string strPath);
 	void DecodeJson_Blocks(_string strPath);
-	void MakeTexture_Blocks();
 
 private:
-	void WriteBMP_Height(_string& strHeight);
+	JsonLoadResult LoadJsonFile(_string strPath);
 	void ParseBlocks(_string& value);
-	vector<uint8_t> DecodeBlocks12_X_Z_Y(const string& b64);
-	vector<uint8_t> Base64Decode_WinCrypt(const string& b64);
-	vector<uint8_t> ZlibInflate(const vector<uint8_t>& in);
-	vector<uint8_t> SaveHeightMapBMP32_ForTerrain(const vector<uint8_t>& in);
+	vector<_ubyte> DecompressZLibString(const string& b64);
+	vector<_ubyte> Base64Decode_WinCrypt(const string& b64);
+	vector<_ubyte> ZlibInflate(const vector<_ubyte>& in);
 
 
 };

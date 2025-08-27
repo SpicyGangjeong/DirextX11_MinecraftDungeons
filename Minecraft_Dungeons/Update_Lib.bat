@@ -20,6 +20,8 @@ xcopy			/y		.\Engine\Bin\Assimp\assimp-vc143-mtd.dll	.\Client\Bin\Debug\
 xcopy			/y		.\Engine\Bin\Assimp\assimp-vc143-mt.dll		.\Client\Bin\Release\
 xcopy			/y		.\Engine\Bin\Assimp\assimp-vc143-mtd.dll	.\Editor\Bin\Debug\
 xcopy			/y		.\Engine\Bin\Assimp\assimp-vc143-mt.dll		.\Editor\Bin\Release\
+xcopy			/y		.\Editor\ThirdPartyLib\ZLib\Debug\zlibd.dll	.\Editor\Bin\Debug\
+xcopy			/y		.\Editor\ThirdPartyLib\ZLib\Release\zlib.dll.\Editor\Bin\Release\
 
 :: 동적링크라이브러리는 pdb랑 dll이랑 같이 있으면 클라에서 터졌을 때 매칭해서 볼 수 있음
 :: fMod는 아쉽게도 pdb가 없기 때문에 안옮김
@@ -27,6 +29,9 @@ xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mtd.pdb		.\Client\Bin\Debu
 xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mt.pdb		.\Client\Bin\Release\
 xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mtd.pdb		.\Editor\Bin\Debug\
 xcopy			/y	.\Engine\ThirdPartyLib\Assimp\assimp-vc143-mt.pdb		.\Editor\Bin\Release\
+xcopy			/y	.\Editor\ThirdPartyLib\ZLib\Debug\zlibd.pdb				.\Editor\Bin\Debug\
+xcopy			/y	.\Editor\ThirdPartyLib\ZLib\Release\zlib.pdb			.\Editor\Bin\Release\
+
 xcopy			/y		.\Engine\Bin\Debug\Engine.pdb				.\Client\Bin\Debug\
 xcopy			/y		.\Engine\Bin\Release\Engine.pdb				.\Client\Bin\Release\
 xcopy			/y		.\Engine\Bin\Debug\Engine.pdb				.\Editor\Bin\Debug\

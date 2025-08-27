@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Loader.h"
 #include "Terrain.h"
+#include "Chunk_Terrain.h"
 #include "DebugCamera.h"
 #include "Fiona.h"
 #include "DummyPlayer.h"
@@ -141,6 +142,9 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(ENUM_CLASS(LEVEL::STATIC), CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC), CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), CDebugCamera::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -169,9 +173,9 @@ HRESULT CLoader::Loading_For_MapViewer()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
 		return E_FAIL;
 	}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
-	//	return E_FAIL;
-	//}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona")))) {
 		return E_FAIL;
 	}
