@@ -8,7 +8,7 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "DummyObject.h"
-#include "DummyCube.h"
+#include "Group_Block.h"
 
 
 CLevel_MapViewer::CLevel_MapViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -162,70 +162,6 @@ HRESULT CLevel_MapViewer::Render_MapOption()
 }
 HRESULT CLevel_MapViewer::Load_Map(const _char* pMapFilePath)
 {
-	_wstring wstrPath = CMyTools::ToWstring(pMapFilePath);
-	HANDLE	hFile = CreateFile(wstrPath.c_str(), GENERIC_READ, NULL, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-	if (hFile == INVALID_HANDLE_VALUE) {
-		return E_FAIL;
-	}
-	DWORD dwByte = {};
-	DWORD dwNumElements = m_iSize[0] * m_iSize[1] * m_iSize[2];
-	m_pBlockMasks = new _ubyte[dwNumElements];
-	DWORD dwReadSize = (DWORD)(dwNumElements * 1.5f);
-
-	vector<_ubyte> vTempContainer = {};
-	vTempContainer.resize(dwReadSize);
-	m_vInfo.resize(dwNumElements);
-
-	if (!ReadFile(hFile, vTempContainer.data(), dwReadSize, &dwByte, nullptr)) {
-		DWORD dwErr = GetLastError();
-		CloseHandle(hFile);
-		return E_FAIL;
-	}
-	CloseHandle(hFile);
-
-	for (_uint iIndexY = 0; iIndexY < m_iSize[1]; ++iIndexY) {
-		for (_uint iIndexZ = 0; iIndexZ < m_iSize[2]; ++iIndexZ) {
-			for (_uint iIndexX = 0; iIndexX < m_iSize[0]; ++iIndexX) {
-				_uint index = iIndexY * (m_iSize[0] * m_iSize[2]) + iIndexZ * m_iSize[0] + iIndexX;
-				_char szResult[100] = {};
-				sprintf_s(szResult, "%d\n", index);
-				OutputDebugStringA(szResult);
-
-				m_vInfo[index].BlockID = vTempContainer[index];
-				if (m_BlocksSet.find(vTempContainer[index]) == m_BlocksSet.end()) {
-					m_BlocksSet.emplace(vTempContainer[index], 1);
-				}
-				else {
-					m_BlocksSet[vTempContainer[index]]++;
-				}
-
-				if (0 < vTempContainer[index]) {
-					CDummyCube* pObject = nullptr;
-					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
-						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-						return E_FAIL;
-					}
-
-					CTransform* pTransform = pObject->Get_Component<CTransform>();
-					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)iIndexX *2.f, (_float)iIndexY*2.f, -(_float)iIndexZ * 2.f, 1.f));
-					pObject->m_iCubeID = vTempContainer[index];
-				}
-			}
-		}
-	}
-	
-	size_t iNextIndex = { 0 };
-	for (size_t i = 0; iNextIndex < dwNumElements; ++i) {
-		unsigned char byte = vTempContainer[dwNumElements + i];
-		unsigned char high = (byte >> 4) & 0x0F;
-		unsigned char low = byte & 0x0F;
-
-		m_pBlockMasks[iNextIndex] = high;
-		m_vInfo[iNextIndex++].BlockMask = high;
-		m_pBlockMasks[iNextIndex] = low;
-		m_vInfo[iNextIndex++].BlockMask = low;
-	}
-
 	return S_OK;
 }
 

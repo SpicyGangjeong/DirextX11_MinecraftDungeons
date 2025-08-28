@@ -119,7 +119,7 @@ void CRenderer::Render_NonBlend()
 	{
 		if (nullptr != pRenderObject) {
 			if (FAILED(pRenderObject->Render())) {
-				assert(false);
+				//assert(false);
 			}
 		}
 

@@ -7,7 +7,7 @@
 #include "DummyPlayer.h"
 #include "GameInstance.h"
 #include "MainApp.h"
-#include "DummyCube.h"
+#include "Group_Block.h"
 #include "DummyObject.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -121,7 +121,7 @@ HRESULT CLoader::Loading_For_Logo()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
-		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
+		FX_NORTEX, VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
@@ -133,7 +133,16 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
-		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		FX_POSTEX, VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+
+	D3D11_INPUT_ELEMENT_DESC CombinedDesc[VTXBLOCK::iNumElements + INSTANCEBLOCK::iNumElements];
+	memcpy(CombinedDesc, VTXBLOCK::Elements, sizeof(VTXBLOCK::Elements));
+	memcpy(CombinedDesc + VTXBLOCK::iNumElements, INSTANCEBLOCK::Elements, sizeof(INSTANCEBLOCK::Elements));
+
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
+		FX_CUBEMESH, CombinedDesc, VTXBLOCK::iNumElements + INSTANCEBLOCK::iNumElements))) {
 		return E_FAIL;
 	}
 
@@ -154,7 +163,7 @@ HRESULT CLoader::Loading_For_Logo()
 	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
 	//	return E_FAIL;
 	//}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+	//if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
 	//	return E_FAIL;
 	//}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
@@ -188,7 +197,7 @@ HRESULT CLoader::Loading_For_MapViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 
@@ -259,7 +268,7 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

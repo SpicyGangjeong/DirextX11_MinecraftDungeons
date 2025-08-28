@@ -147,7 +147,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
-    <ClInclude Include="..\Public\DummyCube.h" />
+    <ClInclude Include="..\Public\Group_Block.h" />
     <ClInclude Include="..\Public\DummyObject.h" />
     <ClInclude Include="..\Public\DummyPlayer.h" />
     <ClInclude Include="..\Public\Editor_Define.h" />
@@ -176,7 +176,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
-    <ClCompile Include="..\Private\DummyCube.cpp" />
+    <ClCompile Include="..\Private\Group_Block.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
     <ClCompile Include="..\Private\DummyPlayer.cpp" />
     <ClCompile Include="..\Private\Fiona.cpp" />
@@ -223,6 +223,12 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>

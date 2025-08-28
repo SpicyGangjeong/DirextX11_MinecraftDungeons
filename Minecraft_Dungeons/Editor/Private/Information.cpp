@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Information.h"
-#include "DummyCube.h"
+#include "Group_Block.h"
 
 IMPLEMENT_SINGLETON(CInformation);
 

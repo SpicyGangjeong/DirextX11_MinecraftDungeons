@@ -8,7 +8,7 @@
 #include "Mesh.h"
 #include "DummyObject.h"
 #include "Information.h"
-#include "DummyCube.h"
+#include "Group_Block.h"
 #include "Chunk_Terrain.h"
 
 
@@ -182,17 +182,12 @@ void CLevel_LevelViewer::Ready_Maps()
 			for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 				vector<BLOCKINFO> vBlockContainer = {};
 				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
-				for (BLOCKINFO Info : vBlockContainer) {
-					CDummyCube* pObject = nullptr;
-					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
-						LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-						return;
-					}
-
-					CTransform* pTransform = pObject->Get_Component<CTransform>();
-					pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)Info.BlockPos[0], (_float)Info.BlockPos[1], (_float)Info.BlockPos[2], 1.f));
-					pObject->m_Info = Info;
+				CGroup_Block* pObject = nullptr;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+					return;
 				}
+				pObject->m_Info = vBlockContainer;
 			}
 		}
 	}

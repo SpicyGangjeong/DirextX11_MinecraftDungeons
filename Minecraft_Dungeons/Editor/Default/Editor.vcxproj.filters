@@ -108,7 +108,7 @@
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\DummyCube.h">
+    <ClInclude Include="..\Public\Group_Block.h">
       <Filter>02.GameObjects\DummyCube</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyPlayer.h">
@@ -196,7 +196,7 @@
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\DummyCube.cpp">
+    <ClCompile Include="..\Private\Group_Block.cpp">
       <Filter>02.GameObjects\DummyCube</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyPlayer.cpp">
@@ -237,6 +237,9 @@
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
   </ItemGroup>

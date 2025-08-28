@@ -29,7 +29,6 @@ private:
 	_uint		m_iSize[3] = { 38, 13, 42 };
 	_ubyte*		m_pBlockMasks	= { nullptr };
 
-	vector<DECOMPRESSED_BLOCKINFO> m_vInfo = {};
 	map<_uint, _uint> m_BlocksSet = {};
 	_char m_strPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 

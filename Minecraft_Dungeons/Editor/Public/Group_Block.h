@@ -10,25 +10,35 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CDummyCube final : public CGameObject
+class CGroup_Block final : public CGameObject
 {
 private:
-	CDummyCube(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CDummyCube(const CDummyCube& rhs);
-	virtual ~CDummyCube() = default;
+	CGroup_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CGroup_Block(const CGroup_Block& rhs);
+	virtual ~CGroup_Block() = default;
 
 public:
+	bool EnsureInstanceCapacity(UINT needed);
+	bool UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data);
+	void Make_InstanceBuffer();
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
-	_uint	m_iCubeID = { 0 };
-	BLOCKINFO m_Info = {};
+	vector<BLOCKINFO> m_Info = {};
+
 private:
-	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
+	ID3D11Buffer* m_pInstanceBuffer = { nullptr };
+	ID3D11Buffer* m_pVertexBuffer = { nullptr };
+	ID3D11Buffer* m_pIndexBuffer = { nullptr };
+	D3D11_BUFFER_DESC m_InstanceDesc = {};
+	UINT m_InstanceCapacity = { 0 };
+	_int m_iVertexCount = {};
+	_int m_iInstanceCount = {};
+	
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
@@ -37,7 +47,7 @@ private:
 	virtual HRESULT Bind_ShaderResources() override;
 
 public:
-	static CDummyCube* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CGroup_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
