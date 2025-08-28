@@ -84,6 +84,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 
 	m_pObject_Manager->Update(fTimeDelta);
 
+	m_pRenderer->Refresh_Renderer();
 	m_pObject_Manager->Late_Update(fTimeDelta);
 
 	m_pObject_Manager->Clear_DeadObj();
@@ -257,7 +258,7 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 }
 HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {
-	return m_pRenderer->Set_RenderState(eRenderState, wstrRenderStateTag);
+	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
 }
 
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)

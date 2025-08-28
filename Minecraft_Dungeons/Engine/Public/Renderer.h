@@ -11,31 +11,24 @@ private:
 	virtual ~CRenderer() = default;
 
 public:
-	HRESULT Initialize();
+	void	Refresh_Renderer();
+	void	Render();
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
-	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
-	void Render();
-
-private:
-	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
 
 private:
 	ID3D11Device*											m_pDevice = { nullptr };
 	ID3D11DeviceContext*									m_pContext = { nullptr };
 	list<class CGameObject*>								m_RenderObjects[ENUM_CLASS(RENDER::END)];
-	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {}; 
-	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
-	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
-
-
-	_float3								m_CubeViewFrustum[8] = {};
-	_float3								m_CubeNDC[8] = {
+	class CGameInstance*									m_pGameInstance = { nullptr };
+	_float4													m_vPlanes[6] = {};
+	_float3													m_CubeViewFrustum[8] = {};
+	_float3													m_CubeNDC[8] = {
 		{ -1.f, -1.f, 0.f }, { 1.f, -1.f, 0.f }, { 1.f, 1.f, 0.f }, { -1.f, 1.f, 0.f },
 		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
 	};
 
 private:
+	HRESULT Initialize();
 	void Render_Priority();
 	void Render_NonBlend();
 	void Render_Blend();

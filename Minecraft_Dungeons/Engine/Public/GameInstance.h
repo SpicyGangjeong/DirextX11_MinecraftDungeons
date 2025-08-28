@@ -83,7 +83,6 @@ public:
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
 
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #pragma endregion
 
 #pragma region ASSET_MANAGER
@@ -94,6 +93,7 @@ public:
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #ifdef ASSIMP_IMPORT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
 #endif // ASSIMP_IMPORT

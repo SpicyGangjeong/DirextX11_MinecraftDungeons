@@ -1,101 +1,60 @@
 ﻿#include "pch.h"
 #include "Renderer.h"
-
+#include "GameInstance.h"
 #include "GameObject.h"
 #include "UIObject.h"
+#include "Transform.h"
 
 
 CRenderer::CRenderer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
+	, m_pGameInstance { CGameInstance::GetInstance() }
 {
 	SAFE_ADDREF(m_pDevice);
 	SAFE_ADDREF(m_pContext);
+	SAFE_ADDREF(m_pGameInstance);
 }
 
 HRESULT CRenderer::Initialize()
 {
-	{
-		D3D11_RASTERIZER_DESC rsDesc = {};
-		rsDesc.FillMode = D3D11_FILL_SOLID;
-		rsDesc.CullMode = D3D11_CULL_NONE;
-		rsDesc.FrontCounterClockwise = false;
-		rsDesc.DepthClipEnable = true;
-		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
-	}
-	{
-		D3D11_RASTERIZER_DESC rsDesc = {};
-		rsDesc.FillMode = D3D11_FILL_WIREFRAME;
-		rsDesc.CullMode = D3D11_CULL_NONE;
-		rsDesc.FrontCounterClockwise = false;
-		rsDesc.DepthBias = 0;
-		rsDesc.SlopeScaledDepthBias = 0.f;
-		rsDesc.DepthBiasClamp = 0.f;
-		rsDesc.DepthClipEnable = true;
-		rsDesc.ScissorEnable = false;
-		rsDesc.MultisampleEnable = false;
-		rsDesc.AntialiasedLineEnable = false;
-		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"), &rsDesc);
-	}
-	{
-		D3D11_RASTERIZER_DESC rsDesc = {};
-		rsDesc.FillMode = D3D11_FILL_SOLID;
-		rsDesc.CullMode = D3D11_CULL_BACK;
-		rsDesc.FrontCounterClockwise = false;
-		rsDesc.DepthClipEnable = true;
-		rsDesc.ScissorEnable = true;
-		Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"), &rsDesc);
-	}
-	{
-		D3D11_BLEND_DESC bsDesc = {};
-		bsDesc.AlphaToCoverageEnable = FALSE;
-		bsDesc.IndependentBlendEnable = FALSE;
-
-		bsDesc.RenderTarget[0].BlendEnable = TRUE;
-
-		bsDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
-		bsDesc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
-		bsDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
-
-		bsDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
-		bsDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
-		bsDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
-
-		bsDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
-		Add_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC"), &bsDesc);
-	}
-	{
-		//typedef struct D3D11_DEPTH_STENCIL_DESC
-		//{
-		//	BOOL DepthEnable;
-		//	D3D11_DEPTH_WRITE_MASK DepthWriteMask;
-		//	D3D11_COMPARISON_FUNC DepthFunc;
-		//	BOOL StencilEnable;
-		//	UINT8 StencilReadMask;
-		//	UINT8 StencilWriteMask;
-		//	D3D11_DEPTH_STENCILOP_DESC FrontFace;
-		//	D3D11_DEPTH_STENCILOP_DESC BackFace;
-		//} 	D3D11_DEPTH_STENCIL_DESC;
-
-		//D3D11_DEPTH_STENCILOP_DESC allFaceDesc = {};
-		//allFaceDesc.StencilFailOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
-		//allFaceDesc.StencilDepthFailOp= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
-		//allFaceDesc.StencilPassOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
-		//allFaceDesc.StencilFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_ALWAYS;
-
-		//D3D11_DEPTH_STENCIL_DESC dsDesc = {};
-		//dsDesc.DepthEnable = FALSE;
-		//dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK::D3D11_DEPTH_WRITE_MASK_ZERO;
-		//dsDesc.DepthFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_LESS;
-		//dsDesc.StencilEnable = TRUE;
-		//dsDesc.StencilReadMask = 0xff;
-		//dsDesc.StencilWriteMask = 0xff;
-		//dsDesc.FrontFace = allFaceDesc;
-		//dsDesc.BackFace = allFaceDesc;
-
-		//Add_RenderState(RENDERSTATE::DEPTHSTENCIL, TEXT("DS_UI"), &dsDesc);
-	}
 	return S_OK;
+}
+
+void CRenderer::Refresh_Renderer()
+{
+	if (nullptr == m_pGameInstance->Get_CamPosition()) {
+		return;
+	}
+	_matrix matViewInv = m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW);
+	_matrix matProjInv = m_pGameInstance->Get_Transform_Matrix(D3DTS::PROJ);
+
+	matProjInv = XMMatrixInverse(nullptr, matProjInv);
+	matViewInv= XMMatrixInverse(nullptr, matViewInv);
+
+	memcpy_s(&m_CubeViewFrustum, sizeof(_float3) * 8, m_CubeNDC, sizeof(_float3) * 8);
+
+	for (int i = 0; i < 8; ++i) {
+		XMStoreFloat3(&m_CubeViewFrustum[i], XMVector3TransformCoord(XMVectorSet(m_CubeViewFrustum[i].x, m_CubeViewFrustum[i].y, m_CubeViewFrustum[i].z, 1.f), matProjInv));
+		XMStoreFloat3(&m_CubeViewFrustum[i], XMVector3TransformCoord(XMVectorSet(m_CubeViewFrustum[i].x, m_CubeViewFrustum[i].y, m_CubeViewFrustum[i].z, 1.f), matViewInv));
+	}
+	// 0(1, 3, 4), 6(2, 5, 7) ( 법선벡터 후보 )
+	// 0, 6( 한 점 후보)
+	//_float3								m_CubeNDC[8] = {
+	//	근	좌하	우하	우상	좌상
+	//	원	좌하	우하	우상	좌상
+	//		0,		1,		2,		3
+	//		4,		5,		6,		7
+	//{ -1.f, -1.f, 0.f }, { 1.f, -1.f, 0.f }, { 1.f, 1.f, 0.f }, { -1.f, 1.f, 0.f },
+	//{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
+	//};
+	_vector vPlanes[8] = {};
+	XMStoreFloat4(&m_vPlanes[0], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[0]), XMLoadFloat3(&m_CubeViewFrustum[3]), XMLoadFloat3(&m_CubeViewFrustum[4])));
+	XMStoreFloat4(&m_vPlanes[1], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[5]), XMLoadFloat3(&m_CubeViewFrustum[6]), XMLoadFloat3(&m_CubeViewFrustum[2])));
+	XMStoreFloat4(&m_vPlanes[2], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[1]), XMLoadFloat3(&m_CubeViewFrustum[2]), XMLoadFloat3(&m_CubeViewFrustum[3])));
+	XMStoreFloat4(&m_vPlanes[3], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[4]), XMLoadFloat3(&m_CubeViewFrustum[7]), XMLoadFloat3(&m_CubeViewFrustum[6])));
+	XMStoreFloat4(&m_vPlanes[4], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[0]), XMLoadFloat3(&m_CubeViewFrustum[4]), XMLoadFloat3(&m_CubeViewFrustum[5])));
+	XMStoreFloat4(&m_vPlanes[5], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[3]), XMLoadFloat3(&m_CubeViewFrustum[2]), XMLoadFloat3(&m_CubeViewFrustum[7])));
 }
 
 HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject)
@@ -106,18 +65,18 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	if (pRenderObject->isDead()) {
 		return E_FAIL;
 	}
-	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup || m_pGameInstance->Get_CurrentLevelID() == 3) {
+	// 프러스텀컬링 예외 추가
+	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup) {
 		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
 		SAFE_ADDREF(pRenderObject);
 		return S_OK;
 	}
 	_bool	bPossible = { true };
 	CTransform* pTransform = pRenderObject->Get_Component<CTransform>();
-	_float3 vPos = pTransform->Get_State(STATE::POSITION);
-	_float fCullRadius = pTransform->Get_CullRadius();
-
+	_float4 vPos = {}; XMStoreFloat4(&vPos, pTransform->Get_State(STATE::POSITION));
+	_float fCullRadius = pTransform->Get_Radius();
 	for (int i = 0; i < 6; ++i) {
-		if ((m_Planes[i].a * vPos.x + m_Planes[i].b * vPos.y + m_Planes[i].c * vPos.z + m_Planes[i].d) + fCullRadius < 0) {
+		if (XMVectorGetX(XMVector4Dot(XMLoadFloat4(&m_vPlanes[i]), XMLoadFloat4(&vPos))) + fCullRadius < 0) {
 			bPossible = false;
 			break;
 		}
@@ -127,87 +86,7 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 		SAFE_ADDREF(pRenderObject);
 		return S_OK;
 	}
-
 	return S_OK;
-}
-
-HRESULT CRenderer::Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc)
-{
-	void* pResult = { nullptr };
-	if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
-		// 없음
-		switch (eRenderState) {
-		case RENDERSTATE::RASTERIZE:
-		{
-			ID3D11RasterizerState* pOut = { nullptr };
-			if (FAILED(m_pDevice->CreateRasterizerState(static_cast<D3D11_RASTERIZER_DESC*>(pDesc), &pOut))) {
-				return E_FAIL;
-			}
-			m_mapRasterizerStates.emplace(wstrRenderStateTag, pOut);
-		}
-		break;
-		case RENDERSTATE::BLEND:
-		{
-			ID3D11BlendState* pOut = { nullptr };
-			if (FAILED(m_pDevice->CreateBlendState(static_cast<D3D11_BLEND_DESC*>(pDesc), &pOut))) {
-				return E_FAIL;
-			}
-			m_mapBlendStates.emplace(wstrRenderStateTag, pOut);
-		}
-			break;
-		case RENDERSTATE::DEPTHSTENCIL:
-		{
-			ID3D11DepthStencilState* pOut = { nullptr };
-			m_pDevice->CreateDepthStencilState(static_cast<D3D11_DEPTH_STENCIL_DESC*>(pDesc), &pOut);
-			m_mapDepthStencilState.emplace(wstrRenderStateTag, pOut);
-		}
-			break;
-		default:
-			return E_FAIL;
-			break;
-		}
-	}
-	else {
-		if (nullptr == pResult) {
-			assert(false); // 찾았는데 없으면? 어?
-		}
-		return E_FAIL;
-	}
-	return S_OK;
-}
-
-HRESULT CRenderer::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
-{
-	void* pResult = { nullptr };
-	if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
-		return E_FAIL;
-	}
-	else {
-		if (nullptr == pResult) {
-			assert(false); // 찾았는데 없으면? 어?
-			return E_FAIL;
-		}
-		switch (eRenderState) {
-		case RENDERSTATE::RASTERIZE:
-			m_pContext->RSSetState(static_cast<ID3D11RasterizerState*>(pResult));
-			return S_OK;
-			break;
-		case RENDERSTATE::BLEND:
-		{
-			_float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f }; // 보통 안씀
-			m_pContext->OMSetBlendState(static_cast<ID3D11BlendState*>(pResult), blendfactor, 0xffffffff); // 마스킹도 보통은 안씀
-			return S_OK;
-		}
-			break;
-		case RENDERSTATE::DEPTHSTENCIL:
-			 //m_pContext->OMSetDepthStencilState(static_cast<ID3D11DepthStencilState*>(pResult), 1);
-			return S_OK;
-			break;
-		default:
-			return E_FAIL;
-			break;
-		}
-	}
 }
 
 void CRenderer::Render()
@@ -216,44 +95,6 @@ void CRenderer::Render()
 	Render_NonBlend();
 	Render_Blend();
 	Render_UI();
-}
-
-HRESULT CRenderer::Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut)
-{
-	HRESULT hr = E_FAIL;
-	switch (eRenderState) {
-	case RENDERSTATE::RASTERIZE:
-	{
-		unordered_map<_wstring, ID3D11RasterizerState*>::iterator iter = m_mapRasterizerStates.find(wstrRenderStateTag);
-		if (iter != m_mapRasterizerStates.end()) {
-			*ppOut = (*iter).second;
-			hr = S_OK;
-		}
-	}
-		break;
-	case RENDERSTATE::BLEND:
-	{
-		unordered_map<_wstring, ID3D11BlendState*>::iterator iter = m_mapBlendStates.find(wstrRenderStateTag);
-		if (iter != m_mapBlendStates.end()) {
-			*ppOut = (*iter).second;
-			hr = S_OK;
-		}
-	}
-		break;
-	case RENDERSTATE::DEPTHSTENCIL:
-	{
-		unordered_map<_wstring, ID3D11DepthStencilState*>::iterator iter = m_mapDepthStencilState.find(wstrRenderStateTag);
-		if (iter != m_mapDepthStencilState.end()) {
-			*ppOut = (*iter).second;
-			hr = S_OK;
-		}
-	}
-		break;
-	default:
-		return hr;
-		break;
-	}
-	return hr;
 }
 
 void CRenderer::Render_Priority()
@@ -333,7 +174,7 @@ void CRenderer::Render_UI()
 
 	ID3D11RasterizerState* pRSOld = { nullptr };
 	m_pContext->RSGetState(&pRSOld);
-	if (FAILED(Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL")))) {
+	if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL")))) {
 		assert(false);
 		return;
 	}
@@ -341,7 +182,7 @@ void CRenderer::Render_UI()
 	_float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f };
 	_uint r = 0xffffffff;
 	m_pContext->OMGetBlendState(&pBSOld,blendfactor, &r);
-	if (FAILED(Set_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC")))) {
+	if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC")))) {
 		assert(false);
 		return;
 	}
@@ -389,21 +230,7 @@ void CRenderer::Free()
 		RenderObjects.clear();
 	}
 
-	for (auto& iter : m_mapRasterizerStates) {
-		SAFE_RELEASE((iter).second);
-	} 
-	m_mapRasterizerStates.clear();
-
-	for (auto& iter : m_mapBlendStates) {
-		SAFE_RELEASE((iter).second);
-	} 
-	m_mapBlendStates.clear();
-
-	for (auto& iter : m_mapDepthStencilState) {
-		SAFE_RELEASE((iter).second);
-	} 
-	m_mapDepthStencilState.clear();
-
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
+	SAFE_RELEASE(m_pGameInstance);
 }

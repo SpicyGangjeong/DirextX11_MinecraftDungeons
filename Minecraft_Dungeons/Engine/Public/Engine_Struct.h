@@ -18,7 +18,6 @@ typedef struct tagDecompressedBlockInfo {
 	_byte BlockMask;
 }DECOMPRESSED_BLOCKINFO;
 
-
 typedef struct tagModelDesc {
 	vector<class CMesh*>* pMeshes = { nullptr };
 	vector<class CMaterial*>* pMaterials = { nullptr };

@@ -53,12 +53,12 @@ HRESULT CDummyCube::Render()
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
 
-	//if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iCubeID))) {
-	//	return E_FAIL;
-	//}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_Info.BlockID))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iCubeID))) {
 		return E_FAIL;
 	}
+	//if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_Info.BlockID))) {
+	//	return E_FAIL;
+	//}
 
 	//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
 	//	return E_FAIL;
@@ -67,14 +67,14 @@ HRESULT CDummyCube::Render()
 		return E_FAIL;
 
 	for (int j = 0; j < 6; ++j) {
-		if (0 < (m_Info.BlockRenderSpace & (1 << j))) {
-			if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
-				return E_FAIL;
-			}
-		}
-		//if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
-		//	return E_FAIL;
+		//if (0 < (m_Info.BlockRenderSpace & (1 << j))) {
+		//	if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
+		//		return E_FAIL;
+		//	}
 		//}
+		if (FAILED(m_pModelCom->Render_Indexed(0, 6, (j * 6), 0))) {
+			return E_FAIL;
+		}
 	}
 
 	return S_OK;
