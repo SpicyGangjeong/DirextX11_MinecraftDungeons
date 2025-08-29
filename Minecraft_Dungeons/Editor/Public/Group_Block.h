@@ -18,9 +18,8 @@ private:
 	virtual ~CGroup_Block() = default;
 
 public:
-	bool EnsureInstanceCapacity(UINT needed);
-	bool UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data);
-	void Make_InstanceBuffer();
+	HRESULT EnsureInstanceCapacity(UINT needed);
+	HRESULT UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;

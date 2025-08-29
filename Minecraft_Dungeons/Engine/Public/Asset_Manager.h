@@ -36,7 +36,7 @@ private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, MODEL_DESC*>									m_mapModelDescription= {};
+	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {};
 	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};

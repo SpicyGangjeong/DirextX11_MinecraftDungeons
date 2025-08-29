@@ -211,11 +211,13 @@ HRESULT CGroup_Block::Initialize(void* pArg)
 	return S_OK;
 }
 
-bool CGroup_Block::EnsureInstanceCapacity(UINT needed)
+HRESULT CGroup_Block::EnsureInstanceCapacity(UINT needed)
 {
-	if (m_pInstanceBuffer && m_InstanceCapacity >= needed) return true;
+	if (m_pInstanceBuffer && m_InstanceCapacity >= needed) {
+		return S_OK;
+	}
 
-	m_InstanceCapacity = std::max<UINT>(needed, 1);
+	m_InstanceCapacity = max(needed, 1);
 
 	D3D11_BUFFER_DESC desc{};
 	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
@@ -223,51 +225,28 @@ bool CGroup_Block::EnsureInstanceCapacity(UINT needed)
 	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 
-	return SUCCEEDED(m_pDevice->CreateBuffer(&desc, nullptr, &m_pInstanceBuffer));
+	if (FAILED(m_pDevice->CreateBuffer(&desc, nullptr, &m_pInstanceBuffer))) {
+		return E_FAIL;
+	}
+	return S_OK;
 }
 
-bool CGroup_Block::UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data)
+HRESULT CGroup_Block::UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data)
 {
-	if (!EnsureInstanceCapacity((UINT)data.size())) return false;
-	if (data.empty()) return true;
+	if (FAILED(EnsureInstanceCapacity((UINT)data.size()))) {
+		return E_FAIL;
+	}
+	if (data.empty()) {
+		return S_OK;
+	}
 
 	D3D11_MAPPED_SUBRESOURCE mapped{};
-	if (FAILED(m_pContext->Map(m_pInstanceBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped)))
-		return false;
+	if (FAILED(m_pContext->Map(m_pInstanceBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped))){
+		return E_FAIL;
+	}
 	memcpy(mapped.pData, data.data(), data.size() * sizeof(INSTANCEBLOCK));
 	m_pContext->Unmap(m_pInstanceBuffer, 0);
-	return true;
-}
-
-void CGroup_Block::Make_InstanceBuffer()
-{
-	m_iInstanceCount = (_int)m_Info.size();
-	if (m_iInstanceCount == 0) {
-		return;
-	}
-
-	INSTANCEBLOCK* pInstances = new INSTANCEBLOCK[m_iInstanceCount];
-	for (int i = 0; i < m_iInstanceCount; ++i) {
-		pInstances[i].vInstancePosition = { _float3((_float)m_Info[i].BlockPos[0], (_float)m_Info[i].BlockPos[1], (_float)m_Info[i].BlockPos[2]) };
-		pInstances[i].fInstanceTextureIndex = m_Info[i].BlockID;
-	}
-
-	m_InstanceDesc.Usage = D3D11_USAGE_DYNAMIC;
-	m_InstanceDesc.ByteWidth = sizeof(INSTANCEBLOCK) * m_iInstanceCount;
-	m_InstanceDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	m_InstanceDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-	m_InstanceDesc.MiscFlags = 0;
-	m_InstanceDesc.StructureByteStride = 0;
-
-	D3D11_SUBRESOURCE_DATA InitialInstanceBufferData{};
-	InitialInstanceBufferData.pSysMem = pInstances;
-	InitialInstanceBufferData.SysMemPitch = 0;
-	InitialInstanceBufferData.SysMemSlicePitch = 0;
-	if (FAILED(m_pDevice->CreateBuffer(&m_InstanceDesc, &InitialInstanceBufferData, &m_pInstanceBuffer))) {
-		assert(false);
-		return;
-	}
-	Safe_Delete_Array(pInstances);
+	return S_OK;
 }
 
 void CGroup_Block::Priority_Update(_float fTimeDelta)
@@ -289,34 +268,37 @@ HRESULT CGroup_Block::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	const int count = (int)m_Info.size();
-	if (count <= 0)
-		return S_OK; // 그릴 게 없으면 OK 반환
+	const int count = (_int)m_Info.size();
+	if (count <= 0) {
+		return S_OK;
+	}
 
-	std::vector<INSTANCEBLOCK> inst(count);
+	vector<INSTANCEBLOCK> Instances(count);
 	for (int i = 0; i < count; ++i)
 	{
-		inst[i].vInstancePosition = XMFLOAT3(
+		Instances[i].vInstancePosition = XMFLOAT3(
 			(_float)m_Info[i].BlockPos[0],
 			(_float)m_Info[i].BlockPos[1],
 			(_float)m_Info[i].BlockPos[2]);
-		inst[i].fInstanceTextureIndex = m_Info[i].BlockID; // 정수면 uint 권장
+		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID; // 정수면 uint 권장
 	}
-	if (!UpdateInstanceBuffer(inst)) return E_FAIL;
-	 // IA 바인딩
+	if (FAILED(UpdateInstanceBuffer(Instances))) {
+		return E_FAIL;
+	}
+
     UINT strides[2] = { sizeof(VTXBLOCK), sizeof(INSTANCEBLOCK) };
     UINT offsets[2] = { 0, 0 };
     ID3D11Buffer* buffers[2] = { m_pVertexBuffer, m_pInstanceBuffer };
+
 	m_pContext->IASetVertexBuffers(0, 2, buffers, strides, offsets);
 	m_pContext->IASetIndexBuffer(m_pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
 	m_pContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-	// 텍스처/셰이더 바인딩
-	m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", 3);
-	if (FAILED(m_pShaderCom->Begin(0)))
+	if (FAILED(m_pShaderCom->Begin(0))){
 		return E_FAIL;
+	}
 
-	m_pContext->DrawIndexedInstanced(36, count, 0, 0, 0);
+	m_pContext->DrawIndexedInstanced(36, count, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
 
 	return S_OK;
 }
@@ -355,12 +337,12 @@ HRESULT CGroup_Block::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
-	//if (FAILED(m_pTextureCom->Bind_ShaderResources(m_pShaderCom, "g_DiffuseTexture", 0, UINT_MAX))) {
-	//	return E_FAIL;
-	//}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", 3))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResources(m_pShaderCom, "g_DiffuseTextureArray", 0, UINT_MAX))) {
 		return E_FAIL;
 	}
+	//if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", 3))) {
+	//	return E_FAIL;
+	//}
 	return S_OK;
 }
 

@@ -1,7 +1,7 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
-texture2D g_DiffuseTexture;
+Texture2DArray g_DiffuseTextureArray;
 
 
 sampler DefaultSampler = sampler_state
@@ -63,7 +63,7 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
+    Out.vColor = g_DiffuseTextureArray.Sample(DefaultSampler, float3(In.vTexCoord, In.INSTANCETEXTUREINDEX));
     
     clip(Out.vColor.a - 0.01f);
     
