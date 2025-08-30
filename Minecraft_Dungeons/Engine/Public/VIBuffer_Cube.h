@@ -12,6 +12,7 @@ protected:
 	virtual ~CVIBuffer_Cube() = default;
 	
 public:
+	HRESULT Bind_Resources();
 	HRESULT Bind_Resources(_uint iStartSlot, _uint iNumBuffer, vector<ID3D11Buffer*>& pBuffer, vector<_uint>& strides, vector<_uint>& offsets);
 
 private:

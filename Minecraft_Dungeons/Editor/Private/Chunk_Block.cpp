@@ -31,6 +31,11 @@ HRESULT CChunk_Block::Initialize(void* pArg)
 	return S_OK;
 }
 
+void CChunk_Block::Set_Info(vector<BLOCKINFO>& infos)
+{
+	m_Info = infos;
+}
+
 HRESULT CChunk_Block::CheckInstanceCapacity(_uint iNeed)
 {
 	if (m_pInstanceBuffer && m_InstanceCapacity >= iNeed) {
@@ -125,6 +130,35 @@ HRESULT CChunk_Block::Render()
 
 	return S_OK;
 }
+
+
+HRESULT CChunk_Block::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	_uint iSize = (_uint)m_Info.size() * (_uint)sizeof(BLOCKINFO);
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, m_Info.data(), iSize, &dwByte, nullptr);
+	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
+	return S_OK;
+}
+
+HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_Info.resize(iSize / sizeof(BLOCKINFO));
+	if (!ReadFile(hFile, m_Info.data(), iSize, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	_float4x4 tempWorldMatrix = {};
+	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pTransformCom->Set_WorldMatrix(&tempWorldMatrix);
+	return S_OK;
+}
+
 
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {

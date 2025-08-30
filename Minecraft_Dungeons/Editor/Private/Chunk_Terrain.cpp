@@ -70,6 +70,15 @@ HRESULT CChunk_Terrain::Render()
 	return S_OK;
 }
 
+HRESULT CChunk_Terrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte) {
+	return m_pVIBufferCom->SaveAsBinary(hFile, dwByte);
+}
+
+HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	return m_pVIBufferCom->LoadAsBinary(hFile, dwByte);
+}
+
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(pArg))) {

@@ -338,6 +338,22 @@ _float3 CGameInstance::Get_MouseMove()
 	return m_pMouse_Manager->Get_MouseMove();
 }
 
+void    CGameInstance::Picking()
+{
+	return m_pMouse_Manager->Picking();
+}
+HRESULT CGameInstance::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
+{
+	return m_pMouse_Manager->Ray_WorldToLocal(InvWorldMatrix);
+}
+_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InLocalSapce(vPointA, vPointB, vPointC, pOut);
+}
+_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InWorldSapce(vPointA, vPointB, vPointC, pOut);
+}
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
 	return m_pMouse_Manager->Get_MouseViewPortPos();

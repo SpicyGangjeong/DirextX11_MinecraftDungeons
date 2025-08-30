@@ -2,6 +2,7 @@
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
+#include "VIBuffer_Cube.h"
 
 
 CChunk::CChunk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -29,6 +30,26 @@ void CChunk::Late_Update(_float fTimeDelta)
 
 HRESULT CChunk::Render()
 {
+	ID3D11RasterizerState* pRsOld = {};
+	m_pContext->RSGetState(&pRsOld);
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
+
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Begin(0))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pVIBufferCom->Render())) {
+		return E_FAIL;
+	}
+
+	m_pContext->RSSetState(pRsOld);
+	SAFE_RELEASE(pRsOld);
+
 	return S_OK;
 }
 
@@ -39,6 +60,44 @@ void CChunk::Move(_fvector fvMovement)
 	m_pTerrain->Get_Component<CTransform>()->Move(fvMovement);
 }
 
+HRESULT CChunk::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
+	_uint iSize = (_uint)m_strPathWithID.length();
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, m_strPathWithID.data(), iSize, &dwByte, nullptr);
+	if (FAILED(m_pBlocks->SaveAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTerrain->SaveAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CChunk::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	_float4x4 TempWorldMatrix = {};
+	if (!ReadFile(hFile, &TempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pTransformCom->Set_WorldMatrix(&TempWorldMatrix);
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_strPathWithID.resize(iSize);
+	if (!ReadFile(hFile, (void*)m_strPathWithID.data(), iSize, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pBlocks->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTerrain->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 
 HRESULT CChunk::Initialize_Prototype()
 {
@@ -54,17 +113,23 @@ HRESULT CChunk::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-
 	CHUNK_DESC* pDesc = static_cast<CHUNK_DESC*>(pArg);
 	m_pBlocks = pDesc->pBlocks;
 	m_pTerrain = pDesc->pTerrain;
 	m_strPathWithID = pDesc->m_strPathWithID;
 	SAFE_ADDREF(m_pBlocks);
 	SAFE_ADDREF(m_pTerrain);
-	_fvector fvMovement = XMLoadFloat4(&pDesc->vPosition);
+	_vector fvMovement = XMLoadFloat4(&pDesc->vPosition);
+
 	m_pTransformCom->Move(fvMovement);
+	m_pTransformCom->Set_Scale(pDesc->vScale);
+
+	//TODO
+	fvMovement = XMVectorSubtract(fvMovement, XMVectorSet(pDesc->vScale.x * 0.5f, pDesc->vScale.y * 0.5f, pDesc->vScale.z * 0.5f, 0.f));
+
 	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
 	m_pTerrain->Get_Component<CTransform>()->Move(fvMovement);
+
 
 	return S_OK;
 }
@@ -72,11 +137,32 @@ HRESULT CChunk::Initialize(void* pArg)
 HRESULT CChunk::Ready_Components(void* pArg)
 {
 	__super::Ready_Components(pArg);
+
+
+	if (FAILED(Add_Component<CVIBuffer_Cube>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pVIBufferCom))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pShaderCom,
+		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 
 HRESULT CChunk::Bind_ShaderResources()
 {
+	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -109,6 +195,8 @@ void CChunk::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pVIBufferCom);
+	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pBlocks);
 	SAFE_RELEASE(m_pTerrain);
 }

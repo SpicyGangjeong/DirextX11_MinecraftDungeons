@@ -23,6 +23,8 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
 private:

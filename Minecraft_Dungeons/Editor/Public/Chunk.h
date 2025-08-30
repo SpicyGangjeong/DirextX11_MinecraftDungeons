@@ -4,6 +4,11 @@
 
 #include "GameObject.h"
 
+NS_BEGIN(Engine)
+class CShader;
+class CVIBuffer_Cube;
+NS_END
+
 NS_BEGIN(Editor)
 
 class CChunk final : public CGameObject
@@ -13,6 +18,7 @@ public:
 		class CChunk_Block* pBlocks = { nullptr };
 		class CChunk_Terrain* pTerrain = { nullptr };
 		_float4 vPosition = {};
+		_float3 vScale = {};
 		_string m_strPathWithID = {};
 	}CHUNK_DESC;
 private:
@@ -26,13 +32,18 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	void Move(_fvector fvMovement);
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 private:
 	_uint m_iWidthX = {};
 	_uint m_iWidthY = {};
 	_uint m_iWidthZ = {};
-	class CChunk_Block* m_pBlocks = { nullptr };
-	class CChunk_Terrain* m_pTerrain = { nullptr };
+	class CChunk_Block*		m_pBlocks = { nullptr };
+	class CChunk_Terrain*	m_pTerrain = { nullptr };
+	class CVIBuffer_Cube*	m_pVIBufferCom = { nullptr };
+	class CShader*			m_pShaderCom = { nullptr };
+
 	_string m_strPathWithID = {};
 private:
 	virtual HRESULT Initialize_Prototype();

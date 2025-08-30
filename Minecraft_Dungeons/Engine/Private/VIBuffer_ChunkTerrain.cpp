@@ -11,6 +11,34 @@ CVIBuffer_ChunkTerrain::CVIBuffer_ChunkTerrain(const CVIBuffer_ChunkTerrain& rhs
 {
 }
 
+HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	DWORD iSize = (DWORD)m_targetValue.size();
+	WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
+	WriteFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr);
+	return S_OK;
+}
+HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	DWORD iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_targetValue.resize(iSize);
+	if (!ReadFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
 HRESULT CVIBuffer_ChunkTerrain::Initialize_Prototype()
 {
 	return S_OK;
@@ -18,7 +46,13 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize_Prototype()
 
 HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 {
+	if (pArg == nullptr) {
+		return S_OK;
+	}
 	VIBuffer_ChunkTerrain_Desc* pDesc = static_cast<VIBuffer_ChunkTerrain_Desc*>(pArg);
+
+	m_targetValue = pDesc->target;
+	m_targetValue.shrink_to_fit();
 
 	m_iNumVerticesX = pDesc->ptPos.x;
 	m_iNumVerticesZ = pDesc->ptPos.y;

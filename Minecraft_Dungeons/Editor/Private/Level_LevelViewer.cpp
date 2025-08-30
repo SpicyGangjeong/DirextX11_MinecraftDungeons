@@ -21,17 +21,10 @@ CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContex
 
 HRESULT CLevel_LevelViewer::Initialize()
 {
-	if (FAILED(Ready_Lights())) {
-		return E_FAIL;
-	}
-
 	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
 	}
 	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
-		return E_FAIL;
-	}
-	if (FAILED(Ready_Layer_Cubes(TEXT("Layer_Cubes")))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -45,10 +38,9 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	}
 	Render_Objects();
 
-	Render_UnUsedTerrains();
-
 	if (!m_bMapCreated) {
 		Ready_Maps();
+		return;
 	}
 	Render_UnusedMaps();
 	Render_UsedBlockID();
@@ -57,13 +49,6 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 HRESULT CLevel_LevelViewer::Render()
 {
 	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
-	return S_OK;
-}
-
-HRESULT CLevel_LevelViewer::Ready_Lights()
-{
-
-
 	return S_OK;
 }
 
@@ -94,11 +79,6 @@ HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_LevelViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
-{
-	return S_OK;
-}
-
 HRESULT CLevel_LevelViewer::Render_Welcome()
 {
 	GUI::Begin("option");
@@ -114,14 +94,84 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	return S_OK; 
 }
 
-HRESULT CLevel_LevelViewer::Render_UnUsedTerrains()
-{
-	return E_NOTIMPL;
-}
-
 HRESULT CLevel_LevelViewer::Render_UnusedMaps()
 {
-	return E_NOTIMPL;
+	static int item_current = 0;
+	
+	GUI::Begin("Template_Chunk");
+	if (GUI::Button("Generate")) {
+		 //m_strSelectedChunk = m_strTemplateChunks[item_current];
+
+		 //CChunk::CHUNK_DESC chunkDesc = {};
+		 //// Terrain
+		 //{
+			// CChunk_Terrain* pObject = { nullptr };
+			// if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+			//	 CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+			//	 assert(false);
+			//	 return E_FAIL;
+			// }
+
+			// CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
+			//	 (*iter).second.ubyteWalkableplane,
+			//	 //(*iter).second.ubyteHeightplane,
+			//	 {(*iter).second.Size[0], (*iter).second.Size[2]}
+			// };
+
+			// if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+			//	 &pObject->m_pVIBufferCom, &Desc))) {
+			//	 assert(false);
+			//	 return E_FAIL;
+			// }
+			// m_pGeneratedTerrain.push_back(pObject);
+
+
+			// chunkDesc.pTerrain = pObject;
+		 //}
+
+		 //// Block
+		 //{
+			// vector<BLOCKINFO> vBlockContainer = {};
+			// CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+			// CChunk_Block* pObject = nullptr;
+			// if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+			//	 LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+			//	 return E_FAIL;
+			// }
+			// pObject->Set_Info(vBlockContainer);
+			// for (auto& iter : vBlockContainer) {
+			//	 if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
+			//		 m_BlocksSet.emplace(iter.BlockID, 1);
+			//	 }
+
+			//	 else {
+			//		 m_BlocksSet[iter.BlockID]++;
+			//	 }
+			// }
+			// m_pGeneratedBlocks.push_back(pObject);
+			// chunkDesc.pBlocks = pObject;
+		 //}
+
+		 //if (chunkDesc.pBlocks == nullptr || chunkDesc.pTerrain == nullptr) {
+			// assert(false);
+			// return E_FAIL;
+		 //}
+		 //// Chunk
+		 //{
+			// CChunk* pObject = nullptr;
+			// chunkDesc.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
+			// chunkDesc.vScale = { (_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2] };
+			// if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+			//	 LAYER_CUBE, &chunkDesc, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+			//	 return;
+			// }
+			// m_TemplateChunk.emplace((*iter).first.c_str(), pObject);
+			// m_strTemplateChunks.push_back((*iter).first.c_str());
+		 //}
+		 //
+	}
+	GUI::End();
+	return S_OK;
 }
 
 HRESULT CLevel_LevelViewer::Render_UsedBlockID()
@@ -130,10 +180,6 @@ HRESULT CLevel_LevelViewer::Render_UsedBlockID()
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
 	}
 	return S_OK;
-}
-
-void CLevel_LevelViewer::Ready_Terrains()
-{
 }
 
 void CLevel_LevelViewer::Ready_Maps()
@@ -146,7 +192,7 @@ void CLevel_LevelViewer::Ready_Maps()
 		m_pGeneratedBlocks.reserve(pMember->size());
 		m_pGeneratedTerrain.reserve(pMember->size());
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-			CChunk::CHUNK_DESC Elements = {};
+			CChunk::CHUNK_DESC chunkDesc = {};
 			// Terrain
 			{
 				if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
@@ -174,14 +220,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				m_pGeneratedTerrain.push_back(pObject);
 
 
-
-
-
-
-
-
-
-				Elements.pTerrain = pObject;
+				chunkDesc.pTerrain = pObject;
 			}
 
 			// Block
@@ -193,7 +232,7 @@ void CLevel_LevelViewer::Ready_Maps()
 					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					return;
 				}
-				pObject->m_Info = vBlockContainer;
+				pObject->Set_Info(vBlockContainer);
 				for (auto& iter : vBlockContainer) {
 					if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
 						m_BlocksSet.emplace(iter.BlockID, 1);
@@ -204,21 +243,24 @@ void CLevel_LevelViewer::Ready_Maps()
 					}
 				}
 				m_pGeneratedBlocks.push_back(pObject);
-				Elements.pBlocks = pObject;
+				chunkDesc.pBlocks = pObject;
 			}
 
-			if (Elements.pBlocks == nullptr || Elements.pTerrain == nullptr) {
+			if (chunkDesc.pBlocks == nullptr || chunkDesc.pTerrain == nullptr) {
 				assert(false);
 				continue;
 			}
 			// Chunk
 			{
 				CChunk* pObject = nullptr;
-				Elements.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
+				chunkDesc.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
+				chunkDesc.vScale = { (_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2] };
 				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
-					LAYER_CUBE, &Elements, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+					LAYER_CUBE, &chunkDesc, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					return;
 				}
+				m_TemplateChunk.emplace((*iter).first.c_str(), pObject);
+				m_strTemplateChunks.push_back((*iter).first.c_str());
 			}
 		}
 
@@ -240,6 +282,95 @@ HRESULT CLevel_LevelViewer::Render_Objects()
 	// GUI::Button();
 	GUI::End();
 	return E_NOTIMPL;
+}
+
+HRESULT CLevel_LevelViewer::SaveAsBinary(_string strPath)
+{
+	_wstring wstrPath = CMyTools::ToWstring(strPath);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+	
+	_uint iSize = (_uint)m_CombinedChunk.size();
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	for (_uint i = 0; i < iSize; ++i) {
+		if (FAILED(m_CombinedChunk[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+	CloseHandle(hFile);
+
+	MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
+{
+	_wstring wstrPath = CMyTools::ToWstring(strPath);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_READ, NULL,
+		NULL, OPEN_EXISTING,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+	
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_CombinedChunk.resize(iSize);
+
+	typedef struct tagChunkDesc : public CTransform::TRANSFORM_DESC {
+		class CChunk_Block* pBlocks = { nullptr };
+		class CChunk_Terrain* pTerrain = { nullptr };
+		_float4 vPosition = {};
+		_float3 vScale = {};
+		_string m_strPathWithID = {};
+	}CHUNK_DESC;
+	for (_uint i = 0; i < iSize; ++i) {
+		CHUNK_DESC chunkDesc = {};
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+			CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
+			return;
+		}
+		if (FAILED(chunkDesc.pTerrain->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+			&chunkDesc.pTerrain->m_pVIBufferCom))) {
+			return;
+		}
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+			LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
+			return;
+		}
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &chunkDesc, nullptr, (CGameObject**)&m_CombinedChunk[i]))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_CombinedChunk[i]->LoadAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+
+	CloseHandle(hFile);
+
+	return S_OK;
 }
 
 HRESULT CLevel_LevelViewer::Load_Model(const _char* pModelFilePath)

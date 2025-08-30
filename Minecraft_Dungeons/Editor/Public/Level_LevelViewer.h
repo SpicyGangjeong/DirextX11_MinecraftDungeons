@@ -31,27 +31,28 @@ private:
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
+	vector<_string> m_strTemplateChunks = {};
+	_string m_strSelectedChunk = "";
 	const _char* m_szLevelName = "spidercave.json";
 
 	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
 	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
-	vector<class CChunk*> m_pCombinedChunk = {};
+	map<_string, class CChunk*> m_TemplateChunk = {};
 
+	vector<class CChunk*> m_CombinedChunk = {};
 
 private:
 	virtual HRESULT Initialize() override;
-	HRESULT Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
-	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
+	void	Ready_Maps();
 
 	HRESULT Render_Welcome();
-	HRESULT Render_UnUsedTerrains();
 	HRESULT Render_UnusedMaps();
 	HRESULT Render_UsedBlockID();
-	void Ready_Terrains();
-	void Ready_Maps();
 	HRESULT Render_Objects();
+	HRESULT SaveAsBinary(_string strPath);
+	HRESULT LoadAsBinary(_string strPath);
 
 private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath);

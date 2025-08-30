@@ -14,8 +14,7 @@ namespace Editor {
 		float				BlockPos[3];
 		unsigned char		BlockID;
 		unsigned char		BlockRenderSpace;
-		list<unsigned char> BlockMasks;
-
+		unsigned char		BlockMasks[3];
 		// CUBE_RIGHT			0
 		// CUBE_LEFT			1
 		// CUBE_TOP				2

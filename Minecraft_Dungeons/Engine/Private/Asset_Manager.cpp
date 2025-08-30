@@ -189,6 +189,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
 
     if (hFile == INVALID_HANDLE_VALUE)
     {
+        CloseHandle(hFile);
         return E_FAIL;
     }
 

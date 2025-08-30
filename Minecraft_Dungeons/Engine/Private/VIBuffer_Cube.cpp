@@ -11,6 +11,11 @@ CVIBuffer_Cube::CVIBuffer_Cube(const CVIBuffer_Cube& rhs)
 {
 }
 
+HRESULT CVIBuffer_Cube::Bind_Resources()
+{
+	return __super::Bind_Resources();
+}
+
 HRESULT CVIBuffer_Cube::Bind_Resources(_uint iStartSlot, _uint iNumBuffer, vector<ID3D11Buffer*>& pBuffer, vector<_uint>& strides, vector<_uint>& offsets)
 {
 	vector<ID3D11Buffer*> vBuffers;

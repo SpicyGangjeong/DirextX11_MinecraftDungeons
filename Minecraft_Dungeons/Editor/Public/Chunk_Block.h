@@ -19,20 +19,24 @@ private:
 	virtual ~CChunk_Block() = default;
 
 public:
+	void Set_Info( vector<BLOCKINFO>& infos);
 	HRESULT CheckInstanceCapacity(_uint iNeed);
 	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+public:
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
-	vector<BLOCKINFO> m_Info = {};
 
 private:
-	CShader*		m_pShaderCom = { nullptr };
-	CVIBuffer_Cube* m_pVIBufferCom = { nullptr };
-	CTexture*		m_pTextureCom = { nullptr };
-	ID3D11Buffer* m_pInstanceBuffer = { nullptr };
+	vector<BLOCKINFO>	m_Info = {};
+	CShader*			m_pShaderCom = { nullptr };
+	CVIBuffer_Cube*		m_pVIBufferCom = { nullptr };
+	CTexture*			m_pTextureCom = { nullptr };
+	ID3D11Buffer*		m_pInstanceBuffer = { nullptr };
 
 	_uint m_InstanceCapacity = { 0 };
 	
