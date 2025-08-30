@@ -24,7 +24,6 @@ private:
 	_bool		m_bOpenLoadMenu = { false };
 	_bool		m_bOpenSaveMenu = { false };
 	_bool		m_bWelcome = { true };
-	_bool		m_bTerrainCreated = { false };
 	_bool		m_bMapCreated = { false };
 
 	map<_uint, _uint> m_BlocksSet = {};
@@ -34,16 +33,22 @@ private:
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
 	const _char* m_szLevelName = "spidercave.json";
 
+	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
+	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
+	vector<class CChunk*> m_pCombinedChunk = {};
+
+
 private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
+
 	HRESULT Render_Welcome();
-	HRESULT Render_Terrains();
-	HRESULT Render_Maps();
-	HRESULT Render_BlockID();
+	HRESULT Render_UnUsedTerrains();
+	HRESULT Render_UnusedMaps();
+	HRESULT Render_UsedBlockID();
 	void Ready_Terrains();
 	void Ready_Maps();
 	HRESULT Render_Objects();

@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Information.h"
-#include "Group_Block.h"
+#include "Chunk_Block.h"
 
 IMPLEMENT_SINGLETON(CInformation);
 
@@ -63,9 +63,9 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 		ObjectGroupMember ObjectGroup = {};
 
 		ObjectGroup.strId			 = member[m_szObjectGroupMember[0]];
-		if (m_TilesMember.find(ObjectGroup.strId) == m_TilesMember.end()) {
-			continue;
-		}
+		//if (m_TilesMember.find(ObjectGroup.strId) == m_TilesMember.end()) {
+		//	continue;
+		//}
 
 		if (member[m_szObjectGroupMember[1]].is_string()) { ObjectGroup.ubyteBlocks			= DecompressZLibString(member[m_szObjectGroupMember[1]]); }
 		if (member[m_szObjectGroupMember[2]].is_string()) { ObjectGroup.ubyteBoundaries		= DecompressZLibString(member[m_szObjectGroupMember[2]]); }
@@ -84,7 +84,7 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 		ObjectGroup.Regions			 = member[m_szObjectGroupMember[13]];
 		ObjectGroup.Tags			 = member[m_szObjectGroupMember[14]];
 
-		m_ObjectGroupMember.emplace(ObjectGroup.strId, ObjectGroup);
+		m_ObjectGroupMember.emplace(strPath + ObjectGroup.strId, ObjectGroup);
 	}
 	
 	return;
@@ -119,9 +119,9 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 						continue;
 					}
 					vBlockContainer[iIndex].BlockID = in.ubyteBlocks[iIndex];
-					vBlockContainer[iIndex].BlockPos[0] = (_float)in.Pos[0] + (_float)iIndexX;
-					vBlockContainer[iIndex].BlockPos[1] = (_float)in.Pos[1] + (_float)iIndexY + in.Y - 0.65f;
-					vBlockContainer[iIndex].BlockPos[2] = (_float)in.Pos[2] + (_float)iIndexZ;
+					vBlockContainer[iIndex].BlockPos[0] = (_float)iIndexX;
+					vBlockContainer[iIndex].BlockPos[1] = (_float)iIndexY + in.Y;
+					vBlockContainer[iIndex].BlockPos[2] = (_float)iIndexZ;
 				}
 			}
 		}

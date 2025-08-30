@@ -142,9 +142,6 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Cube">
       <UniqueIdentifier>{2bae563a-a828-4ed7-9a7e-00ddbd0e599d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\01.Level\Chunk">
-      <UniqueIdentifier>{ba531358-7f99-4f6e-9eec-b0980c1eb10b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\05.Model\Bone">
       <UniqueIdentifier>{5d4fcf70-c79c-4571-a2f9-e2fe2e930c02}</UniqueIdentifier>
     </Filter>
@@ -648,9 +645,6 @@
     <ClInclude Include="..\Public\VIBuffer_Cube.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Chunk.h">
-      <Filter>02.Element\01.Level\Chunk</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Bone.h">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>
     </ClInclude>
@@ -781,9 +775,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_Cube.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Chunk.cpp">
-      <Filter>02.Element\01.Level\Chunk</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Bone.cpp">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>

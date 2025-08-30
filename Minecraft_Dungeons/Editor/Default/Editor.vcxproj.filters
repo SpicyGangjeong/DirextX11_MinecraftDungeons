@@ -43,9 +43,6 @@
     <Filter Include="02.GameObjects\DebugCamera">
       <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\DummyCube">
-      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DummyPlayer">
       <UniqueIdentifier>{778dac8b-4d0c-4459-8c64-55f529646b04}</UniqueIdentifier>
     </Filter>
@@ -70,8 +67,14 @@
     <Filter Include="99.Define\json">
       <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Chunk_Terrrain">
+    <Filter Include="02.GameObjects\Chunk">
+      <UniqueIdentifier>{1d3be78b-3990-4eef-ae55-7e7ab709816e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Terrain">
       <UniqueIdentifier>{e1cb81d7-4f4c-4aff-a462-0718c4e92892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Block">
+      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -108,8 +111,8 @@
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Group_Block.h">
-      <Filter>02.GameObjects\DummyCube</Filter>
+    <ClInclude Include="..\Public\Chunk_Block.h">
+      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyPlayer.h">
       <Filter>02.GameObjects\DummyPlayer</Filter>
@@ -154,7 +157,10 @@
       <Filter>99.Define</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Terrain.h">
-      <Filter>02.GameObjects\Chunk_Terrrain</Filter>
+      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk.h">
+      <Filter>02.GameObjects\Chunk</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -196,8 +202,8 @@
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Group_Block.cpp">
-      <Filter>02.GameObjects\DummyCube</Filter>
+    <ClCompile Include="..\Private\Chunk_Block.cpp">
+      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyPlayer.cpp">
       <Filter>02.GameObjects\DummyPlayer</Filter>
@@ -218,7 +224,10 @@
       <Filter>03.Information</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp">
-      <Filter>02.GameObjects\Chunk_Terrrain</Filter>
+      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk.cpp">
+      <Filter>02.GameObjects\Chunk</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

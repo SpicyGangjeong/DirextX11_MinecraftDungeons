@@ -8,7 +8,8 @@
 #include "Mesh.h"
 #include "DummyObject.h"
 #include "Information.h"
-#include "Group_Block.h"
+#include "Chunk.h"
+#include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
 
 
@@ -44,16 +45,13 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	}
 	Render_Objects();
 
-	if (!m_bTerrainCreated) {
-		Ready_Terrains();
-	}
-	Render_Terrains();
+	Render_UnUsedTerrains();
 
 	if (!m_bMapCreated) {
 		Ready_Maps();
 	}
-	Render_Maps();
-	Render_BlockID();
+	Render_UnusedMaps();
+	Render_UsedBlockID();
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -113,21 +111,20 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 		CInformation::GetInstance()->DecodeJson_Level(szPath);
 	}
 	GUI::End();
-	return S_OK;
+	return S_OK; 
 }
 
-HRESULT CLevel_LevelViewer::Render_Terrains()
-{
-	
-	return E_NOTIMPL;
-}
-
-HRESULT CLevel_LevelViewer::Render_Maps()
+HRESULT CLevel_LevelViewer::Render_UnUsedTerrains()
 {
 	return E_NOTIMPL;
 }
 
-HRESULT CLevel_LevelViewer::Render_BlockID()
+HRESULT CLevel_LevelViewer::Render_UnusedMaps()
+{
+	return E_NOTIMPL;
+}
+
+HRESULT CLevel_LevelViewer::Render_UsedBlockID()
 {
 	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
@@ -137,74 +134,95 @@ HRESULT CLevel_LevelViewer::Render_BlockID()
 
 void CLevel_LevelViewer::Ready_Terrains()
 {
-	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
-	GUI::Begin(m_szLevelName);
-	if (GUI::Button("Create_Terrain")) {
-		m_bTerrainCreated = true;
-		// Terrain
-		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-
-			if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
-				continue;
-			}
-
-			CChunk_Terrain* pObject = { nullptr };
-			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC), 
-				CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-				assert(false);
-				return;
-			}
-
-			CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
-				(*iter).second.ubyteWalkableplane,
-				//(*iter).second.ubyteWalkableplane,
-				{(*iter).second.Size[0], (*iter).second.Size[2]}
-			};
-
-			if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
-				&pObject->m_pVIBufferCom, &Desc))) {
-				assert(false);
-				return;
-			}
-			
-			CTransform* pTransform = static_cast<CTransform*>(pObject->Get_Component<CTransform>());
-			pTransform->Set_State(STATE::POSITION, XMVectorSet((_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f));
-		}
-	}
-	else {
-		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-			GUI::Text((*iter).first.c_str());
-		}
-	}
-	GUI::End();
-	return ;
 }
 
 void CLevel_LevelViewer::Ready_Maps()
 {
+
 	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
 	GUI::Begin(m_szLevelName);
 	if (GUI::Button("Create_Maps")) {
 		m_bMapCreated = true;
+		m_pGeneratedBlocks.reserve(pMember->size());
+		m_pGeneratedTerrain.reserve(pMember->size());
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-			// Block
-			vector<BLOCKINFO> vBlockContainer = {};
-			CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
-			CGroup_Block* pObject = nullptr;
-			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
-				LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-				return;
-			}
-			pObject->m_Info = vBlockContainer;
-			for (auto& iter : vBlockContainer) {
-				if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
-					m_BlocksSet.emplace(iter.BlockID, 1);
+			CChunk::CHUNK_DESC Elements = {};
+			// Terrain
+			{
+				if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
+					continue;
 				}
-				else {
-					m_BlocksSet[iter.BlockID]++;
+
+				CChunk_Terrain* pObject = { nullptr };
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+					CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+					assert(false);
+					return;
+				}
+
+				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
+					(*iter).second.ubyteWalkableplane,
+					//(*iter).second.ubyteHeightplane,
+					{(*iter).second.Size[0], (*iter).second.Size[2]}
+				};
+
+				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+					&pObject->m_pVIBufferCom, &Desc))) {
+					assert(false);
+					return;
+				}
+				m_pGeneratedTerrain.push_back(pObject);
+
+
+
+
+
+
+
+
+
+				Elements.pTerrain = pObject;
+			}
+
+			// Block
+			{
+				vector<BLOCKINFO> vBlockContainer = {};
+				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+				CChunk_Block* pObject = nullptr;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+					return;
+				}
+				pObject->m_Info = vBlockContainer;
+				for (auto& iter : vBlockContainer) {
+					if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
+						m_BlocksSet.emplace(iter.BlockID, 1);
+					}
+			 
+					else {
+						m_BlocksSet[iter.BlockID]++;
+					}
+				}
+				m_pGeneratedBlocks.push_back(pObject);
+				Elements.pBlocks = pObject;
+			}
+
+			if (Elements.pBlocks == nullptr || Elements.pTerrain == nullptr) {
+				assert(false);
+				continue;
+			}
+			// Chunk
+			{
+				CChunk* pObject = nullptr;
+				Elements.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+					LAYER_CUBE, &Elements, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+					return;
 				}
 			}
 		}
+
+
 	}
 	else {
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {

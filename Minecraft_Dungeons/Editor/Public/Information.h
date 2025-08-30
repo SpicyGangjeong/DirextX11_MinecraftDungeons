@@ -42,7 +42,6 @@ public:
 	const char* const m_szLevelPaths[1] = {
 		"../Bin/Resources/Decode/lovika/levels/"
 	};
-
 	const char* const	m_szLevelMember[12] = {
 		"id",
 		"resource-packs",
@@ -76,6 +75,7 @@ public:
 	};
 
 
+
 	const char* const m_szObjectGroupPaths[1] = {
 		"../Bin/Resources/Decode/lovika/objectgroups/"
 	};
@@ -86,6 +86,7 @@ public:
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
+
 
 public:
 	void DecodeJson_Level(_string strPath);
@@ -99,6 +100,10 @@ private:
 	vector<_ubyte> DecompressZLibString(const string& b64);
 	vector<_ubyte> Base64Decode_WinCrypt(const string& b64);
 	vector<_ubyte> ZlibInflate(const vector<_ubyte>& in);
+
+private:
+	vector<_string> m_pObjectGroup = { };
+	vector<_string> m_pSelectedObjectGroup = { };
 
 
 };

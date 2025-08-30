@@ -7,7 +7,8 @@
 #include "DummyPlayer.h"
 #include "GameInstance.h"
 #include "MainApp.h"
-#include "Group_Block.h"
+#include "Chunk.h"
+#include "Chunk_Block.h"
 #include "DummyObject.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -163,7 +164,7 @@ HRESULT CLoader::Loading_For_Logo()
 	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
 	//	return E_FAIL;
 	//}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
+	//if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CChunk_Block::Create(m_pDevice, m_pContext)))) {
 	//	return E_FAIL;
 	//}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
@@ -197,7 +198,7 @@ HRESULT CLoader::Loading_For_MapViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 
@@ -268,7 +269,10 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CGroup_Block::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk>(ENUM_CLASS(LEVEL::STATIC), CChunk::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

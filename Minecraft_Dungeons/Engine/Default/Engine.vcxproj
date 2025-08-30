@@ -241,7 +241,6 @@
     <ClInclude Include="..\Public\Base.h" />
     <ClInclude Include="..\Public\Bone.h" />
     <ClInclude Include="..\Public\Camera.h" />
-    <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Component.h" />
     <ClInclude Include="..\Public\DirectXTK\Audio.h" />
     <ClInclude Include="..\Public\DirectXTK\BufferHelpers.h" />
@@ -326,7 +325,6 @@
     <ClCompile Include="..\Private\Base.cpp" />
     <ClCompile Include="..\Private\Bone.cpp" />
     <ClCompile Include="..\Private\Camera.cpp" />
-    <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Component.cpp" />
     <ClCompile Include="..\Private\GameInstance.cpp" />
     <ClCompile Include="..\Private\GameObject.cpp" />

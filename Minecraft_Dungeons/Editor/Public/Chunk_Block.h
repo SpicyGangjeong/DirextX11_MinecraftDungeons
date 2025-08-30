@@ -6,20 +6,21 @@
 NS_BEGIN(Engine)
 class CModel;
 class CShader;
+class CVIBuffer_Cube;
 NS_END
 
 NS_BEGIN(Editor)
 
-class CGroup_Block final : public CGameObject
+class CChunk_Block final : public CGameObject
 {
 private:
-	CGroup_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CGroup_Block(const CGroup_Block& rhs);
-	virtual ~CGroup_Block() = default;
+	CChunk_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CChunk_Block(const CChunk_Block& rhs);
+	virtual ~CChunk_Block() = default;
 
 public:
-	HRESULT EnsureInstanceCapacity(UINT needed);
-	HRESULT UpdateInstanceBuffer(const std::vector<INSTANCEBLOCK>& data);
+	HRESULT CheckInstanceCapacity(_uint iNeed);
+	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -28,15 +29,12 @@ public:
 	vector<BLOCKINFO> m_Info = {};
 
 private:
-	CShader* m_pShaderCom = { nullptr };
-	CTexture* m_pTextureCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
+	CVIBuffer_Cube* m_pVIBufferCom = { nullptr };
+	CTexture*		m_pTextureCom = { nullptr };
 	ID3D11Buffer* m_pInstanceBuffer = { nullptr };
-	ID3D11Buffer* m_pVertexBuffer = { nullptr };
-	ID3D11Buffer* m_pIndexBuffer = { nullptr };
-	D3D11_BUFFER_DESC m_InstanceDesc = {};
-	UINT m_InstanceCapacity = { 0 };
-	_int m_iVertexCount = {};
-	_int m_iInstanceCount = {};
+
+	_uint m_InstanceCapacity = { 0 };
 	
 
 private:
@@ -46,7 +44,7 @@ private:
 	virtual HRESULT Bind_ShaderResources() override;
 
 public:
-	static CGroup_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CChunk_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;

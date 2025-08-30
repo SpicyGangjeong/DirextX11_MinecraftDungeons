@@ -13,7 +13,7 @@ public:
 		int size_needed = WideCharToMultiByte(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), nullptr, 0, nullptr, nullptr);
 
-		std::string strTo(size_needed, 0);
+		string strTo(size_needed, 0);
 		WideCharToMultiByte(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), &strTo[0], size_needed, nullptr, nullptr);
 
@@ -26,7 +26,7 @@ public:
 		int size_needed = MultiByteToWideChar(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), nullptr, 0);
 
-		std::wstring wstrTo(size_needed, 0);
+		wstring wstrTo(size_needed, 0);
 		MultiByteToWideChar(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), &wstrTo[0], size_needed);
 

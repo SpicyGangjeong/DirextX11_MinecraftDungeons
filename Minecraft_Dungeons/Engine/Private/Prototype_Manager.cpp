@@ -45,6 +45,9 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CVIBuffer_Rect>(g_iStaticLevel, CVIBuffer_Rect::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(Add_Prototype<CVIBuffer_Cube>(g_iStaticLevel, CVIBuffer_Cube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CShader>(g_iStaticLevel, CShader::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

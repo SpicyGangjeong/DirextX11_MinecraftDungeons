@@ -11,43 +11,152 @@ CVIBuffer_Cube::CVIBuffer_Cube(const CVIBuffer_Cube& rhs)
 {
 }
 
+HRESULT CVIBuffer_Cube::Bind_Resources(_uint iStartSlot, _uint iNumBuffer, vector<ID3D11Buffer*>& pBuffer, vector<_uint>& strides, vector<_uint>& offsets)
+{
+	vector<ID3D11Buffer*> vBuffers;
+	vBuffers.reserve(1 + iNumBuffer);
+	vBuffers.push_back(m_pVB);
+	for (ID3D11Buffer* iter : pBuffer) {
+		vBuffers.push_back(iter);
+	}
+	vector<_uint> vStrides;
+	vStrides.reserve(1 + iNumBuffer);
+	vStrides.push_back(m_iVertexStride);
+	for (_uint iter : strides) {
+		vStrides.push_back(iter);
+	}
+	vector<_uint> vOffsets;
+	vOffsets.reserve(1 + iNumBuffer);
+	vOffsets.push_back(0);
+	for (_uint iter : offsets) {
+		vOffsets.push_back(iter);
+	}
+
+
+
+	m_pContext->IASetVertexBuffers(iStartSlot, 1 + iNumBuffer, vBuffers.data(), vStrides.data(), vOffsets.data());
+	m_pContext->IASetIndexBuffer(m_pIB, m_eIndexFormat, 0);
+	m_pContext->IASetPrimitiveTopology(m_ePrimitive);
+	return S_OK;
+}
+
 HRESULT CVIBuffer_Cube::Initialize_Prototype()
 {
 	m_iNumVertexBuffers = 1;
-	m_iNumVertices = 36;
-	m_iVertexStride = sizeof(VTXPOSTEX);
+	m_iNumVertices = 24;
+	m_iVertexStride = sizeof(VTXBLOCK);
 
-	m_iNumIndices = 12;
-	m_iIndexStride = 4;
+	m_iIndexStride = sizeof(_uint);
+	m_iNumIndices = 36;
 
 	m_eIndexFormat = DXGI_FORMAT_R32_UINT;
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
+
 #pragma region VTX_BUFFER
 	D3D11_BUFFER_DESC VBDesc{};
 	VBDesc.ByteWidth = m_iVertexStride * m_iNumVertices;
-	VBDesc.Usage = D3D11_USAGE_DEFAULT;
+	VBDesc.Usage = D3D11_USAGE_IMMUTABLE;
 	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	VBDesc.CPUAccessFlags = 0;
 	VBDesc.MiscFlags = 0;
 	VBDesc.StructureByteStride = m_iVertexStride;
 
-	VTXPOSTEX* pVertices = new VTXPOSTEX[m_iNumVertices]{};
-	m_pVertexPositions = new _float3[m_iNumIndices]{};
-	
-	pVertices[0].vPosition = { 0.5f, 0.5f, -0.5f };
-	pVertices[1].vPosition = { 0.5f, 0.5f, 0.5f };
-	pVertices[2].vPosition = { 0.5f, -0.5f, -0.5f };
-	pVertices[3].vPosition = { 0.5f, -0.5f, 0.5f };
+	VTXBLOCK* pVertices = new VTXBLOCK[24];
+	memset(pVertices, 0, sizeof(VTXBLOCK) * 24);
+
+	pVertices[0].vPosition = { -0.5f, 0.5f, -0.5f };
+	pVertices[1].vPosition = { 0.5f, 0.5f, -0.5f };
+	pVertices[2].vPosition = { 0.5f, 0.5f, 0.5f };
+	pVertices[3].vPosition = { -0.5f, 0.5f, 0.5f };
+
+	pVertices[0].vTexcoord = { 1.f, 0.f };
+	pVertices[1].vTexcoord = { 0.f, 0.f };
+	pVertices[2].vTexcoord = { 0.f, 1.f };
+	pVertices[3].vTexcoord = { 1.f, 1.f };
+	for (int i = 0; i < 4; ++i) {
+		pVertices[i].vNormal = { 0,1,0 };
+		pVertices[i].vTangent = { 1,0,0 };
+	}
 
 
-	pVertices[0].vTexcoord = { 0.f, 0.f };
+	pVertices[4].vPosition = { -0.5f, -0.5f, 0.5f };
+	pVertices[5].vPosition = { 0.5f, -0.5f, 0.5f };
+	pVertices[6].vPosition = { 0.5f, 0.5f, 0.5f };
+	pVertices[7].vPosition = { -0.5f, 0.5f, 0.5f };
 
-	;
-	D3D11_SUBRESOURCE_DATA InitialVBDate{};
-	InitialVBDate.pSysMem = pVertices;
+	pVertices[4].vTexcoord = { 1.f, 1.f };
+	pVertices[5].vTexcoord = { 1.f, 0.f };
+	pVertices[6].vTexcoord = { 0.f, 0.f };
+	pVertices[7].vTexcoord = { 0.f, 1.f };
+	for (int i = 4; i < 8; ++i) {
+		pVertices[i].vNormal = { 0,0,1 };
+		pVertices[i].vTangent = { 1,0,0 };
+	}
 
-	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBDate, &m_pVB))) {
+
+	pVertices[8].vPosition = { 0.5f, -0.5f, 0.5f };
+	pVertices[9].vPosition = { 0.5f, 0.5f, 0.5f };
+	pVertices[10].vPosition = { 0.5f, 0.5f, -0.5f };
+	pVertices[11].vPosition = { 0.5f, -0.5f, -0.5f };
+
+	pVertices[8].vTexcoord = { 1.f, 1.f };
+	pVertices[9].vTexcoord = { 1.f, 0.f };
+	pVertices[10].vTexcoord = { 0.f, 0.f };
+	pVertices[11].vTexcoord = { 0.f, 1.f };
+	for (int i = 8; i < 12; ++i) {
+		pVertices[i].vNormal = { 1,0,0 };
+		pVertices[i].vTangent = { 0,0,-1 };
+	}
+
+
+	pVertices[12].vPosition = { 0.5f, -0.5f, -0.5f };
+	pVertices[13].vPosition = { -0.5f, -0.5f, -0.5f };
+	pVertices[14].vPosition = { -0.5f, -0.5f, 0.5f };
+	pVertices[15].vPosition = { 0.5f, -0.5f, 0.5f };
+
+	pVertices[12].vTexcoord = { 1.f, 0.f };
+	pVertices[13].vTexcoord = { 0.f, 0.f };
+	pVertices[14].vTexcoord = { 0.f, 1.f };
+	pVertices[15].vTexcoord = { 1.f, 1.f };
+	for (int i = 12; i < 16; ++i) {
+		pVertices[i].vNormal = { 0,-1,0 };
+		pVertices[i].vTangent = { 1,0,0 };
+	}
+
+
+	pVertices[16].vPosition = { -0.5f, -0.5f, -0.5f };
+	pVertices[17].vPosition = { -0.5f, 0.5f, -0.5f };
+	pVertices[18].vPosition = { -0.5f, 0.5f, 0.5f };
+	pVertices[19].vPosition = { -0.5f, -0.5f, 0.5f };
+
+	pVertices[16].vTexcoord = { 1.f, 1.f };
+	pVertices[17].vTexcoord = { 1.f, 0.f };
+	pVertices[18].vTexcoord = { 0.f, 0.f };
+	pVertices[19].vTexcoord = { 0.f, 1.f };
+	for (int i = 16; i < 20; ++i) {
+		pVertices[i].vNormal = { -1,0,0 };
+		pVertices[i].vTangent = { 0,0,1 };
+	}
+
+	pVertices[20].vPosition = { 0.5f, -0.5f, -0.5f };
+	pVertices[21].vPosition = { 0.5f, 0.5f, -0.5f };
+	pVertices[22].vPosition = { -0.5f, 0.5f, -0.5f };
+	pVertices[23].vPosition = { -0.5f, -0.5f, -0.5f };
+
+	pVertices[20].vTexcoord = { 1.f, 1.f };
+	pVertices[21].vTexcoord = { 1.f, 0.f };
+	pVertices[22].vTexcoord = { 0.f, 0.f };
+	pVertices[23].vTexcoord = { 0.f, 1.f };
+	for (int i = 20; i < 24; ++i) {
+		pVertices[i].vNormal = { 0,0,-1 };
+		pVertices[i].vTangent = { -1,0,0 };
+	}
+
+	D3D11_SUBRESOURCE_DATA VBRes{};
+	VBRes.pSysMem = pVertices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &VBRes, &m_pVB))) {
 		return E_FAIL;
 	}
 	Safe_Delete_Array(pVertices);
@@ -56,8 +165,9 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 #pragma region IDX_BUFFER
 	D3D11_BUFFER_DESC IBDesc{};
+
 	IBDesc.ByteWidth = m_iIndexStride * m_iNumIndices;
-	IBDesc.Usage = D3D11_USAGE_DEFAULT;
+	IBDesc.Usage = D3D11_USAGE_IMMUTABLE;
 	IBDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
 	IBDesc.CPUAccessFlags = 0;
 	IBDesc.MiscFlags = 0;
@@ -66,24 +176,62 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	_uint* pIndices = new _uint[m_iNumIndices]{};
 
-	pIndices[0] = 0;
-	pIndices[1] = 1;
-	pIndices[2] = 2;
+	pIndices[0] = 1;
+	pIndices[1] = 0;
+	pIndices[2] = 3;
 
-	pIndices[3] = 0;
-	pIndices[4] = 2;
+	pIndices[3] = 2;
+	pIndices[4] = 1;
 	pIndices[5] = 3;
 
-	D3D11_SUBRESOURCE_DATA InitialIBDate{};
-	InitialIBDate.pSysMem = pIndices;
+	pIndices[6] = 6;
+	pIndices[7] = 7;
+	pIndices[8] = 4;
 
-	if (FAILED(m_pDevice->CreateBuffer(&IBDesc, &InitialIBDate, &m_pIB))) {
+	pIndices[9] = 4;
+	pIndices[10] = 5;
+	pIndices[11] = 6;
+
+	pIndices[12] = 1;
+	pIndices[13] = 9;
+	pIndices[14] = 8;
+
+	pIndices[15] = 8;
+	pIndices[16] = 11;
+	pIndices[17] = 10;
+
+	pIndices[18] = 13;
+	pIndices[19] = 12;
+	pIndices[20] = 15;
+
+	pIndices[21] = 15;
+	pIndices[22] = 14;
+	pIndices[23] = 13;
+
+	pIndices[24] = 18;
+	pIndices[25] = 17;
+	pIndices[26] = 16;
+
+	pIndices[27] = 16;
+	pIndices[28] = 19;
+	pIndices[29] = 18;
+
+	pIndices[30] = 22;
+	pIndices[31] = 21;
+	pIndices[32] = 20;
+
+	pIndices[33] = 20;
+	pIndices[34] = 23;
+	pIndices[35] = 22;
+
+	D3D11_SUBRESOURCE_DATA IBRes{};
+	IBRes.pSysMem = pIndices;
+
+	if (FAILED(m_pDevice->CreateBuffer(&IBDesc, &IBRes, &m_pIB))) {
 		return E_FAIL;
 	}
 	Safe_Delete_Array(pIndices);
 #pragma endregion
-
-
 
 	return S_OK;
 }

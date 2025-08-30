@@ -8,7 +8,7 @@
 #include "Model.h"
 #include "Mesh.h"
 #include "DummyObject.h"
-#include "Group_Block.h"
+#include "Chunk_Block.h"
 
 
 CLevel_MapViewer::CLevel_MapViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
