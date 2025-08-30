@@ -11,7 +11,7 @@ namespace Editor {
 	};
 
 	typedef struct tagBlockInfo{
-		int					BlockPos[3];
+		float				BlockPos[3];
 		unsigned char		BlockID;
 		unsigned char		BlockRenderSpace;
 		list<unsigned char> BlockMasks;

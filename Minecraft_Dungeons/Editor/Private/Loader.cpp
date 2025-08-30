@@ -95,7 +95,7 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Blocks/Block_%d.png"), TEXT("Block"), 491))) {
+		TEXT("../Bin/Resources/Textures/BlocksArray.dds"), TEXT("Block"), 1))) {
 		return E_FAIL;
 	}
 

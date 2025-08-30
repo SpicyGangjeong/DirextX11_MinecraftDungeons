@@ -84,10 +84,12 @@ public:
 	};
 
 	set<_string> m_PathObjectGroupMember;
+	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
 
 public:
 	void DecodeJson_Level(_string strPath);
+	void LimitJson_Tiles();
 	void DecodeJson_ObjectGroups(_string strPath);
 	void Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut);
 

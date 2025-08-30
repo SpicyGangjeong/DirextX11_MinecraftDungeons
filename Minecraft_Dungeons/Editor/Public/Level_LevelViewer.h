@@ -27,11 +27,12 @@ private:
 	_bool		m_bTerrainCreated = { false };
 	_bool		m_bMapCreated = { false };
 
+	map<_uint, _uint> m_BlocksSet = {};
 	class CDummyObject* m_pSelectedObject = { nullptr };
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	const _char* m_szLevelName = "menudummy.json";
+	const _char* m_szLevelName = "spidercave.json";
 
 private:
 	virtual HRESULT Initialize() override;
@@ -42,6 +43,7 @@ private:
 	HRESULT Render_Welcome();
 	HRESULT Render_Terrains();
 	HRESULT Render_Maps();
+	HRESULT Render_BlockID();
 	void Ready_Terrains();
 	void Ready_Maps();
 	HRESULT Render_Objects();

@@ -53,6 +53,7 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 		Ready_Maps();
 	}
 	Render_Maps();
+	Render_BlockID();
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -126,6 +127,14 @@ HRESULT CLevel_LevelViewer::Render_Maps()
 	return E_NOTIMPL;
 }
 
+HRESULT CLevel_LevelViewer::Render_BlockID()
+{
+	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
+		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
+	}
+	return S_OK;
+}
+
 void CLevel_LevelViewer::Ready_Terrains()
 {
 	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
@@ -147,7 +156,7 @@ void CLevel_LevelViewer::Ready_Terrains()
 			}
 
 			CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
-				(*iter).second.ubyteHeightplane,
+				(*iter).second.ubyteWalkableplane,
 				//(*iter).second.ubyteWalkableplane,
 				{(*iter).second.Size[0], (*iter).second.Size[2]}
 			};
@@ -179,15 +188,21 @@ void CLevel_LevelViewer::Ready_Maps()
 		m_bMapCreated = true;
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 			// Block
-			for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-				vector<BLOCKINFO> vBlockContainer = {};
-				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
-				CGroup_Block* pObject = nullptr;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
-					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-					return;
+			vector<BLOCKINFO> vBlockContainer = {};
+			CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+			CGroup_Block* pObject = nullptr;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGroup_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+				LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+				return;
+			}
+			pObject->m_Info = vBlockContainer;
+			for (auto& iter : vBlockContainer) {
+				if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
+					m_BlocksSet.emplace(iter.BlockID, 1);
 				}
-				pObject->m_Info = vBlockContainer;
+				else {
+					m_BlocksSet[iter.BlockID]++;
+				}
 			}
 		}
 	}

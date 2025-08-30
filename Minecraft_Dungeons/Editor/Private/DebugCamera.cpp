@@ -18,41 +18,46 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Up(DIK_1)) {
+		m_bMovable = !m_bMovable;
+	}
+	if (m_bMovable) {
 #pragma region Position
-	_float fSpeed = 5.5f;
-	if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		m_pTransformCom->Go_Left(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		m_pTransformCom->Go_Backward(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		m_pTransformCom->Go_Right(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
-		m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_C)) {
-		m_pTransformCom->Go_Down(fTimeDelta * fSpeed);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_TAB)) {
-		Set_InitialPos();
-	}
+		_float fSpeed = 5.5f;
+		if (m_pGameInstance->Key_Pressing(DIK_W)) {
+			m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_A)) {
+			m_pTransformCom->Go_Left(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_S)) {
+			m_pTransformCom->Go_Backward(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_D)) {
+			m_pTransformCom->Go_Right(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
+			m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_C)) {
+			m_pTransformCom->Go_Down(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_TAB)) {
+			Set_InitialPos();
+		}
 
 #pragma endregion
 #pragma region Angle
 
-	_float3	fMove = m_pGameInstance->Get_MouseMove();
-	m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta * fMove.x * m_fMouseSensor);
-	m_pTransformCom->Turn(m_pTransformCom->Get_State(STATE::RIGHT), fTimeDelta * fMove.y * m_fMouseSensor);
+		_float3	fMove = m_pGameInstance->Get_MouseMove();
+		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta * fMove.x * m_fMouseSensor);
+		m_pTransformCom->Turn(m_pTransformCom->Get_State(STATE::RIGHT), fTimeDelta * fMove.y * m_fMouseSensor);
 
 #pragma endregion
 
-	if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
-		m_pGameInstance->Toggle_MouseCenter();
+		if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
+			m_pGameInstance->Toggle_MouseCenter();
+		}
 	}
 	__super::Bind_Matrices();
 }

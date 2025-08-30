@@ -18,7 +18,6 @@ CGroup_Block::CGroup_Block(const CGroup_Block& rhs)
 
 HRESULT CGroup_Block::Initialize_Prototype()
 {
-
 	m_iVertexCount = 24;
 	_uint VertexStride = sizeof(VTXBLOCK);
 	VTXBLOCK* pVertices = new VTXBLOCK[24];
@@ -150,11 +149,11 @@ HRESULT CGroup_Block::Initialize_Prototype()
 	pIndices[5] = 3;
 
 	pIndices[6] = 6	;
-	pIndices[7] = 5	;
+	pIndices[7] = 7	;
 	pIndices[8] = 4	;
 
 	pIndices[9] = 4	;
-	pIndices[10] = 7;
+	pIndices[10] = 5;
 	pIndices[11] = 6;
 					
 	pIndices[12] = 1;
@@ -277,9 +276,9 @@ HRESULT CGroup_Block::Render()
 	for (int i = 0; i < count; ++i)
 	{
 		Instances[i].vInstancePosition = XMFLOAT3(
-			(_float)m_Info[i].BlockPos[0],
-			(_float)m_Info[i].BlockPos[1],
-			(_float)m_Info[i].BlockPos[2]);
+			m_Info[i].BlockPos[0],
+			m_Info[i].BlockPos[1],
+			m_Info[i].BlockPos[2]);
 		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID; // 정수면 uint 권장
 	}
 	if (FAILED(UpdateInstanceBuffer(Instances))) {
@@ -337,7 +336,7 @@ HRESULT CGroup_Block::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResources(m_pShaderCom, "g_DiffuseTextureArray", 0, UINT_MAX))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResources(m_pShaderCom, "g_DiffuseTextureArray", 0, 1))) {
 		return E_FAIL;
 	}
 	//if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", 3))) {
