@@ -15,7 +15,7 @@ class CDummyObject final : public CGameObject
 	
 private:
 	CDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CDummyObject(const CDummyObject& Prototype);
+	CDummyObject(const CDummyObject& rhs);
 	virtual ~CDummyObject() = default;
 
 public:
@@ -26,7 +26,6 @@ public:
 
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
-
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

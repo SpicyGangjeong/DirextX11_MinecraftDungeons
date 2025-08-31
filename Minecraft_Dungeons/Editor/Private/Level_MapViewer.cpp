@@ -3,7 +3,6 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-#include "DummyPlayer.h"
 #include "Material.h"
 #include "Model.h"
 #include "Mesh.h"
@@ -31,9 +30,6 @@ HRESULT CLevel_MapViewer::Initialize()
 		return E_FAIL;
 	}
 	if (FAILED(Ready_Layer_Cubes(TEXT("Layer_Cubes")))) {
-		return E_FAIL;
-	}
-	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player")))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -90,13 +86,6 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_MapViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
 {
-	return S_OK;
-}
-HRESULT CLevel_MapViewer::Ready_Layer_Player(const _wstring& strLayerTag)
-{
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, nullptr, nullptr, &m_pObject))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 HRESULT CLevel_MapViewer::Render_Welcome()

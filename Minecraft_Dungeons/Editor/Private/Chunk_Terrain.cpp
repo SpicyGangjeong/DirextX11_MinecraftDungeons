@@ -91,7 +91,7 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, target.data(), iSize, &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	_point ptPos;
+	_point ptPos = {};
 	if (!ReadFile(hFile, &ptPos.x, sizeof(LONG), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
@@ -104,6 +104,11 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	return S_OK;
+}
+
+HRESULT CChunk_Terrain::Picking(_float3& vOut)
+{
+	return m_pVIBufferCom->Picking(m_pTransformCom, vOut);
 }
 
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
@@ -149,7 +154,7 @@ CChunk_Terrain* CChunk_Terrain::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CChunk_Terrain");
 		SAFE_RELEASE(pInstance);
 	}
 

@@ -7,8 +7,8 @@ CDummyObject::CDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 }
 
-CDummyObject::CDummyObject(const CDummyObject& Prototype)
-	: CGameObject(Prototype)
+CDummyObject::CDummyObject(const CDummyObject& rhs)
+	: CGameObject(rhs)
 {
 }
 
@@ -49,8 +49,9 @@ HRESULT CDummyObject::Render()
 	m_pContext->RSGetState(&pRsOld);
 	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
 
-	if (FAILED(Bind_ShaderResources()))
+	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
+	}
 
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
@@ -115,8 +116,8 @@ CDummyObject* CDummyObject::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
-		Safe_Release(pInstance);
+		MSG_BOX("Failed to Created : CDummyObject");
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -129,7 +130,7 @@ CGameObject* CDummyObject::Clone(void* pArg, class CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CDummyObject");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -139,8 +140,8 @@ void CDummyObject::Free()
 {
 	__super::Free();
 
-	Safe_Release(m_pModelCom);
-	Safe_Release(m_pShaderCom);
+	SAFE_RELEASE(m_pModelCom);
+	SAFE_RELEASE(m_pShaderCom);
 }
 
 void CDummyObject::Describe_Entity()

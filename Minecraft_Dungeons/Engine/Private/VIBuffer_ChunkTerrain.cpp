@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "VIBuffer_ChunkTerrain.h"
+#include "GameInstance.h"
 
 CVIBuffer_ChunkTerrain::CVIBuffer_ChunkTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CVIBuffer(pDevice, pContext)
@@ -23,6 +24,44 @@ HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	return S_OK;
+}
+
+HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
+{
+	/* 마우스 정보를 지형의 로컬로 변환시킨다. */
+	_fmatrix InverseWorldMatrix = pTransform->Get_WorldMatrixInv();
+	m_pGameInstance->Ray_WorldToLocal(&InverseWorldMatrix);
+
+	_uint	iNumIndices = {};
+
+	for (_uint i = 0; i < m_iNumVerticesZ - 1; i++)
+	{
+		for (_uint j = 0; j < m_iNumVerticesX - 1; j++)
+		{
+			_uint	iIndex = i * m_iNumVerticesX + j;
+
+			_uint	iIndices[4] = {
+				iIndex + m_iNumVerticesX,
+				iIndex + m_iNumVerticesX + 1,
+				iIndex + 1,
+				iIndex
+			};
+
+			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vOut))
+			{
+				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
+				return S_OK;
+			}
+
+			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vOut))
+			{
+				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
+				return S_OK;
+			}
+		}
+	}
+
+	return E_FAIL;;
 }
 
 HRESULT CVIBuffer_ChunkTerrain::Initialize_Prototype()

@@ -4,6 +4,7 @@
 #include "GameInstance.h"
 
 #include "Level_Loading.h"
+#include "Marker.h"
 
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
