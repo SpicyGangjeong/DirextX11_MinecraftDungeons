@@ -19,7 +19,7 @@ public:
 		class CChunk_Terrain* pTerrain = { nullptr };
 		_float4 vPosition = {};
 		_float3 vScale = {};
-		_string m_strPathWithID = {};
+		_string strPathWithID = {};
 	}CHUNK_DESC;
 private:
 	CChunk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

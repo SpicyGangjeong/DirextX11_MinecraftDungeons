@@ -14,7 +14,7 @@ CVIBuffer_ChunkTerrain::CVIBuffer_ChunkTerrain(const CVIBuffer_ChunkTerrain& rhs
 HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	DWORD iSize = (DWORD)m_targetValue.size();
-	WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
+ 	WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
 	WriteFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr);
@@ -22,20 +22,6 @@ HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	DWORD iSize = {};
-	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	m_targetValue.resize(iSize);
-	if (!ReadFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 

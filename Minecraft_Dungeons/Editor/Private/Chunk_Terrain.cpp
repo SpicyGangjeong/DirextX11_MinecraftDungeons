@@ -71,11 +71,17 @@ HRESULT CChunk_Terrain::Render()
 }
 
 HRESULT CChunk_Terrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte) {
+	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
 	return m_pVIBufferCom->SaveAsBinary(hFile, dwByte);
 }
 
 HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	_float4x4 tempWorldMatrix = {};
+	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pTransformCom->Set_WorldMatrix(&tempWorldMatrix);
 	DWORD iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -97,7 +103,7 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		&m_pVIBufferCom, &Desc))) {
 		return E_FAIL;
 	}
-	return m_pVIBufferCom->LoadAsBinary(hFile, dwByte);
+	return S_OK;
 }
 
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)

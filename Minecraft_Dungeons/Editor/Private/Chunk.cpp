@@ -135,7 +135,7 @@ HRESULT CChunk::Initialize(void* pArg)
 	CHUNK_DESC* pDesc = static_cast<CHUNK_DESC*>(pArg);
 	m_pBlocks = pDesc->pBlocks;
 	m_pTerrain = pDesc->pTerrain;
-	m_strPathWithID = pDesc->m_strPathWithID;
+	m_strPathWithID = pDesc->strPathWithID;
 	SAFE_ADDREF(m_pBlocks);
 	SAFE_ADDREF(m_pTerrain);
 	_vector fvMovement = XMLoadFloat4(&pDesc->vPosition);
@@ -146,7 +146,6 @@ HRESULT CChunk::Initialize(void* pArg)
 	m_iWidthY = (_uint)pDesc->vScale.y;
 	m_iWidthZ = (_uint)pDesc->vScale.z;
 
-	//TODO
 	fvMovement = XMVectorSubtract(fvMovement, XMVectorSet(pDesc->vScale.x * 0.5f, pDesc->vScale.y * 0.5f, pDesc->vScale.z * 0.5f, 0.f));
 
 	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
@@ -228,6 +227,7 @@ void CChunk::Describe_Entity()
 	_float3 vPos = {};
 	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	float newPos[3] = { vPos.x, vPos.y, vPos.z };
+	GUI::Text(m_strPathWithID.c_str());
 	if (GUI::DragFloat3("Position", newPos, 1.f, -200.f, 200.f)) {
 		vPos.x -= newPos[0];
 		vPos.y -= newPos[1];
