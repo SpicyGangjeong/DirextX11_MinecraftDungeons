@@ -56,7 +56,7 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	m_eIndexFormat = DXGI_FORMAT_R32_UINT;
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
-
+	
 
 #pragma region VTX_BUFFER
 	D3D11_BUFFER_DESC VBDesc{};
@@ -67,13 +67,14 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	VBDesc.MiscFlags = 0;
 	VBDesc.StructureByteStride = m_iVertexStride;
 
-	VTXBLOCK* pVertices = new VTXBLOCK[24];
-	memset(pVertices, 0, sizeof(VTXBLOCK) * 24);
+	m_pVertexPositions = new _float3[m_iNumVertices];
+	VTXBLOCK* pVertices = new VTXBLOCK[m_iNumVertices];
+	memset(pVertices, 0, sizeof(VTXBLOCK) * m_iNumVertices);
 
-	pVertices[0].vPosition = { -0.5f, 0.5f, -0.5f };
-	pVertices[1].vPosition = { 0.5f, 0.5f, -0.5f };
-	pVertices[2].vPosition = { 0.5f, 0.5f, 0.5f };
-	pVertices[3].vPosition = { -0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[0] = pVertices[0].vPosition = {-0.5f, 0.5f, -0.5f};
+	m_pVertexPositions[1] = pVertices[1].vPosition = { 0.5f, 0.5f, -0.5f };
+	m_pVertexPositions[2] = pVertices[2].vPosition = { 0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[3] = pVertices[3].vPosition = { -0.5f, 0.5f, 0.5f };
 
 	pVertices[0].vTexcoord = { 1.f, 0.f };
 	pVertices[1].vTexcoord = { 0.f, 0.f };
@@ -85,10 +86,10 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	}
 
 
-	pVertices[4].vPosition = { -0.5f, -0.5f, 0.5f };
-	pVertices[5].vPosition = { 0.5f, -0.5f, 0.5f };
-	pVertices[6].vPosition = { 0.5f, 0.5f, 0.5f };
-	pVertices[7].vPosition = { -0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[4] = pVertices[4].vPosition = { -0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[5] = pVertices[5].vPosition = { 0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[6] = pVertices[6].vPosition = { 0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[7] = pVertices[7].vPosition = { -0.5f, 0.5f, 0.5f };
 
 	pVertices[4].vTexcoord = { 1.f, 1.f };
 	pVertices[5].vTexcoord = { 1.f, 0.f };
@@ -100,10 +101,10 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	}
 
 
-	pVertices[8].vPosition = { 0.5f, -0.5f, 0.5f };
-	pVertices[9].vPosition = { 0.5f, 0.5f, 0.5f };
-	pVertices[10].vPosition = { 0.5f, 0.5f, -0.5f };
-	pVertices[11].vPosition = { 0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[8] = pVertices[8].vPosition = { 0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[9] = pVertices[9].vPosition = { 0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[10] = pVertices[10].vPosition = { 0.5f, 0.5f, -0.5f };
+	m_pVertexPositions[11] = pVertices[11].vPosition = { 0.5f, -0.5f, -0.5f };
 
 	pVertices[8].vTexcoord = { 1.f, 1.f };
 	pVertices[9].vTexcoord = { 1.f, 0.f };
@@ -115,10 +116,10 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	}
 
 
-	pVertices[12].vPosition = { 0.5f, -0.5f, -0.5f };
-	pVertices[13].vPosition = { -0.5f, -0.5f, -0.5f };
-	pVertices[14].vPosition = { -0.5f, -0.5f, 0.5f };
-	pVertices[15].vPosition = { 0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[12] = pVertices[12].vPosition = { 0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[13] = pVertices[13].vPosition = { -0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[14] = pVertices[14].vPosition = { -0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[15] = pVertices[15].vPosition = { 0.5f, -0.5f, 0.5f };
 
 	pVertices[12].vTexcoord = { 1.f, 0.f };
 	pVertices[13].vTexcoord = { 0.f, 0.f };
@@ -130,10 +131,10 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	}
 
 
-	pVertices[16].vPosition = { -0.5f, -0.5f, -0.5f };
-	pVertices[17].vPosition = { -0.5f, 0.5f, -0.5f };
-	pVertices[18].vPosition = { -0.5f, 0.5f, 0.5f };
-	pVertices[19].vPosition = { -0.5f, -0.5f, 0.5f };
+	m_pVertexPositions[16] = pVertices[16].vPosition = { -0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[17] = pVertices[17].vPosition = { -0.5f, 0.5f, -0.5f };
+	m_pVertexPositions[18] = pVertices[18].vPosition = { -0.5f, 0.5f, 0.5f };
+	m_pVertexPositions[19] = pVertices[19].vPosition = { -0.5f, -0.5f, 0.5f };
 
 	pVertices[16].vTexcoord = { 1.f, 1.f };
 	pVertices[17].vTexcoord = { 1.f, 0.f };
@@ -144,10 +145,10 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 		pVertices[i].vTangent = { 0,0,1 };
 	}
 
-	pVertices[20].vPosition = { 0.5f, -0.5f, -0.5f };
-	pVertices[21].vPosition = { 0.5f, 0.5f, -0.5f };
-	pVertices[22].vPosition = { -0.5f, 0.5f, -0.5f };
-	pVertices[23].vPosition = { -0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[20] = pVertices[20].vPosition = { 0.5f, -0.5f, -0.5f };
+	m_pVertexPositions[21] = pVertices[21].vPosition = { 0.5f, 0.5f, -0.5f };
+	m_pVertexPositions[22] = pVertices[22].vPosition = { -0.5f, 0.5f, -0.5f };
+	m_pVertexPositions[23] = pVertices[23].vPosition = { -0.5f, -0.5f, -0.5f };
 
 	pVertices[20].vTexcoord = { 1.f, 1.f };
 	pVertices[21].vTexcoord = { 1.f, 0.f };
@@ -180,54 +181,55 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 
 	_uint* pIndices = new _uint[m_iNumIndices]{};
+	m_pIndices = new _uint[m_iNumIndices];
 
-	pIndices[0] = 1;
-	pIndices[1] = 0;
-	pIndices[2] = 3;
+	m_pIndices[0] = pIndices[0] = 1;
+	m_pIndices[1] = pIndices[1] = 0;
+	m_pIndices[2] = pIndices[2] = 3;
 
-	pIndices[3] = 2;
-	pIndices[4] = 1;
-	pIndices[5] = 3;
+	m_pIndices[3] = pIndices[3] = 2;
+	m_pIndices[4] = pIndices[4] = 1;
+	m_pIndices[5] = pIndices[5] = 3;
 
-	pIndices[6] = 6;
-	pIndices[7] = 7;
-	pIndices[8] = 4;
+	m_pIndices[6] = pIndices[6] = 6;
+	m_pIndices[7] = pIndices[7] = 7;
+	m_pIndices[8] = pIndices[8] = 4;
 
-	pIndices[9] = 4;
-	pIndices[10] = 5;
-	pIndices[11] = 6;
+	m_pIndices[9] = pIndices[9] = 4;
+	m_pIndices[10] = pIndices[10] = 5;
+	m_pIndices[11] = pIndices[11] = 6;
 
-	pIndices[12] = 1;
-	pIndices[13] = 9;
-	pIndices[14] = 8;
+	m_pIndices[12] = pIndices[12] = 1;
+	m_pIndices[13] = pIndices[13] = 9;
+	m_pIndices[14] = pIndices[14] = 8;
 
-	pIndices[15] = 8;
-	pIndices[16] = 11;
-	pIndices[17] = 10;
+	m_pIndices[15] = pIndices[15] = 8;
+	m_pIndices[16] = pIndices[16] = 11;
+	m_pIndices[17] = pIndices[17] = 10;
 
-	pIndices[18] = 13;
-	pIndices[19] = 12;
-	pIndices[20] = 15;
+	m_pIndices[18] = pIndices[18] = 13;
+	m_pIndices[19] = pIndices[19] = 12;
+	m_pIndices[20] = pIndices[20] = 15;
 
-	pIndices[21] = 15;
-	pIndices[22] = 14;
-	pIndices[23] = 13;
+	m_pIndices[21] = pIndices[21] = 15;
+	m_pIndices[22] = pIndices[22] = 14;
+	m_pIndices[23] = pIndices[23] = 13;
 
-	pIndices[24] = 18;
-	pIndices[25] = 17;
-	pIndices[26] = 16;
+	m_pIndices[24] = pIndices[24] = 18;
+	m_pIndices[25] = pIndices[25] = 17;
+	m_pIndices[26] = pIndices[26] = 16;
 
-	pIndices[27] = 16;
-	pIndices[28] = 19;
-	pIndices[29] = 18;
+	m_pIndices[27] = pIndices[27] = 16;
+	m_pIndices[28] = pIndices[28] = 19;
+	m_pIndices[29] = pIndices[29] = 18;
 
-	pIndices[30] = 22;
-	pIndices[31] = 21;
-	pIndices[32] = 20;
+	m_pIndices[30] = pIndices[30] = 22;
+	m_pIndices[31] = pIndices[31] = 21;
+	m_pIndices[32] = pIndices[32] = 20;
 
-	pIndices[33] = 20;
-	pIndices[34] = 23;
-	pIndices[35] = 22;
+	m_pIndices[33] = pIndices[33] = 20;
+	m_pIndices[34] = pIndices[34] = 23;
+	m_pIndices[35] = pIndices[35] = 22;
 
 	D3D11_SUBRESOURCE_DATA IBRes{};
 	IBRes.pSysMem = pIndices;

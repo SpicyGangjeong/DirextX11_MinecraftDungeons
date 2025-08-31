@@ -99,6 +99,19 @@ HRESULT CLevel_LevelViewer::Render_UnusedMaps()
 	static int item_current = 0;
 	
 	GUI::Begin("Template_Chunk");
+	if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+		_float3 vHittedPosition = {};
+		for (map<_string, CChunk*>::iterator iter = m_TemplateChunk.begin();
+			iter != m_TemplateChunk.end(); ++iter) {
+			CChunk* pObject = (*iter).second;
+			if (pObject->IsPicked()) {
+				SAFE_RELEASE(m_pSelectedObject);
+				m_pSelectedObject = pObject;
+				SAFE_ADDREF(m_pSelectedObject);
+				break;
+			}
+		}
+	}
 	if (GUI::Button("Generate")) {
 		 //m_strSelectedChunk = m_strTemplateChunks[item_current];
 
@@ -169,6 +182,10 @@ HRESULT CLevel_LevelViewer::Render_UnusedMaps()
 			// m_strTemplateChunks.push_back((*iter).first.c_str());
 		 //}
 		 //
+	}
+	if (nullptr != m_pSelectedObject) {
+		m_pSelectedObject->Describe_Entity();
+
 	}
 	GUI::End();
 	return S_OK;
@@ -336,36 +353,27 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_CombinedChunk.resize(iSize);
+	m_CombinedChunk.reserve(iSize);
 
-	typedef struct tagChunkDesc : public CTransform::TRANSFORM_DESC {
-		class CChunk_Block* pBlocks = { nullptr };
-		class CChunk_Terrain* pTerrain = { nullptr };
-		_float4 vPosition = {};
-		_float3 vScale = {};
-		_string m_strPathWithID = {};
-	}CHUNK_DESC;
 	for (_uint i = 0; i < iSize; ++i) {
-		CHUNK_DESC chunkDesc = {};
+		CChunk::CHUNK_DESC chunkDesc = {};
+		CChunk* pChunk = { nullptr };
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
 			CURRENT_LEVEL, LAYER_FLOOR, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
-			return;
-		}
-		if (FAILED(chunkDesc.pTerrain->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
-			&chunkDesc.pTerrain->m_pVIBufferCom))) {
-			return;
+			return E_FAIL;
 		}
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
 			LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
-			return;
-		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &chunkDesc, nullptr, (CGameObject**)&m_CombinedChunk[i]))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_CombinedChunk[i]->LoadAsBinary(hFile, dwByte))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &chunkDesc, nullptr, (CGameObject**)&pChunk))) {
 			return E_FAIL;
 		}
+		if (FAILED(pChunk->LoadAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+		m_CombinedChunk.push_back(pChunk);
 	}
 
 	CloseHandle(hFile);

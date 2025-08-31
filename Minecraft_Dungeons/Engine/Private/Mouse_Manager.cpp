@@ -99,7 +99,7 @@ void CMouse_Manager::Picking()
 	_matrix InverseViewSpaceMatrix = XMMatrixInverse(nullptr, m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW));
 	
 	XMStoreFloat3(&m_vRayPos[ENUM_CLASS(RAY::WORLD)], XMVector4Transform(XMVectorSetW(XMLoadFloat3(&vRayPos), 1.f), InverseViewSpaceMatrix));
-	XMStoreFloat3(&m_vRayDir[ENUM_CLASS(RAY::WORLD)], XMVector3Normalize(XMVector4Transform(XMVectorSetW(XMLoadFloat3(&vRayPos), 0.f), InverseViewSpaceMatrix)));
+	XMStoreFloat3(&m_vRayDir[ENUM_CLASS(RAY::WORLD)], XMVector3Normalize(XMVector4Transform(XMVectorSetW(XMLoadFloat3(&vRayDir), 0.f), InverseViewSpaceMatrix)));
 }
 
 HRESULT CMouse_Manager::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)

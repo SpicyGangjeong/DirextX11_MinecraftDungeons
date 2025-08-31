@@ -60,6 +60,25 @@ void CChunk::Move(_fvector fvMovement)
 	m_pTerrain->Get_Component<CTransform>()->Move(fvMovement);
 }
 
+_bool CChunk::IsPicked()
+{
+	_matrix WorldMatrix = XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr());
+	pair<_float3*, _uint*> VTXIDXPair = m_pVIBufferCom->Get_VBPosition();
+	_float3 vA = {};
+	_float3 vB = {};
+	_float3 vC = {};
+	_float3 vHittedPosition = {};
+	for (int i = 0; i < 36;) {
+		XMStoreFloat3(&vA, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
+		XMStoreFloat3(&vB, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
+		XMStoreFloat3(&vC, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
+		if (m_pGameInstance->MousePicking_InWorldSapce(vA, vB, vC, vHittedPosition)) {
+			return true;
+		}
+	}
+	return false;
+}
+
 HRESULT CChunk::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
@@ -123,6 +142,9 @@ HRESULT CChunk::Initialize(void* pArg)
 
 	m_pTransformCom->Move(fvMovement);
 	m_pTransformCom->Set_Scale(pDesc->vScale);
+	m_iWidthX = (_uint)pDesc->vScale.x;
+	m_iWidthY = (_uint)pDesc->vScale.y;
+	m_iWidthZ = (_uint)pDesc->vScale.z;
 
 	//TODO
 	fvMovement = XMVectorSubtract(fvMovement, XMVectorSet(pDesc->vScale.x * 0.5f, pDesc->vScale.y * 0.5f, pDesc->vScale.z * 0.5f, 0.f));
@@ -203,5 +225,14 @@ void CChunk::Free()
 
 void CChunk::Describe_Entity()
 {
+	_float3 vPos = {};
+	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	float newPos[3] = { vPos.x, vPos.y, vPos.z };
+	if (GUI::DragFloat3("Position", newPos, 1.f, -200.f, 200.f)) {
+		vPos.x -= newPos[0];
+		vPos.y -= newPos[1];
+		vPos.z -= newPos[2];
+		Move(XMLoadFloat3(&vPos));
+	}
 }
 
