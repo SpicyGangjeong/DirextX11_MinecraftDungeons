@@ -60,7 +60,7 @@ void CChunk::Move(_fvector fvMovement)
 	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
 	m_pTerrain_Walkable->Get_Component<CTransform>()->Move(fvMovement);
 	m_pTerrain_Height->Get_Component<CTransform>()->Move(fvMovement);
-	for (auto pMarker : m_pMarkers) {
+	for (auto& pMarker : m_pMarkers) {
 		pMarker->Get_Component<CTransform>()->Move(fvMovement);
 	}
 }

@@ -19,11 +19,14 @@ HRESULT CDummyObject::Initialize_Prototype()
 
 HRESULT CDummyObject::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg)))
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Components(pArg)))
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
+	}
+
 
 	return S_OK;
 }
@@ -34,7 +37,7 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta);
+	m_pModelCom->Play_Animation(0.016f);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)

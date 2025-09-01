@@ -10,6 +10,9 @@
 #include "UIProgressBar.h"
 #include "Model.h"
 #include "Mesh.h"
+#include "Bone.h"
+#include "Animation.h"
+#include "Channel.h"
 #include "VIBuffer_ChunkTerrain.h"
 
 NS_BEGIN(Engine)

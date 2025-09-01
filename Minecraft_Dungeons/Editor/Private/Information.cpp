@@ -29,7 +29,7 @@ void CInformation::DecodeJson_Level(_string strPath)
 
 	m_PathObjectGroupMember = {};
 	for (size_t i = 0; i < jsonLevel.Objectgroups.size(); ++i) {
-		for (auto group : jsonLevel.Objectgroups) {
+		for (auto& group : jsonLevel.Objectgroups) {
 			if (group.is_string()) {
 				m_PathObjectGroupMember.emplace(m_szObjectGroupPaths[0] + group.get<string>());
 			}
@@ -37,7 +37,7 @@ void CInformation::DecodeJson_Level(_string strPath)
 	}
 	m_TilesMember = {};
 	for (size_t i = 0; i < jsonLevel.Tiles.size(); ++i) {
-		for (auto Tile : jsonLevel.Tiles) {
+		for (auto& Tile : jsonLevel.Tiles) {
 			if (Tile.is_object()) {
 				m_TilesMember.insert(Tile["id"]);
 			}

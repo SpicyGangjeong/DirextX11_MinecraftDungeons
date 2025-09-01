@@ -5,28 +5,6 @@ CBone::CBone()
 {
 }
 
-CBone::CBone(const CBone& rhs) :
-	m_TransformationMatrix{ rhs.m_TransformationMatrix },
-	m_CombinedTransformationMatrix{ rhs.m_CombinedTransformationMatrix },
-	m_iParentBoneIndex{ rhs.m_iParentBoneIndex }
-{
-	memcpy_s(m_szName, sizeof(_char) * MAX_PATH, rhs.m_szName, sizeof(_char) * MAX_PATH);
-}
-
-CBone& CBone::operator=(const CBone& rhs)
-{
-	if (this == &rhs) {
-		return *this;
-	}
-
-	m_TransformationMatrix = rhs.m_TransformationMatrix;
-	m_CombinedTransformationMatrix = rhs.m_CombinedTransformationMatrix;
-	m_iParentBoneIndex = rhs.m_iParentBoneIndex;
-	memcpy_s(m_szName, sizeof(_char) * MAX_PATH, rhs.m_szName, sizeof(_char) * MAX_PATH);
-
-	return *this;
-}
-
 void CBone::Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix)
 {
 	if (-1 == m_iParentBoneIndex) {
@@ -37,6 +15,10 @@ void CBone::Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fm
 		XMStoreFloat4x4(&m_CombinedTransformationMatrix, 
 			XMLoadFloat4x4(&m_TransformationMatrix) * Bones[m_iParentBoneIndex]->Get_CombinedTransformationMatrix());
 	}
+}
+void CBone::Set_TransformationMatrix(_fmatrix TransformationMatrix)
+{
+	XMStoreFloat4x4(&m_TransformationMatrix, TransformationMatrix);
 }
 HRESULT CBone::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
@@ -108,6 +90,11 @@ CBone* CBone::Create(HANDLE hFile, DWORD& dwByte)
 	}
 
 	return pInstance;
+}
+
+CBone* CBone::Clone()
+{
+	return new CBone(*this);
 }
 
 void CBone::Free()

@@ -84,7 +84,7 @@ HRESULT CLayer::Clear_Layer()
 }
 void CLayer::Render_Describe()
 {
-	for (auto iter : m_ObjectList) {
+	for (auto& iter : m_ObjectList) {
 		iter->Describe_Entity();
 	}
 }

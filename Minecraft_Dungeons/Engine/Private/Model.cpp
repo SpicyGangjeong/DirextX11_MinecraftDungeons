@@ -3,6 +3,7 @@
 #include "Bone.h"
 #include "Mesh.h"
 #include "Material.h"
+#include "Animation.h"
 
 CModel::CModel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent{ pDevice, pContext }
@@ -28,7 +29,7 @@ HRESULT CModel::Initialize(void* pArg)
 	_uint iNumBones = (_uint)(pDesc->pBones->size());
 	m_Bones.reserve(iNumBones);
 	for (_uint i = 0; i < iNumBones; ++i) {
-		m_Bones.push_back(new CBone(*(*pDesc->pBones)[i]));
+		m_Bones.push_back((*pDesc->pBones)[i]->Clone());
 	}
 
 	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
@@ -39,8 +40,14 @@ HRESULT CModel::Initialize(void* pArg)
 	
 	m_Materials = *(static_cast<vector<CMaterial*>*>(pDesc->pMaterials));
 	m_iNumMaterials = (_uint)m_Materials.size();
-	for (auto& pMaterials : m_Materials) {
-		SAFE_ADDREF(pMaterials);
+	for (auto& pMaterial : m_Materials) {
+		SAFE_ADDREF(pMaterial);
+	}
+
+	m_iNumAnimations = (_uint)(pDesc->pAnimations->size());
+	m_Animations.reserve(m_iNumAnimations);
+	for (_uint i = 0; i < m_iNumAnimations; ++i) {
+		m_Animations.push_back((*pDesc->pAnimations)[i]->Clone());
 	}
 
 	return S_OK;
@@ -88,6 +95,12 @@ HRESULT CModel::Bind_BoneMatrices(_uint iMeshIndex, CShader* pShader, const _cha
 
 void CModel::Play_Animation(_float fTimeDelta)
 {
+	if (-1 == m_iCurrentAnimIndex || m_iCurrentAnimIndex >= (_int)m_iNumAnimations) {
+		return;
+	}
+
+	m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, fTimeDelta);
+
 	for (auto& pBone : m_Bones)
 	{
 		pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
@@ -140,6 +153,11 @@ CComponent* CModel::Clone(void* pArg, class CGameObject* pOwner)
 void CModel::Free()
 {
 	__super::Free();
+
+	for (auto& pAnimation : m_Animations) {
+		SAFE_RELEASE(pAnimation);
+	}
+	m_Animations.clear();
 
 	for (auto& pMesh : m_Meshes) {
 		SAFE_RELEASE(pMesh);

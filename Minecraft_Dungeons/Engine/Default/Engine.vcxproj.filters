@@ -151,6 +151,12 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\ChunkTerrain">
       <UniqueIdentifier>{d3b0d634-1e8c-4647-804f-e90207ca92cc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation">
+      <UniqueIdentifier>{f49de538-a571-495a-a9dd-536cb0a6603b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation\Channel">
+      <UniqueIdentifier>{5bac54be-48b2-41ca-aa22-4816fa002e1c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -651,6 +657,12 @@
     <ClInclude Include="..\Public\VIBuffer_ChunkTerrain.h">
       <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Animation.h">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Channel.h">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -781,6 +793,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_ChunkTerrain.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Animation.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Channel.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

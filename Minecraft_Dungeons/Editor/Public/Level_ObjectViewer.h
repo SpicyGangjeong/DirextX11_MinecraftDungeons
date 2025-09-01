@@ -46,6 +46,7 @@ private: // MODEL_DESC
 	HRESULT Save_Model(const _char* pModelFilePath);
 	HRESULT Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix);
 	HRESULT Ready_Materials(const aiScene* pAIScene, const _char* pModelFilePath);
+	HRESULT Ready_Animations(const aiScene* pAIScene);
 	HRESULT Ready_Bones(const aiNode* pAINode, _int iParentIndex);
 
 public:

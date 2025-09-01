@@ -178,6 +178,11 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		return E_FAIL;
 	}
 #pragma endregion
+#pragma region Animation
+	if (FAILED(Ready_Animations(pAIScene))) {
+		return E_FAIL;
+	}
+#pragma endregion
 #pragma region DUMMY_OBJECT
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 		return E_FAIL;
@@ -194,6 +199,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		m_pDesc))) {
 		return E_FAIL;
 	}
+	m_pSelectedObject->m_pModelCom->Set_AnimationIndex(0);
 #pragma endregion
 	return S_OK;
 }
@@ -223,6 +229,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		m_pDesc))) {
 		return E_FAIL;
 	}
+	m_pSelectedObject->m_pModelCom->Set_AnimationIndex(0);
 #pragma endregion
 	return S_OK;
 }
@@ -266,9 +273,11 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	_uint iNumBone = (_uint)m_pDesc->pBones->size();
 	_uint iNumMesh = (_uint)m_pDesc->pMeshes->size();
 	_uint iNumMaterial = (_uint)m_pDesc->pMaterials->size();
+	_uint iNumAnimation = (_uint)m_pDesc->pAnimations->size();
 	WriteFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &iNumAnimation, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->eType, sizeof(MODEL), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
 	for (_uint i = 0; i < iNumBone; ++i) { // 본 저장구문
@@ -283,6 +292,11 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	}
 	for (_uint i = 0; i < iNumMaterial; ++i) { // 머테리얼 저장구문
 		if (FAILED((*m_pDesc->pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+	for (_uint i = 0; i < iNumAnimation; ++i) { // 애니메이션 저장구문
+		if (FAILED((*m_pDesc->pAnimations)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
@@ -327,6 +341,23 @@ HRESULT CLevel_ObjectViewer::Ready_Materials(const aiScene* pAIScene, const _cha
 		pMaterials->push_back(pMaterial);
 	}
 	pMaterials->shrink_to_fit();
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Ready_Animations(const aiScene* pAIScene)
+{
+	_uint iNumAnimations = pAIScene->mNumAnimations;
+	vector<CAnimation*>* pAnimations = m_pDesc->pAnimations = new vector<CAnimation*>;
+	pAnimations->reserve(iNumAnimations);
+	for (size_t i = 0; i < iNumAnimations; i++)
+	{
+		CAnimation* pAnimation = CAnimation::Create(*m_pDesc->pBones, pAIScene->mAnimations[i]);
+		if (nullptr == pAnimation)
+			return E_FAIL;
+
+		m_pDesc->pAnimations->push_back(pAnimation);
+	}
+
 	return S_OK;
 }
 

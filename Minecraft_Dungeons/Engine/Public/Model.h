@@ -19,6 +19,9 @@ public:
 	MODEL Get_Type() {
 		return m_eType;
 	}
+	void Set_AnimationIndex(_int iAnimationIndex) {
+		m_iCurrentAnimIndex = iAnimationIndex;
+	}
 
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
@@ -38,6 +41,10 @@ private:
 	vector<class CMaterial*>	m_Materials;
 
 	vector<class CBone*>		m_Bones;
+
+	_int						m_iCurrentAnimIndex = { -1 };
+	_uint						m_iNumAnimations = {};
+	vector<class CAnimation*>	m_Animations;
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

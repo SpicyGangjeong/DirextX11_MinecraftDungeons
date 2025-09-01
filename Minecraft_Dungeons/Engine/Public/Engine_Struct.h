@@ -18,6 +18,7 @@ typedef struct tagModelDesc {
 	vector<class CMesh*>* pMeshes = { nullptr };
 	vector<class CMaterial*>* pMaterials = { nullptr };
 	vector<class CBone*>* pBones = { nullptr };
+	vector<class CAnimation*>* pAnimations = { nullptr };
 	MODEL eType = {};
 	_float4x4 PreTransformMatrix = {};
 }MODEL_DESC;
@@ -117,5 +118,15 @@ struct INSTANCEBLOCK
 		{ "INSTANCETEXTUREINDEX",0, DXGI_FORMAT_R32_UINT,       1, 12, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
 	};
 };
+
+typedef struct tagKeyFrame
+{
+	XMFLOAT3		vScale;
+	XMFLOAT4		vRotation;
+	XMFLOAT3		vTranslation;
+	float			fTrackPosition;
+
+}KEYFRAME;
+
 
 NS_END

@@ -8,7 +8,6 @@ class ENGINE_DLL CBone final : public CBase
 {
 private:
 	CBone();
-	CBone& operator = (const CBone& rhs);
 	virtual ~CBone() = default;
 public:
 	_matrix Get_CombinedTransformationMatrix() const {
@@ -17,10 +16,8 @@ public:
 	_bool Compare_Name(const _char* pBoneName) const {
 		return !strcmp(pBoneName, m_szName);
 	}
-
-public:
-	CBone(const CBone& rhs);
 	void Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix);
+	void Set_TransformationMatrix(_fmatrix TransformationMatrix);
 
 #ifdef ASSIMP_IMPORT
 public:
@@ -41,6 +38,7 @@ private:
 
 public:
 	static CBone* Create(HANDLE hFile, DWORD& dwByte);
+	CBone* Clone();
 	virtual void Free() override;
 };
 
