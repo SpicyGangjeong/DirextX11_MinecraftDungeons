@@ -82,16 +82,6 @@ HRESULT CMarker::Initialize(void* pArg)
 		assert(false);
 	}
 	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&m_Desc.vPosition), 1.f));
-	_bool		bSizable = { false };
-	_bool		bTriggerable = { false };
-	_bool		bHostile = { false };
-	_bool		bMovable = { true };
-	_float3		vPosition = { };
-	_int		vInitial_SPIN[3] = { 0, 0, 0 };
-	_int		iUnitCode = { 0 };
-	_int		iUnitDescribe = { 0 };
-	_uint		iAdditionalInfoByteSize = { 0 };
-	void* pArgs = { nullptr };
 
 	return S_OK;
 }
@@ -149,7 +139,7 @@ CMarker* CMarker::CopyTemplateMarker(_float3& vPosition)
 {
 	CMarker* pMarker = { nullptr };
 	m_Desc.vPosition = vPosition;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &m_Desc, nullptr, (CGameObject**)pMarker))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &m_Desc, nullptr, (CGameObject**)&pMarker))) {
 		return pMarker;
 	}
 	return pMarker;
