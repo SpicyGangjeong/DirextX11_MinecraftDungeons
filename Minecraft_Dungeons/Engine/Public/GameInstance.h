@@ -18,6 +18,9 @@ public:
 	HRESULT Draw();
 	void Clear_Resources(_uint iLevelIndex);
 
+	_float Random_Normal();
+	_float Random(_float fMin, _float fMax);
+
 #pragma region GRAPHIC_DEVICE
 public:
 	void Render_Begin(const _float4* pClearColor);

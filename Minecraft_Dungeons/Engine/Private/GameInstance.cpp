@@ -112,6 +112,16 @@ void CGameInstance::Clear_Resources(_uint iLevelIndex)
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
+_float CGameInstance::Random_Normal()
+{
+	return static_cast<_float>(rand()) / RAND_MAX;
+}
+
+_float CGameInstance::Random(_float fMin, _float fMax)
+{
+	return fMin + Random_Normal() * (fMax - fMin);
+}
+
 void CGameInstance::Render_Begin(const _float4* pClearColor)
 {
 	m_pGraphic_Device->Clear_BackBuffer_View(pClearColor);

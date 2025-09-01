@@ -25,6 +25,7 @@ private:
 	_bool							m_bOpenLoadMenu = { false };
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
+	_bool							m_bSaved = { false };
 
 	class CDummyObject* m_pSelectedObject = { nullptr };
 	_string m_strPath = "../Bin/Resources/Models/Fiona/Fiona.fbx";

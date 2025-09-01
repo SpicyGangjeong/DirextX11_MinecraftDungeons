@@ -45,8 +45,10 @@ void CLevel_ObjectViewer::Update(_float fTimeDelta)
 		}
 		return;
 	}
-	if (FAILED(Render_ObjectOption())) {
-		assert(false);
+	if (NOT(m_bSaved)) {
+		if (FAILED(Render_ObjectOption())) {
+			assert(false);
+		}
 	}
 }
 
@@ -104,12 +106,14 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, IM_ARRAYSIZE(CInformation::GetInstance()->m_szModelPaths));
 	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
+		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model())){
 			return E_FAIL;
 		}
 	}
 	if (GUI::Button("Load Object Binary")) {
+		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model(m_strPath.c_str()))) {
 			return E_FAIL;
@@ -132,6 +136,7 @@ HRESULT CLevel_ObjectViewer::Render_ObjectOption()
 {
 	GUI::Begin("Object_Option");
 	if (GUI::Button("SaveObjectToBinary")) {
+		m_bSaved = true;
 		if (FAILED(Save_Model(m_strPath.c_str()))) {
 			return E_FAIL;
 		}
@@ -184,22 +189,29 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	}
 #pragma endregion
 #pragma region DUMMY_OBJECT
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-		return E_FAIL;
+	for (int i = 0; i < 5; ++i) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+			return E_FAIL;
+		}
+		/* Com_Shader */
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pShaderCom,
+			m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			return E_FAIL;
+		}
+		/* Com_Model */
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pModelCom,
+			m_pDesc))) {
+			return E_FAIL;
+		}
+		m_pSelectedObject->m_pModelCom->Set_AnimationIndex(i);
+		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+			m_pGameInstance->Random(0.f, 10.f),
+			4.f,
+			m_pGameInstance->Random(0.f, 10.f),
+			1.f));
 	}
-	/* Com_Shader */
-	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pShaderCom,
-		m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-		return E_FAIL;
-	}
-	/* Com_Model */
-	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pModelCom,
-		m_pDesc))) {
-		return E_FAIL;
-	}
-	m_pSelectedObject->m_pModelCom->Set_AnimationIndex(0);
 #pragma endregion
 	return S_OK;
 }
@@ -214,22 +226,29 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 #pragma region DUMMY_OBJECT
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-		return E_FAIL;
+	for (int i = 0; i < 5; ++i) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+			return E_FAIL;
+		}
+		/* Com_Shader */
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pShaderCom,
+			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			return E_FAIL;
+		}
+		/* Com_Model */
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pModelCom,
+			m_pDesc))) {
+			return E_FAIL;
+		}
+		m_pSelectedObject->m_pModelCom->Set_AnimationIndex(i);
+		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+			m_pGameInstance->Random(0.f, 10.f),
+			4.f,
+			m_pGameInstance->Random(0.f, 10.f),
+			1.f));
 	}
-	/* Com_Shader */
-	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pShaderCom,
-		m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-		return E_FAIL;
-	}
-	/* Com_Model */
-	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pModelCom,
-		m_pDesc))) {
-		return E_FAIL;
-	}
-	m_pSelectedObject->m_pModelCom->Set_AnimationIndex(0);
 #pragma endregion
 	return S_OK;
 }
