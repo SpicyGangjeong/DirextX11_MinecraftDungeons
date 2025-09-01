@@ -37,7 +37,22 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(0.016f);
+	if (m_pGameInstance->Key_Down(DIK_0)) {
+		m_pModelCom->Set_AnimationIndex(0);
+	}
+	else if (m_pGameInstance->Key_Down(DIK_1)) {
+		m_pModelCom->Set_AnimationIndex(1);
+	}
+	else if (m_pGameInstance->Key_Down(DIK_2)) {
+		m_pModelCom->Set_AnimationIndex(2);
+	}
+	else if (m_pGameInstance->Key_Down(DIK_3)) {
+		m_pModelCom->Set_AnimationIndex(3);
+	}
+	else if (m_pGameInstance->Key_Down(DIK_4)) {
+		m_pModelCom->Set_AnimationIndex(4);
+	}
+	m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)

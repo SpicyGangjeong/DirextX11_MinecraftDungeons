@@ -18,7 +18,7 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_1)) {
+	if (m_pGameInstance->Key_Up(DIK_BACKSLASH)) {
 		m_bMovable = !m_bMovable;
 	}
 	if (m_bMovable) {
