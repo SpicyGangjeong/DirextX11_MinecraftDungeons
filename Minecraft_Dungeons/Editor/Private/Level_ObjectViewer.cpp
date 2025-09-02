@@ -189,7 +189,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	}
 #pragma endregion
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 5; ++i) {
+	for (int i = 0; i < 1; ++i) {
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
@@ -205,7 +205,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Set_AnimationIndex(i);
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
 		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
 			m_pGameInstance->Random(0.f, 10.f),
 			4.f,
@@ -226,7 +226,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 5; ++i) {
+	for (int i = 0; i < 1; ++i) {
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
@@ -242,7 +242,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Set_AnimationIndex(i);
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
 		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
 			m_pGameInstance->Random(0.f, 10.f),
 			4.f,

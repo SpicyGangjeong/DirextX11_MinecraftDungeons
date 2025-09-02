@@ -5,6 +5,19 @@ CBone::CBone()
 {
 }
 
+void CBone::Get_KeyFrame(KEYFRAME& kf)
+{
+	_vector vScale = {};
+	_vector vRotation = {};
+	_vector vTranspose = {};
+	XMMatrixDecompose(&vScale, &vRotation, &vTranspose, XMLoadFloat4x4(&m_TransformationMatrix));
+
+	XMStoreFloat3(&kf.vScale, vScale);
+	XMStoreFloat4(&kf.vRotation, vRotation);
+	XMStoreFloat3(&kf.vTranslation, vTranspose);
+	kf.fTrackPosition = 0.f;
+}
+
 void CBone::Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix)
 {
 	if (-1 == m_iParentBoneIndex) {

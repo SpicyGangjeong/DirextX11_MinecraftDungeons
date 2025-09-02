@@ -145,6 +145,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\Body_Player.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
@@ -163,6 +164,7 @@
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
     <ClInclude Include="..\Public\nLohmann\json.hpp" />
+    <ClInclude Include="..\Public\Player.h" />
     <ClInclude Include="..\Public\SizableMarker.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\ZLib\zconf.h" />
@@ -174,6 +176,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\Body_Player.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
@@ -188,6 +191,7 @@
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\Player.cpp" />
     <ClCompile Include="..\Private\SizableMarker.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="Editor.cpp" />

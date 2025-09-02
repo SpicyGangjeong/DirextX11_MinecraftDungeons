@@ -56,8 +56,6 @@ HRESULT CChannel::Initialize(const vector<CBone*>& Bones, const aiNodeAnim* pAIC
 		m_KeyFrames.push_back(KeyFrame);
 	}
 
-
-
 	return S_OK;
 }
 

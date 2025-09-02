@@ -14,27 +14,30 @@ private:
 	virtual ~CInformation() = default;
 public:
 
-	const char* const	m_szModelPaths[6] = {
+	const char* const	m_szModelPaths[7] = {
 			"../Bin/Resources/Models/Player/player.fbx",
 			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
 			"../Bin/Resources/Models/Fiona/Fiona.fbx",
 			"../Bin/Resources/Models/Box/Box.fbx",
 			"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
+			"../Bin/Resources/Models/Reaper/Reaper.fbx",
 			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx"
 	};
-	const char* const	m_szModelKeys[6] = {
+	const char* const	m_szModelKeys[7] = {
 			"Desc_Player",
 			"Desc_AssassinArmor",
 			"Desc_Fiona",
 			"Desc_Box",
 			"Desc_VIAPET",
+			"Desc_Reaper",
 			"Desc_Coral_Blue"
 	};
-	const MODEL	m_eModelTypes[6] = {
+	const MODEL	m_eModelTypes[7] = {
 			MODEL::ANIM,
 			MODEL::NONANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM
 	};

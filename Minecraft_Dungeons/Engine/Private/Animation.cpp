@@ -19,20 +19,47 @@ CAnimation::CAnimation(const CAnimation& rhs)
 	for (auto& pChannel : m_Channels){
 		SAFE_ADDREF(pChannel);
 	}
-
 }
-void CAnimation::Update_TransformationMatrices(const vector<class CBone*>& Bones, _float fTimeDelta)
+_bool CAnimation::Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta)
 {
 	m_fCurrentTrackPosition += m_fTickPerSecond * fTimeDelta;
 
 	if (m_fCurrentTrackPosition >= m_fDuration) {
 		m_fCurrentTrackPosition = 0.f; // 루프
+		if (false == bIsLoop) {
+			m_fCurrentTrackPosition = m_fDuration;
+			return true;
+		}
 	}
 
 	_uint iIndex = {};
 	for (auto& pChannel : m_Channels) {
-		pChannel->Update_TransformationMatirx(Bones, m_fCurrentTrackPosition, & m_CurrentKeyFrameIndices[iIndex++]);
+		pChannel->Update_TransformationMatirx(Bones, m_fCurrentTrackPosition, &m_CurrentKeyFrameIndices[iIndex++]);
 	}
+
+	return false;
+}
+
+void CAnimation::Depart_Animation()
+{
+	m_fCurrentTrackPosition = 0.f; // 루프
+
+	_uint iIndex = {};
+	for (auto& pChannel : m_Channels) {
+		pChannel->Depart_Animation();
+		m_CurrentKeyFrameIndices[iIndex] = 0.f;
+		iIndex++;
+	}
+}
+
+vector<_uint> CAnimation::Capture_Bones()
+{
+	vector<_uint> destBones;
+	destBones.reserve(m_iNumChannels);
+	for (_uint i = 0; i < m_iNumChannels; ++i) {
+		destBones.push_back(m_Channels[i]->Get_BoneIndex());
+	}
+	return destBones;
 }
 
 HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* pAIAnimation)

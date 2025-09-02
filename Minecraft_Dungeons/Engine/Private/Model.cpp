@@ -26,28 +26,24 @@ HRESULT CModel::Initialize(void* pArg)
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;
 
-	_uint iNumBones = (_uint)(pDesc->pBones->size());
+	_uint iNumBones = (_uint)(pDesc->pBones->size());	// 본을 그대로 깊은복사, 본은 객체마다 모두 다른 본으로 가지고 있음
 	m_Bones.reserve(iNumBones);
 	for (_uint i = 0; i < iNumBones; ++i) {
-		m_Bones.push_back((*pDesc->pBones)[i]->Clone());
+		m_Bones.push_back((*pDesc->pBones)[i]->Clone()); // 멤버가 POD밖에 없기 때문에 그대로 복사가 가능함
 	}
 
-	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes));
+	m_Meshes = *(static_cast<vector<CMesh*>*>(pDesc->pMeshes)); // 메시는 디스크립션(원본)의 것을 얕은 복사
 	m_iNumMeshes = (_uint)m_Meshes.size();
-	for (auto& pMesh : m_Meshes) {
-		SAFE_ADDREF(pMesh);
-	}
+	for (auto& pMesh : m_Meshes) { SAFE_ADDREF(pMesh); }
 	
-	m_Materials = *(static_cast<vector<CMaterial*>*>(pDesc->pMaterials));
+	m_Materials = *(static_cast<vector<CMaterial*>*>(pDesc->pMaterials)); // 머테리얼도 원본의 것을 얕은 복사
 	m_iNumMaterials = (_uint)m_Materials.size();
-	for (auto& pMaterial : m_Materials) {
-		SAFE_ADDREF(pMaterial);
-	}
+	for (auto& pMaterial : m_Materials) { SAFE_ADDREF(pMaterial); }
 
-	m_iNumAnimations = (_uint)(pDesc->pAnimations->size());
+	m_iNumAnimations = (_uint)(pDesc->pAnimations->size()); // 애니메이션
 	m_Animations.reserve(m_iNumAnimations);
 	for (_uint i = 0; i < m_iNumAnimations; ++i) {
-		m_Animations.push_back((*pDesc->pAnimations)[i]->Clone());
+		m_Animations.push_back((*pDesc->pAnimations)[i]->Clone()); // 멤버 전부  얕은복사.
 	}
 
 	return S_OK;
@@ -71,6 +67,16 @@ _int CModel::Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName)
 	return iBoneIndex;
 }
 
+void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop)
+{
+	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
+	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+
+	m_Animations[m_iCurrentAnimIndex].
+	m_iCurrentAnimIndex = iAnimationIndex;
+	m_bIsLoop = bIsLoop;
+
+}
 HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
 	if (iMeshIndex >= m_iNumMeshes) {
@@ -93,18 +99,20 @@ HRESULT CModel::Bind_BoneMatrices(_uint iMeshIndex, CShader* pShader, const _cha
 	return m_Meshes[iMeshIndex]->Bind_BoneMatrices(m_Bones, pShader, pConstantName);
 }
 
-void CModel::Play_Animation(_float fTimeDelta)
+_bool CModel::Play_Animation(_float fTimeDelta)
 {
 	if (-1 == m_iCurrentAnimIndex || m_iCurrentAnimIndex >= (_int)m_iNumAnimations) {
-		return;
+		return false; // 잘못된 초기화
 	}
 
-	m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, fTimeDelta);
+	m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
 
 	for (auto& pBone : m_Bones)
 	{
 		pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
 	}
+
+	return true;
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)

@@ -11,7 +11,10 @@ private:
 	CAnimation(const CAnimation& rhs);
 	virtual ~CAnimation() = default;
 public:
-	void Update_TransformationMatrices(const vector<class CBone*>& Bones, _float fTimeDelta);
+	_bool Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
+	void Depart_Animation();
+	vector<_uint> Capture_Bones();
+
 
 #ifdef ASSIMP_IMPORT
 private:
@@ -25,12 +28,13 @@ private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
 
 private:
-	_float					m_fCurrentTrackPosition = {};
-	_float					m_fDuration = {};
-	_float					m_fTickPerSecond = {};
-	_uint					m_iNumChannels = {};
-	vector<class CChannel*> m_Channels;
-	vector<_uint>			m_CurrentKeyFrameIndices;
+	_float					m_fCurrentTrackPosition = {};	// 현재 트랙 위치
+	_float					m_fDuration = {};				// 트랙의 전체 길이
+	_float					m_fTickPerSecond = {};			// 초당 트랙 이동 거리
+	_uint					m_iNumChannels = {};			// 영향을 받는 본의 수
+
+	vector<class CChannel*> m_Channels;						// 이 애니메이션이 영향을 준 사전 계산된 본의 배열
+	vector<_uint>			m_CurrentKeyFrameIndices;		// 각 본이 현재 애니메이션에서 취해야할 키프레임 왼쪽 인덱스
 
 public:
 	static CAnimation* Create(HANDLE hFile, DWORD& dwByte);
