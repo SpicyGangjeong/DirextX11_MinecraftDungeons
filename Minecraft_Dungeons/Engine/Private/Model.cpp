@@ -4,6 +4,7 @@
 #include "Mesh.h"
 #include "Material.h"
 #include "Animation.h"
+#include "LerpAnim.h"
 
 CModel::CModel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CComponent{ pDevice, pContext }
@@ -46,6 +47,8 @@ HRESULT CModel::Initialize(void* pArg)
 		m_Animations.push_back((*pDesc->pAnimations)[i]->Clone()); // 멤버 전부  얕은복사.
 	}
 
+	m_pLerpAnim = CLerpAnim::Create(iNumBones, m_fDuration, 1.f, m_Bones);
+
 	return S_OK;
 }
 
@@ -71,11 +74,44 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop)
 {
 	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
 	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+	m_bLerping = true;
 
-	m_Animations[m_iCurrentAnimIndex].
+	m_Animations[m_iCurrentAnimIndex]->Depart_Animation();
+	vector<_int>* BeforeAnimIndex = {}; 
+	BeforeAnimIndex = m_Animations[m_iCurrentAnimIndex]->Capture_Bones();
+	vector<_int>* AfterAnimIndex = {}; 
+	AfterAnimIndex =  m_Animations[iAnimationIndex]->Capture_Bones();
+
+	unordered_set<_int> UnionAnimIndex = {};		// 영향을 받는 본 인덱스가 담겨있는 복합체
+	vector<CLerpAnim::LERPDESC> LerpStartFrames;
+	vector<CLerpAnim::LERPDESC> LerpEndFrames;
+	for (_int i : *BeforeAnimIndex) {
+		UnionAnimIndex.insert(i);
+
+	}
+	for (_int i : *AfterAnimIndex) {
+		UnionAnimIndex.insert(i);
+	}
+	LerpStartFrames.reserve(UnionAnimIndex.size());
+	LerpEndFrames.reserve(AfterAnimIndex->size());
+	for (auto iter = UnionAnimIndex.begin(); iter != UnionAnimIndex.end(); ++iter) {
+		CLerpAnim::LERPDESC desc = {};
+		desc.iSlot = *iter;
+		m_Bones[desc.iSlot]->Get_KeyFrame(desc.tagKeyFrame); // 스타팅 키프레임 채우기
+		LerpStartFrames.push_back(desc);
+	}
+	vector<pair<_int, KEYFRAME*>> AfterKeyFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();
+	for (auto iter = AfterKeyFrames.begin(); iter != AfterKeyFrames.end(); ++iter) {
+		CLerpAnim::LERPDESC desc = {};
+		desc.iSlot = (*iter).first;
+		desc.tagKeyFrame = *(*iter).second;
+		LerpEndFrames.push_back(desc);
+	}
+
+	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, m_fDuration);
+
 	m_iCurrentAnimIndex = iAnimationIndex;
 	m_bIsLoop = bIsLoop;
-
 }
 HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
@@ -104,8 +140,12 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	if (-1 == m_iCurrentAnimIndex || m_iCurrentAnimIndex >= (_int)m_iNumAnimations) {
 		return false; // 잘못된 초기화
 	}
-
-	m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
+	if (m_bLerping) {
+		m_bLerping = m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
+	}
+	else {
+		m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
+	}
 
 	for (auto& pBone : m_Bones)
 	{
@@ -180,6 +220,7 @@ void CModel::Free()
 	}
 	m_Bones.clear();
 
+	SAFE_RELEASE(m_pLerpAnim);
 }
 
 void CModel::Describe_Entity()

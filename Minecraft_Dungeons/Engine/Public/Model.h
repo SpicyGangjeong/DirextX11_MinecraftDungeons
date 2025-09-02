@@ -42,6 +42,10 @@ private:
 	_bool						m_bIsFinished = { false };		// 애니메이션이 끝났는지
 	vector<class CAnimation*>	m_Animations;					// 애니메이션의 벡터, 
 
+	class CLerpAnim*			m_pLerpAnim = { nullptr };
+	_bool						m_bLerping = { false };
+	_float						m_fDuration = { 2.f };
+
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

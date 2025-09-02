@@ -19,12 +19,15 @@ public:
 #endif // ASSIMP_IMPORT
 
 public:
-	void Update_TransformationMatirx(const vector<class CBone*> Bones, _float fCurrentTrackPosition, _uint* pCurrentKeyFrameIndex);
+	void Update_TransformationMatirx(const vector<class CBone*>& Bones, _float fCurrentTrackPosition, _uint* pCurrentKeyFrameIndex);
 	_int Get_BoneIndex() { return { m_iBoneIndex }; }
-	void Depart_Animation();
 
+
+	KEYFRAME* Get_Frame(_uint iIndex);
+	void Set_Frame(_uint iIndex, KEYFRAME& kf);
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
+	HRESULT Initialize(const vector<class CBone*>& Bones, _uint iIndex);
 
 
 private:
@@ -34,6 +37,7 @@ private:
 	vector<KEYFRAME>	m_KeyFrames;	// ≈∞«¡∑π¿” ∫§≈Õ
 
 public:
+	static CChannel* Create(const vector<class CBone*>& Bones, _uint iIndex); // ∑≤«¡¿¸øÎ
 	static CChannel* Create(HANDLE hFile, DWORD& dwByte);
 	virtual void Free() override;
 };

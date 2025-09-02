@@ -17,6 +17,7 @@ public:
 	_bool Compare_Name(const _char* pBoneName) const {
 		return !strcmp(pBoneName, m_szName);
 	}
+	const _char* Get_Name() const { return m_szName; }
 	void Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix);
 	void Set_TransformationMatrix(_fmatrix TransformationMatrix); // 애니메이션에서 현재 로컬 매트릭스를 변경하면 설정된다.
 

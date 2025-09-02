@@ -163,6 +163,9 @@
     <Filter Include="02.Element\02.GameObject\ContainerObject\PartObject">
       <UniqueIdentifier>{aff28bc5-0fee-42a2-8b96-bd323e442f69}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\LerpAnim">
+      <UniqueIdentifier>{d4a706d2-77b0-4a4b-963c-705b5b0ca36f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -675,6 +678,9 @@
     <ClInclude Include="..\Public\PartObject.h">
       <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\LerpAnim.h">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -817,6 +823,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\PartObject.cpp">
       <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LerpAnim.cpp">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

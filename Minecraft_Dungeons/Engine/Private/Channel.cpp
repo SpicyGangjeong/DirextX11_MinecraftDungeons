@@ -59,6 +59,17 @@ HRESULT CChannel::Initialize(const vector<CBone*>& Bones, const aiNodeAnim* pAIC
 	return S_OK;
 }
 
+HRESULT CChannel::Initialize(const vector<CBone*>& Bones, _uint iIndex)
+{
+	m_iBoneIndex = iIndex;
+	memcpy_s(m_szName, sizeof(_char) * MAX_PATH, Bones[iIndex]->Get_Name(), sizeof(_char) * MAX_PATH);
+
+	m_iNumKeyFrames = 2;
+	m_KeyFrames.resize(m_iNumKeyFrames);
+
+	return S_OK;
+}
+
 HRESULT CChannel::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
 	string strName = m_szName;
@@ -75,7 +86,7 @@ HRESULT CChannel::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 
 
-void CChannel::Update_TransformationMatirx(const vector<CBone*> Bones, _float fCurrentTrackPosition, _uint* pCurrentKeyFrameIndex)
+void CChannel::Update_TransformationMatirx(const vector<CBone*>& Bones, _float fCurrentTrackPosition, _uint* pCurrentKeyFrameIndex)
 
 {
 	if (0.f == fCurrentTrackPosition) {
@@ -135,6 +146,16 @@ CChannel* CChannel::Create(const vector<CBone*>& Bones, const aiNodeAnim* pAICha
 }
 
 
+KEYFRAME* CChannel::Get_Frame(_uint iIndex)
+{
+	return &m_KeyFrames[iIndex];
+}
+
+void CChannel::Set_Frame(_uint iIndex, KEYFRAME& kf)
+{
+	m_KeyFrames[iIndex] = kf;
+}
+
 HRESULT CChannel::Initialize(HANDLE hFile, DWORD& dwByte)
 {
 	_uint iLength = { 0 };
@@ -157,6 +178,19 @@ HRESULT CChannel::Initialize(HANDLE hFile, DWORD& dwByte)
 		}
 	}
 	return S_OK;
+}
+
+CChannel* CChannel::Create(const vector<CBone*>& Bones, _uint iIndex)
+{
+	CChannel* pInstance = new CChannel();
+
+	if (FAILED(pInstance->Initialize(Bones, iIndex)))
+	{
+		MSG_BOX("Failed to Created : CChannel");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
 }
 
 CChannel* CChannel::Create(HANDLE hFile, DWORD& dwByte)

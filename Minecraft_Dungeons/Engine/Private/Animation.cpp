@@ -42,24 +42,19 @@ _bool CAnimation::Update_TransformationMatrices(const vector<class CBone*>& Bone
 
 void CAnimation::Depart_Animation()
 {
-	m_fCurrentTrackPosition = 0.f; // ·çÇÁ
-
-	_uint iIndex = {};
-	for (auto& pChannel : m_Channels) {
-		pChannel->Depart_Animation();
-		m_CurrentKeyFrameIndices[iIndex] = 0.f;
-		iIndex++;
-	}
+	m_fCurrentTrackPosition = 0.f;
+	fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
 }
 
-vector<_uint> CAnimation::Capture_Bones()
+vector<_int>* CAnimation::Capture_Bones()
 {
-	vector<_uint> destBones;
-	destBones.reserve(m_iNumChannels);
-	for (_uint i = 0; i < m_iNumChannels; ++i) {
-		destBones.push_back(m_Channels[i]->Get_BoneIndex());
+	if (m_DestBones.empty()) {
+		m_DestBones.reserve(m_iNumChannels);
+		for (_uint i = 0; i < m_iNumChannels; ++i) {
+			m_DestBones.push_back(m_Channels[i]->Get_BoneIndex());
+		}
 	}
-	return destBones;
+	return &m_DestBones;
 }
 
 HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* pAIAnimation)
@@ -77,6 +72,9 @@ HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* p
 		m_Channels.push_back(pChannel);
 	}
 
+	if (FAILED(Combined_Initialize())) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT CAnimation::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
@@ -116,6 +114,18 @@ HRESULT CAnimation::Initialize(HANDLE hFile, DWORD& dwByte)
 	m_Channels.reserve(m_iNumChannels);
 	for (_uint i = 0; i < m_iNumChannels; ++i) {
 		m_Channels.push_back(CChannel::Create(hFile, dwByte));
+	}
+	if (FAILED(Combined_Initialize())) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CAnimation::Combined_Initialize()
+{
+	m_StartKeyFrames.reserve(m_iNumChannels);
+	for (auto& pChannel : m_Channels) {
+		m_StartKeyFrames.emplace_back(pChannel->Get_BoneIndex(), pChannel->Get_Frame(0));
 	}
 	return S_OK;
 }
