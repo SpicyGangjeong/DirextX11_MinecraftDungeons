@@ -97,7 +97,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop)
 	for (auto iter = UnionAnimIndex.begin(); iter != UnionAnimIndex.end(); ++iter) {
 		CLerpAnim::LERPDESC desc = {};
 		desc.iSlot = *iter;
-		m_Bones[desc.iSlot]->Get_KeyFrame(desc.tagKeyFrame); // 스타팅 키프레임 채우기
+		m_Bones[desc.iSlot]->Get_KeyFrame(desc.tagKeyFrame, true); // 스타팅 키프레임 채우기
 		LerpStartFrames.push_back(desc);
 	}
 	vector<pair<_int, KEYFRAME*>> AfterKeyFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();

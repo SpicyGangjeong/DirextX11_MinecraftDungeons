@@ -44,7 +44,7 @@ private:
 
 	class CLerpAnim*			m_pLerpAnim = { nullptr };
 	_bool						m_bLerping = { false };
-	_float						m_fDuration = { 2.f };
+	_float						m_fDuration = { 0.25f };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

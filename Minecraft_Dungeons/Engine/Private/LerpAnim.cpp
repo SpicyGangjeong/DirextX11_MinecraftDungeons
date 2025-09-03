@@ -43,7 +43,9 @@ HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fDuration, _float fTickPerS
 			return E_FAIL;
 		}
 		m_Channels.push_back(pChannel);
-		Bones[i]->Get_KeyFrame(m_InitialFrames[i]);
+		Bones[i]->Get_KeyFrame(m_InitialFrames[i], false);
+		m_InitialFrames[i].fTrackPosition = fDuration;
+		pChannel->Set_Frame(1, m_InitialFrames[i]);
 	}
 	return S_OK;
 }
@@ -51,28 +53,32 @@ void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& Start
 {
 	{ // √ ±‚»≠
 		m_fDuration = fDuration;
-		//KEYFRAME kf = {
-		//	{ 1.f, 1.f, 1.f },
-		//	{ 0.f, 0.f, 0.f, 1.f },
-		//	{ 0.f, 0.f, 0.f},
-		//	m_fDuration };
-		fill(m_Movable.begin(), m_Movable.end(), false);
+		KEYFRAME kf = {
+			{ 1.f, 1.f, 1.f },
+			{ 0.f, 0.f, 0.f, 1.f },
+			{ 0.f, 0.f, 0.f},
+			m_fDuration };
 		for (_uint i = 0; i < m_iNumChannels; ++i) {
-			memcpy_s(m_Channels[i]->Get_Frame(1), sizeof(KEYFRAME), &m_InitialFrames[i], sizeof(KEYFRAME));
+			//if (m_Movable[i]) {
+				m_Channels[i]->Set_Frame(1, m_InitialFrames[i]);
+				//memcpy_s(m_Channels[i]->Get_Frame(1), sizeof(KEYFRAME), &m_InitialFrames[i], sizeof(KEYFRAME));
+			//}
 		}
 		m_fCurrentTrackPosition = 0.f;
 		fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
+		fill(m_Movable.begin(), m_Movable.end(), false);
 	}
 	{
-		for (int i = 0; i < EndFrames.size(); ++i) {
-			_int iIndex = EndFrames[i].iSlot;
-			EndFrames[i].tagKeyFrame.fTrackPosition = m_fDuration;
-			memcpy_s(m_Channels[iIndex]->Get_Frame(1), sizeof(KEYFRAME), &EndFrames[i].tagKeyFrame, sizeof(KEYFRAME));
+		for (LERPDESC& Desc : EndFrames)
+		{
+			_int iIndex = Desc.iSlot;
+			Desc.tagKeyFrame.fTrackPosition = m_fDuration;
+			m_Channels[iIndex]->Set_Frame(1, Desc.tagKeyFrame);
 		}
 		for (_uint i = 0; i < StartFrames.size(); ++i) {
 			_int iIndex = StartFrames[i].iSlot;
 			m_Movable[iIndex] = true;
-			memcpy_s(m_Channels[iIndex]->Get_Frame(0), sizeof(KEYFRAME), &StartFrames[i].tagKeyFrame, sizeof(KEYFRAME));
+			m_Channels[iIndex]->Set_Frame(0, StartFrames[i].tagKeyFrame);
 		}
 	}
 

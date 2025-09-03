@@ -15,6 +15,8 @@ CAnimation::CAnimation(const CAnimation& rhs)
 	, m_iNumChannels{ rhs.m_iNumChannels }
 	, m_Channels{ rhs.m_Channels }
 	, m_CurrentKeyFrameIndices{ rhs.m_CurrentKeyFrameIndices }
+	, m_StartKeyFrames{ rhs.m_StartKeyFrames }
+	, m_DestBones{ rhs.m_DestBones }
 {
 	for (auto& pChannel : m_Channels){
 		SAFE_ADDREF(pChannel);

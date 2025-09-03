@@ -5,13 +5,17 @@ CBone::CBone()
 {
 }
 
-void CBone::Get_KeyFrame(KEYFRAME& kf)
+void CBone::Get_KeyFrame(KEYFRAME& kf, _bool bIsCurrentFrame)
 {
 	_vector vScale = {};
 	_vector vRotation = {};
 	_vector vTranspose = {};
-	XMMatrixDecompose(&vScale, &vRotation, &vTranspose, XMLoadFloat4x4(&m_TransformationMatrix));
-
+	if (bIsCurrentFrame) {
+		XMMatrixDecompose(&vScale, &vRotation, &vTranspose, XMLoadFloat4x4(&m_TransformationMatrix));
+	}
+	else {
+		XMMatrixDecompose(&vScale, &vRotation, &vTranspose, XMLoadFloat4x4(&m_matInitial));
+	}
 	XMStoreFloat3(&kf.vScale, vScale);
 	XMStoreFloat4(&kf.vRotation, vRotation);
 	XMStoreFloat3(&kf.vTranslation, vTranspose);
@@ -42,6 +46,8 @@ HRESULT CBone::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	WriteFile(hFile, strName.data(), iLength, &dwByte, nullptr);
 	WriteFile(hFile, &m_iParentBoneIndex, sizeof(_int), &dwByte, nullptr);
 	WriteFile(hFile, &m_TransformationMatrix, sizeof(_float4x4), &dwByte, nullptr);
+	WriteFile(hFile, &m_matInitial, sizeof(_float4x4), &dwByte, nullptr);
+
 	return S_OK;
 }
 CBone* CBone::Create(const aiNode* pAINode, _int iParentIndex)
@@ -84,6 +90,9 @@ HRESULT CBone::Initialize(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_TransformationMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_matInitial, sizeof(_float4x4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 
