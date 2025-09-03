@@ -37,6 +37,7 @@ void CFiona::Priority_Update(_float fTimeDelta)
 void CFiona::Update(_float fTimeDelta)
 {
 
+	m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CFiona::Late_Update(_float fTimeDelta)
@@ -50,11 +51,30 @@ HRESULT CFiona::Render()
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
 
-	if (FAILED(m_pShaderCom->Begin(0)))
-		return E_FAIL;
 
-	if (FAILED(m_pModelCom->Render()))
-		return E_FAIL;
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (m_pModelCom->Get_Type() == MODEL::ANIM) {
+			if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+				return E_FAIL;
+			}
+		}
+
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(0))) {
+			return E_FAIL;
+		}
+
+
+		if (FAILED(m_pModelCom->Render((_uint)i))) {
+			return E_FAIL;
+		}
+	}
 
 	return S_OK;
 }
@@ -68,21 +88,14 @@ HRESULT CFiona::Ready_Components(void* pArg)
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pModelCom,
-		m_pGameInstance->Find_Meshes(TEXT("Meshes_Fiona"))))) {
-		return E_FAIL;
-	}
-
-	/* Com_Texture */
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("fiona_D"))))) {
+		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Fiona"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(TEXT("FX_ANIMMESH"))))) {
 		return E_FAIL;
 	}
 
@@ -100,10 +113,6 @@ HRESULT CFiona::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 
@@ -113,8 +122,8 @@ CFiona* CFiona::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
-		Safe_Release(pInstance);
+		MSG_BOX("Failed to Created : CFiona");
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -127,7 +136,7 @@ CGameObject* CFiona::Clone(void* pArg, CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CFiona");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -137,9 +146,8 @@ void CFiona::Free()
 {
 	__super::Free();
 
-	Safe_Release(m_pModelCom);
-	Safe_Release(m_pTextureCom);
-	Safe_Release(m_pShaderCom);
+	SAFE_RELEASE(m_pModelCom);
+	SAFE_RELEASE(m_pShaderCom);
 }
 
 void CFiona::Describe_Entity()

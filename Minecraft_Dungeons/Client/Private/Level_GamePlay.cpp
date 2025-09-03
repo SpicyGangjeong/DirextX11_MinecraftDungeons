@@ -5,6 +5,8 @@
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
 #include "DummyPlayer.h"
+#include "DummyCube.h"
+#include "Fiona.h"
 
 
 
@@ -50,7 +52,7 @@ void CLevel_GamePlay::Update(_float fTimeDelta)
 
 HRESULT CLevel_GamePlay::Render()
 {
-	SetWindowText(g_hWnd, TEXT("게임플레이레벨이빈다"));
+	SetWindowText(g_hWnd, TEXT("게임플레이레벨입니다"));
 	return S_OK;
 }
 
@@ -76,8 +78,8 @@ HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc))) {
 		return E_FAIL;
 	}
-	return S_OK;
 
+	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
@@ -109,14 +111,19 @@ HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
+	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+	//	return E_FAIL;
+	//}
 	return S_OK;
 }
-
 
 CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {

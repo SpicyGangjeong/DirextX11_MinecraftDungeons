@@ -13,6 +13,17 @@ typedef struct tagEngineDesc
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 
+
+typedef struct tagModelDesc {
+	vector<class CMesh*>* pMeshes = { nullptr };
+	vector<class CMaterial*>* pMaterials = { nullptr };
+	vector<class CBone*>* pBones = { nullptr };
+	vector<class CAnimation*>* pAnimations = { nullptr };
+	MODEL eType = {};
+	_float4x4 PreTransformMatrix = {};
+}MODEL_DESC;
+
+
 typedef struct tagVertexPositionTexcoord {
 	XMFLOAT3	vPosition;
 	XMFLOAT2	vTexcoord;
@@ -54,5 +65,68 @@ typedef struct tagVertexMesh
 		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 36, D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 }VTXMESH;
+
+typedef struct tagVertexAnimationMesh
+{
+	XMFLOAT3			vPosition;
+	XMFLOAT3			vNormal;
+	XMFLOAT3			vTangent;
+	XMFLOAT2			vTexcoord;
+
+	XMUINT4				vBlendIndex;
+	XMFLOAT4			vBlendWeight;
+
+	static constexpr unsigned int					iNumElements = { 6 };
+	static constexpr D3D11_INPUT_ELEMENT_DESC		Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 24, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 36, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "BLENDINDEX", 0, DXGI_FORMAT_R32G32B32A32_UINT, 0, 44, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "BLENDWEIGHT", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 60, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+	};
+}VTXANIMMESH;
+
+
+typedef struct tagVertexBlock
+{
+	XMFLOAT3 vPosition;
+	XMFLOAT3 vNormal;
+	XMFLOAT3 vTangent;
+	XMFLOAT2 vTexcoord;
+
+	static constexpr unsigned int iNumElements = 4;
+	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] =
+	{
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,   D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "NORMAL",   0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12,  D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "TANGENT",  0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 24,  D3D11_INPUT_PER_VERTEX_DATA, 0 },
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT,    0, 36,  D3D11_INPUT_PER_VERTEX_DATA, 0 },
+	};
+
+}VTXBLOCK;
+
+struct INSTANCEBLOCK
+{
+	XMFLOAT3 vInstancePosition;
+	_uint    fInstanceTextureIndex;
+
+	static constexpr unsigned int iNumElements = 2;
+	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] =
+	{
+		{ "INSTANCEPOSITION",    0, DXGI_FORMAT_R32G32B32_FLOAT, 1, 0,  D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+		{ "INSTANCETEXTUREINDEX",0, DXGI_FORMAT_R32_UINT,       1, 12, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+	};
+};
+
+typedef struct tagKeyFrame
+{
+	XMFLOAT3		vScale;
+	XMFLOAT4		vRotation;
+	XMFLOAT3		vTranslation;
+	float			fTrackPosition;
+
+}KEYFRAME;
+
 
 NS_END

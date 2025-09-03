@@ -17,16 +17,19 @@
 // FX11
 #include "FX11/d3dx11effect.h"
 
+#ifdef ASSIMP_IMPORT
 // assimp
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
 #include "assimp/Importer.hpp" 
+#endif // ASSIMP_IMPORT
 
 using namespace DirectX;
 
 // STL
 #include <vector>
 #include <list>
+#include <array>
 #include <queue>
 #include <map>
 #include <unordered_map>

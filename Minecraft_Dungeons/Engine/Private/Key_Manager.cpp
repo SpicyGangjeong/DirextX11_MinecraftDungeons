@@ -164,7 +164,7 @@ CKey_Manager* CKey_Manager::Create(HINSTANCE hInstance, HWND hWnd)
 	if (FAILED(pInstance->Initialize(hInstance, hWnd)))
 	{
 		MSG_BOX("Failed to Created : CKey_Manager");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -173,7 +173,7 @@ CKey_Manager* CKey_Manager::Create(HINSTANCE hInstance, HWND hWnd)
 void CKey_Manager::Free()
 {
 	__super::Free();
-	Safe_Release(m_pKeyBoard);
-	Safe_Release(m_pMouse);
-	Safe_Release(m_pInputSDK);
+	SAFE_RELEASE(m_pKeyBoard);
+	SAFE_RELEASE(m_pMouse);
+	SAFE_RELEASE(m_pInputSDK);
 }

@@ -55,6 +55,14 @@
 #define			SAFE_ADDREF(pInstance)		Safe_AddRef(pInstance)
 #define			SAFE_RELEASE(pInstance)		Safe_Release(pInstance)
 
+
+#ifndef AI_TEXTURE_TYPE_MAX
+#define AI_TEXTURE_TYPE_MAX 27
+#endif // !AI_TEXTURE_TYPE_MAX
+
+
+
+
 #define			ENUM_CLASS(ENUM)		static_cast<unsigned int>(ENUM)
 
 #ifndef			MSG_BOX

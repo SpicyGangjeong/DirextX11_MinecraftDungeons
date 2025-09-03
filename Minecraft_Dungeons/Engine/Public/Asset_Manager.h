@@ -20,23 +20,34 @@ public: // EFFECTS
 public: // SOUNDS
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 
-public: // MESHES
-	HRESULT Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey);
-	vector<class CMesh*>* Find_Meshes(const _wstring& wstrMeshesKey);
+public: // MODEL_DESC
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
+	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+
+	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
+#ifdef ASSIMP_IMPORT
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
+#endif // ASSIMP_IMPORT
+
 
 
 private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, vector<class CMesh*>*>								m_mapMeshes= {};
+	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
+	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {};
+	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
+	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
 
 
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
 private:
+	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
 	HRESULT Initialize();
 
 public:

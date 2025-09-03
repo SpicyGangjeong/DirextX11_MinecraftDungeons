@@ -16,6 +16,7 @@ public:
 	HRESULT Add_GameObject(class CGameObject* _pGameObject);
 	void	Clear_DeadObj();
 	HRESULT Clear_Layer();
+	void Render_Describe();
 public:
 	virtual void Free() override;
 	static CLayer* Create();
@@ -39,7 +40,7 @@ public:
 	template<typename T>
 	T* Get_Object_Reverse()
 	{
-		for (auto iter = m_ObjectList.rbegin(); iter != m_ObjectList.rend(); iter++)
+		for (auto& iter = m_ObjectList.rbegin(); iter != m_ObjectList.rend(); iter++)
 		{
 			if (typeid(**iter) == typeid(T))
 			{

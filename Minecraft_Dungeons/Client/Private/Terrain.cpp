@@ -48,6 +48,10 @@ void CTerrain::Late_Update(_float fTimeDelta)
 
 HRESULT CTerrain::Render()
 {
+	ID3D11RasterizerState* pRsOld = {};
+	m_pContext->RSGetState(&pRsOld);
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
+
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
 
@@ -59,6 +63,9 @@ HRESULT CTerrain::Render()
 
 	if (FAILED(m_pVIBufferCom->Render()))
 		return E_FAIL;
+
+	m_pContext->RSSetState(pRsOld);
+	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }
@@ -111,7 +118,7 @@ CTerrain* CTerrain::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CTerrain");
 		SAFE_RELEASE(pInstance);
 	}
 

@@ -18,6 +18,9 @@ public:
 	HRESULT Draw();
 	void Clear_Resources(_uint iLevelIndex);
 
+	_float Random_Normal();
+	_float Random(_float fMin, _float fMax);
+
 #pragma region GRAPHIC_DEVICE
 public:
 	void Render_Begin(const _float4* pClearColor);
@@ -72,7 +75,7 @@ public:
 	}
 
 	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);
-
+	void Render_Describe();
 	//void MoveLayerTo(_uint SourceLevel, _uint DestinationLevel, const _wstring& strLayerTag);
 	//void MovePlayerReosorcesToLayer(_uint SourceLevel, _uint DestinationLevel);
 	void Clear_Objects_With_Layers(_uint iLevelIndex);
@@ -83,7 +86,6 @@ public:
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
 
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #pragma endregion
 
 #pragma region ASSET_MANAGER
@@ -92,8 +94,13 @@ public:
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
-	HRESULT Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey);
-	vector<class CMesh*>* Find_Meshes(const _wstring& wstrMeshesKey);
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
+	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
+#ifdef ASSIMP_IMPORT
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
+#endif // ASSIMP_IMPORT
+
 #pragma endregion
 
 #pragma region KEY_MANAGER
@@ -112,6 +119,10 @@ public:
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
 	_float3		Get_MouseMove();
+	void    Picking();
+	HRESULT Ray_WorldToLocal(_fmatrix* InvWorldMatrix);
+	_bool   MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
+	_bool   MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
 #pragma endregion
 
 #pragma region PIPELINE

@@ -5,7 +5,6 @@
 
 NS_BEGIN(Engine)
 class CModel;
-class CTexture;
 class CShader;
 NS_END
 
@@ -26,7 +25,6 @@ public:
 
 private:
 	CModel* m_pModelCom = { nullptr };
-	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 
 private:

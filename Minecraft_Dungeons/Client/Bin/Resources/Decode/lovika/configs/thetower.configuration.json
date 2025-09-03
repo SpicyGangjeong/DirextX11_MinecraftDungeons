@@ -1,0 +1,40 @@
+{
+  "allow-duplicates": false,
+  "seed": 32,
+  "floors": [
+    {
+      "tile": "twr_floor_entrance",
+      "rewards": [ "any", "melee", "ranged","any","any" ]
+    },
+    {
+      "tile": "twr_ot_floor_01",
+      "rewards": [ "any", "melee", "ranged","any","any" ],
+      "challenges": ["twr_pp_arena_scattered_easy"]
+    },
+    {
+      "tile": "twr_ot_floor_02",
+      "rewards": [ "any", "melee", "ranged","any","any" ],
+      "challenges": ["twr_dt_arena_compact_easy"]
+    },
+    {
+      "tile": "twr_ot_floor_03",
+      "rewards": [ "any", "melee", "ranged","any","any" ],
+      "challenges": ["tower_base_challenge_easy"]
+    },
+    {
+      "tile": "twr_ot_floor_04",
+      "rewards": [ "artefact", "melee", "ranged","any","any" ],
+      "challenges": ["twr_hh_arena_scattered_easy"] 
+    },
+    {
+      "tile": "twr_ot_floor_05",
+      "rewards": [ "artefact", "melee", "ranged","any","any" ],
+      "challenges": ["twr_ot_floor_06_arena_easy"]
+    },
+    {
+      "tile": "twr_ot_floor_06",
+      "rewards": [ "any", "melee", "ranged","any","any" ],
+      "challenges": ["tower_base_challenge_easy"]
+    }
+  ]
+}

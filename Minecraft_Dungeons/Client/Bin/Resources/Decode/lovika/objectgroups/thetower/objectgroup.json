@@ -1,0 +1,5326 @@
+
+{
+ "objects" : 
+ [
+  
+  {
+   "blocks" : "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",
+   "boundaries" : "eNo9lolWIlsMRYsZBFRmmQtEbYaai7m6+///6iW5+/Vy6TY5SW7uCF7TG3qet/SUJViGFViFNViHDdiELfgC27ADu/AVvsF32IN9OIBDOIJjOIEfcArX0IcbuIWfcAe/4Ldx4v14M+GH90sqKvfwAI/wBAMYwgjGMIEpzGAOz/Aif5tS7SIrrrzCG7zDh7DFvrUsvyU/gbAqa+/8L/hf8LfxtxmvzXhtxuugdxi3i93FfsV+xX7DfsN+x37H7mH3sPvYfda9z7r30QfoA/wD+hzQ54A+h8QNiRsyzyHzHKGP0EfoI/Qx+hh9zL4rf+AvuIcHo+tnTD9j+hlL5avUn1B3QrzyaHTz+5AZlLyVsQwrsGp08cqT0eVNqTslTlkzuripzVzp4mfEz4hT1o0ubkbcnLi57EBdboyyYXRxc+IW4i3JjBboC/QF+hJ9iV93LpTxlBGMYQJTmMEcnuFFuKLuynZebTee+u92x52+Rl+jr9F98Xvi99F9+vLpy6cvn758+vLpy6cvn758+tpQd2Mnd20MYQwTmMJMdkKZwzO8wKtwS92t3KBIvFveiU/8n/iVsdHpO/Qd/h3+L6nryfhf+L/++bvSR1POvNO/0b/lZKRyWr/Rf9B/0JUJTGWNlZlR48tyZ1y8vpmpvZ2uzh7/Xl6KUGaljIxuvfas/97Wvyp0fextH9Tu2rodZLySjK8sw4qxb7t+oP6BeR4Y/8j4R+KOxB2JO6Gf0E/oJ/QAPUAP0AP0ED1ED7n/Ifc55J6Gdl5KZgdmd+W3YnaIHqFH5MUwgSnMLO//8Ue2/iHnKuRchZyriHWLWLeIdYvoN+Kdi6yfqlDrLWRsN6+Y9zBGj+knpp/Y+ikJx8K55eVmaz8l08/oZ9OH0p+zL8Rfibviv4o/YfyEdzlh/ITxE8ZTOzfbfU6m5KW86yl5KXkp8fpZfOEz+Wpr6fIyPhcy8jLyMvIy63Mp/7v4nPicuJx1yW1dHHN4hhfhmfwz+WerWxO6d+yCfpFP0LW8Pkofbowu72J5daHLu5J3lX3W10VZhw1jX/6ujVvjQN6SlXFndHWv1LtR70a9G3Vu6Hf0O/od/S719PVWHuHJ6PIe5D3Ie5D3kLi9xD1kfw+yvw/uz4N78yD/Sf6T/Cf5T/Kf5D/Je5JXkFeQV5BXMO+Cc1Nw7grOf2F1y0JXt6Buwf0tuLcF97aw81AXBsKqMYUZzOEZ6veJ37K/Jfk+8dteC2eX5Vua2mWzA7m/jlWjzqNjbBgDefWc3oIvsA07sAtf4Rt8hz3YhwM4hCM4hhP4AadwBudwAZdwBdfQhxu4hZ9wZ9T9agr7si8Voe5Lw/QjcSfiAltP3Y+K98fWs26siV/ZMGq9mnAk+SXjSfhXWDH2ZF4V41TylTOv8h/qbsBp",
+   "doors" : 
+   [
+    
+    {
+     "name" : "travel_enter",
+     "pos" : [ 56, 19, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_exit",
+     "pos" : [ 14, 23, 54 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNqt18l26yAMAFAk96TJIsbgkGHfZf//+4okZhvbyXs6aU9ik1sGCVOtJea1sCFMJ34pjI5Ec9fiMJx8fH0Ngx4pNPqQtzH2CECvDP6X/pQAQI4ofEB4A0phlOtvENFIwijtqg87hLHGE1loCJrq0x4xGQOF8E4vQh5MFOXsvTEXFsmg79fTr/3cwKEVsRbRivAhQQKA78VCGIkY9S4hgjeaYfgWV7p+1SW9RnAycEpNdRe0yHQvJ9s6EQVOCD3KDwsod3zZZKNHKCkOLQWhOUOxIpLRIZSSfkRC3grBZUflu0cotUbEEWJRsCuEDQQZWpJAU6EIcKFYEteagEj474MKBHBSweV8ptcuoVRLqED4r5/5p0jSPaJJ7UiwcYBgQxfE9/dFgtpyEU8dwvLcByN1ZNGLjbkwNi4ftASWc3GYiA01ExhWhO4Mq8SUCQyZHAgWKKt4LrjQjhGxELQIkphnPAm/RVBg0UoPg78zhdQWQoqtR8QULQm6hhXBTJ/gPTNvTYEodp9o9FZEiHK7Qh5IrFCQFYGpv6hrBD3dEauEeYuQxxZPcBDYmniTOEikBC8JRCY6p5w0neXzmHeRUkDLldZ7IM6hnS6EQKSNT4juWYsPatmIgkoCN+CWTPysHw5m6QcHxN1QBSG3qol7TnAeTLGOKu1DOJRCSzwaAhKRBfApUva2JfJxVYiUComg6ioE/8c2idCNkoBGcM5tEUbWRFIhbcg14TO/IVxFiAGFwUMriXlJeON2u0XCxHO8yWMBqCZznpfEjaI6egIwQQrnWZM9C8K5VSJsnmMzkA5BURF0+APJUToLHyTcgpAzjxUiFYgJ/9HkMsuEawgSXs/nKxBDXto+4SriQfHilw/j3CfEb4rH4+Y2BuIbBIHe9gjj+gOhD87d73fJ/JTES+K5ReyGEHN98T1iNf4HMYX4B+IPeoAAMg==",
+   "id" : "twr_floor_sec1_02",
+   "is-leaky" : true,
+   "locked" : false,
+   "pos" : [ -92, 14, 7 ],
+   "region-plane" : "eNrF1tu6hCAIBlCj//2feTIPoQKStr/NzTTVrEHR4ji+i9AGiAhXXB/0nCG0NwETIkfYJoJOnKdJoBPiX17xgihGkAMlLCIZYYuIRlgj+gEvzAVIMdwViVPgJeSB8PUoEZgSZTnoBJ8PiagLiqTf53gMkSCFIJIMaTr55srMzRGJxguC+viOwEhgPwsm+LLAnxNaSSUifhkJkom6y/EQ6aZxOjkymU5OhH8myr4RCVol9BxsorwDq5AOBIUVtX8whA+INtQnx0ColJxFuzqnhBTGuvA6+bFVN/sCQR2hvVPXiaGx0NeWSrQtllCO8joymwPenijV8BFWPTcI/lpeI7ocLAJOwVgXioE20UnrimkWM+Lp6azJnDWNd7KVEBo+N5ERuYt3ZpGGs0WkHDLBh/OKKMNBqmW+fG1U71ywaDrbNaKpS08czRB1whiIm4BFAGc8mw/qcU/U631F7rjOP0cpDjnUK/pP1u/0xA+3xBNd",
+   "region-y-plane" : "eNrN1kmX4iAQAGAg/Ww9GAIRl/sc/f+/b2phKQgYdS5TT/uZhHzNUkVyv/9DPDHKoavDm2k6QPz8TJOdMayB4J8piHBjQhtQJvhjvyW0NhRJ+IIAQ0th5vMfEMnIwmwpqoMdwnkHRBEaAqf6sEcszmkhfNIL7z0JGHL2PpgLb9DA++vptzA3+q0V8d4Yz8KXBApaQy82wozEbHcJFsBohgHgGc+fraR7BCUDpdRSd8GyjNdKsvWJJFBC2Jm/JBi+AmVTjBGhuDgsF4SlDDUVkY0BoRT3IxH8kwkqOyzfPUKpHpFGaETBdggfCTQsJ4HFQmHghLElzjWhEwH3axUJTUmlT8cjfnYJpVpCRQJuP9JXJOke0aR2IshoCUy4hiDDCuL398SBjamIl0Jw5afppLmPRu7IphfNXEjC+bR8uiWMnIu3idTQEmHiiuCVqUfYpRAmZnIkSMCsormgQnuPSIVgWeDEPJoD868IDCNa2WmCK0tMbSa42EZESlFJ4DlTEcSMCdozy9YUCbH7JGO0IkzI7crQQFKFal4RvYwXtUfg092YKmE+IvixRRMcBbIWR2Pt1EiHyAkuCWOIcP3nSJ5O+TymXUQKxlOljR6Ia2xnhRCJvPEx4YYERjGSoLJADaglEX/6Lwcr94NCp91QRaG06hGU4DQYsY4q70NmksIeoTNRBA0psroxscZIRE6FTGB1CQH+2UsidkMSuhFCCK8Ix2vCqZA35JqAzG+IUBFsaGHQ0CSxbgkwLpdLIlz08NWxPF2qyVzXLXHBqF49tSYCFcozSWxXBGYndIm4ec7NQAYERkXgy5/mHMV34TeJsCH4ncczkQsE4tmUWegYRKDwuN8fkZjK0o6JUBE3jAd9IFwI3xDPHLfbJbwYCDSIAtxzGxEujAeCByFcr1fO/JzEW+L+itgNJtb65GdEN/4T4i+/dA/4",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 9, 22, 49 ],
+     "size" : [ 10, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 19, 22, 50 ],
+     "size" : [ 1, 1, 6 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 18, 31 ],
+     "size" : [ 4, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 15, 36 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 15, 31 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 15, 32 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 15, 24 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 9, 18, 10 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 9, 18, 15 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 15, 10 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 18, 26 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 18, 22 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 18, 28 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 18, 3 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 15, 8 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 15, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 36, 15, 6 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 15, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 15, 8 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 15, 6 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 36, 15, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 15, 12 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 15, 34 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 15, 22 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 15, 28 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 15, 23 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 15, 35 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 15, 28 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 15, 31 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 15, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 54, 15, 31 ],
+     "size" : [ 10, 1, 1 ],
+     "tags" : "checkpoint",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "challenge_start",
+     "pos" : [ 9, 20, 31 ],
+     "size" : [ 55, 1, 7 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "playerstart",
+     "pos" : [ 56, 18, 50 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 26, 15, 21 ],
+     "size" : [ 10, 1, 1 ],
+     "tags" : "checkpoint",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "podium",
+     "pos" : [ 10, 22, 51 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "death",
+     "pos" : [ 10, 10, 1 ],
+     "size" : [ 54, 1, 55 ],
+     "tags" : "death",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 15, 16 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 18, 5 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 9, 24, 0 ],
+     "size" : [ 58, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 3, 24, 0 ],
+     "size" : [ 6, 1, 22 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 7, 24, 31 ],
+     "size" : [ 2, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 24, 0 ],
+     "size" : [ 3, 1, 23 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 7, 24, 22 ],
+     "size" : [ 2, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 3, 24, 35 ],
+     "size" : [ 6, 1, 24 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 24, 34 ],
+     "size" : [ 3, 1, 25 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 24, 23 ],
+     "size" : [ 1, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 67, 45, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNqdl9l24yAMQFnkSeqHMXEnzv//6aAFkDBeWp0mJcZctGOnxOJ+L6kg1tAkogDg/DRBliWLw4tu0XKIiCwBKUBfv0SU/3CCYMgJgkYACWBalhAYkT+XCFq/MiKIEoRIOJUEcerOGJsWgS3JhEXN3UYwBXeNP0SIvdYfBRHo2pUvYrRqWATJbQSmRCxROUCMDXFlIaWVLCIEUdwNRFEfNCIsKYS/jIjOXSBCtV8jUqrjCI1xjNCu4F+p+ha16/TYI3wwEQk2PGAZQ4T3pkwMr5SdVBv6ZodwiPA+HCoh4qrRYy2EwWNZiDMzijbxHFFHvt48P5/4ZwkDhPc9wjfCkz42+GeI1MZJIxqDvaIRpKC3W9fhkz0xz26eC4Dyd4eIlRN60Vq0pgoHiE6ovqL2xW2EgcUoEaHKhRHi1RCl2MtJUHxHvmhVzM4wiCwKIcXeJ6k40jHDRoQQKx8VdFcqO+WZV9/XWY3lANFuEoOVel9R+YaRY0RiQ8iKJIiFNw3GwfjbRASlm6f2hYZUO76kMsY1YhBBHapgHHEboQKRD2YVXNbvBkJt2mDWj6eIFPgM1xbVqulzeIeQyX25eNVSTYZcImIj+HrZ6V66Q1BC1XtTyRJpI7HX4gRhveZrH4rQE8YIAMUwhFBTRFzb9Yt/KIxoOWGUqGlWI3+F6O3ATR3oQoMRIsv3NyWI0rc25Oap0lEsYjOItQ+p14odITLj/X4rhIulotrJYB2xR7xR1rVqobtDRcQzxLYZxKCybfVB134JgdK0CN05MHxOGCE2ZQi3BnUymGfJY8QmeVpWxg6RZ9bGGCO2muqmbJsL9dlyhQDZqPR7eVjTwdKILELA4TpN+FY2RFQTh4jP56MQk+reYhJQnayHCNKDBycIW/DHCPd4PP4gYjp4Oc3u2r3SdIgrUYiXyM9fkqv8ByUPWzc=",
+   "y" : 17
+  },
+  
+  {
+   "blocks" : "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",
+   "boundaries" : "eNo9lOm2ojAQBjOogHjdBTfAfd8Xwp33f7H5jHXm+KNOdXeSzoLmj4nNy3TMh2/HxBSmbTx5Rf5hFdagDwMYwjqMYAP+wCZswTbswC7swT4cwBgmjokZ0ueI+NhxYCaa6eNT4inxjHhOfMY8c+ZZEF8SX7l4YtbkN+S35Hfk9/BA3ZG6EzzDC7zCG7zDJ7RiRfTgAz4dM+VD3ck3X9VurG6ihte0K6sb8nEfD/AAD9Wvp35DvK7T9HQzdTwiH+ENxjfwH/yH9Zt4U/lS+Rbekv/K23gb7+AdvIt38R7ew/t4Hx/Q7wCP6TfGE+oTfIgP6W+Ej/AxPsYnmtlTNxN8qpU9dTPFU/KpxhUal2olq/VTzVi6W/rmM72uUreSM38ut+6Wvj7D5/gcX7CfhX5Wt7xkv0t5KV9Rv2L+Nb7GN/gG39LPFt/hu/8e65wqesvf+F5eavwBP7DPg/qw6uPI/Ef2fcJP8k9/J+201Ls4M/6MX/AL53jFr/iNfd/wO/Pe8Qf+wJ/4E38x/oW/8Tffz5t4wbiC769Q3UN1hfb31P4K6ix1lu/VKv/S/qzO7aVzs9SVri4QZzpF37EKa9CHAQxhHUawAZuwBduwA7uwB/swcczVaeA4gmM4gSnMYE7/M+ZZwCVcwTXcwC3cse7ezTPVW4nETHcfuvjFxRPddc3VX139XHfy9YLxn/+TX3eeVXGm/xjfsQ9jx1wrBM7nzjO9xVCc6u1F5q/iA+P/AyURUbI=",
+   "doors" : 
+   [
+    
+    {
+     "name" : "travel_enter",
+     "pos" : [ 48, 19, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_exit",
+     "pos" : [ 7, 19, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 26, 18, 0 ],
+     "size" : [ 7, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 58, 18, 26 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 26, 18, 58 ],
+     "size" : [ 7, 1, 1 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNqdl+uahCAIhrsGRHef2dTu/yoXPFQmUA0/mkhfQfy0JoTgfaiG6H1z6Ld4dPvDDnlYm6uFlHLp5RuJHW5dyQ2eUOzWBqQLo37vs3eotw6cKw187/ieLr7xSCj9LF8YkdsFBYBnaL6iUO09CpPZqEcVNOABBXjDUpV2FO7QcZAn6Hk2SplMck6e0C6JR+SFNdG5gIeaUsJbFDTUiiqt2oFaCctSOaFlcewFFdGsotOWGFsM9KwcGRUTvupVHlUq0/IIpYTDRYgjo06WDxg6/I6xp2Bq1Jg2Qvt+FZPURMGocCJO/UQ0b3S6mlVRVBxpsjhFfYQyOyUMN2hLuKDOACUUesLHYSrvAhXNAwrPUNjl7y1Si7qMUVVUqFNK2+2LY2ZbUEa9SSoH6oDevnQE1J7rzB6o9GqW0fObZ0y4N4tludplXQUtL5qRhnXUtk/8+uNnWWP6Fv3ESOizL6UpKCcM8qltorzpsKDcURCOjHND+dDzOK+hsaz1IbIkgoCqguou0vdLESLCW/Oeo+IXKIacC/o6JoDjfLdhqqBMdY6bS5l0dBj15Li6OL8BSRnV4lhI5x3PqXlHDPoXACyJ9W+NHU1pR6tbqrFlNvwJp36JN11c19YpDZbrk8JWvJC5GrGN2B/k0QY2xWuzbdtu88j/mwmynQ==",
+   "id" : "twr_floor_sec1_03",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ -168, 14, 7 ],
+   "region-plane" : "eNrV1+EOgyAMBGAvvP87b27iaHstJ2ZZxq8JfkJrWRD4TWuLbafbQiP0eb1Ijxiu05gHkfIkKjR7AXOKGbUPUegYzTVqg6FUktbWNCZQnjWGolL21jTKS8XT+oVepGFL2JGCjpXDKRj19ZqnwKdpk+g5K6u1s+JZMO9fw6YLk6WzWkoXmRVFGymPLaWN0SwwVxLLdGMUE5oumJYV6QppAlQKR6FRxFkhUpKmlJI82TQBmo0ZBirr/1BtrDWlZV3HGi2jZaY+wwntm4/LMEdyDMnZlNbtBt3uUu2gROX/UCzTSb18h67PeStLfasXz04vDorWj/8IdO8910joi7tT9fFhYD4SXjf17kDNncNYX1+DG/MURZsMi+0BLU4I8Q==",
+   "region-y-plane" : "eNqdl+uahCAIhrsGRHef2dTu/yoXPFQmUA0/mkhfQfy0JoTgfaiG6H1z6Ld4dPvDDnlYm6uFlHLp5RuJHW5dyQ2eUOzWBqQLo37vs3eotw6cKw187/ieLr7xSCj9LF8YkdsFBYBnaL6iUO09CpPZqEcVNOABBXjDUpV2FO7QcZAn6Hk2SplMck6e0C6JR+SFNdG5gIeaUsJbFDTUiiqt2oFaCctSOaFlcewFFdGsotOWGFsM9KwcGRUTvupVHlUq0/IIpYTDRYgjo06WDxg6/I6xp2Bq1Jg2Qvt+FZPURMGocCJO/UQ0b3S6mlVRVBxpsjhFfYQyOyUMN2hLuKDOACUUesLHYSrvAhXNAwrPUNjl7y1Si7qMUVVUqFNK2+2LY2ZbUEa9SSoH6oDevnQE1J7rzB6o9GqW0fObZ0y4N4tludplXQUtL5qRhnXUtk/8+uNnWWP6Fv3ESOizL6UpKCcM8qltorzpsKDcURCOjHND+dDzOK+hsaz1IbIkgoCqguou0vdLESLCW/Oeo+IXKIacC/o6JoDjfLdhqqBMdY6bS5l0dBj15Li6OL8BSRnV4lhI5x3PqXlHDPoXACyJ9W+NHU1pR6tbqrFlNvwJp36JN11c19YpDZbrk8JWvJC5GrGN2B/k0QY2xWuzbdtu88j/mwmynQ==",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 11, 19, 46 ],
+     "size" : [ 1, 1, 9 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "podium",
+     "pos" : [ 5, 19, 52 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 45, 19, 18 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 45, 19, 22 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 46, 19, 28 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 47, 19, 30 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 48, 19, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 47, 19, 34 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 46, 19, 36 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 19, 35 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 19, 33 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 19, 33 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 38, 19, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 19, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 45, 19, 31 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 19, 29 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 42, 19, 31 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 19, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 42, 19, 28 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 19, 26 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 19, 27 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 19, 26 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 19, 16 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 19, 14 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 19, 12 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 19, 11 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 19, 12 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 19, 14 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 45, 19, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 19, 17 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 42, 19, 15 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 19, 13 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 19, 14 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 19, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 19, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 42, 19, 19 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 19, 18 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 36, 19, 19 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 19, 22 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 19, 21 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 19, 25 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 19, 24 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 19, 22 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 46, 19, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 19, 8 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 19, 7 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 19, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 19, 9 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 19, 12 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 19, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 19, 7 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 19, 7 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 19, 9 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 19, 6 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 19, 5 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 19, 7 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 19, 8 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 9, 19, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 19, 12 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 19, 15 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 19, 17 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 19, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 19, 20 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 19, 21 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 9, 19, 18 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 19, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 19, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 19, 19 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 19, 15 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 19, 12 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 19, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 19, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 19, 8 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 19, 14 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 19, 15 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 19, 13 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 19, 11 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 19, 9 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 19, 12 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 19, 15 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 19, 16 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 19, 13 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 19, 26 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 19, 29 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 19, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 19, 31 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 19, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 19, 35 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 19, 35 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 19, 36 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 19, 35 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 19, 38 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 19, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 19, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 19, 35 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 19, 33 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 19, 29 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 19, 26 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 19, 24 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 19, 25 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 19, 27 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 19, 27 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 19, 29 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 19, 34 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 19, 31 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 19, 30 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 19, 34 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 19, 31 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 19, 34 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 19, 37 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 19, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 19, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 45, 19, 37 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 43, 19, 36 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 40, 19, 34 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 42, 19, 35 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 38, 19, 33 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 37, 19, 31 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 37, 19, 23 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 33, 19, 37 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 35, 19, 14 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 36, 19, 13 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 37, 19, 12 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 39, 19, 11 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 41, 19, 10 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 32, 19, 35 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 31, 19, 34 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 30, 19, 26 ],
+     "size" : [ 1, 1, 9 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 30, 19, 8 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 28, 19, 23 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 26, 19, 24 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 23, 19, 25 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 19, 19, 26 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 19, 19, 27 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 18, 19, 28 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 17, 19, 29 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 15, 19, 30 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 13, 19, 31 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 12, 19, 32 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 12, 19, 33 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 19, 34 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 10, 19, 35 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 19, 36 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 14, 19, 37 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 17, 19, 37 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 18, 19, 37 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 22, 19, 38 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 25, 19, 39 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 29, 19, 38 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 30, 19, 38 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 29, 19, 10 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 28, 19, 7 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 18, 19, 18 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 17, 19, 19 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 10, 19, 22 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 15, 19, 20 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 12, 19, 21 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 28, 19, 11 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 9, 19, 22 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 27, 19, 12 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 26, 19, 13 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 26, 19, 14 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 25, 19, 15 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 23, 19, 16 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 22, 19, 17 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "challenge_start",
+     "pos" : [ 41, 19, 51 ],
+     "size" : [ 12, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "playerstart",
+     "pos" : [ 48, 19, 53 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 59, 33, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNrtkjsOwDAIQ7mD8f2v2qFNlAL5qF39RsfGCsJMCCGEEEKIBH5EgUI6GojbOLjRmPqjsVJQ9eSOJiERnHHSKlpPyrXnySRuo/DvUZCb6PtpKO29XQ1fcPPX1J4kw6bi2pxx90+3GZ3zaH09Lbq74+nVnhmXXPxJHwo=",
+   "y" : 18
+  },
+  
+  {
+   "blocks" : "eNrt1rEOgjAQxvEOOPtKDj5g1068IqsT1hilBK5RrHJ3/r8J8qOWa8gXu44QQsgf5bAMAAA/gbs1AZ0D+gKdCcsAANAS+r5fh/uiJiDuofNITILO6DwrAHAEVLgP+H5CEDYHAGA/uNVrENIKxD10HolBoMIB4E9B/A8u9u4GUDm5J6DCAQAAzAIVDgAAYBaocAAAALNAhQMAAJgFKhwAAMAsUOEAAABmYbcKJ8R/uvMj+eZ5fQJsQL6bID+2Dmpe92VomPGRIYTj8wbQC5dUQH5suh4FmK1QM0cNGkbngEAFUnzho55BuULPHDXYXtT5p4oTAQzCJRUwDsX1KMBshZo5KvBJUWuaA9gEUfraUxQgqpyjAlQ44BqocMA3UOGAa6DCAd9AhQOugQoHfMP7uQKPPf0h",
+   "boundaries" : "eNot0UWWwgAARMEAwQMkuA7urnP/mw0Dtar3t91BKgiDdBAF/2YYMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPL1Nv029TEKfj9ffTujQx3qrM7qnM7pvM7rgi7ooi7qki7psi7rSEe6oiu6qqu6pms61rFOdKLruq4buqGbuqlbNmt9NvoaMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPIVhH9cPB7x",
+   "doors" : 
+   [
+    
+    {
+     "name" : "balcony_door",
+     "pos" : [ 21, 2, 37 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpjZsYCuIGAGbcEIyYYlRiVGJUYlRiVQJWgBwAA4Y4TbA==",
+   "id" : "twr_balcony_01",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 252, 31, 7 ],
+   "region-plane" : "eNpjZCQdMGCCUYlRiVEJukgwMzNTS2JwenB4SdAeAAAITgHn",
+   "region-y-plane" : "eNpjZsYCuIGAGbcEIyYYlRiVGJUYlRiVQJWgBwAA4Y4TbA==",
+   "size" : [ 25, 12, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNpjYCAdMGGCUYlRiVEJukhA5KgiMTg9OLwkaA8ApQIH8Q==",
+   "y" : 1
+  },
+  
+  {
+   "blocks" : "eNrt1jEOgzAQRFEKUudKKXJAt1RckZbKcYIAI1jJMY6yXv5UoIcxi9CItv0+t30AACgJkxUBnQNeBHSm2QcAgAzo+/4YpkVFQNxD5yuxBTqj810BQH1AhRuH36dphM0BAPg5vOu1EVIKxD10vhJLQIUDgG0Q/8HF3s0AlZNfAqhwAACAaoEKBwAAqBaocAAAgGqBCgcAAKgWqHAAAIBqgQoHAACoFv5W4Z885zzC0ywngF4IZyuEy45BzeNmQcHc/ZxwshwPgCoYuwjCZeuxF2CzQs0cyVAwOgcEttC5hI96A/EKPXOkwomi9tGdwq2AKmDsIvBDdOwF2KxQM0cqnChqVXMAqeCkr71zAjiVcyQCFQ7YBiocMA1UOGAbqHDANFDhgG2gwgHTkJEXNfPmUQ==",
+   "boundaries" : "eNot0UWSwgAAAMFAgiYQ3N3dYf//s2W3+tQ15wkyQRhkgyT4M2TEHPMssMgSy4yZsMIqU9ZYZ4NNtthmh1322OeAQ4445oRTzjjngkuuuOaGW+6454FHnnjmhVfeeOeDT7745udr9mvm3zj4+R4KdagjHemczum8zuuCLuiiLuqSLumyLutYxzrRia7oiq7qqk51qmu6puu6rhu6oZu6qVu6pdtfswwZMcc8CyyyxDJjJqywypQ11tlgky222WGXPfY54JAjjjnhlDPOueCSK6654ZY77nngkSeeeeGVN9754JMvvvkJol8XnR5h",
+   "doors" : 
+   [
+    
+    {
+     "name" : "balcony_door",
+     "pos" : [ 21, 1, 36 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpjYsICuICACbcEAyYYlRiVGJUYlRiVQJWgBwAARHgNqQ==",
+   "id" : "twr_balcony_02",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 302, 32, 7 ],
+   "region-plane" : "eNpjZCQdMGCCUYlRiVEJakowMzNTS2JwenCESNAeAAAKEAHn",
+   "region-y-plane" : "eNpjYsICuICACbcEAyYYlRiVGJUYlRiVQJWgBwAARHgNqQ==",
+   "size" : [ 25, 11, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNpjYCAdMGKCUYlRiVEJakpA5KgiMTg9OEIkaA8A1jwD+Q==",
+   "y" : 0
+  },
+  
+  {
+   "blocks" : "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",
+   "boundaries" : "eNo9l2dbIksQhVkxIEElKEgQJEoewgwDCLr7/3/UPVX9PveL73b1qdPVcdjMn0wl85ppZ4xvsA4b8B02YctZ1t+OswM/YBf24CfswwEcwhEcwwn8glM4g3NnJbOgnqWzmlmpMuMabuAW7uAexjCBB5jCIzzBM/yGF3iFP/AX/hVvVG9N9d5kXjKRVuhGs/iXuc1kiWeJZ4nfEr8lfkv8Tu2a2nfE74jfq/2ktvEZvsAyrMAqrMHIGXwelF3Szj0Qf1DWP1X1QH9O/Y/qN+ZhARZhyRnyc55/L4b8R8VzihsXcAlXzrL2reOMnGH8R/Lz5OfpzxMvEC8oflG8QLxIvCifi86H8eoM+1Rkn4rsUwl9Saf+qpvwRPuJ9jNtW4WSTuwz8RfiL8RfdFuuulFl4mXiZeIV4hXiFeZjTJwVncO23zrTV9FX9begG1JVXlF5VbWedJOs/extW/mx6xeuD+tbZX2rrG+V8Sy+oX8Ld3APY5g4Q11V5l2jrprGL2j8mu+kMehq6F7RvUpVUL2vvmMDXwnTvaJ7U/6j8o15Z9C9oTOm8AhP8Ay/4QVedUvqjF+nzjp11lmfOutjXMMIbuDWWZRvX9UGvwb70WA/GuxHg/1osB8N8husbwOfd3zedcNKevHe6X9n/S1+9viD5jXR2xv0TfRNdE32qYm+iX8LfQt9C12L/Wzpbp70wrZU71n1tv7PK2rdAn/l0NZ5yem8tPFpk288OEN+W/P/0fzbmv1frbud5Jx/IYLOmDrz0g+d3/DiLGjcgfNHr2dHPr/y+cDng3zj0RnG69LfZT+79BtPzqDroeuh67HvPXTGs9PG7eqbFfSf6D45H5/ojN9Om29XKxb0fXR9zlEfXV+n46/cB+gG9A84ZwN0A/yG6Ib0DzlHQ3RDdCN0I/pH9I/oH9M/pn9M/5h6JvRP6J/QPyH/S+1btY138N4Z8r7I+yLvi7yp2n/UNt7ALHxwhvwp+VPyp3oRrjr1U93gH90W4684U39G/TPyZ+TPyJ+Rb7zAqyqfkzcnb07eXOdiqtWe+xcjcA4XcAlXcO0M482pc4H/Av8F/gv8F+QtyFtoPlfNZ0neEt0S3RLdEt0K3QrdCt0K3QrdGp2x6XzSGek5R3AMJ/DLab43TvNd47tmfhG+Eb4RvhF5EXkReRH7ELEPEfuwwWeDj7EF27DjfJZ/Vwy+G3w3+G6oa4vflnXfsu5bfLb4bPHZ4rPVl+msCrbyuchnh88Onx0+O3x2+Ow4DzvOww7fHb47fPf47fHbK54j3vF28DMunCF/T37MvYm5NzH3JsYv9i9t05mHBViEJfgEn51ld4z9yx3iZeIVVRZTX6xse9Vi/zUX2HOGumPqjqk7pu6EdyLhnUh4JxLGTRgnYZwE30Sz6utEJvgn+Cf4J/gfyD+QfyD/QP6Bc3nQqBPFrL3wdvA54JPik+KT4pPiYxzAobyMI80o1b/H3jZ/Y/BPtQtrKVPGSXWmTjpbqY+X1beorN9MHWcNvsIWbMMPZ6jnyHyOjHNkHNNt0O/gHp5U11FvwUlvgrXPWveTj5cTZ4reOuuwAd9h02l15Zz2vxKLdz1udQWfT/R9OHBanY9iw9+uk79dRvsemk9Nb0HTfff4xOQn8ABTeKSek/9WsXn90ZzKqj/rbCh+9l/WoZ3AA/E0k/0PxMPV/A==",
+   "doors" : 
+   [
+    
+    {
+     "name" : "travel_exit",
+     "pos" : [ 16, 18, 62 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_enter",
+     "pos" : [ 44, 15, 62 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNrd19lymzAUBuBItDY7QgZM7Lb3vP8L9qxCLMakF+1M/8k4tsOngyQkSJKcTBPnLFJbzfmLtlnYr+GYfrXwP7MY6WyYpOZ1XLtKjWnbW9cNwzBNSVNziqK01hhrLTSYGgp+qGpuqI4CuO/ROufU8uFWLb09tN6rleOvaZ6nV2nHHtnWu9gCAApYzjp/Z/EvYAGnkDzPsjy/QBCLrfet901TYLiwYWskauMWgnVYN7bxOYPlCa3xveo9W0ZjheNkTJZVUiujMN6xgGl2gfMYc10OvofBf2kB07VmxFqy5cIidpi1BYzcltuINTpeWyu8XH0MFnoc2+I4c+UKhm2epzM2aqSq4gvkf7Uvxoqs/mkxprHVfQAuN7ha4nF2MullOAwye5lZxi+sXVhuYPMNWd0I2V6vsELoyCzKlb65LiJngEvG/dK6NqEj7Xx+Vut+fHyEusHCgpnW1gYaW9K4HXFtXipod8c5fCMWtpHvVPebhOuWh5PLv1KxScIS9sETFnvBdbFrSah7MecsdpYHK9HLEjaSkxb2e5mAYOHOdsJScJDTpe3f2Uqt1d16aWWVzOsFl0wlS+eVresBrLUFdiqy0D/9VOFuLRZvF8F6rxZarMPDBN4+ZFNGS3pr+ztbs7H6qVZrNnXBtmLnu2RDVrqVMN5Ymt9W1sjS6id+osFztjbX8FKBun5ro92B8crSSputtS5YF1vE2F9oYGGzDM7Z6x6i2C0tYLaJ3lW5rLmBrddplpawWhss3ER3rdxmZ7z30DftWmx59WSzzQtLz3bv8JF9i/esI/serywNAj3tEj/GS6sT7Vxr3uONdZxWJvEIr62LLG7IMdZVyRnvB/ZySdMsxmpvlPF2ZKFqZrDPGvlPI7bcMLy61gVLmyRZvoRh7Ys1HWXsQt3GAW7v9/s4jvDaFvBUXZg8PJKmSPq+7yTDOHRsG/qp/ajxhe98qXsE7esA+4FeBvgB2/M5y3gsLQS/5MKRfTyfzwdost3PT7GfGj9paBunrVzzeP54PrCRKZn+PL8BLnOy+w==",
+   "id" : "twr_floor_sec1_01",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ -1, 16, -1 ],
+   "region-plane" : "eNrl1+0OwyAIBVArvP8zr7UVob3gx5Ity/i1qGcaBdtu2ycitfgVm9I6/pYVv+Cg5RK0t2YJbj8TCKKDLFr27NnwEUt02FRdjTF7tkXzlsZFe/U895nUgMAefbKGu1XHhG0ObOpa9u05Cuxt1hMXjywOaPtMRTuneasT5B9s26sxa3PF7LPOH1i0k9ZpaZVy5eSkrdfZOzav2rrmmU02fzB4vmDiAevOOm/1DfyHdk8CyQQZjyzf4vtW7oPEMzY/batwYFs+h1bjaauwsfp9Qz8sjDXL7tbgzTqYfWsxDM9ajCKwXRzZLkbPFNmaDsa2Hn+MvWfZyLI7NsSh5QiTe+fwlb0I0xmhlZlNvjt5xbp4yqwmkS+bcU4ykSzoYZlVD7BcBpiE15V/6+vaZ+Vje3wt7db9tIr6ZuMFk3MT7Q==",
+   "region-y-plane" : "eNrd18l2mzAUBuBIpGYGIRsPi3Tvvv8D9o5CYm4X7Wn/k8EQPi6SkCDe/4m0U/4V27a/j/+WDf4R8ku2w6h8v6/XjlPXjbXGWGuzLCsMBTfarqd0Ua632ziidc6p5cOtWvq4a71XK8fnRVUVuZzH7lsXWwBAActVV0cW/wIWcAGpqrKsqgsEsdhu45p939cYLmzYGona+AxxX6U2vmawLSv8rHrNNlFfYT8ZU5at1CopjFcsYBpd4NzHXJeDn6HzNy3gDGPEWrJNYhE7zNwCRm6bZcQa7a+lFd7MNoOFFse23s9UuYVum8bpjI1O0rbxDfK/2o2+Iqt/Svo0troOwO0Gd0vSzzLoTTgMMnkZWcYb1iaWT7DYQ1YiNs9hhtCRZZSc9uRJ5ApwyrjvWtdmdKSdrs9q3Y+Pj1A3WJgw77m1gcaWNC5HXJunymY/hz1iYRn5RnU/JVy32R1c/lWIzTKWsA6esNgKrotNy0LdizlnsbHcWZnelrCQnLSw3ssABDsMwwlLwU4uUjse2Vat1dU6tTJLpvmCU6aVqbNlu+4O1toaGxVZaJ9utbhai8XHRbDeq4UzduFlAh8fsiijJb2044OtWVjd6tSaRd3ITk/Jnqw0K2O8sDy+MkdSq1t9LxZqVxqeKo9VG60OjGeWZtpkrXXButgixvbCCRJblnjNuoYodqkFzDbTpyqXNdfp/apbv2bBam2wdD+vWHnMTnglw3vV4plnbzbLbFh6tzvCe/YQr1lH9hjPLHcChvg+Tq0OtHODOcYL6ziDDOIenlsXWVyQY6yzkvN87djLpSjKGKu9UvYtVC0NtllDtO9fEpoL7GBwBhcsLZJk+RaGuS/WxJapAzzAfx/P5xN+DjW8VdemCq+khbnh++cIP18Bk+3pq/NPja/9zTe6RtC6DgeP9/EVha9Z+iO1ENzJhSP7hVF7+3qJDaf0bw0t4/gNe+/3e2rfJ/NjmZ/rt87S",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 2, 15, 55 ],
+     "size" : [ 16, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "challenge_start",
+     "pos" : [ 23, 17, 9 ],
+     "size" : [ 14, 1, 57 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "podium",
+     "pos" : [ 10, 15, 58 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 34, 13, 19 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 23, 13, 41 ],
+     "size" : [ 9, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 9, 13, 41 ],
+     "size" : [ 11, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 22, 12, 21 ],
+     "size" : [ 1, 1, 6 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 27, 12, 28 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 9, 12, 33 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 49, 15, 21 ],
+     "size" : [ 1, 1, 9 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "playerstart",
+     "pos" : [ 44, 15, 57 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 3, 12, 23 ],
+     "size" : [ 29, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 12, 25 ],
+     "size" : [ 9, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 3, 12, 25 ],
+     "size" : [ 18, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 3, 12, 22 ],
+     "size" : [ 29, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 12, 21 ],
+     "size" : [ 8, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 12, 20 ],
+     "size" : [ 8, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 12, 18 ],
+     "size" : [ 6, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 12, 16 ],
+     "size" : [ 5, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 12, 35 ],
+     "size" : [ 20, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 12, 29 ],
+     "size" : [ 2, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 12, 27 ],
+     "size" : [ 3, 1, 8 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 12, 34 ],
+     "size" : [ 6, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "death",
+     "pos" : [ 2, 11, 9 ],
+     "size" : [ 57, 1, 56 ],
+     "tags" : "death",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 50, 23, 7 ],
+     "size" : [ 10, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 18, 7 ],
+     "size" : [ 45, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 18, 4 ],
+     "size" : [ 41, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 18, 0 ],
+     "size" : [ 42, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 42, 18, 0 ],
+     "size" : [ 11, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 54, 18, 4 ],
+     "size" : [ 6, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 53, 18, 0 ],
+     "size" : [ 7, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 19, 9 ],
+     "size" : [ 2, 1, 58 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 50, 25, 60 ],
+     "size" : [ 10, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 55, 25, 64 ],
+     "size" : [ 5, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 47, 25, 63 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 57, 25, 58 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 57, 17, 49 ],
+     "size" : [ 2, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 41, 25, 63 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 41, 42, 66 ],
+     "size" : [ 19, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 50, 29, 64 ],
+     "size" : [ 5, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 60, 42, 67 ],
+   "tags" : "",
+   "walkable-plane" : "eNrVltl24yAMQInkmZO0ATv5/48da0ELJsvJQ+dUD2kNXCS0QSk/Ic3lt7CtfQ7/L9b4DziSlSQOLCJIArD/7B8FWORj4+k1yZGV5ft6DKjOzlBn+3oZ1n0Ypz9vsBBY+vpGlacsryXEWNf9lMWuNrIm2E8yYdXHD9iNfladyXA3CrKvZOgLsghs8bUTSYjUbdmUAD9gsQfUfGTnzYqfsXhOB0kWpBPzkr5SE6ny55WZCsGCrwMbjheS28YQK9IeR0/bAvkTchvc6G7xkCCjP5LC5Gr+nLE5iybR0R2n7BTI5CMWn7GV/SU5F9mq0/tMZW9W9SlclQt6MccoH+el0RP2BennSs0P4Cw18JoNFlBDVL0YMmKw/3Q6HdllYGM6ZZbpi3yqkcJWYauUALkVOSDqYGEvfac/KsJaHfWuhVlvV/wXqFKE5E4V+lU8bGy5Aou9i+mVtrYMzc7a+SRyizRea8Vji7Xm4f52m+JG1nNSDIb61wWXwY45O4NjbpnRVARnhGZs2wdaqyStKXmJrG7U9Y6ZI+gOD0GIiWMXwCCt8vuAWI+C3G12SO91WVZ9lKyTKFg1EnvtIVP/MctFKqwHu7NF2bFEhO8Vnj2e3DVhU3dYS2ALgp06sBhulsQSbIUS8rYYi+Y++S+wa+l9IhkNgc15FFmGc8E42/fVjXUiXTzSnqRB+1NIRpZliOM+Ha8tWkK/dC3Qer8HF24Hsd5prCQ0mGt+EZY7UJpdIvwGm2IcYQnfgKa7aV03kvAI6XOTbB5ZRrfbLgUS/B57E/G8e5+9BVY7YmLhXRasombl8pqVJanNGb5PbJ56N2Pj0/3YqeCol9j7/T6yOe7hNMxu/gwwUJ/u3GBlJfZacHZzvUfWFc/Z7RE7yIT9XP4BUoA+6w==",
+   "y" : 15
+  },
+  
+  {
+   "blocks" : "eNrtwQEBAAAAgiD/r25IQAEA/BgI/AAB",
+   "doors" : 
+   [
+    
+    {
+     "name" : "",
+     "pos" : [ 72, 1, 7 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 0, 1, 7 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpjYBgFo2AUjIJRMOIAAAX9AAE=",
+   "id" : "twr_spacer",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 253, 32, -31 ],
+   "region-plane" : "eNpjZKQWYKAOGDWIngZRyZxRMDTB4EuQowYRYRC1AAADcQCr",
+   "region-y-plane" : "eNpjYBgFo2AUjIJRMOIAAAX9AAE=",
+   "size" : [ 73, 1, 21 ],
+   "tags" : "",
+   "walkable-plane" : "eNpjYKAWYKQOGDWIngZRyZxRMDTB4EuQowYRYRC1AAD6iwVU",
+   "y" : 0
+  },
+  
+  {
+   "blocks" : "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",
+   "boundaries" : "eNo914dyo0oQBVA9WwmwlYVsOSminOVl///L3oBObW3V3pobmh56ELjyX6VZea6MKgVWYQ3WYQM2YQRj2IJt2IFd2IN9OIBDmMIRfIOf8At+wx84gVM4g3O4gEuYwRVcww3cwh3cwwu8whu8w1/4J9zBp3B3nsKOCkxKjCsvYafF+hX/jh/jP6wP5TqunEtshXpP4V8PpgGjMKtmuNYoYBT8acC4cgz+Ak8lRiFf8I/8s/yzfFW+Sq/Sq/QavUav0Wv0Or1Or9Pr9Aa9QW/QG/QmvUlv0pv0iB7ZX2R/kf1F9hfJR/KRfCwfu5+x+xnzx/wxf8Kf8CfmnZh3Yt6JeSfmnZh3om6ibqLui3PwYh8v9vGi/2KdB8dLyD+wB9OAxVmJw2oYsBn2PSrXhf7K/8r/yt9yvRZ/K/j/lKeoBXvw0V/bvtv8bf42f5u/zd/h7/B3+Dv8Hf4Of1c/Xf4uf5e/y9/953/sr2t/Xfvr2l9PvZ56veD/Wz4dLdiDKRwHrIXfnEfffbm+XF+uL9eX68sNXG8QcseQK/Bc4iM/kB/ID+QH8kP5Ao/wXOIjP5Qfyg/lh/KpvlPXL078Kfyf6iNVJ1UnVSdVJ1VnpI8R/4h/xD/iH/G/8b+V8xqWmAd81887fmw9tv6Q+7D+dH4/rb/oX9bf8t/WP9Y//9aP607kJvqf6H+i/4n+J/qf8k/d96nfjan7P1Vnqs5Unak6U3Vm+pl5bmd+R2byM/mZ/Ex+Jj+Xn+tj7vpz+bn8XH4uP5df2MfCuV3ILeQWcgu5hdxSbim3lFvKLeWWcku5TL+ZXOZ5zTyvmec187xmntfM85p5XjPP60q9lXor9VbqrdRbqbfW95p/zb/mX/Ov+TfO14Z/w7/h3/Bv+Lfqb81ja57F+mJd9L+1n639bO1nZz8752Hn/bDzfth5P+y8H3bl+2EUviEeub1cgZcSH33u9bnX514fB/0e9Htwjg/6Puj7oM5BnYM6R/kj/Ug/0k/6OtFP9BP9TD/Tz/Qz/aL+hX6hX+hX+pV+pV/pN/Vv9Bv9Rr/T7/Q7/U7/Vf+X/kv/pf8pz8dTwFb49imwB9PyG6ngq/gqvoqv4Wv4Gr6Or+Pr+Aa+gW/gm/gmvomP8BE+wsf4GB/jE3yCT/BdfBffxffwPXwP38f38X38AD/AD/Bj/Bg/xn/gP/Af+E/8J/4T/4X/wn/h5/g5fo5f4Bf4BX6JX+KX+Ayf4TP8Hr/H7/EH/AF/wB/xR/wRf8Kf8Cf8GX/Gn/EX/AV/wV/xV/wVf8Pf8Df8HX/H3/G/+F988SzkzknunOTOSe6c5M5J7pzk5p6be27uubnn5p6be26OuTnm5pibY26OuTnm5pKbS24uubnk5pKby9/ym/k14DhgLWAjrN5KbMF2icW36MPXKX1R+ZX8t/xr6pFL+UfwTe6d713u2/pb7od/AqdyM76Z3Mp6Jbfm38Ct3I5vV6n9D6zwtz8=",
+   "doors" : 
+   [
+    
+    {
+     "name" : "",
+     "pos" : [ 58, 6, 24 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_enter",
+     "pos" : [ 49, 6, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_exit",
+     "pos" : [ 5, 6, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 0, 6, 23 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNrllguSgyAMQN1uKeEAzFTuf9DlF4gQRKG2O9MMClGexBACoECigGsDxJJURtHGilIqob6dUVQZxaP2awLFtwFiSSqjeFRKMSBfhep1Xd+PFgbf+7JBSUicQZ3BNsAGUCEsOjaqEI/ns/jX37Zcit54KdHtvJ5Ay5BA9KeWCmVCYhpdFtd/wYpBmwZ30Zab0MqIcga3JucNaBHDh9F65aCbNtLwMDtqH+2ExI7BM6iemNcLQuJAIF6Adhdd71/31qseTzCNeb0YZQ0+mIcn0Jdm/4nt6swmObirhywR04RrHEfj8TIkJ5WzlARyNkkZKA3Coni4hXzkFOkx+TZj8O6oFUrcVJygth5lDN5BfSFC3v9PtPjXCtVEnOfcHf2ZfeqfS9LVo4iHyt4j6qbcXmmU3CeAxqzuchKqqPiWMVSjbz+J/gHJ/mAM",
+   "id" : "twr_floor_sec1_04",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ -252, 26, 7 ],
+   "region-plane" : "eNrtlosOgCAIRXX3//8504FiuHxsOsu7WqEcRKWHtYtkSP7eneFgUzUk2SD8CcUSdHiuPSwGhjWjaBe5G7q0JCYnvN3mjNfw5IfulMQ30fOWOGgmiM96UxQiH6gIwkYa+4kqv5xGbS4mXDFqVk0vU1USrkXT/l1RkOy9cgCtYVC0TPTkvfE0XyDjsuX6kPhmqPWoiButpEVDa9TiW9QF7VwENA==",
+   "region-y-plane" : "eNrllguSgyAMQN1uKeEAzFTuf9DlF4gQRKG2O9MMClGexBACoECigGsDxJJURtHGilIqob6dUVQZxaP2awLFtwFiSSqjeFRKMSBfhep1Xd+PFgbf+7JBSUicQZ3BNsAGUCEsOjaqEI/ns/jX37Zcit54KdHtvJ5Ay5BA9KeWCmVCYhpdFtd/wYpBmwZ30Zab0MqIcga3JucNaBHDh9F65aCbNtLwMDtqH+2ExI7BM6iemNcLQuJAIF6Adhdd71/31qseTzCNeb0YZQ0+mIcn0Jdm/4nt6swmObirhywR04RrHEfj8TIkJ5WzlARyNkkZKA3Coni4hXzkFOkx+TZj8O6oFUrcVJygth5lDN5BfSFC3v9PtPjXCtVEnOfcHf2ZfeqfS9LVo4iHyt4j6qbcXmmU3CeAxqzuchKqqPiWMVSjbz+J/gHJ/mAM",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 4, 6, 47 ],
+     "size" : [ 5, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "podium",
+     "pos" : [ 4, 6, 53 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 1, 30 ],
+     "size" : [ 3, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 1, 20 ],
+     "size" : [ 3, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 1, 25 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 1, 28 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 1, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 1, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 1, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 1, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 1, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 2, 29 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 29 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 2, 23 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 23 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 2, 23 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 23 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 2, 29 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 29 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 32 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 2, 32 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 3, 37 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 37 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 4, 40 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 4, 40 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 4, 40 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 4, 40 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 4, 40 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 4, 40 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 4, 40 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 40 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 21 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 2, 21 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 2, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 5, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 5, 11 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 5, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 5, 11 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 5, 11 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 5, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 5, 11 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 5, 10 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 13 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 10 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 24 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 28 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 5, 34 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 36 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 5, 38 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 5, 43 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 5, 44 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 5, 43 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 5, 44 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 5, 43 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 5, 44 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 5, 43 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 5, 43 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 5, 44 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 5, 43 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 5, 43 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 11 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 14 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 5, 16 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 5, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 5, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 24 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 5, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 28 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 30 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 12, 5, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 35 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 5, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 2, 32 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 2, 35 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 2, 35 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 2, 35 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 2, 35 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 35 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 32 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 26 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 2, 20 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 2, 18 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 2, 18 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 2, 18 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 2, 19 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 2, 25 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 3, 16 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 3, 21 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 3, 25 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 3, 29 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 14 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 18 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 23 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 27 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 31 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 4, 35 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 39, 3, 33 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 34 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 31 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 26 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 22 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 18 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 3, 16 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 3, 16 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 3, 16 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 3, 16 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 3, 16 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 35, 3, 16 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 4, 14 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 4, 14 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 4, 14 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 4, 14 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 4, 14 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 4, 14 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 14 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 18 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 22 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 26 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 30 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 34 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 4, 38 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 45, 5, 34 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 46, 6, 46 ],
+     "size" : [ 9, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 45, 5, 26 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 45, 5, 18 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 5, 10 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 5, 18 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 5, 26 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 11, 5, 34 ],
+     "size" : [ 1, 1, 11 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 12, 5, 10 ],
+     "size" : [ 13, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 25, 5, 10 ],
+     "size" : [ 13, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 37, 5, 10 ],
+     "size" : [ 9, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 45, 5, 11 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 27, 1, 24 ],
+     "size" : [ 3, 1, 6 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "challenge_start",
+     "pos" : [ 46, 6, 47 ],
+     "size" : [ 9, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "playerstart",
+     "pos" : [ 49, 6, 51 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 59, 27, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNrl1wkOhCAMBdDPLL3/kWcEt5aCgDAlmR+NS3gIrggYhbb49e8cpn1T3eCyJv9EyYSKBr+vIyhaKBlS1tdXOkPpU89w+ogTUQygzi3l3bZQKA2gIStVG2xJ0ZU6nr4U7X29QSe7rpb3cO6h609LXjAwoRO9wpvpjc/Vz+iKl5VyCkmP/ax6kgUUqgw5Kb+74ajiNIkRFD8taoOT1E9nK+qZjoq+VtAoMQ16X+j1+p8FOpUVFBcUGVqSmrLJfADPYDWu",
+   "y" : 6
+  },
+  
+  {
+   "blocks" : "eNrt1DFywjAQBdAUpM6VUnBAWle+Ii1VosCARUCTQGRnJb9f2fOsYbXD/M3m8bzeBgCwYjhZFYh5wWchZl5uAwDoH8ZxvA+nQ1Wg+BsxV/IDxEzMXQEAVHgwiJmYuwIAqPBgMH9KqwUAgG8pFvhX79aCkDd/DlQ4AAA0CyocAACaBRUOAADNggoHAIBmQYUDAECzoMIBAKBZUOEAANAs/FuFH7M95z1Nc3kB64P0Nj1vC7DQVBXz9nFOerk878EqYNhNkD6bIH12H/ITM45bMQHXDpaCw/CbP3UOVyfmG1eFgyrQT4Xnk2fXAOuGQw7DLoOhBIuM+5eijrNdAEqgwkHXoMJB36DCQdegwkHfoMJB16DCQd/weD4B9IniuQ==",
+   "boundaries" : "eNot0UWWwgAARMEAwQMkuA7urnP/mw0Dtar3t91BKgiDdBAF/2YYMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPL1Nv029TEKfj9ffTujQx3qrM7qnM7pvM7rgi7ooi7qki7psi7rSEe6oiu6qqu6pms61rFOdKLruq4buqGbuqlbNmt9NvoaMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPIVhH9cPB7x",
+   "doors" : 
+   [
+    
+    {
+     "name" : "balcony_door",
+     "pos" : [ 21, 1, 43 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpjZsYCuIGAGbcEAyYYlRiVGJUYlRiVQJWgBwAAI6UPfQ==",
+   "id" : "twr_balcony_03",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 252, 31, 91 ],
+   "region-plane" : "eNpjZCQdMGCCUYlRiVGJESzBzMxMLYnB6UFyJWgPAP2zAec=",
+   "region-y-plane" : "eNpjZsYCuIGAGbcEAyYYlRiVGJUYlRiVQJWgBwAAI6UPfQ==",
+   "size" : [ 25, 12, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNpjYCAdMGKCUYlRiVGJESwBkaOKxOD0ILkStAcA0BUD+Q==",
+   "y" : 1
+  },
+  
+  {
+   "blocks" : "eNrt1LFuwjAUBdAOdO4vMfQDs2bKL3Zlom4rghExBeGIZ+fcKdaJxcsTurvd43m/DgAALKYWxPzAfyBm3q4DANgwTNO0DH+XqkDxN2Ku5OmeXTExdwUAUOHBIGZi7goAoMKDwfopbRAAAO6FYoH/9G4tCPnlN0GFAwBAs6DCAQCgWVDhAADQLKhwAABoFlQ4AAA0CyocAACaBRUOAADNwssq/Defp+zTNPMBbBvS6QzptWVYb6qK+Tiekg7z8xfYHBzGDNJr5+djAS5u1J2qYmJsF7wexuGOP/UF5DfqTqXCQXVou8LzAbNpAZiTN/hhzGAcCjCsNdUzRR10uwBkoMJB16DCQd+gwkHXoMJB36DCQdegwkHf8Hi+Ad5r4tc=",
+   "boundaries" : "eNot0UWWwgAARMEAwQMkuA7urnP/mw0Dtar3t91BKgiDdBAF/2YYMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPL1Nv029TEKfj9ffTujQx3qrM7qnM7pvM7rgi7ooi7qki7psi7rSEe6oiu6qqu6pms61rFOdKLruq4buqGbuqlbNmt9NvoaMssc8yywyBLLjFhhlTXGTFhng0222GaHXfbY54BDjvjDMSeccsY5F1xyxTU33HLHPQ888sQzL7zyxjsffPIVhH9cPB7x",
+   "doors" : 
+   [
+    
+    {
+     "name" : "balcony_door",
+     "pos" : [ 21, 1, 44 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpjZsYCuIGAGbcEAyYYlRiVGJUYlRiVQJWgBwAAI6UPfQ==",
+   "id" : "twr_balcony_04",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 302, 31, 91 ],
+   "region-plane" : "eNpjZCQdMGCCUYlRiVGJUQlMwMzMTC2JwelBAhK0BwD78QHn",
+   "region-y-plane" : "eNpjZsYCuIGAGbcEAyYYlRiVGJUYlRiVQJWgBwAAI6UPfQ==",
+   "size" : [ 25, 12, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNpjYCAdMGKCUYlRiVGJUQmsgFoSg9ODBCRoDwDPNAP5",
+   "y" : 1
+  },
+  
+  {
+   "blocks" : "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",
+   "boundaries" : "eNpN0teSgkAQQNE2sOasgIARswhiwP3/L9ue4daWT6cujEDPKCK5vMWRypeFWpVMPtKQGtbRwR9sYBNb2MYOdnl+l+f36D4O/o31fkuG9NB2W0b0iB7TY3pCT2x3ZEpP6Rk9o13apT3ao33ap+f0nA7ogPeHdEhHdMQ8C3qJqy/NfqzZpw1uMcYd7vGARzzhGS94xQRvmPL+lPdndEbfWZfjA5/4wreurOq/wVizJvb0TXe43rXmejaOdYozdNFDH+cYYIgRLnCJK1zjBrcY4w73eMAbpvhGsx8FcxY6X13nMzrWVK82rU1roqdd3m9by/kL5i/0K1xdYfTQt+tinbc00J0zhhjhApe4wjW/2+CW58bWcr6C+QrmK5jvo1XR7/7oefb05Ix9HOAQRzjGI57wjBe8YoIZ3jHHBz7xpf6qIo0/M6ZMxA==",
+   "doors" : 
+   [
+    
+    {
+     "name" : "travel_exit",
+     "pos" : [ 49, 41, 55 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "travel_enter",
+     "pos" : [ 55, 31, 6 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 26, 31, 58 ],
+     "size" : [ 7, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 26, 31, 0 ],
+     "size" : [ 7, 1, 1 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 58, 31, 26 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "",
+     "pos" : [ 0, 31, 26 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNrtldsOgyAMQL+irxO8EyLi///cBnQqyCaULNsSzwsxcmgpaAFoKKWI5kRVZwtUeRSoN0MllUkYn/KQE1mdyFFlcVQgmLjXnZpQW5wo/ahwck7HKwG4XJV/myCyasLttypzJqOoCABPJlAZK1BTKVAZ7pXz/KjaQlMXA0Vll3qpl/o3asGnXvCDKfitbepGLLkjBerWc1ZeqG/a1cfUaO/Ew8lThSVN5byum6Ztu67vh2EUSFLCgesI1Xi7/GX1vE5iFEZ0ZdrXWEfwg2pt1efLnboc0H62gapWYqrywNmPwSY8r8TU2QNnu+E76h1TI74o",
+   "id" : "twr_floor_sec1_05",
+   "is-leaky" : true,
+   "locked" : false,
+   "pos" : [ -84, 1, 175 ],
+   "region-plane" : "eNrt1MEKwCAMA9CG/P8/T9jwoBeJQtUlFy99FG0xQgsAXWoUyKDBHFqiUep0omvOMyWthL7D72X/Qg+bK01NTY+h/v23pp7rnbR9Y4Bdmmb8jmla6zGU4cKldEkeDPwDBg==",
+   "region-y-plane" : "eNrtldsOgyAMQL+irxO8EyLi///cBnQqyCaULNsSzwsxcmgpaAFoKKWI5kRVZwtUeRSoN0MllUkYn/KQE1mdyFFlcVQgmLjXnZpQW5wo/ahwck7HKwG4XJV/myCyasLttypzJqOoCABPJlAZK1BTKVAZ7pXz/KjaQlMXA0Vll3qpl/o3asGnXvCDKfitbepGLLkjBerWc1ZeqG/a1cfUaO/Ew8lThSVN5byum6Ztu67vh2EUSFLCgesI1Xi7/GX1vE5iFEZ0ZdrXWEfwg2pt1efLnboc0H62gapWYqrywNmPwSY8r8TU2QNnu+E76h1TI74o",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "victory",
+     "pos" : [ 36, 35, 47 ],
+     "size" : [ 1, 1, 12 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "challenge_start",
+     "pos" : [ 2, 33, 15 ],
+     "size" : [ 8, 1, 2 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "podium",
+     "pos" : [ 47, 42, 52 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 2, 33, 17 ],
+     "size" : [ 10, 1, 1 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 33, 18 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 33, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 33, 20 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 9, 33, 22 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 33, 19 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 5, 33, 22 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 6, 33, 24 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 19 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 24 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 27 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 31 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 6, 33, 34 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 36 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 6, 33, 38 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 4, 33, 34 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 7, 33, 31 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 33, 25 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 33, 22 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 33, 43 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 33, 29 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 33, 29 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 8, 33, 35 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 10, 33, 34 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 33, 32 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 33, 37 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 11, 33, 38 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 33, 33 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 13, 33, 29 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 33, 26 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 33, 18 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 33, 31 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 33, 35 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 15, 33, 39 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 33, 42 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 33, 46 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 14, 33, 49 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 17, 33, 50 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 33, 43 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 33, 46 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 33, 47 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 33, 48 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 33, 44 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 33, 43 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 33, 47 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 33, 49 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 50 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 33, 47 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 33, 33 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 33, 40 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 33, 35 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 33, 38 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 33, 41 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 33, 40 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 33, 21 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 33, 24 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 16, 33, 28 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 33, 30 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 33, 27 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 33, 32 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 33, 35 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 38 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 33, 40 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 33, 38 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 33, 37 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 18, 33, 18 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 19, 33, 21 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 20, 33, 23 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 33, 25 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 33, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 33, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 35 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 48, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 33, 37 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 47, 33, 33 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 47, 33, 28 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 42, 33, 32 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 33, 34 ],
+     "size" : [ 5, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 36, 33, 31 ],
+     "size" : [ 5, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 33, 34 ],
+     "size" : [ 5, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 29, 33, 31 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 33, 31 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 33, 33 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 33, 29 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 23, 33, 27 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 33, 32 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 33, 31 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 26 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 33, 23 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 26, 33, 27 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 22, 33, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 21, 33, 18 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 24, 33, 20 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 25, 33, 18 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 27, 33, 21 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 19 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 33, 18 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 28, 33, 23 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 30, 33, 20 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 31, 33, 23 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 33, 26 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 34, 33, 23 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 33, 20 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 33, 33, 18 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 36, 33, 18 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 33, 24 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 38, 33, 29 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 38, 33, 26 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 33, 29 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 33, 30 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 33, 27 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 49, 33, 25 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 44, 33, 27 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 46, 33, 26 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 47, 33, 24 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 50, 33, 23 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 48, 33, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 49, 33, 19 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 45, 33, 18 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 33, 22 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 37, 33, 22 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 41, 33, 20 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 43, 33, 18 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 40, 33, 18 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 19, 33, 18 ],
+     "size" : [ 2, 1, 34 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 36, 33, 15 ],
+     "size" : [ 2, 1, 28 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "checkpoint",
+     "pos" : [ 29, 33, 48 ],
+     "size" : [ 4, 1, 5 ],
+     "tags" : "",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "playerstart",
+     "pos" : [ 53, 31, 6 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 59, 50, 59 ],
+   "tags" : "",
+   "walkable-plane" : "eNrt1DEKACAIBdB/ihqFNrv/AVuamkyFEv2zL0LF1nQBoJc6Cryghg+bKBHFoi/aFHAleiIabK6jaNGiYWhd/69pprnORPTs8cVDZoq+A1GYWVboSl2yAMiqBTk=",
+   "y" : 31
+  }
+ ]
+}

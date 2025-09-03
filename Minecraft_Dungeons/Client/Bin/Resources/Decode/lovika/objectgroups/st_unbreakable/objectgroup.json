@@ -1,0 +1,1313 @@
+
+{
+ "objects" : 
+ [
+  
+  {
+   "blocks" : "eNrtnUGO5DpyhiUlexavFolZjZeCulZuAdXoXniZg0JjgNoZPoLgA8w1nmth+AZzA99JJxAqAXuZZkSQFCWRVIRSel3VpmZev+rM0MdgMEgG/1TWK4rYVZZlcdRF7GNa8KnMBkp7SdihF2aUcgpONxB51787fPm2cTin+1FwmrIWNwY5DmIMIZMeYPHyg0mf40TpzUrBybuiycNLcPnMmfH5eBG94NA9vnRZ4eEdfxOeZfde8UzD94nnGm7DSwzF2x1/FoLlx8WD6QfGFxn/U/GHzdqM/5n4UlyGiGquUtjZPwTPX5HFeGaV4+ibSsyj8NwT2kiXbW8CvhjPPD1M6dvw/ApcfDYWn3420JctmLJs2TKHPwOXkRYj524RnhVLEX8Tlc2/W3kRnbM3NrB1YDa3cF/Iwy3clSXsZg4iZ6mOxR4ZM1h0/LNUlx7FLNWtWW2jZ6luHc+ye694puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3c54puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3c54puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3c54puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3c54puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3c54puH7xHMNt+Elhh9XS8tSXdo2438m/uOqURmfpGepbke85LSYpbod8aLDepbqAtBAy1mqu4ufpbos1QnYx7TgU7NUxwnEOjhNyVJdECdKb1YKZqmOx89S3Sr+ZC8WnukH4cvydDoUX44tcPDcKI54ifc8+kSqOwCfpbqfif/4YtfHxpcwpeAfmrv74/0V7Qi8v2Qege+UBiuljvIem1CqK3fFZ6luV7zktJiluh3xosN6luoC0EDLWaq7i5+luizVCdjHtOBTs1THCcQ6OE3JUl0QJ0pvVgpmqY7H/xWkOrinY7olxMu2D/YWM1ZV3rV6djsez6JvxvPoTqqb4NVueF9Lg0OzPjWv07NUtxP+44tdh+NL0nR0bnaq2xtflp8+fRItaUL8QYvCr4E/LPYk1VHmdB13s5Lgs1SXoGepbie8pNrKUl0IGmg5S3V38bNUl6U6AfuYFnxqluo4gVgHpylZqgviROnNSsEs1fH4v4hU14Hg8sGlutWj4fF4Fn0znkcPS3WrmsUmLQ31EH1lqe4ePEfqHI3l+L5UgmO5eL1UpepVfxi+19mr+cyTs5Pq9IoGMvJ6bHoIDxsvk4t0ZDA43HN/KVsUwHsdG+6qFsCvHLIgNgV/aIXeU1qyJRdp7MF7HX2W+55U1+GHD6zjLX/FLzaIXbyc3IzPUl2SnqW6FXyW6uL0LNX5b9+Btu5t7xuzgSzVsZs5iPzHSHWqOFKq0xWn/oct1bFWuvFdZa6CJdUx+LN3PH6CHHiXAx/xUX4o9hF+6LUVfnhsQ/xIhyb0NCLRdGI4PPick8TvLNUlBuY+qS6SnXtJdfGpsIme8D48I7bh7e1Kpfn4J2ot8CgB5xGUye2qXMfr05K9VhuIJF+MT3+o8eLr+PF37sLHThEsvFrDRw8RpfLfsFLdJPbrokW5SM6Z9xNL81OXhvsLmxy/dnnLMvzUo6rDqEt5eG9MUI06BK+ITr4Tfy0NBMEx+KKFq+85/o/4dEJaPDjfwgstKzwTfCLnR+d7jYcGWj3Aq5JX6STq9JwaKx5gA/73vmccaUguWlvS/NCbq1UB/GKls1MhvSi4l8u+xdi0rU6gPgRfxYd67NqEu6EBnfsLvSuBL1fw1h6GVukeQOaH6Qs8KXV6Nqrx7YgUV0I3MDP76HLs08f1lfVUnfa+hegHTMsgPpBdfR/VEcuT5qtlFMLlVRCfoJttJ7XZruLjkXeYIoqf0zdKdT5rUXyk8f0a3fKX+CV9zk9E3q9x/C07NBgRfH869ev00vvljvoHlaDP8RznfZY7NE5Nwz+vZs2CHyiFs1QnubJUt7H/WaoLNXMQmT6ewiL1MPapf+jXq8jxlq7jPMEChpqtl+WHhwf9z7wL8+XSXdp87VNBeBu+HdITHS9Tydv3FVZc8/FXZJvkI7rv4bPJCf/U28OCLnB1EMDAtQDvKWVt43zzi0rA93KCf4BQnTSjVAZMH6tDmQlDpDy+iuQyvgyu9boDJbjfz/md5oPr2AUIkcbiIEHvLD84V0rTWXCs7/AxJmjDpxNeu4050gG673vze2X0XxT1QHWL+JjyGH0izzDJoBEcWsvo1Bhu/VdNxH/Zv9oeoKs+3p5L8PPmjiKAfegwTCfHx/FxL0BsenS8V/hXF02fb0t7Cgq20dGf+BWm0sWgx4wc6SbqmqrM6Ht8h3fHhtg1eotjTz9j8E82Z/DnPsR355LOOYx/mK7gfafeum/pCuknR1TY3oh/cFKdGkNvwb2ZPPovGlFSE+g+RQE5NLI25ZWaum/546mKXO7omYKuI3rfm3BTdtAQdx15fBqnLAyvN31nePcqxqQvXWjGRHRDoGeXcRiTn26HX3zkO2/5Mzy8rLOFOoOZSmwvP5Wdb7a/MFq4Njyw8GPOGPppQnfmRKYZolcTHv6BvoZssoYiP9JPnpP6vtZ1UzcwrmzugFyGYq9QlNWztO/s1tX3Ht8uMDpOrbIPzOHKiaNAa2lPhxhlFldcXyhzTER7o/yWp3Fo8UZ9tgWSxndta3IMIfC7rXozBwy+xF93ZRzscTOE1IemaI3R/SYw/tkaPaf9ApsPzRUMD07o3hjipMYzDDjvpV1PKa/xGB0Ij7ILAeKRDX/AvtjTSojzBGOiaDVSNG604kyHjrjQQGlkcRsYQ6dL43GxLDs34XEb7U0o4f7CRN4bux7MTPggHcZV2T/WtSAYlYinDbijP3ELoxVEjfieZqGd9CVGBXMN90Cz1PjOg/uYLTSupgnaxJQNjw2Oy1g7uiiRwCBjXqA75RTf/o5+Ab6kmduZvV25qWJW+xGverMP2tUTigP0Hgfa30Rb6Kwi9ZmyQdlt0UZ6Ma1w28L+Yl9PXYeqLqZaN8X/Tmt0R5+M4DpFlraGCODNooOBpMHE2sSkkYdvgd/T3oNLgJ2ylPM0WgE8VQMY7BKmgf6xxCmmpnwdfPKdOlC6fQVrCNxr7LRyayytaAqgZdeb+QgrPNUoqm1H51tl9zcY3XGhM8HpPXxRPmDXSpy1+nUQiSmmJxMXTO/JyFJRgYXRBN+bFsYljbpEy4V2sWzx5t7uh6YLyiYmiOBfcKU0y2XpJQdVP3Cbv9faDRsJqiXfnft9SZMX4V9sOnem6PJ8V3YKnqZ4hXUx+dfabR24+PLJ7ls6+spt3x1VnVPfXQU3xXf4tGKvA4O//6DDmr4v/fUOM0nZXCP3Sz/zbImI6/GsElmp0vzN1u5Wk6gHnJ+6DwEGkRXX727qvVduR/FUM9OSvygDlXnGvO2U+wgU+M4hjz+Wfj5duRUtiFfmg5HOLmouNr1ZNz2+qQJh+3cZ7za1UcJ2qa9Xl5boePo0VZStjpUax80kJlXd/TjSvd02p1KdxZcdRh5LnFM/p5v9xtFNBY7Fg3owG4ktQQL4sjeHPpirWE2aOdK5+JmikqRRwJfKnUtL+1Pg6IaJaSoKhTVdacOobKNjBkulOnSMVkXaNpXZwHFl65QqvXlRSC88p556c+qkA2LvRZ33y2+S/N4cn0qqYd1RARrYQ6qzW145RsZsF3tJdT3Fx2yWuNntKBrZ7DJnHuaXmKQt/AFSnXb8IDKw9bmjPKYFiLg5I5RrD0WYi6Q6hjsKaxmvip/94hUq4HzuOEaYZkm/YeK30xdJALBs7FRnfoeVqa1e9IJP96cmoJ64bfgdfT4zEpetc+wBCb1tXQRxhwvDuy4CRz603L6MFlSwmbLNvfyC8zAEj7pejISkBV6k2yzDol5Xb+VcSFehzWofPlUGS6nu03rPE2Gb98HT0u5ztg3d/+Lhn5mXpFFPqmPeEcS3kZ+LbibVfdqEj7c2k+pWR5aBb18W7hsBeUNwVhzyxS7GAKx7P22v8/Dr9CA+0QGj896FTzTSdp5Udw++/RLmv4zn2uAiPb1rObPaoJ27RiUwtEYHbnpemKSypzVfcovkZbtoM5SbiQasVNcFF+N2sV4Ewt+qeIgsPrLUt/OpLMzNokviF7dyF83xvnjeBC7RmjziuRvhCj4QJ5OYaSMe3l8v4/goO7xhpddNJ9VtjUwbf7FV7si8zg/j/cptfPELlaLdKChsxKe87/xHkDfiExc9YsncbMX4tvPxa6WCGP9ivWdZi7PSPrjMrNOEzr92Fi/tNusaHxHllWnMy56PZni1FsvoFdxK3TpTsgu1SBT09TL17cUPOL8YGftflmYRbx8UHpnh80/n+ewozHPfFgYtCbQd+EwCe2k+2mv1wWH5XPuK+3awzNm0hboFfbGfXXbmMQ0QrkIA5Ce9fzWi8jb5CPhdfEvUx/LyLnmkTMkr7Ze7Zx6GrwgVjiDs3EuHBkBJMeVuaxboFmWIHeDUwktXAh8e9AG1GpSQnaU6ZR7hMQL+rvDxumOVWGfDpxzg/wHsclR8Xhm/rwdvwXnDCOUiT2bqEknWPpeeqcOcXmmg617KRTn7imlEMTOr1Supv6X9PEG9PrjeRvmpUJe0Io4G9ElrTy98sa9iJkeikgwc9qkNv+xdbRfk3Ldgefg2IDWWO1YLr+2ML94L164uJNXth9cJtPkbqjz/d1MCV/iSXzMluJRUqtvmf8k8nGx0n62lbXP/zgJzzf2955S9Hh4OxRejVNcdsq12pXl0miHxbseD+0fgCyfVHUIfpbpI7+5ste2Ko/IGL3UsfvK94g+Ip8Q8JnMKiVR3B35d6tp0KYESKL9eO4ESuMX5Uarb6wNP75poaQfj9y4VCiWS6jY5f5yWNiqBh9Ct3L6zVDeNjcNvXxjCX9R3795ZSX3puna2Jk5qjy3HkxEIUt2X7suDB5iyDF6wKtO3l8DD15cHeiQW/vVKcoFQqnNm5vkAOLmTVEeHXXq0TJGKEryxXPXefJcJnysThdHyk3fBo+Ri6oSfKGte797O8Kmk8FvtLiVu2QVzq91P8AIx8xWRZii6vRUp899FR9m06w6T6vbRRsMXhuZVHXKkLrtxhjGT3T7EudrhhclMSMIRKT1uSY+ZW7Et1YA2a5dzC/QxNW0bv3mH5BIfwvWai3Y3NW3bkvx0L7zSV6cWd7zGnqordyqTQ/mw59lwkdGbFtmE/xMYbQY74l8nfM3+9GnfMsSLD+Ttp535ajozdnffhedED9fvjHfhoa8l7k13/tuvPe6NN7PX4Pem28WWvttwmFRHXxHYn+57f8SOirljvtZ5AB5z57CRpeDjtycOOrtp9+mLJcfgdepjcI6hw/nqqLSk6ByLp8w5rtor8DvCx7mP38A+Eg+b1WFKYE+/1+QYeHe/oJC6ygK/ulyu/8bTLZey/zXrHZ+kmMSGvrOB56kjYkPfRIEicPdSgc7aeALYv44qrByFZ5e9q0AbGzO4B+Dt/t0d47zNFe6XH6JX8E7vW0w4szbTXwOnMn+a0nNrm/GwV4OK1nqv+O+b320gCQcdaQll5r05Or8sD1K47qz7b4/Ur06qK+1vQaHmYlId/sKmNLujGdJ1W455sDAkP39Qgv/uVIif/jLa3Qtq10X5r/d/vbaYSZVeUzs+VWe2rdfOiAzt3g++4QwmoaZTL8cJaocVJ+Pjqe/F8ZZ7F8eonf2l5d3crr0++aFd0Lf1nG4L3Xfg8Eti8DPc2LFDH9j93V2fAV+2Ud6H/0eP617qN6Mr+cLrDwvJoQ0du6W2xzxTZxspD3h2ZtmJD0X+oxv5sNeHXi9fj10TjtMZEX88+NBV5+AG2oOz5+VDZ/6x1yH7yR4nrm2NvadLfBJmmrsvVNIXi3dXCtrxH/fLbrf7zxYOAtdacrZ39vonpuY+TbeCV/fh7x0y97tTxz+3Xzf/Ks43wQW3828ItYfXEHp57qD5YbCvniPW9Naym+d5gyvXOQJftefAPXvuMJ0lcGfPNid7vnkh8wbtJeaFzBuwF+HPQvxZhi+OxsvMC5k3xVmIP8vMi4z/VfHSzBEm8lmYyOJZe+QichauafIVVrqA8+2F28/aXnj2F7zz6sYcKykGvmnQfq14GWTms3gKiiIWfHIDz9r0QmAcrsbWIhRwPvTyfMyHed0Rsaa3VkZbkJc3biqL4MV63oftudbGXrAoCM2lRaB0RTsfXKUJ8YdXaVK8yFy+18rMP3YhkvE74qWJeWyVJsQfvIjIVljpknnesIDz7WXbz6pkMSxlm4R9tOARmAbt12oWofk0npwybRDAJzdI1Lcs1QXsRXmcpbqofZbq9sNnqS7j3yM+S3VJ8yzVGVyW6uY3ZKmuyFIdyz5LdfHuvq8qLUt1Gf8r4LNUlzLPUp25slS3uIFhfctSXXy0s1QXseebZ6luzZ1j8Vmqy/j3iM9SXdI8S3UGl6W6+Q1ZqiuyVMeyz1JdvLvvq0rLUl3G/wr4LNWlzLNUZ64s1S1uYFjfslQXH+0s1UXs+eZZqltz51h8luoy/j3is1SXNM9SncFlqW5+Q5bqiizVseyzVBfv7vuq0rJUl/F/FL4S42v9P96VpbqUeZbqzJWlusUNDOtblurio52luog93/y9SnXcDev/oVRXFeytOUt1q/iqqOuP6/1heMqchm2fpbqUN1mqm+CiJQ7DNGifpbpIn2XWWaqb2WepLmq/ZYGtuFXdryLV1Tx78KYqGu5um6W6NbxONG6qvUPvj8Nj5tRsMTBLdUlvslQ3wUVLHIZp0H6tZhGaZ6lu5mg8nu7vkyhkqY5jzzb/NaS6pqmYG4qXIzXP/n0Vgc6c5b3Za9lK5k+T6s6CV+GN79+/SvDX2y1gH8dfLiH7IWp+vf1vAj8PPkwhAf50uVxF3l+vIVQ8OKdLiBLHB5fZqFT3/RIaqnjeh6yzVJc2z1JdlupCvRAY7yfVVU1AqqsLOvMFpLrnainVwcchj481uTQZjd9wp582SEvs47Ndfupm3B7rqpnYD/pUjh+2VM92uaqK8eMX1aA+5IW9AnP9dtU8Nmhc1b6GVDf1LO/hwxy4g9yv4Y6mHjvQQLNuTEEkqIqmripFNp4lOaf99KQ6tNf0uqls/6b2z1XzPFZpFVyFtq0Dshf5VzfPf40XgdCY+al+pP5qkl3RYCzqGiLkAjj6/4j2j80z8gc7MA3c5bwBc/XvdtSA2OgO2wVW/wXwje+8HgcvUtXj89+eKUf+9FxVP2qwn/S1sr5Rd5sff/tBVdoz1I1/rTBIvn1T19gumOiWmx81LlpKvx6qo551bKH/+m0Fo1L9M+Fr4tbTj/Zw8PQeBzcUqsbRw81NNTpQhJkOKdz+taYUIpKp0jCRG/rHWeu6qC4+f5tE7DZpHTOGMl9XFrfvX2tISd1PZzXON+hyPT6Epa1vV5NVo7lXKaDrbvZdIKu+kj0kygKPHa1sakJSXa/GTTMAU3yDcCOrnXBOkDuFFwOvEKEImZmC3lz/js16ISapDnIPsxKcx/Xk7PB1UXlDiLPqx6Ox185TGpoZ/XfIqcaLPeF/2Nw241lViL9qe/Kk8vG/NT8mMmxl7W//AicdfO/Rw/9HZXIDZnqF5ifo7eWq4wDZ35i1iPCDieW1wKURO206ayJTP5oOe2vC99NXXKowHyD2ugTXSUDO0NLgVWna4FTRGEL6nG9YwWIAVGPpY5Wmzb9V3qqtK9I/PdcYG1U/PpvoGDwYfX8LTUXwpal+NNY8VeY8Q7jUY109O2/s8l2drtVkyS7ADZrKenF15sa+OWvnm7qZ4/EG11dXBNaX27Vyk7zy7FVT4GJvzWnJ/KzN3fI9XRn0bX8dzWnBLz5fq8oaTsx/0//8w/lu3KlH4+iZ0pcsYObb6eBmRUKqwzlC+62NaFKqq2uzYOLSuS7V2dUJVqq1msXwa9NtVo1DfQyUNLEbjFMM69s2qa4SSXVV8VVwQ13jyTfkqA7wgg37xw2mLv1dzz3XqfOtqaft1mYJ1gZN8aStdWLTBqDT+79vt2Ym1V3Gv1z/TYcU1pxvDZaQX5HXePbVZ7+p679errg9vD3B/2+AGqrRfqhP057oKbnocVWPec+IYFV7ZyVOxD2p7pQwGx2rXJWWMh+bpiLwz8vrLxGHbpFDwIi8+i7Vt8jn8pE+FKv4SR/eaP1+usXwl9nrdLS8reIvzv2Q+ej9NCX+cXanljh+dOlah72ZBOe7Z1/MRta89V9/8f7u9XiAInCc2aOv9qXLNDxfz5UfS5cmYzSn3YUqofZvn3cXJ5i7ZzhPO/v1ko7m2yyWlzl+/l4464db5BrC9jP86JNLtEnUZvhxbkHsF/D/+fN/Lvoz4n9bJLLnjBccfedXnCZze8+Z67hg6BT69oS7Oxv/NPBmrXsD7Wc9usWWuOvTrQjM8ii+uAXdGf9+mXOGYrmk/VPM+SfZp1W2SmOYQlBhI6L1/hI3HKfRtxvhqxTX0QYn1QW9v+KHdtd/VM1vFeTKN0qYIZA6V+3rFU4s5wFOt1X9eZhIFr6tbvpaQc15ftIbNR1ZKq+EGOb4oYETfUKqm9Yf35d1xMx+8v53hlSHQ3Glvzzd1q6qun7XI6en0OWtWrWGAai/69Lm8/UbW6ojhajmWVMvWJ446+Zc8W8YsPAJVYHTkaXLxcSUS2/NWHfoSM9G722s0XWRTDk70AlXH42h2Uli1JPhgfMgNVkVtkr75tm/zZLqPK4i9ged1e5tTp17qqz/A6+i/1bbUPFG/22U6jjmOljWnJdcb5wicG4vWAGH802kBJsqjS0cF4LYwFWHi8CE+4PgOPVWxCqLaG91arO90fbD6il22lvtzWe2ua7S6uThYRGd6d6z1tK3QfR5w+0sO8mKhgq7K3NHlGg3WaLdwjttOjgS+2oQ2Q/Bqit+Pcke4nkLV2lRb84yd4RV2iBbo2Cz4K+w6M1qlTaMI2OlutRYXZvv5idaPeKpeb3cYF36/Jnkh1GqC8/zGpYjkL/0ZnrzJYvAZ3Cw076hTNOQ7jK+uXBnQNku2qVFEbiy+RbVxf/ravFS+OLOtVkz19voGK1vrI29gmJG+9EwC6mhxk90GsmCJVpOtDWvJqGLCqtAjfkGkuv8RTuSg7mhojroDUrVp4WjBX58gBcWvXD3gJ+DmLSaSHvDZBuBz1eRptPMpayfHYuTZCjYnlTHCYabjcyy2NgP3L3ZxIe95BAfwsWzR7M3/hIFvRwq/gpY3WRVWiVbME0RyN9NsEpbn9VeeIRVmqiyqMJ6TsJeJNmDVCdZNoYnSWz0ZDy2ShuE+JusitpQBEoO1luKQIE7b9IiED4G59uf34qCu0HdsEqDXYqPv4G8w+5uBcd9wapwI3u+NzcJHuxqUc2IuXBJGV0m5hpfJ/EjjMaoSWtbQzPccEs028+b/eB9fsHn9rDD639VkJE2oMWSD2Vl8fQE2zN8pqw9HrNrWKTC01udkOre5m+tjN3bLJhref1W+/acp+qwu1cvwms3VFACwAfsXKkOHo6oJIv/LSX1Li9wXrCeXONvBN5aemKeWsF3rnPC7OezxV4NKNr4jfLstmrF7dxlM4N1CSSRDRd3OK9Ce3tdRHzpcAxcvNCbw69NeSfzXtKEJl8FSt0NP+I9rsMbonOR33LkJXRHaC5M+6twCZHQr+4PyS0i/6/C8AzCNUq6pMmugW96kd6A1/YtLOpC+hXbKrzzFT+O5Q3QBf539R/qCfIvSdp8sC4pY65nMXtGaK8ia/8hE6ZDYPfVL1nC1/8BPPIeGg==",
+   "boundaries" : "eNpNlmlX4kAQRVFigjBGRBEXFNkUZBNxGXdUEPd9j/j/f8a87twPc+acudZ7Vd2d6g7pyEhkMjITGYsYpuEszMA5OA8X4CLMwiW4DHNwBeZhQRwVJ6APJ2ESTsEUnIZFWIJlMSom4B+4CtdERxyHcViBVbgujpFnWIN1/e+KMcsJ9cGzXLD01QfX+g35Hnke6/ZYt6enmtEsnvIzyvZUP6f/DbOWvvrn2vxl6nKwKcZU76k+Rn9i9CemurTqDGctw34btsRx0YMxOAnzcEOMiy70LH15rmXcMuxvnP7G2T/j++QVLJPaH8f6bfkJxk3IL+mvBPuVYH8S7I/xK/hV4nUb+9qHUDfj/bGrD+la+tof18YN4ibxpuIJ8if0r2W77et5Xasb39d6Hf3zyTNP07a7mpTv2G459hSE+ab7HSlJdMOOOCVGoQONnlJGVEoKPfWfviVlmrppzehoXsOOOCN9VLrhlpgmThPPqn5UFbPEGcUjijPkZZhnThyBJp4nnud5FsSIpS/dtdwUFzVeROMtUpclL0t9lnmXiJeIl1nHMnEOP6dxRzVujudeYZ0rjJ8nzmtnotqnPH3OM06BPhXILxIX6VuRdRfxS/gl+l5iP8vEZc5TmT6scg5W0dfIW+O8rMlvS6mgVzgvFd6fKnHVvg2ujc37t27fVkcM32MTtxTX0Guc1xr5dcapo9fJb6A3OOcN6U3pTdbTZN4mfpP5WjxXi/qW8hrKa+FvUL9B3KZvbcbfJN7E7xB3iLeIt4i3ibdZxzb6Du/BDvu1g7/L/Lv8zu6i/2XdhnVxj7w9nmOP34U98vfx9/H38fcZ9wD/AP9A56ymc3aAf8h8h/iH6EfUHaEfsZ5j9GP0Y+kNKSfoJ+zvCevr0pcu+V32q4t/in9K/Sm/a6f4Z/hnrPOM9Z0x7zn9Paf+HP+c+h71Pfwe37ue6mpSeuT1yeszT5/f4z7+BfNc2K+2a1m1DNcx4D0esM8DfscH1F/yu3XJPJf4l/hX1F/hX7GPV4x/jX/NPlxTd4N+w3f7Bv2W+W7Rb9HvyL/T+FGNf0e/7pjnHv9e58R8te/Zj3v8B/wH+vCgPPP1fmD8R9b/KN/cEh7lx/TXI/4T/hP6E+M/4T/T/2fpMenPrO+F8/OiunHVvdCHV9G1DPVX8t/4nr9xr3lDf+c+8M73/Z3+fJD3ofESGu+D/fnA/+T+9Ml94JP7wCfn6Yv4S/Wmc1/o39wXvrnvfXMP+eZ8BegBesA9J+CeE3CfCrhPBRptVU8WcH8IlF3RfD/U/VD3oyiFPo0+g55GL6GXobmXDMkbci8eci8eci8earVz6ovhimVS3yrH+gXyitCM/0v9L/foX+53v+F97R/ZYYIG",
+   "doors" : 
+   [
+    
+    {
+     "name" : "",
+     "pos" : [ 94, 12, 26 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNq1mNlywyAMRfNq0PL/f1sjic1mkeNUM20nBA4XIRDq5zMzYvr8lzERAv3PDAkLEWKMgOSb4BxB8uPoCMpWg8sYSsbtR1bw2ReRlxOkbqdXYmcow8vcuqis1uiIqgXbqW9OoQu5LCHtg9CgNihbpytScOagOVxwaU3QLAwgVnBpBjwn4KFbYE7PhGUPk4/3cKCl9CcGcOOLExl/w7d9ucYafY0fjGv15xD7Wuygkan3TXL+zp5MWuTnAN6qh11j1yHrz+IxbsyjvumTD7oGzj4wHXiY4R0bC9uG3pSvvv8Gv+nR4vf0IX4xpd09r/CLb0DUW1y+wU+OhPAtLnEPvJ8sGPYrxorn8z7DHbxpCjGEYJ9X+53kC30ifhyKwrYJYLm7gk+pcuy825pSt3AEtavj7wxk3dppir07O9NjWDte5evWzrpAHOGP06r85ThVv73OenwQvmeAxb3zLgcVr/gw+HqMZ1x26vBmAzxM8I5cEu1YnVTRn/Y2x/7OOcyeRG5n6hDnN5E57wtkp9bzULAOQj6q+NGFo43ni7O8Ey7REyb4YDtbI2ehnks2YW+uNe0uo+aZU8/W5MjA6suhHqovhSp/BqjTO/E1nzB3GWuN37R1vqkPne0zzSm6803Z3Kreu/idb5pKsEamf+tmqu0Pt69MvRjgSWRUnaNUSv373q61b+iklWGzOV2BQu2x9dAhFVHZCamYRUolT0mLg+rH9Ua2qwrqScQc1qw5G4mHpdviqQZFlEiW2olymc21MOdZ2X/LKYOtkpJeZX+emoxblc1p8Y+pPX8qP93cLy3z768ioFfC2wly9gFLXyk2fvdPI7b62V4nGoG/gpcZcpCl369gf7fuszU=",
+   "id" : "st_unbreakable",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 139, 32, -33 ],
+   "region-plane" : "eNrd11EOQEAMBNDp/S/tQ7JSWilmrJpPsW9KxGI2K1Daa4T0xYLyucBJQdJZmwVZDif4utK14iTmGH+4dCvBiFaXj582kPSsgchDzEPMQ8xDq0Or73wtz9eb8/8ZX6G/xkv0YIfW+GK+6d1pzf/mpdN7v1Jv5s34d7+jPsuHS43FB4styFXTWwh+G+/624K9YHmqE9u9FOZ9lFk8A099Em7u2eLjo2JUsW1uFovIBp0=",
+   "region-y-plane" : "eNrFmEmWhCAQRNdCgNz/tG0xKGhOor7OXUHyCSNBKFP6r8CXbA/v/SczoLBLmGfYcq3Kh7h2XqcMgUhVyfsj4JQwNiDRUmzwgts6ETrT4A8wDHjw9EYQM2S+PtQScu0/nGFWPjFu4Ma4xi1m6ZSsEZ/50GLSoVj4EyaMjUNCOhkUpvB8zoBfozragAeHNxQWasMYT/FKxs0tBWNbjfACXujBW3hmS6h8nCmg+5mJZTy4Juedc/W3VG8o4umlmNl1AojVVfAhEHi3uBJn46/zBLmylNmN7p1s/CCfc89T+GWLQ7447t5BVfEu8y0D7h2EKOIL3hHdBjxkfA0CDxOeZf8qvVGz/l9t29o3mBOs78PsjetKKxxi3b7S+TUhk5dDPPXCKY3oX5rjFnIM3tXKHitHUJ9YPG9O0W4K+hrFbBlInaQe8hLIAY7pjfjuorAO1zQZr7RR+Gi4phlFE97E/pJpfXizN7339tJxqi/idzzurIxOp2hNr36K3rSxxnTm2J5/z29bPxw7h/kvrFPrq6qNx/Vfb+LDUKwnnwJUgx8Gb8srHy9YenjOrvzrrejFzy7t9EFdZnjH9T4aEi9Z/l38AZUJ+TI=",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "arena",
+     "pos" : [ 32, 12, 11 ],
+     "size" : [ 15, 1, 29 ],
+     "tags" : "arena",
+     "type" : "spawn"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "arena-notify",
+     "pos" : [ 29, 14, 24 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "arena-notify",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 1, 9, 0 ],
+     "size" : [ 94, 1, 53 ],
+     "tags" : "nocollisionbelow",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 91, 16, 0 ],
+     "size" : [ 4, 1, 14 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 90, 16, 14 ],
+     "size" : [ 5, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 91, 16, 16 ],
+     "size" : [ 4, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 92, 16, 20 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 89, 16, 12 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 88, 16, 12 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 88, 16, 0 ],
+     "size" : [ 3, 1, 12 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 80, 16, 0 ],
+     "size" : [ 3, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 86, 16, 0 ],
+     "size" : [ 1, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 84, 16, 0 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 83, 16, 0 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 85, 16, 0 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 87, 16, 0 ],
+     "size" : [ 1, 1, 12 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 79, 16, 0 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 74, 16, 0 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 65, 16, 0 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 55, 16, 0 ],
+     "size" : [ 2, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 49, 16, 0 ],
+     "size" : [ 5, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 46, 16, 0 ],
+     "size" : [ 2, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 40, 16, 0 ],
+     "size" : [ 1, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 35, 16, 0 ],
+     "size" : [ 5, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 34, 16, 0 ],
+     "size" : [ 1, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 31, 16, 0 ],
+     "size" : [ 3, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 23, 16, 0 ],
+     "size" : [ 4, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 28, 16, 0 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 17, 16, 0 ],
+     "size" : [ 3, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 20, 16, 0 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 15, 16, 0 ],
+     "size" : [ 2, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 13, 16, 0 ],
+     "size" : [ 2, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 11, 16, 0 ],
+     "size" : [ 2, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 8, 16, 0 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 6, 16, 0 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 4, 16, 0 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 0 ],
+     "size" : [ 4, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 10 ],
+     "size" : [ 11, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 11 ],
+     "size" : [ 4, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 14 ],
+     "size" : [ 8, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 20 ],
+     "size" : [ 7, 1, 16 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 36 ],
+     "size" : [ 12, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 37 ],
+     "size" : [ 7, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 40 ],
+     "size" : [ 12, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 44 ],
+     "size" : [ 13, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 45 ],
+     "size" : [ 13, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 47 ],
+     "size" : [ 14, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 49 ],
+     "size" : [ 15, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 50 ],
+     "size" : [ 16, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 52 ],
+     "size" : [ 23, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 51 ],
+     "size" : [ 20, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 32, 16, 51 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 35, 16, 50 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 37, 16, 49 ],
+     "size" : [ 3, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 40, 16, 48 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 41, 16, 46 ],
+     "size" : [ 4, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 48, 16, 46 ],
+     "size" : [ 5, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 53, 16, 45 ],
+     "size" : [ 2, 1, 8 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 55, 16, 44 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 57, 16, 43 ],
+     "size" : [ 3, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 60, 16, 44 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 79, 16, 45 ],
+     "size" : [ 2, 1, 8 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 81, 16, 44 ],
+     "size" : [ 5, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 86, 16, 43 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 88, 16, 42 ],
+     "size" : [ 2, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 90, 16, 41 ],
+     "size" : [ 1, 1, 12 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 91, 16, 39 ],
+     "size" : [ 1, 1, 14 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 92, 16, 36 ],
+     "size" : [ 1, 1, 17 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 93, 16, 33 ],
+     "size" : [ 1, 1, 20 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 94, 16, 31 ],
+     "size" : [ 1, 1, 22 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 41, 16, 0 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 42, 16, 0 ],
+     "size" : [ 4, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 48, 16, 0 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 54, 16, 0 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 57, 16, 0 ],
+     "size" : [ 7, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 64, 16, 0 ],
+     "size" : [ 1, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 70, 16, 0 ],
+     "size" : [ 1, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 71, 16, 0 ],
+     "size" : [ 3, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 78, 16, 0 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 77, 16, 0 ],
+     "size" : [ 1, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 93, 16, 22 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 94, 16, 24 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 87, 16, 42 ],
+     "size" : [ 1, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 77, 16, 44 ],
+     "size" : [ 2, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 75, 16, 43 ],
+     "size" : [ 2, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 74, 16, 44 ],
+     "size" : [ 1, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 73, 16, 43 ],
+     "size" : [ 1, 1, 10 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 71, 16, 42 ],
+     "size" : [ 2, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 69, 16, 41 ],
+     "size" : [ 2, 1, 12 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 68, 16, 42 ],
+     "size" : [ 1, 1, 11 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 65, 16, 44 ],
+     "size" : [ 3, 1, 9 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 62, 16, 45 ],
+     "size" : [ 3, 1, 8 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 45, 16, 45 ],
+     "size" : [ 3, 1, 8 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 28, 16, 52 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 23, 16, 51 ],
+     "size" : [ 5, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 25, 16, 50 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 16, 9 ],
+     "size" : [ 12, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 20, 16, 2 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 27, 16, 0 ],
+     "size" : [ 1, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 10, 16, 0 ],
+     "size" : [ 1, 1, 8 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 7, 16, 20 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 8, 16, 21 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 7, 16, 28 ],
+     "size" : [ 1, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 7, 16, 32 ],
+     "size" : [ 2, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 9, 16, 33 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 9, 16, 35 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 95, 16, 53 ],
+   "tags" : "",
+   "walkable-plane" : "eNrFmNuywyAIRX0u7P7/557EeAEFJW0zh5l2Ui8rOyBomtJ/GZ5kM5j4kTvgZDMT0fEJz6Lo2JOd6dl47oQJD/AvMmv+wcMwQDcg1bFheMcXPk5MH4F8iXT94D0emq75jPZl244PdwoHbS0f9owovMm5gY8YBrxzh0/p6E+44mNnC48E+HEnqEa1uMjn38JPissYl7+N7IjX/BYHGy9TaI/PQyF/D74f+b05gHdGgjw83cI3fw8ejeBpix8HTj250cQHQytjq1JC3FQvy5mtgVNmtdg6i2696uE1UVOCVYmW8s1umPjM7om6uMEG/34beHqpKHWPwcc7TzfqR6czudSZ72wcYAv/Oiy4yCR+v/EVPGU+B6zJD+Iz+8KT0e3hRVphjS9mlZwAflEUzkgf3Vl/PiBOkqe5t0ta9g2J0I4FRzSKvApXzEx+dfHNJWL+1aiLmno0b5VSiWxfOU29lAflmht7bdE+m/H09mbreAirTjZcO5zT13ThBR5ON7b24cVAeGeNb0DH8Q7+1ilNsJyc8c5RoWpi43mL3xYewTTp9f3IwMMNrMFvFzUpVaSSqT5KF/epWS+CkwyLex4ZUK7LeYl65jhv23tqKVV1Pnh6602+LcRWUfDFbW2p/ENmiI+f/HnxpPTCn09FP/zbpe4+KMsMzN9DtVUkfuTy5+wPgYGa/g==",
+   "y" : 0
+  },
+  
+  {
+   "blocks" : "eNrtVMuN2zAQJak5rQ5qgVCuBGzsFqCz2ph23ERqUwVGVAAzw79J2pKBBYIEGUPW8HE+bx5pC/H3miRrkQKSLeTXR4n/nj0ZOYOyA2XLWePYCvgNmnYqSDmQJdgHDMO2RdTZxgjAxhgAcM4GjCAio8NAGK2RkU0GECgIkVbDRiilE+hSNgqhh758PVpQiHNBYmhJeUjISAaBHsdIh4xpDjmCDxoxazoGKzWVFEml8EjTvs5+CyTlP0YjCMFMk340oGHXQJiERAGTEtyMq6lLA65NO+hQeMC4CmlTYkYiNvQRmnnWOAfmqEK/2K3UD0VHP3hLP7oMUEUDsTeJIMsVlQAvIF0qWchF6pVyZv067cQJrNKPD7OhD9jMA2/rNwLrh7LW7+GWHugHiI3aYYj8+4U4z+r1c1e0LA+di9Xrd0o/WetnWvqm1c+YoE3G8xFCrpX74M2XKg+aWht4vJL+CvX1M8Y/JZQZ+mW5zaPUV43+k5qrJrFtJytanho0GLa5pj1+A8d/8rf2V1FMc2uQuDCdHDSdYi/NnAZ7tvZy36Xwftv/9mft57kwS0avid/2HqBnwbN2LyVm+rCjozMTKHhXs+MejlaaSysRHOsCNLf60Fr5rsxVp/ZT5fkIHWBtqSgD82J35aotocYSgu86pt1t5S3Wz0upOnhWxz537nFxkOPHkOd3+Tjgp1SC7afTT3EC66FFmGBIXC5P+dnIz/5K/NQTfirzm0j91/rNEZ54x8nlKtK5TKFvir5PJ/jtInqfMXO/kjNFas7b/XKy+xxKX1XkNxf8vmxQZ3cF6aD83jUdqlZJa5G46JqVtXP09oRdc59g6SjsEpkusf2Sdn40eWVSottYStt3+8IW+z32G6WY560=",
+   "boundaries" : "eNpNjlsShSAMQwsI5aF497/ae8CM40eMSUtSMyt2gMVZPMQnCCCJLxClo3R6kW2a76y0MzNz55vRvrMnKHpb8CauS7vyqroqzsW8gcB/0z1dt3W8wWx8bu5759lfu02Z4ZO9OuPufvSt/huvMvvBSXyIs7iIcf5EkQQW",
+   "doors" : 
+   [
+    
+    {
+     "name" : "",
+     "pos" : [ 0, 3, 6 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "door_travel",
+     "pos" : [ 15, 3, 3 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNplkFEOwDAIQlMVvP+NhzXLbEfSD1/Qimu1SEBvDRFhFqLJLmWBm+SiyWoBYpMtFhp1syROZEJpl6p31v5n7uhvp6+2rvUOhM6BMf0NVZnaxREUFqFMONOjEs+L7AvwGyY9aMADpA==",
+   "id" : "st_unbreakable_door",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 239, 30, -13 ],
+   "region-plane" : "eNpjZMQHGBgwRUAAUwQuxoAMcIsxkCOGxThGTDFMpzHgdi5MFItXiQIAdVYAww==",
+   "region-y-plane" : "eNp9kFEKwCAMQ6FtMu9/4kWrsyIs0I8+giZtLUUCmlZEhFmIPsxVFrhJvgxSDCIl23thFU1m9s/8Zu64fT01T9ZT5b8fGpaZb7lYisIi1BRne/TG9SLjAtyPSS/jzgZk",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 17, 8, 9 ],
+     "size" : [ 3, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 15, 8, 10 ],
+     "size" : [ 2, 1, 6 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 12, 8, 11 ],
+     "size" : [ 3, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 11, 8, 12 ],
+     "size" : [ 1, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 10, 8, 13 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 9, 8, 14 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 8, 14 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 8, 0 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 2, 8, 0 ],
+     "size" : [ 3, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 5, 8, 0 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 5, 8, 1 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 18, 8, 0 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 15, 8, 0 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 14, 8, 2 ],
+     "size" : [ 6, 1, 7 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 20, 8, 16 ],
+   "tags" : "",
+   "walkable-plane" : "eNqNzlsKACAIRNHRsf1vubLooRDdPw8iAq/IKMaWJfF8LHtenIgg32bz3km2vhppC5fpSYBmgohG6puI8lkFKu8Bog==",
+   "y" : 2
+  },
+  
+  {
+   "blocks" : "eNrdVluy2yAMBayv6w9vgXF/mUnSLsDf6TLYjjfRtXkFmXoBVEI8HCDl5k7bTK8yjsVBEoeDyESI/9ckWo0cIFlDPO4lfj57sOUMyhpKWh1Tx7EW8A9o2igg5YCWUI4Yhm1jVDKyEQKwMeZzNiDEWgvbBTyGY0vIJhH0GAZZi6NhQxQYo5QNQ/DBL66HAwzBOTRpeQmqYhEZ0SDQphjpkTEzHoGDRptlHoPdyzxiHNiepm2deQrkfT5CFoQgppzAGzTkGrCsH4oCJoSbi9/j1RSVUberqLCaQYEZ8PXuIGsr+haq/VzjPmyOOugXlzvqZ0VDP3hKP2wGKPQj9pAIUjNEJYAExACczHL5/UIpH8X2tGpjlX7CXCv6xlb7gaf1G4H0s7LU765LO/rRdSrv7yrEGi+IT077+c76+Ra916+hi2xgH9Kv9StT62dMyMp4PsJU0Bz0sysfxfGgJeAVKK6kb6G2fsbwc4TCa+UEIw7ThqoUrXaBtizwQayhH69bQKJq+crWRkiG1gqJA9PIsaa/Xt/W+hAuDVVamrZ0eYDVi5jP/C+jdcrXBmb7pdjeHfgyc2j0nsi5BehFXG4N72X8fvwFfrP2LyVm/JCjozMjKGhWk+Mfilaa44MjfIB337RWmavu8NOBn3ZYlIB5cbvy1RbEz+jR2wdrFz1XeHuo59xXHT0dsRt5pwiJtySHOL11+CmV9HPK66e0Z0L8gq5D4nJ6yI/iKqYP+KnMb1Jz53znzC+eb6io4rlPicv0Dn4u8fsZvf0cu0jFftq5Wya3M8HbdFaR33zg980NnLn7s3RuiayWuG4idRO/8TK/PWUs55LzENf1feMDF88Fl1/CFVjcl8zvkTWpTMkTDS/t4+z+pe3Jy+uqVuCpX+s5+wUxfwUz",
+   "boundaries" : "eNotkI0SwyAIg5lW0E3rft7/XRdizqMf5GxJamZh1dwMdaFPNvElTjJsoX+gKvrkIsNu6Rt9YTmrql/aUcRKNrzXubNw99Ev6At60/2GUzXfmF26a2/IS0gP7evy3untzOl/aB7K9WT2ZCCvs0x9alP3JxwMfGVpXpg7zg0W0rlj45nZNrMdNtHFTPWWv4/8f/Uffod/2rAFTA==",
+   "doors" : 
+   [
+    
+    {
+     "name" : "",
+     "pos" : [ 0, 3, 6 ],
+     "size" : [ 1, 1, 5 ],
+     "tags" : ""
+    },
+    
+    {
+     "name" : "door_travel",
+     "pos" : [ 15, 3, 4 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : ""
+    }
+   ],
+   "height-plane" : "eNpVkFsOACEIAw3S4v1PvDxWA/PHBCuwVkECDNbDjUjZKl1gi7OVZowngKYJaXbY6sTOMWKodCYTC4bZnueBQyniX3TnKidsCv8mrZEP6O1ikxDVm1T4ugrco/wuL8DBB7pdBOE=",
+   "id" : "st_unbreakable_portal",
+   "is-leaky" : false,
+   "locked" : false,
+   "pos" : [ 239, 32, 8 ],
+   "region-plane" : "eNpjZMQHGBgwRUAAUwQuyIACmJmZsYsxEBbDNI4R0wpGTDGcTkMRQ/MWFq8SBQB/qADQ",
+   "region-y-plane" : "eNpVkNEOQCEIQjcTrP//4Su2u5S3zhgJ51yRAHm6kpiJXk4kwLLUckZQBsCLCEZstncp9g5ioGJhUyENsjIvAwdy6F90lgg6r6E86hZ4xtcM/rs4irorabR3qHFfpBbgmOkD14QGcw==",
+   "regions" : 
+   [
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 9, 9, 14 ],
+     "size" : [ 11, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 14, 9, 10 ],
+     "size" : [ 3, 1, 4 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 10, 9, 13 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 11, 9, 12 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 12, 9, 11 ],
+     "size" : [ 2, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 17, 9, 9 ],
+     "size" : [ 3, 1, 5 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 19, 9, 0 ],
+     "size" : [ 1, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 18, 9, 0 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 14, 9, 0 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 4, 9, 0 ],
+     "size" : [ 4, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 4, 9, 1 ],
+     "size" : [ 3, 1, 1 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 2, 9, 0 ],
+     "size" : [ 2, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 9, 0 ],
+     "size" : [ 2, 1, 3 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    },
+    
+    {
+     "locked" : false,
+     "name" : "",
+     "pos" : [ 0, 9, 14 ],
+     "size" : [ 1, 1, 2 ],
+     "tags" : "boundary-force",
+     "type" : "trigger"
+    }
+   ],
+   "size" : [ 20, 9, 16 ],
+   "tags" : "",
+   "walkable-plane" : "eNqNzksOACAIQ8FK8f5XFuMPMVHfjkkXALfIKEpLD1mYxz1yE2fkw1T7B47mVy2xsJl4AuQkpCSR6hJRPisgDQGU",
+   "y" : 3
+  }
+ ]
+}

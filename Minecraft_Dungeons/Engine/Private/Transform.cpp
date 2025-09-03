@@ -10,6 +10,7 @@ CTransform::CTransform(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 CTransform::CTransform(const CTransform& rhs)
 	: CComponent(rhs)
+	, m_fRadius(rhs.m_fRadius)
 {
 
 }
@@ -50,6 +51,12 @@ void CTransform::Mult_Scale(_float3& vScale)
 	Set_State(STATE::LOOK, vLook * vScale.z);
 }
 
+void CTransform::Move(_fvector fvMovement)
+{
+	Set_State(STATE::POSITION, XMVectorSetW((Get_State(STATE::POSITION) + fvMovement), 1.f));
+}
+
+
 HRESULT CTransform::Initialize_Prototype()
 {
 
@@ -67,7 +74,7 @@ HRESULT CTransform::Initialize(void* pArg)
 
 	m_fSpeedPerSec = pDesc->fSpeedPerSec;
 	m_fRotationPerSec = pDesc->fRotationPerSec;
-
+	m_fRadius = pDesc->fRadius;
 
 	return S_OK;
 }

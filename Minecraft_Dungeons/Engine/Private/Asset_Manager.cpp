@@ -1,7 +1,11 @@
 ﻿#include "pch.h"
 #include "Asset_Manager.h"
 #include "Sound_Manager.h"
+#include "Model.h"
 #include "Mesh.h"
+#include "Material.h"
+#include "Bone.h"
+#include "Animation.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -157,53 +161,326 @@ HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePat
     return E_FAIL;
 }
 
-HRESULT CAsset_Manager::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey)
 {
-    vector<class CMesh*>* pMeshes = Find_Meshes(wstrMeshesKey);
-    if (nullptr != pMeshes) {
+    MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
+    if (pDesc != nullptr) {
         return E_FAIL;
     }
+    pDesc = new MODEL_DESC;
 
-    _uint			iFlag = {};
-    iFlag = aiProcess_PreTransformVertices | aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
+    _char		szTextureFilePath[MAX_PATH] = {};
+    char		szDrive[MAX_PATH] = {};
+    char		szDir[MAX_PATH] = {};
+    char		szFileName[MAX_PATH] = {};
+    _splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, nullptr, 0);
 
 
-    Assimp::Importer Importer = {};
-    const aiScene* pAIScene = { nullptr };
-    pAIScene = Importer.ReadFile(pMeshesFilePath, iFlag);
-    if (nullptr == pAIScene) {
-        return E_FAIL;
-    }
+    strcpy_s(szTextureFilePath, szDrive);
+    strcat_s(szTextureFilePath, szDir);
+    strcat_s(szTextureFilePath, szFileName);
+    strcat_s(szTextureFilePath, ".bin");
 
-    _uint iNumMeshes = pAIScene->mNumMeshes;
-    pMeshes = new vector<CMesh*>;
-    pMeshes->reserve(iNumMeshes);
+    _wstring wstrPath = CMyTools::ToWstring(string(szTextureFilePath));
+    HANDLE	hFile = CreateFile(wstrPath.c_str(),
+        GENERIC_READ, NULL,
+        NULL, OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL, NULL
+    );
 
-    for (size_t i = 0; i < iNumMeshes; i++)
+    if (hFile == INVALID_HANDLE_VALUE)
     {
-        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, pAIScene->mMeshes[i]);
-        if (nullptr == pMesh) {
-            return E_FAIL;
-        }
-
-        pMeshes->push_back(pMesh);
+        CloseHandle(hFile);
+        return E_FAIL;
     }
-    pMeshes->shrink_to_fit();
-    m_mapMeshes.emplace(wstrMeshesKey,  pMeshes);
+
+    DWORD	dwByte(0);
+    _uint iNumBone = {};
+    _uint iNumMesh = {};
+    _uint iNumMaterial = {};
+    _uint iNumAnimation = {};
+    if (!ReadFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &iNumAnimation, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
+    pDesc->pMeshes = new vector<CMesh*>; pDesc->pMeshes->reserve(iNumMesh);
+    pDesc->pMaterials = new vector<CMaterial*>; pDesc->pMaterials->reserve(iNumMaterial);
+    pDesc->pBones = new vector<CBone*>; pDesc->pBones->reserve(iNumMaterial);
+    pDesc->pAnimations = new vector<CAnimation*>; pDesc->pAnimations->reserve(iNumAnimation);
+    if (!ReadFile(hFile, &pDesc->eType, sizeof(MODEL), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    if (!ReadFile(hFile, &pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    for (_uint i = 0; i < iNumBone; ++i) {
+        CBone* pBone = CBone::Create(hFile, dwByte);
+        if (dwByte == 0 || pBone == nullptr) {
+            assert(false);
+        }
+        pDesc->pBones->push_back(pBone);
+    }
+    for (_uint i = 0; i < iNumMesh; ++i) {
+        CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
+        if (dwByte == 0 || pMesh == nullptr) {
+            assert(false);
+        }
+        pDesc->pMeshes->push_back(pMesh);
+    }
+    for (_uint i = 0; i < iNumMaterial; ++i) {
+        CMaterial* pMaterial = CMaterial::Create(m_pDevice, m_pContext, pModelFilePath, hFile, dwByte);
+        if (dwByte == 0 || pMaterial == nullptr) {
+            assert(false);
+        }
+        pDesc->pMaterials->push_back(pMaterial);
+    }
+    for (_uint i = 0; i < iNumAnimation; ++i) {
+        CAnimation* pAnimation = CAnimation::Create(hFile, dwByte);
+        if (dwByte == 0 || pAnimation == nullptr) {
+            assert(false);
+        }
+        pDesc->pAnimations->push_back(pAnimation);
+    }
+
+    CloseHandle(hFile);
+
+    m_mapModelDescription.emplace(wstrModelKey, pDesc);
     return S_OK;
 }
 
-vector<CMesh*>* CAsset_Manager::Find_Meshes(const _wstring& wstrMeshesKey)
+MODEL_DESC* CAsset_Manager::Find_Model_Desc(const _wstring& wstrModelKey)
 {
-    unordered_map<_wstring, vector<CMesh*>*>::iterator iter = m_mapMeshes.find(wstrMeshesKey);
-    if (m_mapMeshes.end() == iter) {
+    unordered_map<_wstring, MODEL_DESC*>::iterator iter = m_mapModelDescription.find(wstrModelKey);
+    if (m_mapModelDescription.end() == iter) {
         return nullptr;
     }
     return (*iter).second;
 }
 
+HRESULT CAsset_Manager::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
+{
+    MODEL_DESC* pSearchDesc = Find_Model_Desc(wstrModelKey);
+    if (pSearchDesc != nullptr) {
+        return E_FAIL;
+    }
+    m_mapModelDescription.emplace(wstrModelKey, pDesc);
+    return S_OK;
+}
+
+HRESULT CAsset_Manager::Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc)
+{
+    void* pResult = { nullptr };
+    if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
+        // 없음
+        switch (eRenderState) {
+        case RENDERSTATE::RASTERIZE:
+        {
+            ID3D11RasterizerState* pOut = { nullptr };
+            if (FAILED(m_pDevice->CreateRasterizerState(static_cast<D3D11_RASTERIZER_DESC*>(pDesc), &pOut))) {
+                return E_FAIL;
+            }
+            m_mapRasterizerStates.emplace(wstrRenderStateTag, pOut);
+        }
+        break;
+        case RENDERSTATE::BLEND:
+        {
+            ID3D11BlendState* pOut = { nullptr };
+            if (FAILED(m_pDevice->CreateBlendState(static_cast<D3D11_BLEND_DESC*>(pDesc), &pOut))) {
+                return E_FAIL;
+            }
+            m_mapBlendStates.emplace(wstrRenderStateTag, pOut);
+        }
+        break;
+        case RENDERSTATE::DEPTHSTENCIL:
+        {
+            ID3D11DepthStencilState* pOut = { nullptr };
+            m_pDevice->CreateDepthStencilState(static_cast<D3D11_DEPTH_STENCIL_DESC*>(pDesc), &pOut);
+            m_mapDepthStencilState.emplace(wstrRenderStateTag, pOut);
+        }
+        break;
+        default:
+            return E_FAIL;
+            break;
+        }
+    }
+    else {
+        if (nullptr == pResult) {
+            assert(false); // 찾았는데 없으면? 어?
+        }
+        return E_FAIL;
+    }
+    return S_OK;
+}
+
+HRESULT CAsset_Manager::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
+{
+    void* pResult = { nullptr };
+    if (FAILED(Find_RenderState(eRenderState, wstrRenderStateTag, &pResult))) {
+        return E_FAIL;
+    }
+    else {
+        if (nullptr == pResult) {
+            assert(false); // 찾았는데 없으면? 어?
+            return E_FAIL;
+        }
+        switch (eRenderState) {
+        case RENDERSTATE::RASTERIZE:
+            m_pContext->RSSetState(static_cast<ID3D11RasterizerState*>(pResult));
+            return S_OK;
+            break;
+        case RENDERSTATE::BLEND:
+        {
+            _float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f }; // 보통 안씀
+            m_pContext->OMSetBlendState(static_cast<ID3D11BlendState*>(pResult), blendfactor, 0xffffffff); // 마스킹도 보통은 안씀
+            return S_OK;
+        }
+        break;
+        case RENDERSTATE::DEPTHSTENCIL:
+            //m_pContext->OMSetDepthStencilState(static_cast<ID3D11DepthStencilState*>(pResult), 1);
+            return S_OK;
+            break;
+        default:
+            return E_FAIL;
+            break;
+        }
+    }
+}
+
+HRESULT CAsset_Manager::Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut)
+{
+    HRESULT hr = E_FAIL;
+    switch (eRenderState) {
+    case RENDERSTATE::RASTERIZE:
+    {
+        unordered_map<_wstring, ID3D11RasterizerState*>::iterator iter = m_mapRasterizerStates.find(wstrRenderStateTag);
+        if (iter != m_mapRasterizerStates.end()) {
+            *ppOut = (*iter).second;
+            hr = S_OK;
+        }
+    }
+    break;
+    case RENDERSTATE::BLEND:
+    {
+        unordered_map<_wstring, ID3D11BlendState*>::iterator iter = m_mapBlendStates.find(wstrRenderStateTag);
+        if (iter != m_mapBlendStates.end()) {
+            *ppOut = (*iter).second;
+            hr = S_OK;
+        }
+    }
+    break;
+    case RENDERSTATE::DEPTHSTENCIL:
+    {
+        unordered_map<_wstring, ID3D11DepthStencilState*>::iterator iter = m_mapDepthStencilState.find(wstrRenderStateTag);
+        if (iter != m_mapDepthStencilState.end()) {
+            *ppOut = (*iter).second;
+            hr = S_OK;
+        }
+    }
+    break;
+    default:
+        return hr;
+        break;
+    }
+    return hr;
+}
+
 HRESULT CAsset_Manager::Initialize()
 {
+    //Describe
+    {
+        {
+            D3D11_RASTERIZER_DESC rsDesc = {};
+            rsDesc.FillMode = D3D11_FILL_SOLID;
+            rsDesc.CullMode = D3D11_CULL_NONE;
+            rsDesc.FrontCounterClockwise = false;
+            rsDesc.DepthClipEnable = true;
+            Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"), &rsDesc);
+        }
+        {
+            D3D11_RASTERIZER_DESC rsDesc = {};
+            rsDesc.FillMode = D3D11_FILL_WIREFRAME;
+            rsDesc.CullMode = D3D11_CULL_NONE;
+            rsDesc.FrontCounterClockwise = false;
+            rsDesc.DepthBias = 0;
+            rsDesc.SlopeScaledDepthBias = 0.f;
+            rsDesc.DepthBiasClamp = 0.f;
+            rsDesc.DepthClipEnable = true;
+            rsDesc.ScissorEnable = false;
+            rsDesc.MultisampleEnable = false;
+            rsDesc.AntialiasedLineEnable = false;
+            Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"), &rsDesc);
+        }
+        {
+            D3D11_RASTERIZER_DESC rsDesc = {};
+            rsDesc.FillMode = D3D11_FILL_SOLID;
+            rsDesc.CullMode = D3D11_CULL_BACK;
+            rsDesc.FrontCounterClockwise = false;
+            rsDesc.DepthClipEnable = true;
+            rsDesc.ScissorEnable = true;
+            Add_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"), &rsDesc);
+        }
+        {
+            D3D11_BLEND_DESC bsDesc = {};
+            bsDesc.AlphaToCoverageEnable = FALSE;
+            bsDesc.IndependentBlendEnable = FALSE;
+
+            bsDesc.RenderTarget[0].BlendEnable = TRUE;
+
+            bsDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
+            bsDesc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
+            bsDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+
+            bsDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+            bsDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
+            bsDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+
+            bsDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+            Add_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC"), &bsDesc);
+        }
+        {
+            //typedef struct D3D11_DEPTH_STENCIL_DESC
+            //{
+            //	BOOL DepthEnable;
+            //	D3D11_DEPTH_WRITE_MASK DepthWriteMask;
+            //	D3D11_COMPARISON_FUNC DepthFunc;
+            //	BOOL StencilEnable;
+            //	UINT8 StencilReadMask;
+            //	UINT8 StencilWriteMask;
+            //	D3D11_DEPTH_STENCILOP_DESC FrontFace;
+            //	D3D11_DEPTH_STENCILOP_DESC BackFace;
+            //} 	D3D11_DEPTH_STENCIL_DESC;
+
+            //D3D11_DEPTH_STENCILOP_DESC allFaceDesc = {};
+            //allFaceDesc.StencilFailOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+            //allFaceDesc.StencilDepthFailOp= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+            //allFaceDesc.StencilPassOp		= D3D11_STENCIL_OP::D3D11_STENCIL_OP_KEEP;
+            //allFaceDesc.StencilFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_ALWAYS;
+
+            //D3D11_DEPTH_STENCIL_DESC dsDesc = {};
+            //dsDesc.DepthEnable = FALSE;
+            //dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK::D3D11_DEPTH_WRITE_MASK_ZERO;
+            //dsDesc.DepthFunc = D3D11_COMPARISON_FUNC::D3D11_COMPARISON_LESS;
+            //dsDesc.StencilEnable = TRUE;
+            //dsDesc.StencilReadMask = 0xff;
+            //dsDesc.StencilWriteMask = 0xff;
+            //dsDesc.FrontFace = allFaceDesc;
+            //dsDesc.BackFace = allFaceDesc;
+
+            //Add_RenderState(RENDERSTATE::DEPTHSTENCIL, TEXT("DS_UI"), &dsDesc);
+        }
+    }
 	return S_OK;
 }
 
@@ -255,21 +532,63 @@ void CAsset_Manager::Free()
         m_mapEffects.clear();
     }
     { // Release Models
-        unordered_map<_wstring, vector<CMesh*>*>::iterator iter = m_mapMeshes.begin();
-        for (; iter != m_mapMeshes.end();) {
-            vector<CMesh*>* pMeshes = (*iter).second;
-            vector<CMesh*>::iterator vecIter = pMeshes->begin();
-            for (; vecIter != pMeshes->end();) {
-                SAFE_RELEASE((*vecIter));
-                vecIter = pMeshes->erase(vecIter);
+        unordered_map<_wstring, MODEL_DESC*>::iterator outIter = m_mapModelDescription.begin();
+        for (; outIter != m_mapModelDescription.end();) {
+            { // Meshes
+                vector<CMesh*>* pMeshes = (*outIter).second->pMeshes;
+                vector<CMesh*>::iterator vecIter = pMeshes->begin();
+                for (; vecIter != pMeshes->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pMeshes->erase(vecIter);
+                }
+                pMeshes->clear();
+                Safe_Delete(pMeshes);
             }
-            pMeshes->clear();
-            Safe_Delete(pMeshes);
-            iter = m_mapMeshes.erase(iter);
+            { // Materials
+                vector<CMaterial*>* pMaterials = (*outIter).second->pMaterials;
+                vector<CMaterial*>::iterator vecIter = pMaterials->begin();
+                for (; vecIter != pMaterials->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pMaterials->erase(vecIter);
+                }
+                pMaterials->clear();
+                Safe_Delete(pMaterials);
+            }
+            { // Bone
+                vector<CBone*>* pBones = (*outIter).second->pBones;
+                vector<CBone*>::iterator vecIter= pBones->begin();
+                for (; vecIter != pBones->end();) {
+                    SAFE_RELEASE((*vecIter));
+                    vecIter = pBones->erase(vecIter);
+                }
+                pBones->clear();
+                Safe_Delete(pBones);
+            }
+            (*outIter).second->pMeshes = {};
+            (*outIter).second->pMaterials = {};
+            (*outIter).second->pBones = {};
+            Safe_Delete((*outIter).second);
+            outIter = m_mapModelDescription.erase(outIter);
         }
-        m_mapMeshes.clear();
+        m_mapModelDescription.clear();
     }
+    {// States
+        for (auto& iter : m_mapRasterizerStates) {
+            SAFE_RELEASE((iter).second);
+        }
+        m_mapRasterizerStates.clear();
 
+        for (auto& iter : m_mapBlendStates) {
+            SAFE_RELEASE((iter).second);
+        }
+        m_mapBlendStates.clear();
+
+        for (auto& iter : m_mapDepthStencilState) {
+            SAFE_RELEASE((iter).second);
+        }
+        m_mapDepthStencilState.clear();
+
+    }
 
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

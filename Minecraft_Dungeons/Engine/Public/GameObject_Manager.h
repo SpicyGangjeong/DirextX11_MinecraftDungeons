@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Base.h"
 
@@ -13,6 +13,7 @@ private:
 public:
 	HRESULT Add_GameObject_ToLayer(_uint iLayerLevelIndex, const _wstring& strLayerTag, class CGameObject* pInstance);
 
+	void Render_Describe();
 
 	void Priority_Update(_float fTimeDelta);
 	void Update(_float fTimeDelta);

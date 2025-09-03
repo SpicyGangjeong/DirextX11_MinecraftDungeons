@@ -38,5 +38,7 @@ typedef		XMMATRIX					_matrix;
 typedef		FXMMATRIX					_fmatrix;
 typedef		CXMMATRIX					_cmatrix;
 
+typedef		POINT						_point;
+
 
 NS_END

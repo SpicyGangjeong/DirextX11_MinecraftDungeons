@@ -136,8 +136,35 @@
     <Filter Include="02.Element\03.Component\05.Model">
       <UniqueIdentifier>{e32e9931-e2dd-42eb-b9d7-0b693c81c94c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\05.Model\06.Mesh">
+    <Filter Include="02.Element\03.Component\05.Model\Mesh">
       <UniqueIdentifier>{1a56ae82-6d7d-4764-a354-63e29ed70934}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Cube">
+      <UniqueIdentifier>{2bae563a-a828-4ed7-9a7e-00ddbd0e599d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Bone">
+      <UniqueIdentifier>{5d4fcf70-c79c-4571-a2f9-e2fe2e930c02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Material">
+      <UniqueIdentifier>{042432b7-fda1-4047-a2f5-6b421aa07a5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\ChunkTerrain">
+      <UniqueIdentifier>{d3b0d634-1e8c-4647-804f-e90207ca92cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation">
+      <UniqueIdentifier>{f49de538-a571-495a-a9dd-536cb0a6603b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation\Channel">
+      <UniqueIdentifier>{5bac54be-48b2-41ca-aa22-4816fa002e1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\ContainerObject">
+      <UniqueIdentifier>{43072f7b-d16d-4eef-b1df-c6ab6f029c69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\ContainerObject\PartObject">
+      <UniqueIdentifier>{aff28bc5-0fee-42a2-8b96-bd323e442f69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\LerpAnim">
+      <UniqueIdentifier>{d4a706d2-77b0-4a4b-963c-705b5b0ca36f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -619,13 +646,40 @@
       <Filter>99.Define\ASSIMP</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Mesh.h">
-      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+      <Filter>02.Element\03.Component\05.Model\Mesh</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Model.h">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\UIProgressBar.h">
       <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Material.h">
+      <Filter>02.Element\03.Component\05.Model\Material</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Cube.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Bone.h">
+      <Filter>02.Element\03.Component\05.Model\Bone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_ChunkTerrain.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Animation.h">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Channel.h">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ContainerObject.h">
+      <Filter>02.Element\02.GameObject\ContainerObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\PartObject.h">
+      <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\LerpAnim.h">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -738,13 +792,40 @@
       <Filter>02.Element\03.Component\04.UIComponents\Button</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Mesh.cpp">
-      <Filter>02.Element\03.Component\05.Model\06.Mesh</Filter>
+      <Filter>02.Element\03.Component\05.Model\Mesh</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Model.cpp">
       <Filter>02.Element\03.Component\05.Model</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\UIProgressBar.cpp">
       <Filter>02.Element\03.Component\04.UIComponents\ProgressBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Material.cpp">
+      <Filter>02.Element\03.Component\05.Model\Material</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Cube.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Bone.cpp">
+      <Filter>02.Element\03.Component\05.Model\Bone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_ChunkTerrain.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Animation.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Channel.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ContainerObject.cpp">
+      <Filter>02.Element\02.GameObject\ContainerObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\PartObject.cpp">
+      <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LerpAnim.cpp">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

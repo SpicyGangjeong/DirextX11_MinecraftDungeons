@@ -9,8 +9,9 @@ class ENGINE_DLL CTransform final:
 public:
 	typedef struct tagTransformDesc
 	{
-		_float		fSpeedPerSec;
-		_float		fRotationPerSec;
+		_float		fSpeedPerSec = 0.f;
+		_float		fRotationPerSec = 0.f;
+		_float		fRadius = 2.f;
 
 	}TRANSFORM_DESC;
 private:
@@ -27,6 +28,7 @@ public:
 	_float3 Get_Scale() const;
 	void	Set_Scale(_float3& vScale);
 	void	Mult_Scale(_float3& vScale);
+	void	Move(_fvector vMovement);
 
 	void Set_State(STATE eState, _fvector vState) {
 		XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState);
@@ -34,6 +36,9 @@ public:
 
 	const _float4x4* Get_WorldMatrixPtr() const {
 		return &m_WorldMatrix;
+	}
+	_matrix Get_WorldMatrixInv() const {
+		return XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix));
 	}
 	void Set_WorldMatrix(_float4x4* pMatrix) {
 		memcpy_s(&m_WorldMatrix, sizeof(_float4x4), pMatrix, sizeof(_float4x4));
@@ -45,6 +50,9 @@ public:
 		return nullptr;
 	}
 
+	_float Get_Radius() {
+		return m_fRadius;
+	}
 public:
 	void Go_Straight(_float fTimeDelta);
 	void Go_Backward(_float fTimeDelta);
@@ -63,6 +71,7 @@ private:
 	_float				m_fSpeedPerSec = {};
 	_float				m_fRotationPerSec = {};
 	_float4x4			m_WorldMatrix = {};
+	_float				m_fRadius = {};
 
 
 private:

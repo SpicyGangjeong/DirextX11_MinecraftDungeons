@@ -1,0 +1,115 @@
+﻿#pragma once
+
+#include "Base.h"
+
+#include "Editor_Define.h"
+
+NS_BEGIN(Editor)
+
+class CInformation final :public CBase
+{
+	DECLARE_SINGLETON(CInformation)
+private:
+	CInformation();
+	virtual ~CInformation() = default;
+public:
+
+	const char* const	m_szModelPaths[7] = {
+			"../Bin/Resources/Models/Player/player.fbx",
+			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
+			"../Bin/Resources/Models/Fiona/Fiona.fbx",
+			"../Bin/Resources/Models/Box/Box.fbx",
+			"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
+			"../Bin/Resources/Models/Reaper/Reaper.fbx",
+			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx"
+	};
+	const char* const	m_szModelKeys[7] = {
+			"Desc_Player",
+			"Desc_AssassinArmor",
+			"Desc_Fiona",
+			"Desc_Box",
+			"Desc_VIAPET",
+			"Desc_Reaper",
+			"Desc_Coral_Blue"
+	};
+	const MODEL	m_eModelTypes[7] = {
+			MODEL::ANIM,
+			MODEL::NONANIM,
+			MODEL::ANIM,
+			MODEL::NONANIM,
+			MODEL::ANIM,
+			MODEL::ANIM,
+			MODEL::NONANIM
+	};
+
+	const char* const m_szLevelPaths[1] = {
+		"../Bin/Resources/Decode/lovika/levels/"
+	};
+	const char* const	m_szLevelMember[12] = {
+		"id",
+		"resource-packs",
+		"object-groups",
+		"objectives",
+		"stretches",
+		"mob-groups",
+		"props",
+		"tiles",
+		"prop-groups",
+		"tile-groups",
+		"challenges",
+		"dungeons",
+	};
+	const char* const	m_szObjectGroupMember[15] = {
+		"id",
+		"blocks",
+		"boundaries",
+		"walkable-plane",
+		"height-plane",
+		"region-plane",
+		"region-y-plane",
+		"pos",
+		"size",
+		"y",
+		"doors",
+		"is-leaky",
+		"locked",
+		"regions",
+		"tags"
+	};
+
+
+
+	const char* const m_szObjectGroupPaths[1] = {
+		"../Bin/Resources/Decode/lovika/objectgroups/"
+	};
+	const char* const m_szResourcePackPaths[1] = {
+		"../Bin/Resources/Decode/resourcepacks/"
+	};
+
+	set<_string> m_PathObjectGroupMember;
+	set<_string> m_TilesMember;
+	map<_string , ObjectGroupMember> m_ObjectGroupMember;
+
+
+public:
+	void DecodeJson_Level(_string strPath);
+	void LimitJson_Tiles();
+	void DecodeJson_ObjectGroups(_string strPath);
+	void Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut);
+
+private:
+	JsonLoadResult LoadJsonFile(_string strPath);
+	void ParseBlocks(_string& value);
+	vector<_ubyte> DecompressZLibString(const string& b64);
+	vector<_ubyte> Base64Decode_WinCrypt(const string& b64);
+	vector<_ubyte> ZlibInflate(const vector<_ubyte>& in);
+
+private:
+	vector<_string> m_pObjectGroup = { };
+	vector<_string> m_pSelectedObjectGroup = { };
+
+
+};
+
+
+NS_END

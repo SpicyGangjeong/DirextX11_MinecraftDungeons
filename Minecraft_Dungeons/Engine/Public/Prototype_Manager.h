@@ -5,10 +5,15 @@
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
 #include "VIBuffer_Terrain.h"
+#include "VIBuffer_Cube.h"
 #include "UIButton.h"
 #include "UIProgressBar.h"
 #include "Model.h"
 #include "Mesh.h"
+#include "Bone.h"
+#include "Animation.h"
+#include "Channel.h"
+#include "VIBuffer_ChunkTerrain.h"
 
 NS_BEGIN(Engine)
 

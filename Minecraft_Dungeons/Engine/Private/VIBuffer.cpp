@@ -11,6 +11,7 @@ CVIBuffer::CVIBuffer(const CVIBuffer& rhs)
 	, m_pVB(rhs.m_pVB)
 	, m_pIB(rhs.m_pIB)
 	, m_pVertexPositions(rhs.m_pVertexPositions)
+	, m_pIndices(rhs.m_pIndices)
 	, m_iNumVertexBuffers(rhs.m_iNumVertexBuffers)
 	, m_iNumVertices(rhs.m_iNumVertices)
 	, m_iVertexStride(rhs.m_iVertexStride)
@@ -57,6 +58,7 @@ void CVIBuffer::Free()
 
 	if (false == m_bCloned) {
 		Safe_Delete_Array(m_pVertexPositions);
+		Safe_Delete_Array(m_pIndices);
 	}
 
 	SAFE_RELEASE(m_pVB);

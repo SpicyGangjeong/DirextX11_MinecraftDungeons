@@ -154,6 +154,9 @@
     <Filter Include="04.Mechanic\Skill\08.Skill_Distortion">
       <UniqueIdentifier>{cdd1cb21-400f-4e4e-9834-8ebb7d87f575}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\DummyCube">
+      <UniqueIdentifier>{850fe9ab-a005-47da-a617-9e01b567e2df}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -290,6 +293,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\Skill_Distortion.h">
       <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyCube.h">
+      <Filter>02.GameObjects\DummyCube</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -428,6 +434,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Skill_Distortion.cpp">
       <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyCube.cpp">
+      <Filter>02.GameObjects\DummyCube</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

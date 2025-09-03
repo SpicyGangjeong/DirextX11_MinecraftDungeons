@@ -84,6 +84,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 
 	m_pObject_Manager->Update(fTimeDelta);
 
+	m_pRenderer->Refresh_Renderer();
 	m_pObject_Manager->Late_Update(fTimeDelta);
 
 	m_pObject_Manager->Clear_DeadObj();
@@ -109,6 +110,16 @@ void CGameInstance::Clear_Resources(_uint iLevelIndex)
 {
 	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
 	m_pObject_Manager->Clear(iLevelIndex);
+}
+
+_float CGameInstance::Random_Normal()
+{
+	return static_cast<_float>(rand()) / RAND_MAX;
+}
+
+_float CGameInstance::Random(_float fMin, _float fMax)
+{
+	return fMin + Random_Normal() * (fMax - fMin);
 }
 
 void CGameInstance::Render_Begin(const _float4* pClearColor)
@@ -241,6 +252,10 @@ CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLaye
 {
 	return m_pObject_Manager->Get_Layer(iLayerLevelIndex, strLayerTag);
 }
+void CGameInstance::Render_Describe()
+{
+	m_pObject_Manager->Render_Describe();
+}
 
 void CGameInstance::Clear_Objects_With_Layers(_uint iLevelIndex)
 {
@@ -253,7 +268,7 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 }
 HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {
-	return m_pRenderer->Set_RenderState(eRenderState, wstrRenderStateTag);
+	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
 }
 
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
@@ -280,13 +295,17 @@ HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
-HRESULT CGameInstance::Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey)
+HRESULT CGameInstance::Load_Model_Desc(const _char* pMeshesFilePath, const _wstring& wstrModelKey)
 {
-	return m_pAsset_Manager->Load_Meshes(pMeshesFilePath, wstrMeshesKey);
+	return m_pAsset_Manager->Load_Model_Desc(pMeshesFilePath, wstrModelKey);
 }
-vector<class CMesh*>* CGameInstance::Find_Meshes(const _wstring& wstrMeshesKey)
+MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
-	return m_pAsset_Manager->Find_Meshes(wstrMeshesKey);
+	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
+}
+HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
+{
+	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
@@ -329,6 +348,22 @@ _float3 CGameInstance::Get_MouseMove()
 	return m_pMouse_Manager->Get_MouseMove();
 }
 
+void    CGameInstance::Picking()
+{
+	return m_pMouse_Manager->Picking();
+}
+HRESULT CGameInstance::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
+{
+	return m_pMouse_Manager->Ray_WorldToLocal(InvWorldMatrix);
+}
+_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InLocalSapce(vPointA, vPointB, vPointC, pOut);
+}
+_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InWorldSapce(vPointA, vPointB, vPointC, pOut);
+}
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
 	return m_pMouse_Manager->Get_MouseViewPortPos();

@@ -10,7 +10,7 @@ class CDebugCamera final : public CCamera
 public:
 	typedef struct tagCamera_Debug : public CCamera::CAMERA_DESC
 	{
-		_float		fMouseSensor;
+		_float		fMouseSensor{};
 	}CAMERA_DEBUG_DESC;
 private:
 	CDebugCamera(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="00.MainApp">
+      <UniqueIdentifier>{c3b09d2d-b6f3-4252-bb17-c20e1445cf82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define">
+      <UniqueIdentifier>{dae8b92c-c9ae-409a-9e12-27d5f5f49db2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\Default">
+      <UniqueIdentifier>{913bef30-f3b0-45ee-bb0e-e3068f86355d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level">
+      <UniqueIdentifier>{c48e506e-e775-4577-acda-d62b148bb99b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\01.Logo">
+      <UniqueIdentifier>{928283cf-4e04-4138-babd-c55781d59fe9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\02.MapViewer">
+      <UniqueIdentifier>{de72dcf1-db9e-42da-99c6-6323687c7ff8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\03.ObjectViewer">
+      <UniqueIdentifier>{e4c7edfd-593f-48d5-a7a3-74d14280315a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading">
+      <UniqueIdentifier>{fbe0c266-80a9-4012-8925-896ca3c29231}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="WIP">
+      <UniqueIdentifier>{94acc014-0172-47f3-b44d-2d5964d0650f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading\Loader">
+      <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\SHADER">
+      <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\04.LevelViewer">
+      <UniqueIdentifier>{a3edc2cd-144d-495e-a190-61a5964d26f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects">
+      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DebugCamera">
+      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Terrain">
+      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DummyObject">
+      <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Information">
+      <UniqueIdentifier>{db8e2464-4d23-4888-9550-1b5802053555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\ZLib">
+      <UniqueIdentifier>{ac72b926-57f5-4a8a-bdd1-8658ba2bff27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\json">
+      <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk">
+      <UniqueIdentifier>{1d3be78b-3990-4eef-ae55-7e7ab709816e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Terrain">
+      <UniqueIdentifier>{e1cb81d7-4f4c-4aff-a462-0718c4e92892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Block">
+      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Marker">
+      <UniqueIdentifier>{be8b1783-5e69-4b7b-bbde-23d62485a239}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\SizableMarker">
+      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player">
+      <UniqueIdentifier>{ba908dcc-cb91-489b-9fc8-2b820b7f8434}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body">
+      <UniqueIdentifier>{301ce133-f94f-470f-b4fc-033079936821}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Weapon">
+      <UniqueIdentifier>{94dd2d3f-287d-45d7-b99d-312fd9aab882}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Editor.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="framework.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>99.Define\Default</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\MainApp.h">
+      <Filter>00.MainApp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Editor_Macro.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Editor_Define.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Logo.h">
+      <Filter>01.Level\01.Logo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Loading.h">
+      <Filter>01.Level\00.Loading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_MapViewer.h">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DebugCamera.h">
+      <Filter>02.GameObjects\DebugCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Block.h">
+      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Loader.h">
+      <Filter>01.Level\00.Loading\Loader</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_ObjectViewer.h">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyObject.h">
+      <Filter>02.GameObjects\DummyObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_LevelViewer.h">
+      <Filter>01.Level\04.LevelViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="BlockBitMap.py">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Information.h">
+      <Filter>03.Information</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ZLib\zlib.h">
+      <Filter>99.Define\ZLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ZLib\zconf.h">
+      <Filter>99.Define\ZLib</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\nLohmann\json.hpp">
+      <Filter>99.Define\json</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Editor_Struct.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Terrain.h">
+      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk.h">
+      <Filter>02.GameObjects\Chunk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\SizableMarker.h">
+      <Filter>02.GameObjects\SizableMarker</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Marker.h">
+      <Filter>02.GameObjects\Marker</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Player.h">
+      <Filter>02.GameObjects\Player\Body</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Player.h">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Editor.ico">
+      <Filter>99.Define\Default</Filter>
+    </Image>
+    <Image Include="small.ico">
+      <Filter>99.Define\Default</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Editor.cpp">
+      <Filter>99.Define\Default</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MainApp.cpp">
+      <Filter>00.MainApp</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>99.Define\Default</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Loader.cpp">
+      <Filter>01.Level\00.Loading\Loader</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Loading.cpp">
+      <Filter>01.Level\00.Loading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Logo.cpp">
+      <Filter>01.Level\01.Logo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_MapViewer.cpp">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DebugCamera.cpp">
+      <Filter>02.GameObjects\DebugCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Block.cpp">
+      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_ObjectViewer.cpp">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyObject.cpp">
+      <Filter>02.GameObjects\DummyObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_LevelViewer.cpp">
+      <Filter>01.Level\04.LevelViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Information.cpp">
+      <Filter>03.Information</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
+      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk.cpp">
+      <Filter>02.GameObjects\Chunk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SizableMarker.cpp">
+      <Filter>02.GameObjects\SizableMarker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Marker.cpp">
+      <Filter>02.GameObjects\Marker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Player.cpp">
+      <Filter>02.GameObjects\Player\Body</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Player.cpp">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Editor.rc">
+      <Filter>99.Define\Default</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ObjectParse.csv">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BlockMap.json">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </None>
+  </ItemGroup>
+</Project>

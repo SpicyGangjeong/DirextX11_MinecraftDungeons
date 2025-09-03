@@ -20,7 +20,6 @@ HRESULT CDummyPlayer::Initialize_Prototype()
 
 HRESULT CDummyPlayer::Initialize(void* pArg)
 {
-
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -66,6 +65,27 @@ HRESULT CDummyPlayer::Render()
 		return E_FAIL;
 	}
 
+	//_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	//for (size_t i = 0; i < iNumMeshes; i++)
+	//{
+	//	if (FAILED(m_pModelCom->Bind_Material((_uint)i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+	//		return E_FAIL;
+	//	}
+	//	//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))){
+	//	//	return E_FAIL;
+	//	//}
+
+	//	if (FAILED(m_pShaderCom->Begin(0))) {
+	//		return E_FAIL;
+	//	}
+
+
+	//	if (FAILED(m_pModelCom->Render((_uint)i))) {
+	//		return E_FAIL;
+	//	}
+	//}
+
 	return S_OK;
 }
 
@@ -75,11 +95,34 @@ HRESULT CDummyPlayer::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
+	///* Com_Model */
+	//if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+	//	&m_pModelCom,
+	//	m_pGameInstance->Find_Model_Desc(TEXT("Desc_AssassinArmor"))))) {
+	//	return E_FAIL;
+	//}
+
+	///* Com_Shader */
+	//if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	//	&m_pShaderCom,
+	//	m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+	//	return E_FAIL;
+	//}
+
 	return S_OK;
 }
 
 HRESULT CDummyPlayer::Bind_ShaderResources()
 {
+	//if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
+	//	return E_FAIL;
+	//}
+	//if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+	//	return E_FAIL;
+	//}
 	return S_OK;
 }
 
@@ -89,8 +132,8 @@ CDummyPlayer* CDummyPlayer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
-		Safe_Release(pInstance);
+		MSG_BOX("Failed to Created : CDummyPlayer");
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -103,7 +146,7 @@ CGameObject* CDummyPlayer::Clone(void* pArg, CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CDummyPlayer");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -112,6 +155,9 @@ CGameObject* CDummyPlayer::Clone(void* pArg, CGameObject* pOwner)
 void CDummyPlayer::Free()
 {
 	__super::Free();
+
+	SAFE_RELEASE(m_pModelCom);
+	SAFE_RELEASE(m_pShaderCom);
 }
 
 void CDummyPlayer::Describe_Entity()
