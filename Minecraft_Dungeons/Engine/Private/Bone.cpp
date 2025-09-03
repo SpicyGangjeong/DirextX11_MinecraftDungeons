@@ -65,7 +65,7 @@ HRESULT CBone::Initialize(const aiNode* pAINode, _int iParentIndex)
 
 	memcpy(&m_TransformationMatrix, &pAINode->mTransformation, sizeof(_float4x4));
 	XMStoreFloat4x4(&m_TransformationMatrix, XMMatrixTranspose(XMLoadFloat4x4(&m_TransformationMatrix)));
-
+	m_matInitial = m_TransformationMatrix;
 	XMStoreFloat4x4(&m_CombinedTransformationMatrix, XMMatrixIdentity());
 
 	return S_OK;

@@ -34,6 +34,7 @@ private:
 	_float4x4 m_TransformationMatrix = {};				// 본의 현재 로컬 매트릭스
 	_float4x4 m_CombinedTransformationMatrix = {};		// 본의 루트노드로부터 상대적인 복합매트릭스 ( 부모노드는 PreTranformMatrix와 월드좌표로부터 상대적임 )
 	_int m_iParentBoneIndex = { -1 };					// 부모본의 인덱스 ( 모델에 있는 본벡터의 인덱스 ) ( 부모는 인덱스 -1 고정 )
+	_float4x4 m_matInitial = {};
 
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
