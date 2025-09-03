@@ -150,6 +150,7 @@
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
+    <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\DummyObject.h" />
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
@@ -181,6 +182,7 @@
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
+    <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />

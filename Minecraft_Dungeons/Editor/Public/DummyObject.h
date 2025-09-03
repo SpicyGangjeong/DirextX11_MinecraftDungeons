@@ -31,6 +31,9 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Bind_ShaderResources();
+	HRESULT Ready_Shadow();
+
+	class CDummyCube* m_pShadowPos = { nullptr };
 
 public:
 	static CDummyObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

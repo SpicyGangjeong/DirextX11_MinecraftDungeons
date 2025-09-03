@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "DummyObject.h"
 #include "GameInstance.h"
+#include "DummyCube.h"
 
 CDummyObject::CDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
@@ -27,6 +28,9 @@ HRESULT CDummyObject::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	if (FAILED(Ready_Shadow())) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -38,6 +42,8 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 void CDummyObject::Update(_float fTimeDelta)
 {
 	m_pModelCom->Play_Animation(fTimeDelta);
+	
+	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
@@ -50,7 +56,7 @@ HRESULT CDummyObject::Render()
 {
 	ID3D11RasterizerState* pRsOld = {};
 	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
 
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
@@ -108,6 +114,14 @@ HRESULT CDummyObject::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CDummyObject::Ready_Shadow()
+{
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), LAYER_BACKGROUND, nullptr, this, reinterpret_cast<CGameObject**>(&m_pShadowPos)))) {
 		return E_FAIL;
 	}
 	return S_OK;
