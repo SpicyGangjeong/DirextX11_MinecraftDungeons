@@ -66,16 +66,16 @@ HRESULT			CInventoryPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -114,7 +114,7 @@ HRESULT			CInventoryPannel::Organize_UI()
 		UIDesc.fY = -(m_vTexSize.y * 0.5f) + UIDesc.fSizeY * 0.5f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryHeader>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryHeader>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -126,7 +126,7 @@ HRESULT			CInventoryPannel::Organize_UI()
 		UIDesc.fY = 16.25f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlotContainer>(ENUM_CLASS(LEVEL::STATIC), 
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlotContainer>(g_iStaticLevel, 
 			NEXT_LEVEL, LAYER_UI, &UIDesc, this,
 			reinterpret_cast<CGameObject**>(&m_pSlotContainer)))) 
 		{
@@ -141,7 +141,7 @@ HRESULT			CInventoryPannel::Organize_UI()
 		UIDesc.fY = 16.25f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalSlider>(ENUM_CLASS(LEVEL::STATIC), 
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalSlider>(g_iStaticLevel, 
 			NEXT_LEVEL, LAYER_UI, &UIDesc, this,
 			reinterpret_cast<CGameObject**>(&m_pSliderBar)))) 
 		{

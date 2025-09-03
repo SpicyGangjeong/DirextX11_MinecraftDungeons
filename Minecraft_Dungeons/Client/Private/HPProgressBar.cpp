@@ -94,16 +94,16 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("filled_heart"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -115,7 +115,7 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	UIDesc.fValue = m_vTexSize.y;
 	m_fRealSize = m_vTexSize.y;
 	m_fValue = m_vTexSize.y;
-	if (FAILED(Add_Component<CUIProgressBar>(ENUM_CLASS(LEVEL::STATIC), &m_pUIProgressBar, &UIDesc))) {
+	if (FAILED(Add_Component<CUIProgressBar>(g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;

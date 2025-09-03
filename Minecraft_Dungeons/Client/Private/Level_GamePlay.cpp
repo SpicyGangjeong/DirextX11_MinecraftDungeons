@@ -5,7 +5,6 @@
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
 #include "DummyPlayer.h"
-#include "DummyCube.h"
 #include "Fiona.h"
 
 
@@ -22,23 +21,27 @@ HRESULT CLevel_GamePlay::Initialize()
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
+	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player")))) {
+	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
+	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Monster(TEXT("Layer_Monster")))) {
+	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Effect(TEXT("Layer_Effect")))) {
+	if (FAILED(Ready_Layer_Monster(LAYER_MONSTER))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Layer_Effect(LAYER_EFFECT))) {
 		return E_FAIL;
 	}
 
@@ -63,11 +66,8 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
+HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
-	}
 	CUIObject::UIOBJECT_DESC UIDesc = {};
 	UIDesc.fSizeX = (_float)g_iWinSizeX;
 	UIDesc.fSizeY = (_float)g_iWinSizeY;
@@ -75,10 +75,18 @@ HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGamePlayCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGamePlayCanvas>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI, &UIDesc))) {
 		return E_FAIL;
 	}
 
+	return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
+{
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -94,7 +102,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
@@ -103,25 +111,19 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
-	}
+
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFiona>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
-	}
+
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(ENUM_CLASS(LEVEL::GAMEPLAY), ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-	//	return E_FAIL;
-	//}
+
 	return S_OK;
 }
 

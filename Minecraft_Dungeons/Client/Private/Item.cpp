@@ -25,7 +25,7 @@ HRESULT CItem::Initialize(void* pArg)
 	if (nullptr == pArg) {
 		return E_FAIL;
 	}
-	m_pTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(ENUM_CLASS(LEVEL::STATIC), m_pGameInstance->Find_Textures(TEXT("Item")));
+	m_pTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(g_iStaticLevel, m_pGameInstance->Find_Textures(TEXT("Item")));
 	if (nullptr == m_pTextureCom) {
 		return E_FAIL;
 	}

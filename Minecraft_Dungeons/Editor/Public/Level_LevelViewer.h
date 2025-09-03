@@ -36,7 +36,7 @@ private:
 	vector<_string> m_strTemplateChunks = {};
 	_string m_strSelectedChunk = "";
 	const _char* m_szLevelName = "spidercave.json";
-	_char m_szLevelSavePath[_MAX_PATH] = "Level_03.bin";
+	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
 
 	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
 	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};

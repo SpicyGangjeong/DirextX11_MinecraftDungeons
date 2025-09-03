@@ -48,7 +48,7 @@ HRESULT CLevel_Logo::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fSpeedPerSec = 5.f;
 	CameraDesc.fRotationPerSec = D3DXToRadian(90.0f);
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Camera"),
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(g_iStaticLevel, TEXT("Prototype_GameObject_Camera"),
 		ENUM_CLASS(LEVEL::LOGO), strLayerTag, &CameraDesc)))
 		return E_FAIL;*/
 

@@ -153,7 +153,11 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\Body_Player.h" />
     <ClInclude Include="..\Public\CharacterPannel.h" />
+    <ClInclude Include="..\Public\Chunk.h" />
+    <ClInclude Include="..\Public\Chunk_Block.h" />
+    <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
@@ -182,6 +186,7 @@
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Pannel.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
+    <ClInclude Include="..\Public\Player.h" />
     <ClInclude Include="..\Public\PlayerInfo.h" />
     <ClInclude Include="..\Public\ReaperSkillPannel.h" />
     <ClInclude Include="..\Public\Skill.h" />
@@ -201,7 +206,11 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\Body_Player.cpp" />
     <ClCompile Include="..\Private\CharacterPannel.cpp" />
+    <ClCompile Include="..\Private\Chunk.cpp" />
+    <ClCompile Include="..\Private\Chunk_Block.cpp" />
+    <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />
@@ -232,6 +241,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp" />
+    <ClCompile Include="..\Private\Player.cpp" />
     <ClCompile Include="..\Private\PlayerInfo.cpp" />
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp" />
     <ClCompile Include="..\Private\Skill.cpp" />

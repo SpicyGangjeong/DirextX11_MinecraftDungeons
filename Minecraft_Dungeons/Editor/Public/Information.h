@@ -42,9 +42,17 @@ public:
 			MODEL::NONANIM
 	};
 
+	const char* const m_szObjectGroupPaths[1] = {
+		"../Bin/Resources/Decode/lovika/objectgroups/"
+	};
+	const char* const m_szResourcePackPaths[1] = {
+		"../Bin/Resources/Decode/resourcepacks/"
+	};
 	const char* const m_szLevelPaths[1] = {
 		"../Bin/Resources/Decode/lovika/levels/"
 	};
+
+
 	const char* const	m_szLevelMember[12] = {
 		"id",
 		"resource-packs",
@@ -75,15 +83,6 @@ public:
 		"locked",
 		"regions",
 		"tags"
-	};
-
-
-
-	const char* const m_szObjectGroupPaths[1] = {
-		"../Bin/Resources/Decode/lovika/objectgroups/"
-	};
-	const char* const m_szResourcePackPaths[1] = {
-		"../Bin/Resources/Decode/resourcepacks/"
 	};
 
 	set<_string> m_PathObjectGroupMember;

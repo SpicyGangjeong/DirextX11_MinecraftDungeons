@@ -88,16 +88,16 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("hotbarBackground"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -117,7 +117,7 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
 		};
-	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
+	if (FAILED(Add_Component<CUIButton>(g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -154,7 +154,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -166,7 +166,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -181,7 +181,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED((m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(
-			ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, 
+			g_iStaticLevel, NEXT_LEVEL, LAYER_UI, 
 			&UIDesc, this, reinterpret_cast<CGameObject**>(&m_PairSkillPannels_PTR.first))))) 
 		{
 			return E_FAIL;
@@ -198,7 +198,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(
-			ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, 
+			g_iStaticLevel, NEXT_LEVEL, LAYER_UI, 
 			&UIDesc, this, reinterpret_cast<CGameObject**>(&m_PairSkillPannels_PTR.second)))) 
 		{
 			return E_FAIL;
@@ -214,7 +214,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fScaleY = m_PairSkillPannels_fScale.second.y = 0.67f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}

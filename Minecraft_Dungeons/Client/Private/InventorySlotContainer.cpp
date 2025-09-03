@@ -77,16 +77,16 @@ HRESULT			CInventorySlotContainer::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -139,7 +139,7 @@ HRESULT			CInventorySlotContainer::Organize_UI()
 				}
 				UIDesc.fX = (-(m_vTexSize.x * 0.5f) + UIDesc.fSizeX * 0.5f) + ((iPadding + UIDesc.fSizeX) * UIDesc.iCol);
 				UIDesc.fY = (-(m_vTexSize.y * 0.5f) + UIDesc.fSizeY * 0.5f) + ((iPadding + UIDesc.fSizeY) * UIDesc.iRow);
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlot>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this
 					, reinterpret_cast<CGameObject**>(&m_pSlots[UIDesc.iIndex])
 				))) {
 					return E_FAIL;

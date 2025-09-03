@@ -10,12 +10,12 @@ namespace Client {
 
 
 
-
 #pragma region FX_NAME
 #define FX_ANIMMESH			TEXT("FX_ANIMMESH")
 #define FX_MESH				TEXT("FX_MESH")
 #define FX_POSTEX			TEXT("FX_POSTEX")
 #define FX_NORTEX			TEXT("FX_NORTEX")
+#define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 
 #pragma endregion
 

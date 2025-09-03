@@ -1,0 +1,47 @@
+#pragma once
+
+#include "Client_Define.h"
+#include "GameObject.h"
+
+NS_BEGIN(Engine)
+class CVIBuffer_ChunkTerrain;
+class CTexture;
+class CShader;
+NS_END
+
+NS_BEGIN(Client)
+
+class CChunk_Terrain final : public CGameObject
+{
+private:
+	CChunk_Terrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CChunk_Terrain(const CChunk_Terrain& rhs);
+	virtual ~CChunk_Terrain() = default;
+
+public:
+	virtual void Priority_Update(_float fTimeDelta) override;
+	virtual void Update(_float fTimeDelta) override;
+	virtual void Late_Update(_float fTimeDelta) override;
+	virtual HRESULT Render() override;
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT Picking(_float3& vOut);
+
+	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
+private:
+	CTexture* m_pTextureCom = { nullptr };
+	CShader* m_pShaderCom = { nullptr };
+
+private:
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+	virtual HRESULT Ready_Components(void* pArg) override;
+	virtual HRESULT Bind_ShaderResources() override;
+
+public:
+	static CChunk_Terrain* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
+	virtual void Free() override;
+	void Describe_Entity() override;
+};
+
+NS_END
