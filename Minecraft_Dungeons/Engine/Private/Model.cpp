@@ -76,30 +76,33 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop)
 	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
 	m_bLerping = true;
 
-	m_Animations[m_iCurrentAnimIndex]->Depart_Animation();
+	m_Animations[m_iCurrentAnimIndex]->Depart_Animation(); // 애니메이션 종료 이벤트 ( 럴프애님은 자체적으로 불림 )
 	vector<_int>* BeforeAnimIndex = {}; 
-	BeforeAnimIndex = m_Animations[m_iCurrentAnimIndex]->Capture_Bones();
+	BeforeAnimIndex = m_Animations[m_iCurrentAnimIndex]->Capture_Bones(); // 영향을 받는 본 인덱스 추출 1
 	vector<_int>* AfterAnimIndex = {}; 
-	AfterAnimIndex =  m_Animations[iAnimationIndex]->Capture_Bones();
+	AfterAnimIndex =  m_Animations[iAnimationIndex]->Capture_Bones(); // 영향을 받는 본 인덱스 추출 2
 
-	unordered_set<_int> UnionAnimIndex = {};		// 영향을 받는 본 인덱스가 담겨있는 복합체
+	unordered_set<_int> UnionAnimIndex = {};
 	vector<CLerpAnim::LERPDESC> LerpStartFrames;
 	vector<CLerpAnim::LERPDESC> LerpEndFrames;
 	for (_int i : *BeforeAnimIndex) {
 		UnionAnimIndex.insert(i);
-
 	}
 	for (_int i : *AfterAnimIndex) {
 		UnionAnimIndex.insert(i);
 	}
 	LerpStartFrames.reserve(UnionAnimIndex.size());
 	LerpEndFrames.reserve(AfterAnimIndex->size());
+
+	// 스타팅 키프레임 채우기 pair < 본인덱스, 키프레임 >
 	for (auto iter = UnionAnimIndex.begin(); iter != UnionAnimIndex.end(); ++iter) {
 		CLerpAnim::LERPDESC desc = {};
 		desc.iSlot = *iter;
 		m_Bones[desc.iSlot]->Get_KeyFrame(desc.tagKeyFrame, true); // 스타팅 키프레임 채우기
 		LerpStartFrames.push_back(desc);
 	}
+
+	// 엔딩 키프레임 채우기 pair < 본인덱스, 키프레임 >
 	vector<pair<_int, KEYFRAME*>> AfterKeyFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();
 	for (auto iter = AfterKeyFrames.begin(); iter != AfterKeyFrames.end(); ++iter) {
 		CLerpAnim::LERPDESC desc = {};
@@ -108,8 +111,10 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop)
 		LerpEndFrames.push_back(desc);
 	}
 
+	// 럴프 애니메이션 시작
 	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, m_fDuration);
 
+	// 대상 애니메이션으로 이동
 	m_iCurrentAnimIndex = iAnimationIndex;
 	m_bIsLoop = bIsLoop;
 }
@@ -140,14 +145,14 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	if (-1 == m_iCurrentAnimIndex || m_iCurrentAnimIndex >= (_int)m_iNumAnimations) {
 		return false; // 잘못된 초기화
 	}
-	if (m_bLerping) {
+	if (m_bLerping) { // 럴프중이면 자동으로 럴프 Update를 부름
 		m_bLerping = m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
 	}
-	else {
+	else { // 럴프중이지 않다면 실제 애니메이션 재생을 시작함
 		m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
 	}
 
-	for (auto& pBone : m_Bones)
+	for (auto& pBone : m_Bones) // 본 업데이트
 	{
 		pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
 	}

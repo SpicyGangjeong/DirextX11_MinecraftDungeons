@@ -52,36 +52,34 @@ HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fDuration, _float fTickPerS
 void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& StartFrames, vector<LERPDESC>& EndFrames, _float fDuration)
 {
 	{ // 초기화
+		
+		//KEYFRAME kf = { // 항등행렬의 키프레임
+		//	{ 1.f, 1.f, 1.f },
+		//	{ 0.f, 0.f, 0.f, 1.f },
+		//	{ 0.f, 0.f, 0.f},
+		//	m_fDuration };
+
 		m_fDuration = fDuration;
-		KEYFRAME kf = {
-			{ 1.f, 1.f, 1.f },
-			{ 0.f, 0.f, 0.f, 1.f },
-			{ 0.f, 0.f, 0.f},
-			m_fDuration };
-		for (_uint i = 0; i < m_iNumChannels; ++i) {
-			//if (m_Movable[i]) {
-				m_Channels[i]->Set_Frame(1, m_InitialFrames[i]);
-				//memcpy_s(m_Channels[i]->Get_Frame(1), sizeof(KEYFRAME), &m_InitialFrames[i], sizeof(KEYFRAME));
-			//}
-		}
 		m_fCurrentTrackPosition = 0.f;
+		for (_uint i = 0; i < m_iNumChannels; ++i) {
+			m_Channels[i]->Set_Frame(1, m_InitialFrames[i]); // 끝프레임을 초기 값으로 채우기
+		}
 		fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
 		fill(m_Movable.begin(), m_Movable.end(), false);
 	}
-	{
-		for (LERPDESC& Desc : EndFrames)
+	{ // 실제 값 채우기
+		for (LERPDESC& Desc : EndFrames) // 끝프레임을 실제 값으로 채우기
 		{
 			_int iIndex = Desc.iSlot;
 			Desc.tagKeyFrame.fTrackPosition = m_fDuration;
 			m_Channels[iIndex]->Set_Frame(1, Desc.tagKeyFrame);
 		}
-		for (_uint i = 0; i < StartFrames.size(); ++i) {
+		for (_uint i = 0; i < StartFrames.size(); ++i) { // 시작 프레임을 현재 본 상태 키프레임으로 채우기
 			_int iIndex = StartFrames[i].iSlot;
 			m_Movable[iIndex] = true;
 			m_Channels[iIndex]->Set_Frame(0, StartFrames[i].tagKeyFrame);
 		}
 	}
-
 }
 CLerpAnim* CLerpAnim::Create(_uint iNumBone, _float fDuration, _float fTickPerSecond, const vector<CBone*>& Bones)
 {
