@@ -5,6 +5,7 @@
 #include "Mesh.h"
 #include "Material.h"
 #include "Bone.h"
+#include "Animation.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -189,6 +190,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
 
     if (hFile == INVALID_HANDLE_VALUE)
     {
+        CloseHandle(hFile);
         return E_FAIL;
     }
 
@@ -196,6 +198,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     _uint iNumBone = {};
     _uint iNumMesh = {};
     _uint iNumMaterial = {};
+    _uint iNumAnimation = {};
     if (!ReadFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr))
     {
         return E_FAIL;
@@ -208,9 +211,14 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     {
         return E_FAIL;
     }
+    if (!ReadFile(hFile, &iNumAnimation, sizeof(_uint), &dwByte, nullptr))
+    {
+        return E_FAIL;
+    }
     pDesc->pMeshes = new vector<CMesh*>; pDesc->pMeshes->reserve(iNumMesh);
     pDesc->pMaterials = new vector<CMaterial*>; pDesc->pMaterials->reserve(iNumMaterial);
     pDesc->pBones = new vector<CBone*>; pDesc->pBones->reserve(iNumMaterial);
+    pDesc->pAnimations = new vector<CAnimation*>; pDesc->pAnimations->reserve(iNumAnimation);
     if (!ReadFile(hFile, &pDesc->eType, sizeof(MODEL), &dwByte, nullptr)) {
         return E_FAIL;
     }
@@ -237,6 +245,13 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
             assert(false);
         }
         pDesc->pMaterials->push_back(pMaterial);
+    }
+    for (_uint i = 0; i < iNumAnimation; ++i) {
+        CAnimation* pAnimation = CAnimation::Create(hFile, dwByte);
+        if (dwByte == 0 || pAnimation == nullptr) {
+            assert(false);
+        }
+        pDesc->pAnimations->push_back(pAnimation);
     }
 
     CloseHandle(hFile);

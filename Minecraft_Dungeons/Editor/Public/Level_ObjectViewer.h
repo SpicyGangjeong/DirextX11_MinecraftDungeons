@@ -25,6 +25,7 @@ private:
 	_bool							m_bOpenLoadMenu = { false };
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
+	_bool							m_bSaved = { false };
 
 	class CDummyObject* m_pSelectedObject = { nullptr };
 	_string m_strPath = "../Bin/Resources/Models/Fiona/Fiona.fbx";
@@ -46,6 +47,7 @@ private: // MODEL_DESC
 	HRESULT Save_Model(const _char* pModelFilePath);
 	HRESULT Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix);
 	HRESULT Ready_Materials(const aiScene* pAIScene, const _char* pModelFilePath);
+	HRESULT Ready_Animations(const aiScene* pAIScene);
 	HRESULT Ready_Bones(const aiNode* pAINode, _int iParentIndex);
 
 public:

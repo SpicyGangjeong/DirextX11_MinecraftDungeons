@@ -13,7 +13,7 @@ public:
 		int size_needed = WideCharToMultiByte(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), nullptr, 0, nullptr, nullptr);
 
-		std::string strTo(size_needed, 0);
+		string strTo(size_needed, 0);
 		WideCharToMultiByte(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), &strTo[0], size_needed, nullptr, nullptr);
 
@@ -26,7 +26,7 @@ public:
 		int size_needed = MultiByteToWideChar(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), nullptr, 0);
 
-		std::wstring wstrTo(size_needed, 0);
+		wstring wstrTo(size_needed, 0);
 		MultiByteToWideChar(CP_UTF8, 0, var.c_str(),
 			(int)var.size(), &wstrTo[0], size_needed);
 
@@ -44,5 +44,30 @@ public:
 		return (fValue - fA) / (fB - fA);
 	}
 
+	static _bool IntersectTri(
+		const _fvector& vPos, const _fvector& vDir,
+		const _fvector& vertexA,const _gvector& vertexB, const _hvector& vertexC, 
+		_float& t, _float& u, _float& v )
+	{
+		_vector edge1 = vertexB - vertexA;
+		_vector edge2 = vertexC - vertexA;
+		_vector ray_cross_edge2 = XMVector3Cross(vDir, edge2);
+		_float det = XMVectorGetX(XMVector3Dot(edge1, ray_cross_edge2));
+
+		if (fabsf(det) <= FLT_EPSILON) {
+			return false;
+		}
+		_float inverseDet = 1.f / det;
+		_vector tv = XMVectorSubtract(vPos, vertexA);
+
+		u = XMVectorGetX(XMVector3Dot(tv, ray_cross_edge2)) * inverseDet;
+		if (u < 0.f || u > 1.f) return false;
+		XMVECTOR q = XMVector3Cross(tv, edge1);
+		v = XMVectorGetX(XMVector3Dot(vDir, q)) * inverseDet;
+		if (v < 0.f || u + v > 1.f) return false;
+		t = XMVectorGetX(XMVector3Dot(edge2, q)) * inverseDet;
+
+		return t >= 0.f;
+	}
 };
 NS_END

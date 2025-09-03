@@ -17,7 +17,14 @@
     "stretches": [],
     "mob-groups": [],
     "props": [],
-    "tiles": [],
+    "tiles": [
+        {
+            "id": "main",
+            "rotations": [
+                0
+            ]
+        }
+    ],
     "prop-groups": [],
     "tile-groups": [],
     "challenges": [],

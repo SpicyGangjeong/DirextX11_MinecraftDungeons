@@ -16,10 +16,15 @@ private:
 	CVIBuffer_ChunkTerrain(const CVIBuffer_ChunkTerrain& rhs);
 	virtual ~CVIBuffer_ChunkTerrain() = default;
 
+public:
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT Picking(class CTransform* pTransform, _float3& vOut);
 private:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg) override;
 
+	vector<_ubyte>	m_targetValue = {};
 private:
 	_uint			m_iNumVerticesX = {};
 	_uint			m_iNumVerticesZ = {};

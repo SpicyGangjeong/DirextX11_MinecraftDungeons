@@ -24,27 +24,41 @@ private:
 	_bool		m_bOpenLoadMenu = { false };
 	_bool		m_bOpenSaveMenu = { false };
 	_bool		m_bWelcome = { true };
-	_bool		m_bTerrainCreated = { false };
 	_bool		m_bMapCreated = { false };
 
-	class CDummyObject* m_pSelectedObject = { nullptr };
+	map<_uint, _uint> m_BlocksSet = {};
+	class CChunk* m_pSelectedChunk = { nullptr };
+	class CMarker* m_pTemplateMarker = { nullptr };
+	class CMarker* m_pSelectedMarker = { nullptr };
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	const _char* m_szLevelName = "menudummy.json";
+	vector<_string> m_strTemplateChunks = {};
+	_string m_strSelectedChunk = "";
+	const _char* m_szLevelName = "spidercave.json";
+	_char m_szLevelSavePath[_MAX_PATH] = "Level_03.bin";
+
+	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
+	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
+
+
+	map<_string, class CChunk*> m_TemplateChunk = {};
+
+	vector<class CChunk*> m_CombinedChunk = {};
 
 private:
 	virtual HRESULT Initialize() override;
-	HRESULT Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
-	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
+	void	Ready_Maps();
+
 	HRESULT Render_Welcome();
-	HRESULT Render_Terrains();
-	HRESULT Render_Maps();
-	void Ready_Terrains();
-	void Ready_Maps();
-	HRESULT Render_Objects();
+	HRESULT Render_TemplateMarker();
+	HRESULT Listup_CombinedMaps();
+	HRESULT Render_UsedBlockID();
+	HRESULT Describe_SelectedChunk();
+	HRESULT SaveAsBinary(_string strPath);
+	HRESULT LoadAsBinary(_string strPath);
 
 private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath);

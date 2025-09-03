@@ -51,6 +51,12 @@ void CTransform::Mult_Scale(_float3& vScale)
 	Set_State(STATE::LOOK, vLook * vScale.z);
 }
 
+void CTransform::Move(_fvector fvMovement)
+{
+	Set_State(STATE::POSITION, XMVectorSetW((Get_State(STATE::POSITION) + fvMovement), 1.f));
+}
+
+
 HRESULT CTransform::Initialize_Prototype()
 {
 

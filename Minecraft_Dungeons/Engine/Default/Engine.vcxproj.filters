@@ -142,9 +142,6 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Cube">
       <UniqueIdentifier>{2bae563a-a828-4ed7-9a7e-00ddbd0e599d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\01.Level\Chunk">
-      <UniqueIdentifier>{ba531358-7f99-4f6e-9eec-b0980c1eb10b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\05.Model\Bone">
       <UniqueIdentifier>{5d4fcf70-c79c-4571-a2f9-e2fe2e930c02}</UniqueIdentifier>
     </Filter>
@@ -153,6 +150,21 @@
     </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\ChunkTerrain">
       <UniqueIdentifier>{d3b0d634-1e8c-4647-804f-e90207ca92cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation">
+      <UniqueIdentifier>{f49de538-a571-495a-a9dd-536cb0a6603b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\Animation\Channel">
+      <UniqueIdentifier>{5bac54be-48b2-41ca-aa22-4816fa002e1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\ContainerObject">
+      <UniqueIdentifier>{43072f7b-d16d-4eef-b1df-c6ab6f029c69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\ContainerObject\PartObject">
+      <UniqueIdentifier>{aff28bc5-0fee-42a2-8b96-bd323e442f69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\LerpAnim">
+      <UniqueIdentifier>{d4a706d2-77b0-4a4b-963c-705b5b0ca36f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -648,14 +660,26 @@
     <ClInclude Include="..\Public\VIBuffer_Cube.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Chunk.h">
-      <Filter>02.Element\01.Level\Chunk</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Bone.h">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\VIBuffer_ChunkTerrain.h">
       <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Animation.h">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Channel.h">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ContainerObject.h">
+      <Filter>02.Element\02.GameObject\ContainerObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\PartObject.h">
+      <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\LerpAnim.h">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -782,14 +806,26 @@
     <ClCompile Include="..\Private\VIBuffer_Cube.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Cube</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Chunk.cpp">
-      <Filter>02.Element\01.Level\Chunk</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Bone.cpp">
       <Filter>02.Element\03.Component\05.Model\Bone</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_ChunkTerrain.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\ChunkTerrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Animation.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Channel.cpp">
+      <Filter>02.Element\03.Component\05.Model\Animation\Channel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ContainerObject.cpp">
+      <Filter>02.Element\02.GameObject\ContainerObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\PartObject.cpp">
+      <Filter>02.Element\02.GameObject\ContainerObject\PartObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\LerpAnim.cpp">
+      <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

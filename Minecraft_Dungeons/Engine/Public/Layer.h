@@ -40,7 +40,7 @@ public:
 	template<typename T>
 	T* Get_Object_Reverse()
 	{
-		for (auto iter = m_ObjectList.rbegin(); iter != m_ObjectList.rend(); iter++)
+		for (auto& iter = m_ObjectList.rbegin(); iter != m_ObjectList.rend(); iter++)
 		{
 			if (typeid(**iter) == typeid(T))
 			{

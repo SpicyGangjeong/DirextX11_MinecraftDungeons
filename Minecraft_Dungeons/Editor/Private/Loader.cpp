@@ -3,11 +3,12 @@
 #include "Terrain.h"
 #include "Chunk_Terrain.h"
 #include "DebugCamera.h"
-#include "Fiona.h"
-#include "DummyPlayer.h"
 #include "GameInstance.h"
 #include "MainApp.h"
-#include "DummyCube.h"
+#include "Marker.h"
+#include "SizableMarker.h"
+#include "Chunk.h"
+#include "Chunk_Block.h"
 #include "DummyObject.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -95,33 +96,17 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Blocks/Block_%d.png"), TEXT("Block"), 491))) {
+		TEXT("../Bin/Resources/Textures/BlocksArray.dds"), TEXT("Block"), 1))) {
 		return E_FAIL;
 	}
 
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue"), MODEL::NONANIM))) {
-	//	return E_FAIL;
-	//}
-
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
-		TEXT("FX_NORTEX"), VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
+		FX_NORTEX, VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
@@ -133,7 +118,16 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
-		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		FX_POSTEX, VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+
+	D3D11_INPUT_ELEMENT_DESC CombinedDesc[VTXBLOCK::iNumElements + INSTANCEBLOCK::iNumElements];
+	memcpy(CombinedDesc, VTXBLOCK::Elements, sizeof(VTXBLOCK::Elements));
+	memcpy(CombinedDesc + VTXBLOCK::iNumElements, INSTANCEBLOCK::Elements, sizeof(INSTANCEBLOCK::Elements));
+
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
+		FX_CUBEMESH, CombinedDesc, VTXBLOCK::iNumElements + INSTANCEBLOCK::iNumElements))) {
 		return E_FAIL;
 	}
 
@@ -142,21 +136,9 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(ENUM_CLASS(LEVEL::STATIC), CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC), CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), CDebugCamera::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CFiona>(ENUM_CLASS(LEVEL::STATIC), CFiona::Create(m_pDevice, m_pContext)))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
-	//	return E_FAIL;
-	//}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
@@ -188,11 +170,7 @@ HRESULT CLoader::Loading_For_MapViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
@@ -207,21 +185,6 @@ HRESULT CLoader::Loading_For_ObjectViewer()
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/AssassinArmor/AssassinArmor.bin", TEXT("Desc_AssassinArmor")))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Fiona/Fiona.bin", TEXT("Desc_Fiona")))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
-	//	return E_FAIL;
-	//}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
@@ -253,17 +216,28 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/VIAPET/VIAPET.fbx", TEXT("Desc_VIAPET")))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(ENUM_CLASS(LEVEL::STATIC), CDummyCube::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk>(ENUM_CLASS(LEVEL::STATIC), CChunk::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
-	if (FAILED(m_pGameInstance->Add_Prototype<CDummyPlayer>(ENUM_CLASS(LEVEL::STATIC), CDummyPlayer::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CChunk_Block::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CMarker>(ENUM_CLASS(LEVEL::STATIC), CMarker::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSizableMarker>(ENUM_CLASS(LEVEL::STATIC), CSizableMarker::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC), CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");

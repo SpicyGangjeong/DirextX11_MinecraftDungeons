@@ -24,6 +24,7 @@ public:
 	virtual HRESULT Render() override;
 
 private:
+	_bool m_bMovable = true;
 	_float m_fMouseSensor = {};
 	_float4x4 m_matInitial = {};
 

@@ -10,6 +10,11 @@ protected:
 	CVIBuffer_Cube(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CVIBuffer_Cube(const CVIBuffer_Cube& rhs);
 	virtual ~CVIBuffer_Cube() = default;
+	
+public:
+	HRESULT Bind_Resources();
+	HRESULT Bind_Resources(_uint iStartSlot, _uint iNumBuffer, vector<ID3D11Buffer*>& pBuffer, vector<_uint>& strides, vector<_uint>& offsets);
+	pair<_float3*, _uint*> Get_VBPosition() { return { m_pVertexPositions, m_pIndices }; }
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

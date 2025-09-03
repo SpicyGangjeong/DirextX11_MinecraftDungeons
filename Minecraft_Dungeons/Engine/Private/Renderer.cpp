@@ -62,25 +62,25 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	if (nullptr == pRenderObject)
 		return E_FAIL;
 
-	if (pRenderObject->isDead()) {
-		return E_FAIL;
-	}
-	// 프러스텀컬링 예외 추가
-	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup) {
-		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
-		SAFE_ADDREF(pRenderObject);
-		return S_OK;
-	}
 	_bool	bPossible = { true };
-	CTransform* pTransform = pRenderObject->Get_Component<CTransform>();
-	_float4 vPos = {}; XMStoreFloat4(&vPos, pTransform->Get_State(STATE::POSITION));
-	_float fCullRadius = pTransform->Get_Radius();
-	for (int i = 0; i < 6; ++i) {
-		if (XMVectorGetX(XMVector4Dot(XMLoadFloat4(&m_vPlanes[i]), XMLoadFloat4(&vPos))) + fCullRadius < 0) {
-			bPossible = false;
-			break;
-		}
-	}
+	//if (pRenderObject->isDead()) {
+	//	return E_FAIL;
+	//}
+	//// 프러스텀컬링 예외 추가
+	//if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup) {
+	//	m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
+	//	SAFE_ADDREF(pRenderObject);
+	//	return S_OK;
+	//}
+	//CTransform* pTransform = pRenderObject->Get_Component<CTransform>();
+	//_float4 vPos = {}; XMStoreFloat4(&vPos, pTransform->Get_State(STATE::POSITION));
+	//_float fCullRadius = pTransform->Get_Radius();
+	//for (int i = 0; i < 6; ++i) {
+	//	if (XMVectorGetX(XMVector4Dot(XMLoadFloat4(&m_vPlanes[i]), XMLoadFloat4(&vPos))) + fCullRadius < 0) {
+	//		bPossible = false;
+	//		break;
+	//	}
+	//}
 	if (bPossible) {
 		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
 		SAFE_ADDREF(pRenderObject);
@@ -119,7 +119,7 @@ void CRenderer::Render_NonBlend()
 	{
 		if (nullptr != pRenderObject) {
 			if (FAILED(pRenderObject->Render())) {
-				assert(false);
+				//assert(false);
 			}
 		}
 

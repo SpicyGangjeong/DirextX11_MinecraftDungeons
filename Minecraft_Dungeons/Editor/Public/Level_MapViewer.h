@@ -29,7 +29,6 @@ private:
 	_uint		m_iSize[3] = { 38, 13, 42 };
 	_ubyte*		m_pBlockMasks	= { nullptr };
 
-	vector<DECOMPRESSED_BLOCKINFO> m_vInfo = {};
 	map<_uint, _uint> m_BlocksSet = {};
 	_char m_strPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 
@@ -43,7 +42,6 @@ private:
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Cubes(const _wstring& strLayerTag);
-	HRESULT Ready_Layer_Player(const _wstring& strLayerTag);
 	HRESULT Render_Welcome();
 	HRESULT Render_MapOption();
 

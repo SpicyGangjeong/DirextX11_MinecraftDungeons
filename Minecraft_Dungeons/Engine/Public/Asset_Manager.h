@@ -27,7 +27,7 @@ public: // MODEL_DESC
 	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
 	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #ifdef ASSIMP_IMPORT
-	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
 #endif // ASSIMP_IMPORT
 
 
@@ -36,7 +36,7 @@ private:
 	_uint					m_iNumTextures = { };
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, MODEL_DESC*>									m_mapModelDescription= {};
+	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {};
 	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};

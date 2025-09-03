@@ -45,8 +45,10 @@ void CLevel_ObjectViewer::Update(_float fTimeDelta)
 		}
 		return;
 	}
-	if (FAILED(Render_ObjectOption())) {
-		assert(false);
+	if (NOT(m_bSaved)) {
+		if (FAILED(Render_ObjectOption())) {
+			assert(false);
+		}
 	}
 }
 
@@ -104,12 +106,14 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, IM_ARRAYSIZE(CInformation::GetInstance()->m_szModelPaths));
 	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
+		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model())){
 			return E_FAIL;
 		}
 	}
 	if (GUI::Button("Load Object Binary")) {
+		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model(m_strPath.c_str()))) {
 			return E_FAIL;
@@ -132,6 +136,7 @@ HRESULT CLevel_ObjectViewer::Render_ObjectOption()
 {
 	GUI::Begin("Object_Option");
 	if (GUI::Button("SaveObjectToBinary")) {
+		m_bSaved = true;
 		if (FAILED(Save_Model(m_strPath.c_str()))) {
 			return E_FAIL;
 		}
@@ -178,21 +183,34 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		return E_FAIL;
 	}
 #pragma endregion
+#pragma region Animation
+	if (FAILED(Ready_Animations(pAIScene))) {
+		return E_FAIL;
+	}
+#pragma endregion
 #pragma region DUMMY_OBJECT
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-		return E_FAIL;
-	}
-	/* Com_Shader */
-	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pShaderCom,
-		m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-		return E_FAIL;
-	}
-	/* Com_Model */
-	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pModelCom,
-		m_pDesc))) {
-		return E_FAIL;
+	for (int i = 0; i < 1; ++i) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+			return E_FAIL;
+		}
+		/* Com_Shader */
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pShaderCom,
+			m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			return E_FAIL;
+		}
+		/* Com_Model */
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pModelCom,
+			m_pDesc))) {
+			return E_FAIL;
+		}
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
+		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+			m_pGameInstance->Random(0.f, 10.f),
+			4.f,
+			m_pGameInstance->Random(0.f, 10.f),
+			1.f));
 	}
 #pragma endregion
 	return S_OK;
@@ -208,20 +226,28 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 #pragma region DUMMY_OBJECT
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-		return E_FAIL;
-	}
-	/* Com_Shader */
-	if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pShaderCom,
-		m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-		return E_FAIL;
-	}
-	/* Com_Model */
-	if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
-		&m_pSelectedObject->m_pModelCom,
-		m_pDesc))) {
-		return E_FAIL;
+	for (int i = 0; i < 1; ++i) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+			return E_FAIL;
+		}
+		/* Com_Shader */
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pShaderCom,
+			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			return E_FAIL;
+		}
+		/* Com_Model */
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+			&m_pSelectedObject->m_pModelCom,
+			m_pDesc))) {
+			return E_FAIL;
+		}
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
+		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+			m_pGameInstance->Random(0.f, 10.f),
+			4.f,
+			m_pGameInstance->Random(0.f, 10.f),
+			1.f));
 	}
 #pragma endregion
 	return S_OK;
@@ -266,9 +292,11 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	_uint iNumBone = (_uint)m_pDesc->pBones->size();
 	_uint iNumMesh = (_uint)m_pDesc->pMeshes->size();
 	_uint iNumMaterial = (_uint)m_pDesc->pMaterials->size();
+	_uint iNumAnimation = (_uint)m_pDesc->pAnimations->size();
 	WriteFile(hFile, &iNumBone, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMesh, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &iNumMaterial, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &iNumAnimation, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->eType, sizeof(MODEL), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
 	for (_uint i = 0; i < iNumBone; ++i) { // 본 저장구문
@@ -283,6 +311,11 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	}
 	for (_uint i = 0; i < iNumMaterial; ++i) { // 머테리얼 저장구문
 		if (FAILED((*m_pDesc->pMaterials)[i]->SaveAsBinary(hFile, dwByte))) {
+			return E_FAIL;
+		}
+	}
+	for (_uint i = 0; i < iNumAnimation; ++i) { // 애니메이션 저장구문
+		if (FAILED((*m_pDesc->pAnimations)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
 		}
 	}
@@ -327,6 +360,23 @@ HRESULT CLevel_ObjectViewer::Ready_Materials(const aiScene* pAIScene, const _cha
 		pMaterials->push_back(pMaterial);
 	}
 	pMaterials->shrink_to_fit();
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Ready_Animations(const aiScene* pAIScene)
+{
+	_uint iNumAnimations = pAIScene->mNumAnimations;
+	vector<CAnimation*>* pAnimations = m_pDesc->pAnimations = new vector<CAnimation*>;
+	pAnimations->reserve(iNumAnimations);
+	for (size_t i = 0; i < iNumAnimations; i++)
+	{
+		CAnimation* pAnimation = CAnimation::Create(*m_pDesc->pBones, pAIScene->mAnimations[i]);
+		if (nullptr == pAnimation)
+			return E_FAIL;
+
+		m_pDesc->pAnimations->push_back(pAnimation);
+	}
+
 	return S_OK;
 }
 

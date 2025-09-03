@@ -12,32 +12,40 @@ private:
 	virtual ~CModel() = default;
 
 public:
-	static _int Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName);
-	_uint Get_NumMeshes() const {
-		return m_iNumMeshes;
-	}
-	MODEL Get_Type() {
-		return m_eType;
-	}
+	static _int Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName);	// 본의 벡터와 이름을 넘겨주면 인덱스를 넘겨줌 ( n 순회 )
+	_uint Get_NumMeshes() const { return m_iNumMeshes; }
+	MODEL Get_Type() { return m_eType; }
+	void Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop);	// 애니메이션을 다른 인덱스로 변경함
 
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
 	HRESULT Bind_BoneMatrices(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName);
-	void Play_Animation(_float fTimeDelta);
+	_bool Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
 	virtual HRESULT Render(_uint iMeshIndex);
 	virtual HRESULT Render_Indexed(_uint iMeshIndex, _uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation);
 
 private:
-	MODEL					m_eType = {};
-	_float4x4				m_PreTransformMatrix = {};
+	MODEL					m_eType = {};						// 모델의 타입
+	_float4x4				m_PreTransformMatrix = {};			// 사전에 루트본에 곱해줄 매트릭스
 
-	_uint					m_iNumMeshes = {};
-	vector<class CMesh*>	m_Meshes;
+	_uint					m_iNumMeshes = {};					// 메쉬의 갯수
+	vector<class CMesh*>	m_Meshes;							// 메쉬의 벡터
 
-	_uint						m_iNumMaterials = {};
-	vector<class CMaterial*>	m_Materials;
+	_uint						m_iNumMaterials = {};			// 머테리얼의 갯수
+	vector<class CMaterial*>	m_Materials;					// 머테리얼의 벡터
 
-	vector<class CBone*>		m_Bones;
+	vector<class CBone*>		m_Bones;						// 본의 벡터, 정렬순서는 루트본부터 트리의 마지막 노드까지
+
+	_int						m_iCurrentAnimIndex = { -1 };	// 현재 선택된 애니메이션 ( m_Animations의 인덱스 )
+	_uint						m_iNumAnimations = {};			// 애니메이션의 종류
+	_bool						m_bIsLoop = { false };			// 루프애니메이션인지
+	_bool						m_bIsFinished = { false };		// 애니메이션이 끝났는지
+	vector<class CAnimation*>	m_Animations;					// 애니메이션의 벡터, 
+
+	class CLerpAnim*			m_pLerpAnim = { nullptr };
+	_bool						m_bLerping = { false };
+	_float						m_fDuration = { 0.25f };
+
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Information.h"
-#include "DummyCube.h"
+#include "Chunk_Block.h"
 
 IMPLEMENT_SINGLETON(CInformation);
 
@@ -29,17 +29,30 @@ void CInformation::DecodeJson_Level(_string strPath)
 
 	m_PathObjectGroupMember = {};
 	for (size_t i = 0; i < jsonLevel.Objectgroups.size(); ++i) {
-		for (auto group : jsonLevel.Objectgroups) {
+		for (auto& group : jsonLevel.Objectgroups) {
 			if (group.is_string()) {
 				m_PathObjectGroupMember.emplace(m_szObjectGroupPaths[0] + group.get<string>());
 			}
 		}
 	}
+	m_TilesMember = {};
+	for (size_t i = 0; i < jsonLevel.Tiles.size(); ++i) {
+		for (auto& Tile : jsonLevel.Tiles) {
+			if (Tile.is_object()) {
+				m_TilesMember.insert(Tile["id"]);
+			}
+		}
+	}
+	//for (_string strNames : m_)
 	for (_string strPath : m_PathObjectGroupMember) {
 		DecodeJson_ObjectGroups(strPath + ".json");
 	}
 
 	return;
+}
+
+void CInformation::LimitJson_Tiles()
+{
 }
 
 void CInformation::DecodeJson_ObjectGroups(_string strPath)
@@ -50,6 +63,9 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 		ObjectGroupMember ObjectGroup = {};
 
 		ObjectGroup.strId			 = member[m_szObjectGroupMember[0]];
+		//if (m_TilesMember.find(ObjectGroup.strId) == m_TilesMember.end()) {
+		//	continue;
+		//}
 
 		if (member[m_szObjectGroupMember[1]].is_string()) { ObjectGroup.ubyteBlocks			= DecompressZLibString(member[m_szObjectGroupMember[1]]); }
 		if (member[m_szObjectGroupMember[2]].is_string()) { ObjectGroup.ubyteBoundaries		= DecompressZLibString(member[m_szObjectGroupMember[2]]); }
@@ -68,7 +84,7 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 		ObjectGroup.Regions			 = member[m_szObjectGroupMember[13]];
 		ObjectGroup.Tags			 = member[m_szObjectGroupMember[14]];
 
-		m_ObjectGroupMember.emplace(ObjectGroup.strId, ObjectGroup);
+		m_ObjectGroupMember.emplace(strPath + ObjectGroup.strId, ObjectGroup);
 	}
 	
 	return;
@@ -103,10 +119,9 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 						continue;
 					}
 					vBlockContainer[iIndex].BlockID = in.ubyteBlocks[iIndex];
-					vBlockContainer[iIndex].BlockPos[0] = in.Pos[0] + iIndexX;
-					vBlockContainer[iIndex].BlockPos[1] = in.Pos[1] + iIndexY;
-					vBlockContainer[iIndex].BlockPos[2] = in.Pos[2] + iIndexZ;
-					int a = 0;
+					vBlockContainer[iIndex].BlockPos[0] = (_float)iIndexX;
+					vBlockContainer[iIndex].BlockPos[1] = (_float)iIndexY + in.Y;
+					vBlockContainer[iIndex].BlockPos[2] = (_float)iIndexZ;
 				}
 			}
 		}
@@ -126,13 +141,10 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 			_uint iIndex = y * (in.Size[0] * in.Size[2]) + z * in.Size[0] + x;
 			qNearBlocks.push({ in.ubyteBlocks[iIndex], { x, y, z } });
 		}
-
 		while (NOT(qNearBlocks.empty()))
 		{
 			pair<_uint, array<_int, 3>> PairInfo = qNearBlocks.front(); qNearBlocks.pop();
-
 			_int hash = PairInfo.second[1] * (in.Size[0] * in.Size[2]) + PairInfo.second[2] * in.Size[0] + PairInfo.second[0];
-
 			if (visited[hash]) { // 방문했다면
 				continue;
 			}
@@ -142,15 +154,12 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 					_int nX = PairInfo.second[0] + DirectionX[i];
 					_int nY = PairInfo.second[1] + DirectionY[i];
 					_int nZ = PairInfo.second[2] + DirectionZ[i];
-
 					if (nX < 0 || nY < 0 || nZ < 0 || // 경계선을 넘어갔다면
 						nX >= in.Size[0] || nY >= in.Size[1] || nZ >= in.Size[2]) {
 						continue;
 					}
-
 					_uint iIndex = nY * (in.Size[0] * in.Size[2]) + nZ * in.Size[0] + nX;
 					_uint neighborID = in.ubyteBlocks[iIndex];
-
 					if (neighborID > 0) {
 						// 실체가 있는 블럭
 						vBlockContainer[iIndex].BlockRenderSpace |= (1 << i);
@@ -160,7 +169,6 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 						// 공기
 						qNearBlocks.push({ neighborID, array<_int,3>{ nX, nY, nZ } });
 					}
-
 				}
 			}
 		}
@@ -187,7 +195,6 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 	//	unsigned char byte = in.ubyteBlocks[dwNumElements + i];
 	//	unsigned char high = (byte >> 4) & 0x0F;
 	//	unsigned char low = byte & 0x0F;
-
 	//	m_pBlockMasks[iNextIndex] = high;
 	//	m_vInfo[iNextIndex++].BlockMask = high;
 	//	m_pBlockMasks[iNextIndex] = low;

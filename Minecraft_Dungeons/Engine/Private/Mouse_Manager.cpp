@@ -1,13 +1,16 @@
 ﻿#include "pch.h"
 #include "Mouse_Manager.h"
 #include "GameObject.h"
+#include "GameInstance.h"
 
 
 CMouse_Manager::CMouse_Manager(HWND g_hWnd, ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_ghWnd(g_hWnd)
 	, m_pDevice(pDevice)
 	, m_pContext(pContext)
+	, m_pGameInstance( CGameInstance::GetInstance() )
 {
+	SAFE_ADDREF(m_pGameInstance);
 	SAFE_ADDREF(pDevice);
 	SAFE_ADDREF(pContext);
 }
@@ -55,6 +58,8 @@ void CMouse_Manager::Update()
 	GUI::Text("INV_VPPOS: %f, %f", pt.x - (viewPort.Width * 0.5f), pt.y -(viewPort.Height* 0.5f));
 
 	GUI::End();
+
+	Picking();
 }
 
 POINT CMouse_Manager::Get_MouseViewPortPos()
@@ -67,6 +72,85 @@ POINT CMouse_Manager::Get_MouseViewPortPos()
 POINT CMouse_Manager::Get_MouseScreenPos()
 {
 	return m_ptCurrentMouseCur;
+}
+
+void CMouse_Manager::Picking()
+{
+	_float4  vMousePos = {};
+	POINT  vViewPortMousePos = Get_MouseViewPortPos();
+
+	/* 뷰포트 좌표를 투영 스페이스 좌표로 바꾸는 작업 */
+	vMousePos.x = vViewPortMousePos.x / (m_iWinCX * 0.5f) - 1.f;
+	vMousePos.y = vViewPortMousePos.y / -(m_iWinCY * 0.5f) + 1.f;
+	vMousePos.z = 0.f; // 근평면상의 좌표이기 때문에 0
+	vMousePos.w = 1.f; // W 나누기를 수행한 상태이기 때문에 1
+
+	/* 투영스페이스 좌표 -> 뷰스페이스 좌표*/
+	_matrix InverseProjectionMatrix = XMMatrixInverse(nullptr, m_pGameInstance->Get_Transform_Matrix(D3DTS::PROJ));
+	XMStoreFloat4(&vMousePos, XMVector4Transform(XMLoadFloat4(&vMousePos), InverseProjectionMatrix));
+
+	
+	/* 뷰스페이스 좌표  -> 월드 스페이스 좌표*/
+	_float3    vRayPos, vRayDir = {};
+
+	vRayPos = _float3{ 0.f,0.f,0.f }; // 뷰스페이스 상에서 카메라의 위치는 0,0,0
+	vRayDir = _float3{ (_float)vMousePos.x, (_float)vMousePos.y, (_float)vMousePos.z}; // 레이의 방향벡터는 마우스위치에서 카메라 위치 뺀 값
+
+	_matrix InverseViewSpaceMatrix = XMMatrixInverse(nullptr, m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW));
+	
+	XMStoreFloat3(&m_vRayPos[ENUM_CLASS(RAY::WORLD)], XMVector4Transform(XMVectorSetW(XMLoadFloat3(&vRayPos), 1.f), InverseViewSpaceMatrix));
+	XMStoreFloat3(&m_vRayDir[ENUM_CLASS(RAY::WORLD)], XMVector3Normalize(XMVector4Transform(XMVectorSetW(XMLoadFloat3(&vRayDir), 0.f), InverseViewSpaceMatrix)));
+}
+
+HRESULT CMouse_Manager::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
+{
+	if (InvWorldMatrix == nullptr)
+		return E_FAIL;
+
+	XMStoreFloat3(&m_vRayPos[ENUM_CLASS(RAY::LOCAL)], XMVector4Transform(XMVectorSetW(XMLoadFloat3(&m_vRayPos[ENUM_CLASS(RAY::WORLD)]), 1.f), *InvWorldMatrix));
+	XMStoreFloat3(&m_vRayDir[ENUM_CLASS(RAY::LOCAL)], XMVector3Normalize(XMVector4Transform(XMVectorSetW(XMLoadFloat3(&m_vRayDir[ENUM_CLASS(RAY::WORLD)]), 0.f), *InvWorldMatrix)));
+
+	return S_OK;
+}
+
+_bool CMouse_Manager::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	_bool isCollision;
+
+	_float fU, fV, fDist = {};
+
+	isCollision = CMyTools::IntersectTri(XMLoadFloat3(&m_vRayPos[ENUM_CLASS(RAY::LOCAL)]), XMLoadFloat3(&m_vRayDir[ENUM_CLASS(RAY::LOCAL)]),
+		XMLoadFloat3(&vPointA), XMLoadFloat3(&vPointB), XMLoadFloat3(&vPointC) , fDist, fU, fV);
+
+	if (isCollision == true)
+	{
+		_float3 vResult = { m_vRayPos[ENUM_CLASS(RAY::LOCAL)].x + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].x * fDist),
+							m_vRayPos[ENUM_CLASS(RAY::LOCAL)].y + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].y * fDist),
+							m_vRayPos[ENUM_CLASS(RAY::LOCAL)].z + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].z * fDist) };
+		pOut = vResult;
+	}
+
+	return isCollision;
+}
+
+_bool CMouse_Manager::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	_bool isCollision;
+
+	_float fU, fV, fDist = {};
+
+	isCollision = CMyTools::IntersectTri(XMLoadFloat3(&m_vRayPos[ENUM_CLASS(RAY::WORLD)]), XMLoadFloat3(&m_vRayDir[ENUM_CLASS(RAY::WORLD)]),
+		XMLoadFloat3(&vPointA), XMLoadFloat3(&vPointB), XMLoadFloat3(&vPointC), fDist, fU, fV);
+
+	if (isCollision == true)
+	{
+		_float3 vResult = { m_vRayPos[ENUM_CLASS(RAY::WORLD)].x + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].x * fDist),
+							m_vRayPos[ENUM_CLASS(RAY::WORLD)].y + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].y * fDist),
+							m_vRayPos[ENUM_CLASS(RAY::WORLD)].z + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].z * fDist) };
+		pOut = vResult;
+	}
+
+	return isCollision;
 }
 
 POINT CMouse_Manager::Get_ScreenCenterPos()
@@ -103,6 +187,7 @@ void CMouse_Manager::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pGameInstance);
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
 }

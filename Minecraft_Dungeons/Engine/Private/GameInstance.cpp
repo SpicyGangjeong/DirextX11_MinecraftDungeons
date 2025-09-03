@@ -112,6 +112,16 @@ void CGameInstance::Clear_Resources(_uint iLevelIndex)
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
+_float CGameInstance::Random_Normal()
+{
+	return static_cast<_float>(rand()) / RAND_MAX;
+}
+
+_float CGameInstance::Random(_float fMin, _float fMax)
+{
+	return fMin + Random_Normal() * (fMax - fMin);
+}
+
 void CGameInstance::Render_Begin(const _float4* pClearColor)
 {
 	m_pGraphic_Device->Clear_BackBuffer_View(pClearColor);
@@ -338,6 +348,22 @@ _float3 CGameInstance::Get_MouseMove()
 	return m_pMouse_Manager->Get_MouseMove();
 }
 
+void    CGameInstance::Picking()
+{
+	return m_pMouse_Manager->Picking();
+}
+HRESULT CGameInstance::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
+{
+	return m_pMouse_Manager->Ray_WorldToLocal(InvWorldMatrix);
+}
+_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InLocalSapce(vPointA, vPointB, vPointC, pOut);
+}
+_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+{
+	return m_pMouse_Manager->MousePicking_InWorldSapce(vPointA, vPointB, vPointC, pOut);
+}
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
 	return m_pMouse_Manager->Get_MouseViewPortPos();

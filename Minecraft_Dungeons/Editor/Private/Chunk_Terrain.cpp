@@ -70,6 +70,47 @@ HRESULT CChunk_Terrain::Render()
 	return S_OK;
 }
 
+HRESULT CChunk_Terrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte) {
+	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
+	return m_pVIBufferCom->SaveAsBinary(hFile, dwByte);
+}
+
+HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	_float4x4 tempWorldMatrix = {};
+	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pTransformCom->Set_WorldMatrix(&tempWorldMatrix);
+	DWORD iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	vector<_ubyte> target = {};
+	target.resize(iSize);
+	if (!ReadFile(hFile, target.data(), iSize, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	_point ptPos = {};
+	if (!ReadFile(hFile, &ptPos.x, sizeof(LONG), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &ptPos.y, sizeof(LONG), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { target, ptPos };
+	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+		&m_pVIBufferCom, &Desc))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CChunk_Terrain::Picking(_float3& vOut)
+{
+	return m_pVIBufferCom->Picking(m_pTransformCom, vOut);
+}
+
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(pArg))) {
@@ -113,7 +154,7 @@ CChunk_Terrain* CChunk_Terrain::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CChunk_Terrain");
 		SAFE_RELEASE(pInstance);
 	}
 

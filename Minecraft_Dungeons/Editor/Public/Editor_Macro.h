@@ -15,6 +15,7 @@ namespace Editor {
 #define FX_MESH				TEXT("FX_MESH")
 #define FX_POSTEX			TEXT("FX_POSTEX")
 #define FX_NORTEX			TEXT("FX_NORTEX")
+#define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 
 #pragma endregion
 #pragma region MACRO_PROTOTYPE

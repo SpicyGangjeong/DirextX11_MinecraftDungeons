@@ -145,16 +145,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\Body_Player.h" />
+    <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
-    <ClInclude Include="..\Public\DummyCube.h" />
+    <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\DummyObject.h" />
-    <ClInclude Include="..\Public\DummyPlayer.h" />
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
-    <ClInclude Include="..\Public\Fiona.h" />
-    <ClInclude Include="..\Public\ImmotileObjects.h" />
     <ClInclude Include="..\Public\Information.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
@@ -163,7 +162,10 @@
     <ClInclude Include="..\Public\Level_ObjectViewer.h" />
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
+    <ClInclude Include="..\Public\Marker.h" />
     <ClInclude Include="..\Public\nLohmann\json.hpp" />
+    <ClInclude Include="..\Public\Player.h" />
+    <ClInclude Include="..\Public\SizableMarker.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\ZLib\zconf.h" />
     <ClInclude Include="..\Public\ZLib\zlib.h" />
@@ -174,13 +176,12 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\Body_Player.cpp" />
+    <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
-    <ClCompile Include="..\Private\DummyCube.cpp" />
+    <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
-    <ClCompile Include="..\Private\DummyPlayer.cpp" />
-    <ClCompile Include="..\Private\Fiona.cpp" />
-    <ClCompile Include="..\Private\ImmotileObjects.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />
@@ -189,6 +190,9 @@
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp" />
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
+    <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\Player.cpp" />
+    <ClCompile Include="..\Private\SizableMarker.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="Editor.cpp" />
     <ClCompile Include="pch.cpp">
@@ -223,6 +227,12 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>

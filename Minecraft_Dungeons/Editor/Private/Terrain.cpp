@@ -37,12 +37,12 @@ void CTerrain::Priority_Update(_float fTimeDelta)
 
 void CTerrain::Update(_float fTimeDelta)
 {
-	_float4 fPos = {};
-	XMStoreFloat4(&fPos, m_pTransformCom->Get_State(STATE::POSITION));
-	_int iPos[4] = { (_int)fPos.x, (_int)fPos.y, (_int)fPos.z, (_int)fPos.w };
-	GUI::DragInt4("Position", iPos, 1.f);
-	fPos = { (_float)iPos[0], (_float)iPos[1], (_float)iPos[2], (_float)iPos[3] };
-	m_pTransformCom->Set_State(STATE::POSITION, XMLoadFloat4(&fPos));
+	//_float4 fPos = {};
+	//XMStoreFloat4(&fPos, m_pTransformCom->Get_State(STATE::POSITION));
+	//_int iPos[4] = { (_int)fPos.x, (_int)fPos.y, (_int)fPos.z, (_int)fPos.w };
+	//GUI::DragInt4("Position", iPos, 1.f);
+	//fPos = { (_float)iPos[0], (_float)iPos[1], (_float)iPos[2], (_float)iPos[3] };
+	//m_pTransformCom->Set_State(STATE::POSITION, XMLoadFloat4(&fPos));
 }
 
 void CTerrain::Late_Update(_float fTimeDelta)
@@ -123,7 +123,7 @@ CTerrain* CTerrain::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : pGraphic_Device");
+		MSG_BOX("Failed to Created : CTerrain");
 		SAFE_RELEASE(pInstance);
 	}
 
