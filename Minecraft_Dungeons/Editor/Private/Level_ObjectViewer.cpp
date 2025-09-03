@@ -122,8 +122,12 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		//matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		if (2 == item_current) {
+			matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		}
+		else {
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		}
 		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform))) {
 			return E_FAIL;
 		}
@@ -189,7 +193,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	}
 #pragma endregion
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 5; ++i) {
+	for (int i = 0; i < 1; ++i) {
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
@@ -226,7 +230,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 5; ++i) {
+	for (int i = 0; i < 1; ++i) {
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}

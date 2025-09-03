@@ -105,11 +105,6 @@ HRESULT CBody_Player::Render()
 
 HRESULT CBody_Player::Ready_Components(void* pArg)
 {
-	if (FAILED(__super::Ready_Components(pArg))) {
-		return E_FAIL;
-	}
-
-
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))))) {
@@ -122,7 +117,6 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
-	return S_OK;
 	return S_OK;
 }
 

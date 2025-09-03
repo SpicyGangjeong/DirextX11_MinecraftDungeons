@@ -37,27 +37,12 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Down(DIK_0)) {
-		m_pModelCom->Change_AnimationIndex(0, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_1)) {
-		m_pModelCom->Change_AnimationIndex(1, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_2)) {
-		m_pModelCom->Change_AnimationIndex(2, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_3)) {
-		m_pModelCom->Change_AnimationIndex(3, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_4)) {
-		m_pModelCom->Change_AnimationIndex(4, true);
-	}
 	m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
 {
-
+	Describe_Entity();
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
 }
 
@@ -164,4 +149,5 @@ void CDummyObject::Free()
 
 void CDummyObject::Describe_Entity()
 {
+	m_pModelCom->Describe_Entity();
 }

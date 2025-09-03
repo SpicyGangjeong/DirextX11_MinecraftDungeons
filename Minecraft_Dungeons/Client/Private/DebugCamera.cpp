@@ -3,12 +3,12 @@
 #include "Shader.h"
 
 CDebugCamera::CDebugCamera(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-    : CCamera(pDevice, pContext)
+	: CCamera(pDevice, pContext)
 {
 }
 
 CDebugCamera::CDebugCamera(const CDebugCamera& rhs)
-    : CCamera(rhs)
+	: CCamera(rhs)
 {
 }
 
@@ -18,37 +18,46 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Up(DIK_BACKSLASH)) {
+		m_bMovable = !m_bMovable;
+	}
+	if (m_bMovable) {
 #pragma region Position
-	if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		m_pTransformCom->Go_Straight(fTimeDelta * 1.5f);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		m_pTransformCom->Go_Left(fTimeDelta * 1.5f);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		m_pTransformCom->Go_Backward(fTimeDelta * 1.5f);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		m_pTransformCom->Go_Right(fTimeDelta * 1.5f);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
-		m_pTransformCom->Go_Up(fTimeDelta * 1.5f);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_C)) {
-		m_pTransformCom->Go_Down(fTimeDelta * 1.5f);
-	}
+		_float fSpeed = 5.5f;
+		if (m_pGameInstance->Key_Pressing(DIK_W)) {
+			m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_A)) {
+			m_pTransformCom->Go_Left(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_S)) {
+			m_pTransformCom->Go_Backward(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_D)) {
+			m_pTransformCom->Go_Right(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
+			m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_C)) {
+			m_pTransformCom->Go_Down(fTimeDelta * fSpeed);
+		}
+		if (m_pGameInstance->Key_Pressing(DIK_TAB)) {
+			Set_InitialPos();
+		}
 
 #pragma endregion
 #pragma region Angle
 
-	_float3	fMove = m_pGameInstance->Get_MouseMove();
-	m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta * fMove.x * m_fMouseSensor);
-	m_pTransformCom->Turn(m_pTransformCom->Get_State(STATE::RIGHT), fTimeDelta * fMove.y * m_fMouseSensor);
+		_float3	fMove = m_pGameInstance->Get_MouseMove();
+		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta * fMove.x * m_fMouseSensor);
+		m_pTransformCom->Turn(m_pTransformCom->Get_State(STATE::RIGHT), fTimeDelta * fMove.y * m_fMouseSensor);
 
 #pragma endregion
 
-	if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
-		m_pGameInstance->Toggle_MouseCenter();
+		if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
+			m_pGameInstance->Toggle_MouseCenter();
+		}
 	}
 	__super::Bind_Matrices();
 }
@@ -64,7 +73,7 @@ HRESULT CDebugCamera::Render()
 
 HRESULT CDebugCamera::Initialize_Prototype()
 {
-    return S_OK;
+	return S_OK;
 }
 
 HRESULT CDebugCamera::Initialize(void* pArg)
@@ -79,7 +88,9 @@ HRESULT CDebugCamera::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-    return S_OK;
+
+	m_matInitial = *m_pTransformCom->Get_WorldMatrixPtr();
+	return S_OK;
 }
 
 HRESULT CDebugCamera::Ready_Components(void* pArg)
@@ -88,7 +99,7 @@ HRESULT CDebugCamera::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
-    return S_OK;
+	return S_OK;
 }
 
 HRESULT CDebugCamera::Bind_ShaderResources()
@@ -96,7 +107,12 @@ HRESULT CDebugCamera::Bind_ShaderResources()
 	return S_OK;
 }
 
-CDebugCamera* CDebugCamera::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext) 
+void CDebugCamera::Set_InitialPos()
+{
+	m_pTransformCom->Set_WorldMatrix(&m_matInitial);
+}
+
+CDebugCamera* CDebugCamera::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CDebugCamera* pInstance = new CDebugCamera(pDevice, pContext);
 	if (FAILED(pInstance->Initialize_Prototype()))
@@ -123,7 +139,7 @@ CGameObject* CDebugCamera::Clone(void* pArg, CGameObject* pOwner)
 
 void CDebugCamera::Free()
 {
-    __super::Free();
+	__super::Free();
 }
 
 void CDebugCamera::Describe_Entity()

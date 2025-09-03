@@ -15,6 +15,8 @@ public:
 	void Depart_Animation();
 	vector<_int>* Capture_Bones();
 	vector<pair<_int, KEYFRAME*>>& Get_StartFrameInfomations() { return m_StartKeyFrames; }
+	const _string& Get_Name() const { return m_strName; }
+
 
 #ifdef ASSIMP_IMPORT
 private:
@@ -28,6 +30,7 @@ private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
 	HRESULT Combined_Initialize();
 private:
+	_string					m_strName = {};					// 애님 이름
 	_float					m_fCurrentTrackPosition = {};	// 현재 트랙 위치
 	_float					m_fDuration = {};				// 트랙의 전체 길이
 	_float					m_fTickPerSecond = {};			// 초당 트랙 이동 거리
@@ -43,7 +46,7 @@ public:
 	static CAnimation* Create(HANDLE hFile, DWORD& dwByte);
 	CAnimation* Clone();
 	virtual void Free() override;
-
+	void Describe_Entity();
 };
 
 NS_END

@@ -18,6 +18,8 @@ CAnimation::CAnimation(const CAnimation& rhs)
 	, m_StartKeyFrames{ rhs.m_StartKeyFrames }
 	, m_DestBones{ rhs.m_DestBones }
 {
+	m_strName.reserve(rhs.m_strName.length()); // 주소삭제기 오류 때문에 reserve부터 해줌
+	m_strName = rhs.m_strName;
 	for (auto& pChannel : m_Channels){
 		SAFE_ADDREF(pChannel);
 	}
@@ -61,6 +63,15 @@ vector<_int>* CAnimation::Capture_Bones()
 
 HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* pAIAnimation)
 {
+	m_strName = pAIAnimation->mName.data;
+	size_t pos = m_strName.find_last_of('|');
+	if (0 > pos) {
+		pos = 0;
+	}
+	else {
+		pos++;
+	}
+	m_strName = m_strName.substr(pos);
 	m_fDuration = (_float)pAIAnimation->mDuration;
 	m_fTickPerSecond = (_float)pAIAnimation->mTicksPerSecond;
 	m_iNumChannels = pAIAnimation->mNumChannels;
@@ -81,6 +92,9 @@ HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* p
 }
 HRESULT CAnimation::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
+	size_t iNameLength = m_strName.length();
+	WriteFile(hFile, &iNameLength, sizeof(size_t), &dwByte, nullptr);
+	WriteFile(hFile, m_strName.data(), (DWORD)m_strName.length(), &dwByte, nullptr);
 	WriteFile(hFile, &m_fDuration, sizeof(_float), &dwByte, nullptr);
 	WriteFile(hFile, &m_fTickPerSecond, sizeof(_float), &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumChannels, sizeof(_uint), &dwByte, nullptr);
@@ -103,6 +117,14 @@ CAnimation* CAnimation::Create(const vector<CBone*>& Bones, const aiAnimation* p
 
 HRESULT CAnimation::Initialize(HANDLE hFile, DWORD& dwByte)
 {
+	size_t iNameLength = {};
+	if (!ReadFile(hFile, &iNameLength, sizeof(size_t), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_strName.resize(iNameLength);
+	if (!ReadFile(hFile, (void*)m_strName.data(), (DWORD)iNameLength, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	if (!ReadFile(hFile, &m_fDuration, sizeof(_float), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
@@ -162,3 +184,9 @@ void CAnimation::Free()
 	m_CurrentKeyFrameIndices.clear();
 }
 ;
+void CAnimation::Describe_Entity() 
+{
+	if (GUI::CollapsingHeader(m_strName.c_str())) {
+		
+	}
+}

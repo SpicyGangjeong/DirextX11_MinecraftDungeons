@@ -10,7 +10,6 @@
 #include "VerticalSlider.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-#include "Fiona.h"
 #include "SkillSlot.h"
 #include "HotBarPannel.h"
 #include "HpBarPannel.h"
@@ -21,12 +20,13 @@
 #include "ReaperSkillPannel.h"
 #include "SkillPannelCover.h"
 #include "SkillIndicator.h"
-#include "DummyPlayer.h"
 #include "GameInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
 #include "Chunk_Terrain.h"
 #include "Chunk_Block.h"
+#include "Player.h"
+#include "Body_Player.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -255,7 +255,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/VIAPET/VIAPET.fbx", TEXT("Desc_VIAPET")))) {
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/VIAPET/VIAPET.bin", TEXT("Desc_VIAPET")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Reaper/Reaper.bin", TEXT("Desc_Reaper")))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
@@ -266,6 +269,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Player>(g_iStaticLevel, CBody_Player::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(ENUM_CLASS(LEVEL::GAMEPLAY), CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

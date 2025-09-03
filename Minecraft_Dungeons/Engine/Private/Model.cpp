@@ -230,4 +230,20 @@ void CModel::Free()
 
 void CModel::Describe_Entity()
 {
+	GUI::Begin("Model_Desc");
+	for (_uint i = 0; i < m_iNumAnimations; ++i) {
+		if (GUI::Button(m_Animations[i]->Get_Name().c_str())) {
+			Change_AnimationIndex(i, true);
+		}
+	}
+	GUI::End();
+	GUI::Begin("Bone_Desc");
+	_uint iNumBones = (_uint)m_Bones.size();
+	for (_uint i = 0; i < iNumBones; ++i){
+		_float3 vPos = m_Bones[i]->Get_LocalPosition();
+		GUI::PushID(i);
+		GUI::DragFloat3(m_Bones[i]->Get_Name(), (_float*)&vPos, 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
+		GUI::PopID();
+	}
+	GUI::End();
 }

@@ -30,7 +30,7 @@ HRESULT CPartObject::Initialize(void* pArg)
 
     m_pParentTransformCom = pDesc->pParentTransform;
 
-    Safe_AddRef(m_pParentTransformCom);
+    SAFE_ADDREF(m_pParentTransformCom);
 
     return S_OK;
 }

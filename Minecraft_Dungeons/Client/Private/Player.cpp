@@ -25,11 +25,13 @@ HRESULT CPlayer::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	if (FAILED(__super::Initialize(&Desc)))
+	if (FAILED(__super::Initialize(&Desc))){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_PartObjects()))
+	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
+	}
 
 	return S_OK;
 }
