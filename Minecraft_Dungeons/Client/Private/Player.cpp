@@ -3,6 +3,7 @@
 #include "Player.h"
 
 #include "Body_Player.h"
+#include "Camera_Player.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -29,7 +30,11 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_PartObjects())){
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_SubObjects())){
 		return E_FAIL;
 	}
 
@@ -113,6 +118,24 @@ HRESULT CPlayer::Ready_PartObjects()
 
 	/* Part_Body */
 	if (FAILED(Add_PartObject<CBody_Player>(g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
+HRESULT CPlayer::Ready_SubObjects()
+{
+	CCamera_Player::CAMERA_PLAYER_DESC			CameraDesc{};
+	CameraDesc.fFovy = XMConvertToRadians(60.0f);
+	CameraDesc.fNear = 0.1f;
+	CameraDesc.fFar = 500.f;
+	CameraDesc.vEye = _float3(0.f, 10.f, -10.f);
+	CameraDesc.vAt = _float3(0.f, 0.f, 0.f);
+	CameraDesc.fSpeedPerSec = 5.f;
+	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
+	CameraDesc.fMouseSensor = 0.05f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA, &CameraDesc, this, (CGameObject**)(m_pSubCamera)))) {
 		return E_FAIL;
 	}
 

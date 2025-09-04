@@ -18,6 +18,12 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Up(DIK_F1)) {
+		m_bActive = !m_bActive;
+	}
+	if (!m_bActive) {
+		return;
+	}
 	if (m_pGameInstance->Key_Up(DIK_BACKSLASH)) {
 		m_bMovable = !m_bMovable;
 	}
@@ -88,7 +94,8 @@ HRESULT CDebugCamera::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
+	m_bActive = true;
+	m_bBind = true;
 	m_matInitial = *m_pTransformCom->Get_WorldMatrixPtr();
 	return S_OK;
 }

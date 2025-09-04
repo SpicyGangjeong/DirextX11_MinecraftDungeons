@@ -24,8 +24,11 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
-
+	void Activate() { m_bActive = true; }
+	void Deactivate() { m_bActive = false; }
 protected:
+	_bool		m_bActive = false;
+	_bool		m_bBind = false;
 	_float		m_fFovy = {};
 	_float		m_fAspect = {};
 	_float		m_fNear = {};

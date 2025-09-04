@@ -25,6 +25,7 @@
 #include "Chunk.h"
 #include "Chunk_Terrain.h"
 #include "Chunk_Block.h"
+#include "Camera_Player.h"
 #include "Player.h"
 #include "Body_Player.h"
 
@@ -283,6 +284,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Player>(g_iStaticLevel, CCamera_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	//if (FAILED(m_pGameInstance->Add_Prototype<CMarker>(g_iStaticLevel, CMarker::Create(m_pDevice, m_pContext)))) {

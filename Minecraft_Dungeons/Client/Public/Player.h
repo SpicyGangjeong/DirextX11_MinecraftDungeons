@@ -27,6 +27,7 @@ public:
 private:
 	_uint				m_iState = {};
 	class CBody_Player* m_pBodyPart = {};
+	class CCamera_Player* m_pSubCamera= {};
 
 
 private:
@@ -34,6 +35,7 @@ private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_PartObjects();
+	HRESULT Ready_SubObjects();
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
