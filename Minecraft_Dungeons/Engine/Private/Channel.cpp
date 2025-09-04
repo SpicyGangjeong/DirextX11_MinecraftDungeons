@@ -12,7 +12,7 @@ HRESULT CChannel::Initialize(const vector<CBone*>& Bones, const aiNodeAnim* pAIC
 {
 	strcpy_s(m_szName, pAIChannel->mNodeName.data);
 
-	m_iBoneIndex = CModel::Get_BoneIndex(Bones, m_szName);
+	m_iBoneIndex = CModel::Get_BoneIndex(m_szName, Bones);
 	if (-1 == m_iBoneIndex) {
 		return E_FAIL;
 	}

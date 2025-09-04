@@ -17,7 +17,7 @@ void CMarker::Priority_Update(_float fTimeDelta)
 
 void CMarker::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta);
+	// m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CMarker::Late_Update(_float fTimeDelta)

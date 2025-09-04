@@ -49,7 +49,7 @@ HRESULT CDummyCube::Render()
 {
 	ID3D11RasterizerState* pRsOld = {};
 	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
 
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;

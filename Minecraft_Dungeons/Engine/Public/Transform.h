@@ -37,6 +37,9 @@ public:
 	const _float4x4* Get_WorldMatrixPtr() const {
 		return &m_WorldMatrix;
 	}
+	const _matrix Get_XMWorldMatrix() const {
+		return XMLoadFloat4x4(&m_WorldMatrix);
+	}
 	_matrix Get_WorldMatrixInv() const {
 		return XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix));
 	}

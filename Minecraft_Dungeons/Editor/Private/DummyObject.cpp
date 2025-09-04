@@ -43,7 +43,11 @@ void CDummyObject::Update(_float fTimeDelta)
 {
 	m_pModelCom->Play_Animation(fTimeDelta);
 	
-	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
+	_matrix WorldMatrix = XMMatrixMultiply(m_pModelCom->Get_BoneMatrix(7), m_pTransformCom->Get_XMWorldMatrix());
+	
+	
+	
+	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, WorldMatrix.r[3]);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)

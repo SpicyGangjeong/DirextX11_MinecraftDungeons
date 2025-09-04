@@ -11,9 +11,9 @@ private:
 	CAnimation(const CAnimation& rhs);
 	virtual ~CAnimation() = default;
 public:
-	_bool Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
-	void Depart_Animation();
-	vector<_int>* Capture_Bones();
+	_bool			Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
+	void			Depart_Animation();
+	vector<_int>*	Capture_Bones();
 	vector<pair<_int, KEYFRAME*>>& Get_StartFrameInfomations() { return m_StartKeyFrames; }
 	const _string& Get_Name() const { return m_strName; }
 

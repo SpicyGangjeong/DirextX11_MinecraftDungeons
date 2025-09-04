@@ -52,7 +52,7 @@ HRESULT CModel::Initialize(void* pArg)
 	return S_OK;
 }
 
-_int CModel::Get_BoneIndex(vector<class CBone*> Bones, const _char* pBoneName)
+_int CModel::Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones)
 {
 	_int iBoneIndex = {};
 	vector<CBone*>::const_iterator iter = find_if(Bones.begin(), Bones.end(), [&](CBone* pBone)->_bool {
@@ -158,6 +158,16 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	}
 
 	return true;
+}
+
+_matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
+{
+	return m_Bones[iBoneIndex]->Get_CombinedTransformationMatrix();
+}
+
+void CModel::OffsetCombinedTransformationMatrix(_uint iBoneIndex, _matrix OffsetMatrix)
+{
+	m_Bones[iBoneIndex]->OffsetCombinedTransformationMatrix(OffsetMatrix);
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)

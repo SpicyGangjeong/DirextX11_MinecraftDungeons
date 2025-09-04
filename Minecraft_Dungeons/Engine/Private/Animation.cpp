@@ -17,9 +17,8 @@ CAnimation::CAnimation(const CAnimation& rhs)
 	, m_CurrentKeyFrameIndices{ rhs.m_CurrentKeyFrameIndices }
 	, m_StartKeyFrames{ rhs.m_StartKeyFrames }
 	, m_DestBones{ rhs.m_DestBones }
+	, m_strName{ rhs.m_strName }
 {
-	m_strName.reserve(rhs.m_strName.length()); // 주소삭제기 오류 때문에 reserve부터 해줌
-	m_strName = rhs.m_strName;
 	for (auto& pChannel : m_Channels){
 		SAFE_ADDREF(pChannel);
 	}
