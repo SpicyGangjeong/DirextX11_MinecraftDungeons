@@ -99,7 +99,7 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { target, ptPos };
-	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
 		&m_pVIBufferCom, &Desc))) {
 		return E_FAIL;
 	}
@@ -116,12 +116,12 @@ HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;
@@ -161,7 +161,7 @@ CChunk_Terrain* CChunk_Terrain::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 	return pInstance;
 }
 
-CGameObject* CChunk_Terrain::Clone(void* pArg, class CGameObject* pOwner)
+CChunk_Terrain* CChunk_Terrain::Clone(void* pArg, class CGameObject* pOwner)
 {
 	CChunk_Terrain* pInstance = new CChunk_Terrain(*this);
 	pInstance->m_pOwner = pOwner;

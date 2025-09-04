@@ -56,7 +56,7 @@ HRESULT CLevel_LevelViewer::Render()
 
 HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -74,7 +74,7 @@ HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
@@ -96,7 +96,7 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	if (GUI::Button("Load Chunk")) {
 		LoadAsBinary(m_szLevelSavePath);
 		
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
 			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTemplateMarker)))) {
 			assert(false);
 			return E_FAIL;
@@ -197,7 +197,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				}
 
 				CChunk_Terrain* pObject = { nullptr };
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
 					CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					assert(false);
 					return;
@@ -209,7 +209,7 @@ void CLevel_LevelViewer::Ready_Maps()
 					{(*iter).second.Size[0], (*iter).second.Size[2]}
 				};
 
-				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
 					&pObject->m_pVIBufferCom, &Desc))) {
 					assert(false);
 					return;
@@ -225,7 +225,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				}
 
 				CChunk_Terrain* pObject = { nullptr };
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
 					CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					assert(false);
 					return;
@@ -237,7 +237,7 @@ void CLevel_LevelViewer::Ready_Maps()
 					{(*iter).second.Size[0], (*iter).second.Size[2]}
 				};
 
-				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(ENUM_CLASS(LEVEL::STATIC),
+				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
 					&pObject->m_pVIBufferCom, &Desc))) {
 					assert(false);
 					return;
@@ -253,7 +253,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				vector<BLOCKINFO> vBlockContainer = {};
 				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
 				CChunk_Block* pObject = nullptr;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(g_iStaticLevel, CURRENT_LEVEL,
 					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					return;
 				}
@@ -280,7 +280,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				chunkDesc.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
 				chunkDesc.vScale = { (_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2] };
 				chunkDesc.strPathWithID = (*iter).first;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel, CURRENT_LEVEL,
 					LAYER_CUBE, &chunkDesc, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
 					return;
 				}
@@ -371,19 +371,19 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 		CChunk::CHUNK_DESC chunkDesc = {};
 		CChunk* pChunk = { nullptr };
 
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
 			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.m_pTerrain_Walkable)))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
 			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.m_pTerrain_Height)))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL,
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(g_iStaticLevel, CURRENT_LEVEL,
 			LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(ENUM_CLASS(LEVEL::STATIC), 
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel, 
 			CURRENT_LEVEL, LAYER_CUBE, &chunkDesc, nullptr, (CGameObject**)&pChunk))) {
 			return E_FAIL;
 		}
@@ -401,7 +401,7 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 
 HRESULT CLevel_LevelViewer::Load_Model(const _char* pModelFilePath)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedChunk)))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedChunk)))) {
 		return E_FAIL;
 	}
 	return S_OK;

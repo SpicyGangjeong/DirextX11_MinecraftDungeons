@@ -67,7 +67,7 @@ HRESULT CLevel_ObjectViewer::Ready_Lights()
 
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -85,7 +85,7 @@ HRESULT CLevel_ObjectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
@@ -194,17 +194,17 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 #pragma endregion
 #pragma region DUMMY_OBJECT
 	for (int i = 0; i < 1; ++i) {
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
 		/* Com_Shader */
-		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(g_iStaticLevel,
 			&m_pSelectedObject->m_pShaderCom,
 			m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
 			return E_FAIL;
 		}
 		/* Com_Model */
-		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(g_iStaticLevel,
 			&m_pSelectedObject->m_pModelCom,
 			m_pDesc))) {
 			return E_FAIL;
@@ -231,17 +231,17 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 	}
 #pragma region DUMMY_OBJECT
 	for (int i = 0; i < 1; ++i) {
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
 		/* Com_Shader */
-		if (FAILED(m_pSelectedObject->Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(g_iStaticLevel,
 			&m_pSelectedObject->m_pShaderCom,
 			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
 			return E_FAIL;
 		}
 		/* Com_Model */
-		if (FAILED(m_pSelectedObject->Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(g_iStaticLevel,
 			&m_pSelectedObject->m_pModelCom,
 			m_pDesc))) {
 			return E_FAIL;

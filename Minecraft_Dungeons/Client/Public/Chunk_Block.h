@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Client_Define.h"
-#include "GameObject.h"
+#include "PartObject.h"
 
 NS_BEGIN(Engine)
 class CModel;
@@ -11,7 +11,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CChunk_Block final : public CGameObject
+class CChunk_Block final : public CPartObject
 {
 private:
 	CChunk_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -19,9 +19,7 @@ private:
 	virtual ~CChunk_Block() = default;
 
 public:
-	//void Set_Info(vector<BLOCKINFO>& infos) {m_Info = infos;}
-	HRESULT CheckInstanceCapacity(_uint iNeed);
-	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
+	void Set_Info(vector<BLOCKINFO>& infos) {m_Info = infos;}
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -31,7 +29,7 @@ public:
 
 
 private:
-	//vector<BLOCKINFO>	m_Info = {};
+	vector<BLOCKINFO>	m_Info = {};
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Cube* m_pVIBufferCom = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
@@ -41,6 +39,8 @@ private:
 
 
 private:
+	HRESULT CheckInstanceCapacity(_uint iNeed);
+	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;

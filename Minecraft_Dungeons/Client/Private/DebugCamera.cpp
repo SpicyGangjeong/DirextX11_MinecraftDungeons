@@ -109,7 +109,7 @@ HRESULT CDebugCamera::Bind_ShaderResources()
 
 void CDebugCamera::Set_InitialPos()
 {
-	m_pTransformCom->Set_WorldMatrix(&m_matInitial);
+	m_pTransformCom->Set_WorldMatrix(m_matInitial);
 }
 
 CDebugCamera* CDebugCamera::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

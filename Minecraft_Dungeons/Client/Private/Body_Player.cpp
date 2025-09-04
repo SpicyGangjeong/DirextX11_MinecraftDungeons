@@ -62,8 +62,7 @@ void CBody_Player::Update(_float fTimeDelta)
 	m_isAnimFinish = m_pModelCom->Play_Animation(fTimeDelta);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
-		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr())
-		* XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
+		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CBody_Player::Late_Update(_float fTimeDelta)
@@ -122,7 +121,7 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 
 HRESULT CBody_Player::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {

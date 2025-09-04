@@ -20,7 +20,7 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.eWindowMode = WINMODE::WIN;
 	EngineDesc.iWinSizeX = g_iWinSizeX;
 	EngineDesc.iWinSizeY = g_iWinSizeY;
-	EngineDesc.iStaticLevel = ENUM_CLASS(LEVEL::STATIC);
+	EngineDesc.iStaticLevel = g_iStaticLevel;
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 

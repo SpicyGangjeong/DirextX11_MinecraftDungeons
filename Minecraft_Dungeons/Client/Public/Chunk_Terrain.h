@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Client_Define.h"
-#include "GameObject.h"
+#include "PartObject.h"
 
 NS_BEGIN(Engine)
 class CVIBuffer_ChunkTerrain;
@@ -11,7 +11,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CChunk_Terrain final : public CGameObject
+class CChunk_Terrain final : public CPartObject
 {
 private:
 	CChunk_Terrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -24,10 +24,9 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT Picking(_float3& vOut);
 
-	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
 private:
+	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 
@@ -39,7 +38,7 @@ private:
 
 public:
 	static CChunk_Terrain* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
+	virtual CChunk_Terrain* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

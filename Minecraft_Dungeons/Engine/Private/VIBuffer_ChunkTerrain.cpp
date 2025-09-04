@@ -76,7 +76,7 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 	}
 	VIBuffer_ChunkTerrain_Desc* pDesc = static_cast<VIBuffer_ChunkTerrain_Desc*>(pArg);
 
-	m_targetValue = pDesc->target;
+	m_targetValue = pDesc->byteValues;
 	m_targetValue.shrink_to_fit();
 
 	m_iNumVerticesX = pDesc->ptPos.x;
@@ -114,7 +114,7 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 		{
 			_uint		iIndex = i * m_iNumVerticesX + j;
 
-			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3((_float)j, (_float)(pDesc->target[iIndex] & 0xff), (_float)i);
+			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3((_float)j, (_float)(pDesc->byteValues[iIndex] & 0xff), (_float)i);
 			pVertices[iIndex].vNormal = _float3(0.f, 0.f, 0.f);
 			pVertices[iIndex].vTexcoord = _float2(j / (m_iNumVerticesX - 1.f), i / (m_iNumVerticesZ - 1.f));
 		}

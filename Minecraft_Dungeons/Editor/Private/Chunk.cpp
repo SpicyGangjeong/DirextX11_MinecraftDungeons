@@ -195,11 +195,11 @@ HRESULT CChunk::Ready_Components(void* pArg)
 	__super::Ready_Components(pArg);
 
 
-	if (FAILED(Add_Component<CVIBuffer_Cube>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;

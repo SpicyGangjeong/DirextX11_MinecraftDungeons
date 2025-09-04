@@ -43,6 +43,7 @@ namespace Editor {
 #define LAYER_UI			TEXT("Layer_UI")
 #define LAYER_EFFECT		TEXT("Layer_Effect")
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
+#define LAYER_CHUNK			TEXT("Layer_Chunk")
 
 
 #pragma endregion

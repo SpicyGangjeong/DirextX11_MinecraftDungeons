@@ -110,7 +110,7 @@ HRESULT CPlayer::Ready_PartObjects()
 	BodyDesc.pParentTransform = m_pTransformCom;
 
 	/* Part_Body */
-	if (FAILED(Add_PartObject<CBody_Player>(ENUM_CLASS(LEVEL::STATIC), &m_pBodyPart, &BodyDesc))){
+	if (FAILED(Add_PartObject<CBody_Player>(g_iStaticLevel, &m_pBodyPart, &BodyDesc))){
 		return E_FAIL;
 	}
 

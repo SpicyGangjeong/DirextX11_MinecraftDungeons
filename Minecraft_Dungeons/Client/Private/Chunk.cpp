@@ -6,25 +6,28 @@
 
 
 CChunk::CChunk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	: CGameObject(pDevice, pContext)
+	: CContainerObject(pDevice, pContext)
 {
 }
 
 CChunk::CChunk(const CChunk& rhs)
-	: CGameObject(rhs)
+	: CContainerObject(rhs)
 {
 }
 
 void CChunk::Priority_Update(_float fTimeDelta)
 {
+	__super::Priority_Update(fTimeDelta);
 }
 
 void CChunk::Update(_float fTimeDelta)
 {
+	__super::Update(fTimeDelta);
 }
 
 void CChunk::Late_Update(_float fTimeDelta)
 {
+	__super::Late_Update(fTimeDelta);
 }
 
 HRESULT CChunk::Render()
@@ -40,18 +43,31 @@ void CChunk::Rotate(_float fRadian)
 {
 }
 
-HRESULT CChunk::IsPicked()
-{
-	return E_FAIL;
-}
 
-HRESULT CChunk::GenerateProp(CMarker* pMarker, CMarker** pOut)
+HRESULT CChunk::LoadPartObjectsAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	return S_OK;
-}
-
-HRESULT CChunk::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
-{
+	_float4x4 TempWorldMatrix = {};
+	if (!ReadFile(hFile, &TempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pTransformCom->Set_WorldMatrix(TempWorldMatrix);
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_strPathWithID.resize(iSize);
+	if (!ReadFile(hFile, (void*)m_strPathWithID.data(), iSize, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pBlocks->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTerrain_Walkable->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTerrain_Height->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -62,6 +78,31 @@ HRESULT CChunk::Initialize_Prototype()
 
 HRESULT CChunk::Initialize(void* pArg)
 {
+	CTransform::TRANSFORM_DESC Desc{};
+	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+	Desc.fSpeedPerSec = 10.f;
+
+	if (FAILED(__super::Initialize(&Desc))) {
+		return E_FAIL;
+	}
+	CPartObject::PARTOBJECT_DESC partDesc = {};
+	partDesc.pParentTransform = m_pTransformCom;
+
+	if (FAILED(Add_PartObject<CChunk_Terrain>(g_iStaticLevel,
+		&m_pTerrain_Walkable, &partDesc, true))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_PartObject<CChunk_Terrain>(g_iStaticLevel,
+		&m_pTerrain_Height, &partDesc, true))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_PartObject<CChunk_Block>(g_iStaticLevel, 
+		&m_pBlocks, &partDesc))) {
+		return E_FAIL;
+	}
+	CChunk::CHUNK_DESC* pDesc = static_cast<CHUNK_DESC*>(pArg);
+	LoadPartObjectsAsBinary(pDesc->hFile, *pDesc->dwByte);
+	
 	return S_OK;
 }
 

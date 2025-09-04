@@ -119,6 +119,20 @@ struct INSTANCEBLOCK
 	};
 };
 
+
+typedef struct tagBlockInfo {
+	float				BlockPos[3];
+	unsigned char		BlockID;
+	unsigned char		BlockRenderSpace;
+	unsigned char		BlockMasks[3];
+	// CUBE_RIGHT			0
+	// CUBE_LEFT			1
+	// CUBE_TOP				2
+	// CUBE_BOTTOM			3
+	// CUBE_FRONT			4
+	// CUBE_BACK			5
+}BLOCKINFO;
+
 typedef struct tagKeyFrame
 {
 	XMFLOAT3		vScale;
