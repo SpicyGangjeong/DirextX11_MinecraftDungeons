@@ -169,6 +169,9 @@
     <Filter Include="02.GameObjects\Player\Weapon">
       <UniqueIdentifier>{f3ef1d2e-8328-47e0-b3fe-e2417499b8fd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Player\Camera_Player">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
     <Filter Include="02.GameObjects\Environment">
       <UniqueIdentifier>{35a9ff29-2eca-4010-a625-e03bc7063f07}</UniqueIdentifier>
     </Filter>
@@ -183,9 +186,6 @@
     </Filter>
     <Filter Include="02.GameObjects\Chunk">
       <UniqueIdentifier>{502328cb-de75-40b3-9d85-9d41fc1dba38}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Player\Camera_Player">
-      <UniqueIdentifier>{9dad90bc-934f-4037-85d8-c95f23fc7251}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -342,9 +342,6 @@
     <ClInclude Include="..\Public\Chunk_Terrain.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Camera_Player.h">
-      <Filter>02.GameObjects\Player\Camera_Player</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -500,9 +497,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Camera_Player.cpp">
-      <Filter>02.GameObjects\Player\Camera_Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

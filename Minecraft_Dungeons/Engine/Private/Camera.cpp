@@ -36,9 +36,6 @@ HRESULT CCamera::Initialize(void* pArg)
 
 HRESULT CCamera::Bind_Matrices()
 {
-    if (false == m_bBind) {
-        return E_FAIL;
-    }
     m_pGameInstance->Set_Transform(D3DTS::VIEW, XMMatrixInverse(nullptr, XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr())));
     m_pGameInstance->Set_Transform(D3DTS::PROJ, XMMatrixPerspectiveFovLH(m_fFovy, m_fAspect, m_fNear, m_fFar));
 
