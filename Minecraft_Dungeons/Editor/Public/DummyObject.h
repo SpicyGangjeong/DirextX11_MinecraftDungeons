@@ -34,6 +34,7 @@ private:
 	HRESULT Ready_Shadow();
 
 	class CDummyCube* m_pShadowPos = { nullptr };
+	_matrix m_PrevAnimMatrix = {};
 
 public:
 	static CDummyObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

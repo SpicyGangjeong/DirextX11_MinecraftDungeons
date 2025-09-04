@@ -81,7 +81,7 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_pTransformCom->Set_WorldMatrix(&tempWorldMatrix);
+	m_pTransformCom->Set_WorldMatrix(tempWorldMatrix);
 	DWORD iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
 		return E_FAIL;

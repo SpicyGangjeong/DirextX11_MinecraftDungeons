@@ -165,9 +165,9 @@ _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
 	return m_Bones[iBoneIndex]->Get_CombinedTransformationMatrix();
 }
 
-void CModel::OffsetCombinedTransformationMatrix(_uint iBoneIndex, _matrix OffsetMatrix)
+void CModel::Set_BoneCombinedTransformationMatrix(_uint iBoneIndex, _fmatrix dstMatrix)
 {
-	m_Bones[iBoneIndex]->OffsetCombinedTransformationMatrix(OffsetMatrix);
+	XMStoreFloat4x4(m_Bones[iBoneIndex]->Get_CombinedTransformationMatrixPtr(), dstMatrix);
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)
@@ -243,7 +243,7 @@ void CModel::Describe_Entity()
 	GUI::Begin("Model_Desc");
 	for (_uint i = 0; i < m_iNumAnimations; ++i) {
 		if (GUI::Button(m_Animations[i]->Get_Name().c_str())) {
-			Change_AnimationIndex(i, true);
+			Change_AnimationIndex(i, false);
 		}
 	}
 	GUI::End();

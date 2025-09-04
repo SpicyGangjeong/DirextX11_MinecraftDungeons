@@ -18,7 +18,7 @@ public:
 	void Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop);	// 애니메이션을 다른 인덱스로 변경함
 	_bool Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
 	_matrix Get_BoneMatrix(_uint iBoneIndex);
-	void OffsetCombinedTransformationMatrix(_uint iBoneIndex, _matrix OffsetMatrix);
+	void Set_BoneCombinedTransformationMatrix(_uint iBoneIndex, _fmatrix dstMatrix);
 
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);

@@ -13,11 +13,8 @@ public:
 	_matrix Get_CombinedTransformationMatrix() const {
 		return XMLoadFloat4x4(&m_CombinedTransformationMatrix);
 	}
-	const _float4x4* Get_CombinedTransformationMatrixPtr() const {
+	_float4x4* Get_CombinedTransformationMatrixPtr() {
 		return &m_CombinedTransformationMatrix;
-	}
-	void OffsetCombinedTransformationMatrix(_matrix OffsetMatrix) {
-		XMMatrixMultiply(XMLoadFloat4x4(&m_CombinedTransformationMatrix), OffsetMatrix);
 	}
 	_bool Compare_Name(const _char* pBoneName) const {
 		return !strcmp(pBoneName, m_szName);

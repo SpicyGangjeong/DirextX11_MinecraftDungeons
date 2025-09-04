@@ -129,7 +129,7 @@ HRESULT CChunk::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &TempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_pTransformCom->Set_WorldMatrix(&TempWorldMatrix);
+	m_pTransformCom->Set_WorldMatrix(TempWorldMatrix);
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;

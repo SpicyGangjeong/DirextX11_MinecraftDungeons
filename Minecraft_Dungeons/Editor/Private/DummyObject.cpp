@@ -31,7 +31,7 @@ HRESULT CDummyObject::Initialize(void* pArg)
 	if (FAILED(Ready_Shadow())) {
 		return E_FAIL;
 	}
-
+	m_PrevAnimMatrix = XMMatrixIdentity();
 	return S_OK;
 }
 
@@ -41,13 +41,21 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Up(DIK_HOME)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(0.f, 0.f, 0.f, 1.f));
+		m_PrevAnimMatrix = XMMatrixIdentity();
+	}
 	m_pModelCom->Play_Animation(fTimeDelta);
-	
-	_matrix WorldMatrix = XMMatrixMultiply(m_pModelCom->Get_BoneMatrix(7), m_pTransformCom->Get_XMWorldMatrix());
-	
-	
-	
-	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, WorldMatrix.r[3]);
+
+	//_matrix currAnimMatrix = m_pModelCom->Get_BoneMatrix(7);
+	//XMMATRIX deltaAnimMatrix = XMMatrixMultiply( XMMatrixInverse(nullptr, m_PrevAnimMatrix), currAnimMatrix );
+	m_pModelCom->Set_BoneCombinedTransformationMatrix(7, m_PrevAnimMatrix);
+	//_matrix xmmatWorld = XMMatrixMultiply(deltaAnimMatrix, m_pTransformCom->Get_XMWorldMatrix());
+	//GUI::DragFloat3("", (_float*)&deltaAnimMatrix.r[3]);
+	//m_pTransformCom->Set_State(STATE::POSITION, xmmatWorld.r[3]);
+
+	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
+	//m_PrevAnimMatrix = currAnimMatrix;
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
@@ -128,6 +136,8 @@ HRESULT CDummyObject::Ready_Shadow()
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), LAYER_BACKGROUND, nullptr, this, reinterpret_cast<CGameObject**>(&m_pShadowPos)))) {
 		return E_FAIL;
 	}
+	_float3 temp = { 0.5f, 0.5f, 0.5f };
+	m_pShadowPos->Get_Component<CTransform>()->Set_Scale(temp);
 	return S_OK;
 }
 
