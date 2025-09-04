@@ -68,7 +68,7 @@ HRESULT CDummyObject::Render()
 {
 	ID3D11RasterizerState* pRsOld = {};
 	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
 
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;

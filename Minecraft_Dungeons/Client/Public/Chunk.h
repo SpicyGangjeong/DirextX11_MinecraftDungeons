@@ -26,6 +26,8 @@ public:
 
 	HRESULT LoadPartObjectsAsBinary(HANDLE hFile, DWORD& dwByte);
 
+	void Move(_fvector fvMovement);
+	void Rotate(_float fRadian);
 private:
 	_uint m_iWidthX = {};
 	_uint m_iWidthY = {};
@@ -41,8 +43,6 @@ private:
 	virtual HRESULT Ready_Components(void* pArg) override;
 	HRESULT Bind_ShaderResources() override;
 
-	void Move(_fvector fvMovement);
-	void Rotate(_float fRadian);
 
 public:
 	static CChunk* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

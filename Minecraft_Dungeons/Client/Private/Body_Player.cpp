@@ -72,8 +72,13 @@ void CBody_Player::Late_Update(_float fTimeDelta)
 
 HRESULT CBody_Player::Render()
 {
-	if (FAILED(Bind_ShaderResources()))
+	ID3D11RasterizerState* pRsOld = {};
+	m_pContext->RSGetState(&pRsOld);
+	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
+
+	if (FAILED(Bind_ShaderResources())){
 		return E_FAIL;
+	}
 
 
 
@@ -82,9 +87,9 @@ HRESULT CBody_Player::Render()
 
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices")))
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
 			return E_FAIL;
-
+		}
 		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
 			return E_FAIL;
 		/*if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
@@ -121,7 +126,7 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 
 HRESULT CBody_Player::Bind_ShaderResources()
 {
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", &m_CombinedWorldMatrix))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
@@ -160,6 +165,8 @@ CBody_Player* CBody_Player::Clone(void* pArg, class CGameObject* pOWner)
 
 void CBody_Player::Free()
 {
+	SAFE_RELEASE(m_pModelCom);
+	SAFE_RELEASE(m_pShaderCom);
 }
 
 void CBody_Player::Describe_Entity()

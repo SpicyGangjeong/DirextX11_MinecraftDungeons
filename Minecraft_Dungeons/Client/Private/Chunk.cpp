@@ -37,10 +37,19 @@ HRESULT CChunk::Render()
 
 void CChunk::Move(_fvector fvMovement)
 {
+	m_pTransformCom->Move(fvMovement);
+	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
+	m_pTerrain_Walkable->Get_Component<CTransform>()->Move(fvMovement);
+	m_pTerrain_Height->Get_Component<CTransform>()->Move(fvMovement);
 }
 
 void CChunk::Rotate(_float fRadian)
 {
+	_fvector fvUp = XMVectorSet(0.f, 1.f, 0.f, 0.f);
+	m_pTransformCom->Rotation(fvUp, fRadian);
+	m_pBlocks->Get_Component<CTransform>()->Rotation(fvUp, fRadian);
+	m_pTerrain_Walkable->Get_Component<CTransform>()->Rotation(fvUp, fRadian);
+	m_pTerrain_Height->Get_Component<CTransform>()->Rotation(fvUp, fRadian);
 }
 
 

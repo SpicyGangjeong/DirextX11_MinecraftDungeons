@@ -5,8 +5,6 @@
 #include "GamePlayCanvas.h"
 #include "Player.h"
 #include "Chunk.h"
-#include "Chunk_Terrain.h"
-#include "Chunk_Block.h"
 
 
 
@@ -88,6 +86,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+
 	return S_OK;
 }
 
@@ -167,6 +166,7 @@ HRESULT CLevel_GamePlay::LoadChunksAsBinary(_string strPath)
 			return E_FAIL;
 		}
 		m_CombinedChunk.push_back(pChunk);
+		pChunk->Move(pChunk->Get_Component<CTransform>()->Get_State(STATE::POSITION) * -1.f);
 	}
 
 	CloseHandle(hFile);
