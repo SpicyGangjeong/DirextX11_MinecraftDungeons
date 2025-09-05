@@ -13,7 +13,7 @@ public:
 	_bool		IsLerping() { return m_bLerping; }
 	_bool		Update_TransformationMatrices(const vector<class CBone*>& Bones, _float fTimeDelta);
 	HRESULT		Initialize(_uint iNumBone, _float fTickPerSecond, const vector<class CBone*>& Bones);
-	void		Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& StartFrames, vector<LERPDESC>& EndFrames, _float fDuration);
+	void		Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& StartFrames, vector<LERPDESC>& EndFrames, _float fDuration, _uint iRootBoneIndex);
 
 private:
 	_float					m_fCurrentTrackPosition = {};	// 현재 트랙 위치

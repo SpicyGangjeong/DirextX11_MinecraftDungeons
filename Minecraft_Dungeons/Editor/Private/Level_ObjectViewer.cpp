@@ -241,7 +241,7 @@ HRESULT CLevel_ObjectViewer::Combined_Load()
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 0.25f);
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
 		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
 			m_pGameInstance->Random(0.f, 10.f),
 			4.f,

@@ -49,7 +49,7 @@ HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fTickPerSecond, const vecto
 	}
 	return S_OK;
 }
-void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& StartFrames, vector<LERPDESC>& EndFrames, _float fDuration)
+void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& StartFrames, vector<LERPDESC>& EndFrames, _float fDuration, _uint iRootBoneIndex)
 {
 	{ // √ ±‚»≠
 		
@@ -79,6 +79,7 @@ void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& Start
 			m_Movable[iIndex] = true;
 			m_Channels[iIndex]->Set_Frame(0, StartFrames[i].tagKeyFrame);
 		}
+		//m_Movable[iRootBoneIndex] = false;
 	}
 }
 CLerpAnim* CLerpAnim::Create(_uint iNumBone, _float fTickPerSecond, const vector<CBone*>& Bones)

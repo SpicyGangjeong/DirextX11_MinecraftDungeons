@@ -69,7 +69,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	vector<LERPDESC> LerpEndFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();
 
 	// 럴프 애니메이션 시작
-	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fDuration);
+	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fDuration, m_iRootBoneIndex);
 
 	// 대상 애니메이션으로 이동
 	m_iCurrentAnimIndex = iAnimationIndex;
@@ -113,15 +113,23 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	for (int i = 0; i < m_Bones.size(); ++i)
 	{
 		m_Bones[i]->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
-		if (i == m_iRootBoneIndex && true != m_pLerpAnim->IsLerping()) {
-			_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
-			XMMATRIX deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix);
+		
+		if (i == m_iRootBoneIndex) {
+			if (true == m_pLerpAnim->IsLerping()) {
+				_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
+				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
+				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
+			}
+			else {
+				_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
+				XMMATRIX deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix);
 
-			deltaAnimMatrix.r[3] = XMVectorSetW(deltaAnimMatrix.r[3], 0.f);
-			m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
-			m_PrevAnimationMatrix = currAnimMatrix;
-			currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
-			m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
+				deltaAnimMatrix.r[3] = XMVectorSetW(deltaAnimMatrix.r[3], 0.f);
+				m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
+				m_PrevAnimationMatrix = currAnimMatrix;
+				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
+				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
+			}
 		}
 	}
 
