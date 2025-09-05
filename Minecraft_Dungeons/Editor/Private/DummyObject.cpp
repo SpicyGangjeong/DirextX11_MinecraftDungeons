@@ -47,7 +47,7 @@ void CDummyObject::Update(_float fTimeDelta)
 	}
 	m_pModelCom->Play_Animation(fTimeDelta);
 
-	m_pShadowPos->Get_Component<CTransform>()->Move(m_pModelCom->Get_BoneMatrix(2).r[3]);
+	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)

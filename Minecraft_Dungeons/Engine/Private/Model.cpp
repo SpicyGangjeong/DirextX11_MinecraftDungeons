@@ -40,7 +40,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
 	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
 
-	m_PrevAnimationMatrix = XMMatrixIdentity();
+	m_PrevAnimationMatrix = Get_BoneMatrix(m_iRootBoneIndex);
 
 
 	m_Animations[m_iCurrentAnimIndex]->Depart_Animation(); // 애니메이션 종료 이벤트 ( 럴프애님은 자체적으로 불림 )
@@ -110,15 +110,22 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 		m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
 	}
 
-	for (auto& pBone : m_Bones) // 본 업데이트
+	for (int i = 0; i < m_Bones.size(); ++i)
 	{
-		pBone->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
+		m_Bones[i]->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
+		if (i == m_iRootBoneIndex && true != m_pLerpAnim->IsLerping()) {
+			_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
+			XMMATRIX deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix);
+
+			deltaAnimMatrix.r[3] = XMVectorSetW(deltaAnimMatrix.r[3], 0.f);
+			m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
+			m_PrevAnimationMatrix = currAnimMatrix;
+			currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
+			m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
+		}
 	}
 
-	_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
-	XMMATRIX deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix);
-	m_pTransform->Move(deltaAnimMatrix.r[3]);
-	m_PrevAnimationMatrix = currAnimMatrix;
+
 
 	return true;
 }

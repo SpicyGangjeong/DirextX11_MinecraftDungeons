@@ -16,6 +16,9 @@ public:
 	_float4x4* Get_CombinedTransformationMatrixPtr() {
 		return &m_CombinedTransformationMatrix;
 	}
+	void Set_CombinedTransformationMatrixPtr(_matrix& newMatrix) {
+		return XMStoreFloat4x4(&m_CombinedTransformationMatrix, newMatrix);
+	}
 	_bool Compare_Name(const _char* pBoneName) const {
 		return !strcmp(pBoneName, m_szName);
 	}
