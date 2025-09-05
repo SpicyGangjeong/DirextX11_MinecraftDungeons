@@ -31,14 +31,12 @@ HRESULT CLevel_ObjectViewer::Initialize()
 	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
 		return E_FAIL;
 	}
-	if (FAILED(Ready_Layer_Cubes(TEXT("Layer_Cubes")))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
 void CLevel_ObjectViewer::Update(_float fTimeDelta)
 {
+	Render_Log();
 	if (m_bWelcome) {
 		if (FAILED(Render_Welcome())) {
 			assert(false);
@@ -92,17 +90,11 @@ HRESULT CLevel_ObjectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_ObjectViewer::Ready_Layer_Cubes(const _wstring& strLayerTag)
-{
-	return S_OK;
-}
-
 HRESULT CLevel_ObjectViewer::Render_Welcome()
 {
 	GUI::Begin("option");
 
 	static int item_current = 1;
-	
 	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, IM_ARRAYSIZE(CInformation::GetInstance()->m_szModelPaths));
 	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
@@ -128,12 +120,20 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		else {
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
 		}
-		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform))) {
+		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
 			return E_FAIL;
 		}
 	}
 	GUI::End();
 	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Render_Log()
+{
+	GUI::Begin("LOG");
+	GUI::Text(item_Log.c_str());
+	GUI::End();
+	return E_NOTIMPL;
 }
 
 HRESULT CLevel_ObjectViewer::Render_ObjectOption()
@@ -149,11 +149,100 @@ HRESULT CLevel_ObjectViewer::Render_ObjectOption()
 	return S_OK;
 }
 
-HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix)
+HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix, _uint iRootBoneIndex)
+{
+	if (FAILED(Assimp_Model_Load(pModelFilePath, eType, PreTransformMatrix, iRootBoneIndex))) {
+		return E_FAIL;
+	}
+#pragma region DUMMY_OBJECT
+	if (FAILED(Create_Model())) {
+		return E_FAIL;
+	}
+#pragma endregion
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
+{
+	if (FAILED(m_pGameInstance->Load_Model_Desc(m_strPath.c_str(), TEXT("Desc_DummyObject")))) {
+		return E_FAIL;
+	}
+	m_pDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));
+	if (nullptr == m_pDesc) {
+		return E_FAIL;
+	}
+#pragma region DUMMY_OBJECT
+	if (FAILED(Create_Model())) {
+		return E_FAIL;
+	}
+#pragma endregion
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Load_Model()
+{
+
+	for (_uint i = 0; i < CInformation::GetInstance()->iNumModel; ++i) {
+		const _char keyCount = 'v';
+		m_strKey = i;
+		_matrix matPreTransform = XMMatrixIdentity();
+		if (2 == i) {
+			matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		}
+		else {
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		}
+		if (FAILED(Assimp_Model_Load(
+			CInformation::GetInstance()->m_szModelPaths[i],
+			CInformation::GetInstance()->m_eModelTypes[i],
+			matPreTransform,
+			CInformation::GetInstance()->m_iModelRootBoneIndex[i] ))) 
+		{
+			return E_FAIL;
+		}
+		Save_Model(
+			CInformation::GetInstance()->m_szModelPaths[i]
+		);
+	}
+	
+	return E_NOTIMPL;
+}
+
+HRESULT CLevel_ObjectViewer::Create_Model()
+{
+	for (int i = 0; i < 1; ++i) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
+			return E_FAIL;
+		}
+		/* Com_Shader */
+		if (FAILED(m_pSelectedObject->Add_Component<CShader>(g_iStaticLevel,
+			&m_pSelectedObject->m_pShaderCom,
+			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			return E_FAIL;
+		}
+		/* Com_Model */
+		if (FAILED(m_pSelectedObject->Add_Component<CModel>(g_iStaticLevel,
+			&m_pSelectedObject->m_pModelCom,
+			m_pDesc))) {
+			return E_FAIL;
+		}
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
+		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+			m_pGameInstance->Random(0.f, 10.f),
+			4.f,
+			m_pGameInstance->Random(0.f, 10.f),
+			1.f));
+		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
+	}
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Assimp_Model_Load(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix, _uint iRootBoneIndex)
 {
 	m_pDesc = new MODEL_DESC;
 	m_pGameInstance->Load_Model_Desc(CMyTools::ToWstring(m_strKey).c_str(), m_pDesc);
 	m_pDesc->eType = eType;
+	m_pDesc->iRootBoneIndex = iRootBoneIndex;
 	XMStoreFloat4x4(&m_pDesc->PreTransformMatrix, PreTransformMatrix);
 
 	_uint			iFlag = {};
@@ -192,63 +281,6 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 		return E_FAIL;
 	}
 #pragma endregion
-#pragma region DUMMY_OBJECT
-	if (FAILED(Combined_Load())) {
-		return E_FAIL;
-	}
-#pragma endregion
-	return S_OK;
-}
-
-HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
-{
-	if (FAILED(m_pGameInstance->Load_Model_Desc(m_strPath.c_str(), TEXT("Desc_DummyObject")))) {
-		return E_FAIL;
-	}
-	m_pDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_DummyObject"));
-	if (nullptr == m_pDesc) {
-		return E_FAIL;
-	}
-#pragma region DUMMY_OBJECT
-	if (FAILED(Combined_Load())) {
-		return E_FAIL;
-	}
-#pragma endregion
-	return S_OK;
-}
-
-HRESULT CLevel_ObjectViewer::Load_Model()
-{
-
-	return E_NOTIMPL;
-}
-
-HRESULT CLevel_ObjectViewer::Combined_Load()
-{
-	for (int i = 0; i < 5; ++i) {
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-			return E_FAIL;
-		}
-		/* Com_Shader */
-		if (FAILED(m_pSelectedObject->Add_Component<CShader>(g_iStaticLevel,
-			&m_pSelectedObject->m_pShaderCom,
-			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-			return E_FAIL;
-		}
-		/* Com_Model */
-		if (FAILED(m_pSelectedObject->Add_Component<CModel>(g_iStaticLevel,
-			&m_pSelectedObject->m_pModelCom,
-			m_pDesc))) {
-			return E_FAIL;
-		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
-		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
-			m_pGameInstance->Random(0.f, 10.f),
-			4.f,
-			m_pGameInstance->Random(0.f, 10.f),
-			1.f));
-		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
-	}
 	return S_OK;
 }
 
@@ -275,7 +307,9 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	if (hFile == INVALID_HANDLE_VALUE)
 	{
-		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		item_Log.append(szTextureFilePath);
+		item_Log.append("Save Fail\n");
+		//MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
 		CloseHandle(hFile);
 		return E_FAIL;
 	}
@@ -292,6 +326,7 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 	WriteFile(hFile, &iNumAnimation, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->eType, sizeof(MODEL), &dwByte, nullptr);
 	WriteFile(hFile, &m_pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr);
+	WriteFile(hFile, &m_pDesc->iRootBoneIndex, sizeof(_uint), &dwByte, nullptr);
 	for (_uint i = 0; i < iNumBone; ++i) { // 본 저장구문
 		if (FAILED((*m_pDesc->pBones)[i]->SaveAsBinary(hFile, dwByte))) {
 			return E_FAIL;
@@ -315,7 +350,9 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	CloseHandle(hFile);
 
-	MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
+	item_Log.append(szTextureFilePath);
+	item_Log.append("Save Success\n");
+	//MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
 
 	return S_OK;
 }

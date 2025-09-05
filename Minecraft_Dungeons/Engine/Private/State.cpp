@@ -11,11 +11,6 @@ FSM::CState::CState(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 }
 
-HRESULT FSM::CState::Initialize(void* pArg)
-{
-	return S_OK;
-}
-
 void FSM::CState::Free()
 {
 	__super::Free();

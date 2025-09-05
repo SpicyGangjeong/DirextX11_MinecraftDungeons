@@ -690,7 +690,9 @@
     <ClInclude Include="..\Public\State.h">
       <Filter>02.Element\04.State</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\FSM.h" />
+    <ClInclude Include="..\Public\FSM.h">
+      <Filter>02.Element\04.State\00.Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -840,7 +842,9 @@
     <ClCompile Include="..\Private\State.cpp">
       <Filter>02.Element\04.State</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\FSM.cpp" />
+    <ClCompile Include="..\Private\FSM.cpp">
+      <Filter>02.Element\04.State\00.Manager</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">

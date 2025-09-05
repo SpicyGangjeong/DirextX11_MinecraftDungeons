@@ -13,7 +13,7 @@ private:
 	CInformation();
 	virtual ~CInformation() = default;
 public:
-
+	const _uint iNumModel = 7;
 	const char* const	m_szModelPaths[7] = {
 			"../Bin/Resources/Models/Player/player.fbx",
 			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
@@ -40,6 +40,15 @@ public:
 			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM
+	};
+	const _uint	m_iModelRootBoneIndex[7] = {
+			0,
+			0,
+			3,
+			0,
+			16,
+			2,
+			0
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {

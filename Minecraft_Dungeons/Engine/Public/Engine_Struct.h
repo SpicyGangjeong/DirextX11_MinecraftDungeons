@@ -21,6 +21,7 @@ typedef struct tagModelDesc {
 	vector<class CAnimation*>* pAnimations = { nullptr };
 	MODEL eType = {};
 	_float4x4 PreTransformMatrix = {};
+	_uint iRootBoneIndex = {};
 }MODEL_DESC;
 
 

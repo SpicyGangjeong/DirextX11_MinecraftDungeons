@@ -169,6 +169,7 @@ HRESULT CModel::Initialize(void* pArg)
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;
+	m_iRootBoneIndex = pDesc->iRootBoneIndex;
 
 	_uint iNumBones = (_uint)(pDesc->pBones->size());	// 본을 그대로 깊은복사, 본은 객체마다 모두 다른 본으로 가지고 있음
 	m_Bones.reserve(iNumBones);

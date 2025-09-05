@@ -184,9 +184,6 @@
     <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
       <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Chunk">
-      <UniqueIdentifier>{502328cb-de75-40b3-9d85-9d41fc1dba38}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
