@@ -154,6 +154,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Body_Player.h" />
+    <ClInclude Include="..\Public\Camera_Player.h" />
     <ClInclude Include="..\Public\CharacterPannel.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
@@ -207,6 +208,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Body_Player.cpp" />
+    <ClCompile Include="..\Private\Camera_Player.cpp" />
     <ClCompile Include="..\Private\CharacterPannel.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />

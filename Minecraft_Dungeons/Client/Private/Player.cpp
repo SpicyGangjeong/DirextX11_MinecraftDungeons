@@ -1,8 +1,8 @@
 #include "pch.h"
-
+#include "Camera_Player.h"
 #include "Player.h"
-
 #include "Body_Player.h"
+#include "Layer.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -44,44 +44,28 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
+	CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
+
+	if (m_pGameInstance->Key_Pressing(DIK_W)) {
+		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransformCom->Go_Straight(fTimeDelta));
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_S)) {
+		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransformCom->Go_Backward(fTimeDelta));
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_A)) {
+		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), -fTimeDelta);
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_D)) {
+		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta);
+	}
 	if (GetKeyState(VK_SPACE) & 0x8000)
 	{
 		m_iState |= STATE::STATE_ATTACK;
 	}
+	
+	
 
-	if (GetKeyState(VK_DOWN) & 0x8000)
-	{
-		m_pTransformCom->Go_Backward(fTimeDelta);
-	}
 
-	if (GetKeyState(VK_LEFT) & 0x8000)
-	{
-		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta * -1.f);
-	}
-
-	if (GetKeyState(VK_RIGHT) & 0x8000)
-	{
-		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta);
-	}
-
-	if (GetKeyState(VK_UP) & 0x8000)
-	{
-		m_pTransformCom->Go_Straight(fTimeDelta);
-
-		if (m_iState & STATE_IDLE) {
-			m_iState ^= STATE_IDLE;
-		}
-
-		m_iState |= STATE_WALK;
-	}
-	else
-	{
-		if (m_iState & STATE_WALK) {
-			m_iState ^= STATE_WALK;
-		}
-
-		m_iState |= STATE_IDLE;
-	}
 
 	__super::Update(fTimeDelta);
 }

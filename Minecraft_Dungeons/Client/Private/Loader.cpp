@@ -27,6 +27,7 @@
 #include "Chunk_Block.h"
 #include "Player.h"
 #include "Body_Player.h"
+#include "Camera_Player.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -272,6 +273,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Player>(g_iStaticLevel, CCamera_Player::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(g_iStaticLevel, CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;

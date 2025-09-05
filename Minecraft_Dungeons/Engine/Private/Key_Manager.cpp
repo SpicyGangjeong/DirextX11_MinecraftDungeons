@@ -120,10 +120,6 @@ void CKey_Manager::Update()
 	m_pKeyBoard->GetDeviceState(DIK_MAX + 1, m_byNewKeyState);
 	m_pMouse->GetDeviceState(sizeof(m_tNewMouseState), &m_tNewMouseState);
 
-	//GUI::Begin("Mouse_State");
-	//GUI::Text("%d %d %d", m_tNewMouseState.lX, m_tNewMouseState.lY, m_tNewMouseState.lZ);
-	//GUI::Text("%d %d %d", m_tNewMouseState.rgbButtons[0], m_tNewMouseState.rgbButtons[1], m_tNewMouseState.rgbButtons[2]);
-	//GUI::End();
 }
 
 HRESULT CKey_Manager::Initialize(HINSTANCE hInst, HWND hWnd)

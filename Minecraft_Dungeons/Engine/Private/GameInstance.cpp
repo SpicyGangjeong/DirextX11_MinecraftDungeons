@@ -345,7 +345,15 @@ _bool CGameInstance::Mouse_StopMove()
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	return m_pMouse_Manager->Get_MouseMove();
+	_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
+	_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
+
+	GUI::Begin("Mouse_State");
+	GUI::Text("%d %d %d", (_int)vMouseMove.x, (_int)vMouseMove.y, (_int)vMouseMove.z);
+	GUI::Text("%d %d %d", (_int)vKeyMove.x, (_int)vKeyMove.y, (_int)vKeyMove.z);
+	GUI::End();
+	vMouseMove.z = vKeyMove.z;
+	return vMouseMove;
 }
 
 void    CGameInstance::Picking()

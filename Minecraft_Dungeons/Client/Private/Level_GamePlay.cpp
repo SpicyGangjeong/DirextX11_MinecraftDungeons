@@ -4,8 +4,10 @@
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
 #include "Player.h"
+#include "Camera_Player.h"
 #include "Chunk.h"
 #include "Terrain.h"
+#include "Layer.h"
 
 
 
@@ -21,11 +23,11 @@ HRESULT CLevel_GamePlay::Initialize()
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
+	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
+	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
 
@@ -100,7 +102,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Chunk(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
-	CDebugCamera::CAMERA_DEBUG_DESC			CameraDesc{};
+	CCamera_Player::CAMERA_PLAYER_DESC			CameraDesc{};
 	CameraDesc.fFovy = XMConvertToRadians(60.0f);
 	CameraDesc.fNear = 0.1f;
 	CameraDesc.fFar = 500.f;
@@ -109,8 +111,10 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fSpeedPerSec = 5.f;
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
+	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
+	CameraDesc.fDistance = 10.f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 

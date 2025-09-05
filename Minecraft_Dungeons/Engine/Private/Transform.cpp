@@ -73,52 +73,64 @@ HRESULT CTransform::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CTransform::Go_Straight(_float fTimeDelta)
+_vector CTransform::Go_Straight(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vLook = Get_State(STATE::LOOK);
-	vPos += XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Backward(_float fTimeDelta)
+_vector CTransform::Go_Backward(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vLook = Get_State(STATE::LOOK);
-	vPos -= XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
-void CTransform::Go_Left(_float fTimeDelta)
+_vector CTransform::Go_Left(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vRight = Get_State(STATE::RIGHT);
-	vPos -= XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
-void CTransform::Go_Right(_float fTimeDelta)
+_vector CTransform::Go_Right(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vRight = Get_State(STATE::RIGHT);
-	vPos += XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Up(_float fTimeDelta)
+_vector CTransform::Go_Up(_float fTimeDelta)
 {
-	_vector vPos = Get_State(STATE::POSITION);
-	_vector vUp = Get_State(STATE::UP);
-	vPos += XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vPos = Get_State(STATE::POSITION);
+	_vector		vUp = Get_State(STATE::UP);
+	_vector		vMomentum = XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Down(_float fTimeDelta)
+_vector CTransform::Go_Down(_float fTimeDelta)
 {
-	_vector vPos = Get_State(STATE::POSITION);
-	_vector vUp = Get_State(STATE::UP);
-	vPos -= XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vPos = Get_State(STATE::POSITION);
+	_vector		vUp = Get_State(STATE::UP);
+	_vector		vMomentum = XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)

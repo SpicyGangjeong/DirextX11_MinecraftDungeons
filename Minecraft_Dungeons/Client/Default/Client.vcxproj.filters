@@ -339,6 +339,9 @@
     <ClInclude Include="..\Public\Chunk_Terrain.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Camera_Player.h">
+      <Filter>02.GameObjects\Player\Camera_Player</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -494,6 +497,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Camera_Player.cpp">
+      <Filter>02.GameObjects\Player\Camera_Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

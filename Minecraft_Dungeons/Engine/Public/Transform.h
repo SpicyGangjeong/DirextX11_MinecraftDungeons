@@ -33,12 +33,12 @@ public:
 	const _matrix Get_XMWorldMatrix() const { return XMLoadFloat4x4(&m_WorldMatrix); }
 	const _matrix Get_WorldMatrixInv() const { return XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix)); }
 public:
-	void Go_Straight(_float fTimeDelta);
-	void Go_Backward(_float fTimeDelta);
-	void Go_Left(_float fTimeDelta);
-	void Go_Right(_float fTimeDelta);
-	void Go_Up(_float fTimeDelta);
-	void Go_Down(_float fTimeDelta);
+	_vector Go_Straight(_float fTimeDelta);
+	_vector Go_Backward(_float fTimeDelta);
+	_vector Go_Left(_float fTimeDelta);
+	_vector Go_Right(_float fTimeDelta);
+	_vector Go_Up(_float fTimeDelta);
+	_vector Go_Down(_float fTimeDelta);
 
 	void Turn(_fvector vAxis, _float fTimeDelta);
 	void Rotation(_fvector vAxis, _float fRadian);
