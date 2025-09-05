@@ -28,9 +28,6 @@
     <Filter Include="00.System\01.Timer">
       <UniqueIdentifier>{2867993c-f9e5-4c73-922b-16efdabbdf58}</UniqueIdentifier>
     </Filter>
-    <Filter Include="00.System\99.BaseClass">
-      <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="00.System\01.Timer\Manager">
       <UniqueIdentifier>{609b4d98-4b52-4ef3-8147-46de5a8d4de9}</UniqueIdentifier>
     </Filter>
@@ -166,6 +163,15 @@
     <Filter Include="02.Element\03.Component\05.Model\LerpAnim">
       <UniqueIdentifier>{d4a706d2-77b0-4a4b-963c-705b5b0ca36f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\04.State">
+      <UniqueIdentifier>{efe7070c-e40e-47fa-aada-02f002f6ce20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\99.Base">
+      <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\04.State\00.Manager">
+      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -187,7 +193,7 @@
       <Filter>99.Define</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Base.h">
-      <Filter>00.System\99.BaseClass</Filter>
+      <Filter>00.System\99.Base</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Graphic_Device.h">
       <Filter>00.System\00.Device\Graphic</Filter>
@@ -681,10 +687,14 @@
     <ClInclude Include="..\Public\LerpAnim.h">
       <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State.h">
+      <Filter>02.Element\04.State</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FSM.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
-      <Filter>00.System\99.BaseClass</Filter>
+      <Filter>00.System\99.Base</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Graphic_Device.cpp">
       <Filter>00.System\00.Device\Graphic</Filter>
@@ -827,6 +837,10 @@
     <ClCompile Include="..\Private\LerpAnim.cpp">
       <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\State.cpp">
+      <Filter>02.Element\04.State</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FSM.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">

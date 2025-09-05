@@ -126,7 +126,7 @@ CPlayer* CPlayer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
 		MSG_BOX("Failed to Created : CPlayer");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -139,7 +139,7 @@ CGameObject* CPlayer::Clone(void* pArg, CGameObject* pOwner)
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CPlayer");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -148,6 +148,8 @@ CGameObject* CPlayer::Clone(void* pArg, CGameObject* pOwner)
 void CPlayer::Free()
 {
 	__super::Free();
+
+	SAFE_RELEASE(m_pBodyPart);
 }
 
 HRESULT CPlayer::Bind_ShaderResources()

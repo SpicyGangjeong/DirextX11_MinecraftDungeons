@@ -148,7 +148,8 @@ HRESULT CAnimation::Combined_Initialize()
 {
 	m_StartKeyFrames.reserve(m_iNumChannels);
 	for (auto& pChannel : m_Channels) {
-		m_StartKeyFrames.emplace_back(pChannel->Get_BoneIndex(), pChannel->Get_Frame(0));
+		LERPDESC desc = { pChannel->Get_BoneIndex(), *pChannel->Get_Frame(0) };
+		m_StartKeyFrames.push_back(desc);
 	}
 	return S_OK;
 }

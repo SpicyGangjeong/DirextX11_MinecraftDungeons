@@ -193,28 +193,8 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath, MODEL eType
 	}
 #pragma endregion
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 1; ++i) {
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
-			return E_FAIL;
-		}
-		/* Com_Shader */
-		if (FAILED(m_pSelectedObject->Add_Component<CShader>(g_iStaticLevel,
-			&m_pSelectedObject->m_pShaderCom,
-			m_pGameInstance->Find_Effects((eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
-			return E_FAIL;
-		}
-		/* Com_Model */
-		if (FAILED(m_pSelectedObject->Add_Component<CModel>(g_iStaticLevel,
-			&m_pSelectedObject->m_pModelCom,
-			m_pDesc))) {
-			return E_FAIL;
-		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
-		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
-			m_pGameInstance->Random(0.f, 10.f),
-			4.f,
-			m_pGameInstance->Random(0.f, 10.f),
-			1.f));
+	if (FAILED(Combined_Load())) {
+		return E_FAIL;
 	}
 #pragma endregion
 	return S_OK;
@@ -230,7 +210,22 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 		return E_FAIL;
 	}
 #pragma region DUMMY_OBJECT
-	for (int i = 0; i < 1; ++i) {
+	if (FAILED(Combined_Load())) {
+		return E_FAIL;
+	}
+#pragma endregion
+	return S_OK;
+}
+
+HRESULT CLevel_ObjectViewer::Load_Model()
+{
+
+	return E_NOTIMPL;
+}
+
+HRESULT CLevel_ObjectViewer::Combined_Load()
+{
+	for (int i = 0; i < 5; ++i) {
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedObject)))) {
 			return E_FAIL;
 		}
@@ -246,21 +241,15 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true);
+		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 0.25f);
 		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
 			m_pGameInstance->Random(0.f, 10.f),
 			4.f,
 			m_pGameInstance->Random(0.f, 10.f),
 			1.f));
+		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
 	}
-#pragma endregion
 	return S_OK;
-}
-
-HRESULT CLevel_ObjectViewer::Load_Model()
-{
-
-	return E_NOTIMPL;
 }
 
 HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)

@@ -14,7 +14,7 @@ public:
 	_bool			Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
 	void			Depart_Animation();
 	vector<_int>*	Capture_Bones();
-	vector<pair<_int, KEYFRAME*>>& Get_StartFrameInfomations() { return m_StartKeyFrames; }
+	vector<LERPDESC> Get_StartFrameInfomations() { return m_StartKeyFrames; }
 	const _string& Get_Name() const { return m_strName; }
 
 
@@ -40,7 +40,7 @@ private:
 	vector<_uint>			m_CurrentKeyFrameIndices;		// 각 본이 현재 애니메이션에서 취해야할 키프레임 왼쪽 인덱스
 
 	vector<_int>			m_DestBones;					// 이 애니메이션에서 영향을 받는 본들의 집합
-	vector<pair<_int, KEYFRAME*>>		m_StartKeyFrames;	// 이 애니메이션의 영향을 받는 본들의 초기값
+	vector<LERPDESC>		m_StartKeyFrames;	// 이 애니메이션의 영향을 받는 본들의 초기값
 
 public:
 	static CAnimation* Create(HANDLE hFile, DWORD& dwByte);

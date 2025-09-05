@@ -15,6 +15,7 @@ typedef		unsigned int				_uint;
 
 typedef		signed long					_long;
 typedef		unsigned long				_ulong;
+typedef		unsigned long long			_ullong;
 
 typedef		char						_char;
 typedef		wchar_t						_tchar;

@@ -53,7 +53,7 @@ void CTransform::Mult_Scale(_float3& vScale)
 
 void CTransform::Move(_fvector fvMovement)
 {
-	Set_State(STATE::POSITION, XMVectorSetW((Get_State(STATE::POSITION) + fvMovement), 1.f));
+	Set_State(STATE::POSITION, XMVectorSetW((XMLoadFloat4((_float4*)(&m_WorldMatrix.m[3])) + fvMovement), 1.f));
 }
 
 
@@ -190,7 +190,7 @@ void CTransform::LookAt(_fvector vAt)
 	_vector vUp = XMVector3Cross(vLook, vRight);
 
 	Set_State(STATE::RIGHT, XMVector3Normalize(vRight) * vScale.x);
-	Set_State(STATE::UP, XMVector3Normalize(vUp) * vScale.y);
+	Set_State(STATE::UP,	XMVector3Normalize(vUp) * vScale.y);
 	Set_State(STATE::LOOK, XMVector3Normalize(vLook) * vScale.z);
 }
 

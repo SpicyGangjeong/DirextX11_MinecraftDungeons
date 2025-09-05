@@ -39,7 +39,7 @@ HRESULT CBody_Player::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_pModelCom->Change_AnimationIndex(3, true);
+	m_pModelCom->Change_AnimationIndex(3, true, 0.25f);
 
 	return S_OK;
 }
@@ -51,13 +51,13 @@ void CBody_Player::Priority_Update(_float fTimeDelta)
 void CBody_Player::Update(_float fTimeDelta)
 {
 	if (*m_pParentState & CPlayer::STATE_IDLE)
-		m_pModelCom->Change_AnimationIndex(3, true);
+		m_pModelCom->Change_AnimationIndex(3, true, 0.25f);
 
 	if (*m_pParentState & CPlayer::STATE_WALK)
-		m_pModelCom->Change_AnimationIndex(4, true);
+		m_pModelCom->Change_AnimationIndex(4, true, 0.25f);
 
 	if (*m_pParentState & CPlayer::STATE_ATTACK)
-		m_pModelCom->Change_AnimationIndex(0, false);
+		m_pModelCom->Change_AnimationIndex(0, false, 0.25f);
 
 	m_isAnimFinish = m_pModelCom->Play_Animation(fTimeDelta);
 

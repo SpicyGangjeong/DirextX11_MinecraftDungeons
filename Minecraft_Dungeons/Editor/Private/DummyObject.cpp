@@ -47,15 +47,7 @@ void CDummyObject::Update(_float fTimeDelta)
 	}
 	m_pModelCom->Play_Animation(fTimeDelta);
 
-	//_matrix currAnimMatrix = m_pModelCom->Get_BoneMatrix(7);
-	//XMMATRIX deltaAnimMatrix = XMMatrixMultiply( XMMatrixInverse(nullptr, m_PrevAnimMatrix), currAnimMatrix );
-	m_pModelCom->Set_BoneCombinedTransformationMatrix(7, m_PrevAnimMatrix);
-	//_matrix xmmatWorld = XMMatrixMultiply(deltaAnimMatrix, m_pTransformCom->Get_XMWorldMatrix());
-	//GUI::DragFloat3("", (_float*)&deltaAnimMatrix.r[3]);
-	//m_pTransformCom->Set_State(STATE::POSITION, xmmatWorld.r[3]);
-
-	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
-	//m_PrevAnimMatrix = currAnimMatrix;
+	m_pShadowPos->Get_Component<CTransform>()->Move(m_pModelCom->Get_BoneMatrix(2).r[3]);
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)

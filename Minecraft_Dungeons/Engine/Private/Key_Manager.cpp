@@ -1,11 +1,13 @@
 ﻿#include "pch.h"
 #include "Key_Manager.h"
+#include "FSM.h"
 
 CKey_Manager::CKey_Manager()
 {
 	ZeroMemory(m_byOldKeyState, sizeof(m_byOldKeyState));
 	ZeroMemory(m_byNewKeyState, sizeof(m_byNewKeyState));
 }
+
 
 bool CKey_Manager::Key_Pressing(int _iKey) const
 {

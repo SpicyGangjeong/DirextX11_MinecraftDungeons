@@ -216,6 +216,7 @@ CGameObject* CChunk_Block::Clone(void* pArg, CGameObject* pOwner)
 void CChunk_Block::Free()
 {
 	__super::Free();
+
 	SAFE_RELEASE(m_pInstanceBuffer);
 	SAFE_RELEASE(m_pVIBufferCom);
 	SAFE_RELEASE(m_pShaderCom);
@@ -225,3 +226,4 @@ void CChunk_Block::Free()
 void CChunk_Block::Describe_Entity()
 {
 }
+ 

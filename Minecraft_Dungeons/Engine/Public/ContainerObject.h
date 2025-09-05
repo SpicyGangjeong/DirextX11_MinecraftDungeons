@@ -16,7 +16,7 @@ public:
 	virtual HRESULT Render();
 
 protected:
-	unordered_map<size_t, class CPartObject*>			m_PartObjects;
+	multimap<size_t, class CPartObject*>			m_PartObjects;
 
 protected:
 	virtual HRESULT Initialize_Prototype();

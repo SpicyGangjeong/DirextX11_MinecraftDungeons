@@ -154,6 +154,9 @@ void CChunk::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pBlocks);
+	SAFE_RELEASE(m_pTerrain_Height);
+	SAFE_RELEASE(m_pTerrain_Walkable);
 }
 
 void CChunk::Describe_Entity()

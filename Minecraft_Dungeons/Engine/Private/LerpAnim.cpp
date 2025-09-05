@@ -14,6 +14,7 @@ _bool CLerpAnim::Update_TransformationMatrices(const vector<CBone*>& Bones, _flo
 
 	if (m_fCurrentTrackPosition >= m_fDuration) {
 		m_fCurrentTrackPosition = m_fDuration;
+		m_bLerping = false;
 		return false;
 	}
 
@@ -27,10 +28,9 @@ _bool CLerpAnim::Update_TransformationMatrices(const vector<CBone*>& Bones, _flo
 	return true;
 }
 
-HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fDuration, _float fTickPerSecond, const vector<CBone*>& Bones)
+HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fTickPerSecond, const vector<CBone*>& Bones)
 {
 	m_iNumChannels = iNumBone;
-	m_fDuration = fDuration;
 	m_fTickPerSecond = fTickPerSecond;
 	m_CurrentKeyFrameIndices.resize(m_iNumChannels);
 	m_Movable.resize(m_iNumChannels);
@@ -44,7 +44,7 @@ HRESULT CLerpAnim::Initialize(_uint iNumBone, _float fDuration, _float fTickPerS
 		}
 		m_Channels.push_back(pChannel);
 		Bones[i]->Get_KeyFrame(m_InitialFrames[i], false);
-		m_InitialFrames[i].fTrackPosition = fDuration;
+		m_InitialFrames[i].fTrackPosition = m_fDuration;
 		pChannel->Set_Frame(1, m_InitialFrames[i]);
 	}
 	return S_OK;
@@ -58,7 +58,7 @@ void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& Start
 		//	{ 0.f, 0.f, 0.f, 1.f },
 		//	{ 0.f, 0.f, 0.f},
 		//	m_fDuration };
-
+		m_bLerping = true;
 		m_fDuration = fDuration;
 		m_fCurrentTrackPosition = 0.f;
 		for (_uint i = 0; i < m_iNumChannels; ++i) {
@@ -81,10 +81,10 @@ void CLerpAnim::Begin(const vector<class CBone*>& Bones, vector<LERPDESC>& Start
 		}
 	}
 }
-CLerpAnim* CLerpAnim::Create(_uint iNumBone, _float fDuration, _float fTickPerSecond, const vector<CBone*>& Bones)
+CLerpAnim* CLerpAnim::Create(_uint iNumBone, _float fTickPerSecond, const vector<CBone*>& Bones)
 {
 	CLerpAnim* pInstance = new CLerpAnim;
-	if (FAILED(pInstance->Initialize(iNumBone, fDuration, fTickPerSecond, Bones))) {
+	if (FAILED(pInstance->Initialize(iNumBone, fTickPerSecond, Bones))) {
 		SAFE_RELEASE(pInstance);
 	}
 	return pInstance;

@@ -38,7 +38,7 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const _uint* m_pParentState = { nullptr };
+	const				_uint* m_pParentState = { nullptr };
 	_bool				m_isAnimFinish = { false };
 
 private:
