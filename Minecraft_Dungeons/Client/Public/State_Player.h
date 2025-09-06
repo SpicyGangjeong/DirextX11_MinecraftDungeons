@@ -39,10 +39,12 @@ public:
 	inline _bool	IsEnable(size_t stateMask) const { return (*m_pStateMask & stateMask) != 0; }
 	inline void		Set_State(size_t initialStateMask) { *m_pStateMask = initialStateMask; }
 
-	HRESULT InputRun();
+protected:
+	virtual void Key_Input()PURE;
+	HRESULT InputSystem();
+	HRESULT InputSkill();
 	HRESULT InputAttack();
-private:
-	void Key_Input();
+	HRESULT InputRun();
 
 protected:
 	pair<_uint, _uint>	m_iAdditionalAnimIndexMax = {};

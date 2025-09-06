@@ -26,6 +26,7 @@ private:
 	pair<_uint, _uint>	m_iReaperAttackIndex = {};
 
 private:
+	virtual void Key_Input()override;
 	HRESULT Initialize(void* pArg) override;
 
 public:

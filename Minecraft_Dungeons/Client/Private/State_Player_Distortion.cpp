@@ -3,6 +3,7 @@
 #include "State_Player_Distortion.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
+#include "FSM.h"
 
 CState_Player_Distortion::CState_Player_Distortion(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -16,7 +17,7 @@ HRESULT CState_Player_Distortion::Await()
 
 HRESULT CState_Player_Distortion::Enter()
 {
-	Enable_State(DISTORTION);
+	Enable_State(PLAYER_STATE::DISTORTION);
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
@@ -39,9 +40,31 @@ HRESULT CState_Player_Distortion::Update(_float fDeltaTime)
 	return S_OK;
 }
 
+void CState_Player_Distortion::Key_Input()
+{
+	if (SUCCEEDED(InputSystem())) {
+
+	}
+	else if (SUCCEEDED(InputSkill())) {
+
+	}
+	else if (SUCCEEDED(InputAttack())) {
+		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+	}
+	else if (SUCCEEDED(InputRun())) {
+		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+	}
+	else {
+
+	}
+}
+
 HRESULT CState_Player_Distortion::Exit()
 {
-	Disable_State(DISTORTION);
+	Disable_State(PLAYER_STATE::DISTORTION);
+	m_iAdditionalAnimIndexOffset.first = 0;
+	m_iAdditionalAnimIndexOffset.second = 0;
+
 	return S_OK;
 }
 

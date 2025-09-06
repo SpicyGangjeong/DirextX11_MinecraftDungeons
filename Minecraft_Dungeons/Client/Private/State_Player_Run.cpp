@@ -5,6 +5,7 @@
 #include "ContainerObject.h"
 #include "Camera_Player.h"
 #include "Layer.h"
+#include "FSM.h"
 
 CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -18,7 +19,7 @@ HRESULT CState_Player_Run::Await()
 
 HRESULT CState_Player_Run::Enter()
 {
-	Enable_State(RUN);
+	Enable_State(PLAYER_STATE::RUN);
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
@@ -48,9 +49,30 @@ HRESULT CState_Player_Run::Update(_float fDeltaTime)
 	return S_OK;
 }
 
+void CState_Player_Run::Key_Input()
+{
+	if (SUCCEEDED(InputSystem())) {
+
+	}
+	else if (SUCCEEDED(InputSkill())) {
+
+	}
+	else if (SUCCEEDED(InputAttack())) {
+		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+	}
+	else if (SUCCEEDED(InputRun())) {
+		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+	}
+	else {
+
+	}
+}
+
 HRESULT CState_Player_Run::Exit()
 {
-	Disable_State(RUN);
+	Disable_State(PLAYER_STATE::RUN);
+	m_iAdditionalAnimIndexOffset.first = 0;
+	m_iAdditionalAnimIndexOffset.second = 0;
 	return S_OK;
 }
 

@@ -3,6 +3,7 @@
 #include "State_Player_Transition.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
+#include "FSM.h"
 
 CState_Player_Transition::CState_Player_Transition(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -16,7 +17,7 @@ HRESULT CState_Player_Transition::Await()
 
 HRESULT CState_Player_Transition::Enter()
 {
-	Enable_State(TRANSITION);
+	Enable_State(PLAYER_STATE::TRANSITION);
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
@@ -39,9 +40,30 @@ HRESULT CState_Player_Transition::Update(_float fDeltaTime)
 	return S_OK;
 }
 
+void CState_Player_Transition::Key_Input()
+{
+	if (SUCCEEDED(InputSystem())) {
+
+	}
+	else if (SUCCEEDED(InputSkill())) {
+
+	}
+	else if (SUCCEEDED(InputAttack())) {
+		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+	}
+	else if (SUCCEEDED(InputRun())) {
+		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+	}
+	else {
+
+	}
+}
+
 HRESULT CState_Player_Transition::Exit()
 {
-	Disable_State(TRANSITION);
+	Disable_State(PLAYER_STATE::TRANSITION);
+	m_iAdditionalAnimIndexOffset.first = 0;
+	m_iAdditionalAnimIndexOffset.second = 0;
 	return S_OK;
 }
 

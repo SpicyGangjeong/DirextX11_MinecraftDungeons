@@ -4,6 +4,7 @@
 #include "Body_Player.h"
 #include "FSM.h"
 #include "ContainerObject.h"
+#include "FSM.h"
 
 CState_Player_Attack::CState_Player_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -17,7 +18,7 @@ HRESULT CState_Player_Attack::Await()
 
 HRESULT CState_Player_Attack::Enter()
 {
-	Enable_State(ATTACK);
+	Enable_State(PLAYER_STATE::ATTACK);
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
@@ -50,9 +51,30 @@ HRESULT CState_Player_Attack::Update(_float fDeltaTime)
 	return S_OK;
 }
 
+void CState_Player_Attack::Key_Input()
+{
+	if (SUCCEEDED(InputSystem())) {
+
+	}
+	else if (SUCCEEDED(InputSkill())) {
+
+	}
+	else if (SUCCEEDED(InputAttack())) {
+		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+	}
+	else if (SUCCEEDED(InputRun())) {
+		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+	}
+	else {
+
+	}
+}
+
 HRESULT CState_Player_Attack::Exit()
 {
-	Disable_State(ATTACK);
+	Disable_State(PLAYER_STATE::ATTACK);
+	m_iAdditionalAnimIndexOffset.first = 0;
+	m_iAdditionalAnimIndexOffset.second = 0;
 	return S_OK;
 }
 
@@ -63,7 +85,7 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 	}
 
 	m_iAdditionalAnimIndexMax = { 2, 9 };
-	m_iSteveAttackIndex = { 5, m_iAdditionalAnimIndexMax.first };
+	m_iSteveAttackIndex = { 4, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAttackIndex = { 5, m_iAdditionalAnimIndexMax .second };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);
 
