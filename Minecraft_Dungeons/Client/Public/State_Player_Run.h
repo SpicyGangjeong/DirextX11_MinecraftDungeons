@@ -22,7 +22,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-	pair<_uint, _uint>	m_iSteaveRunIndex = {};
+	pair<_uint, _uint>	m_iSteveRunIndex = {};
 	pair<_uint, _uint>	m_iReaperRunIndex = {};
 
 private:

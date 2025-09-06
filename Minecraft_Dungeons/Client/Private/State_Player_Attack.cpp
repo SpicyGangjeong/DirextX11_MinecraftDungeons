@@ -21,7 +21,7 @@ HRESULT CState_Player_Attack::Enter()
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteaveAttackIndex.first, false, 0.1f);
+		m_pModel->Change_AnimationIndex(m_iSteveAttackIndex.first, false, 0.1f);
 		break;
 	case STANCE::REAPER:
 		m_pModel->Change_AnimationIndex(m_iReaperAttackIndex.first, false, 0.1f);
@@ -62,7 +62,7 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_iSteaveAttackIndex = { 5, 2 };
+	m_iSteveAttackIndex = { 5, 2 };
 	m_iReaperAttackIndex = { 5, 9 };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);
 

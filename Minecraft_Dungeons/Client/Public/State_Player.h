@@ -13,9 +13,13 @@ class CState_Player abstract : public Engine::CState
 {
 public:
 	enum PLAYER_STATE {
-		IDLE	= 1ULL << 0,
-		RUN		= 1ULL << 1,
-		ATTACK	= 1ULL << 2,
+		IDLE				= 1ULL << 0,
+		ATTACK				= 1ULL << 1,
+		RUN					= 1ULL << 2,
+		TRANSITION			= 1ULL << 3,
+		SETBLOCK			= 1ULL << 21,
+		DISTORTION			= 1ULL << 31,
+
 	};
 public:
 	typedef struct tagState_Player_Desc : public CState::STATEDESC {

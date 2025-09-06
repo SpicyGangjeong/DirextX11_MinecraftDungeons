@@ -196,17 +196,20 @@
     <Filter Include="04.Mechanic\State\Player\01.ATTACK">
       <UniqueIdentifier>{77cb7215-6881-4234-941c-d636f31a4203}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\Player\02.DOWN">
-      <UniqueIdentifier>{d233390e-0a14-402a-ad5f-577060619e6e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\Player\03.RUN">
-      <UniqueIdentifier>{8aa1765b-69d5-4eaf-9fcc-cf3744b16a89}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\Monster">
       <UniqueIdentifier>{5c3ea167-63bc-4e49-8275-3c5a720275fa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\Player\NewFilter1">
+    <Filter Include="04.Mechanic\State\Player\31.Distortion">
       <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\21.SetBlock">
+      <UniqueIdentifier>{da55f663-662e-40b9-858d-642b519efb8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\02.RUN">
+      <UniqueIdentifier>{8aa1765b-69d5-4eaf-9fcc-cf3744b16a89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\03.Transition">
+      <UniqueIdentifier>{13af44c5-00ed-4bfe-a491-17cad1545679}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -379,7 +382,16 @@
       <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Run.h">
-      <Filter>04.Mechanic\State\Player\03.RUN</Filter>
+      <Filter>04.Mechanic\State\Player\02.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Distortion.h">
+      <Filter>04.Mechanic\State\Player\31.Distortion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_SetBlock.h">
+      <Filter>04.Mechanic\State\Player\21.SetBlock</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Transition.h">
+      <Filter>04.Mechanic\State\Player\03.Transition</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -550,7 +562,16 @@
       <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Run.cpp">
-      <Filter>04.Mechanic\State\Player\03.RUN</Filter>
+      <Filter>04.Mechanic\State\Player\02.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Distortion.cpp">
+      <Filter>04.Mechanic\State\Player\31.Distortion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_SetBlock.cpp">
+      <Filter>04.Mechanic\State\Player\21.SetBlock</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Transition.cpp">
+      <Filter>04.Mechanic\State\Player\03.Transition</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -20,7 +20,7 @@ HRESULT CState_Player_Idle::Enter()
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteaveIdleIndex.first, true, 0.5f);
+		m_pModel->Change_AnimationIndex(m_iSteveIdleIndex.first, true, 0.5f);
 		break;
 	case STANCE::REAPER:
 		m_pModel->Change_AnimationIndex(m_iReaperIdleIndex.first, true, 0.2f);
@@ -51,7 +51,7 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_iSteaveIdleIndex = { 21, 6 };
+	m_iSteveIdleIndex = { 21, 6 };
 	m_iReaperIdleIndex = { 36, 3 };
 	STATE_PLAYER_IDLE_DESC* pDesc = static_cast<STATE_PLAYER_IDLE_DESC*>(pArg);
 
