@@ -9,17 +9,15 @@ CState::CState(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	m_pContext{ pContext },
 	m_pGameInstance{ CGameInstance::GetInstance() }
 {
-
+	SAFE_ADDREF(m_pDevice);
+	SAFE_ADDREF(m_pContext);
+	SAFE_ADDREF(m_pGameInstance);
 }
 
 void CState::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pOwner);
-	SAFE_RELEASE(m_pTransform);
-	SAFE_RELEASE(m_pFSM);
-	SAFE_RELEASE(m_pModel);
 
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);

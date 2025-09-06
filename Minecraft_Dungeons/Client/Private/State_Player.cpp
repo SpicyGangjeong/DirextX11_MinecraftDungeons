@@ -66,11 +66,6 @@ HRESULT CState_Player::Initialize(void* pArg)
 	m_pBody = m_pOwner->Find_PartObject<CBody_Player>("Body");
 	m_pModel = m_pBody->Get_Component<CModel>();
 	m_pTransform = m_pOwner->Get_Component<CTransform>();
-	SAFE_ADDREF(m_pFSM);
-	SAFE_ADDREF(m_pOwner);
-	SAFE_ADDREF(m_pBody);
-	SAFE_ADDREF(m_pModel);
-	SAFE_ADDREF(m_pTransform);
 	return S_OK;
 }
 
@@ -79,5 +74,4 @@ void CState_Player::Free()
 	__super::Free();
 
 
-	SAFE_RELEASE(m_pBody);
 }

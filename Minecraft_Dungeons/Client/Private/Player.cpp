@@ -149,6 +149,7 @@ void CPlayer::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pBodyPart);
+	SAFE_RELEASE(m_pFSM);
 }
 
 HRESULT CPlayer::Bind_ShaderResources()
