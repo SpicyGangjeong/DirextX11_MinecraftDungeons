@@ -98,15 +98,15 @@ HRESULT CChunk::Initialize(void* pArg)
 	CPartObject::PARTOBJECT_DESC partDesc = {};
 	partDesc.pParentTransform = m_pTransformCom;
 
-	if (FAILED(Add_PartObject<CChunk_Terrain>(g_iStaticLevel,
-		&m_pTerrain_Walkable, &partDesc, true))) {
+	if (FAILED(Add_PartObject<CChunk_Terrain>("Walkable", g_iStaticLevel,
+		&m_pTerrain_Walkable, &partDesc))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_PartObject<CChunk_Terrain>(g_iStaticLevel,
-		&m_pTerrain_Height, &partDesc, true))) {
+	if (FAILED(Add_PartObject<CChunk_Terrain>("Height", g_iStaticLevel,
+		&m_pTerrain_Height, &partDesc))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_PartObject<CChunk_Block>(g_iStaticLevel, 
+	if (FAILED(Add_PartObject<CChunk_Block>("Block", g_iStaticLevel,
 		&m_pBlocks, &partDesc))) {
 		return E_FAIL;
 	}

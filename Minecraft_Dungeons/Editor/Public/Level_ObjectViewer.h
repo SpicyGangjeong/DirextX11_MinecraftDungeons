@@ -45,6 +45,7 @@ private: // MODEL_DESC
 	HRESULT Load_Model(const _char* pModelFilePath); // load_binary
 	HRESULT Load_Model(); // load_all_model
 	HRESULT Create_Model();
+	void	CalcModelMatrix(_matrix& matPreTransform, _uint i);
 	HRESULT Assimp_Model_Load(const _char* pModelFilePath, MODEL eType, _fmatrix& PreTransformMatrix, _uint iRootBoneIndex);
 	HRESULT Save_Model(const _char* pModelFilePath);
 	HRESULT Ready_Meshes(MODEL eType, const aiScene* pAIScene, _fmatrix& PreTransformMatrix);

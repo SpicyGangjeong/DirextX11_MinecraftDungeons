@@ -8,6 +8,7 @@
 #include "Chunk.h"
 #include "Terrain.h"
 #include "Layer.h"
+#include "InfoInstance.h"
 
 
 

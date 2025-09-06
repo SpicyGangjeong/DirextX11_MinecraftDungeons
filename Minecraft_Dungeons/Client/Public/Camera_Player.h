@@ -10,9 +10,9 @@ class CCamera_Player final : public CCamera
 public:
 	typedef struct tagCamera_Player : public CCamera::CAMERA_DESC
 	{
-		class CGameObject* pTarget;
-		_float		fMouseSensor;
-		_float		fDistance;
+		class CGameObject* pTarget = { nullptr };
+		_float		fMouseSensor = {};
+		_float		fDistance = {};
 	}CAMERA_PLAYER_DESC;
 private:
 	CCamera_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

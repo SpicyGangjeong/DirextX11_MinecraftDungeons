@@ -6,6 +6,7 @@
 #include "SteveSkillPannel.h"
 #include "SkillPannelCover.h"
 #include "ReaperSkillPannel.h"
+#include "InfoInstance.h"
 
 CHotBarPannel::CHotBarPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -59,9 +60,9 @@ HRESULT CHotBarPannel::Render()
 
 void CHotBarPannel::Check_Stance()
 {
-	_int iCurrStance = CInfoInstance::GetInstance()->Get_Stance();
-	if (m_iCurrentStance != iCurrStance) {
-		m_iCurrentStance = iCurrStance;
+	STANCE eCurrStance = CInfoInstance::GetInstance()->Get_Stance();
+	if (m_eCurrentStance != eCurrStance) {
+		m_eCurrentStance = eCurrStance;
 		swap(m_PairSkillPannels_fPos.first, m_PairSkillPannels_fPos.second);
 		swap(m_PairSkillPannels_fScale.first, m_PairSkillPannels_fScale.second);
 
@@ -139,7 +140,7 @@ HRESULT	CHotBarPannel::Initialize(void* pArg)
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
-	m_iCurrentStance = CInfoInstance::GetInstance()->Get_Stance();
+	m_eCurrentStance = CInfoInstance::GetInstance()->Get_Stance();
 	m_bVisible = true;
 
 	return S_OK;

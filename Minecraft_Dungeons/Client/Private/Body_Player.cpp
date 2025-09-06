@@ -13,14 +13,6 @@ CBody_Player::CBody_Player(const CBody_Player& rhs)
 {
 }
 
-_bool CBody_Player::isFinish_Att()
-{
-	if (*m_pParentState & CPlayer::STATE_ATTACK) {
-		return m_isAnimFinish;
-	}
-	return false;
-}
-
 HRESULT CBody_Player::Initialize_Prototype()
 {
 	return S_OK;
@@ -29,7 +21,6 @@ HRESULT CBody_Player::Initialize_Prototype()
 HRESULT CBody_Player::Initialize(void* pArg)
 {
 	BODY_PLAYER_DESC* pDesc = static_cast<BODY_PLAYER_DESC*> (pArg);
-
 	m_pParentState = pDesc->pParentState;
 
 	if (FAILED(__super::Initialize(pArg))) {
@@ -38,8 +29,6 @@ HRESULT CBody_Player::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
-	m_pModelCom->Change_AnimationIndex(3, true, 0.25f);
 
 	return S_OK;
 }
@@ -50,15 +39,6 @@ void CBody_Player::Priority_Update(_float fTimeDelta)
 
 void CBody_Player::Update(_float fTimeDelta)
 {
-	if (*m_pParentState & CPlayer::STATE_IDLE)
-		m_pModelCom->Change_AnimationIndex(3, true, 0.25f);
-
-	if (*m_pParentState & CPlayer::STATE_WALK)
-		m_pModelCom->Change_AnimationIndex(4, true, 0.25f);
-
-	if (*m_pParentState & CPlayer::STATE_ATTACK)
-		m_pModelCom->Change_AnimationIndex(0, false, 0.25f);
-
 	m_isAnimFinish = m_pModelCom->Play_Animation(fTimeDelta);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
@@ -83,17 +63,18 @@ HRESULT CBody_Player::Render()
 		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
-			return E_FAIL;
-		/*if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0)))
-			return E_FAIL;*/
 
-		if (FAILED(m_pShaderCom->Begin(0)))
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))){
 			return E_FAIL;
+		}
 
-
-		if (FAILED(m_pModelCom->Render(i)))
+		if (FAILED(m_pShaderCom->Begin(0))){
 			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))){
+			return E_FAIL;
+		}
 	}
 
 

@@ -1,19 +1,25 @@
 #include "pch.h"
-
 #include "GameInstance.h"
 #include "State.h"
+#include "FSM.h"
+#include "ContainerObject.h"
 
-FSM::CState::CState(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CState::CState(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice },
-	m_pContext{ pContext }
-	, m_pGameInstance{ CGameInstance::GetInstance() }
+	m_pContext{ pContext },
+	m_pGameInstance{ CGameInstance::GetInstance() }
 {
 
 }
 
-void FSM::CState::Free()
+void CState::Free()
 {
 	__super::Free();
+
+	SAFE_RELEASE(m_pOwner);
+	SAFE_RELEASE(m_pTransform);
+	SAFE_RELEASE(m_pFSM);
+	SAFE_RELEASE(m_pModel);
 
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);

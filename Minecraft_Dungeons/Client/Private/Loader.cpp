@@ -23,6 +23,7 @@
 #include "GameInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
+#include "FSM.h"
 #include "Chunk_Terrain.h"
 #include "Chunk_Block.h"
 #include "Player.h"
@@ -274,6 +275,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Add_Prototype<CFSM>(g_iStaticLevel, CFSM::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Player>(g_iStaticLevel, CCamera_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

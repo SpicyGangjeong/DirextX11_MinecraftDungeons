@@ -15,15 +15,12 @@ class CBody_Player final : public CPartObject
 public:
 	typedef struct tagBody_Player_Desc : public CPartObject::PARTOBJECT_DESC
 	{
-		const _uint* pParentState = { nullptr };
+		const size_t* pParentState = { nullptr };
 	}BODY_PLAYER_DESC;
 private:
 	CBody_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CBody_Player(const CBody_Player& rhs);
 	virtual ~CBody_Player() = default;
-
-public:
-	_bool isFinish_Att();
 
 public:
 	virtual HRESULT Initialize_Prototype() override;
@@ -38,7 +35,7 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const				_uint* m_pParentState = { nullptr };
+	const				size_t* m_pParentState = { nullptr };
 	_bool				m_isAnimFinish = { false };
 
 private:

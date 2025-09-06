@@ -3,6 +3,11 @@
 #include "Player.h"
 #include "Body_Player.h"
 #include "Layer.h"
+#include "FSM.h"
+
+#include "State_Player_Attack.h"
+#include "State_Player_Idle.h"
+#include "State_Player_Run.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -25,6 +30,8 @@ HRESULT CPlayer::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
+	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
+
 	if (FAILED(__super::Initialize(&Desc))){
 		return E_FAIL;
 	}
@@ -32,6 +39,8 @@ HRESULT CPlayer::Initialize(void* pArg)
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
+
+
 
 	return S_OK;
 }
@@ -44,27 +53,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-	CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
-
-	if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransformCom->Go_Straight(fTimeDelta));
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransformCom->Go_Backward(fTimeDelta));
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), -fTimeDelta);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		m_pTransformCom->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fTimeDelta);
-	}
-	if (GetKeyState(VK_SPACE) & 0x8000)
-	{
-		m_iState |= STATE::STATE_ATTACK;
-	}
-	
-	
-
 
 
 	__super::Update(fTimeDelta);
@@ -72,15 +60,6 @@ void CPlayer::Update(_float fTimeDelta)
 
 void CPlayer::Late_Update(_float fTimeDelta)
 {
-	if (m_iState & STATE_ATTACK)
-	{
-		CBody_Player* pPartBody = Find_PartObject<CBody_Player>();
-
-		if (true == pPartBody->isFinish_Att()) {
-			m_iState ^= STATE_ATTACK;
-		}
-	}
-
 	__super::Late_Update(fTimeDelta);
 }
 
@@ -92,15 +71,51 @@ HRESULT CPlayer::Render()
 HRESULT CPlayer::Ready_PartObjects()
 {
 	CBody_Player::BODY_PLAYER_DESC BodyDesc{};
-	BodyDesc.pParentState = &m_iState;
+	BodyDesc.pParentState = &m_iStateMask;
 	BodyDesc.pParentTransform = m_pTransformCom;
 
 	/* Part_Body */
-	if (FAILED(Add_PartObject<CBody_Player>(g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
+	if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
 		return E_FAIL;
 	}
-
+	/* Finite_State_Machine */
+	{
+		CFSM::FSM_DESC fsm_Desc = {};
+		fsm_Desc.pParentTransform = m_pTransformCom;
+		fsm_Desc.pStates = &m_pStates;
+		fsm_Desc.stateMask = &m_iStateMask;
+		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSM, &fsm_Desc))) {
+			return E_FAIL;
+		}
+	}
+	/* STates */
+	{
+		Ready_States();
+		m_pFSM->ChangeState(m_iStateMask);
+	}
 	return S_OK;
+}
+
+void CPlayer::Ready_States()
+{
+	{
+		CState_Player_Idle::STATE_PLAYER_IDLE_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::IDLE, (CState*)CState_Player_Idle::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Run::STATE_PLAYER_RUN_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::RUN, (CState*)CState_Player_Run::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Attack::STATE_PLAYER_ATTACK_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::ATTACK, (CState*)CState_Player_Attack::Create(m_pDevice, m_pContext, &Desc));
+	}
 }
 
 CPlayer* CPlayer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

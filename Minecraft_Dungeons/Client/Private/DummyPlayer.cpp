@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "DummyPlayer.h"
 #include "PlayerInfo.h"
+#include "InfoInstance.h"
 
 
 CDummyPlayer::CDummyPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

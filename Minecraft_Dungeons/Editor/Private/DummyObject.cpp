@@ -171,3 +171,5 @@ void CDummyObject::Describe_Entity()
 {
 	m_pModelCom->Describe_Entity();
 }
+
+

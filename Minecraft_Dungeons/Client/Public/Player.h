@@ -3,16 +3,14 @@
 #include "Client_Define.h"
 #include "ContainerObject.h"
 
+NS_BEGIN(Engine)
+class CFSM;
+NS_END
+
 NS_BEGIN(Client)
 
 class CPlayer final : public CContainerObject
 {
-public:
-	enum STATE {
-		STATE_IDLE = 0x00000001, // 0000 0000 0000 0000 0000 0000 0000 0001
-		STATE_WALK = 0x00000002, // 0000 0000 0000 0000 0000 0000 0000 0010
-		STATE_ATTACK = 0x00000004, // 0000 0000 0000 0000 0000 0000 0000 0100
-	};
 private:
 	CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CPlayer(const CPlayer& rhs);
@@ -25,15 +23,17 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	_uint				m_iState = {};
-	class CBody_Player* m_pBodyPart = {};
-
+	size_t				m_iStateMask = {};
+	class CBody_Player* m_pBodyPart = { nullptr };
+	class CFSM*			m_pFSM = { nullptr };
+	unordered_map<size_t, class CState*> m_pStates = {};
 
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_PartObjects();
+	void Ready_States();
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

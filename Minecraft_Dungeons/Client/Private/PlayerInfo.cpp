@@ -102,9 +102,9 @@ void CPlayerInfo::Change_Stance()
 {
     switch (m_eStance) {
     case STANCE::STEVE:
-        m_eStance = STANCE::RAGE;
+        m_eStance = STANCE::REAPER;
     break;
-    case STANCE::RAGE:
+    case STANCE::REAPER:
         m_eStance = STANCE::STEVE;
     break;
     }
@@ -132,7 +132,6 @@ HRESULT CPlayerInfo::Initialize() {
     m_fStats[ENUM_CLASS(STAT::SPEED)] = 10;
     m_fStats[ENUM_CLASS(STAT::RAGE)] = 0;
 
-    m_eStance = STANCE::STEVE;
     m_eCamPos = CAMERAPOS::TOP;
 
     {

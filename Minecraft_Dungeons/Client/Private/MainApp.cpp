@@ -2,7 +2,7 @@
 #include "MainApp.h"
 
 #include "GameInstance.h"
-
+#include "InfoInstance.h"
 #include "Level_Loading.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"

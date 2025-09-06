@@ -25,8 +25,9 @@ public:
 	void		Set_State(STATE eState, _fvector vState) { XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState); }
 	void		Set_WorldMatrix(_float4x4& dstMatrix) { memcpy_s(&m_WorldMatrix, sizeof(_float4x4), &dstMatrix, sizeof(_float4x4)); }
 	void		Set_WorldMatrix(_fmatrix& dstMatrix) { XMStoreFloat4x4(&m_WorldMatrix, dstMatrix); }
-	_float3		Get_Scale() const;
+	_float		Get_Speed() { return m_fSpeedPerSec; }
 	_float		Get_Radius() { return m_fRadius; }
+	_float3		Get_Scale() const;
 	_vector		Get_QuarternionVector() { return XMQuaternionRotationMatrix(XMLoadFloat4x4(&m_WorldMatrix)); } // 회전정보를 담고 있는 쿼터니언 벡터를 out 
 	_vector		Get_State(STATE eState) const { return XMLoadFloat4(reinterpret_cast<const _float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)])); }
 	const _float4x4* Get_WorldMatrixPtr() const { return &m_WorldMatrix; }

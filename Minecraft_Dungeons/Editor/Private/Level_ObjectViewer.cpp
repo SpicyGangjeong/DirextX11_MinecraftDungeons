@@ -114,12 +114,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	if (GUI::Button("Load Object Assimp")) {
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
-		if (2 == item_current) {
-			matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-		}
-		else {
-			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
-		}
+		CalcModelMatrix(matPreTransform, (_uint)item_current);
 		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
 			return E_FAIL;
 		}
@@ -133,7 +128,7 @@ HRESULT CLevel_ObjectViewer::Render_Log()
 	GUI::Begin("LOG");
 	GUI::Text(item_Log.c_str());
 	GUI::End();
-	return E_NOTIMPL;
+	return S_OK;
 }
 
 HRESULT CLevel_ObjectViewer::Render_ObjectOption()
@@ -186,12 +181,7 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 		const _char keyCount = 'v';
 		m_strKey = i;
 		_matrix matPreTransform = XMMatrixIdentity();
-		if (2 == i) {
-			matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-		}
-		else {
-			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
-		}
+		CalcModelMatrix(matPreTransform, i);
 		if (FAILED(Assimp_Model_Load(
 			CInformation::GetInstance()->m_szModelPaths[i],
 			CInformation::GetInstance()->m_eModelTypes[i],
@@ -206,6 +196,19 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 	}
 	
 	return E_NOTIMPL;
+}
+
+void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
+{
+	if (2 == i) {
+		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+	}
+	else if (5 == i) {
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90.f)));
+	}
+	else {
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+	}
 }
 
 HRESULT CLevel_ObjectViewer::Create_Model()

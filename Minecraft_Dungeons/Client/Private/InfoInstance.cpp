@@ -67,9 +67,9 @@ void CInfoInstance::Change_Stance()
 {
 	return m_pPlayerInfo->Change_Stance();
 }
-_int CInfoInstance::Get_Stance()
+STANCE CInfoInstance::Get_Stance()
 {
-	return m_pPlayerInfo->Get_Stance();
+	return m_pPlayerInfo->Get_PlayerStance();
 }
 pair<_float, _int> CInfoInstance::Get_RageInfo()
 {

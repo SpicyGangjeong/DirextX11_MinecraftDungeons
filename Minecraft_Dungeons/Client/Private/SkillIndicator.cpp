@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include "InfoInstance.h"
 #include "SkillIndicator.h"
 #include "Skill.h"
 

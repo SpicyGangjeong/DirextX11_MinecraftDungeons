@@ -14,7 +14,6 @@ private:
 
 public:
 	enum class STAT { POWER, AGILITY, INTELLIGENT, MAXHP, HP, ARMOR, SPEED, RAGE, END };
-	enum class STANCE { STEVE, RAGE, END};
 	enum class CAMERAPOS { TOP, LSHOULDER, RSHOULDER, END};
 	enum class SKILLSLOT { STEVE0, STEVE1, STEVE2, REAPER0, REAPER1, REAPER2, REAPER3, REAPER4, REAPER5, REAPER6, REAPER7, END };
 
@@ -28,7 +27,7 @@ public:
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
 	void Change_Stance();
-	_int Get_Stance() { return ENUM_CLASS(m_eStance); }
+	STANCE Get_PlayerStance() { return m_eStance; }
 	pair<_float, _int> Get_RageInfo();
 	void Add_Rage(_float fAmount);
 
@@ -36,7 +35,7 @@ private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
-	STANCE		m_eStance = STANCE::STEVE;
+	STANCE		m_eStance = STANCE::REAPER;
 	CAMERAPOS	m_eCamPos = CAMERAPOS::TOP;
 
 	_float		m_fStats[ENUM_CLASS(STAT::END)] = {};

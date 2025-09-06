@@ -184,6 +184,30 @@
     <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
       <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\State">
+      <UniqueIdentifier>{18efe09b-f42a-4b69-a0db-1e35465d6230}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player">
+      <UniqueIdentifier>{4bc7f0c0-5587-4413-b878-ce5cd1e99d89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE">
+      <UniqueIdentifier>{528f4cbc-24b2-496d-813c-739fc0771ffe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\01.ATTACK">
+      <UniqueIdentifier>{77cb7215-6881-4234-941c-d636f31a4203}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\02.DOWN">
+      <UniqueIdentifier>{d233390e-0a14-402a-ad5f-577060619e6e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\03.RUN">
+      <UniqueIdentifier>{8aa1765b-69d5-4eaf-9fcc-cf3744b16a89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Monster">
+      <UniqueIdentifier>{5c3ea167-63bc-4e49-8275-3c5a720275fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\NewFilter1">
+      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -341,6 +365,21 @@
     </ClInclude>
     <ClInclude Include="..\Public\Camera_Player.h">
       <Filter>02.GameObjects\Player\Camera_Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Idle.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Client_Enum.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player.h">
+      <Filter>04.Mechanic\State\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Attack.h">
+      <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Run.h">
+      <Filter>04.Mechanic\State\Player\03.RUN</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -500,6 +539,18 @@
     </ClCompile>
     <ClCompile Include="..\Private\Camera_Player.cpp">
       <Filter>02.GameObjects\Player\Camera_Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Idle.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player.cpp">
+      <Filter>04.Mechanic\State\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Attack.cpp">
+      <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Run.cpp">
+      <Filter>04.Mechanic\State\Player\03.RUN</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

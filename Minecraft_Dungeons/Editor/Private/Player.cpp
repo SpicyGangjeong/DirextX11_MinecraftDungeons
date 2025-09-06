@@ -88,7 +88,7 @@ void CPlayer::Late_Update(_float fTimeDelta)
 {
 	if (m_iState & STATE_ATTACK)
 	{
-		CBody_Player* pPartBody = Find_PartObject<CBody_Player>();
+		CBody_Player* pPartBody = Find_PartObject<CBody_Player>("Body");
 
 		if (true == pPartBody->isFinish_Att()){
 			m_iState ^= STATE_ATTACK;
@@ -110,7 +110,7 @@ HRESULT CPlayer::Ready_PartObjects()
 	BodyDesc.pParentTransform = m_pTransformCom;
 
 	/* Part_Body */
-	if (FAILED(Add_PartObject<CBody_Player>(g_iStaticLevel, &m_pBodyPart, &BodyDesc))){
+	if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
 		return E_FAIL;
 	}
 

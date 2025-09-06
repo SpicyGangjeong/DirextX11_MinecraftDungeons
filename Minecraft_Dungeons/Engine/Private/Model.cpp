@@ -35,10 +35,12 @@ _int CModel::Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones)
 	return iBoneIndex;
 }
 
-void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fDuration)
+void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration)
 {
 	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
 	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+
+	m_bIsFinished = false;
 
 	m_PrevAnimationMatrix = Get_BoneMatrix(m_iRootBoneIndex);
 
@@ -69,7 +71,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	vector<LERPDESC> LerpEndFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();
 
 	// 럴프 애니메이션 시작
-	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fDuration, m_iRootBoneIndex);
+	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fLerpDuration, m_iRootBoneIndex);
 
 	// 대상 애니메이션으로 이동
 	m_iCurrentAnimIndex = iAnimationIndex;
@@ -105,7 +107,7 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	}
 
 	if (true == m_pLerpAnim->IsLerping()) { // 럴프중이면 자동으로 럴프 Update를 부름
-		m_bIsFinished = m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
+		m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
 	} else { // 럴프중이지 않다면 실제 애니메이션 재생을 시작함
 		m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
 	}
@@ -133,9 +135,7 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 		}
 	}
 
-
-
-	return true;
+	return m_bIsFinished;
 }
 
 _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)

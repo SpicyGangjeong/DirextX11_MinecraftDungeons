@@ -159,6 +159,7 @@
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
+    <ClInclude Include="..\Public\Client_Enum.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
@@ -197,6 +198,10 @@
     <ClInclude Include="..\Public\Skill_Distortion.h" />
     <ClInclude Include="..\Public\Skill_Empty.h" />
     <ClInclude Include="..\Public\Skill_SetBlock.h" />
+    <ClInclude Include="..\Public\State_Player.h" />
+    <ClInclude Include="..\Public\State_Player_Attack.h" />
+    <ClInclude Include="..\Public\State_Player_Idle.h" />
+    <ClInclude Include="..\Public\State_Player_Run.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\VerticalButton.h" />
@@ -246,6 +251,7 @@
     <ClCompile Include="..\Private\Player.cpp" />
     <ClCompile Include="..\Private\PlayerInfo.cpp" />
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp" />
+    <ClCompile Include="..\Private\State_Player.cpp" />
     <ClCompile Include="..\Private\Skill.cpp" />
     <ClCompile Include="..\Private\SkillIndicator.cpp" />
     <ClCompile Include="..\Private\SkillPannelCover.cpp" />
@@ -253,6 +259,9 @@
     <ClCompile Include="..\Private\Skill_Distortion.cpp" />
     <ClCompile Include="..\Private\Skill_Empty.cpp" />
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
+    <ClCompile Include="..\Private\State_Player_Attack.cpp" />
+    <ClCompile Include="..\Private\State_Player_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Player_Run.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\VerticalButton.cpp" />
