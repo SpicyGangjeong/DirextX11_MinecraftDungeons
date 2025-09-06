@@ -45,6 +45,8 @@ private:
 	void Key_Input();
 
 protected:
+	pair<_uint, _uint>	m_iAdditionalAnimIndexMax = {};
+	pair<_uint, _uint>	m_iAdditionalAnimIndexOffset = { 0, 0 };
 	class CBody_Player* m_pBody = { nullptr };
 	size_t*			m_pStateMask = { nullptr };
 

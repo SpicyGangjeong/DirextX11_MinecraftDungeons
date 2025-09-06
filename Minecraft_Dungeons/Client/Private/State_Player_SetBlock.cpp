@@ -20,10 +20,10 @@ HRESULT CState_Player_SetBlock::Enter()
 	switch (CInfoInstance::GetInstance()->Get_Stance())
 	{
 	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveSetBlockIndex.first, true, 0.5f);
+		m_pModel->Change_AnimationIndex(m_iSteveSetBlockIndex.first + m_iAdditionalAnimIndexOffset.first, true, 0.5f);
 		break;
 	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperSetBlockIndex.first, true, 0.2f);
+		m_pModel->Change_AnimationIndex(m_iReaperSetBlockIndex.first + m_iAdditionalAnimIndexOffset.second, true, 0.2f);
 		break;
 	default:
 		break;
@@ -51,6 +51,7 @@ HRESULT CState_Player_SetBlock::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveSetBlockIndex = { 21, 6 };
 	m_iReaperSetBlockIndex = { 36, 3 };
 	STATE_PLAYER_SETBLOCK_DESC* pDesc = static_cast<STATE_PLAYER_SETBLOCK_DESC*>(pArg);
