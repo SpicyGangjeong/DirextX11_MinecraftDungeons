@@ -47,13 +47,11 @@ void CState_Player_Attack::Key_Input()
 			ChangeAnim();
 		}
 	}
-	else if (SUCCEEDED(InputRun())) {
-		if (true == (m_pModel->IsFinishedAnim())) {
+	else if (true == (m_pModel->IsFinishedAnim())) {
+		if (SUCCEEDED(InputRun())) {
 			m_pFSM->ChangeState(PLAYER_STATE::RUN);
 		}
-	}
-	else {
-		if (true == (m_pModel->IsFinishedAnim())) {
+		else {
 			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 		}
 	}

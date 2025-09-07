@@ -35,16 +35,22 @@ void CState_Player_Transition::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputSkill())) {
-
+		if () {
+			m_pModel->RefreshAnim();
+			IncreaseAnimIndexOffset();
+			ChangeAnim();
+		}
 	}
-	else if (SUCCEEDED(InputAttack())) {
-		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
-	}
-	else if (SUCCEEDED(InputRun())) {
-		m_pFSM->ChangeState(PLAYER_STATE::RUN);
-	}
-	else {
-		m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+	else if (true == (m_pModel->IsFinishedAnim())) {
+		if (SUCCEEDED(InputAttack())) {
+			m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+		}
+		else if (SUCCEEDED(InputRun())) {
+			m_pFSM->ChangeState(PLAYER_STATE::RUN);
+		}
+		else {
+			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+		}
 	}
 }
 

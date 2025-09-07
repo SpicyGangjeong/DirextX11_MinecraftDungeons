@@ -67,39 +67,43 @@ HRESULT CState_Player_Run::Exit()
 
 void CState_Player_Run::Move(_float fDeltaTime)
 {
-	//CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
+	{
+		//CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
 
+		//if (m_pGameInstance->Key_Pressing(DIK_W)) {
+		//	pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Straight(fDeltaTime));
+		//}
+		//if (m_pGameInstance->Key_Pressing(DIK_S)) {
+		//	pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Backward(fDeltaTime));
+		//}
+		//if (m_pGameInstance->Key_Pressing(DIK_A)) {
+		//	m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), -fDeltaTime);
+		//}
+		//if (m_pGameInstance->Key_Pressing(DIK_D)) {
+		//	m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fDeltaTime);
+		//}
+	}
 	CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
 
-	if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Straight(fDeltaTime));
+	_vector vDirection = 5.f * m_pTransform->Get_State(STATE::LOOK);
+	if (m_pGameInstance->Key_Pressing(DIK_W)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); }
+	if (m_pGameInstance->Key_Pressing(DIK_S)) { vDirection -= 5.f * XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); } // 뒤로가기는 봉인해야할지도
+	if (m_pGameInstance->Key_Pressing(DIK_A)) { vDirection -= XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
+	if (m_pGameInstance->Key_Pressing(DIK_D)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
+	vDirection = XMVector3Normalize(vDirection);
+	if (XMVectorGetX(XMVector3Length(vDirection)) < 1.f - FLT_EPSILON) {
+		return;
 	}
-	if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Backward(fDeltaTime));
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), -fDeltaTime);
-	}
-	if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fDeltaTime);
-	}
+	XMVectorSetW(vDirection, 1.f);
 
-	//_vector vDirection = m_pTransform->Get_State(STATE::POSITION);
-	//if (m_pGameInstance->Key_Pressing(DIK_W)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); }
-	//if (m_pGameInstance->Key_Pressing(DIK_S)) { vDirection -= XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); }
-	//if (m_pGameInstance->Key_Pressing(DIK_A)) { vDirection -= XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
-	//if (m_pGameInstance->Key_Pressing(DIK_D)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
-	//vDirection = XMVector3Normalize(vDirection);
-
-	//_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
-	//_vector vPos = m_pTransform->Get_State(STATE::POSITION);
-	//_vector vLookPos = vPos + vDirection;
-	//_vector vMomentum = fSpeed * vDirection;
-	//
-	//m_pTransform->LookAt(vLookPos);
-	//m_pTransform->Set_State(STATE::POSITION, vMomentum + vPos);
-
-	//pCamTransform->Set_State(STATE::POSITION, vMomentum + pCamTransform->Get_State(STATE::POSITION));
+	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
+	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
+	_vector vLookPos = vPos + vDirection;
+	_vector vMomentum = fSpeed * vDirection;
+	
+	m_pTransform->LookAt(XMVectorSetW(vLookPos, 1.f));
+	m_pTransform->Set_State(STATE::POSITION, XMVectorSetW(vMomentum + vPos, 1.f));
+	pCamTransform->Set_State(STATE::POSITION, XMVectorSetW(vMomentum + pCamTransform->Get_State(STATE::POSITION), 1.f));
 }
 
 HRESULT CState_Player_Run::Initialize(void* pArg)
