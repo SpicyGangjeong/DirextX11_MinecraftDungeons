@@ -1,5 +1,4 @@
 #include "pch.h"
-#include "InfoInstance.h"
 #include "State_Player_Attack.h"
 #include "Body_Player.h"
 #include "FSM.h"
@@ -19,33 +18,15 @@ HRESULT CState_Player_Attack::Await()
 HRESULT CState_Player_Attack::Enter()
 {
 	Enable_State(PLAYER_STATE::ATTACK);
-	switch (CInfoInstance::GetInstance()->Get_Stance())
-	{
-	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveAttackIndex.first + m_iAdditionalAnimIndexOffset.first, false, 0.1f);
-		break;
-	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperAttackIndex.first + m_iAdditionalAnimIndexOffset.second, false, 0.1f);
-		break;
-	default:
-		break;
-	}
+	ChangeAnim();
 	return S_OK;
 }
 
 HRESULT CState_Player_Attack::Update(_float fDeltaTime)
 {
+	GUI::Text("AnimIndex %d, %d", m_iAdditionalAnimIndexOffset.first, m_iAdditionalAnimIndexOffset.second);
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
-	}
-
-	if (m_pModel->IsFinishedLerp()) {
-		if (m_pGameInstance->Mouse_Pressing(DIM_LBUTTON)) {
-			m_pFSM->ChangeState(ATTACK);
-		}
-		else {
-			m_pFSM->ChangeState(IDLE);
-		}
 	}
 
 	return S_OK;
@@ -60,13 +41,21 @@ void CState_Player_Attack::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputAttack())) {
-		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+		if (true == (m_pModel->IsFinishedAnim())) {
+			m_pModel->RefreshAnim();
+			IncreaseAnimIndexOffset();
+			ChangeAnim();
+		}
 	}
 	else if (SUCCEEDED(InputRun())) {
-		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+		if (true == (m_pModel->IsFinishedAnim())) {
+			m_pFSM->ChangeState(PLAYER_STATE::RUN);
+		}
 	}
 	else {
-
+		if (true == (m_pModel->IsFinishedAnim())) {
+			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+		}
 	}
 }
 
@@ -85,8 +74,8 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 	}
 
 	m_iAdditionalAnimIndexMax = { 2, 9 };
-	m_iSteveAttackIndex = { 4, m_iAdditionalAnimIndexMax.first };
-	m_iReaperAttackIndex = { 5, m_iAdditionalAnimIndexMax .second };
+	m_iSteveAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 5, m_iAdditionalAnimIndexMax .second };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);
 
 	return S_OK;

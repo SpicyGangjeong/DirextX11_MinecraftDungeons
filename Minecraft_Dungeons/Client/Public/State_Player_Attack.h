@@ -22,8 +22,6 @@ public:
 	HRESULT Exit() override;
 
 private:
-	pair<_uint, _uint>	m_iSteveAttackIndex = {};
-	pair<_uint, _uint>	m_iReaperAttackIndex = {};
 
 private:
 	virtual void Key_Input()override;

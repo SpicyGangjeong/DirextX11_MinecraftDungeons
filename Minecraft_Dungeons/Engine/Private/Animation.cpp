@@ -33,6 +33,10 @@ _bool CAnimation::Update_TransformationMatrices(const vector<class CBone*>& Bone
 			m_fCurrentTrackPosition = m_fDuration;
 			return true;
 		}
+		else {
+			Depart_Animation();
+			return true;
+		}
 	}
 
 	_uint iIndex = {};

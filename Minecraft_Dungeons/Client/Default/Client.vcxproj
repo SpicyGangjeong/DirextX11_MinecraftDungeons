@@ -160,6 +160,7 @@
     <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\Client_Enum.h" />
+    <ClInclude Include="..\Public\Collider_Player.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
@@ -221,6 +222,7 @@
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
+    <ClCompile Include="..\Private\Collider_Player.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />

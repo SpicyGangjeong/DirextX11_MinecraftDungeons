@@ -1,5 +1,4 @@
 #include "pch.h"
-#include "InfoInstance.h"
 #include "State_Player_Idle.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
@@ -18,17 +17,7 @@ HRESULT CState_Player_Idle::Await()
 HRESULT CState_Player_Idle::Enter()
 {
 	Enable_State(PLAYER_STATE::IDLE);
-	switch (CInfoInstance::GetInstance()->Get_Stance())
-	{
-	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveIdleIndex.first + m_iAdditionalAnimIndexOffset.first , true, 0.5f);
-		break;
-	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperIdleIndex.first + m_iAdditionalAnimIndexOffset.second, true, 0.2f);
-		break;
-	default:
-		break;
-	}
+	ChangeAnim();
 	return S_OK;
 }
 
@@ -92,9 +81,10 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	m_fAnimLerpDuration = { 0.5f, 0.2f };
 	m_iAdditionalAnimIndexMax = { 6, 3 };
-	m_iSteveIdleIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperIdleIndex = { 36, m_iAdditionalAnimIndexMax.first };
+	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
+	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_IDLE_DESC* pDesc = static_cast<STATE_PLAYER_IDLE_DESC*>(pArg);
 
 	return S_OK;

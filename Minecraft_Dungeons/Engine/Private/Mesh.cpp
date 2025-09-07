@@ -26,7 +26,6 @@ HRESULT CMesh::Bind_BoneMatrices(const vector<class CBone*>& Bones, CShader* pSh
 			XMLoadFloat4x4(&m_offsetMatrices[i]) * Bones[m_BoneIndices[i]]->Get_CombinedTransformationMatrix());
 	}
 	if (0 == m_iNumBones) {
-		assert(false);
 		return S_OK;
 	}
 

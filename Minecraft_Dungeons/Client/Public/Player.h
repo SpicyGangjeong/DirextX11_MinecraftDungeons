@@ -25,7 +25,8 @@ public:
 private:
 	size_t				m_iStateMask = {};
 	class CBody_Player* m_pBodyPart = { nullptr };
-	class CFSM*			m_pFSM = { nullptr };
+	class CCollider_Player* m_pColliderPart= { nullptr };
+	class CFSM*			m_pFSMPart = { nullptr };
 	unordered_map<size_t, class CState*> m_pStates = {};
 
 private:

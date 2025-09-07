@@ -1,5 +1,4 @@
 #include "pch.h"
-#include "InfoInstance.h"
 #include "State_Player_SetBlock.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
@@ -18,17 +17,7 @@ HRESULT CState_Player_SetBlock::Await()
 HRESULT CState_Player_SetBlock::Enter()
 {
 	Enable_State(PLAYER_STATE::SETBLOCK);
-	switch (CInfoInstance::GetInstance()->Get_Stance())
-	{
-	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveSetBlockIndex.first + m_iAdditionalAnimIndexOffset.first, true, 0.5f);
-		break;
-	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperSetBlockIndex.first + m_iAdditionalAnimIndexOffset.second, true, 0.2f);
-		break;
-	default:
-		break;
-	}
+	ChangeAnim();
 	return S_OK;
 }
 
@@ -55,7 +44,7 @@ void CState_Player_SetBlock::Key_Input()
 		m_pFSM->ChangeState(PLAYER_STATE::RUN);
 	}
 	else {
-
+		m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 	}
 }
 
@@ -73,9 +62,10 @@ HRESULT CState_Player_SetBlock::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	m_fAnimLerpDuration = { 0.5f, 0.2f };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
-	m_iSteveSetBlockIndex = { 21, 6 };
-	m_iReaperSetBlockIndex = { 36, 3 };
+	m_iSteveAnimStartIndex = { 21, 6 };
+	m_iReaperAnimStartIndex = { 36, 3 };
 	STATE_PLAYER_SETBLOCK_DESC* pDesc = static_cast<STATE_PLAYER_SETBLOCK_DESC*>(pArg);
 
 	return S_OK;

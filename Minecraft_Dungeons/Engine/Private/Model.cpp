@@ -40,7 +40,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
 	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
 
-	m_bIsFinished = false;
+	RefreshAnim();
 
 	m_PrevAnimationMatrix = Get_BoneMatrix(m_iRootBoneIndex);
 
@@ -107,9 +107,9 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	}
 
 	if (true == m_pLerpAnim->IsLerping()) { // 럴프중이면 자동으로 럴프 Update를 부름
-		m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
+		m_bIsFinishedLerp = m_pLerpAnim->Update_TransformationMatrices(m_Bones, fTimeDelta);
 	} else { // 럴프중이지 않다면 실제 애니메이션 재생을 시작함
-		m_bIsFinished = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
+		m_bIsFinishedAnim = m_Animations[m_iCurrentAnimIndex]->Update_TransformationMatrices(m_Bones, m_bIsLoop, fTimeDelta);
 	}
 
 	for (int i = 0; i < m_Bones.size(); ++i)
@@ -135,7 +135,20 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 		}
 	}
 
-	return m_bIsFinished;
+	return m_bIsFinishedAnim;
+}
+
+void CModel::RefreshAnim()
+{
+	m_bIsFinishedAnim = false;
+	m_bIsFinishedLerp = false;
+}
+
+void CModel::ReallocateResources(CTransform* pTransform)
+{
+	SAFE_RELEASE(m_pTransform);
+	m_pTransform = pTransform;
+	SAFE_ADDREF(m_pTransform);
 }
 
 _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
@@ -258,6 +271,7 @@ void CModel::Free()
 void CModel::Describe_Entity()
 {
 	GUI::Begin("Model_Desc");
+	GUI::Text("Lerping : %d\nAnim : %d", m_pLerpAnim->IsLerping(), m_bIsFinishedAnim);
 	for (_uint i = 0; i < m_iNumAnimations; ++i) {
 		if (GUI::Button(m_Animations[i]->Get_Name().c_str())) {
 			Change_AnimationIndex(i, false, 0.25f);

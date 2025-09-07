@@ -16,7 +16,10 @@ public:
 	void	Set_RootBoneIndex(_int iIndex) { m_iRootBoneIndex = iIndex; }
 	void	Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration);	// 애니메이션을 다른 인덱스로 변경함
 	_bool	Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
-	_bool	IsFinishedLerp() { return m_bIsFinished; }
+	_bool	IsFinishedAnim() { return m_bIsFinishedAnim; }
+	_bool	IsFinishedLerp() { return m_bIsFinishedLerp; }
+	void	RefreshAnim();
+	void	ReallocateResources(class CTransform* pTransform = nullptr);
 	_int	Get_RootBoneIndex() { return m_iRootBoneIndex; }
 	_uint	Get_NumMeshes() const { return m_iNumMeshes; }
 	MODEL	Get_Type() { return m_eType; }
@@ -43,7 +46,8 @@ private:
 	_int						m_iCurrentAnimIndex = { -1 };		// 현재 선택된 애니메이션 ( m_Animations의 인덱스 )
 	_uint						m_iNumAnimations = {};				// 애니메이션의 종류
 	_bool						m_bIsLoop = { false };				// 루프애니메이션인지
-	_bool						m_bIsFinished = { false };			// 애니메이션이 끝났는지
+	_bool						m_bIsFinishedAnim = { false };			// 대상 애니메이션이 끝났는지
+	_bool						m_bIsFinishedLerp = { false };			// 럴프 애니메이션이 끝났는지
 	vector<class CAnimation*>	m_Animations;						// 애니메이션의 벡터, 
 
 	class CLerpAnim*			m_pLerpAnim = { nullptr };			// 럴프전용 애니메이션

@@ -46,7 +46,13 @@ protected:
 	HRESULT InputAttack();
 	HRESULT InputRun();
 
+	void IncreaseAnimIndexOffset();
+	void ChangeAnim();
+
 protected:
+	pair<_float, _float>	m_fAnimLerpDuration = { 0.1f, 0.1f };
+	pair<_uint, _uint>	m_iSteveAnimStartIndex = {};
+	pair<_uint, _uint>	m_iReaperAnimStartIndex = {};
 	pair<_uint, _uint>	m_iAdditionalAnimIndexMax = {};
 	pair<_uint, _uint>	m_iAdditionalAnimIndexOffset = { 0, 0 };
 	class CBody_Player* m_pBody = { nullptr };

@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "State_Player.h"
+#include "InfoInstance.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
 #include "FSM.h"
@@ -67,6 +68,31 @@ HRESULT CState_Player::InputRun()
 		return S_OK;
 	}
 	return E_FAIL;
+}
+
+void CState_Player::IncreaseAnimIndexOffset()
+{
+	if (++m_iAdditionalAnimIndexOffset.first == m_iAdditionalAnimIndexMax.first) {
+		m_iAdditionalAnimIndexOffset.first = 0;
+	}
+	if (++m_iAdditionalAnimIndexOffset.second == m_iAdditionalAnimIndexMax.second) {
+		m_iAdditionalAnimIndexOffset.second = 0;
+	}
+}
+
+void CState_Player::ChangeAnim()
+{
+	switch (CInfoInstance::GetInstance()->Get_Stance())
+	{
+	case STANCE::STEVE:
+		m_pModel->Change_AnimationIndex(m_iSteveAnimStartIndex.first + m_iAdditionalAnimIndexOffset.first, true, m_fAnimLerpDuration.first);
+		break;
+	case STANCE::REAPER:
+		m_pModel->Change_AnimationIndex(m_iReaperAnimStartIndex.first + m_iAdditionalAnimIndexOffset.second, true, m_fAnimLerpDuration.second);
+		break;
+	default:
+		break;
+	}
 }
 
 HRESULT CState_Player::Initialize(void* pArg)

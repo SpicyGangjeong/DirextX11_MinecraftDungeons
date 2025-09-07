@@ -39,7 +39,9 @@ void CBody_Player::Priority_Update(_float fTimeDelta)
 
 void CBody_Player::Update(_float fTimeDelta)
 {
-	m_isAnimFinish = m_pModelCom->Play_Animation(fTimeDelta);
+
+	/*m_pBodyPart->Get_Component<CModel>()*/ m_pModelCom->Play_Animation(fTimeDelta);
+	m_pModelCom->Describe_Entity();
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
@@ -88,6 +90,7 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))))) {
 		return E_FAIL;
 	}
+	m_pModelCom->ReallocateResources(m_pParentTransformCom);
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,

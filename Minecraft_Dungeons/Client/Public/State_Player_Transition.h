@@ -22,8 +22,6 @@ public:
 	HRESULT Exit() override;
 
 private:
-	pair<_uint, _uint>	m_iSteveITransitionIndex = {};
-	pair<_uint, _uint>	m_iReaperTransitionIndex = {};
 
 private:
 	virtual void Key_Input()override;

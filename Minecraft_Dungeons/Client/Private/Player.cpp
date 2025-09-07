@@ -2,6 +2,7 @@
 #include "Camera_Player.h"
 #include "Player.h"
 #include "Body_Player.h"
+#include "Collider_Player.h"
 #include "Layer.h"
 #include "FSM.h"
 
@@ -54,7 +55,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 void CPlayer::Update(_float fTimeDelta)
 {
 
-
 	__super::Update(fTimeDelta);
 }
 
@@ -70,13 +70,25 @@ HRESULT CPlayer::Render()
 
 HRESULT CPlayer::Ready_PartObjects()
 {
-	CBody_Player::BODY_PLAYER_DESC BodyDesc{};
-	BodyDesc.pParentState = &m_iStateMask;
-	BodyDesc.pParentTransform = m_pTransformCom;
+	{
+		CBody_Player::BODY_PLAYER_DESC Desc{};
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
 
-	/* Part_Body */
-	if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
-		return E_FAIL;
+		/* Part_Body */
+		if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCollider_Player::Collider_Player_DESC Desc{};
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
+
+		/* Part_Body */
+		if (FAILED(Add_PartObject<CCollider_Player>("Collider", g_iStaticLevel, &m_pColliderPart, &Desc))) {
+			return E_FAIL;
+		}
 	}
 	/* Finite_State_Machine */
 	{
@@ -84,14 +96,14 @@ HRESULT CPlayer::Ready_PartObjects()
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSM, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}
 	/* STates */
 	{
 		Ready_States();
-		m_pFSM->ChangeState(m_iStateMask);
+		m_pFSMPart->ChangeState(m_iStateMask);
 	}
 	return S_OK;
 }
@@ -148,8 +160,9 @@ void CPlayer::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pColliderPart);
 	SAFE_RELEASE(m_pBodyPart);
-	SAFE_RELEASE(m_pFSM);
+	SAFE_RELEASE(m_pFSMPart);
 }
 
 HRESULT CPlayer::Bind_ShaderResources()

@@ -1,5 +1,4 @@
 #include "pch.h"
-#include "InfoInstance.h"
 #include "State_Player_Run.h"
 #include "Body_Player.h"
 #include "ContainerObject.h"
@@ -20,17 +19,7 @@ HRESULT CState_Player_Run::Await()
 HRESULT CState_Player_Run::Enter()
 {
 	Enable_State(PLAYER_STATE::RUN);
-	switch (CInfoInstance::GetInstance()->Get_Stance())
-	{
-	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveRunIndex.first + m_iAdditionalAnimIndexOffset.first, true, 0.5f);
-		break;
-	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperRunIndex.first + m_iAdditionalAnimIndexOffset.second, true, 0.2f);
-		break;
-	default:
-		break;
-	}
+	ChangeAnim();
 	return S_OK;
 }
 
@@ -61,10 +50,10 @@ void CState_Player_Run::Key_Input()
 		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
 	}
 	else if (SUCCEEDED(InputRun())) {
-		m_pFSM->ChangeState(PLAYER_STATE::RUN);
+
 	}
 	else {
-
+		m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 	}
 }
 
@@ -118,9 +107,10 @@ HRESULT CState_Player_Run::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
+	m_fAnimLerpDuration = { 0.5f, 0.2f };
 	m_iAdditionalAnimIndexMax = { 6, 3 };
-	m_iSteveRunIndex = { 33, m_iAdditionalAnimIndexMax.first };
-	m_iReaperRunIndex = { 43, m_iAdditionalAnimIndexMax.second };
+	m_iSteveAnimStartIndex = { 33, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 43, m_iAdditionalAnimIndexMax.second };
 	STATE_PLAYER_RUN_DESC* pDesc = static_cast<STATE_PLAYER_RUN_DESC*>(pArg);
 
 	return S_OK;

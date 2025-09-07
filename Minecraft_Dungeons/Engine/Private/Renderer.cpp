@@ -201,6 +201,7 @@ void CRenderer::Render_UI()
 	m_pContext->RSSetState(pRSOld);
 	SAFE_RELEASE(pRSOld);
 	m_pContext->OMSetBlendState(pBSOld, blendfactor, r);
+	SAFE_RELEASE(pBSOld);
 
 
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].clear();

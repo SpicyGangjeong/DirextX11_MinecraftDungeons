@@ -211,6 +211,9 @@
     <Filter Include="04.Mechanic\State\Player\03.Transition">
       <UniqueIdentifier>{13af44c5-00ed-4bfe-a491-17cad1545679}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Player\Collider_Player">
+      <UniqueIdentifier>{67ca89b3-72f9-47cc-b2d5-87c27f94ca76}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -393,6 +396,9 @@
     <ClInclude Include="..\Public\State_Player_Transition.h">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Collider_Player.h">
+      <Filter>02.GameObjects\Player\Collider_Player</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -572,6 +578,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Transition.cpp">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Collider_Player.cpp">
+      <Filter>02.GameObjects\Player\Collider_Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

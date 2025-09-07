@@ -22,8 +22,6 @@ public:
 	HRESULT Exit() override;
 
 private:
-	pair<_uint, _uint>	m_iSteveDistortionIndex = {};
-	pair<_uint, _uint>	m_iReaperDistortionIndex = {};
 
 private:
 	virtual void Key_Input()override;
