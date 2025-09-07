@@ -1,9 +1,9 @@
 #include "pch.h"
 #include "State_Player_Attack.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 #include "FSM.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "InfoInstance.h"
 
 CState_Player_Attack::CState_Player_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -24,7 +24,7 @@ HRESULT CState_Player_Attack::Enter()
 
 HRESULT CState_Player_Attack::Update(_float fDeltaTime)
 {
-	GUI::Text("AnimIndex %d, %d", m_iAdditionalAnimIndexOffset.first, m_iAdditionalAnimIndexOffset.second);
+	//GUI::Text("AnimIndex %d, %d", m_iAdditionalAnimIndexOffset.first, m_iAdditionalAnimIndexOffset.second);
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
@@ -41,13 +41,26 @@ void CState_Player_Attack::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputAttack())) {
-		if (true == (m_pModel->IsFinishedAnim())) {
-			m_pModel->RefreshAnim();
+		if (true == (m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim())) {
+			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
 			IncreaseAnimIndexOffset();
 			ChangeAnim();
 		}
 	}
-	else if (true == (m_pModel->IsFinishedAnim())) {
+	else {
+		switch (*m_pStance)
+		{
+		case STANCE::STEVE:
+
+			break;
+		case STANCE::REAPER:
+			if (false == (m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim())) {
+				return;
+			}
+			break;
+		default:
+			break;
+		}
 		if (SUCCEEDED(InputRun())) {
 			m_pFSM->ChangeState(PLAYER_STATE::RUN);
 		}
@@ -55,6 +68,7 @@ void CState_Player_Attack::Key_Input()
 			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 		}
 	}
+	
 }
 
 HRESULT CState_Player_Attack::Exit()
@@ -71,7 +85,9 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_iAdditionalAnimIndexMax = { 2, 9 };
+	m_bLoopAnim = { false, false };
 	m_iSteveAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAnimStartIndex = { 5, m_iAdditionalAnimIndexMax .second };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);

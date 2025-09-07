@@ -51,12 +51,14 @@ protected:
 
 protected:
 	pair<_float, _float>	m_fAnimLerpDuration = { 0.1f, 0.1f };
-	pair<_uint, _uint>	m_iSteveAnimStartIndex = {};
-	pair<_uint, _uint>	m_iReaperAnimStartIndex = {};
-	pair<_uint, _uint>	m_iAdditionalAnimIndexMax = {};
-	pair<_uint, _uint>	m_iAdditionalAnimIndexOffset = { 0, 0 };
-	class CBody_Player* m_pBody = { nullptr };
-	size_t*			m_pStateMask = { nullptr };
+	pair<_uint, _uint>		m_iSteveAnimStartIndex = {};
+	pair<_uint, _uint>		m_iReaperAnimStartIndex = {};
+	pair<_uint, _uint>		m_iAdditionalAnimIndexMax = {};
+	pair<_uint, _uint>		m_iAdditionalAnimIndexOffset = { 0, 0 };
+	pair<_bool, _bool>		m_bLoopAnim = { true, true };
+	class CModel*			m_pModels[ENUM_CLASS(STANCE::END)] = { nullptr, nullptr };
+	const STANCE*			m_pStance = { nullptr };
+	size_t*					m_pStateMask = { nullptr };
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

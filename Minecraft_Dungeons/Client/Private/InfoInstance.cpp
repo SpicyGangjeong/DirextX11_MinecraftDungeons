@@ -67,7 +67,7 @@ void CInfoInstance::Change_Stance()
 {
 	return m_pPlayerInfo->Change_Stance();
 }
-STANCE CInfoInstance::Get_Stance()
+const STANCE* CInfoInstance::Get_Stance()
 {
 	return m_pPlayerInfo->Get_PlayerStance();
 }

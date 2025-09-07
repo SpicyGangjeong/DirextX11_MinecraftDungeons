@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "State_Player_Idle.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
 
@@ -54,7 +54,9 @@ void CState_Player_Idle::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputSkill())) {
-
+		if (m_pGameInstance->Key_Down(DIK_T)) {
+			m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+		}
 	}
 	else if (SUCCEEDED(InputAttack())) {
 		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
@@ -81,7 +83,8 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.5f, 0.2f };
+	m_fAnimLerpDuration = { 0.2f, 0.2f };
+	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 3 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };

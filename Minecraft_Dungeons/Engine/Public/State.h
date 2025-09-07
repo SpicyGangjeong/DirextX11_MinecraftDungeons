@@ -28,7 +28,6 @@ protected:
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 	class CGameInstance*	m_pGameInstance = { nullptr };
 	class CContainerObject*	m_pOwner = { nullptr };
-	class CModel*			m_pModel = { nullptr };
 	class CTransform*		m_pTransform = { nullptr };
 	class CFSM*				m_pFSM = { nullptr };
 

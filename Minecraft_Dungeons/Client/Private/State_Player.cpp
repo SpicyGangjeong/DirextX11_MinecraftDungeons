@@ -1,9 +1,11 @@
 #include "pch.h"
 #include "State_Player.h"
 #include "InfoInstance.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
+#include "Body_Steve.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+
 
 CState_Player::CState_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState(pDevice, pContext)
@@ -83,13 +85,13 @@ void CState_Player::IncreaseAnimIndexOffset()
 
 void CState_Player::ChangeAnim()
 {
-	switch (CInfoInstance::GetInstance()->Get_Stance())
+	switch (*m_pStance)
 	{
 	case STANCE::STEVE:
-		m_pModel->Change_AnimationIndex(m_iSteveAnimStartIndex.first + m_iAdditionalAnimIndexOffset.first, true, m_fAnimLerpDuration.first);
+		m_pModels[ENUM_CLASS(STANCE::STEVE)]->Change_AnimationIndex(m_iSteveAnimStartIndex.first + m_iAdditionalAnimIndexOffset.first, m_bLoopAnim.first, m_fAnimLerpDuration.first);
 		break;
 	case STANCE::REAPER:
-		m_pModel->Change_AnimationIndex(m_iReaperAnimStartIndex.first + m_iAdditionalAnimIndexOffset.second, true, m_fAnimLerpDuration.second);
+		m_pModels[ENUM_CLASS(STANCE::REAPER)]->Change_AnimationIndex(m_iReaperAnimStartIndex.first + m_iAdditionalAnimIndexOffset.second, m_bLoopAnim.second, m_fAnimLerpDuration.second);
 		break;
 	default:
 		break;
@@ -98,12 +100,19 @@ void CState_Player::ChangeAnim()
 
 HRESULT CState_Player::Initialize(void* pArg)
 {
+	m_pStance = CInfoInstance::GetInstance()->Get_Stance();
 	STATE_PLAYER_DESC* pDesc = static_cast<STATE_PLAYER_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
-	m_pBody = m_pOwner->Find_PartObject<CBody_Player>("Body");
-	m_pModel = m_pBody->Get_Component<CModel>();
+	{
+		CBody_Reaper* m_pBodyReaper = m_pOwner->Find_PartObject<CBody_Reaper>("Body_Reaper");
+		m_pModels[ENUM_CLASS(STANCE::REAPER)] = m_pBodyReaper->Get_Component<CModel>();
+	}
+	{
+		CBody_Steve* m_pBodySteve = m_pOwner->Find_PartObject<CBody_Steve>("Body_Steve");
+		m_pModels[ENUM_CLASS(STANCE::STEVE)] = m_pBodySteve->Get_Component<CModel>();
+	}
 	m_pTransform = m_pOwner->Get_Component<CTransform>();
 	return S_OK;
 }

@@ -2,7 +2,7 @@
 
 #include "Player.h"
 
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -88,7 +88,7 @@ void CPlayer::Late_Update(_float fTimeDelta)
 {
 	if (m_iState & STATE_ATTACK)
 	{
-		CBody_Player* pPartBody = Find_PartObject<CBody_Player>("Body");
+		CBody_Reaper* pPartBody = Find_PartObject<CBody_Reaper>("Body_Reaper");
 
 		if (true == pPartBody->isFinish_Att()){
 			m_iState ^= STATE_ATTACK;
@@ -105,12 +105,12 @@ HRESULT CPlayer::Render()
 
 HRESULT CPlayer::Ready_PartObjects()
 {
-	CBody_Player::BODY_PLAYER_DESC BodyDesc{};
+	CBody_Reaper::Body_Reaper_DESC BodyDesc{};
 	BodyDesc.pParentState = &m_iState;
 	BodyDesc.pParentTransform = m_pTransformCom;
 
 	/* Part_Body */
-	if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
+	if (FAILED(Add_PartObject<CBody_Reaper>("Body_Reaper", g_iStaticLevel, &m_pBodyPart, &BodyDesc))) {
 		return E_FAIL;
 	}
 

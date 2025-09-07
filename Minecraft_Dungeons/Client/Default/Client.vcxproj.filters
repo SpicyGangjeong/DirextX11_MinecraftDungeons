@@ -163,9 +163,6 @@
     <Filter Include="02.GameObjects\Player">
       <UniqueIdentifier>{a808ec90-7228-47ac-a3a8-6b568d8a9efe}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\Body_Player">
-      <UniqueIdentifier>{04ef9fbb-6555-4efe-a19a-1243f9fd45d7}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Player\Weapon">
       <UniqueIdentifier>{f3ef1d2e-8328-47e0-b3fe-e2417499b8fd}</UniqueIdentifier>
     </Filter>
@@ -213,6 +210,12 @@
     </Filter>
     <Filter Include="02.GameObjects\Player\Collider_Player">
       <UniqueIdentifier>{67ca89b3-72f9-47cc-b2d5-87c27f94ca76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Reaper">
+      <UniqueIdentifier>{04ef9fbb-6555-4efe-a19a-1243f9fd45d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Steve">
+      <UniqueIdentifier>{f9a8a1bf-f41c-495c-9880-2ae6b972b104}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -357,8 +360,8 @@
     <ClInclude Include="..\Public\Player.h">
       <Filter>02.GameObjects\Player</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Body_Player.h">
-      <Filter>02.GameObjects\Player\Body_Player</Filter>
+    <ClInclude Include="..\Public\Body_Reaper.h">
+      <Filter>02.GameObjects\Player\Body_Reaper</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk.h">
       <Filter>02.GameObjects\Environment\Chunk</Filter>
@@ -398,6 +401,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\Collider_Player.h">
       <Filter>02.GameObjects\Player\Collider_Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Steve.h">
+      <Filter>02.GameObjects\Player\Body_Steve</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -543,8 +549,8 @@
     <ClCompile Include="..\Private\Player.cpp">
       <Filter>02.GameObjects\Player</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Body_Player.cpp">
-      <Filter>02.GameObjects\Player\Body_Player</Filter>
+    <ClCompile Include="..\Private\Body_Reaper.cpp">
+      <Filter>02.GameObjects\Player\Body_Reaper</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk.cpp">
       <Filter>02.GameObjects\Environment\Chunk</Filter>
@@ -581,6 +587,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Collider_Player.cpp">
       <Filter>02.GameObjects\Player\Collider_Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Steve.cpp">
+      <Filter>02.GameObjects\Player\Body_Steve</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

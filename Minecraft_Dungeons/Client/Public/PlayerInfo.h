@@ -27,7 +27,7 @@ public:
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
 	void Change_Stance();
-	STANCE Get_PlayerStance() { return m_eStance; }
+	const STANCE* Get_PlayerStance() { return &m_eStance; }
 	pair<_float, _int> Get_RageInfo();
 	void Add_Rage(_float fAmount);
 
@@ -35,7 +35,7 @@ private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
-	STANCE		m_eStance = STANCE::REAPER;
+	STANCE		m_eStance = STANCE::STEVE;
 	CAMERAPOS	m_eCamPos = CAMERAPOS::TOP;
 
 	_float		m_fStats[ENUM_CLASS(STAT::END)] = {};

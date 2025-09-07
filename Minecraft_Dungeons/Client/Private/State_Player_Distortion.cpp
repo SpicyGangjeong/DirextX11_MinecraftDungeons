@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "State_Player_Distortion.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
 
@@ -63,10 +63,11 @@ HRESULT CState_Player_Distortion::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.5f, 0.2f };
+	m_fAnimLerpDuration = { 0.2f, 0.2f };
+	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
-	m_iSteveAnimStartIndex = { 21, 6 };
-	m_iReaperAnimStartIndex = { 36, 3 };
+	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
+	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_DISTORTION_DESC* pDesc = static_cast<STATE_PLAYER_DISTORTION_DESC*>(pArg);
 
 	return S_OK;

@@ -1,19 +1,19 @@
 #include "pch.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 #include "GameInstance.h"
 #include "Player.h"
 
-CBody_Player::CBody_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CBody_Reaper::CBody_Reaper(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPartObject(pDevice, pContext)
 {
 }
 
-CBody_Player::CBody_Player(const CBody_Player& rhs)
+CBody_Reaper::CBody_Reaper(const CBody_Reaper& rhs)
 	: CPartObject(rhs)
 {
 }
 
-_bool CBody_Player::isFinish_Att()
+_bool CBody_Reaper::isFinish_Att()
 {
 	if (*m_pParentState & CPlayer::STATE_ATTACK) {
 		return m_isAnimFinish;
@@ -21,14 +21,14 @@ _bool CBody_Player::isFinish_Att()
 	return false;
 }
 
-HRESULT CBody_Player::Initialize_Prototype()
+HRESULT CBody_Reaper::Initialize_Prototype()
 {
 	return S_OK;
 }
 
-HRESULT CBody_Player::Initialize(void* pArg)
+HRESULT CBody_Reaper::Initialize(void* pArg)
 {
-	BODY_PLAYER_DESC* pDesc = static_cast<BODY_PLAYER_DESC*> (pArg);
+	Body_Reaper_DESC* pDesc = static_cast<Body_Reaper_DESC*> (pArg);
 
 	m_pParentState = pDesc->pParentState;
 
@@ -44,11 +44,11 @@ HRESULT CBody_Player::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CBody_Player::Priority_Update(_float fTimeDelta)
+void CBody_Reaper::Priority_Update(_float fTimeDelta)
 {
 }
 
-void CBody_Player::Update(_float fTimeDelta)
+void CBody_Reaper::Update(_float fTimeDelta)
 {
 	if (*m_pParentState & CPlayer::STATE_IDLE)
 		m_pModelCom->Change_AnimationIndex(3, true, 0.25f);
@@ -66,12 +66,12 @@ void CBody_Player::Update(_float fTimeDelta)
 		* XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
-void CBody_Player::Late_Update(_float fTimeDelta)
+void CBody_Reaper::Late_Update(_float fTimeDelta)
 {
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
 }
 
-HRESULT CBody_Player::Render()
+HRESULT CBody_Reaper::Render()
 {
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
@@ -103,7 +103,7 @@ HRESULT CBody_Player::Render()
 	return S_OK;
 }
 
-HRESULT CBody_Player::Ready_Components(void* pArg)
+HRESULT CBody_Reaper::Ready_Components(void* pArg)
 {
 	if (FAILED(__super::Ready_Components(pArg))) {
 		return E_FAIL;
@@ -126,7 +126,7 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 	return S_OK;
 }
 
-HRESULT CBody_Player::Bind_ShaderResources()
+HRESULT CBody_Reaper::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
@@ -140,35 +140,35 @@ HRESULT CBody_Player::Bind_ShaderResources()
 	return S_OK;
 }
 
-CBody_Player* CBody_Player::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CBody_Reaper* CBody_Reaper::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CBody_Player* pInstance = new CBody_Player(pDevice, pContext);
+	CBody_Reaper* pInstance = new CBody_Reaper(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CBody_Player");
+		MSG_BOX("Failed to Created : CBody_Reaper");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
-CBody_Player* CBody_Player::Clone(void* pArg, class CGameObject* pOWner)
+CBody_Reaper* CBody_Reaper::Clone(void* pArg, class CGameObject* pOWner)
 {
-	CBody_Player* pInstance = new CBody_Player(*this);
+	CBody_Reaper* pInstance = new CBody_Reaper(*this);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CBody_Player");
+		MSG_BOX("Failed to Cloned : CBody_Reaper");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CBody_Player::Free()
+void CBody_Reaper::Free()
 {
 }
 
-void CBody_Player::Describe_Entity()
+void CBody_Reaper::Describe_Entity()
 {
 }

@@ -76,14 +76,14 @@
     <Filter Include="02.GameObjects\Player">
       <UniqueIdentifier>{ba908dcc-cb91-489b-9fc8-2b820b7f8434}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\Body">
-      <UniqueIdentifier>{301ce133-f94f-470f-b4fc-033079936821}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Player\Weapon">
       <UniqueIdentifier>{94dd2d3f-287d-45d7-b99d-312fd9aab882}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\DummyCube">
       <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Reaper">
+      <UniqueIdentifier>{301ce133-f94f-470f-b4fc-033079936821}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -168,15 +168,13 @@
     <ClInclude Include="..\Public\Marker.h">
       <Filter>02.GameObjects\Marker</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Body_Player.h">
-      <Filter>02.GameObjects\Player\Body</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Player.h">
       <Filter>02.GameObjects\Player</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCube.h">
       <Filter>02.GameObjects\DummyCube</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Body_Reaper.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -241,15 +239,13 @@
     <ClCompile Include="..\Private\Marker.cpp">
       <Filter>02.GameObjects\Marker</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Body_Player.cpp">
-      <Filter>02.GameObjects\Player\Body</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Player.cpp">
       <Filter>02.GameObjects\Player</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
       <Filter>02.GameObjects\DummyCube</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\Body_Reaper.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Editor.rc">

@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "State_Player_Run.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "Camera_Player.h"
 #include "Layer.h"
@@ -111,7 +111,8 @@ HRESULT CState_Player_Run::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
-	m_fAnimLerpDuration = { 0.5f, 0.2f };
+	m_fAnimLerpDuration = { 0.2f, 0.2f };
+	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 3 };
 	m_iSteveAnimStartIndex = { 33, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAnimStartIndex = { 43, m_iAdditionalAnimIndexMax.second };

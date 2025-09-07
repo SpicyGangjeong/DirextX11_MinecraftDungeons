@@ -1,28 +1,28 @@
 #include "pch.h"
-#include "Body_Player.h"
+#include "Body_Steve.h"
 #include "GameInstance.h"
 #include "Player.h"
 
-CBody_Player::CBody_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CBody_Steve::CBody_Steve(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPartObject(pDevice, pContext)
 {
 }
 
-CBody_Player::CBody_Player(const CBody_Player& rhs)
+CBody_Steve::CBody_Steve(const CBody_Steve& rhs)
 	: CPartObject(rhs)
 {
 }
 
-HRESULT CBody_Player::Initialize_Prototype()
+HRESULT CBody_Steve::Initialize_Prototype()
 {
 	return S_OK;
 }
 
-HRESULT CBody_Player::Initialize(void* pArg)
+HRESULT CBody_Steve::Initialize(void* pArg)
 {
-	BODY_PLAYER_DESC* pDesc = static_cast<BODY_PLAYER_DESC*> (pArg);
+	Body_Steve_DESC* pDesc = static_cast<Body_Steve_DESC*> (pArg);
 	m_pParentState = pDesc->pParentState;
-
+	m_pStance = pDesc->pStance;
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -33,28 +33,30 @@ HRESULT CBody_Player::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CBody_Player::Priority_Update(_float fTimeDelta)
+void CBody_Steve::Priority_Update(_float fTimeDelta)
 {
 }
 
-void CBody_Player::Update(_float fTimeDelta)
+void CBody_Steve::Update(_float fTimeDelta)
 {
 
-	/*m_pBodyPart->Get_Component<CModel>()*/ m_pModelCom->Play_Animation(fTimeDelta);
+	m_pModelCom->Play_Animation(fTimeDelta);
 	m_pModelCom->Describe_Entity();
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
-void CBody_Player::Late_Update(_float fTimeDelta)
+void CBody_Steve::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	if (*m_pStance == STANCE::STEVE) {
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	}
 }
 
-HRESULT CBody_Player::Render()
+HRESULT CBody_Steve::Render()
 {
-	if (FAILED(Bind_ShaderResources())){
+	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
 
@@ -66,15 +68,15 @@ HRESULT CBody_Player::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))){
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))){
+		if (FAILED(m_pShaderCom->Begin(0))) {
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pModelCom->Render(i))){
+		if (FAILED(m_pModelCom->Render(i))) {
 			return E_FAIL;
 		}
 	}
@@ -83,11 +85,11 @@ HRESULT CBody_Player::Render()
 	return S_OK;
 }
 
-HRESULT CBody_Player::Ready_Components(void* pArg)
+HRESULT CBody_Steve::Ready_Components(void* pArg)
 {
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
-		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))))) {
+		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
@@ -101,7 +103,7 @@ HRESULT CBody_Player::Ready_Components(void* pArg)
 	return S_OK;
 }
 
-HRESULT CBody_Player::Bind_ShaderResources()
+HRESULT CBody_Steve::Bind_ShaderResources()
 {
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
@@ -115,32 +117,32 @@ HRESULT CBody_Player::Bind_ShaderResources()
 	return S_OK;
 }
 
-CBody_Player* CBody_Player::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CBody_Steve* CBody_Steve::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CBody_Player* pInstance = new CBody_Player(pDevice, pContext);
+	CBody_Steve* pInstance = new CBody_Steve(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CBody_Player");
+		MSG_BOX("Failed to Created : CBody_Steve");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
-CBody_Player* CBody_Player::Clone(void* pArg, class CGameObject* pOWner)
+CBody_Steve* CBody_Steve::Clone(void* pArg, class CGameObject* pOWner)
 {
-	CBody_Player* pInstance = new CBody_Player(*this);
+	CBody_Steve* pInstance = new CBody_Steve(*this);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CBody_Player");
+		MSG_BOX("Failed to Cloned : CBody_Steve");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CBody_Player::Free()
+void CBody_Steve::Free()
 {
 	__super::Free();
 
@@ -148,6 +150,6 @@ void CBody_Player::Free()
 	SAFE_RELEASE(m_pShaderCom);
 }
 
-void CBody_Player::Describe_Entity()
+void CBody_Steve::Describe_Entity()
 {
 }

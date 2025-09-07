@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "DummyPlayer.h"
-#include "PlayerInfo.h"
 #include "InfoInstance.h"
+#include "PlayerInfo.h"
 
 
 CDummyPlayer::CDummyPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -39,20 +39,6 @@ void CDummyPlayer::Priority_Update(_float fTimeDelta)
 
 void CDummyPlayer::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_H)) {
-		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_Equip(8, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_J)) {
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_B)) {
-		CInfoInstance::GetInstance()->Change_Stance();
-	}
-	if (m_pGameInstance->Key_Up(DIK_N)) {
-		CInfoInstance::GetInstance()->Add_Rage(26.f);
-	}
 }
 
 void CDummyPlayer::Late_Update(_float fTimeDelta)

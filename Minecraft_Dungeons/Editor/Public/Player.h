@@ -26,7 +26,7 @@ public:
 
 private:
 	_uint				m_iState = {};
-	class CBody_Player* m_pBodyPart = {};
+	class CBody_Reaper* m_pBodyPart = {};
 
 
 private:

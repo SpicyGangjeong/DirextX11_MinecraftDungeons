@@ -10,17 +10,18 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CBody_Player final : public CPartObject
+class CBody_Reaper final : public CPartObject
 {
 public:
-	typedef struct tagBody_Player_Desc : public CPartObject::PARTOBJECT_DESC
+	typedef struct tagBody_Reaper_Desc : public CPartObject::PARTOBJECT_DESC
 	{
 		const size_t* pParentState = { nullptr };
-	}BODY_PLAYER_DESC;
+		const STANCE* pStance = { nullptr };
+	}Body_Reaper_DESC;
 private:
-	CBody_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CBody_Player(const CBody_Player& rhs);
-	virtual ~CBody_Player() = default;
+	CBody_Reaper(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CBody_Reaper(const CBody_Reaper& rhs);
+	virtual ~CBody_Reaper() = default;
 
 public:
 	virtual HRESULT Initialize_Prototype() override;
@@ -35,16 +36,17 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const				size_t* m_pParentState = { nullptr };
-	_bool				m_isAnimFinish = { false };
+	const size_t*				m_pParentState = { nullptr };
+	const STANCE*				m_pStance = { nullptr };
+	_bool						m_isAnimFinish = { false };
 
 private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Bind_ShaderResources();
 
 public:
-	static CBody_Player* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CBody_Player* Clone(void* pArg, class CGameObject* pOWner) override;
+	static CBody_Reaper* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CBody_Reaper* Clone(void* pArg, class CGameObject* pOWner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

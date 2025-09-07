@@ -27,7 +27,8 @@
 #include "Chunk_Terrain.h"
 #include "Chunk_Block.h"
 #include "Player.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
+#include "Body_Steve.h"
 #include "Collider_Player.h"
 #include "Camera_Player.h"
 
@@ -286,7 +287,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(g_iStaticLevel, CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Player>(g_iStaticLevel, CBody_Player::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Reaper>(g_iStaticLevel, CBody_Reaper::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Steve>(g_iStaticLevel, CBody_Steve::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {

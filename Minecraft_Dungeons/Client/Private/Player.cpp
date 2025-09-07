@@ -1,14 +1,17 @@
 #include "pch.h"
 #include "Camera_Player.h"
 #include "Player.h"
-#include "Body_Player.h"
+#include "Body_Reaper.h"
+#include "Body_Steve.h"
 #include "Collider_Player.h"
 #include "Layer.h"
 #include "FSM.h"
-
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 #include "State_Player_Attack.h"
 #include "State_Player_Idle.h"
 #include "State_Player_Run.h"
+#include "State_Player_Transition.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -33,6 +36,8 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
 
+	m_pStance = CInfoInstance::GetInstance()->Get_Stance();
+
 	if (FAILED(__super::Initialize(&Desc))){
 		return E_FAIL;
 	}
@@ -55,6 +60,20 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 void CPlayer::Update(_float fTimeDelta)
 {
 
+	if (m_pGameInstance->Key_Up(DIK_H)) {
+		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+		CInfoInstance::GetInstance()->Skill_Equip(8, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
+	}
+	if (m_pGameInstance->Key_Up(DIK_J)) {
+		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
+	}
+	if (m_pGameInstance->Key_Up(DIK_B)) {
+		CInfoInstance::GetInstance()->Change_Stance();
+	}
+	if (m_pGameInstance->Key_Up(DIK_N)) {
+		CInfoInstance::GetInstance()->Add_Rage(26.f);
+	}
 	__super::Update(fTimeDelta);
 }
 
@@ -71,12 +90,24 @@ HRESULT CPlayer::Render()
 HRESULT CPlayer::Ready_PartObjects()
 {
 	{
-		CBody_Player::BODY_PLAYER_DESC Desc{};
+		CBody_Reaper::Body_Reaper_DESC Desc{};
 		Desc.pParentState = &m_iStateMask;
 		Desc.pParentTransform = m_pTransformCom;
+		Desc.pStance = m_pStance;
 
 		/* Part_Body */
-		if (FAILED(Add_PartObject<CBody_Player>("Body", g_iStaticLevel, &m_pBodyPart, &Desc))) {
+		if (FAILED(Add_PartObject<CBody_Reaper>("Body_Reaper", g_iStaticLevel, &m_pBodyReaperPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBody_Steve::Body_Steve_DESC Desc{};
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pStance = m_pStance;
+
+		/* Part_Body */
+		if (FAILED(Add_PartObject<CBody_Steve>("Body_Steve", g_iStaticLevel, &m_pBodyStevePart, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -128,6 +159,12 @@ void CPlayer::Ready_States()
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::ATTACK, (CState*)CState_Player_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
+	{
+		CState_Player_Transition::STATE_PLAYER_TRANSITION_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::TRANSITION, (CState*)CState_Player_Transition::Create(m_pDevice, m_pContext, &Desc));
+	}
 }
 
 CPlayer* CPlayer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -161,7 +198,8 @@ void CPlayer::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pColliderPart);
-	SAFE_RELEASE(m_pBodyPart);
+	SAFE_RELEASE(m_pBodyReaperPart);
+	SAFE_RELEASE(m_pBodyStevePart);
 	SAFE_RELEASE(m_pFSMPart);
 }
 

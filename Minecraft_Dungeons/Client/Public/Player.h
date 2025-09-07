@@ -23,11 +23,13 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	size_t				m_iStateMask = {};
-	class CBody_Player* m_pBodyPart = { nullptr };
-	class CCollider_Player* m_pColliderPart= { nullptr };
-	class CFSM*			m_pFSMPart = { nullptr };
-	unordered_map<size_t, class CState*> m_pStates = {};
+	const STANCE*							m_pStance = { nullptr };
+	size_t									m_iStateMask = {};
+	class CBody_Steve*						m_pBodyStevePart = { nullptr };
+	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
+	class CCollider_Player*					m_pColliderPart= { nullptr };
+	class CFSM*								m_pFSMPart = { nullptr };
+	unordered_map<size_t, class CState*>	m_pStates = {};
 
 private:
 	HRESULT Bind_ShaderResources() override;
