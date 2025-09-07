@@ -27,7 +27,8 @@ public: // INFO_PLAYER
 	void Change_Stance();
 	pair<_float, _int> Get_RageInfo();
 	void Add_Rage(_float fAmount);
-	const STANCE* Get_Stance();
+	const STANCE* Get_StancePtr();
+	HRESULT UseSkill(_char cKey);
 
 private:
 	ID3D11Device* m_pDevice = { nullptr };

@@ -11,7 +11,11 @@
 #include "State_Player_Attack.h"
 #include "State_Player_Idle.h"
 #include "State_Player_Run.h"
+#include "State_Player_Roll.h"
+#include "State_Player_Hurt.h"
+#include "State_Player_SetBlock.h"
 #include "State_Player_Transition.h"
+#include "State_Player_Distortion.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -36,7 +40,7 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
 
-	m_pStance = CInfoInstance::GetInstance()->Get_Stance();
+	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
 
 	if (FAILED(__super::Initialize(&Desc))){
 		return E_FAIL;
@@ -59,11 +63,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-
-	if (m_pGameInstance->Key_Up(DIK_H)) {
-		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_Equip(8, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
 	if (m_pGameInstance->Key_Up(DIK_J)) {
 		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
 		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
@@ -160,10 +159,34 @@ void CPlayer::Ready_States()
 		m_pStates.emplace(CState_Player::PLAYER_STATE::ATTACK, (CState*)CState_Player_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
+		CState_Player_Roll::State_Player_Roll_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::ROLL, (CState*)CState_Player_Roll::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Hurt::State_Player_Hurt_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::HURT, (CState*)CState_Player_Hurt::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_SetBlock::STATE_PLAYER_SETBLOCK_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::SETBLOCK, (CState*)CState_Player_SetBlock::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
 		CState_Player_Transition::STATE_PLAYER_TRANSITION_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::TRANSITION, (CState*)CState_Player_Transition::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Distortion::STATE_PLAYER_DISTORTION_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::DISTORTION, (CState*)CState_Player_Distortion::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 

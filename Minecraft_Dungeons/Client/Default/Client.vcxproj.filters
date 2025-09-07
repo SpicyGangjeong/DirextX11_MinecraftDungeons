@@ -217,6 +217,63 @@
     <Filter Include="02.GameObjects\Player\Body_Steve">
       <UniqueIdentifier>{f9a8a1bf-f41c-495c-9880-2ae6b972b104}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\State\Player\04.ROLL">
+      <UniqueIdentifier>{01fb8e68-71de-4190-a4c5-5ccf7800cb3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\05.HURT">
+      <UniqueIdentifier>{9fb5dcdf-1e29-4c47-8691-96a77704bcf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\27.Skill_TNT">
+      <UniqueIdentifier>{9e89525a-856a-4214-b1fe-e480608af091}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\28.Skill_Potion">
+      <UniqueIdentifier>{9ace577b-1e41-4350-ab02-4303ed096dab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\04.Skill_ShadowDot">
+      <UniqueIdentifier>{03eda939-a3c6-4cea-b3b6-b48760e2a2b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\13.Skill_GlowingBrand">
+      <UniqueIdentifier>{b198b923-af8e-422d-be39-6d032d0a4022}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\15.Skill_SilentSmasher">
+      <UniqueIdentifier>{3ad726bb-febb-4005-b0d9-069eb7aba526}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\16.Skill_DanceofFury">
+      <UniqueIdentifier>{c47ad01f-be64-473d-bd64-f9ee3b9a28b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\12.Skill_ShadowTrap">
+      <UniqueIdentifier>{3c11aa2a-8dfc-40bb-a2f1-87d828513c9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\14.Skill_RageSpear">
+      <UniqueIdentifier>{99e77670-def4-4bd3-acf3-3bf1d1551d91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\NewFilter1">
+      <UniqueIdentifier>{04651f2b-fbe0-4095-b729-bc647672b9b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\ShadowDot">
+      <UniqueIdentifier>{43f7f24c-551e-49da-b8be-fc5801613596}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\ShadowTrap">
+      <UniqueIdentifier>{5af10782-944e-4ca8-afe1-0d043e0e34b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\GlowingBrand">
+      <UniqueIdentifier>{ae855fa8-7d6a-46a0-a222-b2570a3685ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
+      <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\RageSpear">
+      <UniqueIdentifier>{093b4f2f-9587-4226-b81b-0e0cadaf9a1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\SilentSmasher">
+      <UniqueIdentifier>{e79e024c-8f62-489e-a979-5e79798ddeff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\DanceofFury">
+      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE\Nightmare">
+      <UniqueIdentifier>{340e5a9f-ce92-4364-a4b9-c8e153f8a586}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -405,6 +462,60 @@
     <ClInclude Include="..\Public\Body_Steve.h">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Roll.h">
+      <Filter>04.Mechanic\State\Player\04.ROLL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Hurt.h">
+      <Filter>04.Mechanic\State\Player\05.HURT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_TNT.h">
+      <Filter>04.Mechanic\Skill\27.Skill_TNT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Potion.h">
+      <Filter>04.Mechanic\Skill\28.Skill_Potion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_RageSpear.h">
+      <Filter>04.Mechanic\Skill\14.Skill_RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_ShadowDot.h">
+      <Filter>04.Mechanic\Skill\04.Skill_ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_GlowingBrand.h">
+      <Filter>04.Mechanic\Skill\13.Skill_GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_ShadowTrap.h">
+      <Filter>04.Mechanic\Skill\12.Skill_ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_SilentSmasher.h">
+      <Filter>04.Mechanic\Skill\15.Skill_SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_DanceofFury.h">
+      <Filter>04.Mechanic\Skill\16.Skill_DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Nightmare.h">
+      <Filter>04.Mechanic\Skill\21.Skill_Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_Nightmare.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_DanceofFury.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_GlowingBrand.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_SilentSmasher.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_ShadowTrap.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_ShadowDot.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\State_Player_RageSpear.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE\RageSpear</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -590,6 +701,60 @@
     </ClCompile>
     <ClCompile Include="..\Private\Body_Steve.cpp">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Roll.cpp">
+      <Filter>04.Mechanic\State\Player\04.ROLL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Hurt.cpp">
+      <Filter>04.Mechanic\State\Player\05.HURT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_TNT.cpp">
+      <Filter>04.Mechanic\Skill\27.Skill_TNT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Potion.cpp">
+      <Filter>04.Mechanic\Skill\28.Skill_Potion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_RageSpear.cpp">
+      <Filter>04.Mechanic\Skill\14.Skill_RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_ShadowDot.cpp">
+      <Filter>04.Mechanic\Skill\04.Skill_ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_GlowingBrand.cpp">
+      <Filter>04.Mechanic\Skill\13.Skill_GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_ShadowTrap.cpp">
+      <Filter>04.Mechanic\Skill\12.Skill_ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_SilentSmasher.cpp">
+      <Filter>04.Mechanic\Skill\15.Skill_SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_DanceofFury.cpp">
+      <Filter>04.Mechanic\Skill\16.Skill_DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Nightmare.cpp">
+      <Filter>04.Mechanic\Skill\21.Skill_Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_Nightmare.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_DanceofFury.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_GlowingBrand.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_SilentSmasher.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_ShadowTrap.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_ShadowDot.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\State_Player_RageSpear.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE\RageSpear</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

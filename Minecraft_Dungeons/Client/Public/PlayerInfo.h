@@ -27,10 +27,10 @@ public:
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
 	void Change_Stance();
-	const STANCE* Get_PlayerStance() { return &m_eStance; }
+	const STANCE* Get_PlayerStancePtr() { return &m_eStance; }
 	pair<_float, _int> Get_RageInfo();
 	void Add_Rage(_float fAmount);
-
+	HRESULT UseSkill(_char cKey);
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
@@ -43,7 +43,7 @@ private:
 
 	class CSkillIndicator* m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
 	class CSkill* m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
-	class CSkill* m_pSkills[32] = { nullptr };
+	class CSkill* m_pSkills[SKILL_SIZE] = { nullptr };
 	vector<class CItem*> m_InventoryItems = {};
 
 private:

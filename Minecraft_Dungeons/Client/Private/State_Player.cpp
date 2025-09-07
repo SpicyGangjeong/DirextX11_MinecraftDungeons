@@ -16,6 +16,9 @@ HRESULT CState_Player::Update(_float fTimeDelta)
 {
 	//DAMAGE
 	//KEY
+	if (FAILED(OnAttacked())) {
+		return E_FAIL;
+	}
 	Key_Input();
 	//
 	return S_OK;
@@ -37,7 +40,8 @@ HRESULT CState_Player::InputSystem()
 
 HRESULT CState_Player::InputSkill()
 {
-	if (m_pGameInstance->Key_Down(DIK_Q)
+	if (m_pGameInstance->Key_Down(DIK_SPACE)
+		|| m_pGameInstance->Key_Down(DIK_Q)
 		|| m_pGameInstance->Key_Down(DIK_E)
 		|| m_pGameInstance->Key_Down(DIK_R)
 		|| m_pGameInstance->Key_Down(DIK_F)
@@ -100,7 +104,7 @@ void CState_Player::ChangeAnim()
 
 HRESULT CState_Player::Initialize(void* pArg)
 {
-	m_pStance = CInfoInstance::GetInstance()->Get_Stance();
+	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
 	STATE_PLAYER_DESC* pDesc = static_cast<STATE_PLAYER_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;

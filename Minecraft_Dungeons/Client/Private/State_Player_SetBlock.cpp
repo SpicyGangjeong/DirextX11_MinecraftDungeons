@@ -9,6 +9,10 @@ CState_Player_SetBlock::CState_Player_SetBlock(ID3D11Device* pDevice, ID3D11Devi
 {
 }
 
+HRESULT CState_Player_SetBlock::OnAttacked()
+{
+	return S_OK;
+}
 HRESULT CState_Player_SetBlock::Await()
 {
 	return S_OK;
@@ -26,6 +30,9 @@ HRESULT CState_Player_SetBlock::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
+		m_pFSM->ChangeState(IDLE);
+	}
 	return S_OK;
 }
 
@@ -34,18 +41,18 @@ void CState_Player_SetBlock::Key_Input()
 	if (SUCCEEDED(InputSystem())) {
 
 	}
-	else if (SUCCEEDED(InputSkill())) {
+	//else if (SUCCEEDED(InputSkill())) {
 
-	}
-	else if (SUCCEEDED(InputAttack())) {
-		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
-	}
-	else if (SUCCEEDED(InputRun())) {
-		m_pFSM->ChangeState(PLAYER_STATE::RUN);
-	}
-	else {
-		m_pFSM->ChangeState(PLAYER_STATE::IDLE);
-	}
+	//}
+	//else if (SUCCEEDED(InputAttack())) {
+	//	m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
+	//}
+	//else if (SUCCEEDED(InputRun())) {
+	//	m_pFSM->ChangeState(PLAYER_STATE::RUN);
+	//}
+	//else {
+	//	m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+	//}
 }
 
 HRESULT CState_Player_SetBlock::Exit()
@@ -65,7 +72,7 @@ HRESULT CState_Player_SetBlock::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
-	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
+	m_iSteveAnimStartIndex = { 16, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_SETBLOCK_DESC* pDesc = static_cast<STATE_PLAYER_SETBLOCK_DESC*>(pArg);
 

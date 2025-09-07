@@ -17,6 +17,8 @@ public:
 		ATTACK				= 1ULL << 1,
 		RUN					= 1ULL << 2,
 		TRANSITION			= 1ULL << 3,
+		ROLL				= 1ULL << 4,
+		HURT				= 1ULL << 5,
 		SETBLOCK			= 1ULL << 21,
 		DISTORTION			= 1ULL << 31,
 
@@ -40,6 +42,7 @@ public:
 	inline void		Set_State(size_t initialStateMask) { *m_pStateMask = initialStateMask; }
 
 protected:
+	virtual HRESULT OnAttacked()PURE;
 	virtual void Key_Input()PURE;
 	HRESULT InputSystem();
 	HRESULT InputSkill();

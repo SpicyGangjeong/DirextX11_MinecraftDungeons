@@ -116,21 +116,21 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	{
 		m_Bones[i]->Update_CombinedTransformationMatrix(m_Bones, XMLoadFloat4x4(&m_PreTransformMatrix));
 		
-		if (i == m_iRootBoneIndex) {
-			if (true == m_pLerpAnim->IsLerping()) {
+		if (i == m_iRootBoneIndex) { // 루트본의 매트릭스를 갱신했다면 애니메이션에 맞게 이동량을 루트본에서 트랜스폼으로 보정시킴
+			if (true == m_pLerpAnim->IsLerping()) { // 럴프중이었으면 이동량 반영 x
 				_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
 				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
 				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
 			}
 			else {
-				_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex);
-				XMMATRIX deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix);
-
-				deltaAnimMatrix.r[3] = XMVectorSetW(deltaAnimMatrix.r[3], 0.f);
-				m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
+				_matrix currAnimMatrix = Get_BoneMatrix(m_iRootBoneIndex); // 현재 루트본의 컴바인드 트랜스폼을 꺼내오고
+				_matrix deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix); // 이전 트랜스폼이랑 비교해서 델타매트릭스를 꺼냄
+				_vector momentum = XMMatrixMultiply(deltaAnimMatrix, XMMatrixRotationQuaternion(m_pTransform->Get_QuarternionVector())).r[3];
+				deltaAnimMatrix.r[3] = XMVectorSetW(momentum, 0.f);
+				m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]); // 모체 트랜스폼에 이동량 반영
 				m_PrevAnimationMatrix = currAnimMatrix;
 				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
-				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix);
+				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix); // 루트본의 이동량 소거
 			}
 		}
 	}

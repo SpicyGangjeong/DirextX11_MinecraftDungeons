@@ -60,7 +60,7 @@ HRESULT CHotBarPannel::Render()
 
 void CHotBarPannel::Check_Stance()
 {
-	const STANCE* eCurrStance = CInfoInstance::GetInstance()->Get_Stance();
+	const STANCE* eCurrStance = CInfoInstance::GetInstance()->Get_StancePtr();
 	if (m_eCurrentStance != *eCurrStance) {
 		m_eCurrentStance = *eCurrStance;
 		swap(m_PairSkillPannels_fPos.first, m_PairSkillPannels_fPos.second);
@@ -140,7 +140,7 @@ HRESULT	CHotBarPannel::Initialize(void* pArg)
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
-	m_eCurrentStance = *CInfoInstance::GetInstance()->Get_Stance();
+	m_eCurrentStance = *CInfoInstance::GetInstance()->Get_StancePtr();
 	m_bVisible = true;
 
 	return S_OK;

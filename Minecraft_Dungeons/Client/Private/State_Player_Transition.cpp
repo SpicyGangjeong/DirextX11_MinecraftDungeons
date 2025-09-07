@@ -11,6 +11,10 @@ CState_Player_Transition::CState_Player_Transition(ID3D11Device* pDevice, ID3D11
 {
 }
 
+HRESULT CState_Player_Transition::OnAttacked()
+{
+	return S_OK;
+}
 HRESULT CState_Player_Transition::Await()
 {
 	return S_OK;

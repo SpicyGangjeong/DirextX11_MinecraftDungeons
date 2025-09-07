@@ -2,11 +2,20 @@
 #include "State_Player_Idle.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
+#include "InfoInstance.h"
 #include "FSM.h"
 
 CState_Player_Idle::CState_Player_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
 {
+}
+
+HRESULT CState_Player_Idle::OnAttacked()
+{
+	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+		m_pFSM->ChangeState(PLAYER_STATE::HURT);
+	}
+	return S_OK;
 }
 
 HRESULT CState_Player_Idle::Await()
@@ -54,8 +63,72 @@ void CState_Player_Idle::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputSkill())) {
-		if (m_pGameInstance->Key_Down(DIK_T)) {
-			m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+		if (*m_pStance == STANCE::REAPER) { // 이거 맞아요? 일단 만들어 붙여 그리고 부숴 // 1. 스킬슬롯 교체 추가할 때를 고려해야함
+			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Q)) {
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::DISTORTION);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_E)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_R)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_F)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Z)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_X)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_C)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_V)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_T)) {
+				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+			}
+		}
+		else if (*m_pStance == STANCE::STEVE) {
+			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Q)) {
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SETBLOCK);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_E)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_R)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_F)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Z)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_X)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_C)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_V)) {
+
+			} else if (m_pGameInstance->Key_Down(DIK_T)) {
+				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+			}
 		}
 	}
 	else if (SUCCEEDED(InputAttack())) {
@@ -116,3 +189,4 @@ void CState_Player_Idle::Free()
 void CState_Player_Idle::Describe_Entity()
 {
 }
+

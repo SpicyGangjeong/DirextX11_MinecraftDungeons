@@ -16,6 +16,7 @@ private:
 	~CState_Player_Transition() = default;
 
 public:
+	HRESULT OnAttacked() override;
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;

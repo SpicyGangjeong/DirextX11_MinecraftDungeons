@@ -188,6 +188,7 @@
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\LogoPannel.h" />
     <ClInclude Include="..\Public\MainApp.h" />
+    <ClInclude Include="..\Public\Skill_Nightmare.h" />
     <ClInclude Include="..\Public\Pannel.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Player.h" />
@@ -197,13 +198,23 @@
     <ClInclude Include="..\Public\SkillIndicator.h" />
     <ClInclude Include="..\Public\SkillPannelCover.h" />
     <ClInclude Include="..\Public\SkillSlot.h" />
+    <ClInclude Include="..\Public\Skill_DanceofFury.h" />
     <ClInclude Include="..\Public\Skill_Distortion.h" />
     <ClInclude Include="..\Public\Skill_Empty.h" />
+    <ClInclude Include="..\Public\Skill_GlowingBrand.h" />
+    <ClInclude Include="..\Public\Skill_Potion.h" />
+    <ClInclude Include="..\Public\Skill_RageSpear.h" />
     <ClInclude Include="..\Public\Skill_SetBlock.h" />
+    <ClInclude Include="..\Public\Skill_ShadowDot.h" />
+    <ClInclude Include="..\Public\Skill_ShadowTrap.h" />
+    <ClInclude Include="..\Public\Skill_SilentSmasher.h" />
+    <ClInclude Include="..\Public\Skill_TNT.h" />
     <ClInclude Include="..\Public\State_Player.h" />
     <ClInclude Include="..\Public\State_Player_Attack.h" />
     <ClInclude Include="..\Public\State_Player_Distortion.h" />
+    <ClInclude Include="..\Public\State_Player_Hurt.h" />
     <ClInclude Include="..\Public\State_Player_Idle.h" />
+    <ClInclude Include="..\Public\State_Player_Roll.h" />
     <ClInclude Include="..\Public\State_Player_Run.h" />
     <ClInclude Include="..\Public\State_Player_SetBlock.h" />
     <ClInclude Include="..\Public\State_Player_Transition.h" />
@@ -211,6 +222,13 @@
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
+    <ClInclude Include="..\State_Player_DanceofFury.h" />
+    <ClInclude Include="..\State_Player_GlowingBrand.h" />
+    <ClInclude Include="..\State_Player_Nightmare.h" />
+    <ClInclude Include="..\State_Player_RageSpear.h" />
+    <ClInclude Include="..\State_Player_ShadowDot.h" />
+    <ClInclude Include="..\State_Player_ShadowTrap.h" />
+    <ClInclude Include="..\State_Player_SilentSmasher.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -249,6 +267,7 @@
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\LogoPannel.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
+    <ClCompile Include="..\Private\Skill_Nightmare.cpp" />
     <ClCompile Include="..\Private\Pannel.cpp" />
     <ClCompile Include="..\Private\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -258,6 +277,14 @@
     <ClCompile Include="..\Private\Player.cpp" />
     <ClCompile Include="..\Private\PlayerInfo.cpp" />
     <ClCompile Include="..\Private\ReaperSkillPannel.cpp" />
+    <ClCompile Include="..\Private\Skill_DanceofFury.cpp" />
+    <ClCompile Include="..\Private\Skill_GlowingBrand.cpp" />
+    <ClCompile Include="..\Private\Skill_Potion.cpp" />
+    <ClCompile Include="..\Private\Skill_RageSpear.cpp" />
+    <ClCompile Include="..\Private\Skill_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\Skill_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\Skill_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\Skill_TNT.cpp" />
     <ClCompile Include="..\Private\State_Player.cpp" />
     <ClCompile Include="..\Private\Skill.cpp" />
     <ClCompile Include="..\Private\SkillIndicator.cpp" />
@@ -268,7 +295,9 @@
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\State_Player_Attack.cpp" />
     <ClCompile Include="..\Private\State_Player_Distortion.cpp" />
+    <ClCompile Include="..\Private\State_Player_Hurt.cpp" />
     <ClCompile Include="..\Private\State_Player_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Player_Roll.cpp" />
     <ClCompile Include="..\Private\State_Player_Run.cpp" />
     <ClCompile Include="..\Private\State_Player_SetBlock.cpp" />
     <ClCompile Include="..\Private\State_Player_Transition.cpp" />
@@ -276,6 +305,13 @@
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
+    <ClCompile Include="..\State_Player_DanceofFury.cpp" />
+    <ClCompile Include="..\State_Player_GlowingBrand.cpp" />
+    <ClCompile Include="..\State_Player_Nightmare.cpp" />
+    <ClCompile Include="..\State_Player_RageSpear.cpp" />
+    <ClCompile Include="..\State_Player_ShadowDot.cpp" />
+    <ClCompile Include="..\State_Player_ShadowTrap.cpp" />
+    <ClCompile Include="..\State_Player_SilentSmasher.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -55,6 +55,7 @@ namespace Client {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
+#define SKILL_SIZE			32
 
 #pragma endregion
 }

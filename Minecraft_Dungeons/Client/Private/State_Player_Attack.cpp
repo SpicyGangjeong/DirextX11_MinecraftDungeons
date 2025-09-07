@@ -10,6 +10,10 @@ CState_Player_Attack::CState_Player_Attack(ID3D11Device* pDevice, ID3D11DeviceCo
 {
 }
 
+HRESULT CState_Player_Attack::OnAttacked()
+{
+	return S_OK;
+}
 HRESULT CState_Player_Attack::Await()
 {
 	return S_OK;

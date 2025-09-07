@@ -13,10 +13,6 @@ CSkill::CSkill(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 void CSkill::Reduce_CoolTime(_float fTimeDelta)
 {
-	GUI::Text("Remaining CoolTime : %f", m_fRemainingCoolTime);
-	if (m_pGameInstance->Key_Up(DIK_L)) {
-		m_fRemainingCoolTime = m_fInitialCoolTime;
-	}
 	if (m_fRemainingCoolTime > 0) {
 		m_fRemainingCoolTime -= fTimeDelta;
 	}

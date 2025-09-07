@@ -11,6 +11,10 @@ CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext*
 {
 }
 
+HRESULT CState_Player_Run::OnAttacked()
+{
+	return S_OK;
+}
 HRESULT CState_Player_Run::Await()
 {
 	return S_OK;

@@ -36,9 +36,9 @@ void CDebugCamera::Update(_float fTimeDelta)
 		if (m_pGameInstance->Key_Pressing(DIK_D)) {
 			m_pTransformCom->Go_Right(fTimeDelta * fSpeed);
 		}
-		if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
-			m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
-		}
+		//if (m_pGameInstance->Key_Pressing(DIK_SPACE)) {
+		//	m_pTransformCom->Go_Up(fTimeDelta * fSpeed);
+		//}
 		if (m_pGameInstance->Key_Pressing(DIK_C)) {
 			m_pTransformCom->Go_Down(fTimeDelta * fSpeed);
 		}

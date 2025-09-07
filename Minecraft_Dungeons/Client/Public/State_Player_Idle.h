@@ -16,6 +16,7 @@ private:
 	~CState_Player_Idle() = default;
 
 public:
+	HRESULT OnAttacked() override;
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
@@ -31,6 +32,7 @@ public:
 	static CState_Player_Idle* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
 	virtual void Free() override;
 	void Describe_Entity() override;
+
 };
 
 NS_END
