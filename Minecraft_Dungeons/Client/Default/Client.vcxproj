@@ -153,6 +153,10 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Idle.h" />
+    <ClInclude Include="..\Public\Weapon_Reaper.h" />
     <ClInclude Include="..\Public\Body_Reaper.h" />
     <ClInclude Include="..\Public\Body_Steve.h" />
     <ClInclude Include="..\Public\Camera_Player.h" />
@@ -171,6 +175,7 @@
     <ClInclude Include="..\Public\HotBarPannel.h" />
     <ClInclude Include="..\Public\HpBarPannel.h" />
     <ClInclude Include="..\Public\HPProgressBar.h" />
+    <ClInclude Include="..\Public\IdentityProgressBar.h" />
     <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\InventoryHeader.h" />
     <ClInclude Include="..\Public\InventoryPannel.h" />
@@ -211,30 +216,36 @@
     <ClInclude Include="..\Public\Skill_TNT.h" />
     <ClInclude Include="..\Public\State_Player.h" />
     <ClInclude Include="..\Public\State_Player_Attack.h" />
+    <ClInclude Include="..\Public\State_Player_DanceofFury.h" />
     <ClInclude Include="..\Public\State_Player_Distortion.h" />
+    <ClInclude Include="..\Public\State_Player_GlowingBrand.h" />
     <ClInclude Include="..\Public\State_Player_Hurt.h" />
     <ClInclude Include="..\Public\State_Player_Idle.h" />
+    <ClInclude Include="..\Public\State_Player_Nightmare.h" />
+    <ClInclude Include="..\Public\State_Player_RageSpear.h" />
     <ClInclude Include="..\Public\State_Player_Roll.h" />
     <ClInclude Include="..\Public\State_Player_Run.h" />
     <ClInclude Include="..\Public\State_Player_SetBlock.h" />
+    <ClInclude Include="..\Public\State_Player_ShadowDot.h" />
+    <ClInclude Include="..\Public\State_Player_ShadowTrap.h" />
+    <ClInclude Include="..\Public\State_Player_SilentSmasher.h" />
     <ClInclude Include="..\Public\State_Player_Transition.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
     <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
-    <ClInclude Include="..\State_Player_DanceofFury.h" />
-    <ClInclude Include="..\State_Player_GlowingBrand.h" />
-    <ClInclude Include="..\State_Player_Nightmare.h" />
-    <ClInclude Include="..\State_Player_RageSpear.h" />
-    <ClInclude Include="..\State_Player_ShadowDot.h" />
-    <ClInclude Include="..\State_Player_ShadowTrap.h" />
-    <ClInclude Include="..\State_Player_SilentSmasher.h" />
+    <ClInclude Include="..\Public\Weapon_Steve.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Idle.cpp" />
+    <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Steve.cpp" />
     <ClCompile Include="..\Private\Camera_Player.cpp" />
@@ -242,6 +253,7 @@
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
+    <ClCompile Include="..\Private\IdentityProgressBar.cpp" />
     <ClCompile Include="..\Private\Collider_Player.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
@@ -294,24 +306,26 @@
     <ClCompile Include="..\Private\Skill_Empty.cpp" />
     <ClCompile Include="..\Private\Skill_SetBlock.cpp" />
     <ClCompile Include="..\Private\State_Player_Attack.cpp" />
+    <ClCompile Include="..\Private\State_Player_DanceofFury.cpp" />
     <ClCompile Include="..\Private\State_Player_Distortion.cpp" />
+    <ClCompile Include="..\Private\State_Player_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\State_Player_Hurt.cpp" />
     <ClCompile Include="..\Private\State_Player_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Player_Nightmare.cpp" />
+    <ClCompile Include="..\Private\State_Player_RageSpear.cpp" />
     <ClCompile Include="..\Private\State_Player_Roll.cpp" />
     <ClCompile Include="..\Private\State_Player_Run.cpp" />
     <ClCompile Include="..\Private\State_Player_SetBlock.cpp" />
+    <ClCompile Include="..\Private\State_Player_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\State_Player_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\State_Player_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\State_Player_Transition.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
+    <ClCompile Include="..\Private\RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
-    <ClCompile Include="..\State_Player_DanceofFury.cpp" />
-    <ClCompile Include="..\State_Player_GlowingBrand.cpp" />
-    <ClCompile Include="..\State_Player_Nightmare.cpp" />
-    <ClCompile Include="..\State_Player_RageSpear.cpp" />
-    <ClCompile Include="..\State_Player_ShadowDot.cpp" />
-    <ClCompile Include="..\State_Player_ShadowTrap.cpp" />
-    <ClCompile Include="..\State_Player_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\Weapon_Steve.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

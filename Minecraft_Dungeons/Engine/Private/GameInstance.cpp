@@ -12,6 +12,7 @@
 #include "Key_Manager.h"
 #include "Mouse_Manager.h"
 #include "PipeLine.h"
+#include "Light_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -67,6 +68,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	}
 	m_pPipeLine = CPipeLine::Create();
 	if (nullptr == m_pPipeLine) {
+		return E_FAIL;
+	}
+	m_pLight_Manager = CLight_Manager::Create();
+	if (nullptr == m_pLight_Manager) {
 		return E_FAIL;
 	}
 
@@ -398,10 +403,21 @@ const _float4* CGameInstance::Get_CamPosition()
 	return m_pPipeLine->Get_CamPosition();
 }
 
+const LIGHT_DESC* CGameInstance::Get_LightDesc(_uint iIndex) const
+{
+	return m_pLight_Manager->Get_LightDesc(iIndex);
+}
+
+HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
+{
+	return m_pLight_Manager->Add_Light(LightDesc);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);
 	SAFE_RELEASE(m_pMouse_Manager);

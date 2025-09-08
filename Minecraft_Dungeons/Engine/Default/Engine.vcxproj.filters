@@ -172,6 +172,18 @@
     <Filter Include="02.Element\04.State\00.Manager">
       <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\05.Light">
+      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\05.Light\Manager">
+      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\06.Navigation">
+      <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\06.Navigation\Cell">
+      <UniqueIdentifier>{55c81073-0450-4286-9d49-316aeabbeeb3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -693,6 +705,18 @@
     <ClInclude Include="..\Public\FSM.h">
       <Filter>02.Element\04.State\00.Manager</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Light_Manager.h">
+      <Filter>02.Element\05.Light\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Light.h">
+      <Filter>02.Element\05.Light</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Navigation.h">
+      <Filter>02.Element\03.Component\06.Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Cell.h">
+      <Filter>02.Element\03.Component\06.Navigation\Cell</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -844,6 +868,18 @@
     </ClCompile>
     <ClCompile Include="..\Private\FSM.cpp">
       <Filter>02.Element\04.State\00.Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Light_Manager.cpp">
+      <Filter>02.Element\05.Light\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Light.cpp">
+      <Filter>02.Element\05.Light</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Navigation.cpp">
+      <Filter>02.Element\03.Component\06.Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Cell.cpp">
+      <Filter>02.Element\03.Component\06.Navigation\Cell</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

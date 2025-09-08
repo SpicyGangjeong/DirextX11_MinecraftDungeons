@@ -31,7 +31,7 @@ HRESULT CState_Player_Distortion::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 == m_iAdditionalAnimIndexMax.second) {
+		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
 			m_pFSM->ChangeState(IDLE);
 		}
 		else {

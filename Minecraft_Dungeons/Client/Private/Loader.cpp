@@ -14,6 +14,7 @@
 #include "HotBarPannel.h"
 #include "HpBarPannel.h"
 #include "IdentityPannel.h"
+#include "IdentityProgressBar.h"
 #include "GamePlayCanvas.h"
 #include "HPProgressBar.h"
 #include "SteveSkillPannel.h"
@@ -29,8 +30,12 @@
 #include "Player.h"
 #include "Body_Reaper.h"
 #include "Body_Steve.h"
+#include "Weapon_Steve.h"
+#include "Weapon_Reaper.h"
 #include "Collider_Player.h"
 #include "Camera_Player.h"
+#include "RedStoneMonstrosity.h"
+#include "Body_RedStoneMonstrosity.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -171,6 +176,9 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CIdentityPannel>(g_iStaticLevel, CIdentityPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CIdentityProgressBar>(g_iStaticLevel, CIdentityProgressBar::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CGamePlayCanvas>(g_iStaticLevel, CGamePlayCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -213,7 +221,11 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/arrow_slot.dds"), TEXT("octagon_frame"), 1))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/identityreaper%d.png"), TEXT("IdentityReaper"), 27))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/ReaperIdentittyBar%d.png"), TEXT("IdentityReaperBar"), 3))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
@@ -272,6 +284,15 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.bin", TEXT("Desc_RedStoneMonstosity")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Dagger/dagger.bin", TEXT("Desc_Dagger")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.bin", TEXT("Desc_Reaper_Dagger")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 
@@ -283,7 +304,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Player>(g_iStaticLevel, CCamera_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(g_iStaticLevel, CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -291,6 +311,18 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Steve>(g_iStaticLevel, CBody_Steve::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Steve>(g_iStaticLevel, CWeapon_Steve::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Reaper>(g_iStaticLevel, CWeapon_Reaper::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CRedStoneMonstrosity>(g_iStaticLevel, CRedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_RedStoneMonstrosity>(g_iStaticLevel, CBody_RedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {

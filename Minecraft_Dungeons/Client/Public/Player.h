@@ -26,7 +26,10 @@ private:
 	const STANCE*							m_pStance = { nullptr };
 	size_t									m_iStateMask = {};
 	class CBody_Steve*						m_pBodyStevePart = { nullptr };
+	class CWeapon_Steve*					m_pWeaponStevePart_L = { nullptr };
+	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
 	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
+	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
@@ -36,6 +39,7 @@ private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_PartObjects();
+	HRESULT Ready_Subparts();
 	void Ready_States();
 
 public:

@@ -21,6 +21,7 @@ public:
 	void	RefreshAnim();
 	void	ReallocateResources(class CTransform* pTransform = nullptr);
 	_int	Get_RootBoneIndex() { return m_iRootBoneIndex; }
+	const _float4x4* Get_BoneMatrixPtr(const _char* pBoneName) const;
 	_uint	Get_NumMeshes() const { return m_iNumMeshes; }
 	MODEL	Get_Type() { return m_eType; }
 	_matrix Get_BoneMatrix(_uint iBoneIndex);

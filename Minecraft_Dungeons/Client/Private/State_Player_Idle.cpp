@@ -73,25 +73,39 @@ void CState_Player_Idle::Key_Input()
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_E)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('E'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SHADOWDOT);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_R)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('R'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SHADOWTRAP);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_F)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('F'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::NIGHTMARE);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Z)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Z'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::RAGESPEAR);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_X)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('X'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SILENTSMASHER);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_C)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('C'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::DANCEOFFURY);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_V)) {
-
+				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('V'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::GLOWINGBRAND);
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_T)) {
 				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
@@ -156,7 +170,7 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.2f, 0.2f };
+	m_fAnimLerpDuration = { 0.06f, 0.06f };
 	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 3 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };

@@ -5,6 +5,7 @@ NS_BEGIN(Engine)
 enum class WINMODE { FULL, WIN, END };
 enum class PROTOTYPE { GAMEOBJECT, COMPONENT };
 enum class STATE { RIGHT, UP, LOOK, POSITION, END };
+enum class LIGHT { DIRECTIONAL, POINT, SPOT, END };
 enum class RENDER { PRIORITY, NONBLEND, BLEND, UI, END };
 enum class TEXTURE { PLANE, CUBE, END };
 enum class RAY { LOCAL, WORLD, END };
@@ -13,6 +14,8 @@ enum class MOUSEKEYSTATE { LBUTTON, RBUTTON, WBUTTON, XBUTTON };
 enum class MOUSEMOVESTATE { X, Y, W };
 enum class D3DTS { VIEW, PROJ, END };
 enum class MODEL { ANIM, NONANIM };
+enum class NAVI_POINT { A, B, C, END };
+enum class NAVI_LINE { AB, BC, CA, END };
 
 
 enum class SD_CHANNEL_GROUP {

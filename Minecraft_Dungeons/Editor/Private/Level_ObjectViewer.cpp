@@ -95,7 +95,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::Begin("option");
 
 	static int item_current = 1;
-	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, IM_ARRAYSIZE(CInformation::GetInstance()->m_szModelPaths));
+	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, MODEL_CNT);
 	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
 		m_bSaved = true;
@@ -177,7 +177,7 @@ HRESULT CLevel_ObjectViewer::Load_Model(const _char* pModelFilePath)
 HRESULT CLevel_ObjectViewer::Load_Model()
 {
 
-	for (_uint i = 0; i < CInformation::GetInstance()->iNumModel; ++i) {
+	for (_uint i = 0; i < MODEL_CNT; ++i) {
 		const _char keyCount = 'v';
 		m_strKey = i;
 		_matrix matPreTransform = XMMatrixIdentity();
@@ -200,11 +200,17 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 
 void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 {
-	if (2 == i) {
+	if (1 == i) {
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationX(XMConvertToRadians(270)));
+	}
+	else if (2 == i) {
 		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
 	}
 	else if (5 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90.f)));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(270)));
+	}
+	else if (9 == i) {
+		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 	}
 	else {
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));

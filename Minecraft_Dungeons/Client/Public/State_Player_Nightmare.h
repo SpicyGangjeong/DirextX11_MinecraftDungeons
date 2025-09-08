@@ -5,15 +5,15 @@
 
 NS_BEGIN(Client)
 
-class CState_Player_Distortion final : public CState_Player
+class CState_Player_Nightmare final : public CState_Player
 {
 public:
-	typedef struct tagState_Player_Distortion_Desc : public CState_Player::STATE_PLAYER_DESC {
+	typedef struct tagState_Player_Nightmare_Desc : public CState_Player::STATE_PLAYER_DESC {
 
-	}STATE_PLAYER_DISTORTION_DESC;
+	}State_Player_Nightmare_DESC;
 private:
-	CState_Player_Distortion(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	~CState_Player_Distortion() = default;
+	CState_Player_Nightmare(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	~CState_Player_Nightmare() = default;
 
 public:
 	HRESULT OnAttacked() override;
@@ -29,7 +29,7 @@ private:
 	HRESULT Initialize(void* pArg) override;
 
 public:
-	static CState_Player_Distortion* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
+	static CState_Player_Nightmare* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

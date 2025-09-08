@@ -13,42 +13,57 @@ private:
 	CInformation();
 	virtual ~CInformation() = default;
 public:
-	const _uint iNumModel = 7;
-	const char* const	m_szModelPaths[7] = {
+	const char* const	m_szModelPaths[MODEL_CNT] = {
 			"../Bin/Resources/Models/Player/player.fbx",
 			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
 			"../Bin/Resources/Models/Fiona/Fiona.fbx",
 			"../Bin/Resources/Models/Box/Box.fbx",
 			"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
 			"../Bin/Resources/Models/Reaper/Reaper.fbx",
-			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx"
+			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
+			"../Bin/Resources/Models/Valtan/Valtan.fbx",
+			"../Bin/Resources/Models/Dagger/dagger.fbx",
+			"../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.fbx",
+			"../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.fbx",
 	};
-	const char* const	m_szModelKeys[7] = {
+	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",
 			"Desc_AssassinArmor",
 			"Desc_Fiona",
 			"Desc_Box",
 			"Desc_VIAPET",
 			"Desc_Reaper",
-			"Desc_Coral_Blue"
+			"Desc_Coral_Blue",
+			"Desc_Valtan",
+			"Desc_Dagger",
+			"Desc_Reaper_Dagger",
+			"Desc_RedStoneMonstosity",
 	};
-	const MODEL	m_eModelTypes[7] = {
+	const MODEL	m_eModelTypes[MODEL_CNT] = {
 			MODEL::ANIM,
 			MODEL::NONANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
 			MODEL::ANIM,
 			MODEL::ANIM,
-			MODEL::NONANIM
+			MODEL::NONANIM,
+			MODEL::ANIM,
+			MODEL::NONANIM,
+			MODEL::NONANIM,
+			MODEL::ANIM,
 	};
-	const _uint	m_iModelRootBoneIndex[7] = {
+	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
 			0,
 			0,
 			3,
 			0,
 			16,
+			6,
+			0,
+			0,
+			0,
+			0,
 			2,
-			0
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {

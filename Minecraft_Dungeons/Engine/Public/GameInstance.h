@@ -131,6 +131,12 @@ public:
 	_matrix Get_Transform_Matrix(D3DTS eState);
 	const _float4* Get_CamPosition();
 #pragma endregion
+#pragma region LIGHT_MANAGER
+	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
+	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
+#pragma endregion
+
+
 
 private:
 	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
@@ -144,6 +150,7 @@ private:
 	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
 	class CKey_Manager*				m_pKey_Manager = { nullptr };
 	class CPipeLine*				m_pPipeLine = { nullptr };
+	class CLight_Manager* m_pLight_Manager = { nullptr };
 
 #ifdef _DEBUG
 private:

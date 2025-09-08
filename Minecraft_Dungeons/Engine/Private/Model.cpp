@@ -37,9 +37,14 @@ _int CModel::Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones)
 
 void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration)
 {
-	if (m_iCurrentAnimIndex == -1) { m_iCurrentAnimIndex = iAnimationIndex; return; }
-	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+	//if (m_iCurrentAnimIndex == -1) {
+	//	// 대상 애니메이션으로 이동
 
+	//	return; 
+	//}
+	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+	m_iCurrentAnimIndex = iAnimationIndex;
+	m_bIsLoop = bIsLoop;
 	RefreshAnim();
 
 	m_PrevAnimationMatrix = Get_BoneMatrix(m_iRootBoneIndex);
@@ -73,9 +78,6 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	// 럴프 애니메이션 시작
 	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fLerpDuration, m_iRootBoneIndex);
 
-	// 대상 애니메이션으로 이동
-	m_iCurrentAnimIndex = iAnimationIndex;
-	m_bIsLoop = bIsLoop;
 }
 HRESULT CModel::Bind_Material(_uint iMeshIndex, CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
@@ -150,6 +152,21 @@ void CModel::ReallocateResources(CTransform* pTransform)
 	m_pTransform = pTransform;
 	SAFE_ADDREF(m_pTransform);
 }
+
+const _float4x4* CModel::Get_BoneMatrixPtr(const _char* pBoneName) const
+{
+	vector<CBone*>::const_iterator	iter = find_if(m_Bones.begin(), m_Bones.end(), [&](CBone* pBone)->_bool
+		{
+			if (true == pBone->Compare_Name(pBoneName))
+				return true;
+
+			return false;
+		});
+
+
+	return (*iter)->Get_CombinedTransformationMatrixPtr();
+}
+
 
 _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
 {
@@ -256,7 +273,7 @@ void CModel::Free()
 	}
 	m_Meshes.clear();
 	for (auto& pMaterial : m_Materials) {
-		SAFE_RELEASE(pMaterial);
+		SAFE_RELEASE(pMaterial);				
 	}
 	m_Materials.clear();
 	for (auto& pBone : m_Bones) {

@@ -4,6 +4,7 @@
 #include "DebugCamera.h"
 #include "GamePlayCanvas.h"
 #include "Player.h"
+#include "RedStoneMonstrosity.h"
 #include "Camera_Player.h"
 #include "Chunk.h"
 #include "Terrain.h"
@@ -133,6 +134,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }

@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Body_Steve.h"
+#include "Weapon_Steve.h"
 #include "GameInstance.h"
 #include "Player.h"
 
