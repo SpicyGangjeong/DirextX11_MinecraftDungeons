@@ -155,6 +155,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
+    <ClInclude Include="..\Public\Body_Valtan.h" />
     <ClInclude Include="..\Public\Hostile.h" />
     <ClInclude Include="..\Public\Skeleton.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
@@ -174,6 +175,7 @@
     <ClInclude Include="..\Public\State_Skeleton_Shot.h" />
     <ClInclude Include="..\Public\State_Skeleton_Stun.h" />
     <ClInclude Include="..\Public\State_Skeleton_Walk.h" />
+    <ClInclude Include="..\Public\Valtan.h" />
     <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
     <ClInclude Include="..\Public\Body_Reaper.h" />
@@ -255,6 +257,7 @@
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="..\Public\Weapon_Steve.h" />
+    <ClInclude Include="..\Public\Weapon_Valtan.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -263,6 +266,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
+    <ClCompile Include="..\Private\Body_Valtan.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
     <ClCompile Include="..\Private\Skeleton.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
@@ -282,6 +286,7 @@
     <ClCompile Include="..\Private\State_Skeleton_Shot.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Stun.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Walk.cpp" />
+    <ClCompile Include="..\Private\Valtan.cpp" />
     <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Reaper.cpp" />
@@ -364,6 +369,7 @@
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp" />
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

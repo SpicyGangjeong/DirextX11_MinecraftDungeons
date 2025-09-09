@@ -21,6 +21,9 @@ public:
 	_bool	IsFinishedAnim() { return m_bIsFinishedAnim; }
 	_bool	IsFinishedLerp() { return m_bIsFinishedLerp; }
 	void	RefreshAnim(); // 애님을 현재 애님의 초기상태로 되돌림
+	_float	Get_AnimProgressRatio();
+	_int	Get_AnimProgressPostion(const char* pAnimChannelName);
+	void	Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition);
 	void	Set_AnimPauseState(_bool bValue);// 애님을 현재상태로 정지
 	void	ReallocateResources(class CTransform* pTransform = nullptr); // 애님 이동의 대상 트랜스폼(이동시켜야할 트랜스폼)을 재지정함
 	_int	Get_RootBoneIndex() { return m_iRootBoneIndex; }

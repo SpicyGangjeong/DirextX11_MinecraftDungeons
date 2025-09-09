@@ -328,9 +328,6 @@
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
       <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Valtan">
-      <UniqueIdentifier>{016050dc-8bd7-41c4-a058-585bd64312a7}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\NPC\Skeleton">
       <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
     </Filter>
@@ -360,6 +357,15 @@
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow">
       <UniqueIdentifier>{6838a71c-e761-48e3-b07c-251e01767f0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan">
+      <UniqueIdentifier>{016050dc-8bd7-41c4-a058-585bd64312a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Body_Valtan">
+      <UniqueIdentifier>{d68b410c-56fb-4ff3-8ffc-42fc5d3e3910}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
+      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -681,6 +687,15 @@
     <ClInclude Include="..\Public\Weapon_Bow.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -998,6 +1013,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

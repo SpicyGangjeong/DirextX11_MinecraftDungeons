@@ -53,6 +53,30 @@ void CAnimation::Depart_Animation()
 	m_fCurrentTrackPosition = 0.f;
 	fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
 }
+_float CAnimation::Get_AnimProgressRatio()
+{
+	return (m_fCurrentTrackPosition / m_fDuration);
+}
+_int CAnimation::Get_AnimProgressPostion(const _char* pAnimChannelName)
+{
+	for (_int iIndex = 0; iIndex < m_Channels.size(); ++iIndex) {
+		if (true == m_Channels[iIndex]->Compare_Name(pAnimChannelName)) {
+			return m_CurrentKeyFrameIndices[iIndex];
+		}
+	}
+	return -1;
+}
+void CAnimation::Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition)
+{
+	Depart_Animation();
+	
+	for (_int iIndex = 0; iIndex < m_Channels.size(); ++iIndex) {
+		if (true == m_Channels[iIndex]->Compare_Name(pChannelName)) {
+			m_fCurrentTrackPosition = m_Channels[iIndex]->Get_Frame(iPosition)->fTrackPosition;
+			return;
+		}
+	}
+}
 vector<_int>* CAnimation::Capture_Bones()
 {
 	if (m_DestBones.empty()) {
@@ -156,6 +180,11 @@ HRESULT CAnimation::Combined_Initialize()
 		m_StartKeyFrames.push_back(desc);
 	}
 	return S_OK;
+}
+
+_uint CAnimation::Get_BoneIndex(const char* pChannelName)
+{
+	return _uint();
 }
 
 CAnimation* CAnimation::Create(HANDLE hFile, DWORD& dwByte)

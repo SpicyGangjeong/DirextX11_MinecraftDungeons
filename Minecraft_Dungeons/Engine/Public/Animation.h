@@ -14,6 +14,9 @@ public:
 	_bool			Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
 	void			Depart_Animation();
 	void			Set_AnimPause(_bool bValue) { m_bPause = bValue; }
+	_float			Get_AnimProgressRatio();	
+	_int			Get_AnimProgressPostion(const _char* pAnimChannelName);
+	void			Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition);
 	vector<_int>*	Capture_Bones();
 	vector<LERPDESC> Get_StartFrameInfomations() { return m_StartKeyFrames; }
 	const _string& Get_Name() const { return m_strName; }
@@ -30,6 +33,7 @@ public:
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
 	HRESULT Combined_Initialize();
+	_uint Get_BoneIndex(const char* pChannelName);
 
 private:
 	_bool					m_bPause = { FALSE };							// æ÷¥‘∆€¡Ó ¿Œµ¶Ω∫

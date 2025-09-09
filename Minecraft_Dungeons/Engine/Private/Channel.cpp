@@ -156,6 +156,7 @@ void CChannel::Set_Frame(_uint iIndex, KEYFRAME& kf)
 	m_KeyFrames[iIndex] = kf;
 }
 
+
 HRESULT CChannel::Initialize(HANDLE hFile, DWORD& dwByte)
 {
 	_uint iLength = { 0 };

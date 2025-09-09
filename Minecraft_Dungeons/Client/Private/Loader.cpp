@@ -32,6 +32,7 @@
 #include "Body_Steve.h"
 #include "Weapon_Steve.h"
 #include "Weapon_Reaper.h"
+#include "Weapon_Bow.h"
 #include "Collider_Player.h"
 #include "Camera_Player.h"
 #include "RedStoneMonstrosity.h"
@@ -331,6 +332,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Reaper>(g_iStaticLevel, CWeapon_Reaper::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Bow>(g_iStaticLevel, CWeapon_Bow::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CRedStoneMonstrosity>(g_iStaticLevel, CRedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {

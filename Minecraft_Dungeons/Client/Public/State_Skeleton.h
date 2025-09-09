@@ -11,7 +11,7 @@ NS_BEGIN(Client)
 
 class CState_Skeleton abstract : public Engine::CState
 {
-public: // J_L_WEAPON
+public:
 	enum Skeleton_STATE : unsigned long long {
 		SHOT				= 1ULL << 0,
 		HURT					= 1ULL << 1,

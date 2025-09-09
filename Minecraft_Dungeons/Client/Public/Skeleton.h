@@ -27,12 +27,14 @@ private:
 	class CFSM* m_pFSMPart = { nullptr };
 	class CBody_Skeleton* m_pBodyPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
+	class CWeapon_Bow* m_pWeaponBowPart = { nullptr };
 
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_PartObjects();
+	HRESULT Ready_SubParts();
 	void Ready_States();
 
 public:

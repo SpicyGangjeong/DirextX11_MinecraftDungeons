@@ -157,6 +157,18 @@ void CModel::RefreshAnim()
 	m_bIsFinishedAnim = false;
 	m_bIsFinishedLerp = false;
 }
+_float CModel::Get_AnimProgressRatio()
+{
+	return m_Animations[m_iCurrentAnimIndex]->Get_AnimProgressRatio();
+}
+_int CModel::Get_AnimProgressPostion(const char* pAnimChannelName)
+{
+	return m_Animations[m_iCurrentAnimIndex]->Get_AnimProgressPostion(pAnimChannelName);
+}
+void CModel::Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition)
+{
+	return m_Animations[m_iCurrentAnimIndex]->Set_AnimProgressPostion(pChannelName, iPosition);
+}
 void CModel::Set_AnimPauseState(_bool bValue) {
 	m_Animations[m_iCurrentAnimIndex]->Set_AnimPause(bValue); 
 }

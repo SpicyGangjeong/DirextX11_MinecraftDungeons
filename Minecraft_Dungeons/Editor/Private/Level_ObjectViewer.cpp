@@ -212,6 +212,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 	else if (9 == i) {
 		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 	}
+	else if (14 == i) {
+		_matrix rotQuat = XMMatrixIdentity(); //XMMatrixRotationRollPitchYawFromVector(XMVectorSet(90.f, 90.f, 0.f, 0.f));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
+	}
 	else {
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
 	}

@@ -9,7 +9,7 @@ class CState_Skeleton_Shot final : public CState_Skeleton
 {
 public:
 	typedef struct tagState_Skeleton_Shot_Desc : public CState_Skeleton::State_Skeleton_DESC {
-
+		_uint* pMeshIndex = { nullptr };
 	}State_Skeleton_Shot_DESC;
 private:
 	CState_Skeleton_Shot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,7 +23,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-
+	_uint* m_pMeshIndex = { 0 };
 private:
 	HRESULT Initialize(void* pArg) override;
 

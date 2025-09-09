@@ -8,6 +8,7 @@
 #include "State_Skeleton_Novelety.h"
 #include "State_Skeleton_Stun.h"
 #include "State_Skeleton_Walk.h"
+#include "Weapon_Bow.h"
 #include "FSM.h"
 
 CSkeleton::CSkeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -61,7 +62,6 @@ HRESULT CSkeleton::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-
 	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(10.f, 0.f, 10.f, 1.f));
 
 	return S_OK;
@@ -93,10 +93,29 @@ HRESULT CSkeleton::Ready_PartObjects()
 			return E_FAIL;
 		}
 	}
+
+	if (FAILED(Ready_SubParts())) {
+		return E_FAIL;
+	}
+
 	/* STates */
 	{
 		Ready_States();
 		m_pFSMPart->ChangeState(m_iStateMask);
+	}
+	return S_OK;
+}
+
+HRESULT CSkeleton::Ready_SubParts()
+{
+	{
+		CWeapon_Bow::Weapon_Bow_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_L_Weapon");
+
+		if (FAILED(Add_PartObject<CWeapon_Bow>("Weapon_Bow", g_iStaticLevel, &m_pWeaponBowPart, &Desc))) {
+			return E_FAIL;
+		}
 	}
 	return S_OK;
 }
@@ -109,6 +128,7 @@ void CSkeleton::Ready_States()
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 		m_pStates.emplace(CState_Skeleton_Shot::Skeleton_STATE::SHOT, (CState*)CState_Skeleton_Shot::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
