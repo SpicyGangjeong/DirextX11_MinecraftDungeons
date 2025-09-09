@@ -163,9 +163,6 @@
     <Filter Include="02.GameObjects\Player">
       <UniqueIdentifier>{a808ec90-7228-47ac-a3a8-6b568d8a9efe}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\Camera_Player">
-      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Environment">
       <UniqueIdentifier>{35a9ff29-2eca-4010-a625-e03bc7063f07}</UniqueIdentifier>
     </Filter>
@@ -283,20 +280,53 @@
     <Filter Include="02.GameObjects\Player\Weapon_Reaper">
       <UniqueIdentifier>{4f7846ea-1ee6-4fcb-afa9-e204299a915a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\NPC\RedStoneMonstrosity">
-      <UniqueIdentifier>{65f9b4d6-f6af-4d3d-bd11-85370c338230}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\NPC">
       <UniqueIdentifier>{5c3ea167-63bc-4e49-8275-3c5a720275fa}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity">
       <UniqueIdentifier>{e8c73f3d-b133-4b1a-8c1a-afec4e6f9f30}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\NPC\RedStoneMonstrosity\Body_RedStoneMonstrosity">
-      <UniqueIdentifier>{26202d01-b92b-494c-91b2-7e8c8fcdbd4b}</UniqueIdentifier>
+    <Filter Include="02.GameObjects\Camera_Player">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN">
+      <UniqueIdentifier>{0a13dee3-878d-46c1-bea9-5f1fe1edb8eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\STUN">
+      <UniqueIdentifier>{20230d02-d63d-45bd-9b96-e5d3b2c5066a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT">
+      <UniqueIdentifier>{78c5a838-1ce6-432d-8216-8d88e730a379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE">
+      <UniqueIdentifier>{cb64d9c5-c4fe-4bef-b4f7-5554a263e32d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\RUN">
+      <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE">
       <UniqueIdentifier>{a0d273bf-7165-445c-94c4-e2bc03db4725}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN">
+      <UniqueIdentifier>{074fcffc-c39a-4c8d-9a7b-9b6824c2d63f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT">
+      <UniqueIdentifier>{4b1384ab-8672-4469-860e-32ee684061aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE">
+      <UniqueIdentifier>{41352024-0730-4f7f-9025-d12a95817b94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile">
+      <UniqueIdentifier>{f81e906b-49b5-4303-948d-b94910a269cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\RedStoneMonstrosity">
+      <UniqueIdentifier>{65f9b4d6-f6af-4d3d-bd11-85370c338230}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity">
+      <UniqueIdentifier>{26202d01-b92b-494c-91b2-7e8c8fcdbd4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally">
+      <UniqueIdentifier>{fb5cbcda-c6e4-4bf3-888f-1820376cfb79}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -454,7 +484,7 @@
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Camera_Player.h">
-      <Filter>02.GameObjects\Player\Camera_Player</Filter>
+      <Filter>02.GameObjects\Camera_Player</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Idle.h">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -544,7 +574,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityProgressBar</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\RedStoneMonstrosity.h">
-      <Filter>02.GameObjects\NPC\RedStoneMonstrosity</Filter>
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Steve.h">
       <Filter>02.GameObjects\Player\Weapon_Steve</Filter>
@@ -556,10 +586,37 @@
       <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h">
-      <Filter>02.GameObjects\NPC\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Idle.h">
       <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Down.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Run.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shorkwave.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\STUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Hostile.h">
+      <Filter>02.GameObjects\NPC\Hostile</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -718,7 +775,7 @@
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Camera_Player.cpp">
-      <Filter>02.GameObjects\Player\Camera_Player</Filter>
+      <Filter>02.GameObjects\Camera_Player</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Idle.cpp">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -805,7 +862,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityProgressBar</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\RedStoneMonstrosity.cpp">
-      <Filter>02.GameObjects\NPC\RedStoneMonstrosity</Filter>
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Steve.cpp">
       <Filter>02.GameObjects\Player\Weapon_Steve</Filter>
@@ -817,10 +874,37 @@
       <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp">
-      <Filter>02.GameObjects\NPC\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Idle.cpp">
       <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Down.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shorkwave.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\STUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Hostile.cpp">
+      <Filter>02.GameObjects\NPC\Hostile</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

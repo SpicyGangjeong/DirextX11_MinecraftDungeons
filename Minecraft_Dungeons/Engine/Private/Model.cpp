@@ -103,7 +103,8 @@ HRESULT CModel::Bind_BoneMatrices(_uint iMeshIndex, CShader* pShader, const _cha
 
 _bool CModel::Play_Animation(_float fTimeDelta)
 {
-	if (-1 == m_iCurrentAnimIndex || m_iCurrentAnimIndex >= (_int)m_iNumAnimations) 
+	if (-1 == m_iCurrentAnimIndex  // 정지 혹은 시작을 안시켜준 애님
+		|| m_iCurrentAnimIndex >= (_int)m_iNumAnimations)  // 애님 인덱스 초과됨
 	{
 		return false; // 잘못된 초기화
 	}
@@ -138,6 +139,31 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 	}
 
 	return m_bIsFinishedAnim;
+}
+
+void CModel::Stop_Animation()
+{
+	if (-1 == m_iCurrentAnimIndex  // 정지 혹은 시작을 안시켜준 애님
+		|| m_iCurrentAnimIndex >= (_int)m_iNumAnimations)  // 애님 인덱스 초과됨
+	{
+		return; // 잘못된 초기화
+	}
+
+	m_Animations[m_iCurrentAnimIndex]->Depart_Animation(); // 애님이 퇴근할 때 불리는 함수를 부르면서 초기상태로 되돌림
+}
+
+_int CModel::TogglePause_Animation()
+{
+	// -1 : 잘못된 초기화
+	// 0 : 정지상태
+	// 1 : 재생상태
+	if (-1 == m_iCurrentAnimIndex  // 정지 혹은 시작을 안시켜준 애님
+		|| m_iCurrentAnimIndex >= (_int)m_iNumAnimations)  // 애님 인덱스 초과됨
+	{
+		return -1; // 잘못된 초기화
+	}
+
+	return m_Animations[m_iCurrentAnimIndex]->Toggle_Pause();
 }
 
 void CModel::RefreshAnim()

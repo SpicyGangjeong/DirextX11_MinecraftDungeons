@@ -13,6 +13,7 @@ private:
 public:
 	_bool			Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta);
 	void			Depart_Animation();
+	_int			Toggle_Pause();
 	vector<_int>*	Capture_Bones();
 	vector<LERPDESC> Get_StartFrameInfomations() { return m_StartKeyFrames; }
 	const _string& Get_Name() const { return m_strName; }
@@ -34,6 +35,7 @@ private:
 	_float					m_fCurrentTrackPosition = {};	// 현재 트랙 위치
 	_float					m_fDuration = {};				// 트랙의 전체 길이
 	_float					m_fTickPerSecond = {};			// 초당 트랙 이동 거리
+	_float					m_fBackupTickPerSecond = { 0.f };	// 백업된 초당 트랙 이동 거리
 	_uint					m_iNumChannels = {};			// 영향을 받는 본의 수
 
 	vector<class CChannel*> m_Channels;						// 이 애니메이션이 영향을 준 사전 계산된 본의 배열

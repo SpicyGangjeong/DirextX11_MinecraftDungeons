@@ -53,6 +53,15 @@ void CAnimation::Depart_Animation()
 	fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
 }
 
+_int CAnimation::Toggle_Pause()
+{
+	swap(m_fTickPerSecond, m_fBackupTickPerSecond);
+	if (0 < m_fTickPerSecond) {
+		return TRUE;
+	}
+	return FALSE;
+}
+
 vector<_int>* CAnimation::Capture_Bones()
 {
 	if (m_DestBones.empty()) {

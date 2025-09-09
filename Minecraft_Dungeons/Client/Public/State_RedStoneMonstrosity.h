@@ -17,15 +17,17 @@ public:
 		DOWN				= 1ULL << 1,
 		IDLE				= 1ULL << 2,
 		SHORKWAVE			= 1ULL << 3,
-		CATAPALT			= 1ULL << 4,
-		SHOTGUN				= 1ULL << 5,
-		STUN				= 1ULL << 6,
-		RUN					= 1ULL << 7,
-		AWAKE				= 1ULL << 8,
+		NOTIMPLEMENT0		= 1ULL << 4,
+		CATAPULT			= 1ULL << 5,
+		SHOTGUN				= 1ULL << 6,
+		NOTIMPLEMENT1		= 1ULL << 7,
+		STUN				= 1ULL << 8,
+		RUN					= 1ULL << 9,
+		AWAKE				= 1ULL << 10,
 	};
 public:
 	typedef struct tagState_RedStoneMonstrosity_Desc : public CState::STATEDESC {
-
+		const _float* fTargetDistance = { nullptr };
 		size_t* stateMask = { nullptr };
 	}State_RedStoneMonstrosity_DESC;
 protected:
@@ -44,10 +46,11 @@ protected:
 	void ChangeAnim();
 
 protected:
-	_uint m_iCurrentAnimIndex = { 2 };
-	_float LerpDuration = { 0.1f };
-	_bool m_bLoopAnim = { true };
-	class CModel* m_pModel = { nullptr };
+	_uint			m_iCurrentAnimIndex = { 2 };
+	_float			m_LerpDuration = { 0.1f };
+	_bool			m_bLoopAnim = { true };
+	class CModel*	m_pModel = { nullptr };
+	const _float*	m_pTargetDistance = { nullptr };
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

@@ -35,7 +35,6 @@ HRESULT CState_RedStoneMonstrosity_Idle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	Describe_Entity();
 	return S_OK;
 }
 
@@ -53,7 +52,7 @@ HRESULT CState_RedStoneMonstrosity_Idle::Initialize(void* pArg)
 	
 	_float LerpDuration = { 0.1f };
 	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { ENUM_CLASS(REDSTONEMONSTROSITY_STATE::IDLE)};
+	m_iCurrentAnimIndex = { 2 };
 	m_bLoopAnim = { true };
 	State_RedStoneMonstrosity_Idle_DESC* pDesc = static_cast<State_RedStoneMonstrosity_Idle_DESC*>(pArg);
 
@@ -82,8 +81,5 @@ void CState_RedStoneMonstrosity_Idle::Free()
 
 void CState_RedStoneMonstrosity_Idle::Describe_Entity()
 {
-	GUI::Begin("REDSTONE");
-	m_pModel->Describe_Entity();
-	GUI::End();
 }
 

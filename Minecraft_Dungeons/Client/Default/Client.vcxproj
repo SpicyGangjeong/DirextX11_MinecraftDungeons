@@ -154,8 +154,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
+    <ClInclude Include="..\Public\Hostile.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Down.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Idle.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Run.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shorkwave.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h" />
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
     <ClInclude Include="..\Public\Body_Reaper.h" />
     <ClInclude Include="..\Public\Body_Steve.h" />
@@ -243,8 +252,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
+    <ClCompile Include="..\Private\Hostile.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Down.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Idle.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Run.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shorkwave.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp" />
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Steve.cpp" />
