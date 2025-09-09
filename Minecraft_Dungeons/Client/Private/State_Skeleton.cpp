@@ -1,0 +1,63 @@
+#include "pch.h"
+#include "State_Skeleton.h"
+#include "Body_Skeleton.h"
+#include "Skeleton.h"
+#include "ContainerObject.h"
+#include "FSM.h"
+
+
+CState_Skeleton::CState_Skeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	:CState(pDevice, pContext)
+{
+}
+
+HRESULT CState_Skeleton::Update(_float fTimeDelta)
+{
+	//DAMAGE
+	if (FAILED(OnDead())) {
+		return E_FAIL;
+	}
+	//KEY
+	if (FAILED(OnAttacked())) {
+		return E_FAIL;
+	}
+	//
+	return S_OK;
+}
+
+HRESULT CState_Skeleton::OnDead()
+{
+	if (*m_pOwnerHp == 0) {
+		m_pFSM->ChangeState(HURT);
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+void CState_Skeleton::ChangeAnim()
+{
+	m_pModel->Change_AnimationIndex(m_iCurrentAnimIndex, m_bLoopAnim, m_LerpDuration);
+}
+
+HRESULT CState_Skeleton::Initialize(void* pArg)
+{
+	State_Skeleton_DESC* pDesc = static_cast<State_Skeleton_DESC*>(pArg);
+	m_pStateMask = pDesc->stateMask;
+	m_pOwner = pDesc->pOwner;
+	m_pTargetDistance = pDesc->fTargetDistance;
+	m_pOwnerHp = pDesc->iOwnerHp;
+	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
+	{
+		CBody_Skeleton* m_pBody_Skeleton = m_pOwner->Find_PartObject<CBody_Skeleton>("Body_Skeleton");
+		m_pModel = m_pBody_Skeleton->Get_Component<CModel>();
+	}
+	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	return S_OK;
+}
+
+void CState_Skeleton::Free()
+{
+	__super::Free();
+
+
+}

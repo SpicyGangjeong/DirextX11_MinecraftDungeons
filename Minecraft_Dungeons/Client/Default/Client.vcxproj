@@ -154,7 +154,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
+    <ClInclude Include="..\Public\Body_Skeleton.h" />
     <ClInclude Include="..\Public\Hostile.h" />
+    <ClInclude Include="..\Public\Skeleton.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h" />
@@ -165,6 +167,14 @@
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h" />
+    <ClInclude Include="..\Public\State_Skeleton.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Hurt.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Idle.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Novelety.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Shot.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Stun.h" />
+    <ClInclude Include="..\Public\State_Skeleton_Walk.h" />
+    <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
     <ClInclude Include="..\Public\Body_Reaper.h" />
     <ClInclude Include="..\Public\Body_Steve.h" />
@@ -252,7 +262,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
+    <ClCompile Include="..\Private\Body_Skeleton.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
+    <ClCompile Include="..\Private\Skeleton.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp" />
@@ -263,6 +275,14 @@
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp" />
+    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp" />
+    <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Steve.cpp" />

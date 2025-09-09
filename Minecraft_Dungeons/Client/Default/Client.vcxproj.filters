@@ -328,6 +328,39 @@
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
       <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan">
+      <UniqueIdentifier>{016050dc-8bd7-41c4-a058-585bd64312a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton">
+      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton">
+      <UniqueIdentifier>{049a7260-4da2-40bd-93fb-4186d5796b3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton">
+      <UniqueIdentifier>{3ec0b8c5-9fb3-473c-a87e-93117fb2977a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\00.SHOT">
+      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\05.WALK">
+      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\01.HURT">
+      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\02.IDLE">
+      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\03.NOVELTY">
+      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\04.STUN">
+      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow">
+      <UniqueIdentifier>{6838a71c-e761-48e3-b07c-251e01767f0c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -618,6 +651,36 @@
     <ClInclude Include="..\Public\Hostile.h">
       <Filter>02.GameObjects\NPC\Hostile</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Skeleton.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Skeleton.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Shot.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Idle.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Hurt.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Novelety.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Walk.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Stun.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Bow.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -905,6 +968,36 @@
     </ClCompile>
     <ClCompile Include="..\Private\Hostile.cpp">
       <Filter>02.GameObjects\NPC\Hostile</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skeleton.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Skeleton.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Bow.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

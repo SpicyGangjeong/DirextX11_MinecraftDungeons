@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "State_RedStoneMonstrosity_Run.h"
-#include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "FSM.h"

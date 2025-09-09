@@ -36,6 +36,8 @@
 #include "Camera_Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
+#include "Skeleton.h"
+#include "Body_Skeleton.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -293,6 +295,18 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.bin", TEXT("Desc_Reaper_Dagger")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/TNTBox/TNTBox.bin", TEXT("Desc_TNTBox")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Bat/Bat.bin", TEXT("Desc_Bat")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Skeleton/Skeleton.bin", TEXT("Desc_Skeleton")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Bow/Bow.bin", TEXT("Desc_Bow")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 
@@ -323,6 +337,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_RedStoneMonstrosity>(g_iStaticLevel, CBody_RedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSkeleton>(g_iStaticLevel, CSkeleton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Skeleton>(g_iStaticLevel, CBody_Skeleton::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {

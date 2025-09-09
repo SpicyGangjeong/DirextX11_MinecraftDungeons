@@ -5,6 +5,9 @@
 #include "GamePlayCanvas.h"
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
+#include "Skeleton.h"
+#include "Body_Skeleton.h"
+
 #include "Camera_Player.h"
 #include "Chunk.h"
 #include "Terrain.h"
@@ -134,12 +137,20 @@ HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
-	CRedStoneMonstrosity* pObject = { nullptr };
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
-		return E_FAIL;
+	{
+		CRedStoneMonstrosity* pObject = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
+			return E_FAIL;
+		}
+		pObject->Set_Target(m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object<CPlayer>());
 	}
-	pObject->Set_Target(m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object<CPlayer>());
-
+	{
+		CSkeleton* pObject = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
+			return E_FAIL;
+		}
+		pObject->Set_Target(m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object<CPlayer>());
+	}
 	return S_OK;
 }
 

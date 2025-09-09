@@ -25,6 +25,10 @@ public:
 			"../Bin/Resources/Models/Dagger/dagger.fbx",
 			"../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.fbx",
 			"../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.fbx",
+			"../Bin/Resources/Models/TNTBox/TNTBox.fbx",
+			"../Bin/Resources/Models/Bat/Bat.fbx",
+			"../Bin/Resources/Models/Skeleton/Skeleton.fbx",
+			"../Bin/Resources/Models/Bow/Bow.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",
@@ -38,6 +42,10 @@ public:
 			"Desc_Dagger",
 			"Desc_Reaper_Dagger",
 			"Desc_RedStoneMonstosity",
+			"Desc_TNTBox",
+			"Desc_Bat",
+			"Desc_Skeleton",
+			"Desc_Bow",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 			MODEL::ANIM,
@@ -50,6 +58,10 @@ public:
 			MODEL::ANIM,
 			MODEL::NONANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
+			MODEL::NONANIM,
+			MODEL::ANIM,
+			MODEL::ANIM,
 			MODEL::ANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
@@ -64,6 +76,10 @@ public:
 			0,
 			0,
 			2,
+			0,
+			2,
+			2,
+			0,
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {
