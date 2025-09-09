@@ -23,8 +23,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-
-private:
+	void	IdleBehavior();
 	HRESULT Initialize(void* pArg) override;
 
 public:

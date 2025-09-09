@@ -28,6 +28,7 @@ public:
 public:
 	typedef struct tagState_RedStoneMonstrosity_Desc : public CState::STATEDESC {
 		const _float* fTargetDistance = { nullptr };
+		const _int* iOwnerHp = { nullptr };
 		size_t* stateMask = { nullptr };
 	}State_RedStoneMonstrosity_DESC;
 protected:
@@ -42,7 +43,7 @@ public:
 
 protected:
 	virtual HRESULT OnAttacked()PURE;
-
+	virtual HRESULT OnDead();
 	void ChangeAnim();
 
 protected:
@@ -51,6 +52,7 @@ protected:
 	_bool			m_bLoopAnim = { true };
 	class CModel*	m_pModel = { nullptr };
 	const _float*	m_pTargetDistance = { nullptr };
+	const _int*		m_pOwnerHp = { nullptr };
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

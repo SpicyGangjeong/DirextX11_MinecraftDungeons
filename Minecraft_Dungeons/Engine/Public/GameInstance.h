@@ -19,7 +19,8 @@ public:
 	void Clear_Resources(_uint iLevelIndex);
 
 	_float Random_Normal();
-	_float Random(_float fMin, _float fMax);
+	_float Random_Float(_float fMin, _float fMax);
+	_int   Random_Int(_int iMin, _int iMax);
 
 #pragma region GRAPHIC_DEVICE
 public:

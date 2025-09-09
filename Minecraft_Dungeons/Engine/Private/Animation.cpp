@@ -11,7 +11,6 @@ CAnimation::CAnimation()
 CAnimation::CAnimation(const CAnimation& rhs)
 	: m_fCurrentTrackPosition{ rhs.m_fCurrentTrackPosition }
 	, m_fDuration{ rhs.m_fDuration }
-	, m_fTickPerSecond{ rhs.m_fTickPerSecond }
 	, m_iNumChannels{ rhs.m_iNumChannels }
 	, m_Channels{ rhs.m_Channels }
 	, m_CurrentKeyFrameIndices{ rhs.m_CurrentKeyFrameIndices }
@@ -19,13 +18,15 @@ CAnimation::CAnimation(const CAnimation& rhs)
 	, m_DestBones{ rhs.m_DestBones }
 	, m_strName{ rhs.m_strName }
 {
+	memcpy_s(m_TickPerSeconds, sizeof(_float) * 2, rhs.m_TickPerSeconds, sizeof(_float) * 2);
+
 	for (auto& pChannel : m_Channels){
 		SAFE_ADDREF(pChannel);
 	}
 }
 _bool CAnimation::Update_TransformationMatrices(const vector<class CBone*>& Bones, _bool bIsLoop, _float fTimeDelta)
 {
-	m_fCurrentTrackPosition += m_fTickPerSecond * fTimeDelta;
+	m_fCurrentTrackPosition += m_TickPerSeconds[m_bPause] * fTimeDelta;
 
 	if (m_fCurrentTrackPosition >= m_fDuration) {
 		m_fCurrentTrackPosition = 0.f; // ∑Á«¡
@@ -52,16 +53,6 @@ void CAnimation::Depart_Animation()
 	m_fCurrentTrackPosition = 0.f;
 	fill(m_CurrentKeyFrameIndices.begin(), m_CurrentKeyFrameIndices.end(), 0);
 }
-
-_int CAnimation::Toggle_Pause()
-{
-	swap(m_fTickPerSecond, m_fBackupTickPerSecond);
-	if (0 < m_fTickPerSecond) {
-		return TRUE;
-	}
-	return FALSE;
-}
-
 vector<_int>* CAnimation::Capture_Bones()
 {
 	if (m_DestBones.empty()) {
@@ -85,7 +76,7 @@ HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* p
 	}
 	m_strName = m_strName.substr(pos);
 	m_fDuration = (_float)pAIAnimation->mDuration;
-	m_fTickPerSecond = (_float)pAIAnimation->mTicksPerSecond;
+	m_TickPerSeconds[0] = (_float)pAIAnimation->mTicksPerSecond;
 	m_iNumChannels = pAIAnimation->mNumChannels;
 	m_CurrentKeyFrameIndices.resize(m_iNumChannels);
 
@@ -108,7 +99,7 @@ HRESULT CAnimation::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	WriteFile(hFile, &iNameLength, sizeof(size_t), &dwByte, nullptr);
 	WriteFile(hFile, m_strName.data(), (DWORD)m_strName.length(), &dwByte, nullptr);
 	WriteFile(hFile, &m_fDuration, sizeof(_float), &dwByte, nullptr);
-	WriteFile(hFile, &m_fTickPerSecond, sizeof(_float), &dwByte, nullptr);
+	WriteFile(hFile, &m_TickPerSeconds, sizeof(_float) * 2, &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumChannels, sizeof(_uint), &dwByte, nullptr);
 
 	for (_uint i = 0; i < m_iNumChannels; ++i) {
@@ -140,7 +131,7 @@ HRESULT CAnimation::Initialize(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &m_fDuration, sizeof(_float), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	if (!ReadFile(hFile, &m_fTickPerSecond, sizeof(_float), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &m_TickPerSeconds, sizeof(_float) * 2, &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_iNumChannels, sizeof(_uint), &dwByte, nullptr)) {

@@ -237,9 +237,9 @@ HRESULT CLevel_ObjectViewer::Create_Model()
 		}
 		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
 		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
-			m_pGameInstance->Random(0.f, 10.f),
+			m_pGameInstance->Random_Float(0.f, 10.f),
 			4.f,
-			m_pGameInstance->Random(0.f, 10.f),
+			m_pGameInstance->Random_Float(0.f, 10.f),
 			1.f));
 		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
 	}

@@ -17,12 +17,12 @@ public:
 	void	Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration);	// 애니메이션을 다른 인덱스로 변경함
 	_bool	Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
 	void	Stop_Animation(); // 애니메이션을 정지 (초기상태로)
-	_int	TogglePause_Animation(); // 애니메이션을 일시정지 (현재상태로). -1 : 뭔가 잘못됨, 0 : 정지상태, 1 재생상태
 	void	Get_CurrentAnimationState();
 	_bool	IsFinishedAnim() { return m_bIsFinishedAnim; }
 	_bool	IsFinishedLerp() { return m_bIsFinishedLerp; }
 	void	RefreshAnim(); // 애님을 현재 애님의 초기상태로 되돌림
-	void	ReallocateResources(class CTransform* pTransform = nullptr); // 애님이동의 대상 트랜스폼(이동시켜야할 트랜스폼)을 재지정함
+	void	Set_AnimPauseState(_bool bValue);// 애님을 현재상태로 정지
+	void	ReallocateResources(class CTransform* pTransform = nullptr); // 애님 이동의 대상 트랜스폼(이동시켜야할 트랜스폼)을 재지정함
 	_int	Get_RootBoneIndex() { return m_iRootBoneIndex; }
 	const _float4x4* Get_BoneMatrixPtr(const _char* pBoneName) const;
 	_uint	Get_NumMeshes() const { return m_iNumMeshes; }

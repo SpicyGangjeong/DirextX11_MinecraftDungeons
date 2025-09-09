@@ -32,6 +32,9 @@ HRESULT CState_RedStoneMonstrosity_Stun::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSM->ChangeState(IDLE);
+	}
 	return S_OK;
 }
 

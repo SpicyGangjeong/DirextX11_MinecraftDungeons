@@ -25,9 +25,7 @@ HRESULT CState_RedStoneMonstrosity_Awake::Enter()
 {
 	Enable_State(REDSTONEMONSTROSITY_STATE::AWAKE);
 	ChangeAnim();
-	if (FALSE != m_pModel->TogglePause_Animation()) { // 0(false) -> 정지상태 1(true) -> 재생상태
-		m_pModel->TogglePause_Animation(); // Enter라면 정지상태를 보장 
-	}
+	m_pModel->Set_AnimPauseState(TRUE);
 
 	return S_OK;
 }
@@ -38,9 +36,7 @@ HRESULT CState_RedStoneMonstrosity_Awake::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (*m_pTargetDistance < 10.f) {
-		if (TRUE != m_pModel->TogglePause_Animation()) { // 0(false) -> 정지상태 1(true) -> 재생상태
-			m_pModel->TogglePause_Animation(); // 거리가 가까워졌다면 재생상태 보장 
-		}
+		m_pModel->Set_AnimPauseState(FALSE);
 		if (true == m_pModel->IsFinishedAnim()) {
 			m_pFSM->ChangeState(REDSTONEMONSTROSITY_STATE::IDLE);
 		}
@@ -51,6 +47,7 @@ HRESULT CState_RedStoneMonstrosity_Awake::Update(_float fDeltaTime)
 
 HRESULT CState_RedStoneMonstrosity_Awake::Exit()
 {
+	m_pModel->Set_AnimPauseState(FALSE);
 	Disable_State(REDSTONEMONSTROSITY_STATE::AWAKE);
 	return S_OK;
 }

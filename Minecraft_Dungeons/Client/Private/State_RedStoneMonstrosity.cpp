@@ -14,11 +14,23 @@ CState_RedStoneMonstrosity::CState_RedStoneMonstrosity(ID3D11Device* pDevice, ID
 HRESULT CState_RedStoneMonstrosity::Update(_float fTimeDelta)
 {
 	//DAMAGE
+	if (FAILED(OnDead())) {
+		return E_FAIL;
+	}
 	//KEY
 	if (FAILED(OnAttacked())) {
 		return E_FAIL;
 	}
 	//
+	return S_OK;
+}
+
+HRESULT CState_RedStoneMonstrosity::OnDead()
+{
+	if (*m_pOwnerHp == 0) {
+		m_pFSM->ChangeState(DOWN);
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -33,6 +45,7 @@ HRESULT CState_RedStoneMonstrosity::Initialize(void* pArg)
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
 	m_pTargetDistance = pDesc->fTargetDistance;
+	m_pOwnerHp = pDesc->iOwnerHp;
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
 	{
 		CBody_RedStoneMonstrosity* m_pBody_RedStoneMonstrosity = m_pOwner->Find_PartObject<CBody_RedStoneMonstrosity>("Body_RedStoneMonstrosity");

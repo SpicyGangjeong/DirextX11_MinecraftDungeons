@@ -13,25 +13,22 @@
 #include "FSM.h"
 
 CRedStoneMonstrosity::CRedStoneMonstrosity(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CContainerObject(pDevice, pContext)
+	:CHostile(pDevice, pContext)
 {
 }
 
 CRedStoneMonstrosity::CRedStoneMonstrosity(const CRedStoneMonstrosity& rhs)
-	:CContainerObject(rhs)
+	:CHostile(rhs)
 {
 }
 
 void CRedStoneMonstrosity::Priority_Update(_float fTimeDelta)
 {
-	__super::Priority_Update(fTimeDelta * 1.3f);
+	__super::Priority_Update(fTimeDelta);
 }
 
 void CRedStoneMonstrosity::Update(_float fTimeDelta)
 {
-	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
-
-	GUI::Text("Distance : %f", m_fTargetDistance);
 	__super::Update(fTimeDelta);
 }
 
@@ -77,13 +74,6 @@ HRESULT CRedStoneMonstrosity::Render()
 	return S_OK;
 }
 
-void CRedStoneMonstrosity::Set_Target(CGameObject* pTarget)
-{
-	SAFE_RELEASE(m_pTarget);
-	m_pTarget = pTarget;
-	SAFE_ADDREF(m_pTarget);
-}
-
 HRESULT CRedStoneMonstrosity::Ready_PartObjects()
 {
 	{
@@ -120,6 +110,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::AWAKE, (CState*)CState_RedStoneMonstrosity_Awake::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -127,6 +118,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::CATAPULT, (CState*)CState_RedStoneMonstrosity_Catapult::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -134,6 +126,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::DOWN, (CState*)CState_RedStoneMonstrosity_Down::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -141,6 +134,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::IDLE, (CState*)CState_RedStoneMonstrosity_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -148,6 +142,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::STUN, (CState*)CState_RedStoneMonstrosity_Stun::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -155,6 +150,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::RUN, (CState*)CState_RedStoneMonstrosity_Run::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -162,6 +158,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::SHORKWAVE, (CState*)CState_RedStoneMonstrosity_Shorkwave::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -169,6 +166,7 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::SHOT, (CState*)CState_RedStoneMonstrosity_Shot::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -176,13 +174,9 @@ void CRedStoneMonstrosity::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_RedStoneMonstrosity::REDSTONEMONSTROSITY_STATE::SHOTGUN, (CState*)CState_RedStoneMonstrosity_Shotgun::Create(m_pDevice, m_pContext, &Desc));
 	}
-}
-
-_vector CRedStoneMonstrosity::Get_TargetDistance()
-{
-	return XMVector3Length(m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 CRedStoneMonstrosity* CRedStoneMonstrosity::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -214,7 +208,6 @@ void CRedStoneMonstrosity::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pTarget);
 	SAFE_RELEASE(m_pFSMPart);
 	SAFE_RELEASE(m_pBodyPart);
 }

@@ -32,6 +32,9 @@ HRESULT CState_RedStoneMonstrosity_Down::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pModel->Set_AnimPauseState(TRUE);
+	}
 	return S_OK;
 }
 

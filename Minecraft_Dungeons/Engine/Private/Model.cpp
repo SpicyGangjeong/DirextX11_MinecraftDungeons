@@ -152,24 +152,13 @@ void CModel::Stop_Animation()
 	m_Animations[m_iCurrentAnimIndex]->Depart_Animation(); // 애님이 퇴근할 때 불리는 함수를 부르면서 초기상태로 되돌림
 }
 
-_int CModel::TogglePause_Animation()
-{
-	// -1 : 잘못된 초기화
-	// 0 : 정지상태
-	// 1 : 재생상태
-	if (-1 == m_iCurrentAnimIndex  // 정지 혹은 시작을 안시켜준 애님
-		|| m_iCurrentAnimIndex >= (_int)m_iNumAnimations)  // 애님 인덱스 초과됨
-	{
-		return -1; // 잘못된 초기화
-	}
-
-	return m_Animations[m_iCurrentAnimIndex]->Toggle_Pause();
-}
-
 void CModel::RefreshAnim()
 {
 	m_bIsFinishedAnim = false;
 	m_bIsFinishedLerp = false;
+}
+void CModel::Set_AnimPauseState(_bool bValue) {
+	m_Animations[m_iCurrentAnimIndex]->Set_AnimPause(bValue); 
 }
 
 void CModel::ReallocateResources(CTransform* pTransform)

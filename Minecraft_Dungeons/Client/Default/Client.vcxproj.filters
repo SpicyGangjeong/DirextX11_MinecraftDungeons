@@ -289,33 +289,6 @@
     <Filter Include="02.GameObjects\Camera_Player">
       <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN">
-      <UniqueIdentifier>{0a13dee3-878d-46c1-bea9-5f1fe1edb8eb}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\STUN">
-      <UniqueIdentifier>{20230d02-d63d-45bd-9b96-e5d3b2c5066a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT">
-      <UniqueIdentifier>{78c5a838-1ce6-432d-8216-8d88e730a379}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE">
-      <UniqueIdentifier>{cb64d9c5-c4fe-4bef-b4f7-5554a263e32d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\RUN">
-      <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE">
-      <UniqueIdentifier>{a0d273bf-7165-445c-94c4-e2bc03db4725}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN">
-      <UniqueIdentifier>{074fcffc-c39a-4c8d-9a7b-9b6824c2d63f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT">
-      <UniqueIdentifier>{4b1384ab-8672-4469-860e-32ee684061aa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE">
-      <UniqueIdentifier>{41352024-0730-4f7f-9025-d12a95817b94}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile">
       <UniqueIdentifier>{f81e906b-49b5-4303-948d-b94910a269cc}</UniqueIdentifier>
     </Filter>
@@ -327,6 +300,33 @@
     </Filter>
     <Filter Include="02.GameObjects\NPC\Ally">
       <UniqueIdentifier>{fb5cbcda-c6e4-4bf3-888f-1820376cfb79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE">
+      <UniqueIdentifier>{41352024-0730-4f7f-9025-d12a95817b94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT">
+      <UniqueIdentifier>{78c5a838-1ce6-432d-8216-8d88e730a379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN">
+      <UniqueIdentifier>{074fcffc-c39a-4c8d-9a7b-9b6824c2d63f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE">
+      <UniqueIdentifier>{a0d273bf-7165-445c-94c4-e2bc03db4725}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE">
+      <UniqueIdentifier>{cb64d9c5-c4fe-4bef-b4f7-5554a263e32d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT">
+      <UniqueIdentifier>{4b1384ab-8672-4469-860e-32ee684061aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN">
+      <UniqueIdentifier>{0a13dee3-878d-46c1-bea9-5f1fe1edb8eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN">
+      <UniqueIdentifier>{20230d02-d63d-45bd-9b96-e5d3b2c5066a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
+      <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -589,31 +589,31 @@
       <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Idle.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Down.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Run.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\RUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shorkwave.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\STUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Hostile.h">
       <Filter>02.GameObjects\NPC\Hostile</Filter>
@@ -877,31 +877,31 @@
       <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Idle.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\IDLE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\AWAKE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\CATAPULT</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Down.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\DOWN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Run.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\RUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shorkwave.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHORKWAVE</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOT</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\SHOTGUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp">
-      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\STUN</Filter>
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Hostile.cpp">
       <Filter>02.GameObjects\NPC\Hostile</Filter>

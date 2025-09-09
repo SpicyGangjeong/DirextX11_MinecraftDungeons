@@ -122,9 +122,14 @@ _float CGameInstance::Random_Normal()
 	return static_cast<_float>(rand()) / RAND_MAX;
 }
 
-_float CGameInstance::Random(_float fMin, _float fMax)
+_float CGameInstance::Random_Float(_float fMin, _float fMax)
 {
 	return fMin + Random_Normal() * (fMax - fMin);
+}
+
+_int CGameInstance::Random_Int(_int iMin, _int iMax)
+{
+	return iMin + (_int)(Random_Normal() * (iMax - iMin));
 }
 
 void CGameInstance::Render_Begin(const _float4* pClearColor)
