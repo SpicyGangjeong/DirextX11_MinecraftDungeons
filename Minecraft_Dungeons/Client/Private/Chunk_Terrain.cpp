@@ -78,24 +78,26 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	vector<_ubyte> byteValues = {};
-	byteValues.resize(iSize);
-	if (!ReadFile(hFile, byteValues.data(), iSize, &dwByte, nullptr)) {
+	vector<_ubyte> target = {};
+	target.resize(iSize);
+	if (!ReadFile(hFile, target.data(), iSize, &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	_float3 vPos = {};
-	if (!ReadFile(hFile, &vPos.x, sizeof(_float), &dwByte, nullptr)) {
+	_uint iSizeX = {};
+	_uint iSizeY = {};
+	_uint iSizeZ = {};
+	if (!ReadFile(hFile, &iSizeX, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	if (!ReadFile(hFile, &vPos.y, sizeof(_float), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &iSizeY, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	if (!ReadFile(hFile, &vPos.z, sizeof(_float), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &iSizeZ, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { byteValues, vPos };
+	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { target, iSizeX, iSizeY, iSizeZ  };
 	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
-		&m_pVIBufferCom, &Desc))) {
+		&m_pVIBufferCom, &Desc))) { 
 		return E_FAIL;
 	}
 	return S_OK;

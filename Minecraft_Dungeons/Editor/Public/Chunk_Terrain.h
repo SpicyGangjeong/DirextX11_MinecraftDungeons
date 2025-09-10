@@ -30,7 +30,7 @@ public:
 	virtual HRESULT Render() override;
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT Picking(_float3& vOut);
+	HRESULT PickingNearest(_float3& vOut);
 	void Toggle_Visible() { m_bRender = !m_bRender; }
 	void Set_ParentTransform(class CTransform* pTransform);
 

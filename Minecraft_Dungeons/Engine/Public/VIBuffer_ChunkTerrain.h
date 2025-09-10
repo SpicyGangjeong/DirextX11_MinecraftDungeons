@@ -21,7 +21,7 @@ private:
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT Picking(_matrix* pWorldMatrix, _float3& vOut);
+	HRESULT Picking_list(_matrix* pWorldMatrix, list<_float3>& vOut);
 private:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg) override;

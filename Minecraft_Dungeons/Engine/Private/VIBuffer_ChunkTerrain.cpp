@@ -27,7 +27,7 @@ HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
-HRESULT CVIBuffer_ChunkTerrain::Picking(_matrix* pWorldMatrix, _float3& vOut)
+HRESULT CVIBuffer_ChunkTerrain::Picking_list(_matrix* pWorldMatrix, list<_float3>& vOut)
 {
 	/* 마우스 정보를 지형의 로컬로 변환시킨다. */
 	_fmatrix InverseWorldMatrix = XMMatrixInverse(nullptr, *pWorldMatrix);
@@ -39,6 +39,7 @@ HRESULT CVIBuffer_ChunkTerrain::Picking(_matrix* pWorldMatrix, _float3& vOut)
 	{
 		for (_uint j = 0; j < m_iNumVerticesX - 1; j++)
 		{
+			_float3 vPosition = {};
 			_uint	iIndex = i * m_iNumVerticesX + j;
 
 			_uint	iIndices[4] = {
@@ -48,21 +49,23 @@ HRESULT CVIBuffer_ChunkTerrain::Picking(_matrix* pWorldMatrix, _float3& vOut)
 				iIndex
 			};
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vOut))
+			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vPosition))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), *pWorldMatrix));
-				return S_OK;
+				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
+				vOut.push_back(vPosition);
 			}
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vOut))
+			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vPosition))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), *pWorldMatrix));
-				return S_OK;
+				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
+				vOut.push_back(vPosition);
 			}
 		}
 	}
-
-	return E_FAIL;;
+	if (true == vOut.empty()) {
+		return E_FAIL;;
+	}
+	return S_OK;
 }
 
 HRESULT CVIBuffer_ChunkTerrain::Initialize_Prototype()

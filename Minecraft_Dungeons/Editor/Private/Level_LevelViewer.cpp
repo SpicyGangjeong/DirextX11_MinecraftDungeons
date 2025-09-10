@@ -12,6 +12,7 @@
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
 #include "Marker.h"
+#include "NaviDot.h"
 
 
 CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -33,19 +34,22 @@ HRESULT CLevel_LevelViewer::Initialize()
 
 void CLevel_LevelViewer::Update(_float fTimeDelta)
 {
+	for (int i = 0; i < m_SelecetedDots.size(); ++i) {
+		m_SelecetedDots[i]->Highlight(1);
+	}
 	Describe_SelectedChunk();
 	Listup_CombinedMaps();
+	KeyInput();
+	Render_CellInfo();
 	if (m_bWelcome) {
 		Render_Welcome();
 		return;
 	}
-
 	if (!m_bMapCreated) {
 		Ready_Maps();
 		return;
 	}
 	Render_UsedBlockID();
-	
 }
 
 HRESULT CLevel_LevelViewer::Render()
@@ -120,6 +124,98 @@ HRESULT CLevel_LevelViewer::Listup_CombinedMaps()
 	static int item_current = 0;
 	
 	GUI::Begin("Selected_Chunk");
+	if (nullptr != m_pSelectedChunk) {
+		m_pSelectedChunk->Describe_Entity();
+		GUI::InputText("SavePath", m_szLevelSavePath, _MAX_PATH);
+		if (GUI::Button("Add_CombinedGroup")) {
+			m_CombinedChunk.push_back(m_pSelectedChunk);
+		}
+		if (GUI::Button("Save_SelectedChunk")) {
+			SaveAsBinary(m_szLevelSavePath);
+		}
+
+	}
+	GUI::End();
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::Render_Log()
+{
+	GUI::Begin("LOG");
+	GUI::Text(item_Log.c_str());
+	GUI::End();
+	return S_OK;
+}
+
+void CLevel_LevelViewer::PlaceDot()
+{
+	CNaviDot* pOut = { nullptr };
+	_float3 vHittedPosition = {}; // 피킹의 위치
+	for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) { // 모든 터레인을 순회
+		if (SUCCEEDED(m_pGeneratedTerrain[i]->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
+			_uint iDotIndex = 0;
+			vector<CNaviDot*>::iterator iter = Find_Dot(iDotIndex, vHittedPosition);
+
+			if (m_vDotPos.end() == iter) { // 도트가 사전에 없었다면
+
+				// 새로운 도트를 만듬
+				CNaviDot::NAVIDOT_DESC Desc = { vHittedPosition };
+				m_pGameInstance->Add_GameObject_ToLayer<CNaviDot>(g_iStaticLevel,
+					CURRENT_LEVEL, LAYER_DOT, &Desc, nullptr, (CGameObject**)&pOut);
+				if (nullptr == pOut) {
+					assert(false);
+					return;
+				}
+
+				m_vDotPos.push_back(pOut); // 사전 갱신
+				m_pSelectedMainDot = pOut; // 메인도트 갱신
+				m_SelecetedDots.push_back(pOut); // 3점도트 갱신 (삼각형 생성용 )
+				if (3 < m_SelecetedDots.size()) { // 초과시 비우기
+					m_SelecetedDots.pop_front();
+				}
+			}
+			else { // 도트가 사전에 있었다면
+				if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
+					item_Log.append("m_pSelectedMainDot\n");
+					return; // 나가기
+				}
+
+				for (int i = 0; i < m_SelecetedDots.size(); ++i) {
+					if (true == m_SelecetedDots[i]->IsSame(vHittedPosition)) { // 3점도트에 들고 있던 도트면
+						m_pSelectedMainDot = m_SelecetedDots[i]; // 메인도트를 갱신
+						item_Log.append("m_vDotPos\n");
+						return;
+					}
+				}
+
+				// 뭔가 들고 있지 않았다면 선택하기
+				m_pSelectedMainDot = (*iter);
+				m_SelecetedDots.push_back((*iter)); // 3점도트 갱신 (삼각형 생성용 )
+				if (3 < m_SelecetedDots.size()) { // 초과시 비우기
+					m_SelecetedDots.pop_front();
+				}
+
+			}
+			
+		}
+	}
+}
+
+vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _float3& vHittedPosition)
+{
+	vector<CNaviDot*>::iterator iter = find_if(m_vDotPos.begin(), m_vDotPos.end(), [&](CNaviDot* pDot)->_bool {
+		if (true == pDot->Compare_Coord(vHittedPosition)) {
+			return true;
+		}
+		++iIndex;
+		return false;
+	});
+	return iter;
+}
+
+void CLevel_LevelViewer::KeyInput()
+{
+	Render_Log();
 	if (m_pGameInstance->Key_Pressing(DIK_LALT)) {
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
 			for (map<_string, CChunk*>::iterator iter = m_TemplateChunk.begin();
@@ -145,31 +241,33 @@ HRESULT CLevel_LevelViewer::Listup_CombinedMaps()
 		}
 	}
 	else if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
+		//if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+		//	if (nullptr != m_pSelectedChunk) {
+		//		CMarker* pOut = { nullptr };
+		//		if (SUCCEEDED(m_pSelectedChunk->GenerateProp(m_pTemplateMarker, &pOut))) {
+		//			m_pSelectedMarker = pOut;
+		//		}
+		//	}
+		//}
+		//else if (m_pGameInstance->Mouse_Up(DIM_RBUTTON)) {
+		//	m_pSelectedMarker = m_pTemplateMarker;
+		//}
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-			if (nullptr != m_pSelectedChunk) {
-				CMarker* pOut = { nullptr };
-				if (SUCCEEDED(m_pSelectedChunk->GenerateProp(m_pTemplateMarker, &pOut))) {
-					m_pSelectedMarker = pOut;
-				}
-			}
-		}
-		else if (m_pGameInstance->Mouse_Up(DIM_RBUTTON)) {
-			m_pSelectedMarker = m_pTemplateMarker;
+			PlaceDot();
 		}
 	}
-	if (nullptr != m_pSelectedChunk) {
-		m_pSelectedChunk->Describe_Entity();
-		GUI::InputText("SavePath", m_szLevelSavePath, _MAX_PATH);
-		if (GUI::Button("Add_CombinedGroup")) {
-			m_CombinedChunk.push_back(m_pSelectedChunk);
-		}
-		if (GUI::Button("Save_SelectedChunk")) {
-			SaveAsBinary(m_szLevelSavePath);
-		}
+}
 
+void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
+{
+	if (FAILED(m_pSelectedMainDot->Set_Dead())) {
+		// 못지우는 노드라면
 	}
-	GUI::End();
-	return S_OK;
+	_uint iIndex = 0;
+	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Get_Component<CTransform>()->Get_State(STATE::POSITION)));
+	m_vDotPos.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
+	m_SelecetedDots.clear();
+	m_pSelectedMainDot = nullptr;
 }
 
 HRESULT CLevel_LevelViewer::Render_UsedBlockID()
@@ -177,6 +275,23 @@ HRESULT CLevel_LevelViewer::Render_UsedBlockID()
 	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
 	}
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::Render_CellInfo()
+{
+	if (nullptr != m_pSelectedMainDot) {
+		m_pSelectedMainDot->Describe_Entity();
+		if (GUI::Button("ERASE_THIS_DOT")) {
+			ReplaceDot(m_pSelectedMainDot);
+		}
+	}
+	_uint iSize = (_uint)m_SelecetedDots.size();
+	GUI::Begin("Dots");
+	for (_uint i = 0; i < iSize; ++i) {
+		m_SelecetedDots[i]->Describe_Entity();
+	}
+	GUI::End();
 	return S_OK;
 }
 
@@ -356,6 +471,7 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 			}
 
 			chunkDesc.m_pTerrain_Height = pPartObject;
+			m_pGeneratedTerrain.push_back(pPartObject);
 		}
 		{// Block
 			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
@@ -366,6 +482,7 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 				return E_FAIL;
 			}
 			chunkDesc.pBlocks = pPartObject;
+			m_pGeneratedBlocks.push_back(pPartObject);
 		}
 		{// Chunk
 			CChunk* pChunk = nullptr;

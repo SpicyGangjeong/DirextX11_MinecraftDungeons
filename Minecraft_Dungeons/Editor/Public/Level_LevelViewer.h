@@ -37,7 +37,11 @@ private:
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
 	const _char* m_szLevelName = "spidercave.json";
 	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
+	_string item_Log = "LOG\n";
 
+	class CNaviDot* m_pSelectedMainDot = { nullptr };
+	deque<class CNaviDot*> m_SelecetedDots = {};
+	vector<class CNaviDot*> m_vDotPos = {};
 	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
 	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
 
@@ -53,9 +57,15 @@ private:
 	void	Ready_Maps();
 
 	HRESULT Render_Welcome();
+	HRESULT Render_Log();
 	HRESULT Render_TemplateMarker();
 	HRESULT Listup_CombinedMaps();
+	void PlaceDot();
+	vector<class CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);
+	void KeyInput();
+	void ReplaceDot(class CNaviDot* pDot);
 	HRESULT Render_UsedBlockID();
+	HRESULT Render_CellInfo();
 	HRESULT Describe_SelectedChunk();
 	HRESULT SaveAsBinary(_string strPath);
 	HRESULT LoadAsBinary(_string strPath);

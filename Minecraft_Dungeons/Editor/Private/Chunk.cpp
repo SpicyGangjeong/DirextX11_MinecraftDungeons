@@ -3,6 +3,7 @@
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
 #include "Chunk_Boundary.h"
+#include "NaviDot.h"
 #include "Marker.h"
 
 
@@ -61,7 +62,7 @@ HRESULT CChunk::GenerateProp(CMarker* pMarker, CMarker** pOut)
 {
 	CMarker* pTemplateMarker = static_cast<CMarker*>(pMarker);
 	_float3 vHittedPosition = {};
-	if (FAILED(m_pTerrain_Height->Picking(vHittedPosition))) {
+	if (FAILED(m_pTerrain_Height->PickingNearest(vHittedPosition))) {
 		return E_FAIL;
 	}
 	*pOut = pTemplateMarker->CopyTemplateMarker(vHittedPosition);

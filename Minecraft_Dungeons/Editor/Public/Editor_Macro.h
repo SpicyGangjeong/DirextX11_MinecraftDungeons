@@ -44,6 +44,7 @@ namespace Editor {
 #define LAYER_EFFECT		TEXT("Layer_Effect")
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
 #define LAYER_CHUNK			TEXT("Layer_Chunk")
+#define LAYER_DOT			TEXT("Layer_Dot")
 
 
 #pragma endregion

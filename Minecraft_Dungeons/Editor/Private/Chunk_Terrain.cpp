@@ -113,10 +113,31 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
-HRESULT CChunk_Terrain::Picking(_float3& vOut)
+HRESULT CChunk_Terrain::PickingNearest(_float3& vOut)
 {
+	struct cmp {
+		bool operator()(pair<_float, _float3>& a, pair<_float, _float3>& b) {
+			if (a.first == b.first) {
+				return a.second.y < b.second.y;
+			}
+			else {
+				return a.first > b.first;
+			}
+		}
+	};
+
 	_matrix matWorld = XMLoadFloat4x4(&m_CombinedWorldMatrix);
-	return m_pVIBufferCom->Picking(&matWorld, vOut);
+	list<_float3> vList = {};
+	m_pVIBufferCom->Picking_list(&matWorld, vList);
+	
+	_vector vCamPos = XMLoadFloat4(m_pGameInstance->Get_CamPosition());
+	priority_queue<pair<_float, _float3>, vector<pair<_float, _float3>>, cmp> pq;
+	for (auto& fPos : vList) {
+		_vector vPos = XMLoadFloat3(&fPos);
+		pq.emplace(XMVectorGetX(XMVector3LengthSq(vPos - vCamPos)), fPos);
+	}
+	vOut = pq.top().second;
+	return S_OK;
 }
 
 void CChunk_Terrain::Set_ParentTransform(CTransform* pTransform)
