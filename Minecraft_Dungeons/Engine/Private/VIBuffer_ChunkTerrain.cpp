@@ -18,6 +18,7 @@ HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
  	WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
 	WriteFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVerticesY, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr);
 	return S_OK;
 }
@@ -79,8 +80,10 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 	m_targetValue = pDesc->byteValues;
 	m_targetValue.shrink_to_fit();
 
-	m_iNumVerticesX = pDesc->ptPos.x;
-	m_iNumVerticesZ = pDesc->ptPos.y;
+	m_iNumVerticesX = (_int)pDesc->vPos.x;
+	m_iNumVerticesY = (_int)pDesc->vPos.y;
+	m_iNumVerticesZ = (_int)pDesc->vPos.z;
+	_float3 vHalfSize = { (_float)(m_iNumVerticesX >> 1), (_float)(m_iNumVerticesY >> 1), (_float)(m_iNumVerticesZ >> 1) };
 	m_iNumVertices = m_iNumVerticesX * m_iNumVerticesZ;
 
 	m_iNumVertexBuffers = 1;
@@ -114,7 +117,10 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 		{
 			_uint		iIndex = i * m_iNumVerticesX + j;
 
-			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3((_float)j, (_float)(pDesc->byteValues[iIndex] & 0xff), (_float)i);
+			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3(
+				(_float)j - vHalfSize.x,
+				(_float)(pDesc->byteValues[iIndex] & 0xff) - vHalfSize.y,
+				(_float)i - vHalfSize.z );
 			pVertices[iIndex].vNormal = _float3(0.f, 0.f, 0.f);
 			pVertices[iIndex].vTexcoord = _float2(j / (m_iNumVerticesX - 1.f), i / (m_iNumVerticesZ - 1.f));
 		}

@@ -89,14 +89,10 @@ void CChunk_Block::Update(_float fTimeDelta)
 {
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
-
 }
 
 void CChunk_Block::Late_Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Down(DIK_F6)) {
-		m_bRender = !m_bRender;
-	}
 	if (m_bRender) {
 		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
 	}

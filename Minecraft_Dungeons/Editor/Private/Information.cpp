@@ -105,7 +105,7 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 	_int DirectionX[6] = { 1,-1,0,0,0,0 };
 	_int DirectionY[6] = { 0,0,1,-1,0,0 };
 	_int DirectionZ[6] = { 0,0,0,0,1,-1 };
-
+	_float3 vHalfSize = { (_float)(in.Size[0] >> 1),(_float)(in.Size[1] >> 1),(_float)(in.Size[2] >> 1) };
 	// BlockID
 	// BlockPos
 	{
@@ -119,9 +119,9 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 						continue;
 					}
 					vBlockContainer[iIndex].BlockID = in.ubyteBlocks[iIndex];
-					vBlockContainer[iIndex].BlockPos[0] = (_float)iIndexX;
-					vBlockContainer[iIndex].BlockPos[1] = (_float)iIndexY + in.Y;
-					vBlockContainer[iIndex].BlockPos[2] = (_float)iIndexZ;
+					vBlockContainer[iIndex].BlockPos[0] = (_float)iIndexX - vHalfSize.x;
+					vBlockContainer[iIndex].BlockPos[1] = (_float)iIndexY - vHalfSize.y + in.Y;
+					vBlockContainer[iIndex].BlockPos[2] = (_float)iIndexZ - vHalfSize.z;
 				}
 			}
 		}

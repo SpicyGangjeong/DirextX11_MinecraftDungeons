@@ -83,14 +83,17 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, byteValues.data(), iSize, &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	_point ptPos = {};
-	if (!ReadFile(hFile, &ptPos.x, sizeof(LONG), &dwByte, nullptr)) {
+	_float3 vPos = {};
+	if (!ReadFile(hFile, &vPos.x, sizeof(_float), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	if (!ReadFile(hFile, &ptPos.y, sizeof(LONG), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &vPos.y, sizeof(_float), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { byteValues, ptPos };
+	if (!ReadFile(hFile, &vPos.z, sizeof(_float), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { byteValues, vPos };
 	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
 		&m_pVIBufferCom, &Desc))) {
 		return E_FAIL;

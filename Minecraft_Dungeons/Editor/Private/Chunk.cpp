@@ -23,6 +23,15 @@ void CChunk::Priority_Update(_float fTimeDelta)
 
 void CChunk::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Down(DIK_F6)) {
+		m_pBlocks->Toggle_Visible();
+	}
+	if (m_pGameInstance->Key_Down(DIK_F7)) {
+		m_pTerrain_Height->Toggle_Visible();
+	}
+	if (m_pGameInstance->Key_Down(DIK_F8)) {
+		m_pTerrain_Walkable->Toggle_Visible();
+	}
 	__super::Update(fTimeDelta);
 }
 
@@ -208,6 +217,7 @@ void CChunk::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pChunkBoundary);
 	SAFE_RELEASE(m_pBlocks);
 	SAFE_RELEASE(m_pTerrain_Walkable);
 	SAFE_RELEASE(m_pTerrain_Height);
@@ -231,7 +241,7 @@ void CChunk::Describe_Entity()
 	GUI::SameLine(); if (GUI::ArrowButton("LookDown", ImGuiDir::ImGuiDir_Down)) {
 		Rotate(XMConvertToRadians(270));
 	}
-	if (GUI::DragFloat3("Position", newPos, 1.f, -200.f, 200.f)) {
+	if (GUI::DragFloat3("Position", newPos, 1.f, -400.f, 400.f)) {
 		vPos.x = newPos[0];
 		vPos.y = newPos[1];
 		vPos.z = newPos[2];

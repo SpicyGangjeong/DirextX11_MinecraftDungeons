@@ -30,11 +30,11 @@ private:
 	class CChunk* m_pSelectedChunk = { nullptr };
 	class CMarker* m_pTemplateMarker = { nullptr };
 	class CMarker* m_pSelectedMarker = { nullptr };
+	vector<_string> m_strTemplateChunks = {};
+	_string m_strSelectedChunk = "";
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	vector<_string> m_strTemplateChunks = {};
-	_string m_strSelectedChunk = "";
 	const _char* m_szLevelName = "spidercave.json";
 	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
 

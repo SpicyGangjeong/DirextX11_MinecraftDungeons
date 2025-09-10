@@ -208,7 +208,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
 					(*iter).second.ubyteWalkableplane,
 					//(*iter).second.ubyteHeightplane,
-					{(*iter).second.Size[0], (*iter).second.Size[2]}
+					{(_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2]}
 				};
 
 				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
@@ -238,7 +238,7 @@ void CLevel_LevelViewer::Ready_Maps()
 				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
 					//(*iter).second.ubyteWalkableplane,
 					(*iter).second.ubyteHeightplane,
-					{(*iter).second.Size[0], (*iter).second.Size[2]}
+					{(_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2]}
 				};
 
 				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,

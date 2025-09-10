@@ -31,12 +31,14 @@ public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Picking(_float3& vOut);
+	void Toggle_Visible() { m_bRender = !m_bRender; }
 	void Set_ParentTransform(class CTransform* pTransform);
 
 	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
 private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
+	_bool	m_bRender = { true };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
