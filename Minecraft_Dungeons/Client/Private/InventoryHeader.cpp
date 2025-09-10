@@ -63,16 +63,16 @@ HRESULT			CInventoryHeader::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -93,7 +93,7 @@ HRESULT			CInventoryHeader::Ready_Components(void* pArg)
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		static_cast<CPannel*>(m_pOwner)->Add_UIPos(fMove.x, fMove.y);
 		};
-	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
+	if (FAILED(Add_Component<CUIButton>(g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
 

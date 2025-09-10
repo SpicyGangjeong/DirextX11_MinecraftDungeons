@@ -1,0 +1,43 @@
+#pragma once
+
+#include "Client_Define.h"
+#include "ContainerObject.h"
+
+NS_BEGIN(Engine)
+NS_END
+
+NS_BEGIN(Client)
+
+class CHostile abstract : public CContainerObject
+{
+protected:
+	CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CHostile(const CHostile& rhs);
+	virtual ~CHostile() = default;
+
+public:
+	virtual void Priority_Update(_float fTimeDelta) override;
+	virtual void Update(_float fTimeDelta) override;
+	virtual void Late_Update(_float fTimeDelta) override;
+	virtual HRESULT Render() override;
+	virtual void Set_Target(CGameObject* pTarget);
+
+protected:
+	_int									m_MaxHp = 10000;
+	_int									m_iHp	= 8000;
+	size_t									m_iStateMask = {  };
+	CGameObject*							m_pTarget = {};
+	_float									m_fTargetDistance = { 100.f };
+
+protected:
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+	_vector			Get_TargetDistance();
+
+public:
+	virtual void Free() override;
+
+	void Describe_Entity() override;
+};
+
+NS_END

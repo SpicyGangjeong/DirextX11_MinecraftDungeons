@@ -20,7 +20,7 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.eWindowMode = WINMODE::WIN;
 	EngineDesc.iWinSizeX = g_iWinSizeX;
 	EngineDesc.iWinSizeY = g_iWinSizeY;
-	EngineDesc.iStaticLevel = ENUM_CLASS(LEVEL::STATIC);
+	EngineDesc.iStaticLevel = g_iStaticLevel;
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 
@@ -87,10 +87,6 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 
 HRESULT CMainApp::Ready_Prototypes()
 {
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.png"), TEXT("loader"), 59))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/MyHeight.bmp"))))) {
 		return E_FAIL;
 	}

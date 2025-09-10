@@ -15,17 +15,24 @@ void CSkill_Distortion::Update(_float fTimeDelta)
     Reduce_CoolTime(fTimeDelta);
 }
 
+HRESULT CSkill_Distortion::UseSkill()
+{
+    if (m_fRemainingCoolTime == 0) {
+        m_fRemainingCoolTime = m_fInitialCoolTime;
+        return S_OK;
+    }
+    return E_FAIL;
+}
 HRESULT CSkill_Distortion::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg))) {
         return E_FAIL;
     }
 
-    m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET 
-        | SKILLKIND_MULTI_TARGET | SKILLKIND_RANGE;
+    m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 8 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 6.f };
-    m_fInitialCoolTime = { 6.f };
+    m_fRemainingCoolTime = { 10.f };
+    m_fInitialCoolTime = { 10.f };
 
     return S_OK;
 }

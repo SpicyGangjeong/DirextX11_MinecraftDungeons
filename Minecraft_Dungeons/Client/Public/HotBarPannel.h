@@ -36,7 +36,7 @@ private:
 	pair<_float2, _float2> m_PairSkillPannels_fPos = {};
 	pair<_float2, _float2> m_PairSkillPannels_fScale = {};
 
-	_int m_iCurrentStance = { -1 };
+	STANCE m_eCurrentStance = { };
 private:
 	virtual HRESULT			Bind_ShaderResources() override;
 	virtual HRESULT			Ready_Components(void* pArg) override;

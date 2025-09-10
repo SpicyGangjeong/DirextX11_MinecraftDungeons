@@ -56,12 +56,13 @@ HRESULT CChunk::Render()
 
 void CChunk::Move(_fvector fvMovement)
 {
-	m_pTransformCom->Move(fvMovement);
-	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
-	m_pTerrain_Walkable->Get_Component<CTransform>()->Move(fvMovement);
-	m_pTerrain_Height->Get_Component<CTransform>()->Move(fvMovement);
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(m_pTransformCom->Get_State(STATE::POSITION) + fvMovement, 1.f));
+
+	m_pBlocks->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pBlocks->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	m_pTerrain_Walkable->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pTerrain_Walkable->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	m_pTerrain_Height->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pTerrain_Height->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
 	for (auto& pMarker : m_pMarkers) {
-		pMarker->Get_Component<CTransform>()->Move(fvMovement);
+		pMarker->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(pMarker->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
 	}
 }
 
@@ -129,7 +130,7 @@ HRESULT CChunk::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &TempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_pTransformCom->Set_WorldMatrix(&TempWorldMatrix);
+	m_pTransformCom->Set_WorldMatrix(TempWorldMatrix);
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -174,7 +175,7 @@ HRESULT CChunk::Initialize(void* pArg)
 	SAFE_ADDREF(m_pTerrain_Height);
 	_vector fvMovement = XMLoadFloat4(&pDesc->vPosition);
 
-	m_pTransformCom->Move(fvMovement);
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(m_pTransformCom->Get_State(STATE::POSITION) + fvMovement, 1.f));
 	m_pTransformCom->Set_Scale(pDesc->vScale);
 	m_iWidthX = (_uint)pDesc->vScale.x;
 	m_iWidthY = (_uint)pDesc->vScale.y;
@@ -182,10 +183,12 @@ HRESULT CChunk::Initialize(void* pArg)
 
 	fvMovement = XMVectorSubtract(fvMovement, XMVectorSet(pDesc->vScale.x * 0.5f, pDesc->vScale.y * 0.5f, pDesc->vScale.z * 0.5f, 0.f));
 
-	m_pBlocks->Get_Component<CTransform>()->Move(fvMovement);
-	m_pTerrain_Walkable->Get_Component<CTransform>()->Move(fvMovement);
-	m_pTerrain_Height->Get_Component<CTransform>()->Move(fvMovement);
-
+	m_pBlocks->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pBlocks->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	m_pTerrain_Walkable->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pTerrain_Walkable->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	m_pTerrain_Height->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(m_pTerrain_Height->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	for (auto& pMarker : m_pMarkers) {
+		pMarker->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSetW(pMarker->Get_Component<CTransform>()->Get_State(STATE::POSITION) + fvMovement, 1.f));
+	}
 
 	return S_OK;
 }
@@ -195,11 +198,11 @@ HRESULT CChunk::Ready_Components(void* pArg)
 	__super::Ready_Components(pArg);
 
 
-	if (FAILED(Add_Component<CVIBuffer_Cube>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;

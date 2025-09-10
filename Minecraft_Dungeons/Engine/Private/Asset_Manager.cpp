@@ -225,6 +225,9 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
     if (!ReadFile(hFile, &pDesc->PreTransformMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
         return E_FAIL;
     }
+    if (!ReadFile(hFile, &pDesc->iRootBoneIndex, sizeof(_uint), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
     for (_uint i = 0; i < iNumBone; ++i) {
         CBone* pBone = CBone::Create(hFile, dwByte);
         if (dwByte == 0 || pBone == nullptr) {

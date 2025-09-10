@@ -21,7 +21,20 @@ typedef struct tagModelDesc {
 	vector<class CAnimation*>* pAnimations = { nullptr };
 	MODEL eType = {};
 	_float4x4 PreTransformMatrix = {};
+	_uint iRootBoneIndex = {};
 }MODEL_DESC;
+
+typedef struct tagLightDesc
+{
+	LIGHT			eType;
+	XMFLOAT4		vDiffuse;
+	XMFLOAT4		vAmbient;
+	XMFLOAT4		vSpecular;
+
+	XMFLOAT4		vDirection;
+	XMFLOAT4		vPosition;
+	float			fRange;
+}LIGHT_DESC;
 
 
 typedef struct tagVertexPositionTexcoord {
@@ -119,6 +132,20 @@ struct INSTANCEBLOCK
 	};
 };
 
+
+typedef struct tagBlockInfo {
+	float				BlockPos[3];
+	unsigned char		BlockID;
+	unsigned char		BlockRenderSpace;
+	unsigned char		BlockMasks[3];
+	// CUBE_RIGHT			0
+	// CUBE_LEFT			1
+	// CUBE_TOP				2
+	// CUBE_BOTTOM			3
+	// CUBE_FRONT			4
+	// CUBE_BACK			5
+}BLOCKINFO;
+
 typedef struct tagKeyFrame
 {
 	XMFLOAT3		vScale;
@@ -129,4 +156,8 @@ typedef struct tagKeyFrame
 }KEYFRAME;
 
 
+struct LERPDESC {
+	_int iSlot;
+	tagKeyFrame tagKeyFrame;
+};
 NS_END

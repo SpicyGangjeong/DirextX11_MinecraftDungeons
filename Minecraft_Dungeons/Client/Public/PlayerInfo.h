@@ -14,7 +14,6 @@ private:
 
 public:
 	enum class STAT { POWER, AGILITY, INTELLIGENT, MAXHP, HP, ARMOR, SPEED, RAGE, END };
-	enum class STANCE { STEVE, RAGE, END};
 	enum class CAMERAPOS { TOP, LSHOULDER, RSHOULDER, END};
 	enum class SKILLSLOT { STEVE0, STEVE1, STEVE2, REAPER0, REAPER1, REAPER2, REAPER3, REAPER4, REAPER5, REAPER6, REAPER7, END };
 
@@ -28,10 +27,10 @@ public:
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Level();
 	void Change_Stance();
-	_int Get_Stance() { return ENUM_CLASS(m_eStance); }
+	const STANCE* Get_PlayerStancePtr() { return &m_eStance; }
 	pair<_float, _int> Get_RageInfo();
 	void Add_Rage(_float fAmount);
-
+	HRESULT UseSkill(_char cKey);
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
@@ -44,7 +43,7 @@ private:
 
 	class CSkillIndicator* m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
 	class CSkill* m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
-	class CSkill* m_pSkills[32] = { nullptr };
+	class CSkill* m_pSkills[SKILL_SIZE] = { nullptr };
 	vector<class CItem*> m_InventoryItems = {};
 
 private:

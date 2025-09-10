@@ -13,21 +13,20 @@ public:
 	_matrix Get_CombinedTransformationMatrix() const {
 		return XMLoadFloat4x4(&m_CombinedTransformationMatrix);
 	}
-	void Get_KeyFrame(KEYFRAME& kf, _bool bIsCurrentFrame);	// 현재 본의 로컬매트릭스를 캡쳐해서 키프레임으로 성분 분해하여 올려보낸다.
+	_float4x4* Get_CombinedTransformationMatrixPtr() {
+		return &m_CombinedTransformationMatrix;
+	}
+	void Set_CombinedTransformationMatrixPtr(_matrix& newMatrix) {
+		return XMStoreFloat4x4(&m_CombinedTransformationMatrix, newMatrix);
+	}
 	_bool Compare_Name(const _char* pBoneName) const {
 		return !strcmp(pBoneName, m_szName);
 	}
+	void Get_KeyFrame(KEYFRAME& kf, _bool bIsCurrentFrame);	// 현재 본의 로컬매트릭스를 캡쳐해서 키프레임으로 성분 분해하여 올려보낸다.
 	const _char* Get_Name() const { return m_szName; }
+	_float3 Get_LocalPosition();
 	void Update_CombinedTransformationMatrix(const vector<CBone*>& Bones, _fmatrix PreTransformMatrix);
 	void Set_TransformationMatrix(_fmatrix TransformationMatrix); // 애니메이션에서 현재 로컬 매트릭스를 변경할 때 사용된다
-
-#ifdef ASSIMP_IMPORT
-public:
-	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
-	static CBone* Create(const aiNode* pAINode, _int iParentIndex);
-private:
-	HRESULT Initialize(const aiNode* pAINode, _int iParentIndex);
-#endif // ASSIMP_IMPORT
 
 private:
 	_char m_szName[MAX_PATH] = {};						// 본의 이름
@@ -43,6 +42,15 @@ public:
 	static CBone* Create(HANDLE hFile, DWORD& dwByte);
 	CBone* Clone();
 	virtual void Free() override;
+
+#ifdef ASSIMP_IMPORT
+public:
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	static CBone* Create(const aiNode* pAINode, _int iParentIndex);
+private:
+	HRESULT Initialize(const aiNode* pAINode, _int iParentIndex);
+#endif // ASSIMP_IMPORT
+
 };
 
 NS_END

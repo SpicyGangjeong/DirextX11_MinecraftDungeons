@@ -51,12 +51,6 @@ void CTransform::Mult_Scale(_float3& vScale)
 	Set_State(STATE::LOOK, vLook * vScale.z);
 }
 
-void CTransform::Move(_fvector fvMovement)
-{
-	Set_State(STATE::POSITION, XMVectorSetW((Get_State(STATE::POSITION) + fvMovement), 1.f));
-}
-
-
 HRESULT CTransform::Initialize_Prototype()
 {
 
@@ -79,52 +73,64 @@ HRESULT CTransform::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CTransform::Go_Straight(_float fTimeDelta)
+_vector CTransform::Go_Straight(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vLook = Get_State(STATE::LOOK);
-	vPos += XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Backward(_float fTimeDelta)
+_vector CTransform::Go_Backward(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vLook = Get_State(STATE::LOOK);
-	vPos -= XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vLook) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
-void CTransform::Go_Left(_float fTimeDelta)
+_vector CTransform::Go_Left(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vRight = Get_State(STATE::RIGHT);
-	vPos -= XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
-void CTransform::Go_Right(_float fTimeDelta)
+_vector CTransform::Go_Right(_float fTimeDelta)
 {
 	_vector		vPos = Get_State(STATE::POSITION);
 	_vector		vRight = Get_State(STATE::RIGHT);
-	vPos += XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vMomentum = XMVector3Normalize(vRight) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Up(_float fTimeDelta)
+_vector CTransform::Go_Up(_float fTimeDelta)
 {
-	_vector vPos = Get_State(STATE::POSITION);
-	_vector vUp = Get_State(STATE::UP);
-	vPos += XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vPos = Get_State(STATE::POSITION);
+	_vector		vUp = Get_State(STATE::UP);
+	_vector		vMomentum = XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	vPos += vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return +vMomentum;
 }
 
-void CTransform::Go_Down(_float fTimeDelta)
+_vector CTransform::Go_Down(_float fTimeDelta)
 {
-	_vector vPos = Get_State(STATE::POSITION);
-	_vector vUp = Get_State(STATE::UP);
-	vPos -= XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	_vector		vPos = Get_State(STATE::POSITION);
+	_vector		vUp = Get_State(STATE::UP);
+	_vector		vMomentum = XMVector3Normalize(vUp) * m_fSpeedPerSec * fTimeDelta;
+	vPos -= vMomentum;
 	Set_State(STATE::POSITION, vPos);
+	return -vMomentum;
 }
 
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)
@@ -190,7 +196,7 @@ void CTransform::LookAt(_fvector vAt)
 	_vector vUp = XMVector3Cross(vLook, vRight);
 
 	Set_State(STATE::RIGHT, XMVector3Normalize(vRight) * vScale.x);
-	Set_State(STATE::UP, XMVector3Normalize(vUp) * vScale.y);
+	Set_State(STATE::UP,	XMVector3Normalize(vUp) * vScale.y);
 	Set_State(STATE::LOOK, XMVector3Normalize(vLook) * vScale.z);
 }
 
@@ -229,36 +235,11 @@ void CTransform::Free()
 void CTransform::Describe_Entity()
 {
 	if (GUI::TreeNode("Transform")) {
-		GUI::SeparatorText("Component's Members");
-		GUI::SeparatorText("Transform's Members");
-		_float tempArr[3] = { m_WorldMatrix._41, m_WorldMatrix._42, m_WorldMatrix._43 };
-		_vector tempVec = {};
-		_float3 tempFloat3 = {};
+		GUI::DragFloat4("Right", (_float*)(&m_WorldMatrix._11), 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
+		GUI::DragFloat4("Up", (_float*)(&m_WorldMatrix._21), 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
+		GUI::DragFloat4("Look", (_float*)(&m_WorldMatrix._31), 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
+		GUI::DragFloat4("Pos", (_float*)(&m_WorldMatrix._41), 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
 
-		GUI::PushID(0); // position
-		GUI::InputFloat3("Position01", tempArr);
-		GUI::DragFloat3("Position02", tempArr, 0.25f, -10.f, 40.f);
-		GUI::PopID();
-		tempVec = XMLoadFloat3(reinterpret_cast<_float3*>(tempArr));
-		Set_State(STATE::POSITION, tempVec);
-		tempFloat3 = Get_Scale();
-		memcpy(&tempArr, &tempFloat3, sizeof(_float3)); // scale
-		GUI::InputFloat3("Scale", tempArr); 
-		tempFloat3 = *(reinterpret_cast<_float3*>(tempArr));
-		Set_Scale(tempFloat3);
-
-		tempVec = Get_State(STATE::RIGHT);// right
-		memcpy(&tempArr, &tempVec, sizeof(_float3)); 
-		GUI::InputFloat3("Right", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
-		tempVec = Get_State(STATE::UP); // up
-		memcpy(&tempArr, &tempVec, sizeof(_float3));
-		GUI::InputFloat3("Up", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
-		tempVec = Get_State(STATE::LOOK);// look
-		memcpy(&tempArr, &tempVec, sizeof(_float3)); 
-		GUI::InputFloat3("Look", tempArr, "%.3f", ImGuiInputTextFlags_ReadOnly);
-
-		GUI::InputFloat("SpeedPerSec", &m_fSpeedPerSec);
-		GUI::InputFloat("RotationPerSec", &m_fRotationPerSec);
 		GUI::TreePop();
 		GUI::Spacing();
 	}

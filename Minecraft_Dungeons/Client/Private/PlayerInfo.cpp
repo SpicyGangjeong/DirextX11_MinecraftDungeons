@@ -1,12 +1,20 @@
 ﻿#include "pch.h"
 #include "PlayerInfo.h"
 #include "SkillIndicator.h"
-#include "Skill_SetBlock.h"
+#include "Skill_ShadowDot.h"
 #include "Skill_Distortion.h"
+#include "Skill_ShadowTrap.h"
+#include "Skill_GlowingBrand.h"
+#include "Skill_RageSpear.h"
+#include "Skill_SilentSmasher.h"
+#include "Skill_DanceofFury.h"
+#include "Skill_Nightmare.h"
+#include "Skill_SetBlock.h"
+#include "Skill_Potion.h"
+#include "Skill_TNT.h"
 #include "Item.h"
 
 #include "InventorySlot.h"
-
 CPlayerInfo::CPlayerInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
     m_pContext(pContext)
@@ -102,9 +110,9 @@ void CPlayerInfo::Change_Stance()
 {
     switch (m_eStance) {
     case STANCE::STEVE:
-        m_eStance = STANCE::RAGE;
+        m_eStance = STANCE::REAPER;
     break;
-    case STANCE::RAGE:
+    case STANCE::REAPER:
         m_eStance = STANCE::STEVE;
     break;
     }
@@ -122,6 +130,46 @@ void CPlayerInfo::Add_Rage(_float fAmount)
     Clipping_Rage();
 }
 
+HRESULT CPlayerInfo::UseSkill(_char cKey)
+{
+    _uint iSkillIndex = (m_eStance == STANCE::REAPER) ? ENUM_CLASS(SKILLSLOT::REAPER0) : 0;
+    switch (cKey)
+    {
+    case 'Q':
+        iSkillIndex += 0;
+        break;      
+    case 'E':       
+        iSkillIndex += 1;
+        break;      
+    case 'R':       
+        iSkillIndex += 2;
+        break;      
+    case 'F':       
+        iSkillIndex += 3;
+        break;      
+    case 'Z':       
+        iSkillIndex += 4;
+        break;      
+    case 'X':       
+        iSkillIndex += 5;
+        break;      
+    case 'C':       
+        iSkillIndex += 6;
+        break;      
+    case 'V':       
+        iSkillIndex += 7;
+        break;
+    default:
+        assert(false);
+        return E_FAIL;
+        break;
+    }
+    if (FAILED(m_pEquippedSkills[iSkillIndex]->UseSkill())) {
+        return E_FAIL;
+    }
+    return S_OK;
+}
+
 HRESULT CPlayerInfo::Initialize() {
     m_fStats[ENUM_CLASS(STAT::POWER)] = 10;
     m_fStats[ENUM_CLASS(STAT::AGILITY)] = 10;
@@ -132,18 +180,62 @@ HRESULT CPlayerInfo::Initialize() {
     m_fStats[ENUM_CLASS(STAT::SPEED)] = 10;
     m_fStats[ENUM_CLASS(STAT::RAGE)] = 0;
 
-    m_eStance = STANCE::STEVE;
     m_eCamPos = CAMERAPOS::TOP;
 
     {
-        CSkill_SetBlock::SKILLDESC_SetBlock SkillDesc = {};
-        SkillDesc.iSerialCode = 26;
-        m_pSkills[26] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
+        CSkill_ShadowDot::Skill_ShadowDot_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 4;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_ShadowDot::Create(m_pDevice, m_pContext, &SkillDesc);
     }
     {
-        CSkill_Distortion::SKILLDESC_Distortion SkillDesc = {};
+        CSkill_Distortion::Skill_Distortion_DESC SkillDesc = {};
         SkillDesc.iSerialCode = 8;
-        m_pSkills[8] = CSkill_Distortion::Create(m_pDevice, m_pContext, &SkillDesc);
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_Distortion::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_ShadowTrap::Skill_ShadowTrap_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 12;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_ShadowTrap::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_GlowingBrand::Skill_GlowingBrand_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 13;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_GlowingBrand::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_RageSpear::Skill_RageSpear_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 14;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_RageSpear::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_SilentSmasher::Skill_SilentSmasher_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 15;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_SilentSmasher::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_DanceofFury::Skill_DanceofFury_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 16;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_DanceofFury::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_Nightmare::Skill_NightMare_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 21;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_Nightmare::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_SetBlock::tagSkill_SetBlock_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 26;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_SetBlock::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_TNT::tagSkill_TNT_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 27;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_TNT::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_Potion::tagSkill_Potion_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 28;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_Potion::Create(m_pDevice, m_pContext, &SkillDesc);
     }
     m_InventoryItems.reserve(INVEN_SIZE);
     CItem::ITEMDESC ItemDesc = {};

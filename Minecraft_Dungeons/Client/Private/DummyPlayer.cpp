@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "DummyPlayer.h"
+#include "InfoInstance.h"
 #include "PlayerInfo.h"
 
 
@@ -38,20 +39,6 @@ void CDummyPlayer::Priority_Update(_float fTimeDelta)
 
 void CDummyPlayer::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_H)) {
-		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_Equip(8, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_J)) {
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_B)) {
-		CInfoInstance::GetInstance()->Change_Stance();
-	}
-	if (m_pGameInstance->Key_Up(DIK_N)) {
-		CInfoInstance::GetInstance()->Add_Rage(26.f);
-	}
 }
 
 void CDummyPlayer::Late_Update(_float fTimeDelta)
@@ -96,14 +83,14 @@ HRESULT CDummyPlayer::Ready_Components(void* pArg)
 	}
 
 	///* Com_Model */
-	//if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+	//if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 	//	&m_pModelCom,
 	//	m_pGameInstance->Find_Model_Desc(TEXT("Desc_AssassinArmor"))))) {
 	//	return E_FAIL;
 	//}
 
 	///* Com_Shader */
-	//if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	//if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 	//	&m_pShaderCom,
 	//	m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
 	//	return E_FAIL;

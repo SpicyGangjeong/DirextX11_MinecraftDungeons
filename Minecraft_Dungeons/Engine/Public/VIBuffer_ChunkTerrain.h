@@ -8,7 +8,7 @@ class ENGINE_DLL CVIBuffer_ChunkTerrain final : public CVIBuffer
 {
 public:
 	struct VIBuffer_ChunkTerrain_Desc {
-		vector<_ubyte>& target;
+		vector<_ubyte>& byteValues;
 		_point ptPos;
 	};
 private:

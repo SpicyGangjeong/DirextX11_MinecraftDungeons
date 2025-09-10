@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "DummyObject.h"
 #include "GameInstance.h"
+#include "DummyCube.h"
 
 CDummyObject::CDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
@@ -27,7 +28,10 @@ HRESULT CDummyObject::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-
+	if (FAILED(Ready_Shadow())) {
+		return E_FAIL;
+	}
+	m_PrevAnimMatrix = XMMatrixIdentity();
 	return S_OK;
 }
 
@@ -37,27 +41,18 @@ void CDummyObject::Priority_Update(_float fTimeDelta)
 
 void CDummyObject::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Down(DIK_0)) {
-		m_pModelCom->Change_AnimationIndex(0, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_1)) {
-		m_pModelCom->Change_AnimationIndex(1, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_2)) {
-		m_pModelCom->Change_AnimationIndex(2, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_3)) {
-		m_pModelCom->Change_AnimationIndex(3, true);
-	}
-	else if (m_pGameInstance->Key_Down(DIK_4)) {
-		m_pModelCom->Change_AnimationIndex(4, true);
+	if (m_pGameInstance->Key_Up(DIK_HOME)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(0.f, 0.f, 0.f, 1.f));
+		m_PrevAnimMatrix = XMMatrixIdentity();
 	}
 	m_pModelCom->Play_Animation(fTimeDelta);
+
+	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
 {
-
+	Describe_Entity();
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
 }
 
@@ -128,6 +123,16 @@ HRESULT CDummyObject::Bind_ShaderResources()
 	return S_OK;
 }
 
+HRESULT CDummyObject::Ready_Shadow()
+{
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), LAYER_BACKGROUND, nullptr, this, reinterpret_cast<CGameObject**>(&m_pShadowPos)))) {
+		return E_FAIL;
+	}
+	_float3 temp = { 0.5f, 0.5f, 0.5f };
+	m_pShadowPos->Get_Component<CTransform>()->Set_Scale(temp);
+	return S_OK;
+}
+
 CDummyObject* CDummyObject::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CDummyObject* pInstance = new CDummyObject(pDevice, pContext);
@@ -164,4 +169,7 @@ void CDummyObject::Free()
 
 void CDummyObject::Describe_Entity()
 {
+	m_pModelCom->Describe_Entity();
 }
+
+

@@ -59,7 +59,7 @@ HRESULT CLevel_MapViewer::Ready_Lights()
 
 HRESULT CLevel_MapViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTerrain)))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTerrain)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -77,7 +77,7 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, strLayerTag, &CameraDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 

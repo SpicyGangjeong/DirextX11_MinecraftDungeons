@@ -67,7 +67,7 @@ HRESULT CLevel_Loading::Ready_Layer_BackGround(const _wstring& strLayerTag)
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), strLayerTag, &UIDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingCanvas>(g_iStaticLevel, ENUM_CLASS(LEVEL::LOADING), strLayerTag, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;
