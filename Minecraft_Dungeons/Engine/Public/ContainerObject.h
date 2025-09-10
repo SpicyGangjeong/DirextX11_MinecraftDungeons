@@ -15,30 +15,25 @@ public:
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
 
-protected:
-	unordered_map<size_t, class CPartObject*>			m_PartObjects;
-
-protected:
-	virtual HRESULT Initialize_Prototype();
-	virtual HRESULT Initialize(void* pArg);
-
 	template<typename T>
-	T* Find_PartObject(){
-		size_t ihash = typeid(T).hash_code();
-		auto iter = m_PartObjects.find(ihash);
+	T* Find_PartObject(const _string& strPartKey) {
+		unordered_map<const _string, class CPartObject*>::iterator iter = m_PartObjects.find(strPartKey);
 
-		if (iter != m_PartObjects.end()) {
+		if (iter != m_PartObjects.end() && typeid(*(*iter).second) == typeid(T)) 
+		{
 			return dynamic_cast<T*>((*iter).second);
 		}
 		return nullptr;
 	}
 
+protected:
+	unordered_map<_string, class CPartObject*>			m_PartObjects;
+	
+protected:
 	template<typename T>
-	HRESULT Add_PartObject(_uint iPrototypeLevelIndex, T** ppOut, void* pArg = nullptr, _bool bNoSearch = false) {
-		if (!bNoSearch) {
-			if (nullptr != Find_PartObject<T>()) {
-				return E_FAIL;
-			}
+	HRESULT Add_PartObject(const _string& strPartKey, _uint iPrototypeLevelIndex, T** ppOut, void* pArg = nullptr) {
+		if (nullptr != Find_PartObject<T>(strPartKey)) {
+			return E_FAIL;
 		}
 
 		T* pPartObject = m_pGameInstance->Clone_Prototype<T>(iPrototypeLevelIndex, pArg, this);
@@ -47,13 +42,16 @@ protected:
 			return E_FAIL;
 		}
 
-		m_PartObjects.emplace(typeid(T).hash_code(), pPartObject);
+		m_PartObjects.emplace(strPartKey, pPartObject);
 
 		*ppOut = pPartObject;
 		SAFE_ADDREF(pPartObject);
 
 		return S_OK;
 	}
+
+	virtual HRESULT Initialize_Prototype();
+	virtual HRESULT Initialize(void* pArg);
 
 public:
 	virtual void Free() override;

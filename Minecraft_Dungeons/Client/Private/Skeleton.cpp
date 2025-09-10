@@ -1,0 +1,211 @@
+#include "pch.h"
+#include "Skeleton.h"
+#include "State_Skeleton.h"
+#include "Body_Skeleton.h"
+#include "State_Skeleton_Shot.h"
+#include "State_Skeleton_Hurt.h"
+#include "State_Skeleton_Idle.h"
+#include "State_Skeleton_Novelety.h"
+#include "State_Skeleton_Stun.h"
+#include "State_Skeleton_Walk.h"
+#include "Weapon_Bow.h"
+#include "FSM.h"
+
+CSkeleton::CSkeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	:CHostile(pDevice, pContext)
+{
+}
+
+CSkeleton::CSkeleton(const CSkeleton& rhs)
+	:CHostile(rhs)
+{
+}
+
+void CSkeleton::Priority_Update(_float fTimeDelta)
+{
+	__super::Priority_Update(fTimeDelta);
+}
+
+void CSkeleton::Update(_float fTimeDelta)
+{
+	__super::Update(fTimeDelta);
+}
+
+void CSkeleton::Late_Update(_float fTimeDelta)
+{
+	__super::Late_Update(fTimeDelta);
+}
+
+HRESULT CSkeleton::Bind_ShaderResources()
+{
+	return S_OK;
+}
+
+HRESULT CSkeleton::Initialize_Prototype()
+{
+	return S_OK;
+}
+
+HRESULT CSkeleton::Initialize(void* pArg)
+{
+	CTransform::TRANSFORM_DESC Desc{};
+	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+	Desc.fSpeedPerSec = 10.f;
+
+	m_iStateMask = CState_Skeleton::Skeleton_STATE::SHOT;
+
+	if (FAILED(__super::Initialize(&Desc))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(10.f, 0.f, 10.f, 1.f));
+
+	return S_OK;
+}
+
+HRESULT CSkeleton::Render()
+{
+	return S_OK;
+}
+
+HRESULT CSkeleton::Ready_PartObjects()
+{
+	{
+		CBody_Skeleton::Body_Skeleton_DESC Desc{};
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
+		/* Part_Body */
+		if (FAILED(Add_PartObject<CBody_Skeleton>("Body_Skeleton", g_iStaticLevel, &m_pBodyPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	/* Finite_State_Machine */
+	{
+		CFSM::FSM_DESC fsm_Desc = {};
+		fsm_Desc.pParentTransform = m_pTransformCom;
+		fsm_Desc.pStates = &m_pStates;
+		fsm_Desc.stateMask = &m_iStateMask;
+		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+			return E_FAIL;
+		}
+	}
+
+	if (FAILED(Ready_SubParts())) {
+		return E_FAIL;
+	}
+
+	/* STates */
+	{
+		Ready_States();
+		m_pFSMPart->ChangeState(m_iStateMask);
+	}
+	return S_OK;
+}
+
+HRESULT CSkeleton::Ready_SubParts()
+{
+	{
+		CWeapon_Bow::Weapon_Bow_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_L_Weapon");
+
+		if (FAILED(Add_PartObject<CWeapon_Bow>("Weapon_Bow", g_iStaticLevel, &m_pWeaponBowPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	return S_OK;
+}
+
+void CSkeleton::Ready_States()
+{
+	{
+		CState_Skeleton_Shot::State_Skeleton_Shot_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
+		m_pStates.emplace(CState_Skeleton_Shot::Skeleton_STATE::SHOT, (CState*)CState_Skeleton_Shot::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Skeleton_Hurt::State_Skeleton_Hurt_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		m_pStates.emplace(CState_Skeleton_Hurt::Skeleton_STATE::HURT, (CState*)CState_Skeleton_Hurt::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Skeleton_Idle::State_Skeleton_Idle_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		m_pStates.emplace(CState_Skeleton_Idle::Skeleton_STATE::IDLE, (CState*)CState_Skeleton_Idle::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Skeleton_Novelety::State_Skeleton_Novelety_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		m_pStates.emplace(CState_Skeleton_Novelety::Skeleton_STATE::NOVELTY, (CState*)CState_Skeleton_Novelety::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Skeleton_Stun::State_Skeleton_Stun_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		m_pStates.emplace(CState_Skeleton_Stun::Skeleton_STATE::STUN, (CState*)CState_Skeleton_Stun::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Skeleton_Walk::State_Skeleton_Walk_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		m_pStates.emplace(CState_Skeleton_Walk::Skeleton_STATE::WALK, (CState*)CState_Skeleton_Walk::Create(m_pDevice, m_pContext, &Desc));
+	}
+}
+
+CSkeleton* CSkeleton::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CSkeleton* pInstance = new CSkeleton(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CSkeleton");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+CGameObject* CSkeleton::Clone(void* pArg, CGameObject* pOwner)
+{
+	CSkeleton* pInstance = new CSkeleton(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CSkeleton");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+void CSkeleton::Free()
+{
+	__super::Free();
+
+	SAFE_RELEASE(m_pFSMPart);
+	SAFE_RELEASE(m_pBodyPart);
+}
+
+void CSkeleton::Describe_Entity()
+{
+}

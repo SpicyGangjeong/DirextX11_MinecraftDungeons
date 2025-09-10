@@ -37,6 +37,11 @@ void CBone::Set_TransformationMatrix(_fmatrix TransformationMatrix)
 {
 	XMStoreFloat4x4(&m_TransformationMatrix, TransformationMatrix);
 }
+_float3 CBone::Get_LocalPosition()
+{
+	_float3 vPos = { m_TransformationMatrix.m[3][0], m_TransformationMatrix.m[3][1], m_TransformationMatrix.m[3][2] };
+	return vPos;
+}
 HRESULT CBone::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
 	string strName = m_szName;

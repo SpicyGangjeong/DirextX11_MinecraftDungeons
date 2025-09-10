@@ -12,6 +12,7 @@
 #include "Key_Manager.h"
 #include "Mouse_Manager.h"
 #include "PipeLine.h"
+#include "Light_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -69,6 +70,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pPipeLine) {
 		return E_FAIL;
 	}
+	m_pLight_Manager = CLight_Manager::Create();
+	if (nullptr == m_pLight_Manager) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -117,9 +122,14 @@ _float CGameInstance::Random_Normal()
 	return static_cast<_float>(rand()) / RAND_MAX;
 }
 
-_float CGameInstance::Random(_float fMin, _float fMax)
+_float CGameInstance::Random_Float(_float fMin, _float fMax)
 {
 	return fMin + Random_Normal() * (fMax - fMin);
+}
+
+_int CGameInstance::Random_Int(_int iMin, _int iMax)
+{
+	return iMin + (_int)(Random_Normal() * (iMax - iMin));
 }
 
 void CGameInstance::Render_Begin(const _float4* pClearColor)
@@ -345,7 +355,15 @@ _bool CGameInstance::Mouse_StopMove()
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	return m_pMouse_Manager->Get_MouseMove();
+	_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
+	_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
+
+	GUI::Begin("Mouse_State");
+	GUI::Text("%d %d %d", (_int)vMouseMove.x, (_int)vMouseMove.y, (_int)vMouseMove.z);
+	GUI::Text("%d %d %d", (_int)vKeyMove.x, (_int)vKeyMove.y, (_int)vKeyMove.z);
+	GUI::End();
+	vMouseMove.z = vKeyMove.z;
+	return vMouseMove;
 }
 
 void    CGameInstance::Picking()
@@ -390,10 +408,21 @@ const _float4* CGameInstance::Get_CamPosition()
 	return m_pPipeLine->Get_CamPosition();
 }
 
+const LIGHT_DESC* CGameInstance::Get_LightDesc(_uint iIndex) const
+{
+	return m_pLight_Manager->Get_LightDesc(iIndex);
+}
+
+HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
+{
+	return m_pLight_Manager->Add_Light(LightDesc);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);
 	SAFE_RELEASE(m_pMouse_Manager);

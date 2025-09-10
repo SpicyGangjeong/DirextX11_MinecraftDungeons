@@ -155,7 +155,7 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_pTransformCom->Set_WorldMatrix(&tempWorldMatrix);
+	m_pTransformCom->Set_WorldMatrix(tempWorldMatrix);
 	return S_OK;
 }
 
@@ -167,20 +167,20 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	}
 
 	/* Com_Texture */
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Block"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_VIBuffer_Cube */
-	if (FAILED(Add_Component<CVIBuffer_Cube>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_CUBEMESH)))) {
 		return E_FAIL;

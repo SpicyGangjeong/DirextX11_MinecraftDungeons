@@ -7,8 +7,8 @@ NS_BEGIN(Client)
 class CSkill_SetBlock final : public CSkill
 {
 public:
-	typedef struct tagSkillDesc_SetBlock : public CSkill::SKILLDESC {
-	}SKILLDESC_SetBlock;
+	typedef struct tagSkill_SetBlock_DESC : public CSkill::SKILLDESC {
+	}Skill_SetBlock_DESC;
 protected:
 	CSkill_SetBlock(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CSkill_SetBlock() = default;
@@ -16,6 +16,7 @@ protected:
 
 public:
 	virtual void Update(_float fTimeDelta) override;
+	virtual HRESULT UseSkill()override;
 
 private:
 	virtual HRESULT Initialize(void* pArg) override;

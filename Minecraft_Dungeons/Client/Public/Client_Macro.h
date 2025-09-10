@@ -10,12 +10,12 @@ namespace Client {
 
 
 
-
 #pragma region FX_NAME
 #define FX_ANIMMESH			TEXT("FX_ANIMMESH")
 #define FX_MESH				TEXT("FX_MESH")
 #define FX_POSTEX			TEXT("FX_POSTEX")
 #define FX_NORTEX			TEXT("FX_NORTEX")
+#define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 
 #pragma endregion
 
@@ -31,7 +31,6 @@ namespace Client {
 
 #pragma endregion
 #pragma region MACRO_LAYER
-
 #define LAYER_FLOOR			TEXT("Layer_Floor")
 #define LAYER_WALL			TEXT("Layer_Wall")
 #define LAYER_CUBE			TEXT("Layer_Cube")
@@ -44,6 +43,7 @@ namespace Client {
 #define LAYER_UI			TEXT("Layer_UI")
 #define LAYER_EFFECT		TEXT("Layer_Effect")
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
+#define LAYER_CHUNK			TEXT("Layer_Chunk")
 
 
 #pragma endregion
@@ -55,6 +55,7 @@ namespace Client {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
+#define SKILL_SIZE			32
 
 #pragma endregion
 }

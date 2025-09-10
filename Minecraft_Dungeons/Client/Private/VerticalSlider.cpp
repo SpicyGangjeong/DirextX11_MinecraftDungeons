@@ -67,16 +67,16 @@ HRESULT			CVerticalSlider::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Scroll"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -118,7 +118,7 @@ HRESULT			CVerticalSlider::Organize_UI()
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		UIDesc.iMinPosY = (_int)UIDesc.fY;
 		UIDesc.iMaxPosY = -(_int)UIDesc.fY;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalButton>(ENUM_CLASS(LEVEL::STATIC), 
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CVerticalButton>(g_iStaticLevel, 
 			NEXT_LEVEL, LAYER_UI, &UIDesc, this, 
 			reinterpret_cast<CGameObject**>(&m_pScrollButton)))) 
 		{

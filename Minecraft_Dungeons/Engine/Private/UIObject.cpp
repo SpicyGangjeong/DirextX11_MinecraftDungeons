@@ -73,7 +73,7 @@ void CUIObject::Update_Transform(class CTransform* pTransform)
 	matInheritted = (matScale * matPos) * matInheritted;
 	_float4x4 matResult = {};
 	XMStoreFloat4x4(&matResult, matInheritted);
-	m_pTransformCom->Set_WorldMatrix(&matResult);
+	m_pTransformCom->Set_WorldMatrix(matResult);
 }
 
 void CUIObject::Apply_RenderTexture()

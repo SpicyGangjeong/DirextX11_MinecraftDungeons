@@ -86,14 +86,14 @@ HRESULT CFiona::Ready_Components(void* pArg)
 	}
 
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Fiona"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_ANIMMESH"))))) {
 		return E_FAIL;

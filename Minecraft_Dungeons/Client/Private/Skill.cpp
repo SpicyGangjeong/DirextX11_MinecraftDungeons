@@ -13,10 +13,6 @@ CSkill::CSkill(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 void CSkill::Reduce_CoolTime(_float fTimeDelta)
 {
-	GUI::Text("Remaining CoolTime : %f", m_fRemainingCoolTime);
-	if (m_pGameInstance->Key_Up(DIK_L)) {
-		m_fRemainingCoolTime = m_fInitialCoolTime;
-	}
 	if (m_fRemainingCoolTime > 0) {
 		m_fRemainingCoolTime -= fTimeDelta;
 	}
@@ -106,13 +102,13 @@ HRESULT CSkill::Initialize(void* pArg)
 	if (nullptr == pArg) {
 		return E_FAIL;
 	}
-	m_pTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(ENUM_CLASS(LEVEL::STATIC), m_pGameInstance->Find_Textures(TEXT("Skill")));
+	m_pTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(g_iStaticLevel, m_pGameInstance->Find_Textures(TEXT("Skill")));
 	if (nullptr == m_pTextureCom) {
 		return E_FAIL;
 	}
 	SAFE_ADDREF(m_pTextureCom); // 이거 해제하려면 맨 아래 텍스쳐 두번 해제해야함
 
-	m_pCoverTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(ENUM_CLASS(LEVEL::STATIC), m_pGameInstance->Find_Textures(TEXT("SkillSlot")));
+	m_pCoverTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(g_iStaticLevel, m_pGameInstance->Find_Textures(TEXT("SkillSlot")));
 	if (nullptr == m_pCoverTextureCom) {
 		return E_FAIL;
 	}

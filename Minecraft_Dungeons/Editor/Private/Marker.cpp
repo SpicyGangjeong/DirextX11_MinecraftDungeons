@@ -17,7 +17,7 @@ void CMarker::Priority_Update(_float fTimeDelta)
 
 void CMarker::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta);
+	// m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CMarker::Late_Update(_float fTimeDelta)
@@ -107,14 +107,14 @@ HRESULT CMarker::Ready_Components(void* pArg)
 	}
 
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_VIAPET"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_ANIMMESH)))) {
 		return E_FAIL;
@@ -139,7 +139,7 @@ CMarker* CMarker::CopyTemplateMarker(_float3& vPosition)
 {
 	CMarker* pMarker = { nullptr };
 	m_Desc.vPosition = vPosition;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(ENUM_CLASS(LEVEL::STATIC), CURRENT_LEVEL, LAYER_CUBE, &m_Desc, nullptr, (CGameObject**)&pMarker))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CUBE, &m_Desc, nullptr, (CGameObject**)&pMarker))) {
 		return pMarker;
 	}
 	return pMarker;

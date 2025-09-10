@@ -31,17 +31,8 @@
     <Filter Include="01.Levels\01.Logo">
       <UniqueIdentifier>{90c4bb2d-7b3c-4e77-bbe5-caf3e8916733}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Terrain">
-      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Levels\10.Field">
       <UniqueIdentifier>{78c34696-ad41-413b-8992-365598105613}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\DebugCamera">
-      <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Fiona">
-      <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
     </Filter>
     <Filter Include="01.Levels\03.GamePlay">
       <UniqueIdentifier>{7b693c5f-b870-46b8-ac7d-28e525cc813a}</UniqueIdentifier>
@@ -66,9 +57,6 @@
     </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\01.Logo\01.LogoPannel">
       <UniqueIdentifier>{4f006ecc-0649-4bca-8812-c3d507c159ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\DummyPlayer">
-      <UniqueIdentifier>{3aa09ef0-f0c2-461c-a495-c17d23c614c7}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic">
       <UniqueIdentifier>{d63875f9-7f2c-4936-8f5c-6990bbf653f8}</UniqueIdentifier>
@@ -154,8 +142,230 @@
     <Filter Include="04.Mechanic\Skill\08.Skill_Distortion">
       <UniqueIdentifier>{cdd1cb21-400f-4e4e-9834-8ebb7d87f575}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\DummyCube">
+    <Filter Include="02.GameObjects\Legacy">
+      <UniqueIdentifier>{6d2339c1-36af-4be3-a6a4-480b629556cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Legacy\Terrain">
+      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Legacy\Fiona">
+      <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Legacy\DummyPlayer">
+      <UniqueIdentifier>{3aa09ef0-f0c2-461c-a495-c17d23c614c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Legacy\DummyCube">
       <UniqueIdentifier>{850fe9ab-a005-47da-a617-9e01b567e2df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Legacy\DebugCamera">
+      <UniqueIdentifier>{f9fbb6f5-dec4-44f3-b2cc-e1c6f8467ae1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player">
+      <UniqueIdentifier>{a808ec90-7228-47ac-a3a8-6b568d8a9efe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment">
+      <UniqueIdentifier>{35a9ff29-2eca-4010-a625-e03bc7063f07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Chunk">
+      <UniqueIdentifier>{43e4356d-48a7-4580-b0d3-65ae8910c8ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Block">
+      <UniqueIdentifier>{7508c630-8f18-46be-b8e3-384ee9eba038}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
+      <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State">
+      <UniqueIdentifier>{18efe09b-f42a-4b69-a0db-1e35465d6230}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player">
+      <UniqueIdentifier>{4bc7f0c0-5587-4413-b878-ce5cd1e99d89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\00.IDLE">
+      <UniqueIdentifier>{528f4cbc-24b2-496d-813c-739fc0771ffe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\01.ATTACK">
+      <UniqueIdentifier>{77cb7215-6881-4234-941c-d636f31a4203}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\31.Distortion">
+      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\21.SetBlock">
+      <UniqueIdentifier>{da55f663-662e-40b9-858d-642b519efb8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\02.RUN">
+      <UniqueIdentifier>{8aa1765b-69d5-4eaf-9fcc-cf3744b16a89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\03.Transition">
+      <UniqueIdentifier>{13af44c5-00ed-4bfe-a491-17cad1545679}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Collider_Player">
+      <UniqueIdentifier>{67ca89b3-72f9-47cc-b2d5-87c27f94ca76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Reaper">
+      <UniqueIdentifier>{04ef9fbb-6555-4efe-a19a-1243f9fd45d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Steve">
+      <UniqueIdentifier>{f9a8a1bf-f41c-495c-9880-2ae6b972b104}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\04.ROLL">
+      <UniqueIdentifier>{01fb8e68-71de-4190-a4c5-5ccf7800cb3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\05.HURT">
+      <UniqueIdentifier>{9fb5dcdf-1e29-4c47-8691-96a77704bcf5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\27.Skill_TNT">
+      <UniqueIdentifier>{9e89525a-856a-4214-b1fe-e480608af091}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\28.Skill_Potion">
+      <UniqueIdentifier>{9ace577b-1e41-4350-ab02-4303ed096dab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\04.Skill_ShadowDot">
+      <UniqueIdentifier>{03eda939-a3c6-4cea-b3b6-b48760e2a2b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\13.Skill_GlowingBrand">
+      <UniqueIdentifier>{b198b923-af8e-422d-be39-6d032d0a4022}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\15.Skill_SilentSmasher">
+      <UniqueIdentifier>{3ad726bb-febb-4005-b0d9-069eb7aba526}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\16.Skill_DanceofFury">
+      <UniqueIdentifier>{c47ad01f-be64-473d-bd64-f9ee3b9a28b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\12.Skill_ShadowTrap">
+      <UniqueIdentifier>{3c11aa2a-8dfc-40bb-a2f1-87d828513c9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\14.Skill_RageSpear">
+      <UniqueIdentifier>{99e77670-def4-4bd3-acf3-3bf1d1551d91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\NewFilter1">
+      <UniqueIdentifier>{04651f2b-fbe0-4095-b729-bc647672b9b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
+      <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\32.DanceofFury">
+      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\33.Nightmare">
+      <UniqueIdentifier>{340e5a9f-ce92-4364-a4b9-c8e153f8a586}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\34.RageSpear">
+      <UniqueIdentifier>{093b4f2f-9587-4226-b81b-0e0cadaf9a1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\35.ShadowTrap">
+      <UniqueIdentifier>{5af10782-944e-4ca8-afe1-0d043e0e34b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\36.ShadowDot">
+      <UniqueIdentifier>{43f7f24c-551e-49da-b8be-fc5801613596}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\37.GlowingBrand">
+      <UniqueIdentifier>{ae855fa8-7d6a-46a0-a222-b2570a3685ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\38.SilentSmasher">
+      <UniqueIdentifier>{e79e024c-8f62-489e-a979-5e79798ddeff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityProgressBar">
+      <UniqueIdentifier>{0d171c0c-f978-4515-ac6d-07e59c788369}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC">
+      <UniqueIdentifier>{eed46dea-857c-492e-b10c-d0e5c5fd10ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\CamPosition">
+      <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Weapon_Steve">
+      <UniqueIdentifier>{f3ef1d2e-8328-47e0-b3fe-e2417499b8fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Weapon_Reaper">
+      <UniqueIdentifier>{4f7846ea-1ee6-4fcb-afa9-e204299a915a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC">
+      <UniqueIdentifier>{5c3ea167-63bc-4e49-8275-3c5a720275fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity">
+      <UniqueIdentifier>{e8c73f3d-b133-4b1a-8c1a-afec4e6f9f30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Camera_Player">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile">
+      <UniqueIdentifier>{f81e906b-49b5-4303-948d-b94910a269cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\RedStoneMonstrosity">
+      <UniqueIdentifier>{65f9b4d6-f6af-4d3d-bd11-85370c338230}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity">
+      <UniqueIdentifier>{26202d01-b92b-494c-91b2-7e8c8fcdbd4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally">
+      <UniqueIdentifier>{fb5cbcda-c6e4-4bf3-888f-1820376cfb79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE">
+      <UniqueIdentifier>{41352024-0730-4f7f-9025-d12a95817b94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT">
+      <UniqueIdentifier>{78c5a838-1ce6-432d-8216-8d88e730a379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN">
+      <UniqueIdentifier>{074fcffc-c39a-4c8d-9a7b-9b6824c2d63f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE">
+      <UniqueIdentifier>{a0d273bf-7165-445c-94c4-e2bc03db4725}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE">
+      <UniqueIdentifier>{cb64d9c5-c4fe-4bef-b4f7-5554a263e32d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT">
+      <UniqueIdentifier>{4b1384ab-8672-4469-860e-32ee684061aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN">
+      <UniqueIdentifier>{0a13dee3-878d-46c1-bea9-5f1fe1edb8eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN">
+      <UniqueIdentifier>{20230d02-d63d-45bd-9b96-e5d3b2c5066a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
+      <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton">
+      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton">
+      <UniqueIdentifier>{049a7260-4da2-40bd-93fb-4186d5796b3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton">
+      <UniqueIdentifier>{3ec0b8c5-9fb3-473c-a87e-93117fb2977a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\00.SHOT">
+      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\05.WALK">
+      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\01.HURT">
+      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\02.IDLE">
+      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\03.NOVELTY">
+      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Skeleton\04.STUN">
+      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow">
+      <UniqueIdentifier>{6838a71c-e761-48e3-b07c-251e01767f0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan">
+      <UniqueIdentifier>{016050dc-8bd7-41c4-a058-585bd64312a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Body_Valtan">
+      <UniqueIdentifier>{d68b410c-56fb-4ff3-8ffc-42fc5d3e3910}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
+      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -214,10 +424,10 @@
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
-      <Filter>02.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HotBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
@@ -232,7 +442,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Fiona.h">
-      <Filter>02.GameObjects\Fiona</Filter>
+      <Filter>02.GameObjects\Legacy\Fiona</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_GamePlay.h">
       <Filter>01.Levels\03.GamePlay</Filter>
@@ -256,7 +466,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyPlayer.h">
-      <Filter>02.GameObjects\DummyPlayer</Filter>
+      <Filter>02.GameObjects\Legacy\DummyPlayer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Skill.h">
       <Filter>04.Mechanic\Skill</Filter>
@@ -295,7 +505,196 @@
       <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCube.h">
-      <Filter>02.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\Legacy\DummyCube</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Player.h">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Reaper.h">
+      <Filter>02.GameObjects\Player\Body_Reaper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk.h">
+      <Filter>02.GameObjects\Environment\Chunk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Block.h">
+      <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Terrain.h">
+      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Camera_Player.h">
+      <Filter>02.GameObjects\Camera_Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Idle.h">
+      <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Client_Enum.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player.h">
+      <Filter>04.Mechanic\State\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Attack.h">
+      <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Run.h">
+      <Filter>04.Mechanic\State\Player\02.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Distortion.h">
+      <Filter>04.Mechanic\State\Player\31.Distortion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_SetBlock.h">
+      <Filter>04.Mechanic\State\Player\21.SetBlock</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Transition.h">
+      <Filter>04.Mechanic\State\Player\03.Transition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Collider_Player.h">
+      <Filter>02.GameObjects\Player\Collider_Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Steve.h">
+      <Filter>02.GameObjects\Player\Body_Steve</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Roll.h">
+      <Filter>04.Mechanic\State\Player\04.ROLL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Hurt.h">
+      <Filter>04.Mechanic\State\Player\05.HURT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_TNT.h">
+      <Filter>04.Mechanic\Skill\27.Skill_TNT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Potion.h">
+      <Filter>04.Mechanic\Skill\28.Skill_Potion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_RageSpear.h">
+      <Filter>04.Mechanic\Skill\14.Skill_RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_ShadowDot.h">
+      <Filter>04.Mechanic\Skill\04.Skill_ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_GlowingBrand.h">
+      <Filter>04.Mechanic\Skill\13.Skill_GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_ShadowTrap.h">
+      <Filter>04.Mechanic\Skill\12.Skill_ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_SilentSmasher.h">
+      <Filter>04.Mechanic\Skill\15.Skill_SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_DanceofFury.h">
+      <Filter>04.Mechanic\Skill\16.Skill_DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Nightmare.h">
+      <Filter>04.Mechanic\Skill\21.Skill_Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_DanceofFury.h">
+      <Filter>04.Mechanic\State\Player\32.DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_RageSpear.h">
+      <Filter>04.Mechanic\State\Player\34.RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_GlowingBrand.h">
+      <Filter>04.Mechanic\State\Player\37.GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Nightmare.h">
+      <Filter>04.Mechanic\State\Player\33.Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_ShadowDot.h">
+      <Filter>04.Mechanic\State\Player\36.ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_ShadowTrap.h">
+      <Filter>04.Mechanic\State\Player\35.ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_SilentSmasher.h">
+      <Filter>04.Mechanic\State\Player\38.SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IdentityProgressBar.h">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityProgressBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\RedStoneMonstrosity.h">
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Steve.h">
+      <Filter>02.GameObjects\Player\Weapon_Steve</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Reaper.h">
+      <Filter>02.GameObjects\Player\Weapon_Reaper</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h">
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Idle.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Down.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Run.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shorkwave.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Hostile.h">
+      <Filter>02.GameObjects\NPC\Hostile</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skeleton.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Skeleton.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Shot.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Idle.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Hurt.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Novelety.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Walk.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Skeleton_Stun.h">
+      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Bow.h">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -355,10 +754,10 @@
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
-      <Filter>02.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HotBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
@@ -373,7 +772,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\02.HPProgressBar</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Fiona.cpp">
-      <Filter>02.GameObjects\Fiona</Filter>
+      <Filter>02.GameObjects\Legacy\Fiona</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_GamePlay.cpp">
       <Filter>01.Levels\03.GamePlay</Filter>
@@ -397,7 +796,7 @@
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\14.SkillIndicator</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyPlayer.cpp">
-      <Filter>02.GameObjects\DummyPlayer</Filter>
+      <Filter>02.GameObjects\Legacy\DummyPlayer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Skill.cpp">
       <Filter>04.Mechanic\Skill</Filter>
@@ -436,7 +835,193 @@
       <Filter>04.Mechanic\Skill\08.Skill_Distortion</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
-      <Filter>02.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\Legacy\DummyCube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Player.cpp">
+      <Filter>02.GameObjects\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Reaper.cpp">
+      <Filter>02.GameObjects\Player\Body_Reaper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk.cpp">
+      <Filter>02.GameObjects\Environment\Chunk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Block.cpp">
+      <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
+      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Camera_Player.cpp">
+      <Filter>02.GameObjects\Camera_Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Idle.cpp">
+      <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player.cpp">
+      <Filter>04.Mechanic\State\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Attack.cpp">
+      <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Run.cpp">
+      <Filter>04.Mechanic\State\Player\02.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Distortion.cpp">
+      <Filter>04.Mechanic\State\Player\31.Distortion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_SetBlock.cpp">
+      <Filter>04.Mechanic\State\Player\21.SetBlock</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Transition.cpp">
+      <Filter>04.Mechanic\State\Player\03.Transition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Collider_Player.cpp">
+      <Filter>02.GameObjects\Player\Collider_Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Steve.cpp">
+      <Filter>02.GameObjects\Player\Body_Steve</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Roll.cpp">
+      <Filter>04.Mechanic\State\Player\04.ROLL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Hurt.cpp">
+      <Filter>04.Mechanic\State\Player\05.HURT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_TNT.cpp">
+      <Filter>04.Mechanic\Skill\27.Skill_TNT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Potion.cpp">
+      <Filter>04.Mechanic\Skill\28.Skill_Potion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_RageSpear.cpp">
+      <Filter>04.Mechanic\Skill\14.Skill_RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_ShadowDot.cpp">
+      <Filter>04.Mechanic\Skill\04.Skill_ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_GlowingBrand.cpp">
+      <Filter>04.Mechanic\Skill\13.Skill_GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_ShadowTrap.cpp">
+      <Filter>04.Mechanic\Skill\12.Skill_ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_SilentSmasher.cpp">
+      <Filter>04.Mechanic\Skill\15.Skill_SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_DanceofFury.cpp">
+      <Filter>04.Mechanic\Skill\16.Skill_DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Nightmare.cpp">
+      <Filter>04.Mechanic\Skill\21.Skill_Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_DanceofFury.cpp">
+      <Filter>04.Mechanic\State\Player\32.DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Nightmare.cpp">
+      <Filter>04.Mechanic\State\Player\33.Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_RageSpear.cpp">
+      <Filter>04.Mechanic\State\Player\34.RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_ShadowTrap.cpp">
+      <Filter>04.Mechanic\State\Player\35.ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_ShadowDot.cpp">
+      <Filter>04.Mechanic\State\Player\36.ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_SilentSmasher.cpp">
+      <Filter>04.Mechanic\State\Player\38.SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_GlowingBrand.cpp">
+      <Filter>04.Mechanic\State\Player\37.GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\IdentityProgressBar.cpp">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityProgressBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\RedStoneMonstrosity.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Steve.cpp">
+      <Filter>02.GameObjects\Player\Weapon_Steve</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Reaper.cpp">
+      <Filter>02.GameObjects\Player\Weapon_Reaper</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\RedStoneMonstrosity\Body_RedStoneMonstrosity</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\10.AWAKE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\05.CATAPULT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Down.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\01.DOWN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shorkwave.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\03.SHORKWAVE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\00.SHOT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\06.SHOTGUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp">
+      <Filter>04.Mechanic\State\NPC\RedStoneMonstrosity\08.STUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Hostile.cpp">
+      <Filter>02.GameObjects\NPC\Hostile</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skeleton.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Skeleton.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp">
+      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Bow.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

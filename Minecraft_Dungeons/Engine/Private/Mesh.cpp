@@ -26,7 +26,6 @@ HRESULT CMesh::Bind_BoneMatrices(const vector<class CBone*>& Bones, CShader* pSh
 			XMLoadFloat4x4(&m_offsetMatrices[i]) * Bones[m_BoneIndices[i]]->Get_CombinedTransformationMatrix());
 	}
 	if (0 == m_iNumBones) {
-		assert(false);
 		return S_OK;
 	}
 
@@ -411,7 +410,7 @@ HRESULT CMesh::Ready_VertexBuffer_For_Anim(vector<class CBone*>& Bones, const ai
 		memcpy(&OffSetMatrix, &pAIBone->mOffsetMatrix, sizeof(_float4x4));
 		XMStoreFloat4x4(&OffSetMatrix, XMMatrixTranspose(XMLoadFloat4x4(&OffSetMatrix)));
 
-		_int	iBoneIndex = CModel::Get_BoneIndex(Bones, pAIBone->mName.data);
+		_int	iBoneIndex = CModel::Get_BoneIndex(pAIBone->mName.data, Bones);
 
 		if (-1 == iBoneIndex) {
 			return E_FAIL;
@@ -442,7 +441,7 @@ HRESULT CMesh::Ready_VertexBuffer_For_Anim(vector<class CBone*>& Bones, const ai
 	}
 	if (0 == m_iNumBones) {
 		m_iNumBones = 1;
-		m_BoneIndices.push_back(CModel::Get_BoneIndex(Bones, m_szName));
+		m_BoneIndices.push_back(CModel::Get_BoneIndex(m_szName, Bones));
 		m_offsetMatrices.push_back(OffSetMatrix);
 	}
 

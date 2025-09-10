@@ -64,16 +64,16 @@ HRESULT			CSteveSkillPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("SkillSide"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
 		return E_FAIL;
@@ -116,7 +116,7 @@ HRESULT			CSteveSkillPannel::Organize_UI()
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		UIDesc.iInputKey = ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0) + i;
 		CSkillSlot** ppResult = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this, reinterpret_cast<CGameObject**>(ppResult)))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this, reinterpret_cast<CGameObject**>(ppResult)))) {
 			return E_FAIL;
 		}
 		//(*ppResult)

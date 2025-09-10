@@ -94,14 +94,14 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 	m_pTransformCom->Set_Scale(vScale);
 
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
 		return E_FAIL;

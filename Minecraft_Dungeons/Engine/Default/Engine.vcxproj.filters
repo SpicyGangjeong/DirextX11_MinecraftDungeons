@@ -28,9 +28,6 @@
     <Filter Include="00.System\01.Timer">
       <UniqueIdentifier>{2867993c-f9e5-4c73-922b-16efdabbdf58}</UniqueIdentifier>
     </Filter>
-    <Filter Include="00.System\99.BaseClass">
-      <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="00.System\01.Timer\Manager">
       <UniqueIdentifier>{609b4d98-4b52-4ef3-8147-46de5a8d4de9}</UniqueIdentifier>
     </Filter>
@@ -166,6 +163,27 @@
     <Filter Include="02.Element\03.Component\05.Model\LerpAnim">
       <UniqueIdentifier>{d4a706d2-77b0-4a4b-963c-705b5b0ca36f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\04.State">
+      <UniqueIdentifier>{efe7070c-e40e-47fa-aada-02f002f6ce20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="00.System\99.Base">
+      <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\04.State\00.Manager">
+      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\05.Light">
+      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\05.Light\Manager">
+      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\06.Navigation">
+      <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\06.Navigation\Cell">
+      <UniqueIdentifier>{55c81073-0450-4286-9d49-316aeabbeeb3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -187,7 +205,7 @@
       <Filter>99.Define</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Base.h">
-      <Filter>00.System\99.BaseClass</Filter>
+      <Filter>00.System\99.Base</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Graphic_Device.h">
       <Filter>00.System\00.Device\Graphic</Filter>
@@ -681,10 +699,28 @@
     <ClInclude Include="..\Public\LerpAnim.h">
       <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State.h">
+      <Filter>02.Element\04.State</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FSM.h">
+      <Filter>02.Element\04.State\00.Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Light_Manager.h">
+      <Filter>02.Element\05.Light\Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Light.h">
+      <Filter>02.Element\05.Light</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Navigation.h">
+      <Filter>02.Element\03.Component\06.Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Cell.h">
+      <Filter>02.Element\03.Component\06.Navigation\Cell</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
-      <Filter>00.System\99.BaseClass</Filter>
+      <Filter>00.System\99.Base</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Graphic_Device.cpp">
       <Filter>00.System\00.Device\Graphic</Filter>
@@ -826,6 +862,24 @@
     </ClCompile>
     <ClCompile Include="..\Private\LerpAnim.cpp">
       <Filter>02.Element\03.Component\05.Model\LerpAnim</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State.cpp">
+      <Filter>02.Element\04.State</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FSM.cpp">
+      <Filter>02.Element\04.State\00.Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Light_Manager.cpp">
+      <Filter>02.Element\05.Light\Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Light.cpp">
+      <Filter>02.Element\05.Light</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Navigation.cpp">
+      <Filter>02.Element\03.Component\06.Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Cell.cpp">
+      <Filter>02.Element\03.Component\06.Navigation\Cell</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

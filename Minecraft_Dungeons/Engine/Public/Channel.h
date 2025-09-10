@@ -25,6 +25,9 @@ public:
 
 	KEYFRAME* Get_Frame(_uint iIndex);
 	void Set_Frame(_uint iIndex, KEYFRAME& kf);
+	_bool Compare_Name(const _char* pChannelname) const {
+		return !strcmp(pChannelname, m_szName);
+	}
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);
 	HRESULT Initialize(const vector<class CBone*>& Bones, _uint iIndex);

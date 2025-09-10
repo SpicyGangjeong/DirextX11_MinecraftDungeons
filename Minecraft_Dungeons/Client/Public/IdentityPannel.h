@@ -29,6 +29,8 @@ private:
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
+	_uint					m_iLoadingNum = 0;
+	_uint					m_iLoadingMax = 27;
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

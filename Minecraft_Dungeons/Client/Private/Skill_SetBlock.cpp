@@ -15,6 +15,14 @@ void CSkill_SetBlock::Update(_float fTimeDelta)
     Reduce_CoolTime(fTimeDelta);
 }
 
+HRESULT CSkill_SetBlock::UseSkill()
+{
+    if (m_fRemainingCoolTime == 0) {
+        m_fRemainingCoolTime = m_fInitialCoolTime;
+        return S_OK;
+    }
+    return E_FAIL;
+}
 HRESULT CSkill_SetBlock::Initialize(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg))) {
