@@ -2,7 +2,7 @@
 
 #include "Editor_Define.h"
 
-#include "GameObject.h"
+#include "ContainerObject.h"
 
 NS_BEGIN(Engine)
 class CShader;
@@ -11,7 +11,7 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CChunk final : public CGameObject
+class CChunk final : public CContainerObject
 {
 public:
 	typedef struct tagChunkDesc : public CTransform::TRANSFORM_DESC{
@@ -40,21 +40,19 @@ public:
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 private:
-	_uint m_iWidthX = {};
-	_uint m_iWidthY = {};
-	_uint m_iWidthZ = {};
 	class CChunk_Block*		m_pBlocks = { nullptr };
 	class CChunk_Terrain*	m_pTerrain_Height = { nullptr };
 	class CChunk_Terrain*	m_pTerrain_Walkable = { nullptr };
-	class CVIBuffer_Cube*	m_pVIBufferCom = { nullptr };
-	class CShader*			m_pShaderCom = { nullptr };
+	class CChunk_Boundary*	m_pChunkBoundary = { nullptr };
 	list<class CMarker*>	m_pMarkers = {};
+	
 
 	_string m_strPathWithID = {};
 private:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg);
 	virtual HRESULT Ready_Components(void* pArg) override;
+	HRESULT Ready_PartObject(void* pArg);
 	HRESULT Bind_ShaderResources() override;
 
 public:

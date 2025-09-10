@@ -60,8 +60,7 @@ private:
 	HRESULT SaveAsBinary(_string strPath);
 	HRESULT LoadAsBinary(_string strPath);
 
-private: // MODEL_DESC
-	HRESULT Load_Model(const _char* pModelFilePath);
+private:
 
 public:
 	static CLevel_LevelViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

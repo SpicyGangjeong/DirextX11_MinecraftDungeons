@@ -11,19 +11,13 @@ HRESULT CCell::Initialize(const _float3* vPoints, _uint iIndex)
 
 	_float3			vLines[ENUM_CLASS(NAVI_LINE::END)] = {};
 
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::AB)],
-		XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]));
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::BC)],
-		XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]));
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::CA)],
-		XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]));
+	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::AB)], XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]));
+	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::BC)], XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]));
+	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::CA)], XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]));
 
-	m_vNormals[ENUM_CLASS(NAVI_LINE::AB)] = _float3(
-		vLines[ENUM_CLASS(NAVI_LINE::AB)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::AB)].x);
-	m_vNormals[ENUM_CLASS(NAVI_LINE::BC)] = _float3(
-		vLines[ENUM_CLASS(NAVI_LINE::BC)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::BC)].x);
-	m_vNormals[ENUM_CLASS(NAVI_LINE::CA)] = _float3(
-		vLines[ENUM_CLASS(NAVI_LINE::CA)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::CA)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::AB)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::AB)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::AB)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::BC)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::BC)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::BC)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::CA)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::CA)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::CA)].x);
 
 	m_iIndex = iIndex;
 

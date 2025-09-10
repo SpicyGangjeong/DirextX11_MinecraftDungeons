@@ -4,12 +4,12 @@
 #include "GameInstance.h"
 
 CChunk_Terrain::CChunk_Terrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	: CGameObject{ pDevice, pContext }
+	: CPartObject{ pDevice, pContext }
 {
 }
 
 CChunk_Terrain::CChunk_Terrain(const CChunk_Terrain& rhs)
-	: CGameObject(rhs)
+	: CPartObject(rhs)
 {
 }
 
@@ -37,7 +37,8 @@ void CChunk_Terrain::Priority_Update(_float fTimeDelta)
 
 void CChunk_Terrain::Update(_float fTimeDelta)
 {
-
+	XMStoreFloat4x4(&m_CombinedWorldMatrix,
+		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CChunk_Terrain::Late_Update(_float fTimeDelta)
@@ -111,11 +112,14 @@ HRESULT CChunk_Terrain::Picking(_float3& vOut)
 	return m_pVIBufferCom->Picking(m_pTransformCom, vOut);
 }
 
+void CChunk_Terrain::Set_ParentTransform(CTransform* pTransform)
+{
+	m_pParentTransformCom = pTransform;
+	SAFE_ADDREF(m_pParentTransformCom);
+}
+
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
-	if (FAILED(__super::Ready_Components(pArg))) {
-		return E_FAIL;
-	}
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {
@@ -131,10 +135,9 @@ HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 
 HRESULT CChunk_Terrain::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
 		return E_FAIL;
 	}
@@ -185,5 +188,4 @@ void CChunk_Terrain::Free()
 
 void CChunk_Terrain::Describe_Entity()
 {
-	GUI::Text("terr");
 }

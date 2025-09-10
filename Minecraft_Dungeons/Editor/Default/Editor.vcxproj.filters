@@ -76,6 +76,9 @@
     <Filter Include="02.GameObjects\DummyCube">
       <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Boundary">
+      <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -162,6 +165,9 @@
     <ClInclude Include="..\Public\DummyCube.h">
       <Filter>02.GameObjects\DummyCube</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Boundary.h">
+      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -228,6 +234,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
       <Filter>02.GameObjects\DummyCube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Boundary.cpp">
+      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

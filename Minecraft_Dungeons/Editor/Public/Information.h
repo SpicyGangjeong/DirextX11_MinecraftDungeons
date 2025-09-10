@@ -29,6 +29,7 @@ public:
 			"../Bin/Resources/Models/Bat/Bat.fbx",
 			"../Bin/Resources/Models/Skeleton/Skeleton.fbx",
 			"../Bin/Resources/Models/Bow/Bow.fbx",
+			"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",
@@ -46,6 +47,7 @@ public:
 			"Desc_Bat",
 			"Desc_Skeleton",
 			"Desc_Bow",
+			"Desc_Valtan_Weapon",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 			MODEL::ANIM,
@@ -60,6 +62,7 @@ public:
 			MODEL::NONANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::ANIM,
@@ -80,6 +83,7 @@ public:
 			2,
 			2,
 			0,
+			1,
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {

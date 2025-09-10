@@ -11,6 +11,7 @@
 #include "Chunk_Block.h"
 #include "DummyCube.h"
 #include "DummyObject.h"
+#include "Chunk_Boundary.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -246,6 +247,9 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Boundary>(g_iStaticLevel, CChunk_Boundary::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");

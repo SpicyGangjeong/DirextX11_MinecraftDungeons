@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Editor_Define.h"
-#include "GameObject.h"
+#include "PartObject.h"
 
 NS_BEGIN(Engine)
 class CVIBuffer_ChunkTerrain;
@@ -11,8 +11,13 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CChunk_Terrain final : public CGameObject
+class CChunk_Terrain final : public CPartObject
 {
+public:
+	typedef struct tagChunkTerrainDesc : public CPartObject::PARTOBJECT_DESC
+	{
+
+	}CHUNKTERRAIN_DESC;
 private:
 	CChunk_Terrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CChunk_Terrain(const CChunk_Terrain& rhs);
@@ -26,6 +31,7 @@ public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Picking(_float3& vOut);
+	void Set_ParentTransform(class CTransform* pTransform);
 
 	CVIBuffer_ChunkTerrain* m_pVIBufferCom = { nullptr };
 private:

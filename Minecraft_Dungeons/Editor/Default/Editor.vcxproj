@@ -147,6 +147,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
+    <ClInclude Include="..\Public\Chunk_Boundary.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
@@ -177,6 +178,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
+    <ClCompile Include="..\Private\Chunk_Boundary.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />

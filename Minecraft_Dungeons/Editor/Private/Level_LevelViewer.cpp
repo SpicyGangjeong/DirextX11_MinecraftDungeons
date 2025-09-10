@@ -196,68 +196,74 @@ void CLevel_LevelViewer::Ready_Maps()
 					continue;
 				}
 
-				CChunk_Terrain* pObject = { nullptr };
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
-					CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+				CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
+				Desc.pParentTransform = nullptr;
+
+				CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
+				if (nullptr == pPartObject) {
 					assert(false);
 					return;
 				}
 
-				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
+				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
 					(*iter).second.ubyteWalkableplane,
 					//(*iter).second.ubyteHeightplane,
 					{(*iter).second.Size[0], (*iter).second.Size[2]}
 				};
 
-				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
-					&pObject->m_pVIBufferCom, &Desc))) {
+				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
+					&pPartObject->m_pVIBufferCom, &VIDesc))) {
 					assert(false);
 					return;
 				}
-				m_pGeneratedTerrain.push_back(pObject);
+				m_pGeneratedTerrain.push_back(pPartObject);
 
 
-				chunkDesc.m_pTerrain_Walkable = pObject;
+				chunkDesc.m_pTerrain_Walkable = pPartObject;
 			}
 			{
 				if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
 					continue;
 				}
 
-				CChunk_Terrain* pObject = { nullptr };
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
-					CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+				CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
+				Desc.pParentTransform = nullptr;
+
+				CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
+				if (nullptr == pPartObject) {
 					assert(false);
 					return;
 				}
 
-				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = {
+				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
 					//(*iter).second.ubyteWalkableplane,
 					(*iter).second.ubyteHeightplane,
 					{(*iter).second.Size[0], (*iter).second.Size[2]}
 				};
 
-				if (FAILED(pObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
-					&pObject->m_pVIBufferCom, &Desc))) {
+				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
+					&pPartObject->m_pVIBufferCom, &VIDesc))) {
 					assert(false);
 					return;
 				}
-				m_pGeneratedTerrain.push_back(pObject);
+				m_pGeneratedTerrain.push_back(pPartObject);
 
 
-				chunkDesc.m_pTerrain_Height = pObject;
+				chunkDesc.m_pTerrain_Height = pPartObject;
 			}
 
 			// Block
 			{
 				vector<BLOCKINFO> vBlockContainer = {};
 				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
-				CChunk_Block* pObject = nullptr;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(g_iStaticLevel, CURRENT_LEVEL,
-					LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
+				CChunk_Block::CHUNKBLOCK_DESC Desc = {};
+				Desc.pParentTransform = nullptr;
+				CChunk_Block* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Block>(g_iStaticLevel, &Desc, nullptr);
+				if (nullptr == pPartObject) {
+					assert(false);
 					return;
 				}
-				pObject->Set_Info(vBlockContainer);
+				pPartObject->Set_Info(vBlockContainer);
 				for (auto& iter : vBlockContainer) {
 					if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
 						m_BlocksSet.emplace(iter.BlockID, 1);
@@ -266,8 +272,8 @@ void CLevel_LevelViewer::Ready_Maps()
 						m_BlocksSet[iter.BlockID]++;
 					}
 				}
-				m_pGeneratedBlocks.push_back(pObject);
-				chunkDesc.pBlocks = pObject;
+				m_pGeneratedBlocks.push_back(pPartObject);
+				chunkDesc.pBlocks = pPartObject;
 			}
 
 			if (chunkDesc.pBlocks == nullptr || chunkDesc.m_pTerrain_Height == nullptr) {
@@ -302,7 +308,7 @@ void CLevel_LevelViewer::Ready_Maps()
 
 HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
 {
-	GUI::Begin("Object_Option");
+	GUI::Begin("Chunk_Option");
 	static _int ChunkID = 0;
 	vector<CChunk*>::iterator iter = m_CombinedChunk.begin();
 	for (; iter != m_CombinedChunk.end(); ++iter) {
@@ -369,41 +375,55 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 	}
 	for (_uint i = 0; i < iSize; ++i) {
 		CChunk::CHUNK_DESC chunkDesc = {};
-		CChunk* pChunk = { nullptr };
+		{// Terrain
+			CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
+			Desc.pParentTransform = nullptr;
 
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
-			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.m_pTerrain_Walkable)))) {
-			return E_FAIL;
+			CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
+			if (nullptr == pPartObject) {
+				assert(false);
+				return E_FAIL;
+			}
+
+			chunkDesc.m_pTerrain_Walkable = pPartObject;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Terrain>(g_iStaticLevel,
-			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.m_pTerrain_Height)))) {
-			return E_FAIL;
+		{// Terrain
+			CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
+			Desc.pParentTransform = nullptr;
+
+			CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
+			if (nullptr == pPartObject) {
+				assert(false);
+				return E_FAIL;
+			}
+
+			chunkDesc.m_pTerrain_Height = pPartObject;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk_Block>(g_iStaticLevel, CURRENT_LEVEL,
-			LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&chunkDesc.pBlocks)))) {
-			return E_FAIL;
+		{// Block
+			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
+			Desc.pParentTransform = nullptr;
+			CChunk_Block* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Block>(g_iStaticLevel, &Desc, nullptr);
+			if (nullptr == pPartObject) {
+				assert(false);
+				return E_FAIL;
+			}
+			chunkDesc.pBlocks = pPartObject;
 		}
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel, 
-			CURRENT_LEVEL, LAYER_CUBE, &chunkDesc, nullptr, (CGameObject**)&pChunk))) {
-			return E_FAIL;
+		{// Chunk
+			CChunk* pChunk = nullptr;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel, CURRENT_LEVEL,
+				LAYER_CUBE, &chunkDesc, nullptr, reinterpret_cast<CGameObject**>(&pChunk)))) {
+				return E_FAIL;
+			}
+			if (FAILED(pChunk->LoadAsBinary(hFile, dwByte))) {
+				return E_FAIL;
+			}
+			m_CombinedChunk.push_back(pChunk);
 		}
-		if (FAILED(pChunk->LoadAsBinary(hFile, dwByte))) {
-			return E_FAIL;
-		}
-		//pChunk->Move(pChunk->Get_Component<CTransform>()->Get_State(STATE::POSITION) * -1.f);
-		m_CombinedChunk.push_back(pChunk);
 	}
 
 	CloseHandle(hFile);
 
-	return S_OK;
-}
-
-HRESULT CLevel_LevelViewer::Load_Model(const _char* pModelFilePath)
-{
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyObject>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), TEXT("Layer_DummyObject"), nullptr, nullptr, (CGameObject**)(&m_pSelectedChunk)))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
