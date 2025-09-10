@@ -79,6 +79,15 @@
     <Filter Include="02.GameObjects\Chunk\Chunk_Boundary">
       <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Markers">
+      <UniqueIdentifier>{466a5143-f717-4c7c-a902-d502624f7c60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cell">
+      <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cell\NewFilter1">
+      <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">

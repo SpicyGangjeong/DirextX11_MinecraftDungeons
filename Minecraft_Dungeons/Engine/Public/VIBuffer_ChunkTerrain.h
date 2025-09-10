@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "VIBuffer.h"
 
@@ -19,7 +19,7 @@ private:
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT Picking(class CTransform* pTransform, _float3& vOut);
+	HRESULT Picking(_matrix* pWorldMatrix, _float3& vOut);
 private:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg) override;

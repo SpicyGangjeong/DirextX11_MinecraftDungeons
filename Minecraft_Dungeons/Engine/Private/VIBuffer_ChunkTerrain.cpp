@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "VIBuffer_ChunkTerrain.h"
 #include "GameInstance.h"
 
@@ -27,10 +27,10 @@ HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
-HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
+HRESULT CVIBuffer_ChunkTerrain::Picking(_matrix* pWorldMatrix, _float3& vOut)
 {
-	/* ¸¶¿ì½º Á¤º¸¸¦ ÁöÇüÀÇ ·ÎÄÃ·Î º¯È¯½ÃÅ²´Ù. */
-	_fmatrix InverseWorldMatrix = pTransform->Get_WorldMatrixInv();
+	/* ë§ˆìš°ìŠ¤ ì •ë³´ë¥¼ ì§€í˜•ì˜ ë¡œì»¬ë¡œ ë³€í™˜ì‹œí‚¨ë‹¤. */
+	_fmatrix InverseWorldMatrix = XMMatrixInverse(nullptr, *pWorldMatrix);
 	m_pGameInstance->Ray_WorldToLocal(&InverseWorldMatrix);
 
 	_uint	iNumIndices = {};
@@ -50,13 +50,13 @@ HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
 
 			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vOut))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
+				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), *pWorldMatrix));
 				return S_OK;
 			}
 
 			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vOut))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
+				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), *pWorldMatrix));
 				return S_OK;
 			}
 		}
