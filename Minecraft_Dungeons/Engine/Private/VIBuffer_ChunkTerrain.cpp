@@ -80,9 +80,9 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 	m_targetValue = pDesc->byteValues;
 	m_targetValue.shrink_to_fit();
 
-	m_iNumVerticesX = (_int)pDesc->vPos.x;
-	m_iNumVerticesY = (_int)pDesc->vPos.y;
-	m_iNumVerticesZ = (_int)pDesc->vPos.z;
+	m_iNumVerticesX = pDesc->iNumVerticesX;
+	m_iNumVerticesY = pDesc->iNumVerticesY;
+	m_iNumVerticesZ = pDesc->iNumVerticesZ;
 	_float3 vHalfSize = { (_float)(m_iNumVerticesX >> 1), (_float)(m_iNumVerticesY >> 1), (_float)(m_iNumVerticesZ >> 1) };
 	m_iNumVertices = m_iNumVerticesX * m_iNumVerticesZ;
 

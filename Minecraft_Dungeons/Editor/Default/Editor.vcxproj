@@ -164,6 +164,8 @@
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\NaviCell.h" />
+    <ClInclude Include="..\Public\NaviDot.h" />
     <ClInclude Include="..\Public\nLohmann\json.hpp" />
     <ClInclude Include="..\Public\SizableMarker.h" />
     <ClInclude Include="..\Public\Terrain.h" />
@@ -192,6 +194,8 @@
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\NaviCell.cpp" />
+    <ClCompile Include="..\Private\NaviDot.cpp" />
     <ClCompile Include="..\Private\SizableMarker.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="Editor.cpp" />

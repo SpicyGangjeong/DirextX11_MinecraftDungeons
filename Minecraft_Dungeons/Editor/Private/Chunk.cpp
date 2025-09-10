@@ -29,9 +29,6 @@ void CChunk::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Down(DIK_F7)) {
 		m_pTerrain_Height->Toggle_Visible();
 	}
-	if (m_pGameInstance->Key_Down(DIK_F8)) {
-		m_pTerrain_Walkable->Toggle_Visible();
-	}
 	__super::Update(fTimeDelta);
 }
 
@@ -81,9 +78,6 @@ HRESULT CChunk::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (FAILED(m_pBlocks->SaveAsBinary(hFile, dwByte))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTerrain_Walkable->SaveAsBinary(hFile, dwByte))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pTerrain_Height->SaveAsBinary(hFile, dwByte))) {
 		return E_FAIL;
 	}
@@ -109,9 +103,6 @@ HRESULT CChunk::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	if (FAILED(m_pBlocks->LoadAsBinary(hFile, dwByte))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTerrain_Walkable->LoadAsBinary(hFile, dwByte))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pTerrain_Height->LoadAsBinary(hFile, dwByte))) {
@@ -152,16 +143,12 @@ HRESULT CChunk::Ready_PartObject(void* pArg)
 {
 	CHUNK_DESC* pDesc = static_cast<CHUNK_DESC*>(pArg);
 	m_pBlocks = pDesc->pBlocks;
-	m_pTerrain_Walkable = pDesc->m_pTerrain_Walkable;
 	m_pTerrain_Height = pDesc->m_pTerrain_Height;
 	m_strPathWithID = pDesc->strPathWithID;
 	{
 		m_pBlocks->Set_ParentTransform(m_pTransformCom);
 		m_PartObjects.emplace("Blocks", m_pBlocks);
 		SAFE_ADDREF(m_pBlocks);
-		m_pTerrain_Walkable->Set_ParentTransform(m_pTransformCom);
-		m_PartObjects.emplace("Walkable", m_pTerrain_Walkable);
-		SAFE_ADDREF(m_pTerrain_Walkable);
 		m_pTerrain_Height->Set_ParentTransform(m_pTransformCom);
 		m_PartObjects.emplace("Height", m_pTerrain_Height);
 		SAFE_ADDREF(m_pTerrain_Height);
@@ -219,7 +206,6 @@ void CChunk::Free()
 
 	SAFE_RELEASE(m_pChunkBoundary);
 	SAFE_RELEASE(m_pBlocks);
-	SAFE_RELEASE(m_pTerrain_Walkable);
 	SAFE_RELEASE(m_pTerrain_Height);
 }
 

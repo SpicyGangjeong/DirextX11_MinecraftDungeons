@@ -82,10 +82,10 @@
     <Filter Include="02.GameObjects\Chunk\Chunk_Markers">
       <UniqueIdentifier>{466a5143-f717-4c7c-a902-d502624f7c60}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Cell">
+    <Filter Include="02.GameObjects\Chunk\Cell">
       <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Cell\NewFilter1">
+    <Filter Include="02.GameObjects\Chunk\Cell\Dot">
       <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -177,6 +177,12 @@
     <ClInclude Include="..\Public\Chunk_Boundary.h">
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\NaviCell.h">
+      <Filter>02.GameObjects\Chunk\Cell</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\NaviDot.h">
+      <Filter>02.GameObjects\Chunk\Cell\Dot</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -246,6 +252,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Boundary.cpp">
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\NaviCell.cpp">
+      <Filter>02.GameObjects\Chunk\Cell</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\NaviDot.cpp">
+      <Filter>02.GameObjects\Chunk\Cell\Dot</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

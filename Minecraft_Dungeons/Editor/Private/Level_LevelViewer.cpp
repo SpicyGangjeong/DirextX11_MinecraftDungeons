@@ -206,39 +206,9 @@ void CLevel_LevelViewer::Ready_Maps()
 				}
 
 				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
-					(*iter).second.ubyteWalkableplane,
-					//(*iter).second.ubyteHeightplane,
-					{(_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2]}
-				};
-
-				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
-					&pPartObject->m_pVIBufferCom, &VIDesc))) {
-					assert(false);
-					return;
-				}
-				m_pGeneratedTerrain.push_back(pPartObject);
-
-
-				chunkDesc.m_pTerrain_Walkable = pPartObject;
-			}
-			{
-				if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
-					continue;
-				}
-
-				CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
-				Desc.pParentTransform = nullptr;
-
-				CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
-				if (nullptr == pPartObject) {
-					assert(false);
-					return;
-				}
-
-				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
 					//(*iter).second.ubyteWalkableplane,
 					(*iter).second.ubyteHeightplane,
-					{(_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2]}
+					(_uint)(*iter).second.Size[0], (_uint)(*iter).second.Size[1], (_uint)(*iter).second.Size[2]
 				};
 
 				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
@@ -375,18 +345,6 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 	}
 	for (_uint i = 0; i < iSize; ++i) {
 		CChunk::CHUNK_DESC chunkDesc = {};
-		{// Terrain
-			CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
-			Desc.pParentTransform = nullptr;
-
-			CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
-			if (nullptr == pPartObject) {
-				assert(false);
-				return E_FAIL;
-			}
-
-			chunkDesc.m_pTerrain_Walkable = pPartObject;
-		}
 		{// Terrain
 			CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
 			Desc.pParentTransform = nullptr;

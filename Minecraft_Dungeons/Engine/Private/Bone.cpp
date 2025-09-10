@@ -62,7 +62,7 @@ CBone* CBone::Create(const aiNode* pAINode, _int iParentIndex)
 	if (FAILED(pInstance->Initialize(pAINode, iParentIndex)))
 	{
 		MSG_BOX("Failed to Created : CBone");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -113,7 +113,7 @@ CBone* CBone::Create(HANDLE hFile, DWORD& dwByte)
 	if (FAILED(pInstance->Initialize(hFile, dwByte)))
 	{
 		MSG_BOX("Failed to Created : CBone");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

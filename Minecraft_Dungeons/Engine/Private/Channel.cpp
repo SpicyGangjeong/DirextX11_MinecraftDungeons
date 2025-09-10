@@ -201,7 +201,7 @@ CChannel* CChannel::Create(HANDLE hFile, DWORD& dwByte)
 	if (FAILED(pInstance->Initialize(hFile, dwByte)))
 	{
 		MSG_BOX("Failed to Created : CChannel");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

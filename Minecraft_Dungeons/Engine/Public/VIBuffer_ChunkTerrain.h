@@ -9,7 +9,9 @@ class ENGINE_DLL CVIBuffer_ChunkTerrain final : public CVIBuffer
 public:
 	struct VIBuffer_ChunkTerrain_Desc {
 		vector<_ubyte>& byteValues;
-		_float3 vPos;
+		_uint			iNumVerticesX = {};
+		_uint			iNumVerticesY = {};
+		_uint			iNumVerticesZ = {};
 	};
 private:
 	CVIBuffer_ChunkTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

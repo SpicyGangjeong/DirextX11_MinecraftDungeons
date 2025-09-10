@@ -16,7 +16,6 @@ class CChunk final : public CContainerObject
 public:
 	typedef struct tagChunkDesc : public CTransform::TRANSFORM_DESC{
 		class CChunk_Block* pBlocks = { nullptr };
-		class CChunk_Terrain* m_pTerrain_Walkable = { nullptr };
 		class CChunk_Terrain* m_pTerrain_Height = { nullptr };
 		_float4 vPosition = {};
 		_float3 vScale = {};
@@ -42,7 +41,6 @@ public:
 private:
 	class CChunk_Block*		m_pBlocks = { nullptr };
 	class CChunk_Terrain*	m_pTerrain_Height = { nullptr };
-	class CChunk_Terrain*	m_pTerrain_Walkable = { nullptr };
 	class CChunk_Boundary*	m_pChunkBoundary = { nullptr };
 	list<class CMarker*>	m_pMarkers = {};
 	
