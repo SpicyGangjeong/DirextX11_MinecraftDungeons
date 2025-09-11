@@ -23,7 +23,6 @@ HRESULT CChunk_Boundary::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
@@ -108,6 +107,13 @@ HRESULT CChunk_Boundary::Render()
 }
 HRESULT CChunk_Boundary::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;

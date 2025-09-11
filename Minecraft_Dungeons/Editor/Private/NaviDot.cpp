@@ -76,11 +76,6 @@ HRESULT CNaviDot::Render()
 	return S_OK;
 }
 
-_bool CNaviDot::IsSame(_float3& other)
-{
-	return fabs(m_vNewPos[0] - other.x) < 3.f && fabs(m_vNewPos[1] - other.y) < 3.f && fabs(m_vNewPos[2] - other.z) < 3.f;
-}
-
 HRESULT CNaviDot::Set_Dead()
 {
 	m_isDead = true;
@@ -94,7 +89,12 @@ void CNaviDot::Highlight(_uint i)
 
 HRESULT CNaviDot::Ready_Components(void* pArg)
 {
-	if (FAILED(__super::Ready_Components(&pArg))) {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 3.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CVIBuffer_CellVetex>(g_iStaticLevel,

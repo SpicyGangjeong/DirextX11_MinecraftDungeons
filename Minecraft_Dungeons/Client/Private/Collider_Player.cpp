@@ -91,6 +91,13 @@ HRESULT CCollider_Player::Render()
 
 HRESULT CCollider_Player::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {

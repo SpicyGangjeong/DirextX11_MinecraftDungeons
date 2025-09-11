@@ -105,6 +105,13 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {

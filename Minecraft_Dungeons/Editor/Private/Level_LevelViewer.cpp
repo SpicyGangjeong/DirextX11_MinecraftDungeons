@@ -26,9 +26,6 @@ HRESULT CLevel_LevelViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
 	}
-	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -37,8 +34,10 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	for (int i = 0; i < m_SelecetedDots.size(); ++i) {
 		m_SelecetedDots[i]->Highlight(1);
 	}
+	for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) {
+	}
+	Describe_CombinedChunk();
 	Describe_SelectedChunk();
-	Listup_CombinedMaps();
 	KeyInput();
 	Render_CellInfo();
 	if (m_bWelcome) {
@@ -55,14 +54,6 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 HRESULT CLevel_LevelViewer::Render()
 {
 	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
-	return S_OK;
-}
-
-HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
-{
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -100,29 +91,20 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	if (GUI::Button("Load Chunk")) {
 		LoadAsBinary(m_szLevelSavePath);
 		
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
-			CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTemplateMarker)))) {
-			assert(false);
-			return E_FAIL;
-		}
-		m_pSelectedMarker = m_pTemplateMarker;
+		//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
+		//	CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTemplateMarker)))) {
+		//	assert(false);
+		//	return E_FAIL;
+		//}
+		//m_pSelectedMarker = m_pTemplateMarker;
 	}
 	GUI::End();
 	return S_OK; 
 }
 
-HRESULT CLevel_LevelViewer::Render_TemplateMarker()
-{
-	GUI::Begin("Template_Marker");
-	m_pSelectedMarker->Describe_Entity();
-	GUI::End();
-	return S_OK;
-}
-
-HRESULT CLevel_LevelViewer::Listup_CombinedMaps()
+HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
 {
 	static int item_current = 0;
-	
 	GUI::Begin("Selected_Chunk");
 	if (nullptr != m_pSelectedChunk) {
 		m_pSelectedChunk->Describe_Entity();
@@ -175,13 +157,15 @@ void CLevel_LevelViewer::PlaceDot()
 				}
 			}
 			else { // 도트가 사전에 있었다면
-				if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
-					item_Log.append("m_pSelectedMainDot\n");
-					return; // 나가기
+				if (nullptr != m_pSelectedMainDot) {
+					if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
+						item_Log.append("m_pSelectedMainDot\n");
+						return; // 나가기
+					}
 				}
 
 				for (int i = 0; i < m_SelecetedDots.size(); ++i) {
-					if (true == m_SelecetedDots[i]->IsSame(vHittedPosition)) { // 3점도트에 들고 있던 도트면
+					if (true == m_SelecetedDots[i]->Compare_Coord(vHittedPosition)) { // 3점도트에 들고 있던 도트면
 						m_pSelectedMainDot = m_SelecetedDots[i]; // 메인도트를 갱신
 						item_Log.append("m_vDotPos\n");
 						return;
@@ -272,6 +256,7 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 
 HRESULT CLevel_LevelViewer::Render_UsedBlockID()
 {
+	GUI::Text("Blocks");
 	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
 	}
@@ -290,6 +275,11 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 	GUI::Begin("Dots");
 	for (_uint i = 0; i < iSize; ++i) {
 		m_SelecetedDots[i]->Describe_Entity();
+	}
+	if (iSize == 3) {
+		if (GUI::Button("CreateCell")) {
+
+		}
 	}
 	GUI::End();
 	return S_OK;
@@ -312,7 +302,8 @@ void CLevel_LevelViewer::Ready_Maps()
 				}
 
 				CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
-				Desc.pParentTransform = nullptr;
+				Desc.fY = (_float)(*iter).second.Y + 0.5f;
+				Desc.pParentTransform = nullptr; 
 
 				CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
 				if (nullptr == pPartObject) {
@@ -391,7 +382,7 @@ void CLevel_LevelViewer::Ready_Maps()
 	return;
 }
 
-HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
+HRESULT CLevel_LevelViewer::Describe_CombinedChunk()
 {
 	GUI::Begin("Chunk_Option");
 	static _int ChunkID = 0;

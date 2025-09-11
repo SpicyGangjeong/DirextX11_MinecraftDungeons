@@ -16,7 +16,7 @@ class CChunk_Terrain final : public CPartObject
 public:
 	typedef struct tagChunkTerrainDesc : public CPartObject::PARTOBJECT_DESC
 	{
-
+		_float fY = { 0.f };
 	}CHUNKTERRAIN_DESC;
 private:
 	CChunk_Terrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

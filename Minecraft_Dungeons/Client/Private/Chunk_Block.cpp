@@ -147,6 +147,13 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	/* Com_Texture */
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,

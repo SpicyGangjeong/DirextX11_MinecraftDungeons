@@ -28,7 +28,6 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
-	_bool IsSame(_float3& other);
 	HRESULT Set_Dead();
 	void Highlight(_uint i);
 

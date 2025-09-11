@@ -23,11 +23,11 @@ HRESULT CChunk_Terrain::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
+	CHUNKTERRAIN_DESC* pDesc = static_cast<CHUNKTERRAIN_DESC*>(pArg);
+	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, pDesc->fY, 0.f, 0.f));
 	return S_OK;
 }
 
@@ -129,7 +129,9 @@ HRESULT CChunk_Terrain::PickingNearest(_float3& vOut)
 	_matrix matWorld = XMLoadFloat4x4(&m_CombinedWorldMatrix);
 	list<_float3> vList = {};
 	m_pVIBufferCom->Picking_list(&matWorld, vList);
-	
+	if (true == vList.empty()) {
+		return E_FAIL;
+	}
 	_vector vCamPos = XMLoadFloat4(m_pGameInstance->Get_CamPosition());
 	priority_queue<pair<_float, _float3>, vector<pair<_float, _float3>>, cmp> pq;
 	for (auto& fPos : vList) {
@@ -148,6 +150,13 @@ void CChunk_Terrain::Set_ParentTransform(CTransform* pTransform)
 
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {
