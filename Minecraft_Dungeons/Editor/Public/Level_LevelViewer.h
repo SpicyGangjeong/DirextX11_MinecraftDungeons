@@ -6,6 +6,7 @@
 
 NS_BEGIN(Engine)
 class CGameObject;
+class CCell;
 NS_END
 
 NS_BEGIN(Editor)
@@ -25,6 +26,7 @@ private:
 	_bool		m_bOpenSaveMenu = { false };
 	_bool		m_bWelcome = { true };
 	_bool		m_bMapCreated = { false };
+	_uint		m_iCellIndex = { 0 };
 
 	map<_uint, _uint> m_BlocksSet = {};
 	class CChunk* m_pSelectedChunk = { nullptr };
@@ -33,13 +35,16 @@ private:
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
+	_char m_szMapName[_MAX_PATH] = "Level_03";
+
 	const _char* m_szLevelName = "lobby.json";
-	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
 	_string item_Log = "LOG\n";
 
-	class CNaviDot* m_pSelectedMainDot = { nullptr };
+	vector<CCell*>* m_pCells = {};
+	vector<class CNaviDot*> m_Dots = {};
 	deque<class CNaviDot*> m_SelecetedDots = {};
-	vector<class CNaviDot*> m_vDotPos = {};
+	class CNaviDot* m_pSelectedMainDot = { nullptr };
+
 	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
 	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
 
@@ -51,14 +56,17 @@ private:
 private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
+	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	void	Ready_Maps();
 
 	HRESULT Render_Log();
 	HRESULT Render_Welcome();
 	HRESULT Render_CellInfo();
 	HRESULT Render_UsedBlockID();
+	HRESULT Render_SaveLoadMenu();
 
 	void PlaceDot();
+	bool CreateNewDot(const _float3& vHittedPosition, CNaviDot*& pOut);
 	void ReplaceDot(class CNaviDot* pDot);
 	void KeyInput();
 	vector<class CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);
@@ -66,8 +74,14 @@ private:
 	HRESULT Describe_CombinedChunk();
 	HRESULT Describe_SelectedChunk();
 
-	HRESULT SaveAsBinary(_string strPath);
-	HRESULT LoadAsBinary(_string strPath);
+	HRESULT SaveAsBinary();
+	HRESULT LoadAsBinary();
+
+	HRESULT SaveCellsAsBinary();
+	HRESULT LoadCellsAsBinary();
+
+	HRESULT SaveDotsAsBinary();
+	HRESULT LoadDotsAsBinary();
 
 private:
 

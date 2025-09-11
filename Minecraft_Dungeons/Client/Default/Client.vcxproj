@@ -252,7 +252,6 @@
     <ClInclude Include="..\Public\State_Player_SilentSmasher.h" />
     <ClInclude Include="..\Public\State_Player_Transition.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
-    <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
@@ -364,7 +363,6 @@
     <ClCompile Include="..\Private\State_Player_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\State_Player_Transition.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
-    <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />

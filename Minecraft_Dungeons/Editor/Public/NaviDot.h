@@ -27,17 +27,17 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 
 	HRESULT Set_Dead();
 	void Highlight(_uint i);
 
 private:
-	CVIBuffer_CellVetex* m_pVIBufferCom = { nullptr };
+	CVIBuffer_CellDot* m_pVIBufferCom = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	_float m_vNewPos[3] = {};
 	_uint m_iTexIndex = 0;
-	list<class CNaviCell*> LinkedCells = {};
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

@@ -19,12 +19,13 @@ private:
 public:
 	virtual HRESULT Initialize_Prototype(const _tchar* pNavigationDataFiles);
 	virtual HRESULT Initialize(void* pArg);
-	void Update(_fmatrix WorldMatrix) {
-		XMStoreFloat4x4(&m_WorldMatrix, WorldMatrix);
-	}
+	void Update(_fmatrix WorldMatrix);
 
 	_bool isMove(_fvector vPosition);
-
+	void Compute_Height(class CTransform* pTransform);
+#ifdef EDITOR_PROJECT
+	vector<class CCell*>* Get_AccessCells();
+#endif // EDITOR_PROJECT
 #ifdef _DEBUG
 public:
 	HRESULT Render();
@@ -44,7 +45,7 @@ private:
 	void SetUp_Neighbors();
 
 public:
-	static CNavigation* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _tchar* pNavigationDataFiles);
+	static CNavigation* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _tchar* pNavigationDataFiles = nullptr);
 	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 

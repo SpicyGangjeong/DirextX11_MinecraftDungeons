@@ -10,13 +10,13 @@ private:
 	CChannel();
 	virtual ~CChannel() = default;
 
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 private:
 	HRESULT Initialize(const vector<class CBone*>& Bones, const aiNodeAnim* pAIChannel);
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	static CChannel* Create(const vector<class CBone*>& Bones, const aiNodeAnim* pAIChannel);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 public:
 	void Update_TransformationMatirx(const vector<class CBone*>& Bones, _float fCurrentTrackPosition, _uint* pCurrentKeyFrameIndex);

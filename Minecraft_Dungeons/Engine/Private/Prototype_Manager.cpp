@@ -63,7 +63,7 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CVIBuffer_ChunkTerrain>(g_iStaticLevel, CVIBuffer_ChunkTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Prototype<CVIBuffer_CellVetex>(g_iStaticLevel, CVIBuffer_CellVetex::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(Add_Prototype<CVIBuffer_CellDot>(g_iStaticLevel, CVIBuffer_CellDot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	//if (FAILED(Add_Prototype<CVIBuffer_Cell>(g_iStaticLevel, CVIBuffer_Cell::Create(m_pDevice, m_pContext, nullptr)))) {

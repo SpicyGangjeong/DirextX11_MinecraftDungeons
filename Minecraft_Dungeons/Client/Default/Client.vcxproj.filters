@@ -145,9 +145,6 @@
     <Filter Include="02.GameObjects\Legacy">
       <UniqueIdentifier>{6d2339c1-36af-4be3-a6a4-480b629556cd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Legacy\Terrain">
-      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Legacy\Fiona">
       <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
     </Filter>
@@ -431,9 +428,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\InventoryPannel.h">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
@@ -761,9 +755,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\InventoryPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>

@@ -1,4 +1,4 @@
-matrix g_WorldMatrix, g_ViewMatrix, g_ProjMatrix;
+matrix g_matWorld, g_matView, g_matProj;
 
 vector g_vColor = 1.f;
 
@@ -18,8 +18,8 @@ VS_OUT VS_MAIN(VS_IN In)
   
 	matrix matWV, matWVP;
     
-	matWV = mul(g_WorldMatrix, g_ViewMatrix);
-	matWVP = mul(matWV, g_ProjMatrix);
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
     
 	Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
 

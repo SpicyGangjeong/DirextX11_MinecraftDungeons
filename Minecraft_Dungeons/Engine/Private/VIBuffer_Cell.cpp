@@ -102,7 +102,7 @@ CVIBuffer_Cell* CVIBuffer_Cell::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 	return pInstance;
 }
 
-CVIBuffer_Cell* CVIBuffer_Cell::Clone(void* pArg, CGameObject* pOwner)
+CComponent* CVIBuffer_Cell::Clone(void* pArg, CGameObject* pOwner)
 {
 	CVIBuffer_Cell* pInstance = new CVIBuffer_Cell(*this);
 	pInstance->m_pOwner = pOwner;

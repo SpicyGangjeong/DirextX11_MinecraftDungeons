@@ -13,6 +13,9 @@ CCell::CCell(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 {
+	if (nullptr == pPoints) {
+		return S_OK; // 로딩 전용
+	}
 	memcpy(m_vPoints, pPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END));
 
 	_float3			vLines[ENUM_CLASS(NAVI_LINE::END)] = {};
@@ -30,6 +33,8 @@ HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, pPoints);
 	if (nullptr == m_pVIBuffer)
 		return E_FAIL;
+
+	XMStoreFloat4(&m_vPlane, XMPlaneFromPoints( XMLoadFloat3(&m_vPoints[0]), XMLoadFloat3(&m_vPoints[1]), XMLoadFloat3(&m_vPoints[2])));
 
 	return S_OK;
 }
@@ -81,11 +86,55 @@ _bool CCell::Compare(_fvector vSourPoint, _fvector vDestPoint)
 	return false;
 }
 
+_float CCell::Compute_Height(_fvector vPoint)
+{
+	return (-m_vPlane.x * XMVectorGetX(vPoint) 
+		- m_vPlane.z * XMVectorGetZ(vPoint) - m_vPlane.w) / m_vPlane.y;
+}
+
+HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	if (UINT_MAX == m_iIndex) {
+		assert(false); // 초기화 되지 않은 정점 저장 시도
+		return E_FAIL;
+	}
+	WriteFile(hFile, &m_iIndex, sizeof(_uint), &dwByte, nullptr);
+	
+	WriteFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr);
+	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
+	WriteFile(hFile, m_NeighborIndices, sizeof(_int) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
+	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
+	return S_OK;
+}
+
+HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	if (!ReadFile(hFile, &m_iIndex, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, m_NeighborIndices, sizeof(_int) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, m_vPoints);
+	return S_OK;
+}
+
 HRESULT CCell::Render()
 {
-	m_pVIBuffer->Bind_Resources();
+	if (nullptr != m_pVIBuffer) {
+		m_pVIBuffer->Bind_Resources();
 
-	m_pVIBuffer->Render();
+		m_pVIBuffer->Render();
+	}
 
 	return S_OK;
 }

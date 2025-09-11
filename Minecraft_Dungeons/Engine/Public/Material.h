@@ -19,14 +19,14 @@ private:
 
 	vector<ID3D11ShaderResourceView*>		m_SRVs[AI_TEXTURE_TYPE_MAX];
 
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 public:
 	static CMaterial* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, const aiMaterial* pAIMaterial);
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 private:
 	vector<string>	m_strPath[AI_TEXTURE_TYPE_MAX];
 	HRESULT Initialize(const _char* pModelFilePath, const aiMaterial* pAIMaterial);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 	virtual HRESULT Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte);
 

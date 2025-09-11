@@ -95,7 +95,13 @@ public:
 	const char* const m_szLevelPaths[1] = {
 		"../Bin/Resources/Decode/lovika/levels/"
 	};
+	const char* const m_szMapSavePath[1] = {
+		"../Bin/Resources/Maps/"
+	};
 
+	_char m_szLevelSavePath[_MAX_PATH] = ".bin";
+	_char m_szDotsSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.dot";
+	_char m_szCellsSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.cel";
 
 	const char* const	m_szLevelMember[12] = {
 		"id",

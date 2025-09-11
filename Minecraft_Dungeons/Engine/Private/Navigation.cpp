@@ -30,29 +30,33 @@ CNavigation::CNavigation(const CNavigation& rhs)
 
 HRESULT CNavigation::Initialize_Prototype(const _tchar* pNavigationDataFiles)
 {
-	_ulong		dwByte = { };
-	HANDLE		hFile = CreateFile(pNavigationDataFiles, GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-	if (0 == hFile)
-		return E_FAIL;
-
-	while (true)
-	{
-		_float3		vPoints[ENUM_CLASS(NAVI_POINT::END)] = {};
-		if (!ReadFile(hFile, vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
+	if (nullptr != pNavigationDataFiles) {
+		_ulong		dwByte = { };
+		HANDLE		hFile = CreateFile(pNavigationDataFiles, GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+		if (0 == hFile)
 			return E_FAIL;
+
+		while (true)
+		{
+			_float3		vPoints[ENUM_CLASS(NAVI_POINT::END)] = {};
+			if (!ReadFile(hFile, vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			if (0 == dwByte)
+				break;
+
+			CCell* pCell = CCell::Create(m_pDevice, m_pContext, vPoints, (_uint)m_Cells.size());
+			if (nullptr == pCell)
+				return E_FAIL;
+
+			m_Cells.push_back(pCell);
 		}
-		if (0 == dwByte)
-			break;
 
-		CCell* pCell = CCell::Create(m_pDevice, m_pContext, vPoints, (_uint)m_Cells.size());
-		if (nullptr == pCell)
-			return E_FAIL;
-
-		m_Cells.push_back(pCell);
+		CloseHandle(hFile);
 	}
 
 #ifdef _DEBUG
-	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Effects(TEXT("../Bin/ShaderFiles/Shader_Cell.hlsl")));
+	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Effects(TEXT("FX_CELL")));
 	if (nullptr == m_pShader)
 		return E_FAIL;
 #endif
@@ -72,6 +76,10 @@ HRESULT CNavigation::Initialize(void* pArg)
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
 
 	return S_OK;
+}
+
+void CNavigation::Update(_fmatrix WorldMatrix) {
+		XMStoreFloat4x4(&m_WorldMatrix, WorldMatrix);
 }
 
 _bool CNavigation::isMove(_fvector vPosition)
@@ -99,20 +107,58 @@ _bool CNavigation::isMove(_fvector vPosition)
 	}
 }
 
+void CNavigation::Compute_Height(CTransform* pTransform)
+{
+	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&m_WorldMatrix)));
+
+
+	_float		fHeight = m_Cells[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
+
+	vLocalPos = XMVectorSetY(vLocalPos, fHeight);
+
+
+	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&m_WorldMatrix)));
+}
+
+vector<class CCell*>* CNavigation::Get_AccessCells()
+{
+	return &m_Cells;
+}
+
 #ifdef _DEBUG
 
 HRESULT CNavigation::Render()
 {
-	if (FAILED(m_pShader->Bind_Matrix("g_WorldMatrix", &m_WorldMatrix)))
+	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW))))
+		return E_FAIL;
+	if (FAILED(m_pShader->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ))))
 		return E_FAIL;
 
-	if (FAILED(m_pShader->Bind_Matrix("g_ViewMatrix", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW))))
-		return E_FAIL;
-	if (FAILED(m_pShader->Bind_Matrix("g_ProjMatrix", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ))))
+	_float4		vColor = { };
+	_float4x4	WorldMatrix = m_WorldMatrix;
+
+	if (-1 == m_iCurrentCellIndex){
+		WorldMatrix._42 += 0.15f;
+		vColor = _float4(0.f, 1.f, 1.f, 1.f);
+	}
+	else
+	{
+		WorldMatrix._42 += 0.25f;
+		vColor = _float4(1.f, 0.f, 0.f, 1.f);
+	}
+
+	if (FAILED(m_pShader->Bind_Matrix("g_matWorld", &WorldMatrix)))
 		return E_FAIL;
 
+	if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4))))
+		return E_FAIL;
 
 	m_pShader->Begin(0);
+
+	if (-1 != m_iCurrentCellIndex)
+	{
+		return m_Cells[m_iCurrentCellIndex]->Render();
+	}
 
 	for (auto& pCell : m_Cells)
 		pCell->Render();
@@ -160,6 +206,7 @@ CNavigation* CNavigation::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 
 	return pInstance;
 }
+
 
 CComponent* CNavigation::Clone(void* pArg, class CGameObject* pOwner)
 {

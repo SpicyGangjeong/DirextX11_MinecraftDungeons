@@ -43,13 +43,13 @@ public:
 	CBone* Clone();
 	virtual void Free() override;
 
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	static CBone* Create(const aiNode* pAINode, _int iParentIndex);
 private:
 	HRESULT Initialize(const aiNode* pAINode, _int iParentIndex);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 };
 

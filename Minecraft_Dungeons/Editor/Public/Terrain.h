@@ -1,10 +1,12 @@
-﻿#pragma once
+#pragma once
 
 #include "Editor_Define.h"
 #include "GameObject.h"
 
 NS_BEGIN(Engine)
+class CCell;
 class CVIBuffer_Terrain;
+class CNavigation;
 class CTexture;
 class CShader;
 NS_END
@@ -23,11 +25,12 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	vector<CCell*>* Get_AccessCells();
+	HRESULT Set_Dead();
 
 private:
-	CVIBuffer_Terrain* m_pVIBufferCom = { nullptr };
-	CTexture* m_pTextureCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
+	vector<CCell*>* m_pCells = {};
+	CNavigation* m_pNavigationCom = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

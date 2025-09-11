@@ -15,6 +15,7 @@
 #include "Animation.h"
 #include "Channel.h"
 #include "VIBuffer_ChunkTerrain.h"
+#include "VIBuffer_CellDot.h"
 
 NS_BEGIN(Engine)
 

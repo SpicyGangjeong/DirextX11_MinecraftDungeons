@@ -43,9 +43,6 @@
     <Filter Include="02.GameObjects\DebugCamera">
       <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Terrain">
-      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DummyObject">
       <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
     </Filter>
@@ -126,9 +123,6 @@
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Terrain</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Loader.h">
       <Filter>01.Level\00.Loading\Loader</Filter>
     </ClInclude>
@@ -177,7 +171,7 @@
     <ClInclude Include="..\Public\Chunk_Boundary.h">
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\NaviCell.h">
+    <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Chunk\Cell</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\NaviDot.h">
@@ -213,9 +207,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_MapViewer.cpp">
       <Filter>01.Level\02.MapViewer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\DebugCamera</Filter>
@@ -253,7 +244,7 @@
     <ClCompile Include="..\Private\Chunk_Boundary.cpp">
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\NaviCell.cpp">
+    <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Chunk\Cell</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\NaviDot.cpp">

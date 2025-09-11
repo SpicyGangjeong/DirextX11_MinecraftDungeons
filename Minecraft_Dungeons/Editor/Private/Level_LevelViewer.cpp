@@ -13,6 +13,7 @@
 #include "Chunk_Terrain.h"
 #include "Marker.h"
 #include "NaviDot.h"
+#include "Cell.h"
 
 
 CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -23,7 +24,10 @@ CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContex
 
 HRESULT CLevel_LevelViewer::Initialize()
 {
-	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
+	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -40,6 +44,7 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	Describe_SelectedChunk();
 	KeyInput();
 	Render_CellInfo();
+	Render_SaveLoadMenu();
 	if (m_bWelcome) {
 		Render_Welcome();
 		return;
@@ -56,7 +61,15 @@ HRESULT CLevel_LevelViewer::Render()
 	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
 	return S_OK;
 }
-
+HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag) 
+{
+	CTerrain* pTerrain = { nullptr };
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, nullptr, nullptr, (CGameObject**)(&pTerrain)))) {
+		return E_FAIL;
+	}
+	m_pCells = pTerrain->Get_AccessCells();
+	return S_OK;
+}
 HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
 	CDebugCamera::CAMERA_DEBUG_DESC			CameraDesc{};
@@ -87,9 +100,9 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 		strcat_s(szPath, m_szLevelName);
 		CInformation::GetInstance()->DecodeJson_Level(szPath);
 	}
-	GUI::InputText("SavePath", m_szLevelSavePath, _MAX_PATH);
+	GUI::InputText("SavePath", m_szMapName, _MAX_PATH);
 	if (GUI::Button("Load Chunk")) {
-		LoadAsBinary(m_szLevelSavePath);
+		LoadAsBinary();
 		
 		//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
 		//	CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTemplateMarker)))) {
@@ -108,12 +121,12 @@ HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
 	GUI::Begin("Selected_Chunk");
 	if (nullptr != m_pSelectedChunk) {
 		m_pSelectedChunk->Describe_Entity();
-		GUI::InputText("SavePath", m_szLevelSavePath, _MAX_PATH);
+		GUI::InputText("SavePath", m_szMapName, _MAX_PATH);
 		if (GUI::Button("Add_CombinedGroup")) {
 			m_CombinedChunk.push_back(m_pSelectedChunk);
 		}
 		if (GUI::Button("Save_SelectedChunk")) {
-			SaveAsBinary(m_szLevelSavePath);
+			SaveAsBinary();
 		}
 
 	}
@@ -138,22 +151,10 @@ void CLevel_LevelViewer::PlaceDot()
 			_uint iDotIndex = 0;
 			vector<CNaviDot*>::iterator iter = Find_Dot(iDotIndex, vHittedPosition);
 
-			if (m_vDotPos.end() == iter) { // 도트가 사전에 없었다면
-
-				// 새로운 도트를 만듬
-				CNaviDot::NAVIDOT_DESC Desc = { vHittedPosition };
-				m_pGameInstance->Add_GameObject_ToLayer<CNaviDot>(g_iStaticLevel,
-					CURRENT_LEVEL, LAYER_DOT, &Desc, nullptr, (CGameObject**)&pOut);
-				if (nullptr == pOut) {
-					assert(false);
+			if (m_Dots.end() == iter) { // 도트가 사전에 없었다면
+				
+				if (true == CreateNewDot(vHittedPosition, pOut)) {
 					return;
-				}
-
-				m_vDotPos.push_back(pOut); // 사전 갱신
-				m_pSelectedMainDot = pOut; // 메인도트 갱신
-				m_SelecetedDots.push_back(pOut); // 3점도트 갱신 (삼각형 생성용 )
-				if (3 < m_SelecetedDots.size()) { // 초과시 비우기
-					m_SelecetedDots.pop_front();
 				}
 			}
 			else { // 도트가 사전에 있었다면
@@ -185,9 +186,29 @@ void CLevel_LevelViewer::PlaceDot()
 	}
 }
 
+bool CLevel_LevelViewer::CreateNewDot(const _float3& vNewPos, CNaviDot*& pOut)
+{
+	// 새로운 도트를 만듬
+	CNaviDot::NAVIDOT_DESC Desc = { vNewPos };
+	m_pGameInstance->Add_GameObject_ToLayer<CNaviDot>(g_iStaticLevel,
+		CURRENT_LEVEL, LAYER_DOT, &Desc, nullptr, (CGameObject**)&pOut);
+	if (nullptr == pOut) {
+		assert(false);
+		return true;
+	}
+
+	m_Dots.push_back(pOut); // 사전 갱신
+	m_pSelectedMainDot = pOut; // 메인도트 갱신
+	m_SelecetedDots.push_back(pOut); // 3점도트 갱신 (삼각형 생성용 )
+	if (3 < m_SelecetedDots.size()) { // 초과시 비우기
+		m_SelecetedDots.pop_front();
+	}
+	return false;
+}
+
 vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _float3& vHittedPosition)
 {
-	vector<CNaviDot*>::iterator iter = find_if(m_vDotPos.begin(), m_vDotPos.end(), [&](CNaviDot* pDot)->_bool {
+	vector<CNaviDot*>::iterator iter = find_if(m_Dots.begin(), m_Dots.end(), [&](CNaviDot* pDot)->_bool {
 		if (true == pDot->Compare_Coord(vHittedPosition)) {
 			return true;
 		}
@@ -249,7 +270,7 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 	}
 	_uint iIndex = 0;
 	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Get_Component<CTransform>()->Get_State(STATE::POSITION)));
-	m_vDotPos.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
+	m_Dots.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
 	m_SelecetedDots.clear();
 	m_pSelectedMainDot = nullptr;
 }
@@ -259,6 +280,27 @@ HRESULT CLevel_LevelViewer::Render_UsedBlockID()
 	GUI::Text("Blocks");
 	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
+	}
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
+{
+	if (GUI::Button("Save_Cells")) {
+		SaveCellsAsBinary();
+	}
+	if (true == m_pCells->empty()) {
+		if (GUI::Button("Load_Cells")) {
+			LoadCellsAsBinary();
+		}
+	}
+	if (GUI::Button("Save_Dots")) {
+		SaveDotsAsBinary();
+	}
+	if (true == m_Dots.empty()) {
+		if (GUI::Button("Load_Dots")) {
+			LoadDotsAsBinary();
+		}
 	}
 	return S_OK;
 }
@@ -278,7 +320,12 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 	}
 	if (iSize == 3) {
 		if (GUI::Button("CreateCell")) {
-
+			_float3 vPos[3] = {};
+			for (int i = 0; i < 3; ++i) {
+				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+			}
+			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
+			m_pCells->push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
 		}
 	}
 	GUI::End();
@@ -397,9 +444,12 @@ HRESULT CLevel_LevelViewer::Describe_CombinedChunk()
 	return E_NOTIMPL;
 }
 
-HRESULT CLevel_LevelViewer::SaveAsBinary(_string strPath)
+HRESULT CLevel_LevelViewer::SaveAsBinary()
 {
-	_wstring wstrPath = CMyTools::ToWstring(strPath);
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".bin");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
 		GENERIC_WRITE, NULL,
 		NULL, CREATE_ALWAYS,
@@ -428,9 +478,12 @@ HRESULT CLevel_LevelViewer::SaveAsBinary(_string strPath)
 	return S_OK;
 }
 
-HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
+HRESULT CLevel_LevelViewer::LoadAsBinary()
 {
-	_wstring wstrPath = CMyTools::ToWstring(strPath);
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".bin");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
 		GENERIC_READ, NULL,
 		NULL, OPEN_EXISTING,
@@ -488,6 +541,149 @@ HRESULT CLevel_LevelViewer::LoadAsBinary(_string strPath)
 		}
 	}
 
+	CloseHandle(hFile);
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
+{
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".cel");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = (_uint)m_pCells->size();
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	for (_uint i = 0; i < iSize; ++i) {
+		if (FAILED((*m_pCells)[i]->SaveAsBinary(hFile, dwByte))) {
+			CloseHandle(hFile);
+			return E_FAIL;
+		}
+	}
+
+
+	CloseHandle(hFile);
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
+{
+
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".cel");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_READ, NULL,
+		NULL, OPEN_EXISTING,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_pCells->resize(iSize);
+	for (_uint i =0 ; i < iSize; ++i)
+	{
+		(*m_pCells)[i] = CCell::Create(m_pDevice, m_pContext);
+		(*m_pCells)[i]->LoadAsBinary(hFile, dwByte);
+	}
+	CloseHandle(hFile);
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::SaveDotsAsBinary()
+{
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".dot");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = (_uint)m_Dots.size();
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	for (_uint i = 0; i < iSize; ++i) {
+		m_Dots[i]->SaveAsBinary(hFile, dwByte);
+	}
+
+	CloseHandle(hFile);
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::LoadDotsAsBinary()
+{
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(m_szMapName);
+	temp.append(".dot");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_READ, NULL,
+		NULL, OPEN_EXISTING,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_Dots.reserve(iSize);
+	_vector vPos = {};
+	CNaviDot* pDot = { nullptr };
+	_float3 vNewPos = {};
+	for (_uint i = 0; i < iSize; ++i)
+	{
+		if (!ReadFile(hFile, &vPos, sizeof(_vector), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		XMStoreFloat3(&vNewPos, vPos);
+		CreateNewDot(vNewPos, pDot);
+	}
 	CloseHandle(hFile);
 
 	return S_OK;

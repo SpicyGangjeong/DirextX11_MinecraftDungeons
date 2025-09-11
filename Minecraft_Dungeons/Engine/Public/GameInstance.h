@@ -98,9 +98,9 @@ public:
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 #pragma endregion
 

@@ -82,6 +82,7 @@ HRESULT CBone::Initialize(const aiNode* pAINode, _int iParentIndex)
 	return S_OK;
 }
 
+
 HRESULT CBone::Initialize(HANDLE hFile, DWORD& dwByte)
 {
 	_uint iLength = { 0 };

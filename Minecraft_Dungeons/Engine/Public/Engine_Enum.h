@@ -33,7 +33,7 @@ enum class SD_KIND {
 	END
 };
 
-#ifndef ASSIMP_IMPORT
+#ifndef EDITOR_PROJECT
 enum aiTextureType {
     aiTextureType_NONE = 0,
     aiTextureType_DIFFUSE = 1,
@@ -68,7 +68,7 @@ enum aiTextureType {
     _aiTextureType_Force32Bit = INT_MAX
 #endif
 };
-#endif // !ASSIMP_IMPORT
+#endif // !EDITOR_PROJECT
 
 
 NS_END

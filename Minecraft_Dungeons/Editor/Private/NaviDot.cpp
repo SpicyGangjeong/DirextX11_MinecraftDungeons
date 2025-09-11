@@ -28,7 +28,6 @@ HRESULT CNaviDot::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
 	}
-
 	NAVIDOT_DESC* pDesc = static_cast<NAVIDOT_DESC*>(pArg);
 	m_vNewPos[0] = pDesc->vNewPos.x;
 	m_vNewPos[1] = pDesc->vNewPos.y;
@@ -42,7 +41,7 @@ HRESULT CNaviDot::Initialize(void* pArg)
 
 _bool CNaviDot::Compare_Coord(const _float3& pOther) const
 {
-	return 3.f > XMVectorGetX(XMVector3Length(XMLoadFloat3(&pOther) - m_pTransformCom->Get_State(STATE::POSITION)));
+	return 1.f > XMVectorGetX(XMVector3Length(XMLoadFloat3(&pOther) - m_pTransformCom->Get_State(STATE::POSITION)));
 }
 
 void CNaviDot::Priority_Update(_float fTimeDelta)
@@ -77,6 +76,13 @@ HRESULT CNaviDot::Render()
 	return S_OK;
 }
 
+HRESULT CNaviDot::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
+	WriteFile(hFile, &vPos, sizeof(_vector), &dwByte, nullptr);
+	return S_OK;
+}
+
 HRESULT CNaviDot::Set_Dead()
 {
 	m_isDead = true;
@@ -91,14 +97,14 @@ void CNaviDot::Highlight(_uint i)
 HRESULT CNaviDot::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 3.f;
+	DescTransfrom.fRadius = 1.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_CellVetex>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_CellDot>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}

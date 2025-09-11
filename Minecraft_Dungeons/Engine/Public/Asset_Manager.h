@@ -26,9 +26,9 @@ public: // MODEL_DESC
 
 	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
 	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 
 

@@ -190,6 +190,9 @@
     <Filter Include="99.Define\SHADER">
       <UniqueIdentifier>{748d48ca-e84f-4d0c-b676-003479d2da4e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Cell\VIBuffer_CellDot">
+      <UniqueIdentifier>{19882435-4d4e-4877-8f7f-a1ff984d339e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -726,6 +729,9 @@
     <ClInclude Include="..\Public\VIBuffer_Cell.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Cell</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_CellDot.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Cell\VIBuffer_CellDot</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -893,6 +899,9 @@
     <ClCompile Include="..\Private\VIBuffer_Cell.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Cell</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_CellDot.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Cell\VIBuffer_CellDot</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">
@@ -947,7 +956,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="..\Bin\SHADER\Shader_Cell.hlsl">
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_Cell.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
   </ItemGroup>
