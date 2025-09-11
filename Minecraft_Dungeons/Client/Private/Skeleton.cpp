@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Skeleton.h"
 #include "State_Skeleton.h"
 #include "Body_Skeleton.h"
@@ -203,6 +203,7 @@ void CSkeleton::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pFSMPart);
+	SAFE_RELEASE(m_pWeaponBowPart);
 	SAFE_RELEASE(m_pBodyPart);
 }
 
