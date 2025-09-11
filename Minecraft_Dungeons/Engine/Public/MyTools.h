@@ -43,6 +43,15 @@ public:
 		if (fA == fB) return 0.0f;
 		return (fValue - fA) / (fB - fA);
 	}
+	static void CorrectTriangleToUpHead(_float3& dotA, _float3& dotB, _float3& dotC) { // A -> B, A- >C 가 업벡터 방향으로 외적되도록 B C를 교정
+		_vector vDotA = XMLoadFloat3(&dotA);
+		_vector vDotB = XMLoadFloat3(&dotB);
+		_vector vDotC = XMLoadFloat3(&dotC);
+		_vector vCross = XMVector3Cross(vDotB - vDotA, vDotC - vDotA);
+		if (0 > XMVectorGetY(vCross)) {
+			swap(dotB, dotC);
+		}
+	}
 
 	static _bool IntersectTri(
 		const _fvector& vPos, const _fvector& vDir,

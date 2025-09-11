@@ -26,13 +26,14 @@ public:
 private:
 	CVIBuffer_Cell* m_pVIBufferCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
-
+	class CMarker* m_pMarker = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
+	virtual void Spread_Dead();// 본인이 죽었다는걸 인접 삼각형들에게 알림?
 
 public:
 	static CNaviCell* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
