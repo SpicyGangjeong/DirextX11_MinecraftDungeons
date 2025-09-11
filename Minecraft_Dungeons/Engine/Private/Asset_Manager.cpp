@@ -6,6 +6,7 @@
 #include "Material.h"
 #include "Bone.h"
 #include "Animation.h"
+#include "Cell.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -13,6 +14,82 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
 {
     SAFE_ADDREF(pDevice);
     SAFE_ADDREF(pContext);
+}
+
+HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
+{
+    if (nullptr != Find_Textures(wstrTextureKey)) {
+        return S_OK;
+    }
+
+    // Load_Cells
+    vector<class CCell*>* pCells = new vector<class CCell*>;
+    _ulong		dwByte = { };
+    HANDLE		hFile = CreateFile(pNavigationDataFiles, 
+        GENERIC_READ, 0, nullptr, 
+        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (0 == hFile){
+        return E_FAIL;
+    }
+
+    while (true)
+    {
+        _float3		vPoints[ENUM_CLASS(NAVI_POINT::END)] = {};
+        if (!ReadFile(hFile, vPoints,
+            sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END),
+            &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        if (0 == dwByte) {
+            break;
+        }
+        CCell* pCell = CCell::Create(m_pDevice, m_pContext, vPoints, (_uint)pCells->size());
+        if (nullptr == pCell) {
+            return E_FAIL;
+        }
+        pCells->push_back(pCell);
+    }
+    CloseHandle(hFile);
+
+    // SetUp_Neighbors
+    for (auto& pSourCell : *pCells)
+    {
+        for (auto& pDestCell : *pCells)
+        {
+            if (pSourCell == pDestCell)
+                continue;
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::A), pSourCell->Get_Point(NAVI_POINT::B)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::AB, pDestCell);
+            }
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::B), pSourCell->Get_Point(NAVI_POINT::C)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::BC, pDestCell);
+            }
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::C), pSourCell->Get_Point(NAVI_POINT::A)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::CA, pDestCell);
+            }
+        }
+    }
+
+    m_mapCells.emplace(wstrTextureKey, pCells);
+
+    return S_OK;
+}
+
+
+
+vector<CCell*>* CAsset_Manager::Find_Cells(const _wstring& wstrTextureKey)
+{
+    unordered_map<_wstring, vector<CCell*>*>::iterator iter = m_mapCells.find(wstrTextureKey);
+    if (iter == m_mapCells.end()) {
+        return nullptr;
+    }
+    return (*iter).second;
 }
 
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
@@ -499,7 +576,21 @@ CAsset_Manager* CAsset_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 void CAsset_Manager::Free()
 {
 	__super::Free();
-
+    {// Release Cells
+        unordered_map<_wstring, vector<CCell*>*>::iterator iter = m_mapCells.begin();
+        for (; iter != m_mapCells.end();) {
+            vector<CCell*>* pCells = (*iter).second;
+            vector<CCell*>::iterator vecIter = pCells->begin();
+            for (; vecIter != pCells->end();) {
+                SAFE_RELEASE((*vecIter));
+                vecIter = pCells->erase(vecIter);
+            }
+            pCells->clear();
+            Safe_Delete(pCells);
+            iter = m_mapCells.erase(iter);
+        }
+        m_mapCells.clear();
+    }
     { // Release SRV
         unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.begin();
         for (; iter != m_mapSRVs.end();) {

@@ -11,6 +11,10 @@ private:
 	CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CAsset_Manager() = default;
 
+public: // Cells
+	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
+	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
+
 public: // TEXTURE
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(const _wstring& wstrTextureKey);
@@ -37,12 +41,15 @@ public: // MODEL_DESC
 private:
 	_uint					m_iNumTextures = { };
 
+	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
+
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
 	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
-	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {};
-	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
-	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
+
+	unordered_map<_wstring, ID3D11RasterizerState*>								m_mapRasterizerStates = {};
+	unordered_map<_wstring, ID3D11BlendState*>									m_mapBlendStates = {};
+	unordered_map<_wstring, ID3D11DepthStencilState*>							m_mapDepthStencilState = {};
 
 
 	ID3D11Device* m_pDevice = { nullptr };

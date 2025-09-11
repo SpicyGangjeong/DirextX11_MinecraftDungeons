@@ -11,6 +11,17 @@ CCell::CCell(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	SAFE_ADDREF(m_pContext);
 }
 
+_vector CCell::Get_Point(NAVI_POINT ePoint)
+{
+	return XMLoadFloat3(&m_vPoints[ENUM_CLASS(ePoint)]);
+}
+
+void CCell::Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor) 
+{
+	m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;
+	SAFE_ADDREF(pNeighbor);
+}
+
 HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 {
 	if (nullptr == pPoints) {
@@ -115,7 +126,7 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	if (!ReadFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, m_NeighborIndices, sizeof(_int) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {

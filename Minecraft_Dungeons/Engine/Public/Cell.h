@@ -11,19 +11,11 @@ private:
 	virtual ~CCell() = default;
 
 public:
-	_vector Get_Point(NAVI_POINT ePoint) {
-		return XMLoadFloat3(&m_vPoints[ENUM_CLASS(ePoint)]);
-	}
-
-	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor) {
-		m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;
-		SAFE_ADDREF(pNeighbor);
-	}
+	_vector Get_Point(NAVI_POINT ePoint);
+	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor);
 
 public:
-	HRESULT Initialize(const _float3* vPoints, _uint iIndex);
 	_bool isIn(_fvector vPosition, _int* pNeighborIndex);
-
 	_bool Compare(_fvector vSourPoint, _fvector vDestPoint);
 	_float Compute_Height(_fvector vPoint);
 
@@ -32,7 +24,6 @@ public:
 #ifdef _DEBUG
 public:
 	HRESULT Render();
-
 #endif
 
 private:
@@ -50,6 +41,9 @@ private:
 #ifdef _DEBUG	
 	class CVIBuffer_Cell* m_pVIBuffer = { nullptr };
 #endif
+
+private:
+	HRESULT Initialize(const _float3* vPoints, _uint iIndex);
 
 public:
 	static CCell* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _float3* vPoints = nullptr, _uint iIndex = 0);
