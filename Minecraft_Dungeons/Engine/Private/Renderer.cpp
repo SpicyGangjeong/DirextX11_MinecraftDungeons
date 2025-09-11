@@ -57,7 +57,7 @@ void CRenderer::Refresh_Renderer()
 	XMStoreFloat4(&m_vPlanes[5], XMPlaneFromPoints(XMLoadFloat3(&m_CubeViewFrustum[3]), XMLoadFloat3(&m_CubeViewFrustum[2]), XMLoadFloat3(&m_CubeViewFrustum[7])));
 }
 
-HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject)
+HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject, _float4& vPos, _float fCullRadius)
 {
 	if (nullptr == pRenderObject)
 		return E_FAIL;
@@ -72,9 +72,6 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 		SAFE_ADDREF(pRenderObject);
 		return S_OK;
 	}
-	CTransform* pTransform = pRenderObject->Get_Component<CTransform>();
-	_float4 vPos = {}; XMStoreFloat4(&vPos, pTransform->Get_State(STATE::POSITION));
-	_float fCullRadius = pTransform->Get_Radius();
 	for (int i = 0; i < 6; ++i) {
 		if (XMVectorGetX(XMVector4Dot(XMLoadFloat4(&m_vPlanes[i]), XMLoadFloat4(&vPos))) + fCullRadius < 0) {
 			bPossible = false;

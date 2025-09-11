@@ -187,9 +187,6 @@
     <Filter Include="02.Element\03.Component\02.VIBuffer\Cell">
       <UniqueIdentifier>{b6fcdefe-ce72-4a5e-ac92-f84305b135d1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\02.VIBuffer\Cell\CellVertex">
-      <UniqueIdentifier>{896f5e1c-56f0-4e1c-a186-aa53e9c12446}</UniqueIdentifier>
-    </Filter>
     <Filter Include="99.Define\SHADER">
       <UniqueIdentifier>{748d48ca-e84f-4d0c-b676-003479d2da4e}</UniqueIdentifier>
     </Filter>
@@ -729,9 +726,6 @@
     <ClInclude Include="..\Public\VIBuffer_Cell.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Cell</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\VIBuffer_CellVetex.h">
-      <Filter>02.Element\03.Component\02.VIBuffer\Cell\CellVertex</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -898,9 +892,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_Cell.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Cell</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\VIBuffer_CellVetex.cpp">
-      <Filter>02.Element\03.Component\02.VIBuffer\Cell\CellVertex</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

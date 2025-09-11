@@ -42,7 +42,8 @@ void CNaviCell::Update(_float fTimeDelta)
 
 void CNaviCell::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CNaviCell::Render()
@@ -82,6 +83,11 @@ HRESULT CNaviCell::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	return S_OK;
+}
+
+void CNaviCell::Spread_Dead()
+{
+
 }
 
 CNaviCell* CNaviCell::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

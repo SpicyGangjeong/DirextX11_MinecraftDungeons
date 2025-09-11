@@ -48,7 +48,8 @@ void CBody_RedStoneMonstrosity::Update(_float fTimeDelta)
 
 void CBody_RedStoneMonstrosity::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CBody_RedStoneMonstrosity::Render()

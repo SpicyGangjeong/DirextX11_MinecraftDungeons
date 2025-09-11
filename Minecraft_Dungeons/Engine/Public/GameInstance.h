@@ -85,7 +85,7 @@ public:
 
 
 #pragma region RENDERER
-	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
 
 #pragma endregion
 

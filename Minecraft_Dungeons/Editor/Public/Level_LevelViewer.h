@@ -33,7 +33,7 @@ private:
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	const _char* m_szLevelName = "spidercave.json";
+	const _char* m_szLevelName = "lobby.json";
 	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
 	_string item_Log = "LOG\n";
 

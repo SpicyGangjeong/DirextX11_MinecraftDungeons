@@ -45,7 +45,8 @@ void CCollider_Player::Update(_float fTimeDelta)
 
 void CCollider_Player::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this);
+	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CCollider_Player::Render()

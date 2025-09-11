@@ -272,9 +272,9 @@ void CGameInstance::Clear_Objects_With_Layers(_uint iLevelIndex)
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
-HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject)
+HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject, _float4& vPos, _float fCullRadius)
 {
-	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject);
+	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
 HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {

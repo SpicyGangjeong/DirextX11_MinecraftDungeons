@@ -13,7 +13,7 @@ private:
 public:
 	void	Refresh_Renderer();
 	void	Render();
-	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
 
 private:
 	ID3D11Device*											m_pDevice = { nullptr };

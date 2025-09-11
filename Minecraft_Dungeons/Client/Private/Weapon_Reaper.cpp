@@ -52,7 +52,8 @@ void CWeapon_Reaper::Update(_float fTimeDelta)
 void CWeapon_Reaper::Late_Update(_float fTimeDelta)
 {
 	if (*m_pStance == STANCE::REAPER) {
-		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
 

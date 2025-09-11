@@ -44,7 +44,8 @@ void CChunk_Terrain::Update(_float fTimeDelta)
 void CChunk_Terrain::Late_Update(_float fTimeDelta)
 {
 	if (m_bRender) {
-		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
 
