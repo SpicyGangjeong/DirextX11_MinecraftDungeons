@@ -25,10 +25,10 @@ private:
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Monster(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Effect(const _wstring& strLayerTag);
-	HRESULT LoadChunksAsBinary(_string strPath);
+	HRESULT LoadChunksAsBinary();
 
-
-	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
+	_char m_szMapName[_MAX_PATH] = "Level_03";
 	vector<class CChunk*> m_CombinedChunk = {};
 public:
 	static CLevel_GamePlay* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

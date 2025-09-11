@@ -29,12 +29,7 @@ public:
 	void Move(_fvector fvMovement);
 	void Rotate(_float fRadian);
 private:
-	_uint m_iWidthX = {};
-	_uint m_iWidthY = {};
-	_uint m_iWidthZ = {};
 	class CChunk_Block* m_pBlocks = { nullptr };
-	class CChunk_Terrain* m_pTerrain_Height = { nullptr };
-	class CChunk_Terrain* m_pTerrain_Walkable = { nullptr };
 
 	_string m_strPathWithID = {};
 private:

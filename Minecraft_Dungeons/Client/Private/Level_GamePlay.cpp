@@ -160,9 +160,12 @@ HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::LoadChunksAsBinary(_string strPath)
+HRESULT CLevel_GamePlay::LoadChunksAsBinary()
 {
-	_wstring wstrPath = CMyTools::ToWstring(strPath);
+	_string temp = m_szMapPath;
+	temp.append(m_szMapName);
+	temp.append(".bin");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
 		GENERIC_READ, NULL,
 		NULL, OPEN_EXISTING,

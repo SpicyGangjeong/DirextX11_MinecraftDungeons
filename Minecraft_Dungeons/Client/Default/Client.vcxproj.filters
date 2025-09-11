@@ -169,9 +169,6 @@
     <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Block">
       <UniqueIdentifier>{7508c630-8f18-46be-b8e3-384ee9eba038}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
-      <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State">
       <UniqueIdentifier>{18efe09b-f42a-4b69-a0db-1e35465d6230}</UniqueIdentifier>
     </Filter>
@@ -373,6 +370,9 @@
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog">
       <UniqueIdentifier>{8519caf0-c865-448f-bafd-315d6e20ef3c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Environment\Terrain">
+      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -521,9 +521,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Chunk_Terrain.h">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Camera_Player.h">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -699,6 +696,9 @@
     <ClInclude Include="..\Public\Weapon_Valtan.h">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -848,9 +848,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Camera_Player.cpp">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -1022,6 +1019,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Valtan.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

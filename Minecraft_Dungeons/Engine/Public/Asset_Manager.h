@@ -5,6 +5,8 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CAsset_Manager final : public CBase
 {
+	// 게임 표면상의 에셋(외부 모델, 데이터파일, 파싱, 바이너리파일 등)을 위한 매니저
+	// 각종 임시 상태를 담아두는 저장소, 게임의 클래스의 변형을 주기 위한 에셋들
 private:
 	CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CAsset_Manager() = default;

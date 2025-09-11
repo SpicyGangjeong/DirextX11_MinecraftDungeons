@@ -175,6 +175,7 @@
     <ClInclude Include="..\Public\State_Skeleton_Shot.h" />
     <ClInclude Include="..\Public\State_Skeleton_Stun.h" />
     <ClInclude Include="..\Public\State_Skeleton_Walk.h" />
+    <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Valtan.h" />
     <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
@@ -184,7 +185,6 @@
     <ClInclude Include="..\Public\CharacterPannel.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
-    <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\Client_Enum.h" />
     <ClInclude Include="..\Public\Collider_Player.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
@@ -285,6 +285,7 @@
     <ClCompile Include="..\Private\State_Skeleton_Shot.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Stun.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Walk.cpp" />
+    <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Valtan.cpp" />
     <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
@@ -294,7 +295,6 @@
     <ClCompile Include="..\Private\CharacterPannel.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
-    <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\IdentityProgressBar.cpp" />
     <ClCompile Include="..\Private\Collider_Player.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
