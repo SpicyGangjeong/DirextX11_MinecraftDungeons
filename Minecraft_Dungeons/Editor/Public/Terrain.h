@@ -5,16 +5,17 @@
 
 NS_BEGIN(Engine)
 class CCell;
-class CVIBuffer_Terrain;
 class CNavigation;
-class CTexture;
-class CShader;
 NS_END
 
 NS_BEGIN(Editor)
 
 class CTerrain final : public CGameObject
 {
+public:
+	typedef struct tagTerrainDesc {
+		vector<CCell*>* pCells = { nullptr };
+	}TERRAIN_DESC;
 private:
 	CTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CTerrain(const CTerrain& rhs);
@@ -25,8 +26,6 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-	vector<CCell*>* Get_AccessCells();
-	HRESULT Set_Dead();
 
 private:
 	vector<CCell*>* m_pCells = {};

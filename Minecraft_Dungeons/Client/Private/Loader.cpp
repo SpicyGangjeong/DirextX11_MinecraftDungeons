@@ -309,6 +309,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
+		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
+		return E_FAIL;
+	}
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
@@ -363,6 +367,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
+
+	if (FAILED(m_pGameInstance->Load_Cells(TEXT("../Bin/Resources/Maps/Level_02.cel"), TEXT("Level_02")))) {
+		return E_FAIL;
+	}
 
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 

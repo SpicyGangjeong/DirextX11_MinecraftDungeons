@@ -11,8 +11,8 @@ class ENGINE_DLL CNavigation final : public CComponent
 public:
 	typedef struct tagNavigaionDesc
 	{
-		_int				iCurrentCellIndex = { -1 };
-		vector<class CCell*>* m_pCells = { nullptr };
+		_int					iCurrentCellIndex = { -1 };
+		vector<class CCell*>*	pCells = { nullptr };
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

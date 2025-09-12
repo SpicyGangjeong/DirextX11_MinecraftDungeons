@@ -19,7 +19,6 @@ _vector CCell::Get_Point(NAVI_POINT ePoint)
 void CCell::Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor) 
 {
 	m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;
-	SAFE_ADDREF(pNeighbor);
 }
 
 HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)

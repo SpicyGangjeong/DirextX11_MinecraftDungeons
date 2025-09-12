@@ -21,12 +21,13 @@ HRESULT CTerrain::Initialize_Prototype()
 
 HRESULT CTerrain::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg)))
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Components(pArg)))
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
-
+	}
 
 	return S_OK;
 }
@@ -54,26 +55,29 @@ HRESULT CTerrain::Render()
 	return S_OK;
 }
 
-vector<class CCell*>* CTerrain::Get_AccessCells()
-{
-	return m_pCells;
-}
 HRESULT CTerrain::Ready_Components(void* pArg)
 {
-	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = FLT_MAX;
-	DescTransfrom.fRotationPerSec = 0.f;
-	DescTransfrom.fSpeedPerSec = 0.f;
-
-	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+	CTransform::TRANSFORM_DESC DescTransform = {};
+	DescTransform.fRadius = FLT_MAX;
+	DescTransform.fRotationPerSec = 0.f;
+	DescTransform.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransform))) {
 		return E_FAIL;
 	}
 
-	m_pNavigationCom = m_pGameInstance->Clone_Prototype<CNavigation>(g_iStaticLevel, nullptr);
-	if (nullptr == m_pNavigationCom){
+	if (nullptr == pArg) {
+		assert(false);
 		return E_FAIL;
 	}
-	m_pCells = m_pNavigationCom->Get_AccessCells();
+
+	TERRAIN_DESC* pDesc = static_cast<TERRAIN_DESC*>(pArg);
+	m_pCells = pDesc->pCells;
+	CNavigation::NAVIGATION_DESC pDescNavigation = {};
+	pDescNavigation.iCurrentCellIndex = -1;
+	pDescNavigation.pCells = m_pCells;
+	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }

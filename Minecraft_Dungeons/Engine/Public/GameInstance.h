@@ -90,6 +90,8 @@ public:
 #pragma endregion
 
 #pragma region ASSET_MANAGER
+	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
+	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);

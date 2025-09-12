@@ -51,9 +51,10 @@ HRESULT CLevel_GamePlay::Initialize()
 	if (FAILED(Ready_Layer_Effect(LAYER_EFFECT))) {
 		return E_FAIL;
 	}
-	//if (FAILED(LoadChunksAsBinary(m_szLevelSavePath))) {
-	//	return E_FAIL;
-	//}
+
+	if (FAILED(Ready_Layer_Chunk(LAYER_CHUNK))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -94,7 +95,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI))) {
+	CTerrain::TERRAIN_DESC DescTerrain = {};
+	DescTerrain.pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CELL, &DescTerrain))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -102,6 +105,9 @@ HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Chunk(const _wstring& strLayerTag)
 {
+	if (FAILED(LoadChunksAsBinary())) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

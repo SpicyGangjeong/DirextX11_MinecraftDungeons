@@ -281,6 +281,14 @@ HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring&
 	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
 }
 
+HRESULT CGameInstance::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey) 
+{
+	return m_pAsset_Manager->Load_Cells(pNavigationDataFiles, wstrTextureKey);
+}
+vector<class CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey) 
+{
+	return m_pAsset_Manager->Find_Cells(wstrTextureKey);
+}
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
 {
 	return m_pAsset_Manager->Load_Texture(eType, pTextureFilePath, wstrTextureKey, iNumTextures);

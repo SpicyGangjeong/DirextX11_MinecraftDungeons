@@ -27,9 +27,6 @@ HRESULT CLevel_LevelViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
-	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -63,11 +60,11 @@ HRESULT CLevel_LevelViewer::Render()
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag) 
 {
-	CTerrain* pTerrain = { nullptr };
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, nullptr, nullptr, (CGameObject**)(&pTerrain)))) {
+	CTerrain::TERRAIN_DESC Desc = {};
+	Desc.pCells = &m_pCells;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &Desc))) {
 		return E_FAIL;
 	}
-	m_pCells = pTerrain->Get_AccessCells();
 	return S_OK;
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
@@ -110,6 +107,9 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 		//	return E_FAIL;
 		//}
 		//m_pSelectedMarker = m_pTemplateMarker;
+	}
+	if (GUI::Button("StartNav")) {
+		Ready_Layer_BackGround(LAYER_BACKGROUND);
 	}
 	GUI::End();
 	return S_OK; 
@@ -289,7 +289,7 @@ HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
 	if (GUI::Button("Save_Cells")) {
 		SaveCellsAsBinary();
 	}
-	if (true == m_pCells->empty()) {
+	if (true == m_pCells.empty()) {
 		if (GUI::Button("Load_Cells")) {
 			LoadCellsAsBinary();
 		}
@@ -325,7 +325,14 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
 			}
 			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
-			m_pCells->push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
+			m_pCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
+		}
+	}
+	if (NOT(m_pCells.empty())) {
+		if (GUI::Button("EraseLastCell")) {
+			SAFE_RELEASE(m_pCells.back());
+			m_pCells.pop_back();
+			m_iCellIndex--;
 		}
 	}
 	GUI::End();
@@ -566,10 +573,10 @@ HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
 
 	DWORD	dwByte(0);
 
-	_uint iSize = (_uint)m_pCells->size();
+	_uint iSize = (_uint)m_pCells.size();
 	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
 	for (_uint i = 0; i < iSize; ++i) {
-		if (FAILED((*m_pCells)[i]->SaveAsBinary(hFile, dwByte))) {
+		if (FAILED(m_pCells[i]->SaveAsBinary(hFile, dwByte))) {
 			CloseHandle(hFile);
 			return E_FAIL;
 		}
@@ -588,31 +595,17 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 	temp.append(m_szMapName);
 	temp.append(".cel");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
-	HANDLE	hFile = CreateFile(wstrPath.c_str(),
-		GENERIC_READ, NULL,
-		NULL, OPEN_EXISTING,
-		FILE_ATTRIBUTE_NORMAL, NULL
-	);
 
-	if (hFile == INVALID_HANDLE_VALUE)
-	{
-		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(m_szMapName));
+
+	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(m_szMapName));
+
+	for (auto& pCell : m_pCells) {
+		SAFE_ADDREF(pCell);
+	}
+	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
 		return E_FAIL;
 	}
-
-	DWORD	dwByte(0);
-
-	_uint iSize = {};
-	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	m_pCells->resize(iSize);
-	for (_uint i =0 ; i < iSize; ++i)
-	{
-		(*m_pCells)[i] = CCell::Create(m_pDevice, m_pContext);
-		(*m_pCells)[i]->LoadAsBinary(hFile, dwByte);
-	}
-	CloseHandle(hFile);
 
 	return S_OK;
 }
@@ -706,4 +699,8 @@ void CLevel_LevelViewer::Free()
 {
 	__super::Free();
 	SAFE_RELEASE(m_pSelectedChunk);
+	for (auto& pCell : m_pCells) {
+		SAFE_RELEASE(pCell);
+	}
+	m_pCells.clear();
 }

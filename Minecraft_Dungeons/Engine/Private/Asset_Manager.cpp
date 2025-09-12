@@ -18,7 +18,7 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
 
 HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
 {
-    if (nullptr != Find_Textures(wstrTextureKey)) {
+    if (nullptr != Find_Cells(wstrTextureKey)) {
         return S_OK;
     }
 
@@ -32,21 +32,17 @@ HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _ws
         return E_FAIL;
     }
 
-    while (true)
+    _uint iSize = {};
+    if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    for (_uint i = 0; i < iSize; ++i)
     {
-        _float3		vPoints[ENUM_CLASS(NAVI_POINT::END)] = {};
-        if (!ReadFile(hFile, vPoints,
-            sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END),
-            &dwByte, nullptr)) {
-            return E_FAIL;
-        }
-        if (0 == dwByte) {
-            break;
-        }
-        CCell* pCell = CCell::Create(m_pDevice, m_pContext, vPoints, (_uint)pCells->size());
+        CCell* pCell = CCell::Create(m_pDevice, m_pContext);
         if (nullptr == pCell) {
             return E_FAIL;
         }
+        pCell->LoadAsBinary(hFile, dwByte);
         pCells->push_back(pCell);
     }
     CloseHandle(hFile);

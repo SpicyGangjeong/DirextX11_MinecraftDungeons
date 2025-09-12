@@ -3,6 +3,7 @@
 #include "Client_Define.h"
 #include "GameObject.h"
 NS_BEGIN(Engine)
+class CCell;
 class CNavigation;
 NS_END
 
@@ -12,7 +13,7 @@ class CTerrain : public CGameObject
 {
 public:
 	typedef struct tagTerrainDesc {
-
+		vector<CCell*>* pCells = { nullptr };
 	}TERRAIN_DESC;
 private:
 	CTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -26,6 +27,7 @@ public:
 	virtual HRESULT Render() override;
 
 private:
+	vector<CCell*>* m_pCells = {};
 	CNavigation* m_pNavigationCom = { nullptr };
 
 private:

@@ -15,39 +15,36 @@ CNavigation::CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 CNavigation::CNavigation(const CNavigation& rhs)
 	: CComponent(rhs)
-#ifdef _DEBUG
-	, m_pShader{ rhs.m_pShader }
-#endif
 {
-#ifdef _DEBUG
-	SAFE_ADDREF(m_pShader);
-#endif
 }
 
 HRESULT CNavigation::Initialize_Prototype()
 {
-#ifdef _DEBUG
-	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Effects(TEXT("FX_CELL")));
-	if (nullptr == m_pShader)
-		return E_FAIL;
-#endif
 	return S_OK;
 }
 
 HRESULT CNavigation::Initialize(void* pArg)
 {
-	if (nullptr == pArg)
+	if (nullptr == pArg){
 		return S_OK;
+	}
+
+#ifdef _DEBUG
+	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Effects(TEXT("FX_CELL")));
+	if (nullptr == m_pShader){
+		return E_FAIL;
+	}
+#endif
 
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-	m_pCells = pDesc->m_pCells;
+	m_pCells = pDesc->pCells;
 
-	for (auto pCell : *m_pCells)
-		SAFE_RELEASE(pCell);
+	for (auto pCell : *m_pCells){
+		SAFE_ADDREF(pCell);
+	}
 
-	m_pCells->clear();
 	return S_OK;
 }
 
@@ -75,8 +72,9 @@ _bool CNavigation::isMove(_fvector vPosition)
 			m_iCurrentCellIndex = iNeighborIndex;
 			return true;
 		}
-		else
+		else{
 			return false;
+		}
 	}
 }
 
@@ -97,29 +95,34 @@ void CNavigation::Compute_Height(CTransform* pTransform)
 
 HRESULT CNavigation::Render()
 {
-	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW))))
+	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))){
 		return E_FAIL;
-	if (FAILED(m_pShader->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ))))
+	}
+	if (FAILED(m_pShader->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))){
 		return E_FAIL;
+	}
 
 	_float4		vColor = { };
 	_float4x4	WorldMatrix = s_WorldMatrix;
-
-	if (-1 == m_iCurrentCellIndex){
-		WorldMatrix._42 += 0.15f;
-		vColor = _float4(0.f, 1.f, 1.f, 1.f);
-	}
-	else
 	{
-		WorldMatrix._42 += 0.25f;
-		vColor = _float4(1.f, 0.f, 0.f, 1.f);
+		if (-1 != m_iCurrentCellIndex) {
+			WorldMatrix._42 += 0.25f;
+			vColor = _float4(1.f, 0.f, 0.f, 1.f);
+		}
+		else
+		{
+			WorldMatrix._42 += 0.15f;
+			vColor = _float4(0.f, 1.f, 1.f, 1.f);
+		}
 	}
 
-	if (FAILED(m_pShader->Bind_Matrix("g_matWorld", &WorldMatrix)))
+	if (FAILED(m_pShader->Bind_Matrix("g_matWorld", &WorldMatrix))){
 		return E_FAIL;
+	}
 
-	if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4))))
+	if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4)))){
 		return E_FAIL;
+	}
 
 	m_pShader->Begin(0);
 
@@ -128,8 +131,9 @@ HRESULT CNavigation::Render()
 		return (*m_pCells)[m_iCurrentCellIndex]->Render();
 	}
 
-	for (auto pCell :*m_pCells)
+	for (auto pCell :*m_pCells){
 		pCell->Render();
+	}
 
 	return S_OK;
 }
@@ -170,11 +174,12 @@ void CNavigation::Free()
 #ifdef _DEBUG
 	SAFE_RELEASE(m_pShader);
 #endif
-
-	for (auto pCell : *m_pCells)
-		SAFE_RELEASE(pCell);
-
-	m_pCells->clear();
+	if (true == m_bCloned) {
+		for (CCell* pCell : *m_pCells) {
+			SAFE_RELEASE(pCell);
+		}
+		m_pCells = nullptr; // 벡터포인터라서 clear를 부르면 안되고 nullptr 을 가리키게 해야함
+	}
 }
 
 void CNavigation::Describe_Entity()

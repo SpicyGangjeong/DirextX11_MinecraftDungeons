@@ -27,8 +27,8 @@ private:
 	HRESULT Ready_Layer_Effect(const _wstring& strLayerTag);
 	HRESULT LoadChunksAsBinary();
 
-	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
-	_char m_szMapName[_MAX_PATH] = "Level_03";
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
+	_char m_szMapName[_MAX_PATH] = "Level_02";
 	vector<class CChunk*> m_CombinedChunk = {};
 public:
 	static CLevel_GamePlay* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

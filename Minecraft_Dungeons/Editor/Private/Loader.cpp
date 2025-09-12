@@ -143,9 +143,6 @@ HRESULT CLoader::Loading_For_Logo()
 	}
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CNavigation>(g_iStaticLevel, CNavigation::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	/* For.Prototype_GameObject_Terrain */
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(g_iStaticLevel, CTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;

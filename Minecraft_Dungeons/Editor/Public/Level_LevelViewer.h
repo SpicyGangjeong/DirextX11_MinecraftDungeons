@@ -35,12 +35,12 @@ private:
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
 	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	_char m_szMapName[_MAX_PATH] = "Level_03";
+	_char m_szMapName[_MAX_PATH] = "Level_02";
 
-	const _char* m_szLevelName = "lobby.json";
+	const _char* m_szLevelName = "underhalls.json";
 	_string item_Log = "LOG\n";
 
-	vector<CCell*>* m_pCells = {};
+	vector<CCell*> m_pCells = {};
 	vector<class CNaviDot*> m_Dots = {};
 	deque<class CNaviDot*> m_SelecetedDots = {};
 	class CNaviDot* m_pSelectedMainDot = { nullptr };
