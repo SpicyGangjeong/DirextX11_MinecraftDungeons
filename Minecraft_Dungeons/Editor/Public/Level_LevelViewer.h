@@ -44,6 +44,7 @@ private:
 	vector<CNaviDot*>						m_Dots = {};							// 현재 맵에 깔려있는 도트
 	vector<CChunk_Terrain*>					m_pGeneratedTerrain = {};				// 바이너리 로더에 의해 불러와진 맵, 도트 피킹가능
 
+	MARKER_DESC								m_descMarker = {};
 
 private:
 	virtual HRESULT Initialize() override;
@@ -75,6 +76,9 @@ private:
 
 	HRESULT SaveDotsAsBinary();
 	HRESULT LoadDotsAsBinary();
+
+	HRESULT SaveMarkersAsBinary();
+	HRESULT LoadMarkersAsBinary();
 
 public:
 	static CLevel_LevelViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

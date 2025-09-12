@@ -27,6 +27,7 @@ HRESULT CLevel_LevelViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
+	m_descMarker.vRotationDegree = { 0.f, 0.f, 0.f }; m_descMarker.vScale = { 1.f, 1.f, 1.f };
 	return S_OK;
 }
 
@@ -177,22 +178,21 @@ void CLevel_LevelViewer::KeyInput()
 			return;
 		}
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-			MARKER_DESC DescMarker = {};
-			if (FAILED(m_pTerrain->IsPicked(DescMarker.iCellIndex, DescMarker.vTranslation))) {
+			if (FAILED(m_pTerrain->IsPicked(m_descMarker.iCellIndex, m_descMarker.vTranslation))) {
 				return;
 			}
-			unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(DescMarker.iCellIndex);
+			unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(m_descMarker.iCellIndex);
 			if (m_Markers.end() == iter) {
-				XMStoreFloat4(&DescMarker.vRotationQuaternion, XMQuaternionIdentity());
-				DescMarker.vScale = { 1.f, 1.f, 1.f };
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_MARKER, &DescMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, 
+					CURRENT_LEVEL, LAYER_MARKER, &m_descMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
 					assert(false);
 					return;
 				}
-				m_Markers.emplace(DescMarker.iCellIndex, m_pSelectedMarker);
+				m_Markers.emplace(m_descMarker.iCellIndex, m_pSelectedMarker);
 			}
 			else {
 				m_pSelectedMarker = (*iter).second;
+				m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
 			}
 
 		}
@@ -229,6 +229,14 @@ HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
 			LoadDotsAsBinary();
 		}
 	}
+	if (GUI::Button("Save_Markers")) {
+		SaveMarkersAsBinary();
+	}
+	if (true == m_Markers.empty()) {
+		if (GUI::Button("Load_Markers")) {
+			LoadMarkersAsBinary();
+		}
+	}
 	return S_OK;
 }
 
@@ -263,6 +271,21 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		}
 	}
 	GUI::End();
+	if (m_pSelectedMarker) {
+		GUI::Begin("Selected Marker");
+		m_pSelectedMarker->Describe_Entity();
+		if (GUI::Button("COPY")) {
+			m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
+		}
+		GUI::PushID(1);
+		GUI::Text("Copied Desc");
+		GUI::Text("vPosition, %.1f , %.1f , %.1f ", m_descMarker.vTranslation.x, m_descMarker.vTranslation.y, m_descMarker.vTranslation.z);
+		GUI::Text("vDegrees, %.1f , %.1f , %.1f ", m_descMarker.vRotationDegree.x, m_descMarker.vRotationDegree.y, m_descMarker.vRotationDegree.z);
+		GUI::Text("iUnitCode, %d", m_descMarker.iUnitCode);
+		GUI::Text("iUnitDescribe, %d", m_descMarker.iUnitDescribe);
+		GUI::PopID();
+		GUI::End();
+	}
 	return S_OK;
 }
 HRESULT CLevel_LevelViewer::LoadAsBinary()
@@ -376,11 +399,13 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 
 	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
 
-	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
-
-	for (auto& pCell : m_pCells) {
-		SAFE_ADDREF(pCell);
+	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
+	
+	if (nullptr != pCells) {
+		m_pCells = *pCells;
+		m_iCellIndex = (_uint)pCells->size();
 	}
+
 	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
 		return E_FAIL;
 	}
@@ -460,6 +485,76 @@ HRESULT CLevel_LevelViewer::LoadDotsAsBinary()
 	return S_OK;
 }
 
+HRESULT CLevel_LevelViewer::SaveMarkersAsBinary()
+{
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInformation::GetInstance()->m_szMapName);
+	temp.append(".mar");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = (_uint)m_Markers.size();
+	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+	for (pair<_int, CMarker*> pairMarker : m_Markers) {
+		pairMarker.second->SaveAsBinary(hFile, dwByte);
+	}
+
+	CloseHandle(hFile);
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::LoadMarkersAsBinary()
+{
+	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInformation::GetInstance()->m_szMapName);
+	temp.append(".mar");
+	_wstring wstrPath = CMyTools::ToWstring(temp);
+	HANDLE	hFile = CreateFile(wstrPath.c_str(),
+		GENERIC_READ, NULL,
+		NULL, OPEN_EXISTING,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+
+	_uint iSize = {};
+	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	m_Markers.reserve(iSize);
+	_vector vPos = {};
+	CMarker* pMarker = { nullptr };
+	_float3 vNewPos = {};
+	for (_uint i = 0; i < iSize; ++i)
+	{
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_MARKER, nullptr, nullptr, (CGameObject**)(&pMarker)))) {
+			return E_FAIL;
+		}
+		pMarker->LoadAsBinary(hFile, dwByte);
+		m_Markers.emplace(pMarker->Get_MarkerDesc()->iCellIndex, pMarker);
+	}
+	CloseHandle(hFile);
+	return S_OK;
+}
+
 CLevel_LevelViewer* CLevel_LevelViewer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
 	CLevel_LevelViewer* pInstance = new CLevel_LevelViewer(pDevice, pContext, eLevelID);
@@ -476,8 +571,4 @@ CLevel_LevelViewer* CLevel_LevelViewer::Create(ID3D11Device* pDevice, ID3D11Devi
 void CLevel_LevelViewer::Free()
 {
 	__super::Free();
-	for (auto& pCell : m_pCells) {
-		SAFE_RELEASE(pCell);
-	}
-	m_pCells.clear();
 }

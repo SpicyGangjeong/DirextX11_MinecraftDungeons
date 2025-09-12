@@ -95,6 +95,9 @@ void CNavigation::Compute_Height(CTransform* pTransform)
 
 HRESULT CNavigation::Render()
 {
+	if (nullptr == m_pCells) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))){
 		return E_FAIL;
 	}

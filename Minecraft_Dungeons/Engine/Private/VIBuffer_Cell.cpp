@@ -21,7 +21,7 @@ HRESULT CVIBuffer_Cell::Initialize_Prototype(const _float3* pPoints)
 	m_iIndexStride = 2;
 
 	m_eIndexFormat = DXGI_FORMAT_R16_UINT;
-	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_LINESTRIP;
+	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 #pragma region VERTEX_BUFFER
 	D3D11_BUFFER_DESC		VBDesc{};

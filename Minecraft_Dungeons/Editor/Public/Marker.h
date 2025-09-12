@@ -34,7 +34,7 @@ private:
 
 	_float3		m_vScale = { };
 	_float3		m_vTranslation = { };
-	_float3		m_vRadians = { };
+	_float3		m_vDegrees = { };
 
 	_int		m_iUnitCode = { 0 };
 	_int		m_iUnitDescribe = { 0 };
@@ -42,6 +42,7 @@ private:
 
 
 private:
+	void ApplyChange_NotIndex();
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);

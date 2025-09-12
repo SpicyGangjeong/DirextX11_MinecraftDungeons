@@ -72,22 +72,27 @@ HRESULT CMarker::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	if (nullptr == pArg) {
-		return E_FAIL;
+		return S_OK;
 	}
 	m_Desc = *static_cast<MARKER_DESC*>(pArg);
 
+	ApplyChange_NotIndex();
+	return S_OK;
+}
+
+void CMarker::ApplyChange_NotIndex()
+{
 	m_vScale = m_Desc.vScale;
 	m_vTranslation = m_Desc.vTranslation;
-	XMStoreFloat3(&m_vRadians, XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat4(&m_Desc.vRotationQuaternion)));
+	m_vDegrees = m_Desc.vRotationDegree;
 	m_iUnitCode = m_Desc.iUnitCode;
 	m_iUnitDescribe = m_Desc.iUnitDescribe;
 
 	m_pTransformCom->Set_WorldMatrix( // apply
-		XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
-			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
-			XMLoadFloat3(&m_Desc.vTranslation))
+		XMMatrixScaling(m_Desc.vScale.x, m_Desc.vScale.y, m_Desc.vScale.z) *
+		XMMatrixRotationRollPitchYaw(XMConvertToRadians(m_Desc.vRotationDegree.x), XMConvertToRadians(m_Desc.vRotationDegree.y), XMConvertToRadians(m_Desc.vRotationDegree.z)) *
+		XMMatrixTranslation(m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z)
 	);
-	return S_OK;
 }
 
 HRESULT CMarker::Bind_ShaderResources()
@@ -153,18 +158,7 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-
-	m_vScale = m_Desc.vScale;
-	m_vTranslation = m_Desc.vTranslation;
-	XMStoreFloat3(&m_vRadians, XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat4(&m_Desc.vRotationQuaternion)));
-	m_iUnitCode = m_Desc.iUnitCode;
-	m_iUnitDescribe = m_Desc.iUnitDescribe;
-
-	m_pTransformCom->Set_WorldMatrix( // apply
-		XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
-			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
-			XMLoadFloat3(&m_Desc.vTranslation))
-	);
+	ApplyChange_NotIndex();
 	return S_OK;
 }
 CMarker* CMarker::Clone(void* pArg, CGameObject* pOwner)
@@ -191,23 +185,20 @@ void CMarker::Free()
 
 void CMarker::Describe_Entity()
 {
-	GUI::Begin("MarkerDesc");
 	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
-	GUI::DragFloat3("m_vRadians", reinterpret_cast<_float*>(&m_vRadians), 1.f, 0.f, 0.f, "%.1f");
-	GUI::InputInt("m_iUnitCode", (_int*)&m_iUnitCode);
-	GUI::InputInt("m_iUnitDescribe", (_int*)&m_iUnitDescribe);
+	GUI::DragFloat3("m_vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
+	GUI::InputInt("m_iUnitCode", &m_iUnitCode);
+	GUI::InputInt("m_iUnitDescribe", &m_iUnitDescribe);
 	if (GUI::Button("Modify")) {
 		m_Desc.vScale = m_vScale;
 		m_Desc.vTranslation = m_vTranslation;
 		m_Desc.iUnitCode = m_iUnitCode;
 		m_Desc.iUnitDescribe = m_iUnitDescribe;
-		XMStoreFloat4(&m_Desc.vRotationQuaternion, XMQuaternionRotationRollPitchYaw(m_vRadians.x, m_vRadians.y, m_vRadians.z));
-		m_pTransformCom->Set_WorldMatrix(
-			XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
-			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
-			XMLoadFloat3(&m_Desc.vTranslation))
+		m_Desc.vRotationDegree = m_vDegrees;
+		m_pTransformCom->Set_WorldMatrix( // apply
+			XMMatrixScaling(m_Desc.vScale.x, m_Desc.vScale.y, m_Desc.vScale.z) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(m_Desc.vRotationDegree.x), XMConvertToRadians(m_Desc.vRotationDegree.y), XMConvertToRadians(m_Desc.vRotationDegree.z)) *
+			XMMatrixTranslation(m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z)
 		);
 	}
-
-	GUI::End();
 }

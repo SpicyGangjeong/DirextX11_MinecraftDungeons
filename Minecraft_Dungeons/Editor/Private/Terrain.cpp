@@ -40,7 +40,6 @@ void CTerrain::Priority_Update(_float fTimeDelta)
 void CTerrain::Update(_float fTimeDelta)
 {
 	m_pNavigationCom->Update(XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()));
-
 }
 
 void CTerrain::Late_Update(_float fTimeDelta)
@@ -61,6 +60,7 @@ HRESULT CTerrain::IsPicked(_int& iHittedCellIndex, _float3& vHittedCellPos)
 	m_pGameInstance->Ray_WorldToLocal(&matInversed);
 	for (int i = 0; i < m_pCells->size(); ++i) {
 		if (true == (m_pGameInstance->MousePicking_InLocalSapce(*(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::A), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::B), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::C), vHittedCellPos))) {
+			iHittedCellIndex = i;
 			return S_OK;
 		}
 	}
