@@ -62,7 +62,7 @@ HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
 	CTerrain::TERRAIN_DESC Desc = {};
 	Desc.pCells = &m_pCells;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &Desc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &Desc, nullptr, (CGameObject**)(&m_pTerrain)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -246,19 +246,33 @@ void CLevel_LevelViewer::KeyInput()
 		}
 	}
 	else if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
-		//if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-		//	if (nullptr != m_pSelectedChunk) {
-		//		CMarker* pOut = { nullptr };
-		//		if (SUCCEEDED(m_pSelectedChunk->GenerateProp(m_pTemplateMarker, &pOut))) {
-		//			m_pSelectedMarker = pOut;
-		//		}
-		//	}
-		//}
-		//else if (m_pGameInstance->Mouse_Up(DIM_RBUTTON)) {
-		//	m_pSelectedMarker = m_pTemplateMarker;
-		//}
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
 			PlaceDot();
+		}
+	}
+	else if (m_pGameInstance->Key_Pressing(DIK_LSHIFT)) {
+		if (nullptr == m_pTerrain) {
+			return;
+		}
+		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+			MARKER_DESC DescMarker = {};
+			if (FAILED(m_pTerrain->IsPicked(DescMarker.iCellIndex, DescMarker.vTranslation))) {
+				return;
+			}
+			unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(DescMarker.iCellIndex);
+			if (m_Markers.end() == iter) {
+				XMStoreFloat4(&DescMarker.vRotationQuaternion, XMQuaternionIdentity());
+				DescMarker.vScale = { 1.f, 1.f, 1.f };
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_MARKER, &DescMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
+					assert(false);
+					return;
+				}
+				m_Markers.emplace(DescMarker.iCellIndex, m_pSelectedMarker);
+			}
+			else {
+				m_pSelectedMarker = (*iter).second;
+			}
+
 		}
 	}
 }

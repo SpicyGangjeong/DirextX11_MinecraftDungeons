@@ -113,7 +113,7 @@ HRESULT CMarker::Ready_Components(void* pArg)
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		&m_pModelCom,
-		m_pGameInstance->Find_Model_Desc(TEXT("Chess_Rook_Statue"))))) {
+		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Chess_Rook_Statue"))))) {
 		return E_FAIL;
 	}
 
@@ -145,15 +145,11 @@ const MARKER_DESC* CMarker::Get_MarkerDesc()
 }
 HRESULT CMarker::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	WriteFile(hFile, &m_iCellIndex, sizeof(_int), &dwByte, nullptr);
 	WriteFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr);
 	return S_OK;
 }
 HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	if (!ReadFile(hFile, &m_iCellIndex, sizeof(_int), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
 	if (!ReadFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
 	}

@@ -166,6 +166,8 @@ typedef struct tagKeyFrame
 }KEYFRAME;
 
 typedef struct tagMarkerDesc {
+	_int		iCellIndex = { -1 };
+
 	_float3		vScale = { };
 	_float3		vTranslation = { };
 	_float4		vRotationQuaternion = { };

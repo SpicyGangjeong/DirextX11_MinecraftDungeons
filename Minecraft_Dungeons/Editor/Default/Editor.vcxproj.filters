@@ -79,7 +79,7 @@
     <Filter Include="02.GameObjects\Cell\Dot">
       <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Marker\SizableMarker">
+    <Filter Include="02.GameObjects\TriggerBox">
       <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -156,8 +156,8 @@
     <ClInclude Include="..\Public\Chunk.h">
       <Filter>02.GameObjects\Chunk</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\SizableMarker.h">
-      <Filter>02.GameObjects\Marker\SizableMarker</Filter>
+    <ClInclude Include="..\Public\TriggerBox.h">
+      <Filter>02.GameObjects\TriggerBox</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Marker.h">
       <Filter>02.GameObjects\Marker</Filter>
@@ -229,8 +229,8 @@
     <ClCompile Include="..\Private\Chunk.cpp">
       <Filter>02.GameObjects\Chunk</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\SizableMarker.cpp">
-      <Filter>02.GameObjects\Marker\SizableMarker</Filter>
+    <ClCompile Include="..\Private\TriggerBox.cpp">
+      <Filter>02.GameObjects\TriggerBox</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Marker.cpp">
       <Filter>02.GameObjects\Marker</Filter>

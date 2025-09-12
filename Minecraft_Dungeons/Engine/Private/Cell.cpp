@@ -16,6 +16,11 @@ _vector CCell::Get_Point(NAVI_POINT ePoint)
 	return XMLoadFloat3(&m_vPoints[ENUM_CLASS(ePoint)]);
 }
 
+const _float3* CCell::Get_ConstPoint(NAVI_POINT ePoint)
+{
+	return &m_vPoints[ENUM_CLASS(ePoint)];
+}
+
 void CCell::Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor) 
 {
 	m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;

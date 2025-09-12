@@ -6,7 +6,7 @@
 #include "GameInstance.h"
 #include "MainApp.h"
 #include "Marker.h"
-#include "SizableMarker.h"
+#include "TriggerBox.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "DummyCube.h"
@@ -255,7 +255,7 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	if (FAILED(m_pGameInstance->Add_Prototype<CMarker>(g_iStaticLevel, CMarker::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CSizableMarker>(g_iStaticLevel, CSizableMarker::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CTriggerBox>(g_iStaticLevel, CTriggerBox::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {

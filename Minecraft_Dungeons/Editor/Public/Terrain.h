@@ -26,6 +26,9 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	HRESULT IsPicked(_int& iHittedCellIndex, _float3& vHittedCellPos);
+
+
 
 private:
 	vector<CCell*>* m_pCells = {};

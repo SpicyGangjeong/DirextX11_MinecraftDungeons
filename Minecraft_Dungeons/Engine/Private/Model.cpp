@@ -223,6 +223,9 @@ HRESULT CModel::Initialize_Prototype()
 
 HRESULT CModel::Initialize(void* pArg)
 {
+	if (nullptr == pArg) {
+		assert(false); // 모델을 찾지 못함
+	}
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;

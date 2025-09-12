@@ -30,6 +30,8 @@ private:
 
 	map<_uint, _uint> m_BlocksSet = {};
 	class CChunk* m_pSelectedChunk = { nullptr };
+	class CTerrain* m_pTerrain = { nullptr };
+	class CMarker* m_pSelectedMarker = { nullptr };
 	vector<_string> m_strTemplateChunks = {};
 	_string m_strSelectedChunk = "";
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
@@ -48,8 +50,8 @@ private:
 	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
 	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
 
-
 	map<_string, class CChunk*> m_TemplateChunk = {};
+	unordered_map<_int, class CMarker*> m_Markers = {};
 
 	vector<class CChunk*> m_CombinedChunk = {};
 

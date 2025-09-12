@@ -28,7 +28,6 @@ public:
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 private:
-	_int			m_iCellIndex = { -1 };
 	CModel*			m_pModelCom = { nullptr };
 	CShader*		m_pShaderCom = { nullptr };
 	MARKER_DESC		m_Desc = {};

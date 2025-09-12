@@ -12,6 +12,7 @@ private:
 
 public:
 	_vector Get_Point(NAVI_POINT ePoint);
+	const _float3* Get_ConstPoint(NAVI_POINT ePoint);
 	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor);
 
 public:
