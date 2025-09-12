@@ -35,8 +35,6 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	for (int i = 0; i < m_SelecetedDots.size(); ++i) {
 		m_SelecetedDots[i]->Highlight(1);
 	}
-	for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) {
-	}
 	Describe_CombinedChunk();
 	Describe_SelectedChunk();
 	KeyInput();
@@ -55,7 +53,6 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 
 HRESULT CLevel_LevelViewer::Render()
 {
-	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
 	return S_OK;
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag) 
@@ -100,16 +97,11 @@ HRESULT CLevel_LevelViewer::Render_Welcome()
 	GUI::InputText("SavePath", m_szMapName, _MAX_PATH);
 	if (GUI::Button("Load Chunk")) {
 		LoadAsBinary();
-		
-		//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
-		//	CURRENT_LEVEL, LAYER_CUBE, nullptr, nullptr, reinterpret_cast<CGameObject**>(&m_pTemplateMarker)))) {
-		//	assert(false);
-		//	return E_FAIL;
-		//}
-		//m_pSelectedMarker = m_pTemplateMarker;
+		m_bWelcome = false;
 	}
 	if (GUI::Button("StartNav")) {
 		Ready_Layer_BackGround(LAYER_BACKGROUND);
+		m_bWelcome = false;
 	}
 	GUI::End();
 	return S_OK; 
@@ -133,15 +125,6 @@ HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
 	GUI::End();
 	return S_OK;
 }
-
-HRESULT CLevel_LevelViewer::Render_Log()
-{
-	GUI::Begin("LOG");
-	GUI::Text(item_Log.c_str());
-	GUI::End();
-	return S_OK;
-}
-
 void CLevel_LevelViewer::PlaceDot()
 {
 	CNaviDot* pOut = { nullptr };
@@ -160,7 +143,6 @@ void CLevel_LevelViewer::PlaceDot()
 			else { // 도트가 사전에 있었다면
 				if (nullptr != m_pSelectedMainDot) {
 					if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
-						item_Log.append("m_pSelectedMainDot\n");
 						return; // 나가기
 					}
 				}
@@ -168,7 +150,6 @@ void CLevel_LevelViewer::PlaceDot()
 				for (int i = 0; i < m_SelecetedDots.size(); ++i) {
 					if (true == m_SelecetedDots[i]->Compare_Coord(vHittedPosition)) { // 3점도트에 들고 있던 도트면
 						m_pSelectedMainDot = m_SelecetedDots[i]; // 메인도트를 갱신
-						item_Log.append("m_vDotPos\n");
 						return;
 					}
 				}
@@ -220,7 +201,6 @@ vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _f
 
 void CLevel_LevelViewer::KeyInput()
 {
-	Render_Log();
 	if (m_pGameInstance->Key_Pressing(DIK_LALT)) {
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
 			for (map<_string, CChunk*>::iterator iter = m_TemplateChunk.begin();
@@ -359,8 +339,6 @@ void CLevel_LevelViewer::Ready_Maps()
 	GUI::Begin(m_szLevelName);
 	if (GUI::Button("Create_Maps")) {
 		m_bMapCreated = true;
-		m_pGeneratedBlocks.reserve(pMember->size());
-		m_pGeneratedTerrain.reserve(pMember->size());
 		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 			CChunk::CHUNK_DESC chunkDesc = {};
 			// Terrain
@@ -390,7 +368,6 @@ void CLevel_LevelViewer::Ready_Maps()
 					assert(false);
 					return;
 				}
-				m_pGeneratedTerrain.push_back(pPartObject);
 
 
 				chunkDesc.m_pTerrain_Height = pPartObject;
@@ -416,7 +393,6 @@ void CLevel_LevelViewer::Ready_Maps()
 						m_BlocksSet[iter.BlockID]++;
 					}
 				}
-				m_pGeneratedBlocks.push_back(pPartObject);
 				chunkDesc.pBlocks = pPartObject;
 			}
 
@@ -435,7 +411,6 @@ void CLevel_LevelViewer::Ready_Maps()
 					return;
 				}
 				m_TemplateChunk.emplace((*iter).first.c_str(), pObject);
-				m_strTemplateChunks.push_back((*iter).first.c_str());
 			}
 		}
 
@@ -547,7 +522,6 @@ HRESULT CLevel_LevelViewer::LoadAsBinary()
 				return E_FAIL;
 			}
 			chunkDesc.pBlocks = pPartObject;
-			m_pGeneratedBlocks.push_back(pPartObject);
 		}
 		{// Chunk
 			CChunk* pChunk = nullptr;

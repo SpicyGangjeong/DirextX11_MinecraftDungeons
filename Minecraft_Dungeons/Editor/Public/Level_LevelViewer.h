@@ -10,72 +10,82 @@ class CCell;
 NS_END
 
 NS_BEGIN(Editor)
+class CChunk;
+class CTerrain;
+class CMarker;
+class CNaviDot;
+class CChunk_Terrain;
+
+
 
 class CLevel_LevelViewer final : public CLevel
 {
 private:
 	CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual ~CLevel_LevelViewer() = default;
-
 public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
+
+
 private:
-	_bool		m_bOpenLoadMenu = { false };
-	_bool		m_bOpenSaveMenu = { false };
-	_bool		m_bWelcome = { true };
-	_bool		m_bMapCreated = { false };
-	_uint		m_iCellIndex = { 0 };
+	_bool					m_bWelcome = { true };
+	_bool					m_bMapCreated = { false };
 
-	map<_uint, _uint> m_BlocksSet = {};
-	class CChunk* m_pSelectedChunk = { nullptr };
-	class CTerrain* m_pTerrain = { nullptr };
-	class CMarker* m_pSelectedMarker = { nullptr };
-	vector<_string> m_strTemplateChunks = {};
-	_string m_strSelectedChunk = "";
-	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
-	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
-	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	_char m_szMapName[_MAX_PATH] = "Level_02";
+	_uint					m_iCellIndex = { 0 };
 
-	const _char* m_szLevelName = "underhalls.json";
-	_string item_Log = "LOG\n";
+	CChunk*					m_pSelectedChunk = { nullptr };
+	CTerrain*				m_pTerrain = { nullptr };
+	CMarker*				m_pSelectedMarker = { nullptr };
+	CNaviDot*				m_pSelectedMainDot = { nullptr };
+	deque<CNaviDot*>		m_SelecetedDots = {};
+	
 
-	vector<CCell*> m_pCells = {};
-	vector<class CNaviDot*> m_Dots = {};
-	deque<class CNaviDot*> m_SelecetedDots = {};
-	class CNaviDot* m_pSelectedMainDot = { nullptr };
 
-	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
-	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
+	const _char*							m_szLevelName = "underhalls.json";		// Json로더에 의해 불릴 레벨 키
+	map<_string, CChunk*>					m_TemplateChunk = {};					// Json 로더에 의해 불러와진 맵
+	
 
-	map<_string, class CChunk*> m_TemplateChunk = {};
-	unordered_map<_int, class CMarker*> m_Markers = {};
+	_char									m_szMapName[_MAX_PATH] = "Level_02";	// 저장될 맵 이름
+	unordered_map<_int, CMarker*>			m_Markers = {};							// 실제로 저장된, 저장될 마커
+	vector<CChunk*>							m_CombinedChunk = {};					// 실제로 저장된, 저장될 맵
+	vector<CCell*>							m_pCells = {};							// 현재 맵에 깔려있는 셀
+	vector<CNaviDot*>						m_Dots = {};							// 현재 맵에 깔려있는 도트
+	vector<CChunk_Terrain*>					m_pGeneratedTerrain = {};				// 바이너리 로더에 의해 불러와진 맵, 도트 피킹가능
+	map<_uint, _uint>						m_BlocksSet = {};						// 현재 레벨에 사용된 블럭 <종류, 갯수>를 매핑
 
-	vector<class CChunk*> m_CombinedChunk = {};
+
 
 private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
-	void	Ready_Maps();
 
-	HRESULT Render_Log();
+	
+	void	Ready_Maps();															// Json 로더
+	HRESULT Describe_CombinedChunk();												// 현재 저장될, 된 청크
+	HRESULT Describe_SelectedChunk();												// 현재 선택된 청크
+
+	
+	
 	HRESULT Render_Welcome();
 	HRESULT Render_CellInfo();
 	HRESULT Render_UsedBlockID();
 	HRESULT Render_SaveLoadMenu();
 
-	void PlaceDot();
+	
+
 	bool CreateNewDot(const _float3& vHittedPosition, CNaviDot*& pOut);
-	void ReplaceDot(class CNaviDot* pDot);
+	void PlaceDot();
+	void ReplaceDot(CNaviDot* pDot);
 	void KeyInput();
-	vector<class CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);
 
-	HRESULT Describe_CombinedChunk();
-	HRESULT Describe_SelectedChunk();
 
+	vector<CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);
+
+
+private:
 	HRESULT SaveAsBinary();
 	HRESULT LoadAsBinary();
 
@@ -84,8 +94,6 @@ private:
 
 	HRESULT SaveDotsAsBinary();
 	HRESULT LoadDotsAsBinary();
-
-private:
 
 public:
 	static CLevel_LevelViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
