@@ -22,7 +22,6 @@ void CSizableMarker::Update(_float fTimeDelta)
 
 void CSizableMarker::Late_Update(_float fTimeDelta)
 {
-
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }

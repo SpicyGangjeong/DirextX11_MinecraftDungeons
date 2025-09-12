@@ -240,6 +240,9 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.bin", TEXT("Desc_Chess_Rook_Statue")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");

@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "Level_ObjectViewer.h"
 #include "GameInstance.h"
-#include "Terrain.h"
 #include "DebugCamera.h"
 #include "Material.h"
 #include "Model.h"
@@ -65,9 +64,6 @@ HRESULT CLevel_ObjectViewer::Ready_Lights()
 
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -239,13 +235,15 @@ HRESULT CLevel_ObjectViewer::Create_Model()
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
-		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
-			m_pGameInstance->Random_Float(0.f, 10.f),
-			4.f,
-			m_pGameInstance->Random_Float(0.f, 10.f),
-			1.f));
-		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
+		if (m_pDesc->eType == MODEL::ANIM) {
+			m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
+			m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+				m_pGameInstance->Random_Float(0.f, 10.f),
+				4.f,
+				m_pGameInstance->Random_Float(0.f, 10.f),
+				1.f));
+			m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
+		}
 	}
 	return S_OK;
 }

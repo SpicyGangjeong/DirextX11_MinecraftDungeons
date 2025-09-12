@@ -34,7 +34,6 @@ public:
 	void Move(_fvector fvMovement);
 	void Rotate(_float fRadian);
 	HRESULT IsPicked();
-	HRESULT GenerateProp(class CMarker* pMarker, class CMarker** pOut);
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
@@ -42,7 +41,6 @@ private:
 	class CChunk_Block*		m_pBlocks = { nullptr };
 	class CChunk_Terrain*	m_pTerrain_Height = { nullptr };
 	class CChunk_Boundary*	m_pChunkBoundary = { nullptr };
-	list<class CMarker*>	m_pMarkers = {};
 	
 
 	_string m_strPathWithID = {};

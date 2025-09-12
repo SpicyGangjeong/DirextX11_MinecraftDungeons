@@ -67,23 +67,20 @@
     <Filter Include="02.GameObjects\Marker">
       <UniqueIdentifier>{be8b1783-5e69-4b7b-bbde-23d62485a239}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\SizableMarker">
-      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DummyCube">
       <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\Chunk\Chunk_Boundary">
       <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Chunk\Chunk_Markers">
-      <UniqueIdentifier>{466a5143-f717-4c7c-a902-d502624f7c60}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Chunk\Cell">
+    <Filter Include="02.GameObjects\Cell">
       <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Chunk\Cell\Dot">
+    <Filter Include="02.GameObjects\Cell\Dot">
       <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Marker\SizableMarker">
+      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -160,7 +157,7 @@
       <Filter>02.GameObjects\Chunk</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SizableMarker.h">
-      <Filter>02.GameObjects\SizableMarker</Filter>
+      <Filter>02.GameObjects\Marker\SizableMarker</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Marker.h">
       <Filter>02.GameObjects\Marker</Filter>
@@ -172,10 +169,10 @@
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Chunk\Cell</Filter>
+      <Filter>02.GameObjects\Cell</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\NaviDot.h">
-      <Filter>02.GameObjects\Chunk\Cell\Dot</Filter>
+      <Filter>02.GameObjects\Cell\Dot</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -233,7 +230,7 @@
       <Filter>02.GameObjects\Chunk</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SizableMarker.cpp">
-      <Filter>02.GameObjects\SizableMarker</Filter>
+      <Filter>02.GameObjects\Marker\SizableMarker</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Marker.cpp">
       <Filter>02.GameObjects\Marker</Filter>
@@ -245,10 +242,10 @@
       <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Chunk\Cell</Filter>
+      <Filter>02.GameObjects\Cell</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\NaviDot.cpp">
-      <Filter>02.GameObjects\Chunk\Cell\Dot</Filter>
+      <Filter>02.GameObjects\Cell\Dot</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -58,18 +58,6 @@ HRESULT CChunk::IsPicked()
 	return m_pChunkBoundary->IsPicked();
 }
 
-HRESULT CChunk::GenerateProp(CMarker* pMarker, CMarker** pOut)
-{
-	CMarker* pTemplateMarker = static_cast<CMarker*>(pMarker);
-	_float3 vHittedPosition = {};
-	if (FAILED(m_pTerrain_Height->PickingNearest(vHittedPosition))) {
-		return E_FAIL;
-	}
-	*pOut = pTemplateMarker->CopyTemplateMarker(vHittedPosition);
-	m_pMarkers.push_back(*pOut);
-	return S_OK;
-}
-
 HRESULT CChunk::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);

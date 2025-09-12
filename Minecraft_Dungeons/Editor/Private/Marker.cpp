@@ -17,12 +17,10 @@ void CMarker::Priority_Update(_float fTimeDelta)
 
 void CMarker::Update(_float fTimeDelta)
 {
-	// m_pModelCom->Play_Animation(fTimeDelta);
 }
 
 void CMarker::Late_Update(_float fTimeDelta)
 {
-
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
@@ -38,10 +36,8 @@ HRESULT CMarker::Render()
 
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (m_pModelCom->Get_Type() == MODEL::ANIM) {
-			if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
-				return E_FAIL;
-			}
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
 		}
 
 		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
@@ -76,14 +72,21 @@ HRESULT CMarker::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	if (nullptr == pArg) {
-		return S_OK;
+		return E_FAIL;
 	}
 	m_Desc = *static_cast<MARKER_DESC*>(pArg);
-	if (nullptr != m_Desc.pArgs) {
-		assert(false);
-	}
-	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&m_Desc.vPosition), 1.f));
 
+	m_vScale = m_Desc.vScale;
+	m_vTranslation = m_Desc.vTranslation;
+	XMStoreFloat3(&m_vRadians, XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat4(&m_Desc.vRotationQuaternion)));
+	m_iUnitCode = m_Desc.iUnitCode;
+	m_iUnitDescribe = m_Desc.iUnitDescribe;
+
+	m_pTransformCom->Set_WorldMatrix( // apply
+		XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
+			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
+			XMLoadFloat3(&m_Desc.vTranslation))
+	);
 	return S_OK;
 }
 
@@ -110,14 +113,14 @@ HRESULT CMarker::Ready_Components(void* pArg)
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		&m_pModelCom,
-		m_pGameInstance->Find_Model_Desc(TEXT("Desc_VIAPET"))))) {
+		m_pGameInstance->Find_Model_Desc(TEXT("Chess_Rook_Statue"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_ANIMMESH)))) {
+		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -136,16 +139,38 @@ CMarker* CMarker::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	return pInstance;
 }
 
-CMarker* CMarker::CopyTemplateMarker(_float3& vPosition)
+const MARKER_DESC* CMarker::Get_MarkerDesc()
 {
-	CMarker* pMarker = { nullptr };
-	m_Desc.vPosition = vPosition;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CUBE, &m_Desc, nullptr, (CGameObject**)&pMarker))) {
-		return pMarker;
-	}
-	return pMarker;
+	return &m_Desc;
 }
+HRESULT CMarker::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	WriteFile(hFile, &m_iCellIndex, sizeof(_int), &dwByte, nullptr);
+	WriteFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr);
+	return S_OK;
+}
+HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	if (!ReadFile(hFile, &m_iCellIndex, sizeof(_int), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 
+	m_vScale = m_Desc.vScale;
+	m_vTranslation = m_Desc.vTranslation;
+	XMStoreFloat3(&m_vRadians, XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat4(&m_Desc.vRotationQuaternion)));
+	m_iUnitCode = m_Desc.iUnitCode;
+	m_iUnitDescribe = m_Desc.iUnitDescribe;
+
+	m_pTransformCom->Set_WorldMatrix( // apply
+		XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
+			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
+			XMLoadFloat3(&m_Desc.vTranslation))
+	);
+	return S_OK;
+}
 CMarker* CMarker::Clone(void* pArg, CGameObject* pOwner)
 {
 	CMarker* pInstance = new CMarker(*this);
@@ -171,15 +196,22 @@ void CMarker::Free()
 void CMarker::Describe_Entity()
 {
 	GUI::Begin("MarkerDesc");
-	GUI::Checkbox("bSizable", &m_Desc.bSizable);
-	GUI::Checkbox("bTriggerable", &m_Desc.bTriggerable);
-	GUI::Checkbox("bHostile", &m_Desc.bHostile);
-	GUI::Checkbox("bMovable", &m_Desc.bMovable);
-	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_Desc.vPosition), 1.f, 0.f, 0.f, "%.3f", ImGuiSliderFlags_NoInput);
-	GUI::DragInt3("vInitial_Spin", reinterpret_cast<_int*>(&m_Desc.vInitial_SPIN), 1, -180, 180);
-	GUI::InputInt("iUnitCode", &m_Desc.iUnitCode);
-	GUI::InputInt("iUnitDescribe", &m_Desc.iUnitDescribe);
-	m_pTransformCom->Rotation(XMConvertToRadians((_float)m_Desc.vInitial_SPIN[0]), XMConvertToRadians((_float)m_Desc.vInitial_SPIN[1]), XMConvertToRadians((_float)m_Desc.vInitial_SPIN[2]));
+	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
+	GUI::DragFloat3("m_vRadians", reinterpret_cast<_float*>(&m_vRadians), 1.f, 0.f, 0.f, "%.1f");
+	GUI::InputInt("m_iUnitCode", (_int*)&m_iUnitCode);
+	GUI::InputInt("m_iUnitDescribe", (_int*)&m_iUnitDescribe);
+	if (GUI::Button("Modify")) {
+		m_Desc.vScale = m_vScale;
+		m_Desc.vTranslation = m_vTranslation;
+		m_Desc.iUnitCode = m_iUnitCode;
+		m_Desc.iUnitDescribe = m_iUnitDescribe;
+		XMStoreFloat4(&m_Desc.vRotationQuaternion, XMQuaternionRotationRollPitchYaw(m_vRadians.x, m_vRadians.y, m_vRadians.z));
+		m_pTransformCom->Set_WorldMatrix(
+			XMMatrixTransformation(XMVectorZero(), XMQuaternionIdentity(), XMLoadFloat3(&m_Desc.vScale),
+			XMVectorZero(), XMLoadFloat4(&m_Desc.vRotationQuaternion),
+			XMLoadFloat3(&m_Desc.vTranslation))
+		);
+	}
 
 	GUI::End();
 }
