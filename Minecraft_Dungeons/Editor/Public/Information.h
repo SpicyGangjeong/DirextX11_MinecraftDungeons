@@ -103,9 +103,7 @@ public:
 		"../Bin/Resources/Maps/"
 	};
 
-	_char m_szLevelSavePath[_MAX_PATH] = ".bin";
-	_char m_szDotsSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.dot";
-	_char m_szCellsSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.cel";
+	_char m_szMapName[_MAX_PATH] = "Level_02";	// 저장될 맵 이름
 
 	const char* const	m_szLevelMember[12] = {
 		"id",

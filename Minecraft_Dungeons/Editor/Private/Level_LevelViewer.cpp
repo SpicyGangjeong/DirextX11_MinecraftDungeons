@@ -35,24 +35,15 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	for (int i = 0; i < m_SelecetedDots.size(); ++i) {
 		m_SelecetedDots[i]->Highlight(1);
 	}
-	Describe_CombinedChunk();
-	Describe_SelectedChunk();
 	KeyInput();
 	Render_CellInfo();
 	Render_SaveLoadMenu();
-	if (m_bWelcome) {
-		Render_Welcome();
-		return;
-	}
-	if (!m_bMapCreated) {
-		Ready_Maps();
-		return;
-	}
-	Render_UsedBlockID();
+	Render_Welcome();
 }
 
 HRESULT CLevel_LevelViewer::Render()
 {
+	SetWindowText(g_hWnd, TEXT("병합에디터레벨입니다"));
 	return S_OK;
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag) 
@@ -83,48 +74,23 @@ HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_LevelViewer::Render_Welcome()
+void CLevel_LevelViewer::Render_Welcome()
 {
-	GUI::Begin("option");
-	if (GUI::Button("Load Object Binary")) {
-		m_bWelcome = false;
-
-		_char szPath[MAX_PATH] = {};
-		strcpy_s(szPath, CInformation::GetInstance()->m_szLevelPaths[0]);
-		strcat_s(szPath, m_szLevelName);
-		CInformation::GetInstance()->DecodeJson_Level(szPath);
+	static _bool bWelcome = true;
+	if (bWelcome) {
+		GUI::Begin("option");
+		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		if (GUI::Button("Load Chunk")) {
+			bWelcome = false;
+			LoadAsBinary();
+		}
+		if (GUI::Button("StartNav")) {
+			Ready_Layer_BackGround(LAYER_BACKGROUND);
+		}
+		GUI::End();
 	}
-	GUI::InputText("SavePath", m_szMapName, _MAX_PATH);
-	if (GUI::Button("Load Chunk")) {
-		LoadAsBinary();
-		m_bWelcome = false;
-	}
-	if (GUI::Button("StartNav")) {
-		Ready_Layer_BackGround(LAYER_BACKGROUND);
-		m_bWelcome = false;
-	}
-	GUI::End();
-	return S_OK; 
 }
 
-HRESULT CLevel_LevelViewer::Describe_SelectedChunk()
-{
-	static int item_current = 0;
-	GUI::Begin("Selected_Chunk");
-	if (nullptr != m_pSelectedChunk) {
-		m_pSelectedChunk->Describe_Entity();
-		GUI::InputText("SavePath", m_szMapName, _MAX_PATH);
-		if (GUI::Button("Add_CombinedGroup")) {
-			m_CombinedChunk.push_back(m_pSelectedChunk);
-		}
-		if (GUI::Button("Save_SelectedChunk")) {
-			SaveAsBinary();
-		}
-
-	}
-	GUI::End();
-	return S_OK;
-}
 void CLevel_LevelViewer::PlaceDot()
 {
 	CNaviDot* pOut = { nullptr };
@@ -201,31 +167,7 @@ vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _f
 
 void CLevel_LevelViewer::KeyInput()
 {
-	if (m_pGameInstance->Key_Pressing(DIK_LALT)) {
-		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-			for (map<_string, CChunk*>::iterator iter = m_TemplateChunk.begin();
-				iter != m_TemplateChunk.end(); ++iter) {
-				CChunk* pObject = (*iter).second;
-				if (SUCCEEDED(pObject->IsPicked())) {
-					SAFE_RELEASE(m_pSelectedChunk);
-					m_pSelectedChunk = pObject;
-					SAFE_ADDREF(m_pSelectedChunk);
-					break;
-				}
-			}
-			for (vector<CChunk*>::iterator iter = m_CombinedChunk.begin();
-				iter != m_CombinedChunk.end(); ++iter) {
-				CChunk* pObject = (*iter);
-				if (SUCCEEDED(pObject->IsPicked())) {
-					SAFE_RELEASE(m_pSelectedChunk);
-					m_pSelectedChunk = pObject;
-					SAFE_ADDREF(m_pSelectedChunk);
-					break;
-				}
-			}
-		}
-	}
-	else if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
+	if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
 		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
 			PlaceDot();
 		}
@@ -267,15 +209,6 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 	m_Dots.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
 	m_SelecetedDots.clear();
 	m_pSelectedMainDot = nullptr;
-}
-
-HRESULT CLevel_LevelViewer::Render_UsedBlockID()
-{
-	GUI::Text("Blocks");
-	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
-		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
-	}
-	return S_OK;
 }
 
 HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
@@ -332,152 +265,10 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 	GUI::End();
 	return S_OK;
 }
-
-void CLevel_LevelViewer::Ready_Maps()
-{
-	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
-	GUI::Begin(m_szLevelName);
-	if (GUI::Button("Create_Maps")) {
-		m_bMapCreated = true;
-		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-			CChunk::CHUNK_DESC chunkDesc = {};
-			// Terrain
-			{
-				if (((*iter).second.Size[0] - 1) * ((*iter).second.Size[2] - 1) == 0) {
-					continue;
-				}
-
-				CChunk_Terrain::CHUNKTERRAIN_DESC Desc = {};
-				Desc.fY = (_float)(*iter).second.Y + 0.5f;
-				Desc.pParentTransform = nullptr; 
-
-				CChunk_Terrain* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Terrain>(g_iStaticLevel, &Desc, nullptr);
-				if (nullptr == pPartObject) {
-					assert(false);
-					return;
-				}
-
-				CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc VIDesc = {
-					//(*iter).second.ubyteWalkableplane,
-					(*iter).second.ubyteHeightplane,
-					(_uint)(*iter).second.Size[0], (_uint)(*iter).second.Size[1], (_uint)(*iter).second.Size[2]
-				};
-
-				if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
-					&pPartObject->m_pVIBufferCom, &VIDesc))) {
-					assert(false);
-					return;
-				}
-
-
-				chunkDesc.m_pTerrain_Height = pPartObject;
-			}
-
-			// Block
-			{
-				vector<BLOCKINFO> vBlockContainer = {};
-				CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
-				CChunk_Block::CHUNKBLOCK_DESC Desc = {};
-				Desc.pParentTransform = nullptr;
-				CChunk_Block* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Block>(g_iStaticLevel, &Desc, nullptr);
-				if (nullptr == pPartObject) {
-					assert(false);
-					return;
-				}
-				pPartObject->Set_Info(vBlockContainer);
-				for (auto& iter : vBlockContainer) {
-					if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
-						m_BlocksSet.emplace(iter.BlockID, 1);
-					}
-					else {
-						m_BlocksSet[iter.BlockID]++;
-					}
-				}
-				chunkDesc.pBlocks = pPartObject;
-			}
-
-			if (chunkDesc.pBlocks == nullptr || chunkDesc.m_pTerrain_Height == nullptr) {
-				assert(false);
-				continue;
-			}
-			// Chunk
-			{
-				CChunk* pObject = nullptr;
-				chunkDesc.vPosition = { (_float)(*iter).second.Pos[0], (_float)(*iter).second.Pos[1], (_float)(*iter).second.Pos[2], 1.f };
-				chunkDesc.vScale = { (_float)(*iter).second.Size[0], (_float)(*iter).second.Size[1], (_float)(*iter).second.Size[2] };
-				chunkDesc.strPathWithID = (*iter).first;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel, CURRENT_LEVEL,
-					LAYER_CUBE, &chunkDesc, nullptr, reinterpret_cast<CGameObject**>(&pObject)))) {
-					return;
-				}
-				m_TemplateChunk.emplace((*iter).first.c_str(), pObject);
-			}
-		}
-
-
-	}
-	else {
-		for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
-			GUI::Text((*iter).first.c_str());
-		}
-	}
-	GUI::End();
-	return;
-}
-
-HRESULT CLevel_LevelViewer::Describe_CombinedChunk()
-{
-	GUI::Begin("Chunk_Option");
-	static _int ChunkID = 0;
-	vector<CChunk*>::iterator iter = m_CombinedChunk.begin();
-	for (; iter != m_CombinedChunk.end(); ++iter) {
-		GUI::PushID(ChunkID++);
-		(*iter)->Describe_Entity();
-		GUI::PopID();
-	}
-
-	GUI::End();
-	return E_NOTIMPL;
-}
-
-HRESULT CLevel_LevelViewer::SaveAsBinary()
-{
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
-	temp.append(".bin");
-	_wstring wstrPath = CMyTools::ToWstring(temp);
-	HANDLE	hFile = CreateFile(wstrPath.c_str(),
-		GENERIC_WRITE, NULL,
-		NULL, CREATE_ALWAYS,
-		FILE_ATTRIBUTE_NORMAL, NULL
-	);
-
-	if (hFile == INVALID_HANDLE_VALUE)
-	{
-		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
-		return E_FAIL;
-	}
-
-	DWORD	dwByte(0);
-	
-	_uint iSize = (_uint)m_CombinedChunk.size();
-	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
-	for (_uint i = 0; i < iSize; ++i) {
-		if (FAILED(m_CombinedChunk[i]->SaveAsBinary(hFile, dwByte))) {
-			return E_FAIL;
-		}
-	}
-	CloseHandle(hFile);
-
-	MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
-
-	return S_OK;
-}
-
 HRESULT CLevel_LevelViewer::LoadAsBinary()
 {
 	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
+	temp.append(CInformation::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -532,7 +323,6 @@ HRESULT CLevel_LevelViewer::LoadAsBinary()
 			if (FAILED(pChunk->LoadAsBinary(hFile, dwByte))) {
 				return E_FAIL;
 			}
-			m_CombinedChunk.push_back(pChunk);
 		}
 	}
 
@@ -544,7 +334,7 @@ HRESULT CLevel_LevelViewer::LoadAsBinary()
 HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
 {
 	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
+	temp.append(CInformation::GetInstance()->m_szMapName);
 	temp.append(".cel");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -580,13 +370,13 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 {
 
 	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
+	temp.append(CInformation::GetInstance()->m_szMapName);
 	temp.append(".cel");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 
-	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(m_szMapName));
+	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
 
-	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(m_szMapName));
+	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
 
 	for (auto& pCell : m_pCells) {
 		SAFE_ADDREF(pCell);
@@ -601,7 +391,7 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 HRESULT CLevel_LevelViewer::SaveDotsAsBinary()
 {
 	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
+	temp.append(CInformation::GetInstance()->m_szMapName);
 	temp.append(".dot");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -632,7 +422,7 @@ HRESULT CLevel_LevelViewer::SaveDotsAsBinary()
 HRESULT CLevel_LevelViewer::LoadDotsAsBinary()
 {
 	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(m_szMapName);
+	temp.append(CInformation::GetInstance()->m_szMapName);
 	temp.append(".dot");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -686,7 +476,6 @@ CLevel_LevelViewer* CLevel_LevelViewer::Create(ID3D11Device* pDevice, ID3D11Devi
 void CLevel_LevelViewer::Free()
 {
 	__super::Free();
-	SAFE_RELEASE(m_pSelectedChunk);
 	for (auto& pCell : m_pCells) {
 		SAFE_RELEASE(pCell);
 	}

@@ -51,7 +51,7 @@ void CLevel_ObjectViewer::Update(_float fTimeDelta)
 
 HRESULT CLevel_ObjectViewer::Render()
 {
-	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
+	SetWindowText(g_hWnd, TEXT("오브젝트에디터레벨입니다"));
 	return S_OK;
 }
 
