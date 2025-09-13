@@ -93,6 +93,18 @@ void CNavigation::Compute_Height(CTransform* pTransform)
 
 #ifdef _DEBUG
 
+void CNavigation::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType)
+{
+	if (-1 != m_iCurrentCellIndex)
+	{
+		return;
+	}
+
+	for (auto pCell : *m_pCells) {
+		pCell->Change_PrimitiveTopology(eType);
+	}
+}
+
 HRESULT CNavigation::Render()
 {
 	if (nullptr == m_pCells) {

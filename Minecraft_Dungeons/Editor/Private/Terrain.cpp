@@ -66,6 +66,9 @@ HRESULT CTerrain::IsPicked(_int& iHittedCellIndex, _float3& vHittedCellPos)
 	}
 	return E_FAIL;
 }
+void CTerrain::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType) {
+	m_pNavigationCom->Change_PrimitiveTopology(eType);
+}
 HRESULT CTerrain::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransform = {};

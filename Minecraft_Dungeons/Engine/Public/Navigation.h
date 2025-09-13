@@ -26,6 +26,7 @@ public:
 
 #ifdef _DEBUG
 public:
+	void Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType = D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
 	HRESULT Render();
 #endif
 

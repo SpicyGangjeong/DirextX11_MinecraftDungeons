@@ -35,6 +35,7 @@ public:
 	void Toggle_Visible() { m_bRender = !m_bRender; }
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 

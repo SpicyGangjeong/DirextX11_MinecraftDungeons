@@ -20,7 +20,8 @@ HRESULT CVIBuffer_Cell::Initialize_Prototype(const _float3* pPoints)
 	m_iNumIndices = 4;
 	m_iIndexStride = 2;
 
-	m_eIndexFormat = DXGI_FORMAT_R16_UINT;
+	m_eIndexFormat = DXGI_FORMAT_R16_UINT;	
+	//m_ePrimitive = D3D10_PRIMITIVE_TOPOLOGY_LINELIST;
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 #pragma region VERTEX_BUFFER
@@ -87,6 +88,11 @@ HRESULT CVIBuffer_Cell::Initialize_Prototype(const _float3* pPoints)
 HRESULT CVIBuffer_Cell::Initialize(void* pArg)
 {
 	return S_OK;
+}
+
+void CVIBuffer_Cell::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType)
+{
+	m_ePrimitive = eType;
 }
 
 CVIBuffer_Cell* CVIBuffer_Cell::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _float3* pPoints)

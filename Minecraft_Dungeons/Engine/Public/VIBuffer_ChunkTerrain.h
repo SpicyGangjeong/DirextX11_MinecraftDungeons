@@ -20,6 +20,7 @@ private:
 
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Picking_list(_matrix* pWorldMatrix, list<_float3>& vOut);
 private:

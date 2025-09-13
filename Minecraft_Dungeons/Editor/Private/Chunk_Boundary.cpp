@@ -72,7 +72,6 @@ HRESULT CChunk_Boundary::SaveAsBinary(HANDLE hFile, DWORD& dwByte) {
 	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
 	return S_OK;
 }
-
 HRESULT CChunk_Boundary::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	_float4x4 tempWorldMatrix = {};

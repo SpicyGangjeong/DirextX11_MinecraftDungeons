@@ -146,6 +146,9 @@ HRESULT CChunk_Block::Render()
 
 HRESULT CChunk_Block::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = Get_ByteSize();
+	WriteFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr);
+
 	_uint iSize = (_uint)m_Info.size() * (_uint)sizeof(BLOCKINFO);
 	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, m_Info.data(), iSize, &dwByte, nullptr);
@@ -153,8 +156,16 @@ HRESULT CChunk_Block::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
+DWORD CChunk_Block::Get_ByteSize()
+{
+	return (DWORD)((DWORD)sizeof(_uint) + (DWORD)(((_uint)m_Info.size()) * (_uint)(sizeof(BLOCKINFO))) + (DWORD)sizeof(_float4x4));
+}
 HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = {};
+	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;

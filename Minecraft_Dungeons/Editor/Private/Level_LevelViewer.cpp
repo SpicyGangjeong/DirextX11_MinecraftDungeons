@@ -194,8 +194,13 @@ void CLevel_LevelViewer::KeyInput()
 				m_pSelectedMarker = (*iter).second;
 				m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
 			}
-
 		}
+	}
+	if (m_pGameInstance->Key_Down(DIK_MINUS)) {
+		m_pTerrain->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	}
+	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+		m_pTerrain->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	}
 }
 

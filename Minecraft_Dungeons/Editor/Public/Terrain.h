@@ -27,7 +27,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	HRESULT IsPicked(_int& iHittedCellIndex, _float3& vHittedCellPos);
-
+	void Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType = D3D_PRIMITIVE_TOPOLOGY_LINELIST);
 
 
 private:

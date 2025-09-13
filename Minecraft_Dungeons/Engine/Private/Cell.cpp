@@ -143,6 +143,9 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
+void CCell::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType) {
+	m_pVIBuffer->Change_PrimitiveTopology(eType);
+}
 HRESULT CCell::Render()
 {
 	if (nullptr != m_pVIBuffer) {

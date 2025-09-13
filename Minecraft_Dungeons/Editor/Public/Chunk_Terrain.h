@@ -29,6 +29,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT PickingNearest(_float3& vOut);
 	void Toggle_Visible() { m_bRender = !m_bRender; }

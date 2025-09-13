@@ -22,6 +22,10 @@ HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	WriteFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr);
 	return S_OK;
 }
+DWORD CVIBuffer_ChunkTerrain::Get_ByteSize()
+{
+	return (sizeof(DWORD) + (DWORD)(m_targetValue.size()) + sizeof(_uint) * 3);
+}
 HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	return S_OK;
