@@ -24,9 +24,10 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	HRESULT Initialize(void* pArg);
 	virtual HRESULT Initialize() override;
+	HRESULT Initialize(void* pArg);
 	HRESULT Ready_Lights();
+	HRESULT Parse_Markers();
 	HRESULT Ready_Layer_Player(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_UI(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
@@ -35,8 +36,8 @@ private:
 	HRESULT Ready_Layer_Effect(const _wstring& strLayerTag);
 
 private:
-	vector<CMarker*>	m_pMarkers = { nullptr };
-	vector<CChunk*>	m_pChunks = { nullptr };
+	vector<CMarker*>	m_Markers = { nullptr };
+	vector<CChunk*>	m_Chunks = { nullptr };
 public:
 	static CLevel_GamePlay* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg);
 	virtual void Free() override;

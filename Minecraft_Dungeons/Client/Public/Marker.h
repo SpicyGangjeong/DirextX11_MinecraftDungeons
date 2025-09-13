@@ -2,6 +2,10 @@
 #include "Client_Define.h"
 #include "Base.h"
 
+NS_BEGIN(Engine)
+class CGameInstance;
+class CCell;
+NS_END
 NS_BEGIN(Client)
 
 class CMarker final : public CBase
@@ -11,16 +15,19 @@ private:
 	virtual ~CMarker() = default;
 
 public:
-	HRESULT ParseToObject();
+	HRESULT ParseToObject(vector<CCell*>*	pCells);
 	const MARKER_DESC* Get_MarkerDesc();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 private:
 	MARKER_DESC		m_Desc = {};
-	HRESULT GenerateMonsters();
-	HRESULT GenerateProps();
-	HRESULT GeneratePlayer();
-	HRESULT GenerateCamera();
+	CGameInstance* m_pGameInstance = { nullptr };
+
+private:
+	HRESULT GenerateMonsters(vector<CCell*>* pCells);
+	HRESULT GenerateProps(vector<CCell*>* pCells);
+	HRESULT GeneratePlayer(vector<CCell*>* pCells);
+	HRESULT GenerateCamera(vector<CCell*>* pCells);
 
 public:
 	static CMarker* Create();

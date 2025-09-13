@@ -285,7 +285,7 @@ HRESULT CGameInstance::Load_Cells(const _tchar* pNavigationDataFiles, const _wst
 {
 	return m_pAsset_Manager->Load_Cells(pNavigationDataFiles, wstrTextureKey);
 }
-vector<class CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey) 
+vector<CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey) 
 {
 	return m_pAsset_Manager->Find_Cells(wstrTextureKey);
 }

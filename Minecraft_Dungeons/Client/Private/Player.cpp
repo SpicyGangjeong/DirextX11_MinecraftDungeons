@@ -56,6 +56,10 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
@@ -64,6 +68,21 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+
+	return S_OK;
+}
+
+HRESULT CPlayer::Ready_Components(void* pArg)
+{
+	PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
+
+	/* Com_Navigation */
+	CNavigation::NAVIGATION_DESC		NavigationDesc{};
+	NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
+	NavigationDesc.pCells = pDesc->pCells;
+	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))){
+		return E_FAIL;
+	}
 
 	return S_OK;
 }

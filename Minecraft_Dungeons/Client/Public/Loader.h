@@ -40,8 +40,8 @@ private:
 	_bool					m_isFinished = { false };
 
 
-	vector<CMarker*>		m_pMarkers = { nullptr };
-	vector<CChunk*>			m_pChunks = { nullptr };
+	vector<CMarker*>		m_pMarkers = {};
+	vector<CChunk*>			m_pChunks = {};
 
 
 private:

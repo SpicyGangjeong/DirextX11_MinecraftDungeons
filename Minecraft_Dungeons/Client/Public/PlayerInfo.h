@@ -23,14 +23,14 @@ public:
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 
 	// UI랑  실제 정보랑 링크
-	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
-	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-	void Change_Level();
-	void Change_Stance();
-	const STANCE* Get_PlayerStancePtr() { return &m_eStance; }
-	pair<_float, _int> Get_RageInfo();
-	void Add_Rage(_float fAmount);
-	HRESULT UseSkill(_char cKey);
+	HRESULT					Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT					Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
+	void					Change_Level();
+	void					Change_Stance();
+	const STANCE*			Get_PlayerStancePtr() { return &m_eStance; }
+	pair<_float, _int>		Get_RageInfo();
+	void					Add_Rage(_float fAmount);
+	HRESULT					UseSkill(_char cKey);
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };

@@ -375,6 +375,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
@@ -431,7 +435,7 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 	{
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 		temp.append(CInfoInstance::GetInstance()->m_szMapName);
-		temp.append(".cel");
+		temp.append(".mar");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
 			GENERIC_READ, NULL,

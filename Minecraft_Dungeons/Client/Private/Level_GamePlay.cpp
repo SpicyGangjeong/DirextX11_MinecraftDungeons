@@ -26,14 +26,14 @@ CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 HRESULT CLevel_GamePlay::Initialize(void* pArg)
 {
 	LEVELGAMEPLAY_DESC* pDesc = static_cast<LEVELGAMEPLAY_DESC*>(pArg);
-	m_pChunks = pDesc->pChunks;
-	m_pMarkers = pDesc->pMarkers;
+	m_Chunks = pDesc->pChunks;
+	m_Markers = pDesc->pMarkers;
 
 	// for (CMarker* pMarker : *m_pMarkers) {
 	//	SAFE_ADDREF(pMarker);
 	// } // 마커는 GameObject가 아니라서 addref 하면 안됨, 레벨에서 안지워주면 안지워짐
 
-	for (CChunk* pChunks : m_pChunks) {
+	for (CChunk* pChunks : m_Chunks) {
 		SAFE_ADDREF(pChunks);
 	}
 
@@ -41,7 +41,7 @@ HRESULT CLevel_GamePlay::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
+	if (FAILED(Parse_Markers())) {
 		return E_FAIL;
 	}
 
@@ -92,6 +92,15 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	return S_OK;
 }
 
+HRESULT CLevel_GamePlay::Parse_Markers()
+{
+	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+	for (CMarker* pMarker : m_Markers) {
+		pMarker->ParseToObject(pCells);
+	}
+	return S_OK;
+}
+
 HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 {
 	CUIObject::UIOBJECT_DESC UIDesc = {};
@@ -136,10 +145,6 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 
@@ -185,10 +190,10 @@ void CLevel_GamePlay::Free()
 {
 	__super::Free();
 
-	for (CMarker* pMarker : m_pMarkers) {
+	for (CMarker* pMarker : m_Markers) {
 		SAFE_RELEASE(pMarker);
-	} m_pMarkers.clear();
-	for (CChunk* pChunks : m_pChunks) {
+	} m_Markers.clear();
+	for (CChunk* pChunks : m_Chunks) {
 		SAFE_RELEASE(pChunks);
-	} m_pChunks.clear();
+	} m_Chunks.clear();
 }
