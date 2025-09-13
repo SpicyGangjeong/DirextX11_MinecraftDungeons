@@ -51,7 +51,6 @@ void CLevel_MapViewer::Render_Welcome()
 			Ready_Maps();
 		}
 		if (GUI::Button("Load Chunk")) {
-			bWelcome = false;
 			LoadAsBinary();
 		}
 		GUI::End();

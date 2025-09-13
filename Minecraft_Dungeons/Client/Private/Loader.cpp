@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Loader.h"
+#include "Level_GamePlay.h"
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
@@ -22,6 +23,7 @@
 #include "SkillPannelCover.h"
 #include "SkillIndicator.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
 #include "FSM.h"
@@ -38,6 +40,7 @@
 #include "Body_RedStoneMonstrosity.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
+#include "Marker.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -376,6 +379,86 @@ HRESULT CLoader::Loading_For_GamePlay()
 
 	m_isFinished = true;
 
+	return S_OK;
+}
+
+
+HRESULT CLoader::LoadMapInfoAsBianary()
+{
+	{ // Chunk
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(".bin");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		CChunk::CHUNK_DESC desc = {};
+		desc.hFile = hFile;
+		desc.dwByte = &dwByte;
+		for (_uint i = 0; i < iSize; ++i) {
+			CChunk* pChunk = { nullptr };
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
+				NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
+				return E_FAIL;
+			}
+			m_pChunks.push_back(pChunk);
+		}
+		CloseHandle(hFile);
+	}
+	{ // Cell
+		CTerrain::TERRAIN_DESC DescTerrain = {};
+		DescTerrain.pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, NEXT_LEVEL, LAYER_CELL, &DescTerrain))) {
+			return E_FAIL;
+		}
+	}
+	{
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(".cel");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_pMarkers.resize(iSize);
+		for (_uint i = 0; i < iSize; ++i)
+		{
+			m_pMarkers[i] = CMarker::Create();
+			m_pMarkers[i]->LoadAsBinary(hFile, dwByte);
+		}
+		CloseHandle(hFile);
+	}
 	return S_OK;
 }
 

@@ -16,6 +16,11 @@ public:
 	void Release_Informations();
 
 public:
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
+	_char m_szMapName[_MAX_PATH] = "Level_02";
+
+
+public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level();
 

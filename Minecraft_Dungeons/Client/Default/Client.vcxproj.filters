@@ -373,6 +373,9 @@
     <Filter Include="02.GameObjects\Environment\Terrain">
       <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Environment\Marker">
+      <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -699,6 +702,9 @@
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Marker.h">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1022,6 +1028,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Marker.cpp">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

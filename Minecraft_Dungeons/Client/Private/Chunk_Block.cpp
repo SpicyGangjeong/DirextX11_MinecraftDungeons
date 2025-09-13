@@ -76,6 +76,8 @@ void CChunk_Block::Priority_Update(_float fTimeDelta)
 
 void CChunk_Block::Update(_float fTimeDelta)
 {
+	XMStoreFloat4x4(&m_CombinedWorldMatrix,
+		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CChunk_Block::Late_Update(_float fTimeDelta)
@@ -129,6 +131,10 @@ HRESULT CChunk_Block::Render()
 
 HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = {};
+	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -180,7 +186,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 
 HRESULT CChunk_Block::Bind_ShaderResources()
 {
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", m_pTransformCom->Get_WorldMatrixPtr()))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
