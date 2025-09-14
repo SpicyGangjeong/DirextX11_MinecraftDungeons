@@ -67,7 +67,7 @@ void CState_Player_Transition::Key_Input()
 HRESULT CState_Player_Transition::Exit()
 {
 	Disable_State(PLAYER_STATE::TRANSITION);
-	CInfoInstance::GetInstance()->Change_Stance();
+	m_pInfoInstance->Change_Stance();
 	m_iAdditionalAnimIndexOffset.first = 0;
 	m_iAdditionalAnimIndexOffset.second = 0;
 	return S_OK;

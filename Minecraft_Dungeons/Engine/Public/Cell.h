@@ -13,10 +13,11 @@ private:
 public:
 	_vector Get_Point(NAVI_POINT ePoint);
 	const _float3* Get_ConstPoint(NAVI_POINT ePoint);
+	const _float3* Get_Normarl(NAVI_LINE eLine);
 	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor);
 
 public:
-	_bool isIn(_fvector vPosition, _int* pNeighborIndex);
+	_bool isIn(_fvector vLocalPos, _int* iOuts);
 	_bool Compare(_fvector vSourPoint, _fvector vDestPoint);
 	_float Compute_Height(_fvector vPoint);
 

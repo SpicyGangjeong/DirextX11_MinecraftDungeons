@@ -89,8 +89,8 @@ HRESULT CPlayer::Ready_Components(void* pArg)
 
 void CPlayer::Priority_Update(_float fTimeDelta)
 {
-	__super::Priority_Update(fTimeDelta * 1.3f);
-
+	m_pTransformCom->RewindMomentum();
+	__super::Priority_Update(fTimeDelta);
 }
 
 void CPlayer::Update(_float fTimeDelta)
@@ -105,7 +105,17 @@ void CPlayer::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_N)) {
 		CInfoInstance::GetInstance()->Add_Rage(26.f);
 	}
+
+
 	__super::Update(fTimeDelta);
+
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	}
+	m_pNavigationCom->Compute_Height(m_pTransformCom);
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
@@ -117,6 +127,7 @@ HRESULT CPlayer::Render()
 {
 	return S_OK;
 }
+
 
 HRESULT CPlayer::Ready_PartObjects()
 {
@@ -329,6 +340,7 @@ void CPlayer::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponReaperPart);
 	SAFE_RELEASE(m_pWeaponStevePart_L );
 	SAFE_RELEASE(m_pWeaponStevePart_R );

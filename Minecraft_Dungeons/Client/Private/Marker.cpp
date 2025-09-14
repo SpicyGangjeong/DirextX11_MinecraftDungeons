@@ -49,7 +49,7 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return S_OK;
 }
-HRESULT  CMarker::GenerateMonsters(vector<CCell*>*	mapCellsrkers)
+HRESULT  CMarker::GenerateMonsters(vector<CCell*>* mapCellsrkers)
 {
 	return S_OK;
 }

@@ -44,7 +44,7 @@ void CMouse_Manager::Update()
 
 
 	GUI::Begin("Mouse_Manager");
-	GUI::Text("Move %f, %f", m_vMove.x, m_vMove.y);
+	GUI::Text("AccumulateMomentum %f, %f", m_vMove.x, m_vMove.y);
 	GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
 	GUI::Text("Lock %d", m_bLockMouseToCenter);
 	POINT pt = Get_MouseViewPortPos();

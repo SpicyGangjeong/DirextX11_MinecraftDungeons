@@ -63,6 +63,7 @@ protected:
 	pair<_bool, _bool>		m_bLoopAnim = { true, true };
 	class CModel*			m_pModels[ENUM_CLASS(STANCE::END)] = { nullptr, nullptr };
 	const STANCE*			m_pStance = { nullptr };
+	class CInfoInstance*	m_pInfoInstance = { nullptr };
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Camera_Player.h"
 #include "Shader.h"
+#include "InfoInstance.h"
 
 CCamera_Player::CCamera_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCamera(pDevice, pContext)
@@ -21,6 +22,13 @@ void CCamera_Player::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_BACKSLASH)) {
 		m_bMovable = !m_bMovable;
 	}
+	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
+		m_pGameInstance->Toggle_MouseCenter();
+	}
+	if (m_pGameInstance->Mouse_Pressing(DIM_RBUTTON)) {
+		CInfoInstance::GetInstance()->PickCells(m_pTransformCom->Get_WorldMatrixInv());
+	}
+	CTransform* pTargetTransform = m_pTarget->Get_Component<CTransform>();
 	if (m_bMovable) {
 #pragma region Position
 		_float3	fMove = m_pGameInstance->Get_MouseMove();
@@ -37,12 +45,14 @@ void CCamera_Player::Update(_float fTimeDelta)
 			}
 		}
 #pragma endregion
-		if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
-			m_pGameInstance->Toggle_MouseCenter();
-		}
+		m_pTransformCom->LookAt(pTargetTransform->Get_State(STATE::POSITION));
+	}
+	else {
+		m_pTransformCom->Set_State(STATE::POSITION, pTargetTransform->Get_State(STATE::POSITION));
+		m_pTransformCom->Rotation(XMConvertToRadians(60.f), 0.f, 0.f);
+		m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::LOOK) * m_fDistance);
 	}
 
-	m_pTransformCom->LookAt(m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
 	__super::Bind_Matrices();
 }
 

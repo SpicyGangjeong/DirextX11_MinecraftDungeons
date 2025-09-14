@@ -36,6 +36,12 @@ void CTerrain::Priority_Update(_float fTimeDelta)
 
 void CTerrain::Update(_float fTimeDelta)
 {
+	if (m_pGameInstance->Key_Down(DIK_MINUS)) {
+		m_pNavigationCom->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	}
+	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+		m_pNavigationCom->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	}
 	m_pNavigationCom->Update(XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()));
 }
 

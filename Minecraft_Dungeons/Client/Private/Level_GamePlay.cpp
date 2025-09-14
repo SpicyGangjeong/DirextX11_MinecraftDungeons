@@ -26,8 +26,8 @@ CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 HRESULT CLevel_GamePlay::Initialize(void* pArg)
 {
 	LEVELGAMEPLAY_DESC* pDesc = static_cast<LEVELGAMEPLAY_DESC*>(pArg);
-	m_Chunks = pDesc->pChunks;
-	m_Markers = pDesc->pMarkers;
+	m_Chunks = *pDesc->pChunks;
+	m_Markers = *pDesc->pMarkers;
 
 	// for (CMarker* pMarker : *m_pMarkers) {
 	//	SAFE_ADDREF(pMarker);
@@ -94,9 +94,10 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 
 HRESULT CLevel_GamePlay::Parse_Markers()
 {
-	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+	m_pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
 	for (CMarker* pMarker : m_Markers) {
-		pMarker->ParseToObject(pCells);
+		pMarker->ParseToObject(m_pCells);
 	}
 	return S_OK;
 }

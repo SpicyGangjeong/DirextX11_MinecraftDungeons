@@ -130,7 +130,10 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 				_matrix deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix); // 이전 트랜스폼이랑 비교해서 델타매트릭스를 꺼냄
 				_vector momentum = XMMatrixMultiply(deltaAnimMatrix, XMMatrixRotationQuaternion(m_pTransform->Get_QuarternionVector())).r[3];
 				deltaAnimMatrix.r[3] = XMVectorSetW(momentum, 0.f);
-				m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]); // 모체 트랜스폼에 이동량 반영
+
+				m_pTransform->AccumulateMomentum(deltaAnimMatrix.r[3]); // 모체 트랜스폼에 이동량 반영
+				//m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
+
 				m_PrevAnimationMatrix = currAnimMatrix;
 				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
 				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix); // 루트본의 이동량 소거

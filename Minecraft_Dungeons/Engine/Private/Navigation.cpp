@@ -52,30 +52,85 @@ void CNavigation::Update(_fmatrix WorldMatrix) {
 		XMStoreFloat4x4(&s_WorldMatrix, WorldMatrix);
 }
 
-_bool CNavigation::isMove(_fvector vPosition)
+_bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut)
 {
-	_vector		vLocalPos = XMVector3TransformCoord(vPosition, XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
+	GUI::Text("CurrentCell : %d", m_iCurrentCellIndex);
+	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
+	_vector		vLocalCurrentPos = XMVector3TransformCoord(vCurrentPos, matLocal);
+	_vector		vCurrentDirection = XMVector3TransformNormal(vCurrentDir, matLocal);
+	_vector		vEstimatedDestination = vLocalCurrentPos + vCurrentDirection;
 
-	_int		iNeighborIndex = { -1 };
+	_int   iOuts[3] = { -2, -2, -2 };
+	CCell* pCell = (*m_pCells)[m_iCurrentCellIndex];
 
-	_bool		isIn = (*m_pCells)[m_iCurrentCellIndex]->isIn(vLocalPos, &iNeighborIndex);
-
-	if (true == isIn)
+	if (pCell->isIn(vEstimatedDestination, iOuts))
 	{
+		vCorrectOut = vCurrentDir;
 		return true;
 	}
-	else
+
+	_int blockedLine = -1; 
+	_int blockedCnt = 0;
+	_int iNeighborLines[3]; 
+	_int iNeighborIndices[3]; 
+	_int iNeighborCnt = 0;
+
+	for (_int i = 0; i < 3; ++i)
 	{
-		/* 나간 방향에 이웃이 있냐? */
-		if (-1 != iNeighborIndex)
-		{
-			m_iCurrentCellIndex = iNeighborIndex;
-			return true;
+		_int iValue = iOuts[i];
+		if (iValue == -2) {
+			continue;
 		}
-		else{
-			return false;
+		if (iValue == -1) {
+			blockedLine = i; // i는 실제 셀의 인덱스 순서와 같음
+			blockedCnt++;
+		}
+		else { 
+			iNeighborLines[iNeighborCnt] = i; // 라인인덱스도 i랑 같음
+			iNeighborIndices[iNeighborCnt] = iValue; // iValue는 해당방향에 있는 셀의 인덱스
+			iNeighborCnt++;
 		}
 	}
+
+	if (blockedCnt >= 2)
+	{
+		return false; // 이동취소
+	}
+
+	if (blockedCnt == 1 && iNeighborCnt == 0) // 슬라이딩인데 한쪽 면에 제대로 박은 슬라이딩, 두 선분을 동시에 지나치지 않은거
+	{
+		_vector vNeighborNormal = XMLoadFloat3(pCell->Get_Normarl((NAVI_LINE)blockedLine));
+		vCorrectOut = vCurrentDir - XMVector3Dot(vCurrentDir, vNeighborNormal) * vNeighborNormal;
+		return true;
+	}
+
+	if (iNeighborCnt > 0)
+	{
+		_float BestSimilar = -FLT_MAX;
+		_int   BestSimilarIndex = 0;
+
+		for (int iNeigborIndex = 0; iNeigborIndex < iNeighborCnt; ++iNeigborIndex)
+		{
+			XMVECTOR vDestNeighborNormal = XMLoadFloat3(pCell->Get_Normarl((NAVI_LINE)iNeighborLines[iNeigborIndex]));
+			//XMVector3Dot(vCurrentDirection, vDestNeighborNormal) -> 해당 면이 내 현재 이동벡터랑 얼마나
+			// 이동방향이 같은지를 나타냄
+			// 그래서 이웃cnt가 여럿이면 그 이웃으로 향하는 노말벡터와 내 벡터를 비교해서 나가는 방향이 얼마나 일치하는지에 따라서
+			// 즉, 어느 면에 제대로 박았는지에 따라서 그 방향의  인덱스로 내 현재 인덱스를 설정함
+			_float vSimilarCalculated = XMVectorGetX(XMVector3Dot(vCurrentDirection, vDestNeighborNormal));
+			if (vSimilarCalculated > BestSimilar) { // 내적이라서 방향이 같으면 같을수록 양수로 더 커짐
+				BestSimilar = vSimilarCalculated;
+				BestSimilarIndex = iNeigborIndex;
+			}
+		}
+
+		m_iCurrentCellIndex = iNeighborIndices[BestSimilarIndex];
+		vCorrectOut = vCurrentDir;
+		return true;
+	}
+	assert(false);
+
+	vCorrectOut = vCurrentDir;
+	return true;
 }
 
 void CNavigation::Compute_Height(CTransform* pTransform)

@@ -68,42 +68,42 @@ void CState_Player_Idle::Key_Input()
 				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Q)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::DISTORTION);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_E)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('E'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SHADOWDOT);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_R)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('R'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SHADOWTRAP);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_F)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('F'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('F'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::NIGHTMARE);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Z)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Z'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Z'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::RAGESPEAR);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_X)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('X'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('X'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SILENTSMASHER);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_C)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('C'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('C'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::DANCEOFFURY);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_V)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('V'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('V'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::GLOWINGBRAND);
 				}
 			}
@@ -116,7 +116,7 @@ void CState_Player_Idle::Key_Input()
 				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Q)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SETBLOCK);
 				}
 			}

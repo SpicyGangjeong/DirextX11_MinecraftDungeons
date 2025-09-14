@@ -29,9 +29,11 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
+
 private:
-	const STANCE*							m_pStance = { nullptr };
+
 	size_t									m_iStateMask = {};
+	const STANCE*							m_pStance = { nullptr };
 	class CBody_Steve*						m_pBodyStevePart = { nullptr };
 	class CWeapon_Steve*					m_pWeaponStevePart_L = { nullptr };
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
@@ -40,7 +42,7 @@ private:
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 
-	CNavigation*						m_pNavigationCom = { nullptr };
+	CNavigation*							m_pNavigationCom = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 private:

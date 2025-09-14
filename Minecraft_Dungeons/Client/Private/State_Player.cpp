@@ -8,8 +8,10 @@
 
 
 CState_Player::CState_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CState(pDevice, pContext)
+	:CState(pDevice, pContext),
+	m_pInfoInstance(CInfoInstance::GetInstance())
 {
+	SAFE_ADDREF(m_pInfoInstance);
 }
 
 HRESULT CState_Player::Update(_float fTimeDelta)
@@ -67,10 +69,7 @@ HRESULT CState_Player::InputAttack()
 
 HRESULT CState_Player::InputRun()
 {
-	if (m_pGameInstance->Key_Pressing(DIK_W)
-		|| m_pGameInstance->Key_Pressing(DIK_A)
-		|| m_pGameInstance->Key_Pressing(DIK_S)
-		|| m_pGameInstance->Key_Pressing(DIK_D))
+	if (m_pGameInstance->Mouse_Pressing(DIM_RBUTTON))
 	{
 		return S_OK;
 	}
@@ -104,7 +103,7 @@ void CState_Player::ChangeAnim()
 
 HRESULT CState_Player::Initialize(void* pArg)
 {
-	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
+	m_pStance = m_pInfoInstance->Get_StancePtr();
 	STATE_PLAYER_DESC* pDesc = static_cast<STATE_PLAYER_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
@@ -126,4 +125,5 @@ void CState_Player::Free()
 	__super::Free();
 
 
+	SAFE_RELEASE(m_pInfoInstance);
 }

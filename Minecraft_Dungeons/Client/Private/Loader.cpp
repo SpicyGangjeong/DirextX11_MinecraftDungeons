@@ -415,13 +415,14 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		CChunk::CHUNK_DESC desc = {};
 		desc.hFile = hFile;
 		desc.dwByte = &dwByte;
+		m_pChunks = new vector<CChunk*>;
 		for (_uint i = 0; i < iSize; ++i) {
 			CChunk* pChunk = { nullptr };
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
 				NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
 				return E_FAIL;
 			}
-			m_pChunks.push_back(pChunk);
+			m_pChunks->push_back(pChunk);
 		}
 		CloseHandle(hFile);
 	}
@@ -455,11 +456,12 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 			return E_FAIL;
 		}
-		m_pMarkers.resize(iSize);
+		m_pMarkers = new vector<CMarker*>;
+		m_pMarkers->resize(iSize);
 		for (_uint i = 0; i < iSize; ++i)
 		{
-			m_pMarkers[i] = CMarker::Create();
-			m_pMarkers[i]->LoadAsBinary(hFile, dwByte);
+			(*m_pMarkers)[i] = CMarker::Create();
+			(*m_pMarkers)[i]->LoadAsBinary(hFile, dwByte);
 		}
 		CloseHandle(hFile);
 	}

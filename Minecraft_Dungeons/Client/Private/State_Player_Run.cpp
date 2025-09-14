@@ -2,6 +2,7 @@
 #include "State_Player_Run.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
+#include "InfoInstance.h"
 #include "Camera_Player.h"
 #include "Layer.h"
 #include "FSM.h"
@@ -24,6 +25,7 @@ HRESULT CState_Player_Run::Enter()
 {
 	Enable_State(PLAYER_STATE::RUN);
 	ChangeAnim();
+	m_vDestination = m_pInfoInstance->Get_BeforeMousePickedCellPos();
 	return S_OK;
 }
 
@@ -31,14 +33,11 @@ HRESULT CState_Player_Run::Update(_float fDeltaTime)
 {
 	Move(fDeltaTime);
 
-
-
-
-
-
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+
+
 	return S_OK;
 }
 
@@ -54,10 +53,12 @@ void CState_Player_Run::Key_Input()
 		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
 	}
 	else if (SUCCEEDED(InputRun())) {
-
+		m_vDestination = m_pInfoInstance->Get_BeforeMousePickedCellPos();
 	}
 	else {
-		m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+		if (IsEnable(PLAYER_STATE::RUN) && 1.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
+			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
+		}
 	}
 }
 
@@ -71,43 +72,12 @@ HRESULT CState_Player_Run::Exit()
 
 void CState_Player_Run::Move(_float fDeltaTime)
 {
-	{
-		//CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
-
-		//if (m_pGameInstance->Key_Pressing(DIK_W)) {
-		//	pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Straight(fDeltaTime));
-		//}
-		//if (m_pGameInstance->Key_Pressing(DIK_S)) {
-		//	pCamTransform->Set_State(Engine::STATE::POSITION, pCamTransform->Get_State(Engine::STATE::POSITION) + m_pTransform->Go_Backward(fDeltaTime));
-		//}
-		//if (m_pGameInstance->Key_Pressing(DIK_A)) {
-		//	m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), -fDeltaTime);
-		//}
-		//if (m_pGameInstance->Key_Pressing(DIK_D)) {
-		//	m_pTransform->Turn(XMVectorSet(0.f, 1.f, 0.f, 0.f), fDeltaTime);
-		//}
-	}
-	CTransform* pCamTransform = m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_CAMERA)->Get_Object_Reverse<CCamera_Player>()->Get_Component<CTransform>();
-
-	_vector vDirection = 5.f * m_pTransform->Get_State(STATE::LOOK);
-	if (m_pGameInstance->Key_Pressing(DIK_W)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); }
-	if (m_pGameInstance->Key_Pressing(DIK_S)) { vDirection -= 5.f * XMVector3Normalize(m_pTransform->Get_State(STATE::LOOK)); } // 뒤로가기는 봉인해야할지도
-	if (m_pGameInstance->Key_Pressing(DIK_A)) { vDirection -= XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
-	if (m_pGameInstance->Key_Pressing(DIK_D)) { vDirection += XMVector3Normalize(m_pTransform->Get_State(STATE::RIGHT)); }
-	vDirection = XMVector3Normalize(vDirection);
-	if (XMVectorGetX(XMVector3Length(vDirection)) < 1.f - FLT_EPSILON) {
-		return;
-	}
-	XMVectorSetW(vDirection, 1.f);
-
 	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
 	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
-	_vector vLookPos = vPos + vDirection;
-	_vector vMomentum = fSpeed * vDirection;
-	
-	m_pTransform->LookAt(XMVectorSetW(vLookPos, 1.f));
-	m_pTransform->Set_State(STATE::POSITION, XMVectorSetW(vMomentum + vPos, 1.f));
-	pCamTransform->Set_State(STATE::POSITION, XMVectorSetW(vMomentum + pCamTransform->Get_State(STATE::POSITION), 1.f));
+	_vector vDirection = XMLoadFloat3(&m_vDestination) - vPos;
+	vDirection = fSpeed * XMVector3Normalize(vDirection);
+
+	m_pTransform->AccumulateMomentum(vDirection);
 }
 
 HRESULT CState_Player_Run::Initialize(void* pArg)

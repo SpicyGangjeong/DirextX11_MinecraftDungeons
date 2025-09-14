@@ -21,6 +21,11 @@ const _float3* CCell::Get_ConstPoint(NAVI_POINT ePoint)
 	return &m_vPoints[ENUM_CLASS(ePoint)];
 }
 
+const _float3* CCell::Get_Normarl(NAVI_LINE eLine)
+{
+	return &m_vNormals[ENUM_CLASS(eLine)];
+}
+
 void CCell::Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor) 
 {
 	m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;
@@ -54,21 +59,25 @@ HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 	return S_OK;
 }
 
-_bool CCell::isIn(_fvector vPosition, _int* pNeighborIndex)
+_bool CCell::isIn(_fvector vLocalPos, _int* iOuts)
 {
-	for (size_t i = 0; i < ENUM_CLASS(NAVI_LINE::END); i++)
+	_bool inside = true;
+	for (int i = 0; i < 3; ++i)
 	{
-		_vector	vDir = XMVector3Normalize(vPosition - XMLoadFloat3(&m_vPoints[i]));
-		_vector vNormal = XMLoadFloat3(&m_vNormals[i]);
+		_vector vToPosition = vLocalPos - XMLoadFloat3(&m_vPoints[i]);
+		_vector vNormalLine = XMLoadFloat3(&m_vNormals[i]);
 
-		if (0.f < XMVectorGetX(XMVector3Dot(vDir, vNormal)))
+		if (XMVectorGetX(XMVector3Dot(vToPosition, vNormalLine)) > 0.f)
 		{
-			*pNeighborIndex = m_NeighborIndices[i];
-			return false;
+			inside = false;
+			iOuts[i] = m_NeighborIndices[i]; // -1=막힘
 		}
-
+		else
+		{
+			iOuts[i] = -2; // 이 라인은 적어도 지나가지 않음
+		}
 	}
-	return true;
+	return inside; 
 }
 
 _bool CCell::Compare(_fvector vSourPoint, _fvector vDestPoint)

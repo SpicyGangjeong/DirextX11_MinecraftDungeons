@@ -25,8 +25,8 @@ public:
 
 public:
 	_bool isFinished() const { return m_isFinished; }
-	vector<CMarker*> Get_Markers() const { return m_pMarkers; }
-	vector<CChunk*> Get_Chunks() const { return m_pChunks; }
+	vector<CMarker*>* Get_Markers() const { return m_pMarkers; }
+	vector<CChunk*>* Get_Chunks() const { return m_pChunks; }
 
 private:
 	CGameInstance*			m_pGameInstance = { nullptr };
@@ -40,8 +40,8 @@ private:
 	_bool					m_isFinished = { false };
 
 
-	vector<CMarker*>		m_pMarkers = {};
-	vector<CChunk*>			m_pChunks = {};
+	vector<CMarker*>*		m_pMarkers = {};
+	vector<CChunk*>*		m_pChunks = {};
 
 
 private:

@@ -55,6 +55,9 @@
 #define			SAFE_ADDREF(pInstance)		Safe_AddRef(pInstance)
 #define			SAFE_RELEASE(pInstance)		Safe_Release(pInstance)
 
+#define			FLT_EPSILON3 1.192092896e-03F
+#define			FLT_EPSILON5 1.192092896e-05F
+
 
 #ifndef AI_TEXTURE_TYPE_MAX
 #define AI_TEXTURE_TYPE_MAX 27

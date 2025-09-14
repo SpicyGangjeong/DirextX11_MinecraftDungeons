@@ -28,6 +28,7 @@ private:
 	void Move(_float fDeltaTime);
 	virtual void Key_Input()override;
 	HRESULT Initialize(void* pArg) override;
+	_float3					m_vDestination = { };
 
 public:
 	static CState_Player_Run* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
