@@ -30,16 +30,12 @@ HRESULT CState_Player_GlowingBrand::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+	if (iPosition < 23) {
+		m_pFSM->Enable_State(HOVER);
+	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
 			m_pFSM->ChangeState(IDLE);
-		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
 	}
 	return S_OK;
 }

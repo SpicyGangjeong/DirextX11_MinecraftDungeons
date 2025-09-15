@@ -149,6 +149,7 @@ void CTransform::RewindMomentum()
 {
 	m_vMomentum = { 0.f, 0.f, 0.f };
 }
+
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)
 {
 	_vector vRight = Get_State(STATE::RIGHT);

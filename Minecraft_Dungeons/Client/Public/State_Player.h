@@ -19,6 +19,7 @@ public:
 		TRANSITION			= 1ULL << 3,
 		ROLL				= 1ULL << 4,
 		HURT				= 1ULL << 5,
+		HOVER				= 1ULL << 6,
 		SETBLOCK			= 1ULL << 21,
 		DISTORTION			= 1ULL << 31,
 		DANCEOFFURY			= 1ULL << 32,

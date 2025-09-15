@@ -133,16 +133,21 @@ _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& v
 	return true;
 }
 
-void CNavigation::Compute_Height(CTransform* pTransform)
+void CNavigation::Compute_Height(CTransform* pTransform, _bool bIsHover, _float fTimeDelta)
 {
 	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
 
 
 	_float		fHeight = (*m_pCells)[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
-
-	vLocalPos = XMVectorSetY(vLocalPos, fHeight);
-
-
+	_float		fAttitude = XMVectorGetY(vLocalPos);
+	if (fAttitude <= fHeight) { // 기본적으로 땅보다 Y가 낮다면 
+		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // 땅 Y를 탐
+	}
+	// 땅보다 Y가 높으면
+	else if (NOT(bIsHover)) { // 공중스킬 사용 중이 아니라면
+		_float fEstimatedHeight = fAttitude - (9.8f * fTimeDelta);
+		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // 중력가속도 영향을 받음
+	}
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
 }
 

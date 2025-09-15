@@ -58,7 +58,6 @@ private:
 	_float				m_fRadius = {};
 	_float3				m_vMomentum = {};
 
-
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
