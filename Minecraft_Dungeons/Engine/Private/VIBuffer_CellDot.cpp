@@ -35,16 +35,16 @@ HRESULT CVIBuffer_CellDot::Initialize_Prototype()
 	VTXPOSTEX* pVertices = new VTXPOSTEX[m_iNumVertices]{};
 	m_pVertexPositions = new _float3[m_iNumIndices]{};
 
-	m_pVertexPositions[0] = pVertices[0].vPosition = _float3(-0.5f, 0.5f, -0.01f);
+	m_pVertexPositions[0] = pVertices[0].vPosition = _float3(-0.25f, 0.25f, -0.01f);
 	pVertices[0].vTexcoord = _float2(0.0f, 0.0f);
 
-	m_pVertexPositions[1] = pVertices[1].vPosition = _float3(0.5f, 0.5f, -0.01f);
+	m_pVertexPositions[1] = pVertices[1].vPosition = _float3(0.25f, 0.25f, -0.01f);
 	pVertices[1].vTexcoord = _float2(1.0f, 0.0f);
 
-	m_pVertexPositions[2] = pVertices[2].vPosition = _float3(0.5f, -0.5f, -0.01f);
+	m_pVertexPositions[2] = pVertices[2].vPosition = _float3(0.25f, -0.25f, -0.01f);
 	pVertices[2].vTexcoord = _float2(1.0f, 1.0f);
 
-	m_pVertexPositions[3] = pVertices[3].vPosition = _float3(-0.5f, -0.5f, -0.01f);
+	m_pVertexPositions[3] = pVertices[3].vPosition = _float3(-0.25f, -0.25f, -0.01f);
 	pVertices[3].vTexcoord = _float2(0.0f, 1.0f);
 
 	D3D11_SUBRESOURCE_DATA InitialVBDate{};

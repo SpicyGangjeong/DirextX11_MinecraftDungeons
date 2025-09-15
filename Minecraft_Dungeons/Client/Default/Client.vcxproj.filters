@@ -376,6 +376,9 @@
     <Filter Include="02.GameObjects\Environment\Marker">
       <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Environment\Portal">
+      <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -705,6 +708,9 @@
     <ClInclude Include="..\Public\Marker.h">
       <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Portal.h">
+      <Filter>02.GameObjects\Environment\Portal</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1031,6 +1037,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Marker.cpp">
       <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Portal.cpp">
+      <Filter>02.GameObjects\Environment\Portal</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

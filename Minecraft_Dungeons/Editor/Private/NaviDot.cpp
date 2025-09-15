@@ -29,6 +29,10 @@ HRESULT CNaviDot::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	NAVIDOT_DESC* pDesc = static_cast<NAVIDOT_DESC*>(pArg);
+	pDesc->vNewPos.x = (floorf(pDesc->vNewPos.x * 2.f) * 0.5f);
+	pDesc->vNewPos.y = (floorf(pDesc->vNewPos.y * 2.f) * 0.5f);
+	pDesc->vNewPos.z = (floorf(pDesc->vNewPos.z * 2.f) * 0.5f);
+
 	m_vNewPos[0] = pDesc->vNewPos.x;
 	m_vNewPos[1] = pDesc->vNewPos.y;
 	m_vNewPos[2] = pDesc->vNewPos.z;
@@ -81,6 +85,26 @@ HRESULT CNaviDot::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
 	WriteFile(hFile, &vPos, sizeof(_vector), &dwByte, nullptr);
 	return S_OK;
+}
+
+void CNaviDot::ExternKeyInput()
+{
+	if (m_pGameInstance->Key_Up(DIK_LEFTARROW)) {
+		m_vNewPos[0] += -0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
+	else if (m_pGameInstance->Key_Up(DIK_RIGHTARROW)) {
+		m_vNewPos[0] += 0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
+	else if (m_pGameInstance->Key_Up(DIK_UPARROW)) {
+		m_vNewPos[2] += 0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
+	else if (m_pGameInstance->Key_Up(DIK_DOWNARROW)) {
+		m_vNewPos[2] += -0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
 }
 
 HRESULT CNaviDot::Set_Dead()
@@ -178,14 +202,20 @@ void CNaviDot::Describe_Entity()
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
 	_float3 vPos = {}; XMStoreFloat3(&vPos, vCurrentPos);
 	char buffer[128];
-	snprintf(buffer, sizeof(buffer), "%.1f  %.1f  %.1f", vPos.x, vPos.y, vPos.z);
+	snprintf(buffer, sizeof(buffer), "%.2f  %.2f  %.2f", vPos.x, vPos.y, vPos.z);
 
 	if (ImGui::TreeNode(buffer))
 	{
 		if (GUI::Button("Apply_Changes")) {
 			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
 		}
-		GUI::DragFloat3("To", m_vNewPos, 0.5f);
+		GUI::DragFloat3("To", m_vNewPos, 0.25f);
+		if (GUI::ArrowButton("Lb_X", ImGuiDir_Left)) { m_vNewPos[0] += -0.5f; } GUI::SameLine();
+		if (GUI::ArrowButton("Rb_X", ImGuiDir_Right)) { m_vNewPos[0] += 0.5f; } GUI::SameLine(0.f, 15.f);
+		if (GUI::ArrowButton("Lb_Y", ImGuiDir_Left)) { m_vNewPos[1] += -0.5f; } GUI::SameLine();
+		if (GUI::ArrowButton("Rb_Y", ImGuiDir_Right)) { m_vNewPos[1] += 0.5f; } GUI::SameLine(0.f, 15.f);
+		if (GUI::ArrowButton("Lb_Z", ImGuiDir_Left)) { m_vNewPos[2] += -0.5f; } GUI::SameLine();
+		if (GUI::ArrowButton("Rb_Z", ImGuiDir_Right)) { m_vNewPos[2] += 0.5f; }
 		ImGui::TreePop();
 	}
 }

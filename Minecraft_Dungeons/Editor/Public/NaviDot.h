@@ -28,6 +28,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	void ExternKeyInput();
 
 	HRESULT Set_Dead();
 	void Highlight(_uint i);

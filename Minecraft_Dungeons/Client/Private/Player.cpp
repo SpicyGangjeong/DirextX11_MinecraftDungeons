@@ -95,27 +95,17 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_J)) {
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_B)) {
-		CInfoInstance::GetInstance()->Change_Stance();
-	}
-	if (m_pGameInstance->Key_Up(DIK_N)) {
-		CInfoInstance::GetInstance()->Add_Rage(26.f);
-	}
-
-
 	__super::Update(fTimeDelta);
 
-	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
-	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
 
-	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
-		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
-	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom);
+	//_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	//_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	//if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+	//	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	//}
+	//m_pNavigationCom->Compute_Height(m_pTransformCom);
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)

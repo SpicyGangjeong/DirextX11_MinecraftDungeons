@@ -32,6 +32,9 @@ HRESULT CMarker::ParseToObject(vector<CCell*>*	pCells)
 	case 3:
 		hr = GenerateCamera(pCells);
 		break;
+	case 4:
+		hr = GeneratePortal(pCells);
+		break;
 	default:
 		break;
 	}
@@ -72,6 +75,11 @@ HRESULT  CMarker::GeneratePlayer(vector<CCell*>* pCells)
 }
 HRESULT  CMarker::GenerateCamera(vector<CCell*>* pCells)
 {
+	return S_OK;
+}
+HRESULT CMarker::GeneratePortal(vector<CCell*>* pCells)
+{
+
 	return S_OK;
 }
 void CMarker::Free()

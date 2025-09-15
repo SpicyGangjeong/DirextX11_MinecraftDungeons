@@ -327,7 +327,34 @@ void CModel::Describe_Entity()
 			Change_AnimationIndex(i, false, 0.25f);
 		}
 	}
+	if (GUI::Button("SaveAnimIndexWithName")) {
+		_wstring wstrPath = TEXT("../Bin/");
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_WRITE, NULL,
+			NULL, CREATE_ALWAYS,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			CloseHandle(hFile);
+			return;
+		}
+
+		_string name = {};
+		for (_uint i = 0; i < m_iNumAnimations; ++i) {
+			
+			name = m_Animations[i]->Get_Name();
+			name.shrink_to_fit();
+			WriteFile(hFile, name.data(),(DWORD) name.length(), nullptr, nullptr);
+			WriteFile(hFile, &i,sizeof(_uint), nullptr, nullptr);
+		}
+
+		CloseHandle(hFile);
+
+	}
 	GUI::End();
+	
 	GUI::Begin("Bone_Desc");
 	_uint iNumBones = (_uint)m_Bones.size();
 	for (_uint i = 0; i < iNumBones; ++i){

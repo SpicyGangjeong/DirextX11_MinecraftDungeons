@@ -168,39 +168,46 @@ vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _f
 
 void CLevel_LevelViewer::KeyInput()
 {
-	if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
-		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-			PlaceDot();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
+			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+					PlaceDot();
+			}
 		}
-	}
-	else if (m_pGameInstance->Key_Pressing(DIK_LSHIFT)) {
-		if (nullptr == m_pTerrain) {
-			return;
-		}
-		if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-			if (FAILED(m_pTerrain->IsPicked(m_descMarker.iCellIndex, m_descMarker.vTranslation))) {
+		else if (m_pGameInstance->Key_Pressing(DIK_LSHIFT)) {
+			if (nullptr == m_pTerrain) {
 				return;
 			}
-			unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(m_descMarker.iCellIndex);
-			if (m_Markers.end() == iter) {
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, 
-					CURRENT_LEVEL, LAYER_MARKER, &m_descMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
-					assert(false);
+			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+				if (FAILED(m_pTerrain->IsPicked(m_descMarker.iCellIndex, m_descMarker.vTranslation))) {
 					return;
 				}
-				m_Markers.emplace(m_descMarker.iCellIndex, m_pSelectedMarker);
-			}
-			else {
-				m_pSelectedMarker = (*iter).second;
-				m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
+				unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(m_descMarker.iCellIndex);
+				if (m_Markers.end() == iter) {
+					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, 
+						CURRENT_LEVEL, LAYER_MARKER, &m_descMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
+						assert(false);
+						return;
+					}
+					m_Markers.emplace(m_descMarker.iCellIndex, m_pSelectedMarker);
+				}
+				else {
+					m_pSelectedMarker = (*iter).second;
+					m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
+				}
 			}
 		}
-	}
-	if (m_pGameInstance->Key_Down(DIK_MINUS)) {
-		m_pTerrain->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	}
-	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
-		m_pTerrain->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		else  {
+			if (nullptr != m_pSelectedMainDot) {
+				m_pSelectedMainDot->ExternKeyInput();
+			}
+		}
+		if (m_pGameInstance->Key_Down(DIK_MINUS)) {
+			m_pTerrain->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+		}
+		if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+			m_pTerrain->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		}
 	}
 }
 
@@ -259,7 +266,7 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		m_SelecetedDots[i]->Describe_Entity();
 	}
 	if (iSize == 3) {
-		if (GUI::Button("CreateCell")) {
+		if (GUI::Button("CreateCell") || (m_pGameInstance->Key_Pressing(DIK_LCONTROL) && m_pGameInstance->Key_Up(DIK_RETURN))) {
 			_float3 vPos[3] = {};
 			for (int i = 0; i < 3; ++i) {
 				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
