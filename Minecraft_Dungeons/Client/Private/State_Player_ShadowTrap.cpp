@@ -82,7 +82,7 @@ HRESULT CState_Player_ShadowTrap::Initialize(void* pArg)
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 138, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 23, m_iAdditionalAnimIndexMax.first };
 	State_Player_ShadowTrap_DESC* pDesc = static_cast<State_Player_ShadowTrap_DESC*>(pArg);
 
 	return S_OK;

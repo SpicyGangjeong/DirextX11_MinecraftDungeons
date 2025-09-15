@@ -203,7 +203,7 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
 	}
 	else if (5 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(270)));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90)));
 	}
 	else if (9 == i) {
 		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);

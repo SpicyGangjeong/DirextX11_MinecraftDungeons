@@ -328,7 +328,7 @@ void CModel::Describe_Entity()
 		}
 	}
 	if (GUI::Button("SaveAnimIndexWithName")) {
-		_wstring wstrPath = TEXT("../Bin/");
+		_wstring wstrPath = TEXT("../Bin/AnimIndex.txt");
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
 			GENERIC_WRITE, NULL,
 			NULL, CREATE_ALWAYS,
@@ -337,6 +337,7 @@ void CModel::Describe_Entity()
 
 		if (hFile == INVALID_HANDLE_VALUE)
 		{
+			GUI::End();
 			CloseHandle(hFile);
 			return;
 		}
@@ -344,10 +345,10 @@ void CModel::Describe_Entity()
 		_string name = {};
 		for (_uint i = 0; i < m_iNumAnimations; ++i) {
 			
-			name = m_Animations[i]->Get_Name();
+			name.clear();
+			name.append(to_string(i) + '\t' + m_Animations[i]->Get_Name() + "\n");
 			name.shrink_to_fit();
 			WriteFile(hFile, name.data(),(DWORD) name.length(), nullptr, nullptr);
-			WriteFile(hFile, &i,sizeof(_uint), nullptr, nullptr);
 		}
 
 		CloseHandle(hFile);

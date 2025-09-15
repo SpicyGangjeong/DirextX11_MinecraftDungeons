@@ -87,9 +87,9 @@ HRESULT CState_Player_Run::Initialize(void* pArg)
 	}
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { true, true };
-	m_iAdditionalAnimIndexMax = { 6, 3 };
+	m_iAdditionalAnimIndexMax = { 6, 0 };
 	m_iSteveAnimStartIndex = { 33, m_iAdditionalAnimIndexMax.first };
-	m_iReaperAnimStartIndex = { 43, m_iAdditionalAnimIndexMax.second };
+	m_iReaperAnimStartIndex = { 15, m_iAdditionalAnimIndexMax.second };
 	STATE_PLAYER_RUN_DESC* pDesc = static_cast<STATE_PLAYER_RUN_DESC*>(pArg);
 
 	return S_OK;

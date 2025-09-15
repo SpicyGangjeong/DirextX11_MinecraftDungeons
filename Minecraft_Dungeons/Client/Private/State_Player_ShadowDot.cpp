@@ -80,9 +80,9 @@ HRESULT CState_Player_ShadowDot::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
-	m_iAdditionalAnimIndexMax = { 0, 2 };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 79, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 22, m_iAdditionalAnimIndexMax.first };
 	State_Player_ShadowDot_DESC* pDesc = static_cast<State_Player_ShadowDot_DESC*>(pArg);
 
 	return S_OK;

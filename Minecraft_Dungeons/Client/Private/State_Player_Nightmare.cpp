@@ -80,9 +80,9 @@ HRESULT CState_Player_Nightmare::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
-	m_iAdditionalAnimIndexMax = { 0, 2 };
+	m_iAdditionalAnimIndexMax = { 0, 1 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 81, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 19, m_iAdditionalAnimIndexMax.first };
 	State_Player_Nightmare_DESC* pDesc = static_cast<State_Player_Nightmare_DESC*>(pArg);
 
 	return S_OK;

@@ -38,25 +38,6 @@ HRESULT CState_Player_Idle::Update(_float fDeltaTime)
 	return S_OK;
 }
 
-//void CState_Player_Idle::Key_Input()
-//{
-//	if (SUCCEEDED(InputSystem())) {
-//
-//	}
-//	else if (SUCCEEDED(InputSkill())) {
-//
-//	}
-//	else if (SUCCEEDED(InputAttack())) {
-//
-//	}
-//	else if (SUCCEEDED(InputRun())) {
-//
-//	}
-//	else {
-//
-//	}
-//}
-
 void CState_Player_Idle::Key_Input()
 {
 	if (SUCCEEDED(InputSystem())) {
@@ -170,11 +151,11 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.06f, 0.06f };
+	m_fAnimLerpDuration = { 0.06f, 0.5f };
 	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 8, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_IDLE_DESC* pDesc = static_cast<STATE_PLAYER_IDLE_DESC*>(pArg);
 
 	return S_OK;

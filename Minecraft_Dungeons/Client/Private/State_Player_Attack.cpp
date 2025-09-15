@@ -28,7 +28,6 @@ HRESULT CState_Player_Attack::Enter()
 
 HRESULT CState_Player_Attack::Update(_float fDeltaTime)
 {
-	//GUI::Text("AnimIndex %d, %d", m_iAdditionalAnimIndexOffset.first, m_iAdditionalAnimIndexOffset.second);
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
@@ -90,10 +89,10 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 	}
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
-	m_iAdditionalAnimIndexMax = { 2, 9 };
+	m_iAdditionalAnimIndexMax = { 2, 0 };
 	m_bLoopAnim = { false, false };
 	m_iSteveAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
-	m_iReaperAnimStartIndex = { 5, m_iAdditionalAnimIndexMax .second };
+	m_iReaperAnimStartIndex = { 0, m_iAdditionalAnimIndexMax .second };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);
 
 	return S_OK;
