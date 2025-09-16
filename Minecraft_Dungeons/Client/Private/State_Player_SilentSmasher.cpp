@@ -22,6 +22,7 @@ HRESULT CState_Player_SilentSmasher::Enter()
 {
 	Enable_State(PLAYER_STATE::SILENTSMASHER);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

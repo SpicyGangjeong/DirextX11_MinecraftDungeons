@@ -124,7 +124,7 @@ HRESULT CMouse_Manager::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
 	return S_OK;
 }
 
-_bool CMouse_Manager::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+_bool CMouse_Manager::MousePicking_InLocalSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
 {
 	_bool isCollision;
 
@@ -137,14 +137,14 @@ _bool CMouse_Manager::MousePicking_InLocalSapce(const _float3& vPointA, const _f
 	{
 		_float3 vResult = { m_vRayPos[ENUM_CLASS(RAY::LOCAL)].x + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].x * fDist),
 							m_vRayPos[ENUM_CLASS(RAY::LOCAL)].y + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].y * fDist),
-							m_vRayPos[ENUM_CLASS(RAY::LOCAL)].z + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].z * fDist) };
+							m_vRayPos[ENUM_CLASS(RAY::LOCAL)].z + (m_vRayDir[ENUM_CLASS(RAY::LOCAL)].z * fDist)};
 		pOut = vResult;
 	}
 
 	return isCollision;
 }
 
-_bool CMouse_Manager::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+_bool CMouse_Manager::MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
 {
 	_bool isCollision;
 
@@ -157,7 +157,7 @@ _bool CMouse_Manager::MousePicking_InWorldSapce(const _float3& vPointA, const _f
 	{
 		_float3 vResult = { m_vRayPos[ENUM_CLASS(RAY::WORLD)].x + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].x * fDist),
 							m_vRayPos[ENUM_CLASS(RAY::WORLD)].y + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].y * fDist),
-							m_vRayPos[ENUM_CLASS(RAY::WORLD)].z + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].z * fDist) };
+							m_vRayPos[ENUM_CLASS(RAY::WORLD)].z + (m_vRayDir[ENUM_CLASS(RAY::WORLD)].z * fDist)};
 		pOut = vResult;
 	}
 

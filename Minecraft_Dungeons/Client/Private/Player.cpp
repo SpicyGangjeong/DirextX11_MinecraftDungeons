@@ -102,14 +102,12 @@ void CPlayer::Update(_float fTimeDelta)
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
-	_float fUpDir = XMVectorGetY(vCurrentDir);
-	XMVectorSetY(vCurrentDir, 0.f);
+
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, 
-		m_pFSMPart->IsEnable(CState_Player::HOVER)
-		, fTimeDelta);
+	m_pNavigationCom->Compute_Height(m_pTransformCom, m_pFSMPart->IsEnable(CState_Player::HOVER) , fTimeDelta);
+	m_pTransformCom->Describe_Entity();
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)

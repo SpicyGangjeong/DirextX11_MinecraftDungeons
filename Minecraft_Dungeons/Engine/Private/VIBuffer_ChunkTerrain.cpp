@@ -53,13 +53,13 @@ HRESULT CVIBuffer_ChunkTerrain::Picking_list(_matrix* pWorldMatrix, list<_float3
 				iIndex
 			};
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vPosition))
+			if (true == m_pGameInstance->MousePicking_InLocalSpace(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vPosition))
 			{
 				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
 				vOut.push_back(vPosition);
 			}
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vPosition))
+			if (true == m_pGameInstance->MousePicking_InLocalSpace(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vPosition))
 			{
 				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
 				vOut.push_back(vPosition);

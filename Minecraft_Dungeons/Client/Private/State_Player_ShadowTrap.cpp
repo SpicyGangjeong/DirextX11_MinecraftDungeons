@@ -22,6 +22,7 @@ HRESULT CState_Player_ShadowTrap::Enter()
 {
 	Enable_State(PLAYER_STATE::SHADOWTRAP);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

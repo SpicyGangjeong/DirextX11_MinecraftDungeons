@@ -47,6 +47,7 @@ public:
 protected:
 	virtual HRESULT OnAttacked()PURE;
 	virtual void Key_Input()PURE;
+	void LookAtMousePos();
 	HRESULT InputSystem();
 	HRESULT InputSkill();
 	HRESULT InputAttack();

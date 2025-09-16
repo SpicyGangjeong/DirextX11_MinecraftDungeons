@@ -25,7 +25,9 @@ HRESULT CState_Player_Run::Enter()
 {
 	Enable_State(PLAYER_STATE::RUN);
 	ChangeAnim();
-	m_vDestination = m_pInfoInstance->Get_BeforeMousePickedCellPos();
+	_float4 vTemp = *m_pInfoInstance->Get_BeforeMousePickedCellPos();
+	m_vDestination = { vTemp.x, vTemp.y, vTemp.z };
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -53,7 +55,9 @@ void CState_Player_Run::Key_Input()
 		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
 	}
 	else if (SUCCEEDED(InputRun())) {
-		m_vDestination = m_pInfoInstance->Get_BeforeMousePickedCellPos();
+		_float4 vTemp = *m_pInfoInstance->Get_BeforeMousePickedCellPos();
+		m_vDestination = { vTemp.x, vTemp.y, vTemp.z };
+		LookAtMousePos();
 	}
 	else {
 		if (IsEnable(PLAYER_STATE::RUN) && 1.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {

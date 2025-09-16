@@ -22,6 +22,9 @@ HRESULT CState_Player_Nightmare::Enter()
 {
 	Enable_State(PLAYER_STATE::NIGHTMARE);
 	ChangeAnim();
+	if (0 == m_iAdditionalAnimIndexOffset.second) {
+		LookAtMousePos();
+	}
 	return S_OK;
 }
 

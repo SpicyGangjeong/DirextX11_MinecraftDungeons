@@ -41,7 +41,7 @@ void CBody_Reaper::Priority_Update(_float fTimeDelta)
 
 void CBody_Reaper::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta * 1.5f);
+	m_pModelCom->Play_Animation(fTimeDelta * 2.f);
 	m_pModelCom->Describe_Entity();
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,

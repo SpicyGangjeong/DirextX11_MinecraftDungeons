@@ -26,6 +26,13 @@ HRESULT CState_Player::Update(_float fTimeDelta)
 	return S_OK;
 }
 
+void CState_Player::LookAtMousePos()
+{
+	m_pInfoInstance->PickCells(m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW));
+	_vector vDir = XMVectorSetY(XMLoadFloat4(m_pInfoInstance->Get_BeforeMousePickedCellPos()), XMVectorGetY(m_pTransform->Get_State(STATE::POSITION)));
+	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
+}
+
 HRESULT CState_Player::InputSystem()
 {
 	if (m_pGameInstance->Key_Down(DIK_1)

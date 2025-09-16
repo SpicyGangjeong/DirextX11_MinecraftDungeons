@@ -22,6 +22,7 @@ HRESULT CState_Player_Distortion::Enter()
 {
 	Enable_State(PLAYER_STATE::DISTORTION);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

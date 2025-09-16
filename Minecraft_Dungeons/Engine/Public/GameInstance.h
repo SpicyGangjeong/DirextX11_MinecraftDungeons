@@ -124,8 +124,8 @@ public:
 	_float3		Get_MouseMove();
 	void    Picking();
 	HRESULT Ray_WorldToLocal(_fmatrix* InvWorldMatrix);
-	_bool   MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
-	_bool   MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
+	_bool   MousePicking_InLocalSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
+	_bool   MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
 #pragma endregion
 
 #pragma region PIPELINE

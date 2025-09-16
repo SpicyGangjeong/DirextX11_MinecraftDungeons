@@ -22,6 +22,7 @@ HRESULT CState_Player_DanceofFury::Enter()
 {
 	Enable_State(PLAYER_STATE::DANCEOFFURY);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

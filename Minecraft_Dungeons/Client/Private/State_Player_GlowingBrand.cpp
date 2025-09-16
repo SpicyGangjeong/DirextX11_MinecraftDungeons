@@ -22,6 +22,7 @@ HRESULT CState_Player_GlowingBrand::Enter()
 {
 	Enable_State(PLAYER_STATE::GLOWINGBRAND);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

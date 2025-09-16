@@ -22,6 +22,7 @@ HRESULT CState_Player_RageSpear::Enter()
 {
 	Enable_State(PLAYER_STATE::RAGESPEAR);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

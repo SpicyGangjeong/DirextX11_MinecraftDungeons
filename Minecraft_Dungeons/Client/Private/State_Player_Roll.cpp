@@ -22,6 +22,7 @@ HRESULT CState_Player_Roll::Enter()
 {
 	Enable_State(PLAYER_STATE::ROLL);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

@@ -6,6 +6,7 @@ enum class WINMODE { FULL, WIN, END };
 enum class PROTOTYPE { GAMEOBJECT, COMPONENT };
 enum class STATE { RIGHT, UP, LOOK, POSITION, END };
 enum class LIGHT { DIRECTIONAL, POINT, SPOT, END };
+enum class COLLIDER { AABB, OBB, SPHERE, END };
 enum class RENDER { PRIORITY, NONBLEND, BLEND, UI, END };
 enum class TEXTURE { PLANE, CUBE, END };
 enum class RAY { LOCAL, WORLD, END };
