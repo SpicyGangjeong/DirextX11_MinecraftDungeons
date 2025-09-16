@@ -84,7 +84,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pMouse_Manager->Update();
 
 	m_pObject_Manager->Priority_Update(fTimeDelta);
-	
+
 	m_pPipeLine->Update();
 
 	m_pObject_Manager->Update(fTimeDelta);
@@ -272,15 +272,23 @@ void CGameInstance::Clear_Objects_With_Layers(_uint iLevelIndex)
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
-HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject)
+HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObject, _float4& vPos, _float fCullRadius)
 {
-	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject);
+	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
 HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {
 	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
 }
 
+HRESULT CGameInstance::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey) 
+{
+	return m_pAsset_Manager->Load_Cells(pNavigationDataFiles, wstrTextureKey);
+}
+vector<CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey) 
+{
+	return m_pAsset_Manager->Find_Cells(wstrTextureKey);
+}
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
 {
 	return m_pAsset_Manager->Load_Texture(eType, pTextureFilePath, wstrTextureKey, iNumTextures);
@@ -291,7 +299,7 @@ vector<ID3D11ShaderResourceView*>* CGameInstance::Find_Textures(_wstring wstrTex
 	return m_pAsset_Manager->Find_Textures(wstrTextureKey);
 }
 
-HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements) 
+HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
 	return m_pAsset_Manager->Load_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
 }
@@ -357,11 +365,6 @@ _float3 CGameInstance::Get_MouseMove()
 {
 	_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
 	_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
-
-	GUI::Begin("Mouse_State");
-	GUI::Text("%d %d %d", (_int)vMouseMove.x, (_int)vMouseMove.y, (_int)vMouseMove.z);
-	GUI::Text("%d %d %d", (_int)vKeyMove.x, (_int)vKeyMove.y, (_int)vKeyMove.z);
-	GUI::End();
 	vMouseMove.z = vKeyMove.z;
 	return vMouseMove;
 }
@@ -374,13 +377,13 @@ HRESULT CGameInstance::Ray_WorldToLocal(_fmatrix* InvWorldMatrix)
 {
 	return m_pMouse_Manager->Ray_WorldToLocal(InvWorldMatrix);
 }
-_bool   CGameInstance::MousePicking_InLocalSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+_bool   CGameInstance::MousePicking_InLocalSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
 {
-	return m_pMouse_Manager->MousePicking_InLocalSapce(vPointA, vPointB, vPointC, pOut);
+	return m_pMouse_Manager->MousePicking_InLocalSpace(vPointA, vPointB, vPointC, pOut);
 }
-_bool   CGameInstance::MousePicking_InWorldSapce(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
+_bool   CGameInstance::MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
 {
-	return m_pMouse_Manager->MousePicking_InWorldSapce(vPointA, vPointB, vPointC, pOut);
+	return m_pMouse_Manager->MousePicking_InWorldSpace(vPointA, vPointB, vPointC, pOut);
 }
 POINT	CGameInstance::Get_MouseViewPortPos()
 {

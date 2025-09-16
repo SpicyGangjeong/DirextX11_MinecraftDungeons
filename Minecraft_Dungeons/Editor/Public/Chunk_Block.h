@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Editor_Define.h"
-#include "GameObject.h"
+#include "PartObject.h"
 
 NS_BEGIN(Engine)
 class CModel;
@@ -11,8 +11,13 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CChunk_Block final : public CGameObject
+class CChunk_Block final : public CPartObject
 {
+public:
+	typedef struct tagChunkBlockDesc : public CPartObject::PARTOBJECT_DESC
+	{
+
+	}CHUNKBLOCK_DESC;
 private:
 	CChunk_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CChunk_Block(const CChunk_Block& rhs);
@@ -20,14 +25,17 @@ private:
 
 public:
 	void Set_Info( vector<BLOCKINFO>& infos);
+	void Set_ParentTransform(class CTransform* pTransform);
 	HRESULT CheckInstanceCapacity(_uint iNeed);
 	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	void Toggle_Visible() { m_bRender = !m_bRender; }
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 
@@ -38,6 +46,7 @@ private:
 	CTexture*			m_pTextureCom = { nullptr };
 	ID3D11Buffer*		m_pInstanceBuffer = { nullptr };
 
+	_bool m_bRender = { true };
 	_uint m_InstanceCapacity = { 0 };
 	
 

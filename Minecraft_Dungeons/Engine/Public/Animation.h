@@ -22,13 +22,13 @@ public:
 	const _string& Get_Name() const { return m_strName; }
 
 
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 private:
 	HRESULT Initialize(const vector<class CBone*>& Bones, const aiAnimation* pAIAnimation);
 public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	static CAnimation* Create(const vector<class CBone*>& Bones, const aiAnimation* pAnimation);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 private:
 	HRESULT Initialize(HANDLE hFile, DWORD& dwByte);

@@ -2,6 +2,11 @@
 #include "Client_Define.h"
 #include "Base.h"
 
+NS_BEGIN(Engine)
+class CGameInstance;
+class CCell;
+NS_END
+
 NS_BEGIN(Client)
 
 class CInfoInstance final : public CBase
@@ -16,8 +21,16 @@ public:
 	void Release_Informations();
 
 public:
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
+	_char m_szMapName[_MAX_PATH] = "Level_02";
+
+
+public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level();
+	void Push_Cells(vector<CCell*>* Cells);
+	_float4* Get_BeforeMousePickedCellPos();
+	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
@@ -31,9 +44,13 @@ public: // INFO_PLAYER
 	HRESULT UseSkill(_char cKey);
 
 private:
-	ID3D11Device* m_pDevice = { nullptr };
-	ID3D11DeviceContext* m_pContext = { nullptr };
-	class CPlayerInfo* m_pPlayerInfo = { nullptr };
+	ID3D11Device*			m_pDevice = { nullptr };
+	ID3D11DeviceContext*	m_pContext = { nullptr };
+	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
+	CGameInstance*			m_pGameInstance = { nullptr };
+	_float4					m_vPrevPickedCellPos = { };
+	
+	vector<CCell*>* m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

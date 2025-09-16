@@ -2,7 +2,7 @@
 
 #include "Editor_Define.h"
 
-#include "GameObject.h"
+#include "ContainerObject.h"
 
 NS_BEGIN(Engine)
 class CShader;
@@ -11,12 +11,11 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CChunk final : public CGameObject
+class CChunk final : public CContainerObject
 {
 public:
 	typedef struct tagChunkDesc : public CTransform::TRANSFORM_DESC{
 		class CChunk_Block* pBlocks = { nullptr };
-		class CChunk_Terrain* m_pTerrain_Walkable = { nullptr };
 		class CChunk_Terrain* m_pTerrain_Height = { nullptr };
 		_float4 vPosition = {};
 		_float3 vScale = {};
@@ -35,26 +34,21 @@ public:
 	void Move(_fvector fvMovement);
 	void Rotate(_float fRadian);
 	HRESULT IsPicked();
-	HRESULT GenerateProp(class CMarker* pMarker, class CMarker** pOut);
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 private:
-	_uint m_iWidthX = {};
-	_uint m_iWidthY = {};
-	_uint m_iWidthZ = {};
 	class CChunk_Block*		m_pBlocks = { nullptr };
 	class CChunk_Terrain*	m_pTerrain_Height = { nullptr };
-	class CChunk_Terrain*	m_pTerrain_Walkable = { nullptr };
-	class CVIBuffer_Cube*	m_pVIBufferCom = { nullptr };
-	class CShader*			m_pShaderCom = { nullptr };
-	list<class CMarker*>	m_pMarkers = {};
+	class CChunk_Boundary*	m_pChunkBoundary = { nullptr };
+	
 
 	_string m_strPathWithID = {};
 private:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg);
 	virtual HRESULT Ready_Components(void* pArg) override;
+	HRESULT Ready_PartObject(void* pArg);
 	HRESULT Bind_ShaderResources() override;
 
 public:

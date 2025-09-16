@@ -145,9 +145,6 @@
     <Filter Include="02.GameObjects\Legacy">
       <UniqueIdentifier>{6d2339c1-36af-4be3-a6a4-480b629556cd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Legacy\Terrain">
-      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Legacy\Fiona">
       <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
     </Filter>
@@ -171,9 +168,6 @@
     </Filter>
     <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Block">
       <UniqueIdentifier>{7508c630-8f18-46be-b8e3-384ee9eba038}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
-      <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State">
       <UniqueIdentifier>{18efe09b-f42a-4b69-a0db-1e35465d6230}</UniqueIdentifier>
@@ -367,6 +361,24 @@
     <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
       <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel">
+      <UniqueIdentifier>{c3d27125-7dd0-4c65-88e6-b412964faac4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel\IdentityFaceEffctPannel">
+      <UniqueIdentifier>{7364ddd6-1311-4c45-950a-9caf542e2ab9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog">
+      <UniqueIdentifier>{8519caf0-c865-448f-bafd-315d6e20ef3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Terrain">
+      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Marker">
+      <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Portal">
+      <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -422,9 +434,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\InventoryPannel.h">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
@@ -518,9 +527,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Chunk_Terrain.h">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Camera_Player.h">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -696,6 +702,15 @@
     <ClInclude Include="..\Public\Weapon_Valtan.h">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Marker.h">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Portal.h">
+      <Filter>02.GameObjects\Environment\Portal</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -752,9 +767,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\InventoryPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
@@ -848,9 +860,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Camera_Player.cpp">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -1022,6 +1031,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Valtan.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Marker.cpp">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Portal.cpp">
+      <Filter>02.GameObjects\Environment\Portal</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

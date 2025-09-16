@@ -76,11 +76,14 @@ void CChunk_Block::Priority_Update(_float fTimeDelta)
 
 void CChunk_Block::Update(_float fTimeDelta)
 {
+	XMStoreFloat4x4(&m_CombinedWorldMatrix,
+		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CChunk_Block::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CChunk_Block::Render()
@@ -128,6 +131,10 @@ HRESULT CChunk_Block::Render()
 
 HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = {};
+	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -147,6 +154,13 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	/* Com_Texture */
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
@@ -172,7 +186,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 
 HRESULT CChunk_Block::Bind_ShaderResources()
 {
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", m_pTransformCom->Get_WorldMatrixPtr()))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {

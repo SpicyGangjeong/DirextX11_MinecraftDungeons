@@ -22,6 +22,7 @@ HRESULT CState_Player_SilentSmasher::Enter()
 {
 	Enable_State(PLAYER_STATE::SILENTSMASHER);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -30,16 +31,12 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+	if (iPosition < 53) {
+		m_pFSM->Enable_State(HOVER);
+	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
-			m_pFSM->ChangeState(IDLE);
-		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
+		m_pFSM->ChangeState(IDLE);
 	}
 	return S_OK;
 }
@@ -80,9 +77,9 @@ HRESULT CState_Player_SilentSmasher::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
-	m_iAdditionalAnimIndexMax = { 0, 3 };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 111, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.first };
 	State_Player_SilentSmasher_DESC* pDesc = static_cast<State_Player_SilentSmasher_DESC*>(pArg);
 
 	return S_OK;

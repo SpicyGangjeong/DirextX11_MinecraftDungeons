@@ -107,6 +107,7 @@ HRESULT CMainApp::Ready_IMGUI()
 	ImGui_ImplWin32_Init(g_hWnd);
 	ImGui_ImplDX11_Init(m_pDevice, m_pContext);
 
+	//string strFontTag = "C:\\Windows\\Fonts\\malgun.ttf";
 	string strFontTag = "../Bin/Resources/Fonts/SHOWG.TTF";
 
 	ifstream ifile;

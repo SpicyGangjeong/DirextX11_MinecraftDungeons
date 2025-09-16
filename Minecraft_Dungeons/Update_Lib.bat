@@ -5,6 +5,8 @@ xcopy			/y		.\Engine\Bin\Debug\Engine.dll				.\Client\Bin\Debug\
 xcopy			/y		.\Engine\Bin\Release\Engine.dll				.\Client\Bin\Release\
 xcopy			/y		.\Engine\Bin\Debug\Engine.dll				.\Editor\Bin\Debug\
 xcopy			/y		.\Engine\Bin\Release\Engine.dll				.\Editor\Bin\Release\
+xcopy			/y		.\Engine\Bin\Resources\ShaderFiles\*		.\Client\Bin\Resources\ShaderFiles\
+xcopy			/y		.\Engine\Bin\Resources\ShaderFiles\*		.\Editor\Bin\Resources\ShaderFiles\
 
 xcopy			/y		.\Engine\Bin\Debug\Engine.lib				.\EngineSDK\Lib\Debug\
 xcopy			/y		.\Engine\Bin\Release\Engine.lib				.\EngineSDK\Lib\Release\

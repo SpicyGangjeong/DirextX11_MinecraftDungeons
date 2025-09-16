@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "VIBuffer_ChunkTerrain.h"
 #include "GameInstance.h"
 
@@ -18,18 +18,23 @@ HRESULT CVIBuffer_ChunkTerrain::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
  	WriteFile(hFile, &iSize, sizeof(DWORD), &dwByte, nullptr);
 	WriteFile(hFile, m_targetValue.data(), iSize, &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesX, sizeof(_uint), &dwByte, nullptr);
+	WriteFile(hFile, &m_iNumVerticesY, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, &m_iNumVerticesZ, sizeof(_uint), &dwByte, nullptr);
 	return S_OK;
+}
+DWORD CVIBuffer_ChunkTerrain::Get_ByteSize()
+{
+	return (sizeof(DWORD) + (DWORD)(m_targetValue.size()) + sizeof(_uint) * 3);
 }
 HRESULT CVIBuffer_ChunkTerrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	return S_OK;
 }
 
-HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
+HRESULT CVIBuffer_ChunkTerrain::Picking_list(_matrix* pWorldMatrix, list<_float3>& vOut)
 {
-	/* ¸¶¿ì½º Á¤º¸¸¦ ÁöÇüÀÇ ·ÎÄÃ·Î º¯È¯½ÃÅ²´Ù. */
-	_fmatrix InverseWorldMatrix = pTransform->Get_WorldMatrixInv();
+	/* ë§ˆìš°ìŠ¤ ì •ë³´ë¥¼ ì§€í˜•ì˜ ë¡œì»¬ë¡œ ë³€í™˜ì‹œí‚¨ë‹¤. */
+	_fmatrix InverseWorldMatrix = XMMatrixInverse(nullptr, *pWorldMatrix);
 	m_pGameInstance->Ray_WorldToLocal(&InverseWorldMatrix);
 
 	_uint	iNumIndices = {};
@@ -38,6 +43,7 @@ HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
 	{
 		for (_uint j = 0; j < m_iNumVerticesX - 1; j++)
 		{
+			_float3 vPosition = {};
 			_uint	iIndex = i * m_iNumVerticesX + j;
 
 			_uint	iIndices[4] = {
@@ -47,21 +53,23 @@ HRESULT CVIBuffer_ChunkTerrain::Picking(CTransform* pTransform, _float3& vOut)
 				iIndex
 			};
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vOut))
+			if (true == m_pGameInstance->MousePicking_InLocalSpace(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[1]], m_pVertexPositions[iIndices[2]], vPosition))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
-				return S_OK;
+				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
+				vOut.push_back(vPosition);
 			}
 
-			if (true == m_pGameInstance->MousePicking_InLocalSapce(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vOut))
+			if (true == m_pGameInstance->MousePicking_InLocalSpace(m_pVertexPositions[iIndices[0]], m_pVertexPositions[iIndices[2]], m_pVertexPositions[iIndices[3]], vPosition))
 			{
-				XMStoreFloat3(&vOut, XMVector3TransformCoord(XMLoadFloat3(&vOut), XMLoadFloat4x4(pTransform->Get_WorldMatrixPtr())));
-				return S_OK;
+				XMStoreFloat3(&vPosition, XMVector3TransformCoord(XMLoadFloat3(&vPosition), *pWorldMatrix));
+				vOut.push_back(vPosition);
 			}
 		}
 	}
-
-	return E_FAIL;;
+	if (true == vOut.empty()) {
+		return E_FAIL;;
+	}
+	return S_OK;
 }
 
 HRESULT CVIBuffer_ChunkTerrain::Initialize_Prototype()
@@ -79,8 +87,10 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 	m_targetValue = pDesc->byteValues;
 	m_targetValue.shrink_to_fit();
 
-	m_iNumVerticesX = pDesc->ptPos.x;
-	m_iNumVerticesZ = pDesc->ptPos.y;
+	m_iNumVerticesX = pDesc->iNumVerticesX;
+	m_iNumVerticesY = pDesc->iNumVerticesY;
+	m_iNumVerticesZ = pDesc->iNumVerticesZ;
+	_float3 vHalfSize = { (_float)(m_iNumVerticesX >> 1), (_float)(m_iNumVerticesY >> 1), (_float)(m_iNumVerticesZ >> 1) };
 	m_iNumVertices = m_iNumVerticesX * m_iNumVerticesZ;
 
 	m_iNumVertexBuffers = 1;
@@ -114,7 +124,10 @@ HRESULT CVIBuffer_ChunkTerrain::Initialize(void* pArg)
 		{
 			_uint		iIndex = i * m_iNumVerticesX + j;
 
-			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3((_float)j, (_float)(pDesc->byteValues[iIndex] & 0xff), (_float)i);
+			m_pVertexPositions[iIndex] = pVertices[iIndex].vPosition = _float3(
+				(_float)j - vHalfSize.x,
+				(_float)(pDesc->byteValues[iIndex] & 0xff) - vHalfSize.y,
+				(_float)i - vHalfSize.z );
 			pVertices[iIndex].vNormal = _float3(0.f, 0.f, 0.f);
 			pVertices[iIndex].vTexcoord = _float2(j / (m_iNumVerticesX - 1.f), i / (m_iNumVerticesZ - 1.f));
 		}

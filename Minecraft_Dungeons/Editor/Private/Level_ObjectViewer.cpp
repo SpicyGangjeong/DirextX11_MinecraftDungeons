@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "Level_ObjectViewer.h"
 #include "GameInstance.h"
-#include "Terrain.h"
 #include "DebugCamera.h"
 #include "Material.h"
 #include "Model.h"
@@ -52,7 +51,7 @@ void CLevel_ObjectViewer::Update(_float fTimeDelta)
 
 HRESULT CLevel_ObjectViewer::Render()
 {
-	SetWindowText(g_hWnd, TEXT("에디터레벨입니다"));
+	SetWindowText(g_hWnd, TEXT("오브젝트에디터레벨입니다"));
 	return S_OK;
 }
 
@@ -65,9 +64,6 @@ HRESULT CLevel_ObjectViewer::Ready_Lights()
 
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -207,13 +203,13 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
 	}
 	else if (5 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(270)));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90)));
 	}
 	else if (9 == i) {
 		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 	}
 	else if (14 == i) {
-		_matrix rotQuat = XMMatrixIdentity(); //XMMatrixRotationRollPitchYawFromVector(XMVectorSet(90.f, 90.f, 0.f, 0.f));
+		_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(20.f, 300.f, 100.f, 0.f));
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
 	}
 	else {
@@ -239,13 +235,15 @@ HRESULT CLevel_ObjectViewer::Create_Model()
 			m_pDesc))) {
 			return E_FAIL;
 		}
-		m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
-		m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
-			m_pGameInstance->Random_Float(0.f, 10.f),
-			4.f,
-			m_pGameInstance->Random_Float(0.f, 10.f),
-			1.f));
-		m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
+		if (m_pDesc->eType == MODEL::ANIM) {
+			m_pSelectedObject->m_pModelCom->Change_AnimationIndex(i, true, 2.f);
+			m_pSelectedObject->Get_Component<CTransform>()->Set_State(STATE::POSITION, XMVectorSet(
+				m_pGameInstance->Random_Float(0.f, 10.f),
+				4.f,
+				m_pGameInstance->Random_Float(0.f, 10.f),
+				1.f));
+			m_pSelectedObject->m_pModelCom->Set_RootBoneIndex(2);
+		}
 	}
 	return S_OK;
 }

@@ -1,6 +1,5 @@
-﻿#include "pch.h"
+#include "pch.h"
 #include "Terrain.h"
-
 #include "GameInstance.h"
 
 CTerrain::CTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -9,7 +8,7 @@ CTerrain::CTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CTerrain::CTerrain(const CTerrain& rhs)
-	: CGameObject( rhs )
+	: CGameObject(rhs)
 {
 }
 
@@ -20,11 +19,11 @@ HRESULT CTerrain::Initialize_Prototype()
 
 HRESULT CTerrain::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg))) {
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
 	}
 
-	if (FAILED(Ready_Components(pArg))) {
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
 	}
 
@@ -37,78 +36,58 @@ void CTerrain::Priority_Update(_float fTimeDelta)
 
 void CTerrain::Update(_float fTimeDelta)
 {
-
+	if (m_pGameInstance->Key_Down(DIK_MINUS)) {
+		m_pNavigationCom->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	}
+	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+		m_pNavigationCom->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	}
+	m_pNavigationCom->Update(XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CTerrain::Late_Update(_float fTimeDelta)
 {
-
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CTerrain::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
-
-	if (FAILED(Bind_ShaderResources()))
-		return E_FAIL;
-
-	if (FAILED(m_pShaderCom->Begin(0)))
-		return E_FAIL;
-
-	if (FAILED(m_pVIBufferCom->Bind_Resources()))
-		return E_FAIL;
-
-	if (FAILED(m_pVIBufferCom->Render()))
-		return E_FAIL;
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
-
+#ifdef _DEBUG
+	m_pNavigationCom->Render();
+#endif
 	return S_OK;
 }
 
 HRESULT CTerrain::Ready_Components(void* pArg)
 {
-	if (FAILED(__super::Ready_Components(pArg))) {
-		return E_FAIL;
-	}
-	if (FAILED(Add_Component<CVIBuffer_Terrain>(g_iStaticLevel,
-		&m_pVIBufferCom))) {
+	CTransform::TRANSFORM_DESC DescTransform = {};
+	DescTransform.fRadius = FLT_MAX;
+	DescTransform.fRotationPerSec = 0.f;
+	DescTransform.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransform))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
-		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {
+	if (nullptr == pArg) {
+		assert(false);
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
-		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_NORTEX"))))) {
+
+	TERRAIN_DESC* pDesc = static_cast<TERRAIN_DESC*>(pArg);
+	m_pCells = pDesc->pCells;
+	CNavigation::NAVIGATION_DESC pDescNavigation = {};
+	pDescNavigation.iCurrentCellIndex = -1;
+	pDescNavigation.pCells = m_pCells;
+	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
 		return E_FAIL;
 	}
+
 	return S_OK;
 }
 
 HRESULT CTerrain::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))){
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 
@@ -125,7 +104,7 @@ CTerrain* CTerrain::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	return pInstance;
 }
 
-CGameObject* CTerrain::Clone(void* pArg, class CGameObject* pOwner)
+CGameObject* CTerrain::Clone(void* pArg, CGameObject* pOwner)
 {
 	CTerrain* pInstance = new CTerrain(*this);
 	pInstance->m_pOwner = pOwner;
@@ -142,9 +121,7 @@ void CTerrain::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pVIBufferCom);
-	SAFE_RELEASE(m_pTextureCom);
-	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pNavigationCom);
 }
 
 void CTerrain::Describe_Entity()

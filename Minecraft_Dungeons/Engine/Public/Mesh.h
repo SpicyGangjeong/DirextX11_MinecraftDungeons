@@ -18,7 +18,7 @@ public:
 
 	HRESULT Bind_BoneMatrices(const vector<class CBone*>& Bones, class CShader* pShader, const _char* pConstantName);
 	HRESULT Render_Indexed(_uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation);
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 private:
 	virtual HRESULT Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
 	HRESULT Ready_VertexBuffer_For_NonAnim(const aiMesh* pAIMesh, _fmatrix PreTransformMatrix);
@@ -26,7 +26,7 @@ private:
 public:
 	static CMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix);
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 private:
 	virtual HRESULT Initialize_Prototype(HANDLE hFile, DWORD& dwByte);

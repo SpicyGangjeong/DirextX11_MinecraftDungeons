@@ -41,8 +41,13 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		case LEVEL::LOGO:
 			pNewLevel = CLevel_Logo::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
-		case LEVEL::GAMEPLAY:
-			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID);
+		case LEVEL::GAMEPLAY: 
+		{
+			CLevel_GamePlay::LEVELGAMEPLAY_DESC Desc = {};
+			Desc.pChunks = m_pLoader->Get_Chunks();
+			Desc.pMarkers = m_pLoader->Get_Markers();
+			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
 			break;
 		}
 

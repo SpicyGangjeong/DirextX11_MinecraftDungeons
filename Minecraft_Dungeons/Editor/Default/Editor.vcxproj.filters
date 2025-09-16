@@ -43,9 +43,6 @@
     <Filter Include="02.GameObjects\DebugCamera">
       <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Terrain">
-      <UniqueIdentifier>{d2593362-64eb-49f4-ac02-ed10c059d656}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DummyObject">
       <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
     </Filter>
@@ -70,11 +67,20 @@
     <Filter Include="02.GameObjects\Marker">
       <UniqueIdentifier>{be8b1783-5e69-4b7b-bbde-23d62485a239}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\SizableMarker">
-      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DummyCube">
       <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Chunk\Chunk_Boundary">
+      <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\TriggerBox">
+      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Terrain">
+      <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Terrain\Dot">
+      <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -114,9 +120,6 @@
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Terrain</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Loader.h">
       <Filter>01.Level\00.Loading\Loader</Filter>
     </ClInclude>
@@ -153,14 +156,23 @@
     <ClInclude Include="..\Public\Chunk.h">
       <Filter>02.GameObjects\Chunk</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\SizableMarker.h">
-      <Filter>02.GameObjects\SizableMarker</Filter>
+    <ClInclude Include="..\Public\TriggerBox.h">
+      <Filter>02.GameObjects\TriggerBox</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Marker.h">
       <Filter>02.GameObjects\Marker</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCube.h">
       <Filter>02.GameObjects\DummyCube</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Chunk_Boundary.h">
+      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\NaviDot.h">
+      <Filter>02.GameObjects\Terrain\Dot</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -193,9 +205,6 @@
     <ClCompile Include="..\Private\Level_MapViewer.cpp">
       <Filter>01.Level\02.MapViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Terrain</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\DebugCamera</Filter>
     </ClCompile>
@@ -220,14 +229,23 @@
     <ClCompile Include="..\Private\Chunk.cpp">
       <Filter>02.GameObjects\Chunk</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\SizableMarker.cpp">
-      <Filter>02.GameObjects\SizableMarker</Filter>
+    <ClCompile Include="..\Private\TriggerBox.cpp">
+      <Filter>02.GameObjects\TriggerBox</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Marker.cpp">
       <Filter>02.GameObjects\Marker</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
       <Filter>02.GameObjects\DummyCube</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Chunk_Boundary.cpp">
+      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\NaviDot.cpp">
+      <Filter>02.GameObjects\Terrain\Dot</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

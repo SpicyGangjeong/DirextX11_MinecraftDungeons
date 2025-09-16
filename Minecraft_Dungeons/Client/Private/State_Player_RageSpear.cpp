@@ -22,6 +22,7 @@ HRESULT CState_Player_RageSpear::Enter()
 {
 	Enable_State(PLAYER_STATE::RAGESPEAR);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -80,9 +81,9 @@ HRESULT CState_Player_RageSpear::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
-	m_iAdditionalAnimIndexMax = { 0, 1 };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 87, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 17, m_iAdditionalAnimIndexMax.first };
 	State_Player_RageSpear_DESC* pDesc = static_cast<State_Player_RageSpear_DESC*>(pArg);
 
 	return S_OK;

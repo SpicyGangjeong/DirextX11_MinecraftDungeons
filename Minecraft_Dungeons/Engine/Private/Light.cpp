@@ -18,7 +18,7 @@ CLight* CLight::Create(const LIGHT_DESC& LightDesc)
 	if (FAILED(pInstance->Initialize(LightDesc)))
 	{
 		MSG_BOX("Failed to Created : CLight");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

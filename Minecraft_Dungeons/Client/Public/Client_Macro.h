@@ -16,6 +16,7 @@ namespace Client {
 #define FX_POSTEX			TEXT("FX_POSTEX")
 #define FX_NORTEX			TEXT("FX_NORTEX")
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
+#define FX_CELL				TEXT("FX_CELL")
 
 #pragma endregion
 
@@ -44,6 +45,7 @@ namespace Client {
 #define LAYER_EFFECT		TEXT("Layer_Effect")
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
 #define LAYER_CHUNK			TEXT("Layer_Chunk")
+#define LAYER_CELL			TEXT("Layer_Cell")
 
 
 #pragma endregion

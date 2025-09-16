@@ -39,7 +39,7 @@ void CLight_Manager::Free()
     __super::Free();
 
     for (auto& pLight : m_Lights){
-        Safe_Release(pLight);
+        SAFE_RELEASE(pLight);
     }
 
     m_Lights.clear();

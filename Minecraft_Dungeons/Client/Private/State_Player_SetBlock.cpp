@@ -22,6 +22,7 @@ HRESULT CState_Player_SetBlock::Enter()
 {
 	Enable_State(PLAYER_STATE::SETBLOCK);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 

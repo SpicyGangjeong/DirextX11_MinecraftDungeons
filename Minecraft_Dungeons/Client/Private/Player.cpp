@@ -56,6 +56,10 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
@@ -68,25 +72,42 @@ HRESULT CPlayer::Initialize(void* pArg)
 	return S_OK;
 }
 
+HRESULT CPlayer::Ready_Components(void* pArg)
+{
+	PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
+
+	/* Com_Navigation */
+	CNavigation::NAVIGATION_DESC		NavigationDesc{};
+	NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
+	NavigationDesc.pCells = pDesc->pCells;
+	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))){
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
 void CPlayer::Priority_Update(_float fTimeDelta)
 {
-	__super::Priority_Update(fTimeDelta * 1.3f);
-
+	m_pTransformCom->RewindMomentum();
+	m_pFSMPart->Disable_State(CState_Player::HOVER);
+	__super::Priority_Update(fTimeDelta);
 }
 
 void CPlayer::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_J)) {
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
-		CInfoInstance::GetInstance()->Skill_UnEquip(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
-	}
-	if (m_pGameInstance->Key_Up(DIK_B)) {
-		CInfoInstance::GetInstance()->Change_Stance();
-	}
-	if (m_pGameInstance->Key_Up(DIK_N)) {
-		CInfoInstance::GetInstance()->Add_Rage(26.f);
-	}
+
+
 	__super::Update(fTimeDelta);
+
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	}
+	m_pNavigationCom->Compute_Height(m_pTransformCom, m_pFSMPart->IsEnable(CState_Player::HOVER) , fTimeDelta);
+	m_pTransformCom->Describe_Entity();
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
@@ -98,6 +119,7 @@ HRESULT CPlayer::Render()
 {
 	return S_OK;
 }
+
 
 HRESULT CPlayer::Ready_PartObjects()
 {
@@ -310,6 +332,7 @@ void CPlayer::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponReaperPart);
 	SAFE_RELEASE(m_pWeaponStevePart_L );
 	SAFE_RELEASE(m_pWeaponStevePart_R );

@@ -1,0 +1,89 @@
+#include "pch.h"
+#include "Marker.h"
+#include "GameInstance.h"
+#include "Player.h"
+
+CMarker::CMarker()
+	:CBase()
+	, m_pGameInstance(CGameInstance::GetInstance())
+{
+	SAFE_ADDREF(m_pGameInstance);
+}
+
+CMarker* CMarker::Create()
+{
+	return  new CMarker();
+}
+
+HRESULT CMarker::ParseToObject(vector<CCell*>*	pCells)
+{
+	HRESULT hr = E_FAIL;
+	switch (m_Desc.iUnitCode)
+	{
+	case 0:
+		hr = GenerateProps(pCells);
+		break;
+	case 1:
+		hr = GeneratePlayer(pCells);
+		break;
+	case 2:
+		hr = GenerateMonsters(pCells);
+		break;
+	case 3:
+		hr = GenerateCamera(pCells);
+		break;
+	case 4:
+		hr = GeneratePortal(pCells);
+		break;
+	default:
+		break;
+	}
+	return hr;
+}
+
+const MARKER_DESC* CMarker::Get_MarkerDesc()
+{
+	return &m_Desc;
+}
+HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	if (!ReadFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+HRESULT  CMarker::GenerateMonsters(vector<CCell*>* mapCellsrkers)
+{
+	return S_OK;
+}
+HRESULT  CMarker::GenerateProps(vector<CCell*>* pCells)
+{
+	return S_OK;
+}
+HRESULT  CMarker::GeneratePlayer(vector<CCell*>* pCells)
+{
+	CPlayer::PLAYER_DESC Desc = {};
+	Desc.iCurrentCellIndex = m_Desc.iCellIndex;
+	Desc.pCells = pCells;
+	CPlayer* pPlayer = { nullptr };
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, NEXT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)(&pPlayer)))) {
+		return E_FAIL;
+	}
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&m_Desc.vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_Desc.vRotationDegree)), XMLoadFloat3(&m_Desc.vTranslation));
+	pPlayer->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
+	return S_OK;
+}
+HRESULT  CMarker::GenerateCamera(vector<CCell*>* pCells)
+{
+	return S_OK;
+}
+HRESULT CMarker::GeneratePortal(vector<CCell*>* pCells)
+{
+
+	return S_OK;
+}
+void CMarker::Free()
+{
+	__super::Free();
+	SAFE_RELEASE(m_pGameInstance);
+}

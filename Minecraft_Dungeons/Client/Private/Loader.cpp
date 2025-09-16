@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Loader.h"
+#include "Level_GamePlay.h"
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
@@ -22,10 +23,10 @@
 #include "SkillPannelCover.h"
 #include "SkillIndicator.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
 #include "FSM.h"
-#include "Chunk_Terrain.h"
 #include "Chunk_Block.h"
 #include "Player.h"
 #include "Body_Reaper.h"
@@ -39,6 +40,7 @@
 #include "Body_RedStoneMonstrosity.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
+#include "Marker.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -310,6 +312,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
+		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
+		return E_FAIL;
+	}
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
@@ -358,9 +364,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCollider_Player>(g_iStaticLevel, CCollider_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -368,10 +371,100 @@ HRESULT CLoader::Loading_For_GamePlay()
 	
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
 
+	if (FAILED(m_pGameInstance->Load_Cells(TEXT("../Bin/Resources/Maps/Level_02.cel"), TEXT("Level_02")))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
 
+	return S_OK;
+}
+
+
+HRESULT CLoader::LoadMapInfoAsBianary()
+{
+	{ // Chunk
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(".bin");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		CChunk::CHUNK_DESC desc = {};
+		desc.hFile = hFile;
+		desc.dwByte = &dwByte;
+		m_pChunks = new vector<CChunk*>;
+		for (_uint i = 0; i < iSize; ++i) {
+			CChunk* pChunk = { nullptr };
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
+				NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
+				return E_FAIL;
+			}
+			m_pChunks->push_back(pChunk);
+		}
+		CloseHandle(hFile);
+	}
+	{ // Cell
+		CTerrain::TERRAIN_DESC DescTerrain = {};
+		DescTerrain.pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, NEXT_LEVEL, LAYER_CELL, &DescTerrain))) {
+			return E_FAIL;
+		}
+	}
+	{
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(".mar");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_pMarkers = new vector<CMarker*>;
+		m_pMarkers->resize(iSize);
+		for (_uint i = 0; i < iSize; ++i)
+		{
+			(*m_pMarkers)[i] = CMarker::Create();
+			(*m_pMarkers)[i]->LoadAsBinary(hFile, dwByte);
+		}
+		CloseHandle(hFile);
+	}
 	return S_OK;
 }
 

@@ -5,12 +5,19 @@
 
 NS_BEGIN(Engine)
 class CFSM;
+class CNavigation;
+class CCell;
 NS_END
 
 NS_BEGIN(Client)
 
 class CPlayer final : public CContainerObject
 {
+public:
+	typedef struct tagPlayer_Desc {
+		_int			iCurrentCellIndex = { -1 };
+		vector<CCell*>* pCells = { nullptr };
+	}PLAYER_DESC;
 private:
 	CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CPlayer(const CPlayer& rhs);
@@ -22,9 +29,11 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
+
 private:
-	const STANCE*							m_pStance = { nullptr };
+
 	size_t									m_iStateMask = {};
+	const STANCE*							m_pStance = { nullptr };
 	class CBody_Steve*						m_pBodyStevePart = { nullptr };
 	class CWeapon_Steve*					m_pWeaponStevePart_L = { nullptr };
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
@@ -32,12 +41,15 @@ private:
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
+
+	CNavigation*							m_pNavigationCom = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
 	void Ready_States();

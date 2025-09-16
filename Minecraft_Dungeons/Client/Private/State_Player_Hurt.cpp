@@ -82,7 +82,7 @@ HRESULT CState_Player_Hurt::Initialize(void* pArg)
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 1 };
 	m_iSteveAnimStartIndex = { 18, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 19, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
 	State_Player_Hurt_DESC* pDesc = static_cast<State_Player_Hurt_DESC*>(pArg);
 
 	return S_OK;
