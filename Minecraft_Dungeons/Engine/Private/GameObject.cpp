@@ -45,7 +45,10 @@ void CGameObject::Late_Update(_float fTimeDelta)
 {
 }
 
-void CGameObject::OnCollision(const CGameObject* pOther)
+void CGameObject::OnCollision(CGameObject* pOther)
+{
+}
+void CGameObject::OnHit(CGameObject* pHitBox)
 {
 }
 HRESULT CGameObject::Render()
@@ -65,8 +68,9 @@ void CGameObject::Free()
 {
 	__super::Free();
 
-	for (auto& Pair : m_Components)
+	for (auto& Pair : m_Components){
 		SAFE_RELEASE(Pair.second);
+	}
 
 	m_Components.clear();
 

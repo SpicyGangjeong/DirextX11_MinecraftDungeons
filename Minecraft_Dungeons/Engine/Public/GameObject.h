@@ -18,7 +18,8 @@ public:
 	virtual void Update(_float fTimeDelta);
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
-	virtual void OnCollision(const CGameObject* pOther = nullptr);
+	virtual void OnCollision(CGameObject* pOther = nullptr);
+	virtual void OnHit(CGameObject* pHitBox);
 	_bool	isDead() const { return m_isDead; }
 	_uint	Get_ObjectTag() const { return m_iObjectTag; }
 	_uint	GetID() const { return m_iCollisionID; }

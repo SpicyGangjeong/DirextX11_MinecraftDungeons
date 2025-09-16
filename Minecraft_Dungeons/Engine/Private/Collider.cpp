@@ -98,12 +98,12 @@ _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 	return _bool();
 }
 
-void CCollider::OnCollision(const CGameObject* pOther)
+void CCollider::OnCollision(CGameObject* pOther)
 {
 	m_pOwner->OnCollision(pOther);
 }
 
-const CGameObject* CCollider::Get_Caster()
+CGameObject* CCollider::Get_Caster()
 {
 	return m_pOwner;
 }

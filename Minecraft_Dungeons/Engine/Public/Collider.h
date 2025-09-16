@@ -16,9 +16,9 @@ public:
 
 public:
 	_bool Intersect(COLLIDER eType, CCollider* pTarget);
-	virtual void OnCollision(const CGameObject* pOther = nullptr);
+	virtual void OnCollision(CGameObject* pOther = nullptr);
 	COLLIDER Get_ColliderType() { return m_eType; }
-	const CGameObject* Get_Caster();
+	CGameObject* Get_Caster();
 
 private:
 	COLLIDER m_eType = { COLLIDER::END };
