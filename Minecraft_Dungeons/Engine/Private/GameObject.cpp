@@ -45,6 +45,9 @@ void CGameObject::Late_Update(_float fTimeDelta)
 {
 }
 
+void CGameObject::OnCollision(const CGameObject* pOther)
+{
+}
 HRESULT CGameObject::Render()
 {
 	return S_OK;

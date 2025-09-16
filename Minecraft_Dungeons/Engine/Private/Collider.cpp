@@ -1,6 +1,7 @@
 #include "pch.h"
 
 #include "Collider.h"
+#include "GameObject.h"
 #include "Bounding_AABB.h"
 #include "Bounding_OBB.h"
 #include "Bounding_Sphere.h"
@@ -39,9 +40,10 @@ HRESULT CCollider::Initialize_Prototype()
 
 	m_pEffect->GetVertexShaderBytecode(&pShaderByteCode, &iShaderByteCodeLength);
 
-	if (m_pDevice->CreateInputLayout(VertexPositionColor::InputElements, VertexPositionColor::InputElementCount,
-		pShaderByteCode, iShaderByteCodeLength, &m_pInputLayout))
+	if (FAILED(m_pDevice->CreateInputLayout(VertexPositionColor::InputElements, VertexPositionColor::InputElementCount,
+		pShaderByteCode, iShaderByteCodeLength, &m_pInputLayout))){
 		return E_FAIL;
+	}
 #endif
 
 
@@ -49,7 +51,7 @@ HRESULT CCollider::Initialize_Prototype()
 }
 HRESULT CCollider::Initialize(void* pArg)
 {
-	COLLIDER_DESC* pDesc = static_cast<COLLIDER_DESC*>(pArg);
+	CBounding::BOUNDING_DESC* pDesc = static_cast<CBounding::BOUNDING_DESC*>(pArg);
 	m_eType = pDesc->eType;
 	switch (m_eType)
 	{
@@ -94,6 +96,16 @@ _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 	m_pBounding->Intersect(eType, pTarget->m_pBounding);
 
 	return _bool();
+}
+
+void CCollider::OnCollision(const CGameObject* pOther)
+{
+	m_pOwner->OnCollision(pOther);
+}
+
+const CGameObject* CCollider::Get_Caster()
+{
+	return m_pOwner;
 }
 
 #endif

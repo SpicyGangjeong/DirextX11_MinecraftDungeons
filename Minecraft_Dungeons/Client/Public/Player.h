@@ -6,6 +6,7 @@
 NS_BEGIN(Engine)
 class CFSM;
 class CNavigation;
+class CCollider;
 class CCell;
 NS_END
 
@@ -31,7 +32,6 @@ public:
 
 
 private:
-
 	size_t									m_iStateMask = {};
 	const STANCE*							m_pStance = { nullptr };
 	class CBody_Steve*						m_pBodyStevePart = { nullptr };
@@ -42,6 +42,7 @@ private:
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 
+	CCollider*								m_pColliderCom = { nullptr };
 	CNavigation*							m_pNavigationCom = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 

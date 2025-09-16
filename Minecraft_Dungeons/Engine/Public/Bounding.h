@@ -1,16 +1,16 @@
 #pragma once
 
 #include "Base.h"
-#include "Collider.h"
 
 NS_BEGIN(Engine)
 
 class CBounding abstract : public CBase
 {
 public:
-	typedef struct tagBoundingDesc : public CCollider::COLLIDER_DESC
+	typedef struct tagBoundingDesc
 	{
-		_float3			vCenter;
+		_float3		vCenter;
+		COLLIDER	eType;
 	}BOUNDING_DESC;
 protected:
 	CBounding(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

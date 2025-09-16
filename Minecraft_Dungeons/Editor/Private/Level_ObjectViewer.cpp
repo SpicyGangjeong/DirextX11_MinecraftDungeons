@@ -203,14 +203,17 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
 	}
 	else if (5 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90)));
+		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.02f, 0.01f), XMMatrixRotationY(XMConvertToRadians(90)));
 	}
 	else if (9 == i) {
-		matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
+		matPreTransform = XMMatrixScaling(0.01f, 0.02f, 0.01f);
 	}
 	else if (14 == i) {
 		_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(20.f, 300.f, 100.f, 0.f));
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
+	}
+	else if (14 == i) {
+		matPreTransform = XMMatrixScaling(0.01f, 0.02f, 0.01f);
 	}
 	else {
 		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));

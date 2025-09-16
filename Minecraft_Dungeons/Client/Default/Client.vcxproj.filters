@@ -379,6 +379,9 @@
     <Filter Include="02.GameObjects\Environment\Portal">
       <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\HitBox">
+      <UniqueIdentifier>{48c58115-a4a2-480e-9d12-376e54437d4b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -711,6 +714,9 @@
     <ClInclude Include="..\Public\Portal.h">
       <Filter>02.GameObjects\Environment\Portal</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\HitBox.h">
+      <Filter>02.GameObjects\HitBox</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1040,6 +1046,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Portal.cpp">
       <Filter>02.GameObjects\Environment\Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HitBox.cpp">
+      <Filter>02.GameObjects\HitBox</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

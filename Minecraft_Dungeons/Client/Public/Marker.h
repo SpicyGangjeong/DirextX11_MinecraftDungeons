@@ -10,6 +10,12 @@ NS_BEGIN(Client)
 
 class CMarker final : public CBase
 {
+	enum class MONSTER_DESC{
+		SKELECTON,
+		ZOMBIE,
+		VALTAN,
+		REDSTONEMONSTROSITY,
+	};
 private:
 	CMarker();
 	virtual ~CMarker() = default;

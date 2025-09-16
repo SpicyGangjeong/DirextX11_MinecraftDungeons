@@ -156,6 +156,7 @@
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
     <ClInclude Include="..\Public\Body_Valtan.h" />
+    <ClInclude Include="..\Public\HitBox.h" />
     <ClInclude Include="..\Public\Hostile.h" />
     <ClInclude Include="..\Public\Marker.h" />
     <ClInclude Include="..\Public\Portal.h" />
@@ -268,6 +269,7 @@
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
     <ClCompile Include="..\Private\Body_Valtan.cpp" />
+    <ClCompile Include="..\Private\HitBox.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
     <ClCompile Include="..\Private\Portal.cpp" />

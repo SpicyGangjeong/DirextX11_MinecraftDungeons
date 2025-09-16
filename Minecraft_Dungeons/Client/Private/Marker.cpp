@@ -52,8 +52,37 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return S_OK;
 }
-HRESULT  CMarker::GenerateMonsters(vector<CCell*>* mapCellsrkers)
+HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 {
+	switch (MONSTER_DESC(m_Desc.iUnitDescribe))
+	{
+	case MONSTER_DESC::SKELECTON:
+		{
+			//CPlayer::PLAYER_DESC Desc = {};
+			//Desc.iCurrentCellIndex = m_Desc.iCellIndex;
+			//Desc.pCells = pCells;
+			//CPlayer* pPlayer = { nullptr };
+			//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, NEXT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)(&pPlayer)))) {
+			//	return E_FAIL;
+			//}
+			//_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&m_Desc.vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_Desc.vRotationDegree)), XMLoadFloat3(&m_Desc.vTranslation));
+			//pPlayer->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
+		} break;
+	case MONSTER_DESC::ZOMBIE:
+		{
+
+		} break;
+	case MONSTER_DESC::REDSTONEMONSTROSITY:
+		{
+
+		} break;
+	case MONSTER_DESC::VALTAN:
+		{
+
+		} break;
+		default:
+			break;
+	}
 	return S_OK;
 }
 HRESULT  CMarker::GenerateProps(vector<CCell*>* pCells)

@@ -13,6 +13,7 @@
 #include "Mouse_Manager.h"
 #include "PipeLine.h"
 #include "Light_Manager.h"
+#include "Collider_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -72,6 +73,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	}
 	m_pLight_Manager = CLight_Manager::Create();
 	if (nullptr == m_pLight_Manager) {
+		return E_FAIL;
+	}
+	m_pCollider_Manager = CCollider_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumCollidableGroup);
+	if (nullptr == m_pCollider_Manager) {
 		return E_FAIL;
 	}
 
@@ -421,10 +426,25 @@ HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
 	return m_pLight_Manager->Add_Light(LightDesc);
 }
 
+
+HRESULT CGameInstance::Add_ColliderGroup(_uint iRenderGroup, class CCollider* pBounding)
+{
+	return m_pCollider_Manager->Add_ColliderGroup(iRenderGroup, pBounding);
+}
+void	CGameInstance::Refresh_Collider_Manager()
+{
+	return m_pCollider_Manager->Refresh_Collider_Manager();
+}
+void	CGameInstance::Collide(_uint iCollideGroupA, _uint iCollideGroupB)
+{
+	return m_pCollider_Manager->Collide(iCollideGroupA, iCollideGroupB);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pCollider_Manager);
 	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);

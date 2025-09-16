@@ -138,6 +138,11 @@ public:
 	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
 	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
 #pragma endregion
+#pragma region COLLIDER_MANAGER
+	HRESULT Add_ColliderGroup(_uint iRenderGroup, class CCollider* pBounding);
+	void	Refresh_Collider_Manager();
+	void	Collide(_uint iCollideGroupA, _uint iCollideGroupB);
+#pragma endregion
 
 
 
@@ -153,7 +158,8 @@ private:
 	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
 	class CKey_Manager*				m_pKey_Manager = { nullptr };
 	class CPipeLine*				m_pPipeLine = { nullptr };
-	class CLight_Manager* m_pLight_Manager = { nullptr };
+	class CLight_Manager*			m_pLight_Manager = { nullptr };
+	class CCollider_Manager*		m_pCollider_Manager = { nullptr };
 
 #ifdef _DEBUG
 private:
