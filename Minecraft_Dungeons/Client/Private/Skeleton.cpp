@@ -29,6 +29,15 @@ void CSkeleton::Priority_Update(_float fTimeDelta)
 void CSkeleton::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	}
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
 void CSkeleton::Late_Update(_float fTimeDelta)
@@ -52,7 +61,7 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	m_iStateMask = CState_Skeleton::Skeleton_STATE::SHOT;
+	m_iStateMask = CState_Skeleton::Skeleton_STATE::IDLE;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -61,12 +70,36 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	if (FAILED(Ready_PartObjects())) {
 		return E_FAIL;
 	}
-
-	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(10.f, 0.f, 10.f, 1.f));
-
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
+HRESULT CSkeleton::Ready_Components(void* pArg)
+{
+	{
+		/* Com_Navigation */
+		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
+		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBounding_OBB::BOUNDING_OBB_DESC OBBDesc = {};
+		OBBDesc.eType = COLLIDER::OBB;
+		OBBDesc.vSize = { 1.f, 2.f, 1.f };
+		OBBDesc.vCenter = { 0.f, OBBDesc.vSize.y * 0.5f, 0.f };
+		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
+
+		/* Com_OBB */
+		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+			return E_FAIL;
+		}
+	}
+
+	return S_OK;
+}
 HRESULT CSkeleton::Render()
 {
 	return S_OK;
@@ -126,7 +159,8 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Shot::State_Skeleton_Shot_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 		m_pStates.emplace(CState_Skeleton_Shot::Skeleton_STATE::SHOT, (CState*)CState_Skeleton_Shot::Create(m_pDevice, m_pContext, &Desc));
@@ -135,7 +169,8 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Hurt::State_Skeleton_Hurt_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_Skeleton_Hurt::Skeleton_STATE::HURT, (CState*)CState_Skeleton_Hurt::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -143,7 +178,8 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Idle::State_Skeleton_Idle_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_Skeleton_Idle::Skeleton_STATE::IDLE, (CState*)CState_Skeleton_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -151,7 +187,8 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Novelety::State_Skeleton_Novelety_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_Skeleton_Novelety::Skeleton_STATE::NOVELTY, (CState*)CState_Skeleton_Novelety::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -159,7 +196,8 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Stun::State_Skeleton_Stun_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		m_pStates.emplace(CState_Skeleton_Stun::Skeleton_STATE::STUN, (CState*)CState_Skeleton_Stun::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -167,9 +205,10 @@ void CSkeleton::Ready_States()
 		CState_Skeleton_Walk::State_Skeleton_Walk_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Walk::Skeleton_STATE::WALK, (CState*)CState_Skeleton_Walk::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Skeleton_Walk::Skeleton_STATE::RUN, (CState*)CState_Skeleton_Walk::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 
@@ -202,7 +241,9 @@ void CSkeleton::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
+	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponBowPart);
 	SAFE_RELEASE(m_pBodyPart);
 }

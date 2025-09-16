@@ -133,7 +133,7 @@ _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& v
 	return true;
 }
 
-void CNavigation::Compute_Height(CTransform* pTransform, _bool bIsHover, _float fTimeDelta)
+void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
 {
 	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
 

@@ -110,7 +110,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 void CPlayer::Update(_float fTimeDelta)
 {
 
-
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -119,7 +118,7 @@ void CPlayer::Update(_float fTimeDelta)
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, m_pFSMPart->IsEnable(CState_Player::HOVER) , fTimeDelta);
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Player::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 	m_pTransformCom->Describe_Entity();
 }

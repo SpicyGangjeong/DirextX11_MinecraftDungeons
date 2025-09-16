@@ -24,22 +24,27 @@ HRESULT CState_Skeleton_Walk::Await()
 
 HRESULT CState_Skeleton_Walk::Enter()
 {
-	Enable_State(Skeleton_STATE::WALK);
+	Enable_State(Skeleton_STATE::RUN);
 	ChangeAnim();
 	return S_OK;
 }
 
 HRESULT CState_Skeleton_Walk::Update(_float fDeltaTime)
 {
+	Move(fDeltaTime);
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
+	}
+	GazeTarget();
+	if (*m_pTargetDistance < 12.f) {
+		m_pFSM->ChangeState(IDLE);
 	}
 	return S_OK;
 }
 
 HRESULT CState_Skeleton_Walk::Exit()
 {
-	Disable_State(Skeleton_STATE::WALK);
+	Disable_State(Skeleton_STATE::RUN);
 	return S_OK;
 }
 
@@ -51,13 +56,22 @@ HRESULT CState_Skeleton_Walk::Initialize(void* pArg)
 
 	_float LerpDuration = { 0.1f };
 	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 2 };
+	m_iCurrentAnimIndex = { 5 };
 	m_bLoopAnim = { true };
 	State_Skeleton_Walk_DESC* pDesc = static_cast<State_Skeleton_Walk_DESC*>(pArg);
 
 	return S_OK;
 }
 
+void CState_Skeleton_Walk::Move(_float fDeltaTime)
+{
+	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
+	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
+	_vector vDirection = XMLoadFloat4(m_pTargetPos) - vPos;
+	vDirection = fSpeed * XMVector3Normalize(vDirection);
+
+	m_pTransform->AccumulateMomentum(vDirection);
+}
 CState_Skeleton_Walk* CState_Skeleton_Walk::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
 	CState_Skeleton_Walk* pInstance = new CState_Skeleton_Walk(pDevice, pContext);

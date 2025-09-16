@@ -196,27 +196,41 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 
 void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 {
-	if (1 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationX(XMConvertToRadians(270)));
-	}
-	else if (2 == i) {
-		matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
-	}
-	else if (5 == i) {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(90)));
-	}
-	else if (9 == i) {
-		matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
-	}
-	else if (14 == i) {
-		_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(20.f, 300.f, 100.f, 0.f));
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
-	}
-	else if (15 == i) {
-		matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
-	}
-	else {
-		matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+	switch (i)
+		{
+	case 0:
+		{
+			matPreTransform = XMMatrixScaling(0.01f, 0.01f, 0.01f);
+		} break;
+	case 1:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationX(XMConvertToRadians(270)));
+		} break;
+	case 2:
+		{
+			matPreTransform = XMMatrixRotationY(XMConvertToRadians(180.f));
+		} break;
+	case 5:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(90)));
+		} break;
+	case 9:
+		{
+			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
+		} break;
+	case 14:
+		{
+			_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(20.f, 300.f, 100.f, 0.f));
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
+		} break;
+	case 15:
+		{
+			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
+		} break;
+	default:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
+		} break;
 	}
 }
 

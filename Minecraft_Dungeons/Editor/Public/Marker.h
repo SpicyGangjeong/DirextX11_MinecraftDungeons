@@ -13,6 +13,12 @@ NS_BEGIN(Editor)
 
 class CMarker final : public CGameObject
 {
+	enum class MONSTER_DESC {
+		SKELECTON,
+		ZOMBIE,
+		VALTAN,
+		REDSTONEMONSTROSITY,
+	};
 private:
 	CMarker(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CMarker(const CMarker& rhs);

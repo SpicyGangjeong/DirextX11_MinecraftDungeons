@@ -153,8 +153,8 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.06f, 0.5f };
 	m_bLoopAnim = { true, true };
-	m_iAdditionalAnimIndexMax = { 6, 0 };
-	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
+	m_iSteveAnimStartIndex = { 12, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 8, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_IDLE_DESC* pDesc = static_cast<STATE_PLAYER_IDLE_DESC*>(pArg);
 

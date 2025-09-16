@@ -32,15 +32,6 @@ HRESULT CState_Player_Attack::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	if (*m_pStance == STANCE::REAPER) {
-		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
-		if (iPosition == 18) {
-			LookAtMousePos();
-		}
-		else if (iPosition == 38) {
-			LookAtMousePos();
-		} 
-	}
 	
 
 	return S_OK;
@@ -55,26 +46,32 @@ void CState_Player_Attack::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputAttack())) {
-
-	}
-	else {
-		switch (*m_pStance)
-		{
-		case STANCE::STEVE:
-
-			break;
-		case STANCE::REAPER:
-			if (false == (m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim())) {
-				return;
+		if (*m_pStance == STANCE::REAPER) {
+			_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+			if (iPosition == 18) {
+				LookAtMousePos();
 			}
-			break;
-		default:
-			break;
-		}
-		if (SUCCEEDED(InputRun())) {
-			m_pFSM->ChangeState(PLAYER_STATE::RUN);
+			else if (iPosition == 38) {
+				LookAtMousePos();
+			}
 		}
 		else {
+			_int iPosition = m_pModels[ENUM_CLASS(STANCE::STEVE)]->Get_AnimProgressPostion("J_Neck");
+			if (iPosition == 13) {
+				LookAtMousePos();
+			}
+			else if (iPosition == 43) {
+				LookAtMousePos();
+			}
+			else if (iPosition == 73) {
+				LookAtMousePos();
+			}
+		}
+	}
+	else {
+		if (SUCCEEDED(InputRun())) {
+			m_pFSM->ChangeState(PLAYER_STATE::RUN);
+		} else {
 			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 		}
 	}
@@ -98,7 +95,7 @@ HRESULT CState_Player_Attack::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_bLoopAnim = { false, false };
-	m_iSteveAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.first };
+	m_iSteveAnimStartIndex = { 1, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAnimStartIndex = { 0, m_iAdditionalAnimIndexMax .second };
 	STATE_PLAYER_ATTACK_DESC* pDesc = static_cast<STATE_PLAYER_ATTACK_DESC*>(pArg);
 

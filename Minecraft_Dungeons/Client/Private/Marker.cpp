@@ -2,6 +2,8 @@
 #include "Marker.h"
 #include "GameInstance.h"
 #include "Player.h"
+#include "Skeleton.h"
+#include "Layer.h"
 
 CMarker::CMarker()
 	:CBase()
@@ -54,20 +56,22 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 {
+
 	switch (MONSTER_DESC(m_Desc.iUnitDescribe))
 	{
 	case MONSTER_DESC::SKELECTON:
 		{
-			//CPlayer::PLAYER_DESC Desc = {};
-			//Desc.iCurrentCellIndex = m_Desc.iCellIndex;
-			//Desc.pCells = pCells;
-			//CPlayer* pPlayer = { nullptr };
-			//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, NEXT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)(&pPlayer)))) {
-			//	return E_FAIL;
-			//}
-			//_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&m_Desc.vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_Desc.vRotationDegree)), XMLoadFloat3(&m_Desc.vTranslation));
-			//pPlayer->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
-		} break;
+			CNavigation::NAVIGATION_DESC Desc = {};
+			Desc.iCurrentCellIndex = m_Desc.iCellIndex;
+			Desc.pCells = pCells;
+			CSkeleton* pMonster = { nullptr };
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &Desc, nullptr, (CGameObject**)(&pMonster)))) {
+				return E_FAIL;
+			}
+			_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&m_Desc.vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_Desc.vRotationDegree)), XMLoadFloat3(&m_Desc.vTranslation));
+			pMonster->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
+			pMonster->Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
+	} break;
 	case MONSTER_DESC::ZOMBIE:
 		{
 

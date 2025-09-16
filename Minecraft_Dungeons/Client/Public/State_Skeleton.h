@@ -13,16 +13,17 @@ class CState_Skeleton abstract : public Engine::CState
 {
 public:
 	enum Skeleton_STATE : unsigned long long {
-		SHOT				= 1ULL << 0,
+		SHOT					= 1ULL << 0,
 		HURT					= 1ULL << 1,
 		IDLE					= 1ULL << 2,
 		NOVELTY					= 1ULL << 3,
 		STUN					= 1ULL << 4,
-		WALK					= 1ULL << 5,
+		RUN						= 1ULL << 5,
 	};
 public:
 	typedef struct tagState_Skeleton_Desc : public CState::STATEDESC {
-		const _float* fTargetDistance = { nullptr };
+		const _float* pTargetDistance = { nullptr };
+		const _float4* pTargetPos = { nullptr };
 		const _int* iOwnerHp = { nullptr };
 		size_t* stateMask = { nullptr };
 	}State_Skeleton_DESC;
@@ -38,15 +39,17 @@ public:
 
 protected:
 	virtual HRESULT OnAttacked()PURE;
-	virtual HRESULT OnDead();
+	void GazeTarget();
 	void ChangeAnim();
+	virtual HRESULT OnDead();
 
 protected:
 	_uint			m_iCurrentAnimIndex = { 2 };
 	_float			m_LerpDuration = { 0.1f };
 	_bool			m_bLoopAnim = { true };
-	class CModel* m_pModel = { nullptr };
-	const _float* m_pTargetDistance = { nullptr };
+	class CModel*	m_pModel = { nullptr };
+	const _float*	m_pTargetDistance = { nullptr };
+	const _float4*	m_pTargetPos = { nullptr };
 	const _int*		m_pOwnerHp = { nullptr };
 
 protected:

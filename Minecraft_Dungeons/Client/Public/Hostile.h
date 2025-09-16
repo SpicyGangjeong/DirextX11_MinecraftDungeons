@@ -28,6 +28,7 @@ protected:
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };
+	_float4									m_vTargetPos = {};
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

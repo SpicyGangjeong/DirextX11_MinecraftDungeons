@@ -14,14 +14,15 @@ CHostile::CHostile(const CHostile& rhs)
 
 void CHostile::Priority_Update(_float fTimeDelta)
 {
+	m_pTransformCom->RewindMomentum();
 	__super::Priority_Update(fTimeDelta);
 }
 
 void CHostile::Update(_float fTimeDelta)
 {
 	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
-
 	__super::Update(fTimeDelta);
+
 }
 
 void CHostile::Late_Update(_float fTimeDelta)
@@ -57,7 +58,8 @@ void CHostile::Set_Target(CGameObject* pTarget)
 
 _vector CHostile::Get_TargetDistance()
 {
-	return XMVector3Length(m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::POSITION));
+	XMStoreFloat4(&m_vTargetPos, m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+	return XMVector3LengthSq(XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CHostile::Free()

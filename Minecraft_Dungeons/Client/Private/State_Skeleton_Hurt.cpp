@@ -34,6 +34,9 @@ HRESULT CState_Skeleton_Hurt::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSM->ChangeState(IDLE);
+	}
 	return S_OK;
 }
 
@@ -51,7 +54,7 @@ HRESULT CState_Skeleton_Hurt::Initialize(void* pArg)
 
 	_float LerpDuration = { 0.1f };
 	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 2 };
+	m_iCurrentAnimIndex = { 1 };
 	m_bLoopAnim = { true };
 	State_Skeleton_Hurt_DESC* pDesc = static_cast<State_Skeleton_Hurt_DESC*>(pArg);
 

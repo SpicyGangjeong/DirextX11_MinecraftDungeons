@@ -22,7 +22,7 @@ private:
 public:
 	void Update(_fmatrix WorldMatrix);
 	_bool isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut);
-	void Compute_Height(class CTransform* pTransform, _bool bIsHover, _float fTimeDelta);
+	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 
 #ifdef _DEBUG
 public:
