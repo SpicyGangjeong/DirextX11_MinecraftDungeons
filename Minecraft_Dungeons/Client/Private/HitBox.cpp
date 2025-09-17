@@ -55,14 +55,6 @@ HRESULT CHitBox::Initialize(HITBOX_DESC* pDesc)
 
 HRESULT CHitBox::Finalize()
 {
-	if (m_Info.iColliderGroup == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
-		while (NOT(m_qOpponents.empty()))
-		{
-			SAFE_RELEASE(m_qOpponents.front());
-			m_qOpponents.pop();
-		}
-	}
-
 	SAFE_RELEASE(m_Info.pCaster);
 	SAFE_RELEASE(m_pColliderCom);
 	return S_OK;
@@ -70,8 +62,6 @@ HRESULT CHitBox::Finalize()
 
 void CHitBox::OnCollision(CGameObject* pOther)
 {
-	m_qOpponents.push(pOther);
-	SAFE_ADDREF(pOther);
 	if (nullptr != m_Info.pCaster) {
 		m_Info.pCaster->OnHit(pOther);
 	}
@@ -107,6 +97,7 @@ HRESULT CHitBox::Ready_Components(void* pArg)
 	HITBOX_DESC* pDesc = static_cast<HITBOX_DESC*>(pArg);
 	m_Info = pDesc->pInfo;
 	SAFE_ADDREF(m_Info.pCaster);
+	m_iCollisionID = pDesc->pInfo.iColliderGroup;
 	if (FAILED(Add_Component<CCollider>(ENUM_CLASS(LEVEL::STATIC), reinterpret_cast<CCollider**>(&m_pColliderCom), pDesc->pBoundingDesc))) {
 		return E_FAIL;
 	}

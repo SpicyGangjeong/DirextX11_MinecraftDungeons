@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "Skeleton.h"
 #include "Layer.h"
+#include "Portal.h"
 
 CMarker::CMarker()
 	:CBase()
@@ -32,10 +33,10 @@ HRESULT CMarker::ParseToObject(vector<CCell*>*	pCells)
 		hr = GenerateMonsters(pCells);
 		break;
 	case 3:
-		hr = GenerateCamera(pCells);
-		break;
-	case 4:
 		hr = GeneratePortal(pCells);
+		break; 
+	case 4:
+		hr = GenerateCamera(pCells);
 		break;
 	default:
 		break;
@@ -106,13 +107,20 @@ HRESULT  CMarker::GeneratePlayer(vector<CCell*>* pCells)
 	pPlayer->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
 	return S_OK;
 }
-HRESULT  CMarker::GenerateCamera(vector<CCell*>* pCells)
-{
-	return S_OK;
-}
 HRESULT CMarker::GeneratePortal(vector<CCell*>* pCells)
 {
-
+	CPortal* pPortal = { nullptr };
+	CPortal::PORTAL_DESC PortalDesc = {};
+	PortalDesc.vRotationDegree = m_Desc.vRotationDegree;
+	PortalDesc.vScale = m_Desc.vScale;
+	PortalDesc.vTranslation = m_Desc.vTranslation;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &PortalDesc, nullptr, (CGameObject**)(&pPortal)))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+HRESULT  CMarker::GenerateCamera(vector<CCell*>* pCells)
+{
 	return S_OK;
 }
 void CMarker::Free()

@@ -14,7 +14,7 @@ CState_Skeleton::CState_Skeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 HRESULT CState_Skeleton::Update(_float fTimeDelta)
 {
 	//DAMAGE
-	if (FAILED(OnDead())) {
+	if (FAILED(OnDamaged())) {
 		return E_FAIL;
 	}
 	//KEY
@@ -31,7 +31,7 @@ void CState_Skeleton::GazeTarget()
 	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
 }
 
-HRESULT CState_Skeleton::OnDead()
+HRESULT CState_Skeleton::OnDamaged()
 {
 	if (*m_pOwnerHp == 0) {
 		m_pFSM->ChangeState(HURT);

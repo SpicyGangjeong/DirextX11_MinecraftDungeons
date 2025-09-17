@@ -10,6 +10,7 @@
 #include "State_Skeleton_Walk.h"
 #include "Weapon_Bow.h"
 #include "FSM.h"
+#include "HitBox.h"
 
 CSkeleton::CSkeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -93,7 +94,7 @@ void CSkeleton::Update(_float fTimeDelta)
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
@@ -110,6 +111,28 @@ HRESULT CSkeleton::Render()
 	m_pColliderCom->Render();
 #endif
 	return S_OK;
+}
+
+void CSkeleton::OnCollision(CGameObject* pOther)
+{
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
+		if (NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HURT))) {
+			Set_Target(pOther);
+			CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+			_float fDamage = pHitBox->Get_Damage();
+			m_iHp -= (_int)fDamage;
+			if (m_iHp <= 0.f) {
+				m_isDead = true;
+			}
+			else {
+				m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::HURT);
+			}
+		}
+	}
+}
+
+void CSkeleton::OnHit(CGameObject* pOther)
+{
 }
 
 HRESULT CSkeleton::Ready_PartObjects()

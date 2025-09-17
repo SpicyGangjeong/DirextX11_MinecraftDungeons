@@ -42,6 +42,8 @@ public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
 	_uint	Get_CurrentLevelID();
 	_uint	Get_NextLevelID();
+	_bool	Check_LevelShouldChange();
+	void	Set_LevelToChange();
 #pragma endregion
 
 #pragma region PROTOTYPE_MANAGER

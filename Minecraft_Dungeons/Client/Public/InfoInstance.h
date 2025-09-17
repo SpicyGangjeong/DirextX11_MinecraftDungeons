@@ -22,7 +22,17 @@ public:
 
 public:
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
-	_char m_szMapName[_MAX_PATH] = "Level_02";
+	_char m_szMapName[ENUM_CLASS(LEVEL::END)][_MAX_PATH] = {
+		"Level_STATIC",
+		"Level_LOADING",
+		"Level_BACKUP",
+		"Level_LOGO",
+		"Level_LOBY",
+		"Level_02",
+		"Level_03",
+		"Level_TOWER",
+		"Level_REDSTONEMONSTROSITY",
+	};
 
 
 public:

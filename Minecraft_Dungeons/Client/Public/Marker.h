@@ -33,8 +33,8 @@ private:
 	HRESULT GenerateMonsters(vector<CCell*>* pCells);
 	HRESULT GenerateProps(vector<CCell*>* pCells);
 	HRESULT GeneratePlayer(vector<CCell*>* pCells);
-	HRESULT GenerateCamera(vector<CCell*>* pCells);
 	HRESULT GeneratePortal(vector<CCell*>* pCells);
+	HRESULT GenerateCamera(vector<CCell*>* pCells);
 
 public:
 	static CMarker* Create();

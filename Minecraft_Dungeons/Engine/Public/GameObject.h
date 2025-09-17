@@ -19,10 +19,10 @@ public:
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
 	virtual void OnCollision(CGameObject* pOther = nullptr);
-	virtual void OnHit(CGameObject* pHitBox);
+	virtual void OnHit(CGameObject * pOther);
 	_bool	isDead() const { return m_isDead; }
 	_uint	Get_ObjectTag() const { return m_iObjectTag; }
-	_uint	GetID() const { return m_iCollisionID; }
+	_uint	GetCollisionID() const { return m_iCollisionID; }
 
 public:
 	template<typename T>

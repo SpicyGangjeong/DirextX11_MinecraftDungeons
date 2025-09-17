@@ -370,17 +370,17 @@
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog">
       <UniqueIdentifier>{8519caf0-c865-448f-bafd-315d6e20ef3c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\Terrain">
-      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Environment\Marker">
       <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\Portal">
-      <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\HitBox">
       <UniqueIdentifier>{48c58115-a4a2-480e-9d12-376e54437d4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\Portal">
+      <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Terrain">
+      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -712,10 +712,13 @@
       <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Portal.h">
-      <Filter>02.GameObjects\Environment\Portal</Filter>
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\HitBox.h">
       <Filter>02.GameObjects\HitBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Woods.h">
+      <Filter>01.Levels\10.Field</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1045,10 +1048,13 @@
       <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Portal.cpp">
-      <Filter>02.GameObjects\Environment\Portal</Filter>
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\HitBox.cpp">
       <Filter>02.GameObjects\HitBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Woods.cpp">
+      <Filter>01.Levels\10.Field</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -19,7 +19,7 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
 HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
 {
     if (nullptr != Find_Cells(wstrTextureKey)) {
-        return S_OK;
+        return E_FAIL;
     }
 
     // Load_Cells
@@ -91,7 +91,7 @@ vector<CCell*>* CAsset_Manager::Find_Cells(const _wstring& wstrTextureKey)
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
-        return S_OK;
+        return E_FAIL;
     }
 
     m_iNumTextures = iNumTextures;

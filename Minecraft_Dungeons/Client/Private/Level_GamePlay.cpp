@@ -7,7 +7,7 @@
 #include "RedStoneMonstrosity.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
-
+#include "Level_Loading.h"
 #include "Camera_Player.h"
 #include "Terrain.h"
 #include "Layer.h"
@@ -97,6 +97,12 @@ void CLevel_GamePlay::Update(_float fTimeDelta)
 	}
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
+
+	if (true == m_pGameInstance->Check_LevelShouldChange()) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+			return;
+		}
+	}
 }
 
 HRESULT CLevel_GamePlay::Render()
@@ -114,7 +120,7 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 
 HRESULT CLevel_GamePlay::Parse_Markers()
 {
-	m_pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
+	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
 	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
 	for (CMarker* pMarker : m_Markers) {
 		pMarker->ParseToObject(m_pCells);

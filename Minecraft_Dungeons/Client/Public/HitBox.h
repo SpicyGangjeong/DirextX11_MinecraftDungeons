@@ -43,7 +43,6 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 
 	_float		Get_Damage() { return m_Info.fDamage; }
-	COLLIDABLEOBJECT Get_ColliderGroup() { return (COLLIDABLEOBJECT)(m_Info.iColliderGroup); }
 
 
 private:

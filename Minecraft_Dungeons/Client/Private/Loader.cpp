@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Loader.h"
 #include "Level_GamePlay.h"
+#include "Level_Woods.h"
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
@@ -42,6 +43,7 @@
 #include "Body_Skeleton.h"
 #include "Marker.h"
 #include "HitBox.h"
+#include "Portal.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -96,6 +98,9 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::GAMEPLAY:
 		hr = Loading_For_GamePlay();
+		break;
+	case LEVEL::WOODS:
+		hr = Loading_For_Woods();
 		break;
 	}
 
@@ -201,6 +206,9 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkillIndicator>(g_iStaticLevel, CSkillIndicator::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CPortal>(g_iStaticLevel, CPortal::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
@@ -375,7 +383,42 @@ HRESULT CLoader::Loading_For_GamePlay()
 	
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
 
-	if (FAILED(m_pGameInstance->Load_Cells(TEXT("../Bin/Resources/Maps/Level_02.cel"), TEXT("Level_02")))) {
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Woods()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+	
+	CInfoInstance::GetInstance()->Change_Level();
+
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
 		return E_FAIL;
 	}
 
@@ -395,7 +438,7 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 {
 	{ // Chunk
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 		temp.append(".bin");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -423,7 +466,7 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		for (_uint i = 0; i < iSize; ++i) {
 			CChunk* pChunk = { nullptr };
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
-				NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
+				ENUM_CLASS(m_eNextLevelID), LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
 				return E_FAIL;
 			}
 			m_pChunks->push_back(pChunk);
@@ -432,14 +475,14 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 	}
 	{ // Cell
 		CTerrain::TERRAIN_DESC DescTerrain = {};
-		DescTerrain.pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, NEXT_LEVEL, LAYER_CELL, &DescTerrain))) {
+		DescTerrain.pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]));
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(m_eNextLevelID), LAYER_CELL, &DescTerrain))) {
 			return E_FAIL;
 		}
 	}
 	{
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 		temp.append(".mar");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),

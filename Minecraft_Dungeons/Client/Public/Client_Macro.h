@@ -46,6 +46,7 @@ namespace Client {
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
 #define LAYER_CHUNK			TEXT("Layer_Chunk")
 #define LAYER_CELL			TEXT("Layer_Cell")
+#define LAYER_PORTAL		TEXT("Layer_Portal")
 
 
 #pragma endregion

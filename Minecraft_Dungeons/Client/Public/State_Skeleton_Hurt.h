@@ -24,6 +24,7 @@ public:
 
 private:
 	HRESULT Initialize(void* pArg) override;
+	_float m_fAccumulatedTime = 0.006f;
 
 public:
 	static CState_Skeleton_Hurt* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);

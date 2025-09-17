@@ -23,8 +23,8 @@ public:
 	virtual void Set_Target(CGameObject* pTarget);
 
 protected:
-	_int									m_MaxHp = 10000;
-	_int									m_iHp	= 8000;
+	_int									m_MaxHp = 100;
+	_int									m_iHp	= 80;
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };

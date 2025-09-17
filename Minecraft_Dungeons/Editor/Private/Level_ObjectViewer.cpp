@@ -220,7 +220,7 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		} break;
 	case 14:
 		{
-			_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(20.f, 300.f, 100.f, 0.f));
+			_matrix rotQuat = XMMatrixRotationRollPitchYawFromVector(XMVectorSet(341.f, 75.f, 98.f, 0.f));
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), rotQuat);
 		} break;
 	case 15:

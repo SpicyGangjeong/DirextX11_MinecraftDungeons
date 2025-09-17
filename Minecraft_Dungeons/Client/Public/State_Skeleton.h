@@ -19,6 +19,7 @@ public:
 		NOVELTY					= 1ULL << 3,
 		STUN					= 1ULL << 4,
 		RUN						= 1ULL << 5,
+		HOVER					= 1ULL << 6,
 	};
 public:
 	typedef struct tagState_Skeleton_Desc : public CState::STATEDESC {
@@ -41,7 +42,7 @@ protected:
 	virtual HRESULT OnAttacked()PURE;
 	void GazeTarget();
 	void ChangeAnim();
-	virtual HRESULT OnDead();
+	virtual HRESULT OnDamaged();
 
 protected:
 	_uint			m_iCurrentAnimIndex = { 2 };

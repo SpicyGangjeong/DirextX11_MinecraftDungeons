@@ -6,6 +6,7 @@
 
 #include "Level_Logo.h"
 #include "Level_GamePlay.h"
+#include "Level_Woods.h"
 #include "LoadingCanvas.h"
 
 CLevel_Loading::CLevel_Loading(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -47,6 +48,13 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pChunks = m_pLoader->Get_Chunks();
 			Desc.pMarkers = m_pLoader->Get_Markers();
 			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		} break;
+		case LEVEL::WOODS: 
+		{
+			CLevel_Woods::LEVELGAMEPLAY_DESC Desc = {};
+			Desc.pChunks = m_pLoader->Get_Chunks();
+			Desc.pMarkers = m_pLoader->Get_Markers();
+			pNewLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		}
 			break;
 		}
