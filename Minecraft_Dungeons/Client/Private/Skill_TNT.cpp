@@ -31,8 +31,8 @@ HRESULT CSkill_TNT::Initialize(void* pArg)
 
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 27 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 10.f };
-    m_fInitialCoolTime = { 10.f };
+    m_fRemainingCoolTime = { 4.f };
+    m_fInitialCoolTime = { 4.f };
 
     return S_OK;
 }

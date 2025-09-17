@@ -11,6 +11,13 @@ NS_BEGIN(Client)
 class CHitBox final : public CGameObject
 {
 public:
+	enum DAMAGE_TYPE{
+		NORMAL		= 1ULL << 0,
+		CRITICAL	= 1ULL << 1,
+		KNOCKBACK	= 1ULL << 2,
+		GRAPLE		= 1ULL << 3,
+		HARD		= 1ULL << 4,
+	};
 	typedef struct tagHitBoxInformation {
 		CGameObject*	pCaster;
 		_float4x4		worldMatrix;
@@ -20,6 +27,7 @@ public:
 		_float			fDuration;
 		_float			fDamage;
 		_uint			iColliderGroup;
+		_ubyte			ubyteDamageType;
 	}HITBOX_INFO;
 	typedef struct tagHitBoxDesc {
 		HITBOX_INFO pInfo = { nullptr };
@@ -43,6 +51,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 
 	_float		Get_Damage() { return m_Info.fDamage; }
+	_float		Get_DamageType() { return m_Info.ubyteDamageType; }
 
 
 private:

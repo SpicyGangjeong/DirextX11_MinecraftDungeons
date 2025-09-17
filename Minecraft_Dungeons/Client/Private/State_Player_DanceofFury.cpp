@@ -3,6 +3,9 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
+#include "HitBox.h"
 
 CState_Player_DanceofFury::CState_Player_DanceofFury(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -23,6 +26,7 @@ HRESULT CState_Player_DanceofFury::Enter()
 	Enable_State(PLAYER_STATE::DANCEOFFURY);
 	ChangeAnim();
 	LookAtMousePos();
+	_bool m_bAttackable = true;
 	return S_OK;
 }
 
@@ -32,15 +36,23 @@ HRESULT CState_Player_DanceofFury::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
-			m_pFSM->ChangeState(IDLE);
+		m_pFSM->ChangeState(IDLE);
+	}
+	else {
+		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 18: case 19: case 22:case 23:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_DanceofFuryHitBox(iPosition);
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
 		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
 	}
 	return S_OK;
 }
@@ -64,11 +76,37 @@ void CState_Player_DanceofFury::Key_Input()
 	//}
 }
 
+void CState_Player_DanceofFury::Create_DanceofFuryHitBox(_uint iKeyFrame)
+{
+	_float fPower = m_pInfoInstance->Get_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::NORMAL };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 1.f };
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 1.f};
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+
 HRESULT CState_Player_DanceofFury::Exit()
 {
 	Disable_State(PLAYER_STATE::DANCEOFFURY);
-	m_iAdditionalAnimIndexOffset.first = 0;
-	m_iAdditionalAnimIndexOffset.second = 0;
 
 	return S_OK;
 }
