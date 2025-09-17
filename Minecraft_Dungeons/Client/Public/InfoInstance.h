@@ -33,6 +33,7 @@ public:
 	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
+	_float	Get_Status(_uint iType);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);

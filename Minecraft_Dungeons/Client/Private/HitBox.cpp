@@ -19,6 +19,16 @@ void CHitBox::Priority_Update(_float fTimeDelta)
 
 void CHitBox::Update(_float fTimeDelta)
 {
+	if (true == m_isDead) {
+		return;
+	}
+	m_Info.fDuration -= fTimeDelta;
+	if (m_Info.fDuration <= 0.f) {
+		m_Info.fDuration = 0.f;
+		m_isDead = true;
+	}
+	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_Info.vDeltaDirection) * m_Info.fSpeed);
+	m_pTransformCom->Mult_Scale(m_Info.vDeltaScale);
 
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
@@ -27,6 +37,7 @@ void CHitBox::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_ColliderGroup(m_Info.iColliderGroup, m_pColliderCom);
 }
 
 HRESULT CHitBox::Render()
@@ -44,7 +55,7 @@ HRESULT CHitBox::Initialize(HITBOX_DESC* pDesc)
 
 HRESULT CHitBox::Finalize()
 {
-	if (m_Info.bAlly) {
+	if (m_Info.iColliderGroup == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
 		while (NOT(m_qOpponents.empty()))
 		{
 			SAFE_RELEASE(m_qOpponents.front());
@@ -94,12 +105,12 @@ HRESULT CHitBox::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	HITBOX_DESC* pDesc = static_cast<HITBOX_DESC*>(pArg);
-	m_Info = *pDesc->pInfo;
+	m_Info = pDesc->pInfo;
 	SAFE_ADDREF(m_Info.pCaster);
 	if (FAILED(Add_Component<CCollider>(ENUM_CLASS(LEVEL::STATIC), reinterpret_cast<CCollider**>(&m_pColliderCom), pDesc->pBoundingDesc))) {
 		return E_FAIL;
 	}
-	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(m_Info.worldMatrix));
+	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Info.worldMatrix));
 
 	return S_OK;
 }

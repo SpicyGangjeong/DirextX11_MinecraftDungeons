@@ -40,6 +40,10 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
+_float CInfoInstance::Get_Status(_uint iType)
+{
+	return m_pPlayerInfo->Get_Status(iType);
+}
 HRESULT CInfoInstance::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
 	m_pPlayerInfo->Skill_Equip(iSkillSerialCode, iDestSlot);

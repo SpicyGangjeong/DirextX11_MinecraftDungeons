@@ -139,7 +139,7 @@ public:
 	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
 #pragma endregion
 #pragma region COLLIDER_MANAGER
-	HRESULT Add_ColliderGroup(_uint iRenderGroup, class CCollider* pBounding);
+	HRESULT Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding);
 	void	Refresh_Collider_Manager();
 	void	Collide(_uint iCollideGroupA, _uint iCollideGroupB);
 #pragma endregion

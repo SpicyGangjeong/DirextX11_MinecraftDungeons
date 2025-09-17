@@ -43,14 +43,13 @@ HRESULT CCollider_Manager::Add_ColliderGroup(_uint iRenderGroup, CCollider* pBou
 void CCollider_Manager::Collide(_uint iCollideGroupA, _uint iCollideGroupB)
 {
 	for (auto& pColliderA: m_pColliderObjects[iCollideGroupA]) {
-		COLLIDER eTypeA = pColliderA->Get_ColliderType();
 		for (auto& pColliderB: m_pColliderObjects[iCollideGroupB]) {
-			if (pColliderA->Intersect(eTypeA, pColliderB)) {
+			COLLIDER eTypeB = pColliderB->Get_ColliderType();
+			if (pColliderA->Intersect(eTypeB, pColliderB)) {
 				pColliderA->OnCollision(pColliderB->Get_Caster());
 				pColliderB->OnCollision(pColliderA->Get_Caster());
 			}
 		}
-		SAFE_RELEASE(pColliderA);
 	}
 }
 

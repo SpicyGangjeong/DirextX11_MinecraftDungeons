@@ -427,9 +427,9 @@ HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
 }
 
 
-HRESULT CGameInstance::Add_ColliderGroup(_uint iRenderGroup, class CCollider* pBounding)
+HRESULT CGameInstance::Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding)
 {
-	return m_pCollider_Manager->Add_ColliderGroup(iRenderGroup, pBounding);
+	return m_pCollider_Manager->Add_ColliderGroup(iColliderGroup, pBounding);
 }
 void	CGameInstance::Refresh_Collider_Manager()
 {

@@ -37,6 +37,7 @@ HRESULT CHostile::Initialize_Prototype()
 
 HRESULT CHostile::Initialize(void* pArg)
 {
+	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::MONSTER);
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}

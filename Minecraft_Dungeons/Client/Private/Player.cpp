@@ -48,7 +48,7 @@ HRESULT CPlayer::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
-
+	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
 	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
 
 	if (FAILED(__super::Initialize(&Desc))){
@@ -128,6 +128,7 @@ void CPlayer::Late_Update(_float fTimeDelta)
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
 }
 
 HRESULT CPlayer::Render()

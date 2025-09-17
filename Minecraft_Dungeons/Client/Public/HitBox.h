@@ -13,16 +13,16 @@ class CHitBox final : public CGameObject
 public:
 	typedef struct tagHitBoxInformation {
 		CGameObject*	pCaster;
-		_float4x4*		worldMatrix;
+		_float4x4		worldMatrix;
 		_float3			vDeltaDirection;
 		_float3			vDeltaScale;
 		_float			fSpeed;
 		_float			fDuration;
 		_float			fDamage;
-		_bool			bAlly;
+		_uint			iColliderGroup;
 	}HITBOX_INFO;
 	typedef struct tagHitBoxDesc {
-		HITBOX_INFO* pInfo = { nullptr };
+		HITBOX_INFO pInfo = { nullptr };
 		CBounding::BOUNDING_DESC* pBoundingDesc = { nullptr };
 	}HITBOX_DESC;
 private:
@@ -43,7 +43,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 
 	_float		Get_Damage() { return m_Info.fDamage; }
-	bool		Is_Ally() { return m_Info.bAlly; }
+	COLLIDABLEOBJECT Get_ColliderGroup() { return (COLLIDABLEOBJECT)(m_Info.iColliderGroup); }
 
 
 private:

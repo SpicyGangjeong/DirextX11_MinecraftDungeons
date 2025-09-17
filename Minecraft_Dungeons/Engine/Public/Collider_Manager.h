@@ -12,7 +12,7 @@ private:
 	virtual ~CCollider_Manager() = default;
 
 public:
-	HRESULT Add_ColliderGroup(_uint iRenderGroup, class CCollider* pBounding);
+	HRESULT Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding);
 	void	Refresh_Collider_Manager();
 	void	Collide(_uint iCollideGroupA, _uint iCollideGroupB);
 

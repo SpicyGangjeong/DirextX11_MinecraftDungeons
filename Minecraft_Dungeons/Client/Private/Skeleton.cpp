@@ -21,30 +21,6 @@ CSkeleton::CSkeleton(const CSkeleton& rhs)
 {
 }
 
-void CSkeleton::Priority_Update(_float fTimeDelta)
-{
-	__super::Priority_Update(fTimeDelta);
-}
-
-void CSkeleton::Update(_float fTimeDelta)
-{
-	__super::Update(fTimeDelta);
-
-	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
-	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
-
-	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
-		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
-	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
-	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
-}
-
-void CSkeleton::Late_Update(_float fTimeDelta)
-{
-	__super::Late_Update(fTimeDelta);
-}
-
 HRESULT CSkeleton::Bind_ShaderResources()
 {
 	return S_OK;
@@ -60,6 +36,7 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
+	Desc.fRadius = 10.f;
 
 	m_iStateMask = CState_Skeleton::Skeleton_STATE::IDLE;
 
@@ -100,8 +77,38 @@ HRESULT CSkeleton::Ready_Components(void* pArg)
 
 	return S_OK;
 }
+
+void CSkeleton::Priority_Update(_float fTimeDelta)
+{
+	__super::Priority_Update(fTimeDelta);
+}
+
+void CSkeleton::Update(_float fTimeDelta)
+{
+	__super::Update(fTimeDelta);
+
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	}
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
+}
+
+void CSkeleton::Late_Update(_float fTimeDelta)
+{
+	__super::Late_Update(fTimeDelta);
+	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
+}
 HRESULT CSkeleton::Render()
 {
+#ifdef _DEBUG
+	m_pColliderCom->Render();
+#endif
 	return S_OK;
 }
 

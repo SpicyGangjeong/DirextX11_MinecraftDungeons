@@ -211,9 +211,6 @@
     <Filter Include="02.Element\03.Component\07.Collider\Bounding\OBB">
       <UniqueIdentifier>{28c20f59-be7d-4523-945b-57bcc8a65c0a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="03.Management\10.Collider_Manager">
-      <UniqueIdentifier>{d6c7a465-5aec-4a81-8aad-a0dbbbadb395}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -772,7 +769,7 @@
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Collider_Manager.h">
-      <Filter>03.Management\10.Collider_Manager</Filter>
+      <Filter>01.Utility\02.Colliderer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -963,7 +960,7 @@
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Collider_Manager.cpp">
-      <Filter>03.Management\10.Collider_Manager</Filter>
+      <Filter>01.Utility\02.Colliderer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
