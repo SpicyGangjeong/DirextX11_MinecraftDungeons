@@ -94,9 +94,9 @@ HRESULT CCollider::Render()
 
 _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 {
-	m_pBounding->Intersect(eType, pTarget->m_pBounding);
+	m_isCollide = m_pBounding->Intersect(eType, pTarget->m_pBounding);
 
-	return _bool();
+	return m_isCollide;
 }
 
 void CCollider::OnCollision(CGameObject* pOther)
@@ -125,7 +125,7 @@ CCollider* CCollider::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
 CComponent* CCollider::Clone(void* pArg, class CGameObject* pOwner)
 {
 	CCollider* pInstance = new CCollider(*this);
-
+	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CCollider");

@@ -97,9 +97,8 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pRenderer->Refresh_Renderer();
 	m_pObject_Manager->Late_Update(fTimeDelta);
 
-	m_pObject_Manager->Clear_DeadObj();
-
 	m_pLevel_Manager->Update(fTimeDelta);
+	m_pObject_Manager->Clear_DeadObj();
 }
 
 HRESULT CGameInstance::Draw()

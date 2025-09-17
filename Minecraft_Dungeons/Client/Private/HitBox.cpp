@@ -131,7 +131,7 @@ CHitBox* CHitBox::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 CHitBox* CHitBox::Clone(void* pArg, CGameObject* pOwner)
 {
 	CHitBox* pInstance = new CHitBox(*this);
-
+	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CHitBox");
