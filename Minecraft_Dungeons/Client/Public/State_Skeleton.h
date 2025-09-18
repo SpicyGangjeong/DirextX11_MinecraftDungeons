@@ -60,6 +60,9 @@ protected:
 
 public:
 	virtual void Free() override;
+
+	// CState을(를) 통해 상속됨
+	void Describe_Entity() override;
 };
 
 NS_END

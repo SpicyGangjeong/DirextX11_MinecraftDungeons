@@ -1,7 +1,12 @@
 #include "pch.h"
 #include "Zombie.h"
-#include "FSM.h"
 #include "HitBox.h"
+#include "State_Zombie_Hurt.h"
+#include "State_Zombie_Idle.h"
+#include "State_Zombie_Novelty.h"
+#include "State_Zombie_Shot.h"
+#include "State_Zombie_Stun.h"
+#include "State_Zombie_Walk.h"
 
 CZombie::CZombie(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)

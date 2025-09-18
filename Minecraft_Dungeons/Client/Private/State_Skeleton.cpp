@@ -68,3 +68,7 @@ void CState_Skeleton::Free()
 
 
 }
+
+void CState_Skeleton::Describe_Entity()
+{
+}
