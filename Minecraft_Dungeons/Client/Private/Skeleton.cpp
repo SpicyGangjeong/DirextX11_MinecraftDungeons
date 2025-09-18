@@ -202,10 +202,11 @@ HRESULT CSkeleton::Ready_SubParts()
 
 void CSkeleton::Ready_States()
 {
-	CModel* pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -214,12 +215,12 @@ void CSkeleton::Ready_States()
 		Desc.fLerpDuration = { 0.06f };
 		Desc.iCurrentAnimIndex = { 0 };
 		Desc.bLoopAnim = { true };
-		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
+		Desc.funcAttackBehavior = [this]() { AttackBehavior(); };
 		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
 		CState_Monster_Hurt::STATE_MONSTER_HURT_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -232,7 +233,7 @@ void CSkeleton::Ready_States()
 	}
 	{
 		CState_Monster_Idle::STATE_MONSTER_IDLE_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -241,12 +242,12 @@ void CSkeleton::Ready_States()
 		Desc.fLerpDuration = { 0.06f };
 		Desc.iCurrentAnimIndex = { 2 };
 		Desc.bLoopAnim = { true };
-		Desc.funcIdleBehavior = [this]() {IdleBehavior(); };
+		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
 		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
 		CState_Monster_Novelety::STATE_MONSTER_NOVELTY_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -259,7 +260,7 @@ void CSkeleton::Ready_States()
 	}
 	{
 		CState_Monster_Stun::STATE_MONSTER_STUN_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -272,7 +273,7 @@ void CSkeleton::Ready_States()
 	}
 	{
 		CState_Monster_Run::STATE_MONSTER_RUN_DESC Desc = {};
-		Desc.pModel = pModel;
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
@@ -288,7 +289,7 @@ void CSkeleton::Ready_States()
 
 void CSkeleton::IdleBehavior()
 {
-	if (m_pBodyPart->Get_Component<CModel>()->IsFinishedAnim()) {
+	if (m_pModel->IsFinishedAnim()) {
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 		if (m_fTargetDistance < 10.f) {
 			if (2 > iRandomBehavior) {
@@ -311,6 +312,43 @@ void CSkeleton::IdleBehavior()
 		}
 	}
 }
+void CSkeleton::AttackBehavior()
+{
+	_int iPosition = m_pModel->Get_AnimProgressPostion("J_R_Hand");
+	
+	if (iPosition < 10) {
+		*m_pMeshIndex = 2;
+	}
+	else if (iPosition < 16) { // 시위 당기기 시작
+		*m_pMeshIndex = 3;
+	}
+	else if (iPosition < 22) {
+		*m_pMeshIndex = 1;
+	}
+	else if (iPosition < 28) { // 25: 시위 루프 시작지점
+		*m_pMeshIndex = 0;
+	}
+	else if (iPosition < 41) { // 41 루프 번째 시위 시작지점
+		*m_pMeshIndex = 2;
+	}
+	else if (iPosition < 47) {
+		*m_pMeshIndex = 3;
+	}
+	else if (iPosition < 53) {
+		*m_pMeshIndex = 1;
+	}
+	else if (iPosition < 59) {
+		*m_pMeshIndex = 0;
+	}
+	if (m_pModel->IsFinishedAnim()) {
+		m_pModel->Set_AnimProgressPostion("J_R_Hand", 25); // 루프 되돌리기
+		*m_pMeshIndex = 0;
+		if (m_fTargetDistance >= 15.f) {
+			m_pFSMPart->ChangeState(CState_Monster_Basic::IDLE);
+		}
+	}
+}
+
 CSkeleton* CSkeleton::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CSkeleton* pInstance = new CSkeleton(pDevice, pContext);

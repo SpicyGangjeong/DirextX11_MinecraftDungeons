@@ -9,7 +9,7 @@ class CState_Monster_Attack final : public CState_Monster_Basic
 {
 public:
 	typedef struct tagState_Monster_Attack_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
-		_uint* pMeshIndex = { nullptr };
+		function<void()>	funcAttackBehavior = { nullptr };
 	}STATE_MONSTER_ATTACK_DESC;
 private:
 	CState_Monster_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -24,7 +24,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-	_uint* m_pMeshIndex = { 0 };
+	function<void()>	m_funcAttackBehavior = { nullptr };
 private:
 	HRESULT Initialize(void* pArg) override;
 

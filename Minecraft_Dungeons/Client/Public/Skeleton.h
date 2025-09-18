@@ -35,6 +35,8 @@ private:
 	CCollider* m_pColliderCom = { nullptr };
 	CNavigation* m_pNavigationCom = { nullptr };
 
+	CModel* m_pModel = { nullptr };
+	_uint* m_pMeshIndex = { nullptr };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
@@ -44,6 +46,7 @@ private:
 	HRESULT Ready_SubParts();
 	void	Ready_States();
 	void	IdleBehavior();
+	void	AttackBehavior();
 
 public:
 	static CSkeleton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

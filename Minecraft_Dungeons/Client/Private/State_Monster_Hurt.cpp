@@ -50,7 +50,6 @@ void CState_Monster_Hurt::HurtBehavior(Engine::_float fDeltaTime)
 		m_pFSM->ChangeState(IDLE);
 	}
 	if (true == isHover) {
-		GUI::Text("HOVEr!!!!!!!!");
 		m_fAccumulatedTime -= fDeltaTime * fDeltaTime;
 		if (m_fAccumulatedTime < 0.f) {
 			Disable_State(MONSTER_BASIC_STATE::HOVER);
