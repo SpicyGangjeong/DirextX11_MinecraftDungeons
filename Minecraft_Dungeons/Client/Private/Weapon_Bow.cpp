@@ -29,6 +29,9 @@ HRESULT CWeapon_Bow::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	_float vRot[3] = { 341.f, 75.f, 98.f };
+	//GUI::DragFloat3("X Y Z", (vRot), 1.f, 0.f, 360.f);
+	m_pTransformCom->Rotation(XMConvertToRadians(vRot[0]), XMConvertToRadians(vRot[1]), XMConvertToRadians(vRot[2]));
 	return S_OK;
 }
 
@@ -44,9 +47,6 @@ void CWeapon_Bow::Update(_float fTimeDelta)
 		socketMatrix.r[i] = XMVector3Normalize(socketMatrix.r[i]);
 	}
 
-	static _float vRot[3] = { 0.f, 0.f ,2.f };
-	GUI::DragFloat3("X Y Z", (vRot), 1.f, 0.f, 360.f);
-	m_pTransformCom->Rotation(XMConvertToRadians(vRot[0]), XMConvertToRadians(vRot[1]), XMConvertToRadians(vRot[2]));
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }

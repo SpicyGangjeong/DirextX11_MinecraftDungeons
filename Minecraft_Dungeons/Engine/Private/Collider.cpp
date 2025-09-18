@@ -1,6 +1,8 @@
+#include "Collider.h"
 #include "pch.h"
 
 #include "Collider.h"
+#include "GameObject.h"
 #include "Bounding_AABB.h"
 #include "Bounding_OBB.h"
 #include "Bounding_Sphere.h"
@@ -39,9 +41,10 @@ HRESULT CCollider::Initialize_Prototype()
 
 	m_pEffect->GetVertexShaderBytecode(&pShaderByteCode, &iShaderByteCodeLength);
 
-	if (m_pDevice->CreateInputLayout(VertexPositionColor::InputElements, VertexPositionColor::InputElementCount,
-		pShaderByteCode, iShaderByteCodeLength, &m_pInputLayout))
+	if (FAILED(m_pDevice->CreateInputLayout(VertexPositionColor::InputElements, VertexPositionColor::InputElementCount,
+		pShaderByteCode, iShaderByteCodeLength, &m_pInputLayout))){
 		return E_FAIL;
+	}
 #endif
 
 
@@ -49,7 +52,7 @@ HRESULT CCollider::Initialize_Prototype()
 }
 HRESULT CCollider::Initialize(void* pArg)
 {
-	COLLIDER_DESC* pDesc = static_cast<COLLIDER_DESC*>(pArg);
+	CBounding::BOUNDING_DESC* pDesc = static_cast<CBounding::BOUNDING_DESC*>(pArg);
 	m_eType = pDesc->eType;
 	switch (m_eType)
 	{
@@ -91,9 +94,19 @@ HRESULT CCollider::Render()
 
 _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 {
-	m_pBounding->Intersect(eType, pTarget->m_pBounding);
+	m_isCollide = m_pBounding->Intersect(eType, pTarget->m_pBounding);
 
-	return _bool();
+	return m_isCollide;
+}
+
+void CCollider::OnCollision(CGameObject* pOther)
+{
+	m_pOwner->OnCollision(pOther);
+}
+
+CGameObject* CCollider::Get_Caster()
+{
+	return m_pOwner;
 }
 
 #endif
@@ -112,7 +125,7 @@ CCollider* CCollider::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
 CComponent* CCollider::Clone(void* pArg, class CGameObject* pOwner)
 {
 	CCollider* pInstance = new CCollider(*this);
-
+	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CCollider");

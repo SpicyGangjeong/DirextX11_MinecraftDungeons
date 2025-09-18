@@ -59,7 +59,7 @@ HRESULT CTerrain::IsPicked(_int& iHittedCellIndex, _float3& vHittedCellPos)
 	_fmatrix matInversed = m_pTransformCom->Get_WorldMatrixInv();
 	m_pGameInstance->Ray_WorldToLocal(&matInversed);
 	for (int i = 0; i < m_pCells->size(); ++i) {
-		if (true == (m_pGameInstance->MousePicking_InLocalSapce(*(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::A), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::B), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::C), vHittedCellPos))) {
+		if (true == (m_pGameInstance->MousePicking_InWorldSpace(*(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::A), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::B), *(*m_pCells)[i]->Get_ConstPoint(NAVI_POINT::C), vHittedCellPos))) {
 			iHittedCellIndex = i;
 			return S_OK;
 		}

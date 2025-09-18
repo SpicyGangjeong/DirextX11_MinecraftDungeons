@@ -60,7 +60,7 @@ void CState_Player_Run::Key_Input()
 		LookAtMousePos();
 	}
 	else {
-		if (IsEnable(PLAYER_STATE::RUN) && 1.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
+		if (IsEnable(PLAYER_STATE::RUN) && 2.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
 			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 		}
 	}
@@ -92,7 +92,7 @@ HRESULT CState_Player_Run::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 0 };
-	m_iSteveAnimStartIndex = { 33, m_iAdditionalAnimIndexMax.first };
+	m_iSteveAnimStartIndex = { 17, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAnimStartIndex = { 15, m_iAdditionalAnimIndexMax.second };
 	STATE_PLAYER_RUN_DESC* pDesc = static_cast<STATE_PLAYER_RUN_DESC*>(pArg);
 

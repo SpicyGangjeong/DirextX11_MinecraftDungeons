@@ -249,8 +249,10 @@
     <ClInclude Include="..\Public\Cell.h" />
     <ClInclude Include="..\Public\Channel.h" />
     <ClInclude Include="..\Public\Collider.h" />
+    <ClInclude Include="..\Public\Collider_Manager.h" />
     <ClInclude Include="..\Public\Component.h" />
     <ClInclude Include="..\Public\ContainerObject.h" />
+    <ClInclude Include="..\Public\CustomFont.h" />
     <ClInclude Include="..\Public\DebugDraw.h" />
     <ClInclude Include="..\Public\DirectXTK\Audio.h" />
     <ClInclude Include="..\Public\DirectXTK\BufferHelpers.h" />
@@ -287,6 +289,8 @@
     <ClInclude Include="..\Public\fMod\fmod_dsp_effects.h" />
     <ClInclude Include="..\Public\fMod\fmod_errors.h" />
     <ClInclude Include="..\Public\fMod\fmod_output.h" />
+    <ClInclude Include="..\Public\FontObject.h" />
+    <ClInclude Include="..\Public\FontObject_Damage.h" />
     <ClInclude Include="..\Public\FSM.h" />
     <ClInclude Include="..\Public\FX11\d3dx11effect.h" />
     <ClInclude Include="..\Public\FX11\d3dxGlobal.h" />
@@ -352,9 +356,13 @@
     <ClCompile Include="..\Private\Cell.cpp" />
     <ClCompile Include="..\Private\Channel.cpp" />
     <ClCompile Include="..\Private\Collider.cpp" />
+    <ClCompile Include="..\Private\Collider_Manager.cpp" />
     <ClCompile Include="..\Private\Component.cpp" />
     <ClCompile Include="..\Private\ContainerObject.cpp" />
+    <ClCompile Include="..\Private\CustomFont.cpp" />
     <ClCompile Include="..\Private\DebugDraw.cpp" />
+    <ClCompile Include="..\Private\FontObject.cpp" />
+    <ClCompile Include="..\Private\FontObject_Damage.cpp" />
     <ClCompile Include="..\Private\FSM.cpp" />
     <ClCompile Include="..\Private\GameInstance.cpp" />
     <ClCompile Include="..\Private\GameObject.cpp" />

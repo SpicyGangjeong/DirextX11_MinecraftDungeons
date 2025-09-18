@@ -14,23 +14,24 @@ private:
 	virtual ~CInformation() = default;
 public:
 	const char* const	m_szModelPaths[MODEL_CNT] = {
-			"../Bin/Resources/Models/Player/player.fbx",
-			"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
-			"../Bin/Resources/Models/Fiona/Fiona.fbx",
-			"../Bin/Resources/Models/Box/Box.fbx",
-			"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
-			"../Bin/Resources/Models/Reaper/Reaper.fbx",
-			"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
-			"../Bin/Resources/Models/Valtan/Valtan.fbx",
-			"../Bin/Resources/Models/Dagger/dagger.fbx",
-			"../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.fbx",
-			"../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.fbx",
-			"../Bin/Resources/Models/TNTBox/TNTBox.fbx",
-			"../Bin/Resources/Models/Bat/Bat.fbx",
-			"../Bin/Resources/Models/Skeleton/Skeleton.fbx",
-			"../Bin/Resources/Models/Bow/Bow.fbx",
-			"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
-			"../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.fbx",
+		/*00*/	"../Bin/Resources/Models/Player/player.fbx",
+		/*01*/	"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
+		/*02*/	"../Bin/Resources/Models/Fiona/Fiona.fbx",
+		/*03*/	"../Bin/Resources/Models/Box/Box.fbx",
+		/*04*/	"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
+		/*05*/	"../Bin/Resources/Models/Reaper/Reaper.fbx",
+		/*06*/	"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
+		/*07*/	"../Bin/Resources/Models/Valtan/Valtan.fbx",
+		/*08*/	"../Bin/Resources/Models/Dagger/dagger.fbx",
+		/*09*/	"../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.fbx",
+		/*10*/	"../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.fbx",
+		/*11*/	"../Bin/Resources/Models/TNTBox/TNTBox.fbx",
+		/*12*/	"../Bin/Resources/Models/Bat/Bat.fbx",
+		/*13*/	"../Bin/Resources/Models/Skeleton/Skeleton.fbx",
+		/*14*/	"../Bin/Resources/Models/Bow/Bow.fbx",
+		/*15*/	"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
+		/*16*/	"../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.fbx",
+		/*16*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",
@@ -50,6 +51,7 @@ public:
 			"Desc_Bow",
 			"Desc_Valtan_Weapon",
 			"Desc_Chess_Rook_Statue",
+			"Desc_Zombie",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 			MODEL::ANIM,
@@ -69,6 +71,7 @@ public:
 			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
 			0,
@@ -88,6 +91,7 @@ public:
 			0,
 			1,
 			0,
+			2,
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {

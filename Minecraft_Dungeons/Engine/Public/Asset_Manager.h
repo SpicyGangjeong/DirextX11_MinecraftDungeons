@@ -11,6 +11,11 @@ private:
 	CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CAsset_Manager() = default;
 
+
+public: // Fonts
+	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
+	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor);
+
 public: // Cells
 	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
 	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
@@ -41,6 +46,8 @@ public: // MODEL_DESC
 private:
 	_uint					m_iNumTextures = { };
 
+	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
+
 	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
@@ -57,7 +64,9 @@ private:
 
 private:
 	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
+	class CCustomFont* Find_Font(const _wstring& strFontKey);
 	HRESULT Initialize();
+
 
 public:
 	static CAsset_Manager* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

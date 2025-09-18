@@ -6,10 +6,11 @@ typedef struct tagEngineDesc
 {
 	HINSTANCE			hInstance;
 	HWND				hWnd;
-	unsigned int		iNumLevels;
-	unsigned int		iStaticLevel;
-	unsigned int		iBackUpLevel;
-	unsigned int		iWinSizeX, iWinSizeY;
+	_uint iNumLevels;
+	_uint iNumCollidableGroup;
+	_uint iStaticLevel;
+	_uint iBackUpLevel;
+	_uint iWinSizeX, iWinSizeY;
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 

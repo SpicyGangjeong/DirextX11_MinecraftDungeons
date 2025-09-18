@@ -3,6 +3,9 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
+#include "HitBox.h"
 
 CState_Player_RageSpear::CState_Player_RageSpear(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -23,6 +26,7 @@ HRESULT CState_Player_RageSpear::Enter()
 	Enable_State(PLAYER_STATE::RAGESPEAR);
 	ChangeAnim();
 	LookAtMousePos();
+	_bool m_bAttackable = true;
 	return S_OK;
 }
 
@@ -32,15 +36,27 @@ HRESULT CState_Player_RageSpear::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
-			m_pFSM->ChangeState(IDLE);
+		m_pFSM->ChangeState(IDLE);
+	}
+	else {
+		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 8: case 9:
+		case 12:case 13:
+		case 15:case 16:
+		case 19:case 20:
+		case 26:case 27:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_RageSpearHitBox(iPosition);
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
 		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
 	}
 	return S_OK;
 }
@@ -62,6 +78,35 @@ void CState_Player_RageSpear::Key_Input()
 	//else {
 	//	m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 	//}
+}
+
+void CState_Player_RageSpear::Create_RageSpearHitBox(_uint iKeyFrame)
+{
+	_float fPower = m_pInfoInstance->Get_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
+		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
+		pBoundingDesc->eType = COLLIDER::OBB;
+		pBoundingDesc->vAngles = { 0.f, 0.f, 0.f };
+		pBoundingDesc->vSize = { 1.f, 1.f, 5.f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
 }
 
 HRESULT CState_Player_RageSpear::Exit()

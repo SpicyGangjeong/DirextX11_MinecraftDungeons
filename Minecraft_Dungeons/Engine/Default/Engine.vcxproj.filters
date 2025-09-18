@@ -211,6 +211,15 @@
     <Filter Include="02.Element\03.Component\07.Collider\Bounding\OBB">
       <UniqueIdentifier>{28c20f59-be7d-4523-945b-57bcc8a65c0a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\06.Font">
+      <UniqueIdentifier>{f493a8b6-6068-47f3-bb10-eba68a093005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\FontObject">
+      <UniqueIdentifier>{e6e0c53e-50b4-4a75-9038-87a92c1287a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\FontObject\Damage">
+      <UniqueIdentifier>{6f2ab482-ff72-4888-9959-cd79cdf59190}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -768,6 +777,18 @@
     <ClInclude Include="..\Public\DebugDraw.h">
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Collider_Manager.h">
+      <Filter>01.Utility\02.Colliderer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CustomFont.h">
+      <Filter>02.Element\06.Font</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FontObject.h">
+      <Filter>02.Element\02.GameObject\FontObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FontObject_Damage.h">
+      <Filter>02.Element\02.GameObject\FontObject\Damage</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -955,6 +976,18 @@
     </ClCompile>
     <ClCompile Include="..\Private\DebugDraw.cpp">
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Collider_Manager.cpp">
+      <Filter>01.Utility\02.Colliderer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CustomFont.cpp">
+      <Filter>02.Element\06.Font</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FontObject.cpp">
+      <Filter>02.Element\02.GameObject\FontObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FontObject_Damage.cpp">
+      <Filter>02.Element\02.GameObject\FontObject\Damage</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

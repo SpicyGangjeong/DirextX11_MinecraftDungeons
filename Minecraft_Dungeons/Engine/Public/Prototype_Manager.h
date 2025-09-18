@@ -16,6 +16,7 @@
 #include "Channel.h"
 #include "VIBuffer_ChunkTerrain.h"
 #include "VIBuffer_CellDot.h"
+#include "Collider.h"
 
 NS_BEGIN(Engine)
 

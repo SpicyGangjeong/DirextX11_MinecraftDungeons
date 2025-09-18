@@ -6,6 +6,7 @@
 NS_BEGIN(Engine)
 class CFSM;
 class CNavigation;
+class CCollider;
 class CCell;
 NS_END
 
@@ -31,7 +32,6 @@ public:
 
 
 private:
-
 	size_t									m_iStateMask = {};
 	const STANCE*							m_pStance = { nullptr };
 	class CBody_Steve*						m_pBodyStevePart = { nullptr };
@@ -42,6 +42,7 @@ private:
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 
+	CCollider*								m_pColliderCom = { nullptr };
 	CNavigation*							m_pNavigationCom = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
@@ -52,7 +53,7 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
-	void Ready_States();
+	void	Ready_States();
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

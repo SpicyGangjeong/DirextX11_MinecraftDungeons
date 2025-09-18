@@ -74,7 +74,7 @@ HRESULT CState_Player_Roll::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.01f, 0.01f };
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
-	m_iSteveAnimStartIndex = { 6, m_iAdditionalAnimIndexMax.second };
+	m_iSteveAnimStartIndex = { 2, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 2, m_iAdditionalAnimIndexMax.first };
 	State_Player_Roll_DESC* pDesc = static_cast<State_Player_Roll_DESC*>(pArg);
 

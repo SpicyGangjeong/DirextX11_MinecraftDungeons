@@ -32,10 +32,7 @@ namespace Client {
 
 #pragma endregion
 #pragma region MACRO_LAYER
-#define LAYER_FLOOR			TEXT("Layer_Floor")
-#define LAYER_WALL			TEXT("Layer_Wall")
 #define LAYER_CUBE			TEXT("Layer_Cube")
-#define LAYER_EDITOR_CAMERA TEXT("Layer_Editor_Camera")
 #define LAYER_BACKGROUND	TEXT("Layer_BackGround")
 #define LAYER_MARKER		TEXT("Layer_Marker")
 #define LAYER_PLAYER		TEXT("Layer_Player")
@@ -46,6 +43,8 @@ namespace Client {
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
 #define LAYER_CHUNK			TEXT("Layer_Chunk")
 #define LAYER_CELL			TEXT("Layer_Cell")
+#define LAYER_PORTAL		TEXT("Layer_Portal")
+#define LAYER_FONT			TEXT("Layer_Font")
 
 
 #pragma endregion

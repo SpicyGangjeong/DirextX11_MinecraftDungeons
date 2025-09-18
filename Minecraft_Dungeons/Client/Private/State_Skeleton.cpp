@@ -14,7 +14,7 @@ CState_Skeleton::CState_Skeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 HRESULT CState_Skeleton::Update(_float fTimeDelta)
 {
 	//DAMAGE
-	if (FAILED(OnDead())) {
+	if (FAILED(OnDamaged())) {
 		return E_FAIL;
 	}
 	//KEY
@@ -25,7 +25,13 @@ HRESULT CState_Skeleton::Update(_float fTimeDelta)
 	return S_OK;
 }
 
-HRESULT CState_Skeleton::OnDead()
+void CState_Skeleton::GazeTarget()
+{
+	_vector vDir = XMVectorSetY(XMLoadFloat4(m_pTargetPos), XMVectorGetY(m_pTransform->Get_State(STATE::POSITION)));
+	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
+}
+
+HRESULT CState_Skeleton::OnDamaged()
 {
 	if (*m_pOwnerHp == 0) {
 		m_pFSM->ChangeState(HURT);
@@ -44,7 +50,8 @@ HRESULT CState_Skeleton::Initialize(void* pArg)
 	State_Skeleton_DESC* pDesc = static_cast<State_Skeleton_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
-	m_pTargetDistance = pDesc->fTargetDistance;
+	m_pTargetDistance = pDesc->pTargetDistance;
+	m_pTargetPos = pDesc->pTargetPos;
 	m_pOwnerHp = pDesc->iOwnerHp;
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
 	{
@@ -60,4 +67,8 @@ void CState_Skeleton::Free()
 	__super::Free();
 
 
+}
+
+void CState_Skeleton::Describe_Entity()
+{
 }

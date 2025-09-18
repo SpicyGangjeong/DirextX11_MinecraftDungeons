@@ -25,7 +25,7 @@
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
 #include "State_Player_ShadowDot.h"
-#include "RedStoneMonstrosity.h"
+#include "Hostile.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -49,7 +49,7 @@ HRESULT CPlayer::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
-
+	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
 	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
 
 	if (FAILED(__super::Initialize(&Desc))){
@@ -74,14 +74,28 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 HRESULT CPlayer::Ready_Components(void* pArg)
 {
-	PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
+	{
+		PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
 
-	/* Com_Navigation */
-	CNavigation::NAVIGATION_DESC		NavigationDesc{};
-	NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
-	NavigationDesc.pCells = pDesc->pCells;
-	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))){
-		return E_FAIL;
+		/* Com_Navigation */
+		CNavigation::NAVIGATION_DESC		NavigationDesc{};
+		NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
+		NavigationDesc.pCells = pDesc->pCells;
+		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBounding_OBB::BOUNDING_OBB_DESC OBBDesc = {};
+		OBBDesc.eType = COLLIDER::OBB;
+		OBBDesc.vSize = { 1.f, 2.f, 1.f };
+		OBBDesc.vCenter = { 0.f, OBBDesc.vSize.y * 0.5f, 0.f };
+		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
+
+		/* Com_OBB */
+		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+			return E_FAIL;
+		}
 	}
 
 	return S_OK;
@@ -96,8 +110,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-
-
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -106,17 +118,24 @@ void CPlayer::Update(_float fTimeDelta)
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, m_pFSMPart->IsEnable(CState_Player::HOVER) , fTimeDelta);
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Player::HOVER));
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 	m_pTransformCom->Describe_Entity();
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);
+	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
 }
 
 HRESULT CPlayer::Render()
 {
+#ifdef _DEBUG
+	m_pColliderCom->Render();
+#endif
 	return S_OK;
 }
 
@@ -332,6 +351,7 @@ void CPlayer::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponReaperPart);
 	SAFE_RELEASE(m_pWeaponStevePart_L );

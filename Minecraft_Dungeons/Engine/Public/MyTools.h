@@ -71,12 +71,30 @@ public:
 
 		u = XMVectorGetX(XMVector3Dot(tv, ray_cross_edge2)) * inverseDet;
 		if (u < 0.f || u > 1.f) return false;
-		XMVECTOR q = XMVector3Cross(tv, edge1);
+		_vector q = XMVector3Cross(tv, edge1);
 		v = XMVectorGetX(XMVector3Dot(vDir, q)) * inverseDet;
 		if (v < 0.f || u + v > 1.f) return false;
 		t = XMVectorGetX(XMVector3Dot(edge2, q)) * inverseDet;
 
 		return t >= 0.f;
 	}
+	static _float3 WorldToScreen(const _float3& vWorld, _fmatrix matWorld, _cmatrix matView, _cmatrix matProj, const D3D11_VIEWPORT& vp)
+	{
+		_vector vNDCPos = XMLoadFloat3(&vWorld);
+		vNDCPos = XMVector3TransformCoord(vNDCPos, matWorld);
+		vNDCPos = XMVector3TransformCoord(vNDCPos, matView);
+		vNDCPos = XMVector3TransformCoord(vNDCPos, matProj);
+
+		_float3 ndc;
+		XMStoreFloat3(&ndc, vNDCPos);
+
+		_float3 screen;
+		screen.x = vp.TopLeftX + (ndc.x + 1.0f) * 0.5f * vp.Width;
+		screen.y = vp.TopLeftY + (1.0f - ndc.y) * 0.5f * vp.Height;
+		screen.z = vp.MinDepth + ndc.z * (vp.MaxDepth - vp.MinDepth);
+
+		return screen;
+	}
+
 };
 NS_END

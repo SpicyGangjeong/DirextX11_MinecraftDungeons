@@ -23,8 +23,9 @@ public:
 	HRESULT Exit() override;
 
 private:
-	void	IdleBehavior();
+	void Move(_float fDeltaTime);
 	HRESULT Initialize(void* pArg) override;
+
 
 public:
 	static CState_Skeleton_Walk* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);

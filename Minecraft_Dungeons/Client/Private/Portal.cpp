@@ -1,3 +1,144 @@
 #include "pch.h"
-
 #include "Portal.h"
+#include "HitBox.h"
+
+CPortal::CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	:CGameObject(pDevice, pContext)
+{
+}
+
+CPortal::CPortal(const CPortal& rhs)
+	:CGameObject(rhs)
+{
+}
+
+void CPortal::Priority_Update(_float fTimeDelta)
+{
+}
+
+void CPortal::Update(_float fTimeDelta)
+{
+}
+
+void CPortal::Late_Update(_float fTimeDelta)
+{
+}
+
+HRESULT CPortal::Bind_ShaderResources()
+{
+	return S_OK;
+}
+
+HRESULT CPortal::Initialize_Prototype()
+{
+	return S_OK;
+}
+
+HRESULT CPortal::Initialize(void* pArg)
+{
+	if (FAILED(__super::Initialize(pArg))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+HRESULT CPortal::Ready_Components(void* pArg)
+{
+	{
+		CTransform::TRANSFORM_DESC Desc{};
+		Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+		Desc.fSpeedPerSec = 10.f;
+		Desc.fRadius = 10.f;
+
+		if (FAILED(__super::Ready_Components(&Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CPortal::PORTAL_DESC* pDesc = static_cast<CPortal::PORTAL_DESC*>(pArg);
+
+		_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(),
+			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+		m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+	}
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX);
+		HitBoxDesc.pInfo.pCaster = this;
+		HitBoxDesc.pInfo.fDamage = 0.f;
+		HitBoxDesc.pInfo.fDuration = FLT_MAX;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 0.f, 0.f };
+		HitBoxDesc.pInfo.ubyteDamageType = {  };
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_AABB::BOUNDING_AABB_DESC* AABBDesc = new CBounding_AABB::BOUNDING_AABB_DESC();
+		AABBDesc->eType = COLLIDER::AABB;
+		AABBDesc->vSize = { 2.f, 1.f, 2.f };
+		AABBDesc->vCenter = { 0.f, AABBDesc->vSize.y * 0.5f, 0.f };
+		HitBoxDesc.pBoundingDesc = AABBDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(AABBDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+	return S_OK;
+}
+void CPortal::Warp_To()
+{
+}
+HRESULT CPortal::Render()
+{
+	return S_OK;
+}
+
+void CPortal::OnCollision(CGameObject* pOther)
+{
+}
+
+void CPortal::OnHit(CGameObject* pOther)
+{
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
+		m_pGameInstance->Set_LevelToChange();
+	}
+}
+CPortal* CPortal::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CPortal* pInstance = new CPortal(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CPortal");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+CGameObject* CPortal::Clone(void* pArg, CGameObject* pOwner)
+{
+	CPortal* pInstance = new CPortal(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CPortal");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+void CPortal::Free()
+{
+	__super::Free();
+
+}
+
+void CPortal::Describe_Entity()
+{
+}

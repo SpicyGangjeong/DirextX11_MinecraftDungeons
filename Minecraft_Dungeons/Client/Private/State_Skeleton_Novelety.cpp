@@ -50,7 +50,7 @@ HRESULT CState_Skeleton_Novelety::Initialize(void* pArg)
 
 	_float LerpDuration = { 0.1f };
 	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 2 };
+	m_iCurrentAnimIndex = { 3 };
 	m_bLoopAnim = { true };
 	State_Skeleton_Novelety_DESC* pDesc = static_cast<State_Skeleton_Novelety_DESC*>(pArg);
 

@@ -5,6 +5,7 @@
 
 NS_BEGIN(Engine)
 class CFSM;
+class CNavigation;
 class CState;
 NS_END
 
@@ -22,6 +23,8 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual void OnCollision(CGameObject* pOther = nullptr)override;
+	virtual void OnHit(CGameObject * pOther)override;
 
 private:
 	class CFSM* m_pFSMPart = { nullptr };
@@ -29,13 +32,17 @@ private:
 	unordered_map<size_t, class CState*>	m_pStates = {};
 	class CWeapon_Bow* m_pWeaponBowPart = { nullptr };
 
+	CCollider* m_pColliderCom = { nullptr };
+	CNavigation* m_pNavigationCom = { nullptr };
+
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
-	void Ready_States();
+	void	Ready_States();
 
 public:
 	static CSkeleton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

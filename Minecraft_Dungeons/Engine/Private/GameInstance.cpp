@@ -13,6 +13,7 @@
 #include "Mouse_Manager.h"
 #include "PipeLine.h"
 #include "Light_Manager.h"
+#include "Collider_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -74,6 +75,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pLight_Manager) {
 		return E_FAIL;
 	}
+	m_pCollider_Manager = CCollider_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumCollidableGroup);
+	if (nullptr == m_pCollider_Manager) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -92,9 +97,8 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 	m_pRenderer->Refresh_Renderer();
 	m_pObject_Manager->Late_Update(fTimeDelta);
 
-	m_pObject_Manager->Clear_DeadObj();
-
 	m_pLevel_Manager->Update(fTimeDelta);
+	m_pObject_Manager->Clear_DeadObj();
 }
 
 HRESULT CGameInstance::Draw()
@@ -258,6 +262,16 @@ _uint CGameInstance::Get_NextLevelID()
 	return m_pLevel_Manager->Get_NextLevelID();
 }
 
+_bool CGameInstance::Check_LevelShouldChange()
+{
+	return m_pLevel_Manager->Check_LevelShouldChange();
+}
+
+void CGameInstance::Set_LevelToChange()
+{
+	return m_pLevel_Manager->Set_LevelToChange();
+}
+
 CLayer* CGameInstance::Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag)
 {
 	return m_pObject_Manager->Get_Layer(iLayerLevelIndex, strLayerTag);
@@ -279,6 +293,16 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
 {
 	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
+}
+
+HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
+{
+	return m_pAsset_Manager->Load_Font(pFontFilePath, wstrFontKey);
+}
+
+HRESULT CGameInstance::Render_Font(const _wstring& wstrFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor)
+{
+	return m_pAsset_Manager->Render_Font(wstrFontKey, pText, vPosition, vColor);
 }
 
 HRESULT CGameInstance::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey) 
@@ -421,10 +445,25 @@ HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
 	return m_pLight_Manager->Add_Light(LightDesc);
 }
 
+
+HRESULT CGameInstance::Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding)
+{
+	return m_pCollider_Manager->Add_ColliderGroup(iColliderGroup, pBounding);
+}
+void	CGameInstance::Refresh_Collider_Manager()
+{
+	return m_pCollider_Manager->Refresh_Collider_Manager();
+}
+void	CGameInstance::Collide(_uint iCollideGroupA, _uint iCollideGroupB)
+{
+	return m_pCollider_Manager->Collide(iCollideGroupA, iCollideGroupB);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pCollider_Manager);
 	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);
 	SAFE_RELEASE(m_pKey_Manager);

@@ -61,7 +61,7 @@ HRESULT CChunk_Boundary::IsPicked()
 		XMStoreFloat3(&vA, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
 		XMStoreFloat3(&vB, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
 		XMStoreFloat3(&vC, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
-		if (m_pGameInstance->MousePicking_InWorldSapce(vA, vB, vC, vHittedPosition)) {
+		if (m_pGameInstance->MousePicking_InWorldSpace(vA, vB, vC, vHittedPosition)) {
 			return S_OK;
 		}
 	}
