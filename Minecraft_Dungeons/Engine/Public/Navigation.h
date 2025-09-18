@@ -6,10 +6,13 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CNavigation final : public CComponent
 {
+	static _float4x4				s_WorldMatrix;
+
 public:
 	typedef struct tagNavigaionDesc
 	{
-		_int				iCurrentCellIndex = { -1 };
+		_int					iCurrentCellIndex = { -1 };
+		vector<class CCell*>*	pCells = { nullptr };
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -17,16 +20,31 @@ private:
 	virtual ~CNavigation() = default;
 
 public:
-	virtual HRESULT Initialize_Prototype(const _tchar* pNavigationDataFiles);
-	virtual HRESULT Initialize(void* pArg);
+	void Update(_fmatrix WorldMatrix);
+	_bool isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut);
+	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
+
+#ifdef _DEBUG
+public:
+	void Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType = D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	HRESULT Render();
+#endif
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-	vector<class CCell*>			m_Cells;
+	vector<class CCell*>*			m_pCells = { nullptr };
+#ifdef _DEBUG
+private:
+	class CShader* m_pShader = { nullptr };
+#endif
+
+private:
+	virtual HRESULT Initialize_Prototype();
+	virtual HRESULT Initialize(void* pArg);
 
 public:
-	static CNavigation* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _tchar* pNavigationDataFiles);
-	CComponent* Clone(void* pArg, CGameObject* pOwner) override;
+	static CNavigation* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 
 	void Describe_Entity() override;

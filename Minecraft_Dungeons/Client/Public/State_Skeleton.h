@@ -13,16 +13,20 @@ class CState_Skeleton abstract : public Engine::CState
 {
 public:
 	enum Skeleton_STATE : unsigned long long {
-		SHOT				= 1ULL << 0,
+		SHOT					= 1ULL << 0,
 		HURT					= 1ULL << 1,
 		IDLE					= 1ULL << 2,
 		NOVELTY					= 1ULL << 3,
 		STUN					= 1ULL << 4,
-		WALK					= 1ULL << 5,
+		RUN						= 1ULL << 5,
+		HOVER					= 1ULL << 6,
+		KNOCKBACK				= 1ULL << 7,
+		GRAPPLE					= 1ULL << 8,
 	};
 public:
 	typedef struct tagState_Skeleton_Desc : public CState::STATEDESC {
-		const _float* fTargetDistance = { nullptr };
+		const _float* pTargetDistance = { nullptr };
+		const _float4* pTargetPos = { nullptr };
 		const _int* iOwnerHp = { nullptr };
 		size_t* stateMask = { nullptr };
 	}State_Skeleton_DESC;
@@ -38,15 +42,17 @@ public:
 
 protected:
 	virtual HRESULT OnAttacked()PURE;
-	virtual HRESULT OnDead();
+	void GazeTarget();
 	void ChangeAnim();
+	virtual HRESULT OnDamaged();
 
 protected:
 	_uint			m_iCurrentAnimIndex = { 2 };
 	_float			m_LerpDuration = { 0.1f };
 	_bool			m_bLoopAnim = { true };
-	class CModel* m_pModel = { nullptr };
-	const _float* m_pTargetDistance = { nullptr };
+	class CModel*	m_pModel = { nullptr };
+	const _float*	m_pTargetDistance = { nullptr };
+	const _float4*	m_pTargetPos = { nullptr };
 	const _int*		m_pOwnerHp = { nullptr };
 
 protected:
@@ -54,6 +60,9 @@ protected:
 
 public:
 	virtual void Free() override;
+
+	// CState을(를) 통해 상속됨
+	void Describe_Entity() override;
 };
 
 NS_END

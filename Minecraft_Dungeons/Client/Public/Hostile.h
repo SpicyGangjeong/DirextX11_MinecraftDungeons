@@ -21,13 +21,15 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual void Set_Target(CGameObject* pTarget);
+	virtual void Get_Dammage(_float fDamage, _bool bCritical);
 
 protected:
-	_int									m_MaxHp = 10000;
-	_int									m_iHp	= 8000;
+	_int									m_MaxHp = 100;
+	_int									m_iHp	= 80;
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };
+	_float4									m_vTargetPos = {};
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

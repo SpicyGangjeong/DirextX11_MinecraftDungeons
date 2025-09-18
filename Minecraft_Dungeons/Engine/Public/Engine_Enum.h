@@ -6,6 +6,7 @@ enum class WINMODE { FULL, WIN, END };
 enum class PROTOTYPE { GAMEOBJECT, COMPONENT };
 enum class STATE { RIGHT, UP, LOOK, POSITION, END };
 enum class LIGHT { DIRECTIONAL, POINT, SPOT, END };
+enum class COLLIDER { AABB, OBB, SPHERE, END };
 enum class RENDER { PRIORITY, NONBLEND, BLEND, UI, END };
 enum class TEXTURE { PLANE, CUBE, END };
 enum class RAY { LOCAL, WORLD, END };
@@ -33,7 +34,7 @@ enum class SD_KIND {
 	END
 };
 
-#ifndef ASSIMP_IMPORT
+#ifndef EDITOR_PROJECT
 enum aiTextureType {
     aiTextureType_NONE = 0,
     aiTextureType_DIFFUSE = 1,
@@ -68,7 +69,7 @@ enum aiTextureType {
     _aiTextureType_Force32Bit = INT_MAX
 #endif
 };
-#endif // !ASSIMP_IMPORT
+#endif // !EDITOR_PROJECT
 
 
 NS_END

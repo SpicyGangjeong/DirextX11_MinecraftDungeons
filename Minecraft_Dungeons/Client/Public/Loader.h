@@ -10,6 +10,8 @@ class CGameInstance;
 NS_END
 
 NS_BEGIN(Client)
+class CMarker;
+class CChunk;
 
 class CLoader final : public CBase
 {
@@ -22,31 +24,35 @@ public:
 	void Output();
 
 public:
-	_bool isFinished() const {
-		return m_isFinished;
-	}
+	_bool isFinished() const { return m_isFinished; }
+	vector<CMarker*>* Get_Markers() const { return m_pMarkers; }
+	vector<CChunk*>* Get_Chunks() const { return m_pChunks; }
 
 private:
+	CGameInstance*			m_pGameInstance = { nullptr };
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 	LEVEL					m_eNextLevelID = { LEVEL::END };
 
 	HANDLE					m_hThread = {};
-
+	CRITICAL_SECTION		m_CriticalSection = {};
 	_wstring				m_strMessage = {};
 	_bool					m_isFinished = { false };
 
-	CRITICAL_SECTION		m_CriticalSection = {};
 
-	CGameInstance*			m_pGameInstance = { nullptr };
+	vector<CMarker*>*		m_pMarkers = {};
+	vector<CChunk*>*		m_pChunks = {};
+
 
 private:
 	HRESULT Initialize(LEVEL eNextLevelID);
 	HRESULT Loading_For_Logo();
 	HRESULT Loading_For_GamePlay();
+	HRESULT Loading_For_Woods();
 
 
-
+private:
+	HRESULT LoadMapInfoAsBianary();
 public:
 	static CLoader* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eNextLevelID);
 	virtual void Free() override;

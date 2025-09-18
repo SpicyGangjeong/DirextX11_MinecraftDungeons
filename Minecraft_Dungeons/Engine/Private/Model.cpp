@@ -130,7 +130,10 @@ _bool CModel::Play_Animation(_float fTimeDelta)
 				_matrix deltaAnimMatrix = XMMatrixMultiply(XMMatrixInverse(nullptr, m_PrevAnimationMatrix), currAnimMatrix); // 이전 트랜스폼이랑 비교해서 델타매트릭스를 꺼냄
 				_vector momentum = XMMatrixMultiply(deltaAnimMatrix, XMMatrixRotationQuaternion(m_pTransform->Get_QuarternionVector())).r[3];
 				deltaAnimMatrix.r[3] = XMVectorSetW(momentum, 0.f);
-				m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]); // 모체 트랜스폼에 이동량 반영
+
+				m_pTransform->AccumulateMomentum(deltaAnimMatrix.r[3]); // 모체 트랜스폼에 이동량 반영
+				//m_pTransform->Set_State(STATE::POSITION, m_pTransform->Get_State(STATE::POSITION) + deltaAnimMatrix.r[3]);
+
 				m_PrevAnimationMatrix = currAnimMatrix;
 				currAnimMatrix.r[3] = XMVectorSet(0.f, 0.f, 0.f, 1.f);
 				m_Bones[i]->Set_CombinedTransformationMatrixPtr(currAnimMatrix); // 루트본의 이동량 소거
@@ -223,6 +226,9 @@ HRESULT CModel::Initialize_Prototype()
 
 HRESULT CModel::Initialize(void* pArg)
 {
+	if (nullptr == pArg) {
+		assert(false); // 모델을 찾지 못함
+	}
 	MODEL_DESC* pDesc = (static_cast<MODEL_DESC*>(pArg));
 	m_eType = pDesc->eType;
 	m_PreTransformMatrix = pDesc->PreTransformMatrix;
@@ -321,7 +327,35 @@ void CModel::Describe_Entity()
 			Change_AnimationIndex(i, false, 0.25f);
 		}
 	}
+	if (GUI::Button("SaveAnimIndexWithName")) {
+		_wstring wstrPath = TEXT("../Bin/AnimIndex.txt");
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_WRITE, NULL,
+			NULL, CREATE_ALWAYS,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			GUI::End();
+			CloseHandle(hFile);
+			return;
+		}
+
+		_string name = {};
+		for (_uint i = 0; i < m_iNumAnimations; ++i) {
+			
+			name.clear();
+			name.append(to_string(i) + '\t' + m_Animations[i]->Get_Name() + "\n");
+			name.shrink_to_fit();
+			WriteFile(hFile, name.data(),(DWORD) name.length(), nullptr, nullptr);
+		}
+
+		CloseHandle(hFile);
+
+	}
 	GUI::End();
+	
 	GUI::Begin("Bone_Desc");
 	_uint iNumBones = (_uint)m_Bones.size();
 	for (_uint i = 0; i < iNumBones; ++i){

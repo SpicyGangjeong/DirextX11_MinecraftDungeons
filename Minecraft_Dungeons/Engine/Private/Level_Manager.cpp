@@ -18,10 +18,20 @@ HRESULT CLevel_Manager::Change_Level(CLevel* pNewLevel)
 
 		SAFE_RELEASE(m_pCurrentLevel);
 	}
-
+	m_bIsChangeLevel = false;
 	m_pCurrentLevel = pNewLevel;
 
 	return S_OK;
+}
+
+_bool CLevel_Manager::Check_LevelShouldChange()
+{
+	return m_bIsChangeLevel;
+}
+
+void CLevel_Manager::Set_LevelToChange()
+{
+	m_bIsChangeLevel = true;;
 }
 
 _uint CLevel_Manager::Get_Current_LevelID()

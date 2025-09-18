@@ -2,66 +2,83 @@
 
 #include "Editor_Define.h"
 #include "Level.h"
-#include "Model.h"
 
 NS_BEGIN(Engine)
 class CGameObject;
+class CCell;
 NS_END
 
 NS_BEGIN(Editor)
+class CChunk;
+class CTerrain;
+class CMarker;
+class CNaviDot;
+class CChunk_Terrain;
+
+
 
 class CLevel_LevelViewer final : public CLevel
 {
 private:
 	CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual ~CLevel_LevelViewer() = default;
-
 public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
+
+
 private:
-	_bool		m_bOpenLoadMenu = { false };
-	_bool		m_bOpenSaveMenu = { false };
-	_bool		m_bWelcome = { true };
-	_bool		m_bMapCreated = { false };
 
-	map<_uint, _uint> m_BlocksSet = {};
-	class CChunk* m_pSelectedChunk = { nullptr };
-	class CMarker* m_pTemplateMarker = { nullptr };
-	class CMarker* m_pSelectedMarker = { nullptr };
-	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
-	_char m_szHeightMapPath[_MAX_PATH] = "../Bin/Resources/Maps/Decompressed.txt";
-	_char m_szPath[_MAX_PATH] = "../Bin/Resources/Models/Fiona/Fiona.fbx";
-	vector<_string> m_strTemplateChunks = {};
-	_string m_strSelectedChunk = "";
-	const _char* m_szLevelName = "spidercave.json";
-	_char m_szLevelSavePath[_MAX_PATH] = "../Bin/Resources/Maps/Level_03.bin";
+	_uint					m_iCellIndex = { 0 };
 
-	vector<class CChunk_Block*> m_pGeneratedBlocks = {};
-	vector<class CChunk_Terrain*> m_pGeneratedTerrain = {};
+	CTerrain*				m_pTerrain = { nullptr };
+	CMarker*				m_pSelectedMarker = { nullptr };
+	CNaviDot*				m_pSelectedMainDot = { nullptr };
+	deque<CNaviDot*>		m_SelecetedDots = {};
+	
 
 
-	map<_string, class CChunk*> m_TemplateChunk = {};
+	unordered_map<_int, CMarker*>			m_Markers = {};							// 실제로 저장된, 저장될 마커
+	vector<CCell*>							m_pCells = {};							// 현재 맵에 깔려있는 셀
+	vector<CNaviDot*>						m_Dots = {};							// 현재 맵에 깔려있는 도트
+	vector<CChunk_Terrain*>					m_pGeneratedTerrain = {};				// 바이너리 로더에 의해 불러와진 맵, 도트 피킹가능
 
-	vector<class CChunk*> m_CombinedChunk = {};
+	MARKER_DESC								m_descMarker = {};
 
 private:
 	virtual HRESULT Initialize() override;
-	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
-	void	Ready_Maps();
+	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 
-	HRESULT Render_Welcome();
-	HRESULT Render_TemplateMarker();
-	HRESULT Listup_CombinedMaps();
-	HRESULT Render_UsedBlockID();
-	HRESULT Describe_SelectedChunk();
-	HRESULT SaveAsBinary(_string strPath);
-	HRESULT LoadAsBinary(_string strPath);
+	
+	
+	void	Render_Welcome();
+	HRESULT Render_CellInfo();
+	HRESULT Render_SaveLoadMenu();
 
-private: // MODEL_DESC
-	HRESULT Load_Model(const _char* pModelFilePath);
+	
+
+	bool CreateNewDot(const _float3& vHittedPosition, CNaviDot*& pOut);
+	void PlaceDot();
+	void ReplaceDot(CNaviDot* pDot);
+	void KeyInput();
+
+
+	vector<CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);
+
+
+private:
+	HRESULT LoadAsBinary();
+
+	HRESULT SaveCellsAsBinary();
+	HRESULT LoadCellsAsBinary();
+
+	HRESULT SaveDotsAsBinary();
+	HRESULT LoadDotsAsBinary();
+
+	HRESULT SaveMarkersAsBinary();
+	HRESULT LoadMarkersAsBinary();
 
 public:
 	static CLevel_LevelViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);

@@ -36,6 +36,11 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
     return S_OK;
 }
 
+_float CPlayerInfo::Get_Status(_uint iType)
+{
+    return m_fStats[iType];
+}
+
 HRESULT CPlayerInfo::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
     CSkill* pSkill = m_pSkills[iSkillSerialCode]; // 스킬을 꺼내고

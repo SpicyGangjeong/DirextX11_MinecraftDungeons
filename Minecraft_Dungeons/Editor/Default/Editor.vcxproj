@@ -108,7 +108,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>ASSIMP_IMPORT;_DEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>EDITOR_PROJECT;_DEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
@@ -129,7 +129,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>ASSIMP_IMPORT;NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>EDITOR_PROJECT;NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
@@ -147,6 +147,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
+    <ClInclude Include="..\Public\Chunk_Boundary.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
@@ -163,9 +164,10 @@
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
-    <ClInclude Include="..\Public\nLohmann\json.hpp" />
-    <ClInclude Include="..\Public\SizableMarker.h" />
     <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\NaviDot.h" />
+    <ClInclude Include="..\Public\nLohmann\json.hpp" />
+    <ClInclude Include="..\Public\TriggerBox.h" />
     <ClInclude Include="..\Public\ZLib\zconf.h" />
     <ClInclude Include="..\Public\ZLib\zlib.h" />
     <ClInclude Include="BlockBitMap.py" />
@@ -177,6 +179,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
+    <ClCompile Include="..\Private\Chunk_Boundary.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
@@ -190,8 +193,9 @@
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
-    <ClCompile Include="..\Private\SizableMarker.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
+    <ClCompile Include="..\Private\NaviDot.cpp" />
+    <ClCompile Include="..\Private\TriggerBox.cpp" />
     <ClCompile Include="Editor.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>

@@ -18,12 +18,12 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Up(DIK_BACKSLASH)) {
+	if (m_pGameInstance->Key_Up(DIK_GRAVE)) {
 		m_bMovable = !m_bMovable;
 	}
 	if (m_bMovable) {
 #pragma region Position
-		_float fSpeed = 5.5f;
+		_float fSpeed = 10.f;
 		if (m_pGameInstance->Key_Pressing(DIK_W)) {
 			m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
 		}

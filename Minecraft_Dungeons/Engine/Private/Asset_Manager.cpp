@@ -6,6 +6,8 @@
 #include "Material.h"
 #include "Bone.h"
 #include "Animation.h"
+#include "Cell.h"
+#include "CustomFont.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -15,10 +17,106 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
     SAFE_ADDREF(pContext);
 }
 
+HRESULT CAsset_Manager::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
+{
+    if (nullptr != Find_Font(wstrFontKey)) {
+        return E_FAIL;
+    }
+    CCustomFont* pFont = CCustomFont::Create(m_pDevice, m_pContext, pFontFilePath);
+    if (nullptr == pFont) {
+        return E_FAIL;
+    }
+    m_mapFonts.emplace(wstrFontKey, pFont);
+    
+    return S_OK;
+}
+
+HRESULT CAsset_Manager::Render_Font(const _wstring& wstrFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor)
+{
+    CCustomFont* pFont = Find_Font(wstrFontKey);
+    if (nullptr == pFont) {
+        return E_FAIL;
+    }
+
+    return pFont->Render_Font(pText, vPosition, vColor);
+}
+
+HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
+{
+    if (nullptr != Find_Cells(wstrTextureKey)) {
+        return E_FAIL;
+    }
+
+    // Load_Cells
+    vector<CCell*>* pCells = new vector<CCell*>;
+    _ulong		dwByte = { };
+    HANDLE		hFile = CreateFile(pNavigationDataFiles, 
+        GENERIC_READ, 0, nullptr, 
+        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if (0 == hFile){
+        return E_FAIL;
+    }
+
+    _uint iSize = {};
+    if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+        return E_FAIL;
+    }
+    for (_uint i = 0; i < iSize; ++i)
+    {
+        CCell* pCell = CCell::Create(m_pDevice, m_pContext);
+        if (nullptr == pCell) {
+            return E_FAIL;
+        }
+        pCell->LoadAsBinary(hFile, dwByte);
+        pCells->push_back(pCell);
+    }
+    CloseHandle(hFile);
+
+    // SetUp_Neighbors
+    for (auto& pSourCell : *pCells)
+    {
+        for (auto& pDestCell : *pCells)
+        {
+            if (pSourCell == pDestCell)
+                continue;
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::A), pSourCell->Get_Point(NAVI_POINT::B)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::AB, pDestCell);
+            }
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::B), pSourCell->Get_Point(NAVI_POINT::C)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::BC, pDestCell);
+            }
+
+            if (true == pDestCell->Compare(pSourCell->Get_Point(NAVI_POINT::C), pSourCell->Get_Point(NAVI_POINT::A)))
+            {
+                pSourCell->Set_Neighbor(NAVI_LINE::CA, pDestCell);
+            }
+        }
+    }
+
+    m_mapCells.emplace(wstrTextureKey, pCells);
+
+    return S_OK;
+}
+
+
+
+vector<CCell*>* CAsset_Manager::Find_Cells(const _wstring& wstrTextureKey)
+{
+    unordered_map<_wstring, vector<CCell*>*>::iterator iter = m_mapCells.find(wstrTextureKey);
+    if (iter == m_mapCells.end()) {
+        return nullptr;
+    }
+    return (*iter).second;
+}
+
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
-        return S_OK;
+        return E_FAIL;
     }
 
     m_iNumTextures = iNumTextures;
@@ -399,6 +497,15 @@ HRESULT CAsset_Manager::Find_RenderState(RENDERSTATE eRenderState, const _wstrin
     return hr;
 }
 
+CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)
+{
+    unordered_map<_wstring, CCustomFont*>::iterator iter = m_mapFonts.find(strFontKey);
+    if (iter == m_mapFonts.end()) {
+        return nullptr;
+    }
+    return iter->second;
+}
+
 HRESULT CAsset_Manager::Initialize()
 {
     //Describe
@@ -499,7 +606,29 @@ CAsset_Manager* CAsset_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 void CAsset_Manager::Free()
 {
 	__super::Free();
+    {// Release Fonts
+        unordered_map<_wstring, CCustomFont*>::iterator iter = m_mapFonts.begin();
+        for (; iter != m_mapFonts.end();) {
+            SAFE_RELEASE(iter->second);
+            iter = m_mapFonts.erase(iter);
+        } m_mapFonts.clear();
 
+    }
+    {// Release Cells
+        unordered_map<_wstring, vector<CCell*>*>::iterator iter = m_mapCells.begin();
+        for (; iter != m_mapCells.end();) {
+            vector<CCell*>* pCells = (*iter).second;
+            vector<CCell*>::iterator vecIter = pCells->begin();
+            for (; vecIter != pCells->end();) {
+                SAFE_RELEASE((*vecIter));
+                vecIter = pCells->erase(vecIter);
+            }
+            pCells->clear();
+            Safe_Delete(pCells);
+            iter = m_mapCells.erase(iter);
+        }
+        m_mapCells.clear();
+    }
     { // Release SRV
         unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>::iterator iter = m_mapSRVs.begin();
         for (; iter != m_mapSRVs.end();) {

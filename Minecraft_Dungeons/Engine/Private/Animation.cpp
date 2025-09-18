@@ -194,7 +194,7 @@ CAnimation* CAnimation::Create(HANDLE hFile, DWORD& dwByte)
 	if (FAILED(pInstance->Initialize(hFile, dwByte)))
 	{
 		MSG_BOX("Failed to Created : CAnimation");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

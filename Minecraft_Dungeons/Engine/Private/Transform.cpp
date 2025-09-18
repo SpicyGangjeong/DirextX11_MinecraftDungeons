@@ -133,6 +133,23 @@ _vector CTransform::Go_Down(_float fTimeDelta)
 	return -vMomentum;
 }
 
+void CTransform::AccumulateMomentum(_fvector vMomentum)
+{
+	XMStoreFloat3(&m_vMomentum, (XMLoadFloat3(&m_vMomentum) + XMVectorSetW(vMomentum, 0.f)));
+}
+_vector CTransform::Get_CurrentMomentum()
+{
+	return XMLoadFloat3(&m_vMomentum);
+}
+_vector CTransform::Get_EstimatedPositionByMomentum()
+{
+	return XMVectorSetW(Get_State(STATE::POSITION) + XMLoadFloat3(&m_vMomentum), 1.f);
+}
+void CTransform::RewindMomentum()
+{
+	m_vMomentum = { 0.f, 0.f, 0.f };
+}
+
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)
 {
 	_vector vRight = Get_State(STATE::RIGHT);

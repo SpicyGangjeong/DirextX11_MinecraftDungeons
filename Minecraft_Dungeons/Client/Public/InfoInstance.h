@@ -2,6 +2,11 @@
 #include "Client_Define.h"
 #include "Base.h"
 
+NS_BEGIN(Engine)
+class CGameInstance;
+class CCell;
+NS_END
+
 NS_BEGIN(Client)
 
 class CInfoInstance final : public CBase
@@ -16,10 +21,29 @@ public:
 	void Release_Informations();
 
 public:
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
+	_char m_szMapName[ENUM_CLASS(LEVEL::END)][_MAX_PATH] = {
+		"Level_STATIC",
+		"Level_LOADING",
+		"Level_BACKUP",
+		"Level_LOGO",
+		"Level_LOBY",
+		"Level_02",
+		"Level_03",
+		"Level_TOWER",
+		"Level_REDSTONEMONSTROSITY",
+	};
+
+
+public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level();
+	void Push_Cells(vector<CCell*>* Cells);
+	_float4* Get_BeforeMousePickedCellPos();
+	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
+	_float	Get_Status(_uint iType);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
@@ -31,9 +55,13 @@ public: // INFO_PLAYER
 	HRESULT UseSkill(_char cKey);
 
 private:
-	ID3D11Device* m_pDevice = { nullptr };
-	ID3D11DeviceContext* m_pContext = { nullptr };
-	class CPlayerInfo* m_pPlayerInfo = { nullptr };
+	ID3D11Device*			m_pDevice = { nullptr };
+	ID3D11DeviceContext*	m_pContext = { nullptr };
+	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
+	CGameInstance*			m_pGameInstance = { nullptr };
+	_float4					m_vPrevPickedCellPos = { };
+	
+	vector<CCell*>* m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

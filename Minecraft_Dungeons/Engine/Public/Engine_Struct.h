@@ -6,10 +6,11 @@ typedef struct tagEngineDesc
 {
 	HINSTANCE			hInstance;
 	HWND				hWnd;
-	unsigned int		iNumLevels;
-	unsigned int		iStaticLevel;
-	unsigned int		iBackUpLevel;
-	unsigned int		iWinSizeX, iWinSizeY;
+	_uint iNumLevels;
+	_uint iNumCollidableGroup;
+	_uint iStaticLevel;
+	_uint iBackUpLevel;
+	_uint iWinSizeX, iWinSizeY;
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 
@@ -36,6 +37,16 @@ typedef struct tagLightDesc
 	float			fRange;
 }LIGHT_DESC;
 
+
+typedef struct tagVertexPosition {
+	XMFLOAT3	vPosition;
+	
+	static constexpr _uint iNumElements = { 1 };
+	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+	};
+
+}VTXPOS;
 
 typedef struct tagVertexPositionTexcoord {
 	XMFLOAT3	vPosition;
@@ -155,6 +166,16 @@ typedef struct tagKeyFrame
 
 }KEYFRAME;
 
+typedef struct tagMarkerDesc {
+	_int		iCellIndex = { -1 };
+
+	_float3		vScale = { };
+	_float3		vTranslation = { };
+	_float3		vRotationDegree = { }; //RPY
+
+	_int		iUnitCode = { 0 };
+	_int		iUnitDescribe = { 0 };
+}MARKER_DESC;
 
 struct LERPDESC {
 	_int iSlot;

@@ -31,6 +31,7 @@ HRESULT CState_Skeleton_Shot::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	GazeTarget();
 	_int iPosition = m_pModel->Get_AnimProgressPostion("J_R_Hand");
 	if (iPosition < 10) {
 		*m_pMeshIndex = 2;
@@ -59,9 +60,10 @@ HRESULT CState_Skeleton_Shot::Update(_float fDeltaTime)
 	if (m_pModel->IsFinishedAnim()) {
 		m_pModel->Set_AnimProgressPostion("J_R_Hand", 25); // 루프 되돌리기
 		*m_pMeshIndex = 0;
+		if (*m_pTargetDistance >= 15.f) {
+			m_pFSM->ChangeState(IDLE);
+		}
 	}
-
-	GUI::Text("ratio : %d, Index : %d", iPosition, *m_pMeshIndex);
 	return S_OK;
 }
 

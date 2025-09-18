@@ -3,6 +3,9 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
+#include "HitBox.h"
 
 CState_Player_SilentSmasher::CState_Player_SilentSmasher(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -22,6 +25,7 @@ HRESULT CState_Player_SilentSmasher::Enter()
 {
 	Enable_State(PLAYER_STATE::SILENTSMASHER);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -30,16 +34,29 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+	if (iPosition < 53) {
+		m_pFSM->Enable_State(HOVER);
+	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
-			m_pFSM->ChangeState(IDLE);
+		m_pFSM->ChangeState(IDLE);
+	}
+	else {
+		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 60: case 61:
+		case 65:case 66:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_SilentSmasherHitBox(iPosition);
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
 		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
 	}
 	return S_OK;
 }
@@ -63,6 +80,34 @@ void CState_Player_SilentSmasher::Key_Input()
 	//}
 }
 
+void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
+{
+	_float fPower = m_pInfoInstance->Get_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 1.f };
+		pBoundingDesc->vCenter = { 0.f, 0.f, 1.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+
 HRESULT CState_Player_SilentSmasher::Exit()
 {
 	Disable_State(PLAYER_STATE::SILENTSMASHER);
@@ -80,9 +125,9 @@ HRESULT CState_Player_SilentSmasher::Initialize(void* pArg)
 
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
-	m_iAdditionalAnimIndexMax = { 0, 3 };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 111, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.first };
 	State_Player_SilentSmasher_DESC* pDesc = static_cast<State_Player_SilentSmasher_DESC*>(pArg);
 
 	return S_OK;

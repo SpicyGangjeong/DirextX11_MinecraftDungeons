@@ -6,11 +6,13 @@
 #include "GameInstance.h"
 #include "MainApp.h"
 #include "Marker.h"
-#include "SizableMarker.h"
+#include "TriggerBox.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "DummyCube.h"
 #include "DummyObject.h"
+#include "Chunk_Boundary.h"
+#include "NaviDot.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -100,6 +102,10 @@ HRESULT CLoader::Loading_For_Logo()
 		TEXT("../Bin/Resources/Textures/BlocksArray.dds"), TEXT("Block"), 1))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Dot%d.png"), TEXT("Dot"), 2))) {
+		return E_FAIL;
+	}
 
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
@@ -120,6 +126,10 @@ HRESULT CLoader::Loading_For_Logo()
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		FX_POSTEX, VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"), 
+		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
 		return E_FAIL;
 	}
 
@@ -171,7 +181,16 @@ HRESULT CLoader::Loading_For_MapViewer()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk>(g_iStaticLevel, CChunk::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Boundary>(g_iStaticLevel, CChunk_Boundary::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
@@ -230,6 +249,9 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Coral_Blue/Coral_Blue.bin", TEXT("Desc_Coral_Blue")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.bin", TEXT("Desc_Chess_Rook_Statue")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
@@ -239,13 +261,19 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Boundary>(g_iStaticLevel, CChunk_Boundary::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CMarker>(g_iStaticLevel, CMarker::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CSizableMarker>(g_iStaticLevel, CSizableMarker::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CTriggerBox>(g_iStaticLevel, CTriggerBox::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Terrain>(g_iStaticLevel, CChunk_Terrain::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CNaviDot>(g_iStaticLevel, CNaviDot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");

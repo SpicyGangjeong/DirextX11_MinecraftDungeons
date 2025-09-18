@@ -22,6 +22,7 @@ HRESULT CState_Player_SetBlock::Enter()
 {
 	Enable_State(PLAYER_STATE::SETBLOCK);
 	ChangeAnim();
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -72,7 +73,7 @@ HRESULT CState_Player_SetBlock::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
-	m_iSteveAnimStartIndex = { 16, m_iAdditionalAnimIndexMax.second };
+	m_iSteveAnimStartIndex = { 15, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_SETBLOCK_DESC* pDesc = static_cast<STATE_PLAYER_SETBLOCK_DESC*>(pArg);
 

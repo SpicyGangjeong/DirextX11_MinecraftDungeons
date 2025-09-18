@@ -1,11 +1,11 @@
-#pragma once
+Ôªø#pragma once
 
 namespace Client
 {
 	enum class LEVEL { STATIC, LOADING, BACKUP, LOGO, LOBY, GAMEPLAY, WOODS, TOWER, RedStoneMonstrosity, END };
 	enum class COLLIDABLEOBJECT { PLAYER, MONSTER, HOSTILE_HITBOX, ALLY_HITBOX, NEUTRAL_HITBOX, ENVIRIONMENT, NPC, ITEM, END };
 	enum class STANCE { STEVE, REAPER, END };
-	enum class LEVELPATH { LOBY, GAMEPLAY, WOODS, TOWER, RedStoneMonstrosity, END }; // Level_Editor¿« πÆ¿⁄ø≠ º¯º≠øÕ ¿œƒ°«ÿæﬂ«‘ ¡÷¿«
+	enum class LEVELPATH { LOBY, GAMEPLAY, WOODS, TOWER, RedStoneMonstrosity, END }; // Level_EditorÏùò Î¨∏ÏûêÏó¥ ÏàúÏÑúÏôÄ ÏùºÏπòÌï¥ÏïºÌï® Ï£ºÏùò
 	enum class SAVEKIND { WALL = 1, BOUNDS = 2, MARKER = 4, PREFAB = 8, END };
 	enum class MARKER_KIND {
 		LIGHT, DOOR, PORTAL, PROP, PLAYER_START_POS, MONSTER, TRIGGER, CAMERA, PARTICLE, SOUND,

@@ -7,12 +7,13 @@
 #include "RedStoneMonstrosity.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
-
+#include "Level_Loading.h"
 #include "Camera_Player.h"
-#include "Chunk.h"
 #include "Terrain.h"
 #include "Layer.h"
 #include "InfoInstance.h"
+#include "Marker.h"
+#include "Chunk.h"
 
 
 
@@ -22,16 +23,31 @@ CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 
 }
 
-HRESULT CLevel_GamePlay::Initialize()
+HRESULT CLevel_GamePlay::Initialize(void* pArg)
 {
+	LEVELGAMEPLAY_DESC* pDesc = static_cast<LEVELGAMEPLAY_DESC*>(pArg);
+	m_Chunks = *pDesc->pChunks;
+	m_Markers = *pDesc->pMarkers;
+
+	// for (CMarker* pMarker : *m_pMarkers) {
+	//	SAFE_ADDREF(pMarker);
+	// } // 마커는 GameObject가 아니라서 addref 하면 안됨, 레벨에서 안지워주면 안지워짐
+
+	for (CChunk* pChunks : m_Chunks) {
+		SAFE_ADDREF(pChunks);
+	}
+
 	if (FAILED(Ready_Lights())) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Cells())) {
 		return E_FAIL;
 	}
 
 	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
@@ -51,16 +67,45 @@ HRESULT CLevel_GamePlay::Initialize()
 	if (FAILED(Ready_Layer_Effect(LAYER_EFFECT))) {
 		return E_FAIL;
 	}
-	//if (FAILED(LoadChunksAsBinary(m_szLevelSavePath))) {
-	//	return E_FAIL;
-	//}
 
 	return S_OK;
 }
 
+HRESULT CLevel_GamePlay::Initialize()
+{
+	assert(false);
+	return E_FAIL;
+}
+
 void CLevel_GamePlay::Update(_float fTimeDelta)
 {
+	{
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::MONSTER));
+
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+
+		m_pGameInstance->Refresh_Collider_Manager();
+	}
+
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
+
+	if (true == m_pGameInstance->Check_LevelShouldChange()) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+			return;
+		}
+	}
 }
 
 HRESULT CLevel_GamePlay::Render()
@@ -73,6 +118,14 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 {
 
 
+	return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Cells()
+{
+	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
+	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
+	
 	return S_OK;
 }
 
@@ -94,14 +147,16 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_UI))) {
-		return E_FAIL;
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(3)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
 	}
-	return S_OK;
-}
-
-HRESULT CLevel_GamePlay::Ready_Layer_Chunk(const _wstring& strLayerTag)
-{
 	return S_OK;
 }
 
@@ -117,7 +172,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
-	CameraDesc.fDistance = 10.f;
+	CameraDesc.fDistance = 50.f;
 
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
@@ -128,25 +183,34 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag))) {
-		return E_FAIL;
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(1)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
 	}
-
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(2)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	{
 		CRedStoneMonstrosity* pObject = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
-			return E_FAIL;
-		}
-		pObject->Set_Target(m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object<CPlayer>());
-	}
-	{
-		CSkeleton* pObject = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
 			return E_FAIL;
 		}
 		pObject->Set_Target(m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -160,49 +224,11 @@ HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::LoadChunksAsBinary(_string strPath)
-{
-	_wstring wstrPath = CMyTools::ToWstring(strPath);
-	HANDLE	hFile = CreateFile(wstrPath.c_str(),
-		GENERIC_READ, NULL,
-		NULL, OPEN_EXISTING,
-		FILE_ATTRIBUTE_NORMAL, NULL
-	);
-
-	if (hFile == INVALID_HANDLE_VALUE)
-	{
-		MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
-		return E_FAIL;
-	}
-
-	DWORD	dwByte(0);
-
-	_uint iSize = {};
-	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	CChunk::CHUNK_DESC desc = {};
-	desc.hFile = hFile;
-	desc.dwByte = &dwByte;
-	for (_uint i = 0; i < iSize; ++i) {
-		CChunk* pChunk = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
-			NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
-			return E_FAIL;
-		}
-		m_CombinedChunk.push_back(pChunk);
-		pChunk->Move(pChunk->Get_Component<CTransform>()->Get_State(STATE::POSITION) * -1.f);
-	}
-
-	CloseHandle(hFile);
-
-	return S_OK;
-}
-CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
 {
 	CLevel_GamePlay* pInstance = new CLevel_GamePlay(pDevice, pContext, eLevelID);
 
-	if (FAILED(pInstance->Initialize()))
+	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Created : CLevel_GamePlay");
 		SAFE_RELEASE(pInstance);
@@ -215,5 +241,10 @@ void CLevel_GamePlay::Free()
 {
 	__super::Free();
 
-
+	for (CMarker* pMarker : m_Markers) {
+		SAFE_RELEASE(pMarker);
+	} m_Markers.clear();
+	for (CChunk* pChunks : m_Chunks) {
+		SAFE_RELEASE(pChunks);
+	} m_Chunks.clear();
 }

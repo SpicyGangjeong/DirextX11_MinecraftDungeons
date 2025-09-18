@@ -19,6 +19,7 @@ public:
 		TRANSITION			= 1ULL << 3,
 		ROLL				= 1ULL << 4,
 		HURT				= 1ULL << 5,
+		HOVER				= 1ULL << 6,
 		SETBLOCK			= 1ULL << 21,
 		DISTORTION			= 1ULL << 31,
 		DANCEOFFURY			= 1ULL << 32,
@@ -46,6 +47,7 @@ public:
 protected:
 	virtual HRESULT OnAttacked()PURE;
 	virtual void Key_Input()PURE;
+	void LookAtMousePos();
 	HRESULT InputSystem();
 	HRESULT InputSkill();
 	HRESULT InputAttack();
@@ -63,6 +65,7 @@ protected:
 	pair<_bool, _bool>		m_bLoopAnim = { true, true };
 	class CModel*			m_pModels[ENUM_CLASS(STANCE::END)] = { nullptr, nullptr };
 	const STANCE*			m_pStance = { nullptr };
+	class CInfoInstance*	m_pInfoInstance = { nullptr };
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

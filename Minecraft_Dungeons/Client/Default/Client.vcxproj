@@ -156,7 +156,11 @@
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
     <ClInclude Include="..\Public\Body_Valtan.h" />
+    <ClInclude Include="..\Public\HitBox.h" />
     <ClInclude Include="..\Public\Hostile.h" />
+    <ClInclude Include="..\Public\Level_Woods.h" />
+    <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\Portal.h" />
     <ClInclude Include="..\Public\Skeleton.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h" />
@@ -175,6 +179,7 @@
     <ClInclude Include="..\Public\State_Skeleton_Shot.h" />
     <ClInclude Include="..\Public\State_Skeleton_Stun.h" />
     <ClInclude Include="..\Public\State_Skeleton_Walk.h" />
+    <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Valtan.h" />
     <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
@@ -184,7 +189,6 @@
     <ClInclude Include="..\Public\CharacterPannel.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
-    <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\Client_Enum.h" />
     <ClInclude Include="..\Public\Collider_Player.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
@@ -252,12 +256,15 @@
     <ClInclude Include="..\Public\State_Player_SilentSmasher.h" />
     <ClInclude Include="..\Public\State_Player_Transition.h" />
     <ClInclude Include="..\Public\SteveSkillPannel.h" />
-    <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="..\Public\Weapon_Steve.h" />
     <ClInclude Include="..\Public\Weapon_Valtan.h" />
+    <ClInclude Include="..\Public\Zombie.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -267,7 +274,11 @@
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
     <ClCompile Include="..\Private\Body_Valtan.cpp" />
+    <ClCompile Include="..\Private\HitBox.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
+    <ClCompile Include="..\Private\Level_Woods.cpp" />
+    <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\Portal.cpp" />
     <ClCompile Include="..\Private\Skeleton.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp" />
@@ -286,6 +297,7 @@
     <ClCompile Include="..\Private\State_Skeleton_Shot.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Stun.cpp" />
     <ClCompile Include="..\Private\State_Skeleton_Walk.cpp" />
+    <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Valtan.cpp" />
     <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
@@ -295,7 +307,6 @@
     <ClCompile Include="..\Private\CharacterPannel.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
-    <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\IdentityProgressBar.cpp" />
     <ClCompile Include="..\Private\Collider_Player.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
@@ -364,12 +375,15 @@
     <ClCompile Include="..\Private\State_Player_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\State_Player_Transition.cpp" />
     <ClCompile Include="..\Private\SteveSkillPannel.cpp" />
-    <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
     <ClCompile Include="..\Private\Weapon_Valtan.cpp" />
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

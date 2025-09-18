@@ -29,6 +29,7 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iStaticLevel = g_iStaticLevel;
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
+	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
 	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
 		return E_FAIL;
@@ -67,6 +68,7 @@ HRESULT CMainApp::Render()
 
 	m_pGameInstance->Draw();
 	GUI::Render();
+	m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
 	ImGui_ImplDX11_RenderDrawData(GUI::GetDrawData());
 	m_pGameInstance->Render_End();
 
@@ -96,6 +98,9 @@ HRESULT CMainApp::Initialize_Information(ID3D11Device* pDevice, ID3D11DeviceCont
 
 HRESULT CMainApp::Ready_Default_Setting()
 {
+	if (FAILED(m_pGameInstance->Load_Font(TEXT("../Bin/Resources/Fonts/HYHL.spritefont"), TEXT("HYHL")))){
+		return E_FAIL;
+	}
 
 	return S_OK;
 }

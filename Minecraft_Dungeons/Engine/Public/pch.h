@@ -13,16 +13,22 @@
 // DXTK
 #include "DirectXTK/DDSTextureLoader.h"
 #include "DirectXTK/WICTextureLoader.h"
+#include "DirectXTK/VertexTypes.h"
+#include "DirectXTK/PrimitiveBatch.h"
+#include "DirectXTK/Effects.h"
+#include "DirectXTK/SpriteBatch.h"
+#include "DirectXTK/SpriteFont.h"
+
 
 // FX11
 #include "FX11/d3dx11effect.h"
 
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 // assimp
 #include "assimp/scene.h"
 #include "assimp/postprocess.h"
 #include "assimp/Importer.hpp" 
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 using namespace DirectX;
 

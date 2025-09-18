@@ -38,25 +38,6 @@ HRESULT CState_Player_Idle::Update(_float fDeltaTime)
 	return S_OK;
 }
 
-//void CState_Player_Idle::Key_Input()
-//{
-//	if (SUCCEEDED(InputSystem())) {
-//
-//	}
-//	else if (SUCCEEDED(InputSkill())) {
-//
-//	}
-//	else if (SUCCEEDED(InputAttack())) {
-//
-//	}
-//	else if (SUCCEEDED(InputRun())) {
-//
-//	}
-//	else {
-//
-//	}
-//}
-
 void CState_Player_Idle::Key_Input()
 {
 	if (SUCCEEDED(InputSystem())) {
@@ -68,42 +49,42 @@ void CState_Player_Idle::Key_Input()
 				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Q)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::DISTORTION);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_E)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('E'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SHADOWDOT);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_R)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('R'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SHADOWTRAP);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_F)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('F'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('F'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::NIGHTMARE);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Z)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Z'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Z'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::RAGESPEAR);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_X)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('X'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('X'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SILENTSMASHER);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_C)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('C'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('C'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::DANCEOFFURY);
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_V)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('V'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('V'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::GLOWINGBRAND);
 				}
 			}
@@ -116,7 +97,7 @@ void CState_Player_Idle::Key_Input()
 				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
 			}
 			else if (m_pGameInstance->Key_Down(DIK_Q)) {
-				if (SUCCEEDED(CInfoInstance::GetInstance()->UseSkill('Q'))) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
 					m_pFSM->ChangeState(PLAYER_STATE::SETBLOCK);
 				}
 			}
@@ -170,11 +151,11 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.06f, 0.06f };
+	m_fAnimLerpDuration = { 0.06f, 0.5f };
 	m_bLoopAnim = { true, true };
-	m_iAdditionalAnimIndexMax = { 6, 3 };
-	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
+	m_iAdditionalAnimIndexMax = { 0, 0 };
+	m_iSteveAnimStartIndex = { 12, m_iAdditionalAnimIndexMax.second };
+	m_iReaperAnimStartIndex = { 8, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_IDLE_DESC* pDesc = static_cast<STATE_PLAYER_IDLE_DESC*>(pArg);
 
 	return S_OK;

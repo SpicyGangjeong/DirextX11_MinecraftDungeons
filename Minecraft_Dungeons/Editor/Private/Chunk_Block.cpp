@@ -5,12 +5,12 @@
 
 
 CChunk_Block::CChunk_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	: CGameObject{ pDevice, pContext }
+	: CPartObject{ pDevice, pContext }
 {
 }
 
 CChunk_Block::CChunk_Block(const CChunk_Block& rhs)
-	: CGameObject(rhs)
+	: CPartObject(rhs)
 {
 }
 
@@ -21,11 +21,12 @@ HRESULT CChunk_Block::Initialize_Prototype()
 
 HRESULT CChunk_Block::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg)))
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
-
-	if (FAILED(Ready_Components(pArg)))
+	}
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
+	}
 
 
 	return S_OK;
@@ -34,6 +35,12 @@ HRESULT CChunk_Block::Initialize(void* pArg)
 void CChunk_Block::Set_Info(vector<BLOCKINFO>& infos)
 {
 	m_Info = infos;
+}
+
+void CChunk_Block::Set_ParentTransform(CTransform* pTransform)
+{
+	m_pParentTransformCom = pTransform;
+	SAFE_ADDREF(m_pParentTransformCom);
 }
 
 HRESULT CChunk_Block::CheckInstanceCapacity(_uint iNeed)
@@ -81,11 +88,16 @@ void CChunk_Block::Priority_Update(_float fTimeDelta)
 
 void CChunk_Block::Update(_float fTimeDelta)
 {
+	XMStoreFloat4x4(&m_CombinedWorldMatrix,
+		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CChunk_Block::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	if (m_bRender) {
+		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 
 HRESULT CChunk_Block::Render()
@@ -134,6 +146,9 @@ HRESULT CChunk_Block::Render()
 
 HRESULT CChunk_Block::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = Get_ByteSize();
+	WriteFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr);
+
 	_uint iSize = (_uint)m_Info.size() * (_uint)sizeof(BLOCKINFO);
 	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
 	WriteFile(hFile, m_Info.data(), iSize, &dwByte, nullptr);
@@ -141,8 +156,16 @@ HRESULT CChunk_Block::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
+DWORD CChunk_Block::Get_ByteSize()
+{
+	return (DWORD)((DWORD)sizeof(_uint) + (DWORD)(((_uint)m_Info.size()) * (_uint)(sizeof(BLOCKINFO))) + (DWORD)sizeof(_float4x4));
+}
 HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	DWORD dwEstimatedByte = {};
+	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	_uint iSize = {};
 	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -162,10 +185,13 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
-	if (FAILED(__super::Ready_Components(pArg))) {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-
 	/* Com_Texture */
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
@@ -191,7 +217,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 
 HRESULT CChunk_Block::Bind_ShaderResources()
 {
-	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {

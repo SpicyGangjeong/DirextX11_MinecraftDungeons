@@ -24,7 +24,8 @@ void CLoadingPannel::UI_Update(_float fTimeDelta)
 void CLoadingPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }

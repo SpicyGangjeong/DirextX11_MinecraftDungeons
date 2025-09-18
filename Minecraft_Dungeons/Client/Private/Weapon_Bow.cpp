@@ -29,6 +29,9 @@ HRESULT CWeapon_Bow::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	_float vRot[3] = { 341.f, 75.f, 98.f };
+	//GUI::DragFloat3("X Y Z", (vRot), 1.f, 0.f, 360.f);
+	m_pTransformCom->Rotation(XMConvertToRadians(vRot[0]), XMConvertToRadians(vRot[1]), XMConvertToRadians(vRot[2]));
 	return S_OK;
 }
 
@@ -44,16 +47,14 @@ void CWeapon_Bow::Update(_float fTimeDelta)
 		socketMatrix.r[i] = XMVector3Normalize(socketMatrix.r[i]);
 	}
 
-	static _float vRot[3] = { 0.f, 0.f ,2.f };
-	GUI::DragFloat3("X Y Z", (vRot), 1.f, 0.f, 360.f);
-	m_pTransformCom->Rotation(vRot[0], vRot[1], vRot[2]);
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CWeapon_Bow::Late_Update(_float fTimeDelta)
 {
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this);
+	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CWeapon_Bow::Render()
@@ -89,6 +90,13 @@ _uint* CWeapon_Bow::Get_MeshIndexPtr()
 
 HRESULT CWeapon_Bow::Ready_Components(void* pArg)
 {
+	CTransform::TRANSFORM_DESC DescTransfrom = {};
+	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRotationPerSec = 0.f;
+	DescTransfrom.fSpeedPerSec = 0.f;
+	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
+		return E_FAIL;
+	}
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Bow"))))) {

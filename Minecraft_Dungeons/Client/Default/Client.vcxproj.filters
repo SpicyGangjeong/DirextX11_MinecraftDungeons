@@ -145,9 +145,6 @@
     <Filter Include="02.GameObjects\Legacy">
       <UniqueIdentifier>{6d2339c1-36af-4be3-a6a4-480b629556cd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Legacy\Terrain">
-      <UniqueIdentifier>{eb42b103-ba3c-4cfa-966f-192d2ea9eb02}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Legacy\Fiona">
       <UniqueIdentifier>{cc1c2080-002c-4d45-aa39-30b775cb790c}</UniqueIdentifier>
     </Filter>
@@ -171,9 +168,6 @@
     </Filter>
     <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Block">
       <UniqueIdentifier>{7508c630-8f18-46be-b8e3-384ee9eba038}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Environment\Chunk\Chunk_Terrain">
-      <UniqueIdentifier>{96c8d4ce-bf34-4aa8-9886-fc188306ae82}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State">
       <UniqueIdentifier>{18efe09b-f42a-4b69-a0db-1e35465d6230}</UniqueIdentifier>
@@ -328,32 +322,11 @@
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
       <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton">
-      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton">
       <UniqueIdentifier>{049a7260-4da2-40bd-93fb-4186d5796b3a}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton">
       <UniqueIdentifier>{3ec0b8c5-9fb3-473c-a87e-93117fb2977a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\00.SHOT">
-      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\05.WALK">
-      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\01.HURT">
-      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\02.IDLE">
-      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\03.NOVELTY">
-      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\04.STUN">
-      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow">
       <UniqueIdentifier>{6838a71c-e761-48e3-b07c-251e01767f0c}</UniqueIdentifier>
@@ -366,6 +339,51 @@
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
       <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel">
+      <UniqueIdentifier>{c3d27125-7dd0-4c65-88e6-b412964faac4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel\IdentityFaceEffctPannel">
+      <UniqueIdentifier>{7364ddd6-1311-4c45-950a-9caf542e2ab9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog">
+      <UniqueIdentifier>{8519caf0-c865-448f-bafd-315d6e20ef3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Marker">
+      <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\HitBox">
+      <UniqueIdentifier>{48c58115-a4a2-480e-9d12-376e54437d4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\Portal">
+      <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Terrain">
+      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Zombie">
+      <UniqueIdentifier>{ebfdcfbb-5379-48e8-b89c-6df2117c9437}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster">
+      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\00.SHOT">
+      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\05.WALK">
+      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\01.HURT">
+      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\02.IDLE">
+      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\03.NOVELTY">
+      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\04.STUN">
+      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -422,9 +440,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\InventoryPannel.h">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
@@ -518,9 +533,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Chunk_Terrain.h">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Camera_Player.h">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -664,25 +676,25 @@
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Shot.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Idle.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Hurt.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Novelety.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Walk.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Skeleton_Stun.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Bow.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
@@ -695,6 +707,24 @@
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Valtan.h">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Terrain.h">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Marker.h">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Portal.h">
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\HitBox.h">
+      <Filter>02.GameObjects\HitBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Woods.h">
+      <Filter>01.Levels\10.Field</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Zombie.h">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -752,9 +782,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\InventoryPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\11.Inventory\00.InventoryPannel</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Legacy\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
       <Filter>02.GameObjects\Legacy\DebugCamera</Filter>
@@ -848,9 +875,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Chunk_Terrain.cpp">
-      <Filter>02.GameObjects\Environment\Chunk\Chunk_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Camera_Player.cpp">
       <Filter>02.GameObjects\Camera_Player</Filter>
@@ -991,25 +1015,25 @@
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Shot.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Idle.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Walk.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Skeleton_Stun.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
@@ -1022,6 +1046,24 @@
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Valtan.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Terrain.cpp">
+      <Filter>02.GameObjects\Environment\Terrain</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Marker.cpp">
+      <Filter>02.GameObjects\Environment\Marker</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Portal.cpp">
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HitBox.cpp">
+      <Filter>02.GameObjects\HitBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Woods.cpp">
+      <Filter>01.Levels\10.Field</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

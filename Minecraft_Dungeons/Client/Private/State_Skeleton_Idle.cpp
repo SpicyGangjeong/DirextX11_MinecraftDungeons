@@ -40,6 +40,28 @@ HRESULT CState_Skeleton_Idle::Update(_float fDeltaTime)
 
 void CState_Skeleton_Idle::IdleBehavior()
 {
+	if (m_pModel->IsFinishedAnim()) {
+		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
+		if (*m_pTargetDistance < 10.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSM->ChangeState(SHOT);
+			}
+			else {
+				m_pFSM->ChangeState(RUN);
+			}
+		}
+		else if (*m_pTargetDistance < 30.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSM->ChangeState(RUN);
+			}
+			else {
+			m_pFSM->ChangeState(SHOT);
+			}
+		}
+		else {
+			m_pFSM->ChangeState(RUN);
+		}
+	}
 }
 
 HRESULT CState_Skeleton_Idle::Exit()

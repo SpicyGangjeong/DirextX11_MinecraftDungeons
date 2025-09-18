@@ -5,9 +5,20 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CAsset_Manager final : public CBase
 {
+	// 게임 표면상의 에셋(외부 모델, 데이터파일, 파싱, 바이너리파일 등)을 위한 매니저
+	// 각종 임시 상태를 담아두는 저장소, 게임의 클래스의 변형을 주기 위한 에셋들
 private:
 	CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CAsset_Manager() = default;
+
+
+public: // Fonts
+	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
+	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor);
+
+public: // Cells
+	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
+	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
 
 public: // TEXTURE
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures);
@@ -26,21 +37,26 @@ public: // MODEL_DESC
 
 	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
 	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
-#ifdef ASSIMP_IMPORT
+#ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
-#endif // ASSIMP_IMPORT
+#endif // EDITOR_PROJECT
 
 
 
 private:
 	_uint					m_iNumTextures = { };
 
+	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
+
+	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
+
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
 	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
-	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {};
-	unordered_map<_wstring, ID3D11BlendState*>				m_mapBlendStates = {};
-	unordered_map<_wstring, ID3D11DepthStencilState*>		m_mapDepthStencilState = {};
+
+	unordered_map<_wstring, ID3D11RasterizerState*>								m_mapRasterizerStates = {};
+	unordered_map<_wstring, ID3D11BlendState*>									m_mapBlendStates = {};
+	unordered_map<_wstring, ID3D11DepthStencilState*>							m_mapDepthStencilState = {};
 
 
 	ID3D11Device* m_pDevice = { nullptr };
@@ -48,7 +64,9 @@ private:
 
 private:
 	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
+	class CCustomFont* Find_Font(const _wstring& strFontKey);
 	HRESULT Initialize();
+
 
 public:
 	static CAsset_Manager* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

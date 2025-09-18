@@ -1,9 +1,15 @@
 ﻿#include "pch.h"
 #include "InfoInstance.h"
+#include "GameInstance.h"
 #include "PlayerInfo.h"
+#include "Cell.h"
 
 IMPLEMENT_SINGLETON(CInfoInstance)
-CInfoInstance::CInfoInstance() { }
+CInfoInstance::CInfoInstance()
+	: m_pGameInstance { CGameInstance::GetInstance() }
+{ 
+	SAFE_ADDREF(m_pGameInstance);
+}
 
 HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
@@ -34,6 +40,10 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
+_float CInfoInstance::Get_Status(_uint iType)
+{
+	return m_pPlayerInfo->Get_Status(iType);
+}
 HRESULT CInfoInstance::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
 	m_pPlayerInfo->Skill_Equip(iSkillSerialCode, iDestSlot);
@@ -63,6 +73,39 @@ void CInfoInstance::Change_Level()
 	m_pPlayerInfo->Change_Level();
 }
 
+void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
+{
+	if (nullptr != m_pCurrentCells) {
+		for (CCell* pCell : *m_pCurrentCells) {
+			SAFE_RELEASE(pCell);
+		}
+	}
+	m_pCurrentCells = Cells;
+	for (CCell* pCell : *m_pCurrentCells) {
+		SAFE_ADDREF(pCell);
+	}
+}
+
+_float4* CInfoInstance::Get_BeforeMousePickedCellPos()
+{
+	return &m_vPrevPickedCellPos;
+}
+
+void CInfoInstance::PickCells(_fmatrix matWorldInv)
+{
+	_matrix iden = XMMatrixIdentity();
+	_float3 vOut = {};
+	m_pGameInstance->Ray_WorldToLocal(&iden);
+	for (int i = 0; i < m_pCurrentCells->size(); ++i) {
+		if (true == (m_pGameInstance->MousePicking_InLocalSpace(*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::A), 
+			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::B),
+			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::C), vOut))) {
+			m_vPrevPickedCellPos = { vOut.x, vOut.y, vOut.z, 1.f };
+			return;
+		}
+	}
+}
+
 void CInfoInstance::Change_Stance()
 {
 	return m_pPlayerInfo->Change_Stance();
@@ -86,4 +129,11 @@ void CInfoInstance::Add_Rage(_float fAmount)
 void CInfoInstance::Free()
 {
 	__super::Free();
+	if (nullptr != m_pCurrentCells) {
+		for (CCell* pCell : *m_pCurrentCells) {
+			SAFE_RELEASE(pCell);
+		}
+	}
+
+	SAFE_RELEASE(m_pGameInstance);
 }
