@@ -156,6 +156,7 @@
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
     <ClInclude Include="..\Public\Body_Valtan.h" />
+    <ClInclude Include="..\Public\Body_Zombie.h" />
     <ClInclude Include="..\Public\HitBox.h" />
     <ClInclude Include="..\Public\Hostile.h" />
     <ClInclude Include="..\Public\Level_Woods.h" />
@@ -262,8 +263,10 @@
     <ClInclude Include="..\Public\Weapon_Steve.h" />
     <ClInclude Include="..\Public\Weapon_Valtan.h" />
     <ClInclude Include="..\Public\Zombie.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
@@ -274,6 +277,7 @@
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
     <ClCompile Include="..\Private\Body_Valtan.cpp" />
+    <ClCompile Include="..\Private\Body_Zombie.cpp" />
     <ClCompile Include="..\Private\HitBox.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
     <ClCompile Include="..\Private\Level_Woods.cpp" />
@@ -381,8 +385,10 @@
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
     <ClCompile Include="..\Private\Weapon_Valtan.cpp" />
     <ClCompile Include="..\Private\Zombie.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Client.cpp" />
   </ItemGroup>

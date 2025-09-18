@@ -385,6 +385,9 @@
     <Filter Include="04.Mechanic\State\NPC\NormalMonster\04.STUN">
       <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Zombie\Body_Zombie">
+      <UniqueIdentifier>{dcfa6faa-ab9d-4d74-af3e-3b0800fa41e0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -726,6 +729,9 @@
     <ClInclude Include="..\Public\Zombie.h">
       <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Body_Zombie.h">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1064,6 +1070,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Zombie.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Zombie.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

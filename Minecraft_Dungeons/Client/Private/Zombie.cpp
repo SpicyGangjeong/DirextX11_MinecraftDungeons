@@ -1,12 +1,19 @@
 #include "pch.h"
 #include "Zombie.h"
+#include "State_Monster_Basic.h"
+#include "Body_Zombie.h"
+#include "State_Monster_Shot.h"
+#include "State_Monster_Hurt.h"
+#include "State_Monster_Idle.h"
+#include "State_Monster_Novelety.h"
+#include "State_Monster_Stun.h"
+#include "State_Monster_Run.h"
+#include "Weapon_Bow.h"
+#include "FSM.h"
 #include "HitBox.h"
-#include "State_Zombie_Hurt.h"
-#include "State_Zombie_Idle.h"
-#include "State_Zombie_Novelty.h"
-#include "State_Zombie_Shot.h"
-#include "State_Zombie_Stun.h"
-#include "State_Zombie_Walk.h"
+#include "Marker.h"
+#include "Layer.h"
+#include "Player.h"
 
 CZombie::CZombie(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -35,7 +42,9 @@ HRESULT CZombie::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 	Desc.fRadius = 10.f;
 
-	m_iStateMask = CState_Zombie::Zombie_STATE::IDLE;
+	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
+	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
+	Set_Target(m_pGameInstance->Get_Layer( 	NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -47,6 +56,13 @@ HRESULT CZombie::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation(
+		XMLoadFloat3(&pDesc->vScale),
+		XMVectorZero(),
+		XMQuaternionRotationRollPitchYawFromVector
+		(XMLoadFloat3(&pDesc->vRotationDegree)),
+		XMLoadFloat3(&pDesc->vTranslation));
+	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	return S_OK;
 }
 
@@ -77,9 +93,9 @@ HRESULT CZombie::Ready_Components(void* pArg)
 
 void CZombie::Priority_Update(_float fTimeDelta)
 {
-	if (m_pFSMPart->IsEnable(CState_Zombie::Zombie_STATE::HOVER)) {
-		if (NOT(m_pFSMPart->IsEnable(CState_Zombie::Zombie_STATE::HURT))) {
-			m_pFSMPart->Disable_State(CState_Zombie::Zombie_STATE::HOVER);
+	if (m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER)) {
+		if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER);
 		}
 	}
 	__super::Priority_Update(fTimeDelta);
@@ -95,7 +111,7 @@ void CZombie::Update(_float fTimeDelta)
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Zombie::Zombie_STATE::HOVER));
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
@@ -123,19 +139,19 @@ void CZombie::OnCollision(CGameObject* pOther)
 
 		// 넉백 혹은 그랩 공격이라면
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
-			m_pFSMPart->Enable_State(CState_Zombie::Zombie_STATE::HOVER | CState_Zombie::Zombie_STATE::KNOCKBACK);
-			m_pFSMPart->Disable_State(CState_Zombie::Zombie_STATE::GRAPPLE);
+			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
 		}
 		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
-			m_pFSMPart->Enable_State(CState_Zombie::Zombie_STATE::HOVER | CState_Zombie::Zombie_STATE::GRAPPLE);
-			m_pFSMPart->Disable_State(CState_Zombie::Zombie_STATE::KNOCKBACK);
+			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
 		}
 		// 스턴상태가 아니고 다친 상태가 아니라면
-		if (NOT(m_pFSMPart->IsEnable(CState_Zombie::Zombie_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Zombie::Zombie_STATE::HURT))) {
-			m_pFSMPart->ChangeState(CState_Zombie::Zombie_STATE::HURT);
+		if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
+			m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT);
 		}
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::HARD))) {
-			m_pFSMPart->ChangeState(CState_Zombie::Zombie_STATE::STUN);
+			m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN);
 		}
 
 		_float fDamage = pHitBox->Get_Damage();
@@ -198,60 +214,115 @@ HRESULT CZombie::Ready_SubParts()
 
 void CZombie::Ready_States()
 {
+	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
-		CState_Zombie_Shot::State_Zombie_Shot_DESC Desc = {};
+		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
-		m_pStates.emplace(CState_Zombie_Shot::Zombie_STATE::SHOT, (CState*)CState_Zombie_Shot::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 4 };
+		Desc.bLoopAnim = { true };
+		Desc.funcAttackBehavior = [this]() { AttackBehavior(); };
+		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Zombie_Hurt::State_Zombie_Hurt_DESC Desc = {};
+		CState_Monster_Hurt::STATE_MONSTER_HURT_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Zombie_Hurt::Zombie_STATE::HURT, (CState*)CState_Zombie_Hurt::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 3 };
+		Desc.bLoopAnim = { false };
+		m_pStates.emplace(CState_Monster_Hurt::MONSTER_BASIC_STATE::HURT, (CState*)CState_Monster_Hurt::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Zombie_Idle::State_Zombie_Idle_DESC Desc = {};
+		CState_Monster_Idle::STATE_MONSTER_IDLE_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Zombie_Idle::Zombie_STATE::IDLE, (CState*)CState_Zombie_Idle::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 0 };
+		Desc.bLoopAnim = { true };
+		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
+		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Zombie_Novelety::State_Zombie_Novelety_DESC Desc = {};
+		CState_Monster_Novelety::STATE_MONSTER_NOVELTY_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Zombie_Novelety::Zombie_STATE::NOVELTY, (CState*)CState_Zombie_Novelety::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 1 };
+		Desc.bLoopAnim = { true };
+		m_pStates.emplace(CState_Monster_Novelety::MONSTER_BASIC_STATE::NOVELTY, (CState*)CState_Monster_Novelety::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Zombie_Stun::State_Zombie_Stun_DESC Desc = {};
+		CState_Monster_Stun::STATE_MONSTER_STUN_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Zombie_Stun::Zombie_STATE::STUN, (CState*)CState_Zombie_Stun::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 3 };
+		Desc.bLoopAnim = { true };
+		m_pStates.emplace(CState_Monster_Stun::MONSTER_BASIC_STATE::STUN, (CState*)CState_Monster_Stun::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Zombie_Walk::State_Zombie_Walk_DESC Desc = {};
+		CState_Monster_Run::STATE_MONSTER_RUN_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Zombie_Walk::Zombie_STATE::RUN, (CState*)CState_Zombie_Walk::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 5 };
+		Desc.bLoopAnim = { true };
+		Desc.fMinimumApproacingDistance = { 2.f };
+		m_pStates.emplace(CState_Monster_Run::MONSTER_BASIC_STATE::RUN, (CState*)CState_Monster_Run::Create(m_pDevice, m_pContext, &Desc));
+	}
+}
+
+void CZombie::IdleBehavior()
+{
+	if (m_pModel->IsFinishedAnim()) {
+		if (m_fTargetDistance < 2.f) {
+				m_pFSMPart->ChangeState(CState_Monster_Basic::ATTACK);
+		}
+		else {
+			m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
+		}
+	}
+}
+void CZombie::AttackBehavior()
+{
+	_int iPosition = m_pModel->Get_AnimProgressPostion("J_Neck");
+	switch (iPosition)
+	{
+	case 14: case 15:
+
+		break;
+	default:
+		break;
+	}
+	if (m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_Monster_Basic::IDLE);
 	}
 }
 

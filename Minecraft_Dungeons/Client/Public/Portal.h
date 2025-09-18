@@ -11,12 +11,6 @@ NS_BEGIN(Client)
 
 class CPortal final : public CGameObject
 {
-public:
-	typedef struct tagPortal_Desc {
-		_float3		vScale = { };
-		_float3		vTranslation = { };
-		_float3		vRotationDegree = { }; //RPY
-	}PORTAL_DESC;
 private:
 	CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CPortal(const CPortal& rhs);

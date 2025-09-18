@@ -1,11 +1,12 @@
 #pragma once
 #include "Client_Define.h"
-#include "Base.h"
+#include "GameInstance.h"
 
 NS_BEGIN(Engine)
 class CGameInstance;
 class CCell;
 NS_END
+
 NS_BEGIN(Client)
 
 class CMarker final : public CBase
@@ -16,6 +17,13 @@ class CMarker final : public CBase
 		VALTAN,
 		REDSTONEMONSTROSITY,
 	};
+
+public:
+	typedef struct tagMarker_Desc : public CNavigation::NAVIGATION_DESC {
+		_float3		vScale = { };
+		_float3		vTranslation = { };
+		_float3		vRotationDegree = { }; //RPY
+	}MARKER_PARSE_DESC;
 private:
 	CMarker();
 	virtual ~CMarker() = default;

@@ -3,6 +3,7 @@
 #include "GameInstance.h"
 #include "Player.h"
 #include "Skeleton.h"
+#include "Zombie.h"
 #include "Layer.h"
 #include "Portal.h"
 
@@ -66,19 +67,29 @@ HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 	{
 	case MONSTER_DESC::SKELECTON:
 		{
-			CNavigation::NAVIGATION_DESC Desc = {};
-			Desc.iCurrentCellIndex = m_Desc.iCellIndex;
-			Desc.pCells = pCells;
 			CSkeleton* pMonster = { nullptr };
-			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &Desc, nullptr, (CGameObject**)(&pMonster)))) {
+			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+			MarkerDesc.vScale = m_Desc.vScale;
+			MarkerDesc.vTranslation = m_Desc.vTranslation;
+			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+			MarkerDesc.pCells = pCells;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
-			_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&m_Desc.vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_Desc.vRotationDegree)), XMLoadFloat3(&m_Desc.vTranslation));
-			pMonster->Get_Component<CTransform>()->Set_WorldMatrix(WorldMatrix);
-			pMonster->Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 	} break;
 	case MONSTER_DESC::ZOMBIE:
 		{
+		CZombie* pMonster = { nullptr };
+		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vScale = m_Desc.vScale;
+		MarkerDesc.vTranslation = m_Desc.vTranslation;
+		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+		MarkerDesc.pCells = pCells;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+			return E_FAIL;
+		}
 
 		} break;
 	case MONSTER_DESC::REDSTONEMONSTROSITY:
@@ -114,11 +125,11 @@ HRESULT  CMarker::GeneratePlayer(vector<CCell*>* pCells)
 HRESULT CMarker::GeneratePortal(vector<CCell*>* pCells)
 {
 	CPortal* pPortal = { nullptr };
-	CPortal::PORTAL_DESC PortalDesc = {};
-	PortalDesc.vRotationDegree = m_Desc.vRotationDegree;
-	PortalDesc.vScale = m_Desc.vScale;
-	PortalDesc.vTranslation = m_Desc.vTranslation;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &PortalDesc, nullptr, (CGameObject**)(&pPortal)))) {
+	CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+	MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+	MarkerDesc.vScale = m_Desc.vScale;
+	MarkerDesc.vTranslation = m_Desc.vTranslation;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
 		return E_FAIL;
 	}
 	return S_OK;

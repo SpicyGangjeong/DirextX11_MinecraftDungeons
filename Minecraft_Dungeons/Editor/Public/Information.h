@@ -31,7 +31,7 @@ public:
 		/*14*/	"../Bin/Resources/Models/Bow/Bow.fbx",
 		/*15*/	"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
 		/*16*/	"../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.fbx",
-		/*16*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
+		/*17*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",

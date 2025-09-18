@@ -11,6 +11,9 @@
 #include "Weapon_Bow.h"
 #include "FSM.h"
 #include "HitBox.h"
+#include "Marker.h"
+#include "Layer.h"
+#include "Player.h"
 
 CSkeleton::CSkeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -41,6 +44,9 @@ HRESULT CSkeleton::Initialize(void* pArg)
 
 	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
 
+	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
+	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
+
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
 	}
@@ -51,6 +57,10 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation( XMLoadFloat3(&pDesc->vScale),
+		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
+		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	return S_OK;
 }
 

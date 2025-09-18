@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Portal.h"
 #include "HitBox.h"
+#include "Marker.h"
 
 CPortal::CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
@@ -59,7 +60,7 @@ HRESULT CPortal::Ready_Components(void* pArg)
 		}
 	}
 	{
-		CPortal::PORTAL_DESC* pDesc = static_cast<CPortal::PORTAL_DESC*>(pArg);
+		CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 
 		_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(),
 			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));

@@ -41,6 +41,8 @@
 #include "Body_RedStoneMonstrosity.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
+#include "Zombie.h"
+#include "Body_Zombie.h"
 #include "Marker.h"
 #include "HitBox.h"
 #include "Portal.h"
@@ -320,6 +322,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Bow/Bow.bin", TEXT("Desc_Bow")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Zombie/Zombie.bin", TEXT("Desc_Zombie")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
@@ -363,6 +368,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Skeleton>(g_iStaticLevel, CBody_Skeleton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CZombie>(g_iStaticLevel, CZombie::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Zombie>(g_iStaticLevel, CBody_Zombie::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {
