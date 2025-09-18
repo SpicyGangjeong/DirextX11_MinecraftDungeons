@@ -34,35 +34,10 @@ HRESULT CState_Monster_Idle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	IdleBehavior();
+	m_funcIdleBehavior();
 	return S_OK;
 }
 
-void CState_Monster_Idle::IdleBehavior()
-{
-	if (m_pModel->IsFinishedAnim()) {
-		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-		if (*m_pTargetDistance < 10.f) {
-			if (2 > iRandomBehavior) {
-				m_pFSM->ChangeState(ATTACK);
-			}
-			else {
-				m_pFSM->ChangeState(RUN);
-			}
-		}
-		else if (*m_pTargetDistance < 30.f) {
-			if (2 > iRandomBehavior) {
-				m_pFSM->ChangeState(RUN);
-			}
-			else {
-			m_pFSM->ChangeState(ATTACK);
-			}
-		}
-		else {
-			m_pFSM->ChangeState(RUN);
-		}
-	}
-}
 
 HRESULT CState_Monster_Idle::Exit()
 {
@@ -77,7 +52,7 @@ HRESULT CState_Monster_Idle::Initialize(void* pArg)
 	}
 
 	STATE_MONSTER_IDLE_DESC* pDesc = static_cast<STATE_MONSTER_IDLE_DESC*>(pArg);
-
+	m_funcIdleBehavior = pDesc->funcIdleBehavior;
 	return S_OK;
 }
 

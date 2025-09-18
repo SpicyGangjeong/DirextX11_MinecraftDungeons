@@ -241,6 +241,7 @@ void CSkeleton::Ready_States()
 		Desc.fLerpDuration = { 0.06f };
 		Desc.iCurrentAnimIndex = { 2 };
 		Desc.bLoopAnim = { true };
+		Desc.funcIdleBehavior = [this]() {IdleBehavior(); };
 		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -285,6 +286,31 @@ void CSkeleton::Ready_States()
 	}
 }
 
+void CSkeleton::IdleBehavior()
+{
+	if (m_pBodyPart->Get_Component<CModel>()->IsFinishedAnim()) {
+		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
+		if (m_fTargetDistance < 10.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSMPart->ChangeState(CState_Monster_Basic::ATTACK);
+			}
+			else {
+				m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
+			}
+		}
+		else if (m_fTargetDistance < 30.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
+			}
+			else {
+				m_pFSMPart->ChangeState(CState_Monster_Basic::ATTACK);
+			}
+		}
+		else {
+			m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
+		}
+	}
+}
 CSkeleton* CSkeleton::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CSkeleton* pInstance = new CSkeleton(pDevice, pContext);

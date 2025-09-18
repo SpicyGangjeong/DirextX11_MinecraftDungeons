@@ -43,6 +43,7 @@ private:
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
 	void	Ready_States();
+	void	IdleBehavior();
 
 public:
 	static CSkeleton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
