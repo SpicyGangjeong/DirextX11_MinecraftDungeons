@@ -27,9 +27,8 @@ HRESULT CState_Skeleton_Hurt::Await()
 
 HRESULT CState_Skeleton_Hurt::Enter()
 {
-	m_fAccumulatedTime = 0.006f;
+	m_fAccumulatedTime = 0.008f;
 	Enable_State(Skeleton_STATE::HURT);
-	Enable_State(Skeleton_STATE::HOVER);
 	ChangeAnim();
 	GazeTarget();
 	return S_OK;
@@ -40,9 +39,12 @@ HRESULT CState_Skeleton_Hurt::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	if (true == m_pModel->IsFinishedAnim()) {
+	_bool isHover = m_pFSM->IsEnable(Skeleton_STATE::HOVER);
+	if (true == m_pModel->IsFinishedAnim() && false == (isHover)) {
 		m_pFSM->ChangeState(IDLE);
-	}else{
+	}
+	if (true == isHover) {
+		GUI::Text("HOVEr!!!!!!!!");
 		m_fAccumulatedTime -= fDeltaTime * fDeltaTime;
 		if (m_fAccumulatedTime < 0.f) {
 			Disable_State(Skeleton_STATE::HOVER);
@@ -51,7 +53,8 @@ HRESULT CState_Skeleton_Hurt::Update(_float fDeltaTime)
 		else {
 			m_pTransform->AccumulateMomentum(0.1f *
 				XMVector3TransformNormal(
-					-XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)),
+					(m_pFSM->IsEnable(Skeleton_STATE::KNOCKBACK) ? -1.f : 1.f) *
+					XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)),
 					XMMatrixRotationX(XMConvertToRadians(-89.f))));
 		}
 	}
@@ -60,8 +63,7 @@ HRESULT CState_Skeleton_Hurt::Update(_float fDeltaTime)
 
 HRESULT CState_Skeleton_Hurt::Exit()
 {
-	Disable_State(Skeleton_STATE::HURT);
-	Disable_State(Skeleton_STATE::HOVER);
+	Disable_State(Skeleton_STATE::HURT | Skeleton_STATE::GRAPPLE | Skeleton_STATE::KNOCKBACK);
 	static_cast<CHostile*>(m_pOwner)->Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 	return S_OK;
 }

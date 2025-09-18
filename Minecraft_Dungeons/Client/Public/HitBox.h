@@ -15,8 +15,9 @@ public:
 		NORMAL		= 1ULL << 0,
 		CRITICAL	= 1ULL << 1,
 		KNOCKBACK	= 1ULL << 2,
-		GRAPLE		= 1ULL << 3,
+		GRAPPLE		= 1ULL << 3,
 		HARD		= 1ULL << 4,
+		COUNTER		= 1ULL << 5,
 	};
 	typedef struct tagHitBoxInformation {
 		CGameObject*	pCaster;
@@ -51,7 +52,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 
 	_float		Get_Damage() { return m_Info.fDamage; }
-	_float		Get_DamageType() { return m_Info.ubyteDamageType; }
+	_ubyte		Get_DamageType() { return m_Info.ubyteDamageType; }
 
 
 private:

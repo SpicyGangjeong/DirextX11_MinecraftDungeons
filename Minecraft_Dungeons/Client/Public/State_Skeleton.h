@@ -20,6 +20,8 @@ public:
 		STUN					= 1ULL << 4,
 		RUN						= 1ULL << 5,
 		HOVER					= 1ULL << 6,
+		KNOCKBACK				= 1ULL << 7,
+		GRAPPLE					= 1ULL << 8,
 	};
 public:
 	typedef struct tagState_Skeleton_Desc : public CState::STATEDESC {
