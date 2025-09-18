@@ -7,6 +7,7 @@
 #include "Bone.h"
 #include "Animation.h"
 #include "Cell.h"
+#include "CustomFont.h"
 
 CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : m_pDevice(pDevice),
@@ -16,6 +17,30 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
     SAFE_ADDREF(pContext);
 }
 
+HRESULT CAsset_Manager::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
+{
+    if (nullptr != Find_Font(wstrFontKey)) {
+        return E_FAIL;
+    }
+    CCustomFont* pFont = CCustomFont::Create(m_pDevice, m_pContext, pFontFilePath);
+    if (nullptr == pFont) {
+        return E_FAIL;
+    }
+    m_mapFonts.emplace(wstrFontKey, pFont);
+    
+    return S_OK;
+}
+
+HRESULT CAsset_Manager::Render_Font(const _wstring& wstrFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor)
+{
+    CCustomFont* pFont = Find_Font(wstrFontKey);
+    if (nullptr == pFont) {
+        return E_FAIL;
+    }
+
+    return pFont->Render_Font(pText, vPosition, vColor);
+}
+
 HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
 {
     if (nullptr != Find_Cells(wstrTextureKey)) {
@@ -23,7 +48,7 @@ HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _ws
     }
 
     // Load_Cells
-    vector<class CCell*>* pCells = new vector<class CCell*>;
+    vector<CCell*>* pCells = new vector<CCell*>;
     _ulong		dwByte = { };
     HANDLE		hFile = CreateFile(pNavigationDataFiles, 
         GENERIC_READ, 0, nullptr, 
@@ -472,6 +497,15 @@ HRESULT CAsset_Manager::Find_RenderState(RENDERSTATE eRenderState, const _wstrin
     return hr;
 }
 
+CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)
+{
+    unordered_map<_wstring, CCustomFont*>::iterator iter = m_mapFonts.find(strFontKey);
+    if (iter == m_mapFonts.end()) {
+        return nullptr;
+    }
+    return iter->second;
+}
+
 HRESULT CAsset_Manager::Initialize()
 {
     //Describe
@@ -572,6 +606,14 @@ CAsset_Manager* CAsset_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 void CAsset_Manager::Free()
 {
 	__super::Free();
+    {// Release Fonts
+        unordered_map<_wstring, CCustomFont*>::iterator iter = m_mapFonts.begin();
+        for (; iter != m_mapFonts.end();) {
+            SAFE_RELEASE(iter->second);
+            iter = m_mapFonts.erase(iter);
+        } m_mapFonts.clear();
+
+    }
     {// Release Cells
         unordered_map<_wstring, vector<CCell*>*>::iterator iter = m_mapCells.begin();
         for (; iter != m_mapCells.end();) {

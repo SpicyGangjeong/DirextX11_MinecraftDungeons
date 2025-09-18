@@ -44,6 +44,7 @@
 #include "Marker.h"
 #include "HitBox.h"
 #include "Portal.h"
+#include "FontObject_Damage.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -377,6 +378,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CHitBox>(g_iStaticLevel, CHitBox::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFontObject_Damage>(g_iStaticLevel, CFontObject_Damage::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

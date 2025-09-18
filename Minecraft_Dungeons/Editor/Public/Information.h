@@ -31,6 +31,7 @@ public:
 		/*14*/	"../Bin/Resources/Models/Bow/Bow.fbx",
 		/*15*/	"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
 		/*16*/	"../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.fbx",
+		/*16*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 			"Desc_Player",
@@ -50,6 +51,7 @@ public:
 			"Desc_Bow",
 			"Desc_Valtan_Weapon",
 			"Desc_Chess_Rook_Statue",
+			"Desc_Zombie",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 			MODEL::ANIM,
@@ -69,6 +71,7 @@ public:
 			MODEL::ANIM,
 			MODEL::ANIM,
 			MODEL::NONANIM,
+			MODEL::ANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
 			0,
@@ -88,6 +91,7 @@ public:
 			0,
 			1,
 			0,
+			2,
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {

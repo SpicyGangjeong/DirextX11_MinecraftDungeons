@@ -145,7 +145,7 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 	}
 	// 땅보다 Y가 높으면
 	else if (NOT(bIsHover)) { // 공중스킬 사용 중이 아니라면
-		_float fEstimatedHeight = fAttitude - (9.8f * fTimeDelta);
+		_float fEstimatedHeight = fAttitude - (GRAVITY * fTimeDelta);
 		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // 중력가속도 영향을 받음
 	}
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));

@@ -261,6 +261,10 @@
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="..\Public\Weapon_Steve.h" />
     <ClInclude Include="..\Public\Weapon_Valtan.h" />
+    <ClInclude Include="..\Public\Zombie.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
@@ -376,6 +380,10 @@
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
     <ClCompile Include="..\Private\Weapon_Valtan.cpp" />
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>

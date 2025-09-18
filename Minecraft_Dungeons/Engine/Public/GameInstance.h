@@ -92,6 +92,8 @@ public:
 #pragma endregion
 
 #pragma region ASSET_MANAGER
+	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
+	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColorr = XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
 	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);

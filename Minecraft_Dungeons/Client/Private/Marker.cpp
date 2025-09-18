@@ -55,6 +55,10 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return S_OK;
 }
+_bool CMarker::Compare_UnitCode(_int iCode)
+{
+	return m_Desc.iUnitCode == iCode;
+}
 HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 {
 

@@ -24,7 +24,7 @@ public:
 	HRESULT ParseToObject(vector<CCell*>*	pCells);
 	const MARKER_DESC* Get_MarkerDesc();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-
+	_bool Compare_UnitCode(_int iCode);
 private:
 	MARKER_DESC		m_Desc = {};
 	CGameInstance* m_pGameInstance = { nullptr };

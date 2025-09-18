@@ -25,6 +25,7 @@
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
 #include "State_Player_ShadowDot.h"
+#include "Hostile.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -109,7 +110,6 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();

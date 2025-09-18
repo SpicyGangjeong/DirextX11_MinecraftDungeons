@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Hostile.h"
 #include "FSM.h"
+#include "FontObject_Damage.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -55,6 +56,48 @@ void CHostile::Set_Target(CGameObject* pTarget)
 	SAFE_RELEASE(m_pTarget);
 	m_pTarget = pTarget;
 	SAFE_ADDREF(m_pTarget);
+}
+
+void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
+{
+	_uint iDamage = (_int)(fDamage + (fDamage * bCritical));
+	m_iHp -= iDamage;
+	if (m_iHp <= 0.f) {
+		m_isDead = true;
+	}
+	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	FontDesc.fSpeedPerSec = 0.075f;
+	FontDesc.fMaxDuration = 0.75f;
+	FontDesc.fRotationPerSec = 0.f;
+	FontDesc.fRadius = 10.f;
+	{
+		_vector vDir = m_pTransformCom->Get_State(STATE::POSITION) - XMLoadFloat4(&m_vTargetPos);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		XMVECTOR vTilted = XMVector3Normalize(
+			XMVectorLerp(vDir, vUp, 0.78f)
+		);
+		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	}
+	
+
+	//XMStoreFloat3(&FontDesc.vInitialDirection, XMVectorSet(0.f, 1.f, 0.f, 0.f));
+	
+	FontDesc.bCritical = bCritical;
+	_wstring wstrContents = to_wstring(iDamage);
+	FontDesc.pContents = &wstrContents;
+	_wstring wstrFontKey = TEXT("HYHL");
+	FontDesc.pFontKey = &wstrFontKey;
+	if (true == bCritical) {
+		FontDesc.vColor = { 1.f, 0.f, 0.f, 1.f };
+	}
+	else {
+		FontDesc.vColor = { 1.f, 0.5f, 1.f, 1.f };
+	}
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+		assert(false);
+	}
 }
 
 _vector CHostile::Get_TargetDistance()

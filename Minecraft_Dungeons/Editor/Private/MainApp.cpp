@@ -63,6 +63,10 @@ HRESULT CMainApp::Render()
 	m_pGameInstance->Draw();
 	GUI::Render();
 	ImGui_ImplDX11_RenderDrawData(GUI::GetDrawData());
+
+
+	m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
+
 	m_pGameInstance->Render_End();
 
 	return S_OK;
@@ -75,6 +79,9 @@ void CMainApp::Compute_FrameCount()
 
 HRESULT CMainApp::Ready_Default_Setting()
 {
+	if (FAILED(m_pGameInstance->Load_Font(TEXT("../Bin/Resources/Fonts/HYHL.spritefont"), TEXT("HYHL")))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

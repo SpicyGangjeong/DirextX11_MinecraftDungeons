@@ -21,6 +21,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual void Set_Target(CGameObject* pTarget);
+	virtual void Get_Dammage(_float fDamage, _bool bCritical);
 
 protected:
 	_int									m_MaxHp = 100;

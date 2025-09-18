@@ -101,7 +101,6 @@ void CSkeleton::Update(_float fTimeDelta)
 	}
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
-	GUI::Text("%d", m_iStateMask);
 }
 
 void CSkeleton::Late_Update(_float fTimeDelta)
@@ -135,21 +134,17 @@ void CSkeleton::OnCollision(CGameObject* pOther)
 			m_pFSMPart->Enable_State(CState_Skeleton::Skeleton_STATE::HOVER | CState_Skeleton::Skeleton_STATE::GRAPPLE);
 			m_pFSMPart->Disable_State(CState_Skeleton::Skeleton_STATE::KNOCKBACK);
 		}
-
 		// 스턴상태가 아니고 다친 상태가 아니라면
 		if (NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HURT))) {
-			_float fDamage = pHitBox->Get_Damage();
-			m_iHp -= (_int)fDamage;
-			if (m_iHp <= 0.f) {
-				m_isDead = true;
-			}
-			else {
-				m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::HURT);
-			}
+			m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::HURT);
 		}
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::HARD))) {
 			m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::STUN);
 		}
+
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
 	}
 }
 

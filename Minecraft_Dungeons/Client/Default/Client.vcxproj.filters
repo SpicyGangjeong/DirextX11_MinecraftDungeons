@@ -382,6 +382,9 @@
     <Filter Include="02.GameObjects\Environment\Terrain">
       <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Zombie">
+      <UniqueIdentifier>{ebfdcfbb-5379-48e8-b89c-6df2117c9437}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -720,6 +723,9 @@
     <ClInclude Include="..\Public\Level_Woods.h">
       <Filter>01.Levels\10.Field</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Zombie.h">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1055,6 +1061,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_Woods.cpp">
       <Filter>01.Levels\10.Field</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

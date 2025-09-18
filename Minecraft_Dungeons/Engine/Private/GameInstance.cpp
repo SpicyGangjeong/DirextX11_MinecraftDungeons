@@ -295,6 +295,16 @@ HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring&
 	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
 }
 
+HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
+{
+	return m_pAsset_Manager->Load_Font(pFontFilePath, wstrFontKey);
+}
+
+HRESULT CGameInstance::Render_Font(const _wstring& wstrFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColor)
+{
+	return m_pAsset_Manager->Render_Font(wstrFontKey, pText, vPosition, vColor);
+}
+
 HRESULT CGameInstance::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey) 
 {
 	return m_pAsset_Manager->Load_Cells(pNavigationDataFiles, wstrTextureKey);

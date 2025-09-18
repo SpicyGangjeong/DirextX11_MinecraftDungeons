@@ -41,10 +41,13 @@ HRESULT CLevel_GamePlay::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	if (FAILED(Parse_Markers())) {
+	if (FAILED(Ready_Cells())) {
 		return E_FAIL;
 	}
 
+	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
+		return E_FAIL;
+	}
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
@@ -118,13 +121,11 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Parse_Markers()
+HRESULT CLevel_GamePlay::Ready_Cells()
 {
 	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
 	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
-	for (CMarker* pMarker : m_Markers) {
-		pMarker->ParseToObject(m_pCells);
-	}
+	
 	return S_OK;
 }
 
@@ -146,6 +147,16 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(3)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	return S_OK;
 }
 
@@ -161,7 +172,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(ENUM_CLASS(LEVEL::GAMEPLAY), LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
-	CameraDesc.fDistance = 10.f;
+	CameraDesc.fDistance = 50.f;
 
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
@@ -172,11 +183,31 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(1)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(2)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	{
 		CRedStoneMonstrosity* pObject = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
