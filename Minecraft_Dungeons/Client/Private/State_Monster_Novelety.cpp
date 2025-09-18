@@ -47,12 +47,10 @@ HRESULT CState_Monster_Novelety::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
-
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 3 };
-	m_bLoopAnim = { true };
-	State_Skeleton_Novelety_DESC* pDesc = static_cast<State_Skeleton_Novelety_DESC*>(pArg);
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSM->ChangeState(IDLE);
+	}
+	STATE_MONSTER_NOVELTY_DESC* pDesc = static_cast<STATE_MONSTER_NOVELTY_DESC*>(pArg);
 
 	return S_OK;
 }

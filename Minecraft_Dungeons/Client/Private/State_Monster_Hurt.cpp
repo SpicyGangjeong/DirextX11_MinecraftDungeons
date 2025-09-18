@@ -39,6 +39,12 @@ HRESULT CState_Monster_Hurt::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	HurtBehavior(fDeltaTime);
+	return S_OK;
+}
+
+void CState_Monster_Hurt::HurtBehavior(Engine::_float fDeltaTime)
+{
 	_bool isHover = m_pFSM->IsEnable(MONSTER_BASIC_STATE::HOVER);
 	if (true == m_pModel->IsFinishedAnim() && false == (isHover)) {
 		m_pFSM->ChangeState(IDLE);
@@ -58,7 +64,6 @@ HRESULT CState_Monster_Hurt::Update(_float fDeltaTime)
 					XMMatrixRotationX(XMConvertToRadians(-89.f))));
 		}
 	}
-	return S_OK;
 }
 
 HRESULT CState_Monster_Hurt::Exit()
@@ -74,11 +79,7 @@ HRESULT CState_Monster_Hurt::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 1 };
-	m_bLoopAnim = { false };
-	State_Skeleton_Hurt_DESC* pDesc = static_cast<State_Skeleton_Hurt_DESC*>(pArg);
+	STATE_MONSTER_HURT_DESC* pDesc = static_cast<STATE_MONSTER_HURT_DESC*>(pArg);
 
 	return S_OK;
 }

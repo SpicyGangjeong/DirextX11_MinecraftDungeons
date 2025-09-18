@@ -8,9 +8,9 @@ NS_BEGIN(Client)
 class CState_Monster_Attack final : public CState_Monster_Basic
 {
 public:
-	typedef struct tagState_Skeleton_Shot_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
+	typedef struct tagState_Monster_Attack_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
 		_uint* pMeshIndex = { nullptr };
-	}State_Skeleton_Shot_DESC;
+	}STATE_MONSTER_ATTACK_DESC;
 private:
 	CState_Monster_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	~CState_Monster_Attack() = default;
@@ -20,6 +20,7 @@ public:
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
+	void AttackBehavior();
 	HRESULT Exit() override;
 
 private:

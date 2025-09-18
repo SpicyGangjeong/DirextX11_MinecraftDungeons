@@ -1,15 +1,15 @@
 #include "pch.h"
-#include "State_Monster_Walk.h"
+#include "State_Monster_Run.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "FSM.h"
 
-CState_Monster_Walk::CState_Monster_Walk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CState_Monster_Run::CState_Monster_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Monster_Basic(pDevice, pContext)
 {
 }
 
-HRESULT CState_Monster_Walk::OnAttacked()
+HRESULT CState_Monster_Run::OnAttacked()
 {
 	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
 		m_pFSM->ChangeState(MONSTER_BASIC_STATE::HURT);
@@ -17,53 +17,50 @@ HRESULT CState_Monster_Walk::OnAttacked()
 	return S_OK;
 }
 
-HRESULT CState_Monster_Walk::Await()
+HRESULT CState_Monster_Run::Await()
 {
 	return S_OK;
 }
 
-HRESULT CState_Monster_Walk::Enter()
+HRESULT CState_Monster_Run::Enter()
 {
 	Enable_State(MONSTER_BASIC_STATE::RUN);
 	ChangeAnim();
 	return S_OK;
 }
 
-HRESULT CState_Monster_Walk::Update(_float fDeltaTime)
+HRESULT CState_Monster_Run::Update(_float fDeltaTime)
 {
 	Move(fDeltaTime);
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
 	GazeTarget();
-	if (*m_pTargetDistance < 12.f) {
+	if (*m_pTargetDistance < m_fMinimumApproacingDistance) {
 		m_pFSM->ChangeState(IDLE);
 	}
 	return S_OK;
 }
 
-HRESULT CState_Monster_Walk::Exit()
+HRESULT CState_Monster_Run::Exit()
 {
 	Disable_State(MONSTER_BASIC_STATE::RUN);
 	return S_OK;
 }
 
-HRESULT CState_Monster_Walk::Initialize(void* pArg)
+HRESULT CState_Monster_Run::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
 
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 5 };
-	m_bLoopAnim = { true };
-	State_Skeleton_Walk_DESC* pDesc = static_cast<State_Skeleton_Walk_DESC*>(pArg);
+	STATE_MONSTER_RUN_DESC* pDesc = static_cast<STATE_MONSTER_RUN_DESC*>(pArg);
+	m_fMinimumApproacingDistance = pDesc->fMinimumApproacingDistance;
 
 	return S_OK;
 }
 
-void CState_Monster_Walk::Move(_float fDeltaTime)
+void CState_Monster_Run::Move(_float fDeltaTime)
 {
 	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
 	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
@@ -72,27 +69,27 @@ void CState_Monster_Walk::Move(_float fDeltaTime)
 
 	m_pTransform->AccumulateMomentum(vDirection);
 }
-CState_Monster_Walk* CState_Monster_Walk::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
+CState_Monster_Run* CState_Monster_Run::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
-	CState_Monster_Walk* pInstance = new CState_Monster_Walk(pDevice, pContext);
+	CState_Monster_Run* pInstance = new CState_Monster_Run(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Created : CState_Monster_Walk");
+		MSG_BOX("Failed to Created : CState_Monster_Run");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CState_Monster_Walk::Free()
+void CState_Monster_Run::Free()
 {
 	__super::Free();
 
 
 }
 
-void CState_Monster_Walk::Describe_Entity()
+void CState_Monster_Run::Describe_Entity()
 {
 }
 

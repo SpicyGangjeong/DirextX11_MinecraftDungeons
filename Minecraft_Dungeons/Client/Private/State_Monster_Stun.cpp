@@ -52,11 +52,7 @@ HRESULT CState_Monster_Stun::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 4 };
-	m_bLoopAnim = { true };
-	State_Skeleton_Stun_DESC* pDesc = static_cast<State_Skeleton_Stun_DESC*>(pArg);
+	STATE_MONSTER_STUN_DESC* pDesc = static_cast<STATE_MONSTER_STUN_DESC*>(pArg);
 
 	return S_OK;
 }

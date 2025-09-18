@@ -8,9 +8,9 @@ NS_BEGIN(Client)
 class CState_Monster_Hurt final : public CState_Monster_Basic
 {
 public:
-	typedef struct tagState_Skeleton_Hurt_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
+	typedef struct tagState_Monster_Hurt_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
 
-	}State_Skeleton_Hurt_DESC;
+	}STATE_MONSTER_HURT_DESC;
 private:
 	CState_Monster_Hurt(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	~CState_Monster_Hurt() = default;
@@ -20,6 +20,7 @@ public:
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
+	void HurtBehavior(Engine::_float fDeltaTime);
 	HRESULT Exit() override;
 
 private:

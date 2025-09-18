@@ -690,7 +690,7 @@
     <ClInclude Include="..\Public\State_Monster_Novelety.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Monster_Walk.h">
+    <ClInclude Include="..\Public\State_Monster_Run.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Monster_Stun.h">
@@ -1029,7 +1029,7 @@
     <ClCompile Include="..\Private\State_Monster_Novelety.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Monster_Walk.cpp">
+    <ClCompile Include="..\Private\State_Monster_Run.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Monster_Stun.cpp">

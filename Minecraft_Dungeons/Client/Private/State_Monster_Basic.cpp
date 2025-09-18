@@ -1,7 +1,5 @@
 #include "pch.h"
 #include "State_Monster_Basic.h"
-#include "Body_Skeleton.h"
-#include "Skeleton.h"
 #include "ContainerObject.h"
 #include "FSM.h"
 
@@ -48,17 +46,25 @@ void CState_Monster_Basic::ChangeAnim()
 HRESULT CState_Monster_Basic::Initialize(void* pArg)
 {
 	STATE_MONSTER_BASIC_DESC* pDesc = static_cast<STATE_MONSTER_BASIC_DESC*>(pArg);
-	m_pStateMask = pDesc->stateMask;
-	m_pOwner = pDesc->pOwner;
-	m_pTargetDistance = pDesc->pTargetDistance;
-	m_pTargetPos = pDesc->pTargetPos;
-	m_pOwnerHp = pDesc->iOwnerHp;
-	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
-	{
-		CBody_Skeleton* m_pBody_Skeleton = m_pOwner->Find_PartObject<CBody_Skeleton>("Body_Skeleton");
-		m_pModel = m_pBody_Skeleton->Get_Component<CModel>();
+	m_pStateMask		= pDesc->stateMask;
+	m_pOwner			= pDesc->pOwner;
+	m_pTargetDistance	= pDesc->pTargetDistance;
+	m_pTargetPos		= pDesc->pTargetPos;
+	m_pOwnerHp			= pDesc->iOwnerHp;
+	m_pFSM				= m_pOwner->Find_PartObject<CFSM>("FSM");
+	if (nullptr == m_pFSM) {
+		assert(false);
+		return E_FAIL;
+	}
+	m_pModel = pDesc->pModel;
+	if (nullptr == m_pFSM){
+		assert(false);
+		return E_FAIL;
 	}
 	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_LerpDuration = pDesc->fLerpDuration;
+	m_iCurrentAnimIndex = pDesc->iCurrentAnimIndex;
+	m_bLoopAnim = pDesc->bLoopAnim;
 	return S_OK;
 }
 

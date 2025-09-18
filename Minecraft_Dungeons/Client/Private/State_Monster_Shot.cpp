@@ -21,7 +21,7 @@ HRESULT CState_Monster_Attack::Await()
 
 HRESULT CState_Monster_Attack::Enter()
 {
-	Enable_State(SHOT);
+	Enable_State(ATTACK);
 	ChangeAnim();
 	return S_OK;
 }
@@ -32,6 +32,12 @@ HRESULT CState_Monster_Attack::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	GazeTarget();
+	AttackBehavior();
+	return S_OK;
+}
+
+void CState_Monster_Attack::AttackBehavior()
+{
 	_int iPosition = m_pModel->Get_AnimProgressPostion("J_R_Hand");
 	if (iPosition < 10) {
 		*m_pMeshIndex = 2;
@@ -64,12 +70,11 @@ HRESULT CState_Monster_Attack::Update(_float fDeltaTime)
 			m_pFSM->ChangeState(IDLE);
 		}
 	}
-	return S_OK;
 }
 
 HRESULT CState_Monster_Attack::Exit()
 {
-	Disable_State(MONSTER_BASIC_STATE::SHOT);
+	Disable_State(MONSTER_BASIC_STATE::ATTACK);
 	return S_OK;
 }
 
@@ -79,11 +84,7 @@ HRESULT CState_Monster_Attack::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 0 };
-	m_bLoopAnim = { true };
-	State_Skeleton_Shot_DESC* pDesc = static_cast<State_Skeleton_Shot_DESC*>(pArg);
+	STATE_MONSTER_ATTACK_DESC* pDesc = static_cast<STATE_MONSTER_ATTACK_DESC*>(pArg);
 	m_pMeshIndex = pDesc->pMeshIndex;
 
 	return S_OK;

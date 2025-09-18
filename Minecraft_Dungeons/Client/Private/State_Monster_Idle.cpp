@@ -44,7 +44,7 @@ void CState_Monster_Idle::IdleBehavior()
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 		if (*m_pTargetDistance < 10.f) {
 			if (2 > iRandomBehavior) {
-				m_pFSM->ChangeState(SHOT);
+				m_pFSM->ChangeState(ATTACK);
 			}
 			else {
 				m_pFSM->ChangeState(RUN);
@@ -55,7 +55,7 @@ void CState_Monster_Idle::IdleBehavior()
 				m_pFSM->ChangeState(RUN);
 			}
 			else {
-			m_pFSM->ChangeState(SHOT);
+			m_pFSM->ChangeState(ATTACK);
 			}
 		}
 		else {
@@ -76,11 +76,7 @@ HRESULT CState_Monster_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_float LerpDuration = { 0.1f };
-	LerpDuration = { 0.06f };
-	m_iCurrentAnimIndex = { 2 };
-	m_bLoopAnim = { true };
-	State_Skeleton_Idle_DESC* pDesc = static_cast<State_Skeleton_Idle_DESC*>(pArg);
+	STATE_MONSTER_IDLE_DESC* pDesc = static_cast<STATE_MONSTER_IDLE_DESC*>(pArg);
 
 	return S_OK;
 }

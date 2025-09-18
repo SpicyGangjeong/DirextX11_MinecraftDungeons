@@ -8,9 +8,9 @@ NS_BEGIN(Client)
 class CState_Monster_Stun final : public CState_Monster_Basic
 {
 public:
-	typedef struct tagState_Skeleton_Stun_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
+	typedef struct tagState_Monster_Stun_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
 
-	}State_Skeleton_Stun_DESC;
+	}STATE_MONSTER_STUN_DESC;
 private:
 	CState_Monster_Stun(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	~CState_Monster_Stun() = default;

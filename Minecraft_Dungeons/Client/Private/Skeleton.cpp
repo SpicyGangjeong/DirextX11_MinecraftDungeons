@@ -7,7 +7,7 @@
 #include "State_Monster_Idle.h"
 #include "State_Monster_Novelety.h"
 #include "State_Monster_Stun.h"
-#include "State_Monster_Walk.h"
+#include "State_Monster_Run.h"
 #include "Weapon_Bow.h"
 #include "FSM.h"
 #include "HitBox.h"
@@ -202,60 +202,86 @@ HRESULT CSkeleton::Ready_SubParts()
 
 void CSkeleton::Ready_States()
 {
+	CModel* pModel = m_pBodyPart->Get_Component<CModel>();
 	{
-		CState_Monster_Attack::State_Skeleton_Shot_DESC Desc = {};
+		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 0 };
+		Desc.bLoopAnim = { true };
 		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
-		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::SHOT, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Monster_Hurt::State_Skeleton_Hurt_DESC Desc = {};
+		CState_Monster_Hurt::STATE_MONSTER_HURT_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 1 };
+		Desc.bLoopAnim = { false };
 		m_pStates.emplace(CState_Monster_Hurt::MONSTER_BASIC_STATE::HURT, (CState*)CState_Monster_Hurt::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Monster_Idle::State_Skeleton_Idle_DESC Desc = {};
+		CState_Monster_Idle::STATE_MONSTER_IDLE_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 2 };
+		Desc.bLoopAnim = { true };
 		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Monster_Novelety::State_Skeleton_Novelety_DESC Desc = {};
+		CState_Monster_Novelety::STATE_MONSTER_NOVELTY_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 3 };
+		Desc.bLoopAnim = { true };
 		m_pStates.emplace(CState_Monster_Novelety::MONSTER_BASIC_STATE::NOVELTY, (CState*)CState_Monster_Novelety::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Monster_Stun::State_Skeleton_Stun_DESC Desc = {};
+		CState_Monster_Stun::STATE_MONSTER_STUN_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 4 };
+		Desc.bLoopAnim = { true };
 		m_pStates.emplace(CState_Monster_Stun::MONSTER_BASIC_STATE::STUN, (CState*)CState_Monster_Stun::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Monster_Walk::State_Skeleton_Walk_DESC Desc = {};
+		CState_Monster_Run::STATE_MONSTER_RUN_DESC Desc = {};
+		Desc.pModel = pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Monster_Walk::MONSTER_BASIC_STATE::RUN, (CState*)CState_Monster_Walk::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 5 };
+		Desc.bLoopAnim = { true };
+		Desc.fMinimumApproacingDistance = { 12.f };
+		m_pStates.emplace(CState_Monster_Run::MONSTER_BASIC_STATE::RUN, (CState*)CState_Monster_Run::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 

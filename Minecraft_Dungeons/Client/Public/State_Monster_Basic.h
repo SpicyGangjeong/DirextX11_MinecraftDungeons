@@ -13,7 +13,7 @@ class CState_Monster_Basic abstract : public Engine::CState
 {
 public:
 	enum MONSTER_BASIC_STATE : unsigned long long {
-		SHOT					= 1ULL << 0,
+		ATTACK					= 1ULL << 0,
 		HURT					= 1ULL << 1,
 		IDLE					= 1ULL << 2,
 		NOVELTY					= 1ULL << 3,
@@ -25,10 +25,15 @@ public:
 	};
 public:
 	typedef struct tagState_Monster_Basic_Desc : public CState::STATEDESC {
+		CModel* pModel = { nullptr };
 		const _float* pTargetDistance = { nullptr };
 		const _float4* pTargetPos = { nullptr };
 		const _int* iOwnerHp = { nullptr };
 		size_t* stateMask = { nullptr };
+
+		_float		fLerpDuration = {};
+		_uint		iCurrentAnimIndex = {};
+		_bool		bLoopAnim = {};
 	}STATE_MONSTER_BASIC_DESC;
 protected:
 	CState_Monster_Basic(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -50,7 +55,7 @@ protected:
 	_uint			m_iCurrentAnimIndex = { 2 };
 	_float			m_LerpDuration = { 0.1f };
 	_bool			m_bLoopAnim = { true };
-	class CModel*	m_pModel = { nullptr };
+	CModel*			m_pModel = { nullptr };
 	const _float*	m_pTargetDistance = { nullptr };
 	const _float4*	m_pTargetPos = { nullptr };
 	const _int*		m_pOwnerHp = { nullptr };

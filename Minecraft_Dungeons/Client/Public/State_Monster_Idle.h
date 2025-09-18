@@ -8,9 +8,9 @@ NS_BEGIN(Client)
 class CState_Monster_Idle final : public CState_Monster_Basic
 {
 public:
-	typedef struct tagState_Skeleton_Idle_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
+	typedef struct tagState_Monster_Idle_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
 
-	}State_Skeleton_Idle_DESC;
+	}STATE_MONSTER_IDLE_DESC;
 private:
 	CState_Monster_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	~CState_Monster_Idle() = default;
