@@ -1,35 +1,35 @@
 #include "pch.h"
-#include "State_Skeleton_Walk.h"
+#include "State_Monster_Walk.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "FSM.h"
 
-CState_Skeleton_Walk::CState_Skeleton_Walk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CState_Skeleton(pDevice, pContext)
+CState_Monster_Walk::CState_Monster_Walk(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	:CState_Monster_Basic(pDevice, pContext)
 {
 }
 
-HRESULT CState_Skeleton_Walk::OnAttacked()
+HRESULT CState_Monster_Walk::OnAttacked()
 {
 	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
-		m_pFSM->ChangeState(Skeleton_STATE::HURT);
+		m_pFSM->ChangeState(MONSTER_BASIC_STATE::HURT);
 	}
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Walk::Await()
+HRESULT CState_Monster_Walk::Await()
 {
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Walk::Enter()
+HRESULT CState_Monster_Walk::Enter()
 {
-	Enable_State(Skeleton_STATE::RUN);
+	Enable_State(MONSTER_BASIC_STATE::RUN);
 	ChangeAnim();
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Walk::Update(_float fDeltaTime)
+HRESULT CState_Monster_Walk::Update(_float fDeltaTime)
 {
 	Move(fDeltaTime);
 	if (FAILED(__super::Update(fDeltaTime))) {
@@ -42,13 +42,13 @@ HRESULT CState_Skeleton_Walk::Update(_float fDeltaTime)
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Walk::Exit()
+HRESULT CState_Monster_Walk::Exit()
 {
-	Disable_State(Skeleton_STATE::RUN);
+	Disable_State(MONSTER_BASIC_STATE::RUN);
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Walk::Initialize(void* pArg)
+HRESULT CState_Monster_Walk::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -63,7 +63,7 @@ HRESULT CState_Skeleton_Walk::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CState_Skeleton_Walk::Move(_float fDeltaTime)
+void CState_Monster_Walk::Move(_float fDeltaTime)
 {
 	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
 	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
@@ -72,27 +72,27 @@ void CState_Skeleton_Walk::Move(_float fDeltaTime)
 
 	m_pTransform->AccumulateMomentum(vDirection);
 }
-CState_Skeleton_Walk* CState_Skeleton_Walk::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
+CState_Monster_Walk* CState_Monster_Walk::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
-	CState_Skeleton_Walk* pInstance = new CState_Skeleton_Walk(pDevice, pContext);
+	CState_Monster_Walk* pInstance = new CState_Monster_Walk(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Created : CState_Skeleton_Walk");
+		MSG_BOX("Failed to Created : CState_Monster_Walk");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CState_Skeleton_Walk::Free()
+void CState_Monster_Walk::Free()
 {
 	__super::Free();
 
 
 }
 
-void CState_Skeleton_Walk::Describe_Entity()
+void CState_Monster_Walk::Describe_Entity()
 {
 }
 

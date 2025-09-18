@@ -1,19 +1,19 @@
 #pragma once
 
 #include "Client_Define.h"
-#include "State_Skeleton.h"
+#include "State_Monster_Basic.h"
 
 NS_BEGIN(Client)
 
-class CState_Skeleton_Shot final : public CState_Skeleton
+class CState_Monster_Attack final : public CState_Monster_Basic
 {
 public:
-	typedef struct tagState_Skeleton_Shot_Desc : public CState_Skeleton::State_Skeleton_DESC {
+	typedef struct tagState_Skeleton_Shot_Desc : public CState_Monster_Basic::STATE_MONSTER_BASIC_DESC {
 		_uint* pMeshIndex = { nullptr };
 	}State_Skeleton_Shot_DESC;
 private:
-	CState_Skeleton_Shot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	~CState_Skeleton_Shot() = default;
+	CState_Monster_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	~CState_Monster_Attack() = default;
 
 public:
 	HRESULT OnAttacked() override;
@@ -28,7 +28,7 @@ private:
 	HRESULT Initialize(void* pArg) override;
 
 public:
-	static CState_Skeleton_Shot* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
+	static CState_Monster_Attack* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
 	virtual void Free() override;
 	void Describe_Entity() override;
 

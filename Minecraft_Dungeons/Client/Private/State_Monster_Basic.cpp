@@ -1,17 +1,17 @@
 #include "pch.h"
-#include "State_Skeleton.h"
+#include "State_Monster_Basic.h"
 #include "Body_Skeleton.h"
 #include "Skeleton.h"
 #include "ContainerObject.h"
 #include "FSM.h"
 
 
-CState_Skeleton::CState_Skeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CState_Monster_Basic::CState_Monster_Basic(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState(pDevice, pContext)
 {
 }
 
-HRESULT CState_Skeleton::Update(_float fTimeDelta)
+HRESULT CState_Monster_Basic::Update(_float fTimeDelta)
 {
 	//DAMAGE
 	if (FAILED(OnDamaged())) {
@@ -25,13 +25,13 @@ HRESULT CState_Skeleton::Update(_float fTimeDelta)
 	return S_OK;
 }
 
-void CState_Skeleton::GazeTarget()
+void CState_Monster_Basic::GazeTarget()
 {
 	_vector vDir = XMVectorSetY(XMLoadFloat4(m_pTargetPos), XMVectorGetY(m_pTransform->Get_State(STATE::POSITION)));
 	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
 }
 
-HRESULT CState_Skeleton::OnDamaged()
+HRESULT CState_Monster_Basic::OnDamaged()
 {
 	if (*m_pOwnerHp == 0) {
 		m_pFSM->ChangeState(HURT);
@@ -40,14 +40,14 @@ HRESULT CState_Skeleton::OnDamaged()
 	return S_OK;
 }
 
-void CState_Skeleton::ChangeAnim()
+void CState_Monster_Basic::ChangeAnim()
 {
 	m_pModel->Change_AnimationIndex(m_iCurrentAnimIndex, m_bLoopAnim, m_LerpDuration);
 }
 
-HRESULT CState_Skeleton::Initialize(void* pArg)
+HRESULT CState_Monster_Basic::Initialize(void* pArg)
 {
-	State_Skeleton_DESC* pDesc = static_cast<State_Skeleton_DESC*>(pArg);
+	STATE_MONSTER_BASIC_DESC* pDesc = static_cast<STATE_MONSTER_BASIC_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
 	m_pTargetDistance = pDesc->pTargetDistance;
@@ -62,13 +62,13 @@ HRESULT CState_Skeleton::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CState_Skeleton::Free()
+void CState_Monster_Basic::Free()
 {
 	__super::Free();
 
 
 }
 
-void CState_Skeleton::Describe_Entity()
+void CState_Monster_Basic::Describe_Entity()
 {
 }

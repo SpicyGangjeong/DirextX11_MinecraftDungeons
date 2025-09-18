@@ -9,10 +9,10 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CState_Skeleton abstract : public Engine::CState
+class CState_Monster_Basic abstract : public Engine::CState
 {
 public:
-	enum Skeleton_STATE : unsigned long long {
+	enum MONSTER_BASIC_STATE : unsigned long long {
 		SHOT					= 1ULL << 0,
 		HURT					= 1ULL << 1,
 		IDLE					= 1ULL << 2,
@@ -24,15 +24,15 @@ public:
 		GRAPPLE					= 1ULL << 8,
 	};
 public:
-	typedef struct tagState_Skeleton_Desc : public CState::STATEDESC {
+	typedef struct tagState_Monster_Basic_Desc : public CState::STATEDESC {
 		const _float* pTargetDistance = { nullptr };
 		const _float4* pTargetPos = { nullptr };
 		const _int* iOwnerHp = { nullptr };
 		size_t* stateMask = { nullptr };
-	}State_Skeleton_DESC;
+	}STATE_MONSTER_BASIC_DESC;
 protected:
-	CState_Skeleton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	~CState_Skeleton() = default;
+	CState_Monster_Basic(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	~CState_Monster_Basic() = default;
 
 public:
 	virtual HRESULT	Await()PURE;

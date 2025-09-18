@@ -1,13 +1,13 @@
 ﻿#include "pch.h"
 #include "Skeleton.h"
-#include "State_Skeleton.h"
+#include "State_Monster_Basic.h"
 #include "Body_Skeleton.h"
-#include "State_Skeleton_Shot.h"
-#include "State_Skeleton_Hurt.h"
-#include "State_Skeleton_Idle.h"
-#include "State_Skeleton_Novelety.h"
-#include "State_Skeleton_Stun.h"
-#include "State_Skeleton_Walk.h"
+#include "State_Monster_Shot.h"
+#include "State_Monster_Hurt.h"
+#include "State_Monster_Idle.h"
+#include "State_Monster_Novelety.h"
+#include "State_Monster_Stun.h"
+#include "State_Monster_Walk.h"
 #include "Weapon_Bow.h"
 #include "FSM.h"
 #include "HitBox.h"
@@ -39,7 +39,7 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 	Desc.fRadius = 10.f;
 
-	m_iStateMask = CState_Skeleton::Skeleton_STATE::IDLE;
+	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -81,9 +81,9 @@ HRESULT CSkeleton::Ready_Components(void* pArg)
 
 void CSkeleton::Priority_Update(_float fTimeDelta)
 {
-	if (m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HOVER)) {
-		if (NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HURT))) {
-			m_pFSMPart->Disable_State(CState_Skeleton::Skeleton_STATE::HOVER);
+	if (m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER)) {
+		if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER);
 		}
 	}
 	__super::Priority_Update(fTimeDelta);
@@ -99,7 +99,7 @@ void CSkeleton::Update(_float fTimeDelta)
 	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HOVER));
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
@@ -127,19 +127,19 @@ void CSkeleton::OnCollision(CGameObject* pOther)
 
 		// 넉백 혹은 그랩 공격이라면
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
-			m_pFSMPart->Enable_State(CState_Skeleton::Skeleton_STATE::HOVER | CState_Skeleton::Skeleton_STATE::KNOCKBACK);
-			m_pFSMPart->Disable_State(CState_Skeleton::Skeleton_STATE::GRAPPLE);
+			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
 		}
 		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
-			m_pFSMPart->Enable_State(CState_Skeleton::Skeleton_STATE::HOVER | CState_Skeleton::Skeleton_STATE::GRAPPLE);
-			m_pFSMPart->Disable_State(CState_Skeleton::Skeleton_STATE::KNOCKBACK);
+			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
+			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
 		}
 		// 스턴상태가 아니고 다친 상태가 아니라면
-		if (NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Skeleton::Skeleton_STATE::HURT))) {
-			m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::HURT);
+		if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
+			m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT);
 		}
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::HARD))) {
-			m_pFSMPart->ChangeState(CState_Skeleton::Skeleton_STATE::STUN);
+			m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN);
 		}
 
 		_float fDamage = pHitBox->Get_Damage();
@@ -203,59 +203,59 @@ HRESULT CSkeleton::Ready_SubParts()
 void CSkeleton::Ready_States()
 {
 	{
-		CState_Skeleton_Shot::State_Skeleton_Shot_DESC Desc = {};
+		CState_Monster_Attack::State_Skeleton_Shot_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
-		m_pStates.emplace(CState_Skeleton_Shot::Skeleton_STATE::SHOT, (CState*)CState_Skeleton_Shot::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::SHOT, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Skeleton_Hurt::State_Skeleton_Hurt_DESC Desc = {};
+		CState_Monster_Hurt::State_Skeleton_Hurt_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Hurt::Skeleton_STATE::HURT, (CState*)CState_Skeleton_Hurt::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Hurt::MONSTER_BASIC_STATE::HURT, (CState*)CState_Monster_Hurt::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Skeleton_Idle::State_Skeleton_Idle_DESC Desc = {};
+		CState_Monster_Idle::State_Skeleton_Idle_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Idle::Skeleton_STATE::IDLE, (CState*)CState_Skeleton_Idle::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Skeleton_Novelety::State_Skeleton_Novelety_DESC Desc = {};
+		CState_Monster_Novelety::State_Skeleton_Novelety_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Novelety::Skeleton_STATE::NOVELTY, (CState*)CState_Skeleton_Novelety::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Novelety::MONSTER_BASIC_STATE::NOVELTY, (CState*)CState_Monster_Novelety::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Skeleton_Stun::State_Skeleton_Stun_DESC Desc = {};
+		CState_Monster_Stun::State_Skeleton_Stun_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Stun::Skeleton_STATE::STUN, (CState*)CState_Skeleton_Stun::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Stun::MONSTER_BASIC_STATE::STUN, (CState*)CState_Monster_Stun::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Skeleton_Walk::State_Skeleton_Walk_DESC Desc = {};
+		CState_Monster_Walk::State_Skeleton_Walk_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		Desc.pTargetPos = &m_vTargetPos;
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Skeleton_Walk::Skeleton_STATE::RUN, (CState*)CState_Skeleton_Walk::Create(m_pDevice, m_pContext, &Desc));
+		m_pStates.emplace(CState_Monster_Walk::MONSTER_BASIC_STATE::RUN, (CState*)CState_Monster_Walk::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 

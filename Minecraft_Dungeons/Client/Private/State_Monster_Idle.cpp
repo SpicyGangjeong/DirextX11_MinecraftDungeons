@@ -1,35 +1,35 @@
 #include "pch.h"
-#include "State_Skeleton_Idle.h"
+#include "State_Monster_Idle.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "FSM.h"
 
-CState_Skeleton_Idle::CState_Skeleton_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	:CState_Skeleton(pDevice, pContext)
+CState_Monster_Idle::CState_Monster_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	:CState_Monster_Basic(pDevice, pContext)
 {
 }
 
-HRESULT CState_Skeleton_Idle::OnAttacked()
+HRESULT CState_Monster_Idle::OnAttacked()
 {
 	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
-		m_pFSM->ChangeState(Skeleton_STATE::HURT);
+		m_pFSM->ChangeState(MONSTER_BASIC_STATE::HURT);
 	}
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Idle::Await()
+HRESULT CState_Monster_Idle::Await()
 {
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Idle::Enter()
+HRESULT CState_Monster_Idle::Enter()
 {
-	Enable_State(Skeleton_STATE::IDLE);
+	Enable_State(MONSTER_BASIC_STATE::IDLE);
 	ChangeAnim();
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Idle::Update(_float fDeltaTime)
+HRESULT CState_Monster_Idle::Update(_float fDeltaTime)
 {
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
@@ -38,7 +38,7 @@ HRESULT CState_Skeleton_Idle::Update(_float fDeltaTime)
 	return S_OK;
 }
 
-void CState_Skeleton_Idle::IdleBehavior()
+void CState_Monster_Idle::IdleBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
@@ -64,13 +64,13 @@ void CState_Skeleton_Idle::IdleBehavior()
 	}
 }
 
-HRESULT CState_Skeleton_Idle::Exit()
+HRESULT CState_Monster_Idle::Exit()
 {
-	Disable_State(Skeleton_STATE::IDLE);
+	Disable_State(MONSTER_BASIC_STATE::IDLE);
 	return S_OK;
 }
 
-HRESULT CState_Skeleton_Idle::Initialize(void* pArg)
+HRESULT CState_Monster_Idle::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -85,27 +85,27 @@ HRESULT CState_Skeleton_Idle::Initialize(void* pArg)
 	return S_OK;
 }
 
-CState_Skeleton_Idle* CState_Skeleton_Idle::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
+CState_Monster_Idle* CState_Monster_Idle::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
-	CState_Skeleton_Idle* pInstance = new CState_Skeleton_Idle(pDevice, pContext);
+	CState_Monster_Idle* pInstance = new CState_Monster_Idle(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Created : CState_Skeleton_Idle");
+		MSG_BOX("Failed to Created : CState_Monster_Idle");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CState_Skeleton_Idle::Free()
+void CState_Monster_Idle::Free()
 {
 	__super::Free();
 
 
 }
 
-void CState_Skeleton_Idle::Describe_Entity()
+void CState_Monster_Idle::Describe_Entity()
 {
 }
 

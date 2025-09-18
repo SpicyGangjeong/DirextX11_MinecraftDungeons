@@ -675,25 +675,25 @@
     <ClInclude Include="..\Public\Body_Skeleton.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton.h">
+    <ClInclude Include="..\Public\State_Monster_Basic.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Shot.h">
+    <ClInclude Include="..\Public\State_Monster_Shot.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Idle.h">
+    <ClInclude Include="..\Public\State_Monster_Idle.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Hurt.h">
+    <ClInclude Include="..\Public\State_Monster_Hurt.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Novelety.h">
+    <ClInclude Include="..\Public\State_Monster_Novelety.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Walk.h">
+    <ClInclude Include="..\Public\State_Monster_Walk.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Stun.h">
+    <ClInclude Include="..\Public\State_Monster_Stun.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Bow.h">
@@ -1014,25 +1014,25 @@
     <ClCompile Include="..\Private\Body_Skeleton.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton.cpp">
+    <ClCompile Include="..\Private\State_Monster_Basic.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp">
+    <ClCompile Include="..\Private\State_Monster_Shot.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp">
+    <ClCompile Include="..\Private\State_Monster_Idle.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp">
+    <ClCompile Include="..\Private\State_Monster_Hurt.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp">
+    <ClCompile Include="..\Private\State_Monster_Novelety.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp">
+    <ClCompile Include="..\Private\State_Monster_Walk.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp">
+    <ClCompile Include="..\Private\State_Monster_Stun.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp">
