@@ -156,8 +156,10 @@
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
     <ClInclude Include="..\Public\Body_Valtan.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="..\Public\Body_Zombie.h" />
     <ClInclude Include="..\Public\HitBox.h" />
@@ -184,10 +186,17 @@
     <ClInclude Include="..\Public\State_Monster_Shot.h" />
     <ClInclude Include="..\Public\State_Monster_Stun.h" />
     <ClInclude Include="..\Public\State_Monster_Run.h" />
+    <ClInclude Include="..\public\State_Valtan.h" />
+    <ClInclude Include="..\Public\State_Valtan_Idle.h" />
+    <ClInclude Include="..\Public\State_Valtan_Run.h" />
+    <ClInclude Include="..\Public\State_Valtan_Strike.h" />
+    <ClInclude Include="..\Public\State_Valtan_Tackle.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Valtan.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
@@ -269,8 +278,10 @@
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="..\Public\Weapon_Steve.h" />
     <ClInclude Include="..\Public\Weapon_Valtan.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="..\Public\Zombie.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -287,8 +298,10 @@
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
     <ClCompile Include="..\Private\Body_Valtan.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\Private\Body_Zombie.cpp" />
     <ClCompile Include="..\Private\HitBox.cpp" />
@@ -315,10 +328,17 @@
     <ClCompile Include="..\Private\State_Monster_Shot.cpp" />
     <ClCompile Include="..\Private\State_Monster_Stun.cpp" />
     <ClCompile Include="..\Private\State_Monster_Run.cpp" />
+    <ClCompile Include="..\Private\State_Valtan.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Run.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Strike.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Tackle.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Valtan.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
@@ -401,8 +421,10 @@
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
     <ClCompile Include="..\Private\Weapon_Valtan.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="..\Private\Zombie.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

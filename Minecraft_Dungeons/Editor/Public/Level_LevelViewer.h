@@ -31,6 +31,7 @@ public:
 private:
 
 	_uint					m_iCellIndex = { 0 };
+	_int					m_iSelectedCell = { INT_MAX };
 
 	CTerrain*				m_pTerrain = { nullptr };
 	CMarker*				m_pSelectedMarker = { nullptr };
@@ -40,7 +41,7 @@ private:
 
 
 	unordered_map<_int, CMarker*>			m_Markers = {};							// 실제로 저장된, 저장될 마커
-	vector<CCell*>							m_pCells = {};							// 현재 맵에 깔려있는 셀
+	vector<CCell*>							m_PlacedCells = {};							// 현재 맵에 깔려있는 셀
 	vector<CNaviDot*>						m_Dots = {};							// 현재 맵에 깔려있는 도트
 	vector<CChunk_Terrain*>					m_pGeneratedTerrain = {};				// 바이너리 로더에 의해 불러와진 맵, 도트 피킹가능
 
@@ -63,6 +64,7 @@ private:
 	void PlaceDot();
 	void ReplaceDot(CNaviDot* pDot);
 	void KeyInput();
+	_bool EraseCell(_uint iCellIndex);
 
 
 	vector<CNaviDot*>::iterator Find_Dot(_uint& iIndex, _float3& vHittedPosition);

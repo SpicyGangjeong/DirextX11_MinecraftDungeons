@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "Skeleton.h"
 #include "Zombie.h"
+#include "Valtan.h"
 #include "Layer.h"
 #include "Portal.h"
 
@@ -92,11 +93,20 @@ HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 		}
 
 		} break;
-	case MONSTER_DESC::REDSTONEMONSTROSITY:
-		{
-
-		} break;
 	case MONSTER_DESC::VALTAN:
+		{
+		CValtan* pMonster = { nullptr };
+		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vScale = m_Desc.vScale;
+		MarkerDesc.vTranslation = m_Desc.vTranslation;
+		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+		MarkerDesc.pCells = pCells;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+			return E_FAIL;
+		}
+		} break;
+	case MONSTER_DESC::REDSTONEMONSTROSITY:
 		{
 
 		} break;

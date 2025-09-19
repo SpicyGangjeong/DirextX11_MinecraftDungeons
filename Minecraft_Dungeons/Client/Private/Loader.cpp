@@ -35,10 +35,13 @@
 #include "Weapon_Steve.h"
 #include "Weapon_Reaper.h"
 #include "Weapon_Bow.h"
+#include "Weapon_Valtan.h"
 #include "Collider_Player.h"
 #include "Camera_Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
+#include "Valtan.h"
+#include "Body_Valtan.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
 #include "Zombie.h"
@@ -310,6 +313,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.bin", TEXT("Desc_Reaper_Dagger")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.bin", TEXT("Desc_Valtan_Weapon")))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/TNTBox/TNTBox.bin", TEXT("Desc_TNTBox")))) {
 		return E_FAIL;
 	}
@@ -323,6 +329,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Zombie/Zombie.bin", TEXT("Desc_Zombie")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Valtan/Valtan.bin", TEXT("Desc_Valtan")))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
@@ -355,6 +364,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Reaper>(g_iStaticLevel, CWeapon_Reaper::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Valtan>(g_iStaticLevel, CWeapon_Valtan::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Bow>(g_iStaticLevel, CWeapon_Bow::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -362,6 +374,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_RedStoneMonstrosity>(g_iStaticLevel, CBody_RedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CValtan>(g_iStaticLevel, CValtan::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Valtan>(g_iStaticLevel, CBody_Valtan::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkeleton>(g_iStaticLevel, CSkeleton::Create(m_pDevice, m_pContext)))) {

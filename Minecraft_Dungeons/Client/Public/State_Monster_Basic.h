@@ -25,15 +25,15 @@ public:
 	};
 public:
 	typedef struct tagState_Monster_Basic_Desc : public CState::STATEDESC {
-		CModel* pModel = { nullptr };
-		const _float* pTargetDistance = { nullptr };
-		const _float4* pTargetPos = { nullptr };
-		const _int* iOwnerHp = { nullptr };
-		size_t* stateMask = { nullptr };
+		CModel*				pModel = { nullptr };
+		const _float*		pTargetDistance = { nullptr };
+		const _float4*		pTargetPos = { nullptr };
+		const _int*			iOwnerHp = { nullptr };
+		size_t*				stateMask = { nullptr };
 
-		_float		fLerpDuration = {};
-		_uint		iCurrentAnimIndex = {};
-		_bool		bLoopAnim = {};
+		_float				fLerpDuration = {};
+		_uint				iCurrentAnimIndex = {};
+		_bool				bLoopAnim = {};
 	}STATE_MONSTER_BASIC_DESC;
 protected:
 	CState_Monster_Basic(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -47,9 +47,9 @@ public:
 
 protected:
 	virtual HRESULT OnAttacked()PURE;
+	virtual HRESULT OnDamaged();
 	void GazeTarget();
 	void ChangeAnim();
-	virtual HRESULT OnDamaged();
 
 protected:
 	_uint			m_iCurrentAnimIndex = { 2 };

@@ -10,17 +10,17 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CWeapon_Bow final : public CPartObject
+class CWeapon_Valtan final : public CPartObject
 {
 public:
-	typedef struct tagWeapon_Bow_Desc : public CPartObject::PARTOBJECT_DESC
+	typedef struct tagWeapon_Valtan_Desc : public CPartObject::PARTOBJECT_DESC
 	{
 		const _float4x4* pSocketMatrix = { nullptr };
-	}Weapon_Bow_DESC;
+	}Weapon_Valtan_DESC;
 private:
-	CWeapon_Bow(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CWeapon_Bow(const CWeapon_Bow& rhs);
-	virtual ~CWeapon_Bow() = default;
+	CWeapon_Valtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CWeapon_Valtan(const CWeapon_Valtan& rhs);
+	virtual ~CWeapon_Valtan() = default;
 
 public:
 	virtual HRESULT Initialize_Prototype() override;
@@ -45,8 +45,8 @@ private:
 	HRESULT Bind_ShaderResources();
 
 public:
-	static CWeapon_Bow* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CWeapon_Bow* Clone(void* pArg, class CGameObject* pOWner) override;
+	static CWeapon_Valtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CWeapon_Valtan* Clone(void* pArg, class CGameObject* pOWner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

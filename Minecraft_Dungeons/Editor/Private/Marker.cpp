@@ -161,6 +161,11 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	ApplyChange_NotIndex();
 	return S_OK;
 }
+void CMarker::Set_Dead()
+{
+	m_isDead = true;
+}
+
 CMarker* CMarker::Clone(void* pArg, CGameObject* pOwner)
 {
 	CMarker* pInstance = new CMarker(*this);

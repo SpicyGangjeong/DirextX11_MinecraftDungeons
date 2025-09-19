@@ -50,7 +50,7 @@ HRESULT CLevel_LevelViewer::Render()
 HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag) 
 {
 	CTerrain::TERRAIN_DESC Desc = {};
-	Desc.pCells = &m_pCells;
+	Desc.pCells = &m_PlacedCells;
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &Desc, nullptr, (CGameObject**)(&m_pTerrain)))) {
 		return E_FAIL;
 	}
@@ -197,7 +197,17 @@ void CLevel_LevelViewer::KeyInput()
 				}
 			}
 		}
-		else  {
+		else if (m_pGameInstance->Key_Pressing(DIK_LALT)) {
+			if (nullptr == m_pTerrain) {
+				return;
+			}
+			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+				_float3 vPos = {};
+				if (FAILED(m_pTerrain->IsPicked(m_iSelectedCell, vPos))) {
+					return;
+				}
+			}
+		} else  {
 			if (nullptr != m_pSelectedMainDot) {
 				m_pSelectedMainDot->ExternKeyInput();
 			}
@@ -209,6 +219,28 @@ void CLevel_LevelViewer::KeyInput()
 			m_pTerrain->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		}
 	}
+}
+
+_bool CLevel_LevelViewer::EraseCell(_uint iCellIndex)
+{
+	if (iCellIndex == INT_MAX) {
+		return false;
+	}
+	SAFE_RELEASE(m_PlacedCells[iCellIndex]);
+	m_PlacedCells.erase(m_PlacedCells.begin() + iCellIndex);
+	m_iCellIndex--;
+	for (_uint i = 0; i < m_PlacedCells.size(); ++i) {
+		m_PlacedCells[i]->ReallocatedCellIndex(i);
+	}
+	m_iSelectedCell = INT_MAX;
+
+	unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(iCellIndex);
+	if (m_Markers.end() != iter) {
+		(*iter).second->Set_Dead();
+		m_Markers.erase(iter);
+		m_pSelectedMarker = nullptr;
+	}
+	return true;
 }
 
 void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
@@ -228,7 +260,7 @@ HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
 	if (GUI::Button("Save_Cells")) {
 		SaveCellsAsBinary();
 	}
-	if (true == m_pCells.empty()) {
+	if (true == m_PlacedCells.empty()) {
 		if (GUI::Button("Load_Cells")) {
 			LoadCellsAsBinary();
 		}
@@ -272,14 +304,14 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
 			}
 			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
-			m_pCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
+			m_PlacedCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
 		}
 	}
-	if (NOT(m_pCells.empty())) {
-		if (GUI::Button("EraseLastCell")) {
-			SAFE_RELEASE(m_pCells.back());
-			m_pCells.pop_back();
-			m_iCellIndex--;
+	if (NOT(m_PlacedCells.empty())) {
+		GUI::Text("%d", m_iSelectedCell);
+		GUI::SameLine();
+		if (GUI::Button("EraseCell")) {
+			EraseCell(m_iSelectedCell);
 		}
 	}
 	GUI::End();
@@ -386,10 +418,10 @@ HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
 
 	DWORD	dwByte(0);
 
-	_uint iSize = (_uint)m_pCells.size();
+	_uint iSize = (_uint)m_PlacedCells.size();
 	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
 	for (_uint i = 0; i < iSize; ++i) {
-		if (FAILED(m_pCells[i]->SaveAsBinary(hFile, dwByte))) {
+		if (FAILED(m_PlacedCells[i]->SaveAsBinary(hFile, dwByte))) {
 			CloseHandle(hFile);
 			return E_FAIL;
 		}
@@ -414,7 +446,7 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
 	
 	if (nullptr != pCells) {
-		m_pCells = *pCells;
+		m_PlacedCells = *pCells;
 		m_iCellIndex = (_uint)pCells->size();
 	}
 

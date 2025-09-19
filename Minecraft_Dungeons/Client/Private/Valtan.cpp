@@ -1,16 +1,16 @@
 #include "pch.h"
 #include "Valtan.h"
 #include "Body_Valtan.h"
+#include "Weapon_Valtan.h"
 #include "State_Valtan_Idle.h"
-#include "State_Valtan_Awake.h"
-#include "State_Valtan_Catapult.h"
-#include "State_Valtan_Down.h"
 #include "State_Valtan_Run.h"
-#include "State_Valtan_Stun.h"
-#include "State_Valtan_Shorkwave.h"
-#include "State_Valtan_Shot.h"
-#include "State_Valtan_Shotgun.h"
+#include "State_Valtan_Strike.h"
+#include "State_Valtan_Tackle.h"
 #include "FSM.h"
+#include "HitBox.h"
+#include "Marker.h"
+#include "Layer.h"
+#include "Player.h"
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -30,13 +30,32 @@ void CValtan::Priority_Update(_float fTimeDelta)
 void CValtan::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	}
+	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
 void CValtan::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);
+	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
 }
 
+HRESULT CValtan::Render()
+{
+#ifdef _DEBUG
+	m_pColliderCom->Render();
+#endif
+	return S_OK;
+}
 HRESULT CValtan::Bind_ShaderResources()
 {
 	return S_OK;
@@ -53,7 +72,10 @@ HRESULT CValtan::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	m_iStateMask = CState_Valtan::Valtan_STATE::AWAKE;
+	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
+
+	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
+	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -62,15 +84,50 @@ HRESULT CValtan::Initialize(void* pArg)
 	if (FAILED(Ready_PartObjects())) {
 		return E_FAIL;
 	}
-
-
-	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(30.f, 0.f, 30.f, 1.f));
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale),
+		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
+		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 
 	return S_OK;
 }
 
-HRESULT CValtan::Render()
+
+void CValtan::OnCollision(CGameObject* pOther)
 {
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
+
+	}
+}
+
+void CValtan::OnHit(CGameObject* pOther)
+{
+}
+
+HRESULT CValtan::Ready_Components(void* pArg)
+{
+	{
+		/* Com_Navigation */
+		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
+		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBounding_Sphere::BOUNDING_SPHERE_DESC SphereDesc = {};
+		SphereDesc.eType = COLLIDER::SPHERE;
+		SphereDesc.fRadius = 1.7f;
+		SphereDesc.vCenter = { 0.f, SphereDesc.fRadius * 0.5f, 0.f };
+
+		/* Com_OBB */
+		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &SphereDesc))) {
+			return E_FAIL;
+		}
+	}
+
 	return S_OK;
 }
 
@@ -95,7 +152,10 @@ HRESULT CValtan::Ready_PartObjects()
 			return E_FAIL;
 		}
 	}
-	/* STates */
+	if (FAILED(Ready_SubParts())) {
+		return E_FAIL;
+	}
+	/* States */
 	{
 		Ready_States();
 		m_pFSMPart->ChangeState(m_iStateMask);
@@ -103,80 +163,88 @@ HRESULT CValtan::Ready_PartObjects()
 	return S_OK;
 }
 
-void CValtan::Ready_States()
+HRESULT CValtan::Ready_SubParts()
 {
 	{
-		CState_Valtan_Awake::State_Valtan_Awake_DESC Desc = {};
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::AWAKE, (CState*)CState_Valtan_Awake::Create(m_pDevice, m_pContext, &Desc));
+		CWeapon_Valtan::Weapon_Valtan_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_wp_r_01");
+
+		if (FAILED(Add_PartObject<CWeapon_Valtan>("Weapon_Valtan", g_iStaticLevel, &m_pWeaponPart, &Desc))) {
+			return E_FAIL;
+		}
 	}
-	{
-		CState_Valtan_Catapult::State_Valtan_Catapult_DESC Desc = {};
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::CATAPULT, (CState*)CState_Valtan_Catapult::Create(m_pDevice, m_pContext, &Desc));
-	}
-	{
-		CState_Valtan_Down::State_Valtan_Down_DESC Desc = {};
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::DOWN, (CState*)CState_Valtan_Down::Create(m_pDevice, m_pContext, &Desc));
-	}
+	return S_OK;
+}
+
+void CValtan::Ready_States()
+{
+	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	//m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Valtan_Idle::State_Valtan_Idle_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::IDLE, (CState*)CState_Valtan_Idle::Create(m_pDevice, m_pContext, &Desc));
-	}
-	{
-		CState_Valtan_Stun::State_Valtan_Stun_DESC Desc = {};
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::STUN, (CState*)CState_Valtan_Stun::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 4 };
+		Desc.bLoopAnim = { true };
+		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::IDLE, (CState*)CState_Valtan_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
 		CState_Valtan_Run::State_Valtan_Run_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::RUN, (CState*)CState_Valtan_Run::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 26 };
+		Desc.bLoopAnim = { true };
+		Desc.fMinimumApproacingDistance = { 12.f };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::RUN, (CState*)CState_Valtan_Run::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Shorkwave::State_Valtan_Shorkwave_DESC Desc = {};
+		CState_Valtan_Strike::State_Valtan_Strike_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::SHORKWAVE, (CState*)CState_Valtan_Shorkwave::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 12 };
+		Desc.bLoopAnim = { true };
+		Desc.funcAttackBehavior = [this]() { AttackBehavior(); };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::JUMPSTRIKE, (CState*)CState_Valtan_Strike::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Shot::State_Valtan_Shot_DESC Desc = {};
+		CState_Valtan_Tackle::State_Valtan_Tackle_DESC Desc = {};
+		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::SHOT, (CState*)CState_Valtan_Shot::Create(m_pDevice, m_pContext, &Desc));
+		Desc.fLerpDuration = { 0.06f };
+		Desc.iCurrentAnimIndex = { 22 };
+		Desc.bLoopAnim = { true };
+		Desc.funcAttackBehavior = [this]() { AttackBehavior(); };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::TACKLE, (CState*)CState_Valtan_Tackle::Create(m_pDevice, m_pContext, &Desc));
 	}
-	{
-		CState_Valtan_Shotgun::tagState_Valtan_Shotgun_Desc Desc = {};
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.fTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		m_pStates.emplace(CState_Valtan::Valtan_STATE::SHOTGUN, (CState*)CState_Valtan_Shotgun::Create(m_pDevice, m_pContext, &Desc));
-	}
+}
+
+void CValtan::IdleBehavior()
+{
+
+}
+void CValtan::AttackBehavior()
+{
 }
 
 CValtan* CValtan::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -208,7 +276,11 @@ void CValtan::Free()
 {
 	__super::Free();
 
+
+	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
+	SAFE_RELEASE(m_pNavigationCom);
+	SAFE_RELEASE(m_pWeaponPart);
 	SAFE_RELEASE(m_pBodyPart);
 }
 

@@ -94,7 +94,7 @@ HRESULT CBody_Valtan::Ready_Components(void* pArg)
 	}
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
-		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_RedStoneMonstosity"))))) {
+		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);

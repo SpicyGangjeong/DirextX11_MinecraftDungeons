@@ -22,18 +22,28 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-
+	virtual void OnCollision(CGameObject* pOther = nullptr)override;
+	virtual void OnHit(CGameObject* pOther)override;
 private:
 	class CFSM* m_pFSMPart = { nullptr };
 	class CBody_Valtan* m_pBodyPart = { nullptr };
+	class CWeapon_Valtan* m_pWeaponPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
+	CCollider* m_pColliderCom = { nullptr };
+	CNavigation* m_pNavigationCom = { nullptr };
+
+	CModel* m_pModel = { nullptr };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
-	void Ready_States();
+	HRESULT Ready_SubParts();
+	void	Ready_States();
+	void	IdleBehavior();
+	void	AttackBehavior();
 
 public:
 	static CValtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -25,6 +25,7 @@ public:
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 #ifdef _DEBUG
 public:
+	void ReallocatedCellIndex(_uint iIndex);
 	void Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType = D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
 	HRESULT Render();
 #endif

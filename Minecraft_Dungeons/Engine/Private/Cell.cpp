@@ -152,6 +152,11 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	return S_OK;
 }
 
+void CCell::ReallocatedCellIndex(_uint iIndex)
+{
+	m_iIndex = iIndex;
+}
+
 void CCell::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType) {
 	m_pVIBuffer->Change_PrimitiveTopology(eType);
 }

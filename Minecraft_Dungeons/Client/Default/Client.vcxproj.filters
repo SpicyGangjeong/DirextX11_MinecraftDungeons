@@ -367,9 +367,6 @@
     <Filter Include="04.Mechanic\State\NPC\NormalMonster\00.SHOT">
       <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\NormalMonster\05.WALK">
-      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\NPC\NormalMonster\01.HURT">
       <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
     </Filter>
@@ -387,6 +384,24 @@
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
       <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan">
+      <UniqueIdentifier>{b18b39db-cf6d-41c5-b172-8a0c83794162}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\01.RUN">
+      <UniqueIdentifier>{11b69e29-d4e4-49da-9c28-8b74bdca9391}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\03.TACKLE">
+      <UniqueIdentifier>{8dc9c99c-74fc-4107-b798-d9e047ffda0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\00.STRIKE">
+      <UniqueIdentifier>{b4d18091-5447-40b7-835c-35e3ff5e87d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\02.IDLE">
+      <UniqueIdentifier>{0e3e35e8-9c60-450a-91f3-ae564a410ac3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\05.RUN">
+      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -694,7 +709,7 @@
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Monster_Run.h">
-      <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.RUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Monster_Stun.h">
       <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
@@ -734,6 +749,21 @@
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Valtan.h">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\State_Valtan.h">
+      <Filter>04.Mechanic\State\NPC\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Idle.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Run.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\01.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Tackle.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Strike.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.STRIKE</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1039,7 +1069,7 @@
       <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Monster_Run.cpp">
-      <Filter>04.Mechanic\State\NPC\NormalMonster\05.WALK</Filter>
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.RUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Monster_Stun.cpp">
       <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
@@ -1079,6 +1109,21 @@
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Valtan.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\01.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Tackle.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Strike.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.STRIKE</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

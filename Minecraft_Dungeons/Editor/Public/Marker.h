@@ -32,6 +32,7 @@ public:
 	const MARKER_DESC* Get_MarkerDesc();
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	void Set_Dead();
 
 private:
 	CModel*			m_pModelCom = { nullptr };
