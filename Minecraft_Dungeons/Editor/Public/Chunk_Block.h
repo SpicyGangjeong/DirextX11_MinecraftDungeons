@@ -16,7 +16,7 @@ class CChunk_Block final : public CPartObject
 public:
 	typedef struct tagChunkBlockDesc : public CPartObject::PARTOBJECT_DESC
 	{
-
+		vector<BLOCKINFO> vBlockContainer = {};
 	}CHUNKBLOCK_DESC;
 private:
 	CChunk_Block(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -24,10 +24,7 @@ private:
 	virtual ~CChunk_Block() = default;
 
 public:
-	void Set_Info( vector<BLOCKINFO>& infos);
 	void Set_ParentTransform(class CTransform* pTransform);
-	HRESULT CheckInstanceCapacity(_uint iNeed);
-	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -37,6 +34,7 @@ public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT Ready_InstancedMap();
 
 
 private:

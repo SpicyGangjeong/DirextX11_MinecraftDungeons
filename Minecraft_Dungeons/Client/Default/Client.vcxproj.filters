@@ -337,9 +337,6 @@
     <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Body_Valtan">
       <UniqueIdentifier>{d68b410c-56fb-4ff3-8ffc-42fc5d3e3910}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
-      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel">
       <UniqueIdentifier>{c3d27125-7dd0-4c65-88e6-b412964faac4}</UniqueIdentifier>
     </Filter>
@@ -387,6 +384,9 @@
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Zombie\Body_Zombie">
       <UniqueIdentifier>{dcfa6faa-ab9d-4d74-af3e-3b0800fa41e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
+      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -702,15 +702,6 @@
     <ClInclude Include="..\Public\Weapon_Bow.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Body_Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Weapon_Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
     </ClInclude>
@@ -734,6 +725,15 @@
     </ClInclude>
     <ClInclude Include="..\Public\IdentityFog.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1047,15 +1047,6 @@
     <ClCompile Include="..\Private\Weapon_Bow.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Body_Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
     </ClCompile>
@@ -1079,6 +1070,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\IdentityFog.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

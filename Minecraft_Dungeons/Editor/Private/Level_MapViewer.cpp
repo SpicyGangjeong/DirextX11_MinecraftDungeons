@@ -138,12 +138,12 @@ void CLevel_MapViewer::Ready_Maps()
 			CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
 			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
 			Desc.pParentTransform = nullptr;
+			Desc.vBlockContainer = vBlockContainer;
 			CChunk_Block* pPartObject = m_pGameInstance->Clone_Prototype<CChunk_Block>(g_iStaticLevel, &Desc, nullptr);
 			if (nullptr == pPartObject) {
 				assert(false);
 				return;
 			}
-			pPartObject->Set_Info(vBlockContainer);
 			for (auto& iter : vBlockContainer) {
 				if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
 					m_BlocksSet.emplace(iter.BlockID, 1);

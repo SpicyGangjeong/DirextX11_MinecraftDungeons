@@ -184,6 +184,36 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	return S_OK;
 }
 
+HRESULT CChunk_Block::Ready_InstancedMap()
+{
+	const int count = (_int)m_Info.size();
+	if (count <= 0) {
+		return S_OK;
+	}
+	vector<INSTANCEBLOCK> Instances(count);
+	for (int i = 0; i < count; ++i)
+	{
+		Instances[i].vInstancePosition = XMFLOAT3(
+			m_Info[i].BlockPos[0],
+			m_Info[i].BlockPos[1],
+			m_Info[i].BlockPos[2]);
+		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID;
+	}
+	m_InstanceCapacity = max((_uint)m_Info.size(), 1);
+
+	D3D11_BUFFER_DESC desc{};
+	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
+	desc.Usage = D3D11_USAGE_DEFAULT;
+	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	desc.CPUAccessFlags = 0;
+	D3D11_SUBRESOURCE_DATA SubResourceData = { };
+	SubResourceData.pSysMem = Instances.data();
+
+	if (FAILED(m_pDevice->CreateBuffer(&desc, &SubResourceData, &m_pInstanceBuffer))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 HRESULT CChunk_Block::Bind_ShaderResources()
 {
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
