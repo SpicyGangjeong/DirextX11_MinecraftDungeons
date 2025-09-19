@@ -191,7 +191,7 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 		);
 	}
 	
-	return E_NOTIMPL;
+	return S_OK;
 }
 
 void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
@@ -378,8 +378,9 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	CloseHandle(hFile);
 
+	item_Log.append("Save Success\t");
 	item_Log.append(szTextureFilePath);
-	item_Log.append("Save Success\n");
+	item_Log.append("\n");
 	//MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
 
 	return S_OK;
