@@ -159,6 +159,7 @@
     <ClInclude Include="..\Public\Body_Zombie.h" />
     <ClInclude Include="..\Public\HitBox.h" />
     <ClInclude Include="..\Public\Hostile.h" />
+    <ClInclude Include="..\Public\IdentityFog.h" />
     <ClInclude Include="..\Public\Level_Woods.h" />
     <ClInclude Include="..\Public\Marker.h" />
     <ClInclude Include="..\Public\Portal.h" />
@@ -280,6 +281,7 @@
     <ClCompile Include="..\Private\Body_Zombie.cpp" />
     <ClCompile Include="..\Private\HitBox.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
+    <ClCompile Include="..\Private\IdentityFog.cpp" />
     <ClCompile Include="..\Private\Level_Woods.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
     <ClCompile Include="..\Private\Portal.cpp" />

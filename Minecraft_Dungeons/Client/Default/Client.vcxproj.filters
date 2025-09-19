@@ -732,6 +732,9 @@
     <ClInclude Include="..\Public\Body_Zombie.h">
       <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\IdentityFog.h">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1073,6 +1076,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Body_Zombie.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\IdentityFog.cpp">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
