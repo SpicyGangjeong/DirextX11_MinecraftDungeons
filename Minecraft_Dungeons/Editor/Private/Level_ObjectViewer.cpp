@@ -214,6 +214,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		{
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(90)));
 		} break;
+	case 7:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(-90)));
+		} break;
 	case 9:
 		{
 			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);

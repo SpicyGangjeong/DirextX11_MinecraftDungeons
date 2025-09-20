@@ -67,32 +67,33 @@ HRESULT  CMarker::GenerateMonsters(vector<CCell*>* pCells)
 	switch (MONSTER_DESC(m_Desc.iUnitDescribe))
 	{
 	case MONSTER_DESC::SKELECTON:
-		{
-			CSkeleton* pMonster = { nullptr };
-			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-			MarkerDesc.vScale = m_Desc.vScale;
-			MarkerDesc.vTranslation = m_Desc.vTranslation;
-			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-			MarkerDesc.pCells = pCells;
-			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-				return E_FAIL;
-			}
-	} break;
+		//{
+		//	CSkeleton* pMonster = { nullptr };
+		//	CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		//	MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		//	MarkerDesc.vScale = m_Desc.vScale;
+		//	MarkerDesc.vTranslation = m_Desc.vTranslation;
+		//	MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+		//	MarkerDesc.pCells = pCells;
+		//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+		//		return E_FAIL;
+		//	}
+		//} 
+		break;
 	case MONSTER_DESC::ZOMBIE:
-		{
-		CZombie* pMonster = { nullptr };
-		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-		MarkerDesc.vScale = m_Desc.vScale;
-		MarkerDesc.vTranslation = m_Desc.vTranslation;
-		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = pCells;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-			return E_FAIL;
-		}
-
-		} break;
+		//{
+		//	CZombie* pMonster = { nullptr };
+		//	CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		//	MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		//	MarkerDesc.vScale = m_Desc.vScale;
+		//	MarkerDesc.vTranslation = m_Desc.vTranslation;
+		//	MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+		//	MarkerDesc.pCells = pCells;
+		//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+		//		return E_FAIL;
+		//	}
+		//} 
+		break;
 	case MONSTER_DESC::VALTAN:
 		{
 		CValtan* pMonster = { nullptr };

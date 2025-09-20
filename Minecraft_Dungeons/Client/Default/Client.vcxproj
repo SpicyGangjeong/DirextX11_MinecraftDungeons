@@ -189,7 +189,7 @@
     <ClInclude Include="..\public\State_Valtan.h" />
     <ClInclude Include="..\Public\State_Valtan_Idle.h" />
     <ClInclude Include="..\Public\State_Valtan_Run.h" />
-    <ClInclude Include="..\Public\State_Valtan_Strike.h" />
+    <ClInclude Include="..\Public\State_Valtan_Stackable.h" />
     <ClInclude Include="..\Public\State_Valtan_Tackle.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\Valtan.h">
@@ -331,7 +331,7 @@
     <ClCompile Include="..\Private\State_Valtan.cpp" />
     <ClCompile Include="..\Private\State_Valtan_Idle.cpp" />
     <ClCompile Include="..\Private\State_Valtan_Run.cpp" />
-    <ClCompile Include="..\Private\State_Valtan_Strike.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Stackable.cpp" />
     <ClCompile Include="..\Private\State_Valtan_Tackle.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\Valtan.cpp">

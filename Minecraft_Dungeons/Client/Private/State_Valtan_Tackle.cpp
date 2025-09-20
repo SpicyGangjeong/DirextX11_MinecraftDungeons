@@ -23,6 +23,7 @@ HRESULT CState_Valtan_Tackle::Enter()
 {
 	Enable_State(VALTAN_STATE::TACKLE);
 	ChangeAnim();
+	GazeTarget();
 	return S_OK;
 }
 
@@ -31,7 +32,6 @@ HRESULT CState_Valtan_Tackle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	GazeTarget();
 	m_funcAttackBehavior();
 	return S_OK;
 }

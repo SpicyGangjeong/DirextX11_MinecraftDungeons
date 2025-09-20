@@ -242,6 +242,7 @@
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
+    <Text Include="..\Bin\AnimIndex.txt" />
     <Text Include="ObjectParse.csv" />
   </ItemGroup>
   <ItemGroup>

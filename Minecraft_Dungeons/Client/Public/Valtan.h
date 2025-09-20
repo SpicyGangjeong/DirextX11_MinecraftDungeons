@@ -34,6 +34,7 @@ private:
 	CNavigation* m_pNavigationCom = { nullptr };
 
 	CModel* m_pModel = { nullptr };
+	_bool m_bSkillConductor = { false };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
@@ -41,9 +42,18 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
+	void	GazeTarget();
 	void	Ready_States();
 	void	IdleBehavior();
-	void	AttackBehavior();
+	void	TackleBehavior();
+	_bool	GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
+	void	Create_TackleHitBox();
+	_bool	SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
+	void	Create_SpinHitBox();
+	void	ApproachToPlayer(_float fDeltaTime);
+	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
+	void	Create_FinalStartHitBox();
+	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
 
 public:
 	static CValtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

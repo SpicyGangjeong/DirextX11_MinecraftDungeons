@@ -18,15 +18,16 @@ public:
 		BATTLE				= 1ULL << 2,
 		IDLE				= 1ULL << 3,
 		RUN					= 1ULL << 4,
-		BULLDOZE			= 1ULL << 5,
+		FINALSTART			= 1ULL << 5,
 		CROSSSTRIKE			= 1ULL << 6,
 		FRONTSTRIKE			= 1ULL << 7,
 		HEAVYSTRIKE			= 1ULL << 8,
 		JUMPSTRIKE			= 1ULL << 9,
 		SPIN				= 1ULL << 10,
-		TACKLE				= 1ULL << 11,
-		TURN				= 1ULL << 12,
-		HURT				= 1ULL << 13,
+		GAZEATTACK			= 1ULL << 11,
+		TACKLE				= 1ULL << 12,
+		TURN				= 1ULL << 13,
+		HURT				= 1ULL << 14,
 	};
 public:
 	typedef struct tagState_Valtan_Desc : public CState::STATEDESC {

@@ -394,14 +394,14 @@
     <Filter Include="04.Mechanic\State\NPC\Valtan\03.TACKLE">
       <UniqueIdentifier>{8dc9c99c-74fc-4107-b798-d9e047ffda0b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Valtan\00.STRIKE">
-      <UniqueIdentifier>{b4d18091-5447-40b7-835c-35e3ff5e87d3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\NPC\Valtan\02.IDLE">
       <UniqueIdentifier>{0e3e35e8-9c60-450a-91f3-ae564a410ac3}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\NormalMonster\05.RUN">
       <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\04.Stackable">
+      <UniqueIdentifier>{61d10cfa-32da-4ce3-8828-2a555f77a1ad}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -762,8 +762,8 @@
     <ClInclude Include="..\Public\State_Valtan_Tackle.h">
       <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Valtan_Strike.h">
-      <Filter>04.Mechanic\State\NPC\Valtan\00.STRIKE</Filter>
+    <ClInclude Include="..\Public\State_Valtan_Stackable.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1122,8 +1122,8 @@
     <ClCompile Include="..\Private\State_Valtan_Tackle.cpp">
       <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Valtan_Strike.cpp">
-      <Filter>04.Mechanic\State\NPC\Valtan\00.STRIKE</Filter>
+    <ClCompile Include="..\Private\State_Valtan_Stackable.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -274,6 +274,9 @@
     <Text Include="ObjectParse.csv">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </Text>
+    <Text Include="..\Bin\AnimIndex.txt">
+      <Filter>01.Level\03.ObjectViewer</Filter>
+    </Text>
   </ItemGroup>
   <ItemGroup>
     <None Include="BlockMap.json">
