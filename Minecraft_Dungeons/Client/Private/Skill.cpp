@@ -99,6 +99,22 @@ HRESULT CSkill::Render_CoolTime(class CTransform* pTransform, const _char* pCons
 
 HRESULT CSkill::Initialize(void* pArg) 
 {
+	return S_OK;
+}
+
+_uint CSkill::Get_SkillSerialCode()
+{
+	return m_iSerialCode;
+}
+
+void CSkill::Change_Level()
+{
+}
+
+
+
+HRESULT CSkill::Initialize_Prototype(void* pArg)
+{
 	if (nullptr == pArg) {
 		return E_FAIL;
 	}

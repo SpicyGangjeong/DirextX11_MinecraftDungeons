@@ -44,8 +44,10 @@ public:
 
 public: // INFO_PLAYER
 	_float	Get_Status(_uint iType);
+	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
+	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Stance();

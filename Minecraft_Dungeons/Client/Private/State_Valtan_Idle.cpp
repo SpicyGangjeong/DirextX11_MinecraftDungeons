@@ -24,7 +24,7 @@ HRESULT CState_Valtan_Idle::Await()
 
 HRESULT CState_Valtan_Idle::Enter()
 {
-	Enable_State(VALTAN_STATE::IDLE);
+	Enable_State(m_eStateType);
 	ChangeAnim();
 	return S_OK;
 }
@@ -41,7 +41,7 @@ HRESULT CState_Valtan_Idle::Update(_float fDeltaTime)
 
 HRESULT CState_Valtan_Idle::Exit()
 {
-	Disable_State(VALTAN_STATE::IDLE);
+	Disable_State(m_eStateType);
 	return S_OK;
 }
 

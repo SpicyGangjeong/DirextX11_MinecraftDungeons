@@ -69,6 +69,7 @@ HRESULT CState_Valtan::Initialize(void* pArg)
 	m_LerpDuration = pDesc->fLerpDuration;
 	m_iCurrentAnimIndex = pDesc->iCurrentAnimIndex;
 	m_bLoopAnim = pDesc->bLoopAnim;
+	m_eStateType = pDesc->eStateType;
 	return S_OK;
 }
 

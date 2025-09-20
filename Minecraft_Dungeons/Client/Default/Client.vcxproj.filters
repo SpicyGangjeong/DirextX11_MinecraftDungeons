@@ -232,9 +232,6 @@
     <Filter Include="04.Mechanic\Skill\14.Skill_RageSpear">
       <UniqueIdentifier>{99e77670-def4-4bd3-acf3-3bf1d1551d91}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\Skill\NewFilter1">
-      <UniqueIdentifier>{04651f2b-fbe0-4095-b729-bc647672b9b3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
       <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
     </Filter>
@@ -402,6 +399,9 @@
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\Valtan\04.Stackable">
       <UniqueIdentifier>{61d10cfa-32da-4ce3-8828-2a555f77a1ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\29.Skill_Nightmare_Second">
+      <UniqueIdentifier>{35a77697-2236-4702-b5bf-c96c5e494ec7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -765,6 +765,9 @@
     <ClInclude Include="..\Public\State_Valtan_Stackable.h">
       <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Skill_Nightmare_Second.h">
+      <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1124,6 +1127,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Valtan_Stackable.cpp">
       <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Nightmare_Second.cpp">
+      <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -24,7 +24,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual void OnCollision(CGameObject* pOther = nullptr)override;
-	virtual void OnHit(CGameObject* pOther)override;
+	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
 
 private:
 	class CFSM* m_pFSMPart = { nullptr };

@@ -21,7 +21,7 @@ HRESULT CState_Valtan_Stackable::Await()
 
 HRESULT CState_Valtan_Stackable::Enter()
 {
-	Enable_State(VALTAN_STATE::SPIN);
+	Enable_State(m_eStateType);
 	ChangeAnim();
 	GazeTarget();
 	m_iCurrentAnimIndex = m_iInitialAnimIndex;
@@ -42,7 +42,7 @@ HRESULT CState_Valtan_Stackable::Update(_float fDeltaTime)
 
 HRESULT CState_Valtan_Stackable::Exit()
 {
-	Disable_State(VALTAN_STATE::SPIN);
+	Disable_State(m_eStateType);
 	m_iCurrentAnimIndex = m_iInitialAnimIndex;
 	m_iCurrentStack = m_iMaxStack;
 	return S_OK;
@@ -54,7 +54,7 @@ HRESULT CState_Valtan_Stackable::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	State_Valtan_Spin_DESC* pDesc = static_cast<State_Valtan_Spin_DESC*>(pArg);
+	STATE_VALTAN_STACKABLE_DESC* pDesc = static_cast<STATE_VALTAN_STACKABLE_DESC*>(pArg);
 	m_funcAttackBehavior	= pDesc->funcAttackBehavior;
 	m_iInitialAnimIndex		= pDesc->iCurrentAnimIndex;
 	m_iCurrentStack			= m_iMaxStack = pDesc->iMaxStack;

@@ -33,10 +33,13 @@ protected:
 	NO_COPY(CSkill)
 
 public:
+	virtual HRESULT Initialize(void* pArg);
 	virtual void Update(_float fTimeDelta)PURE;
+	virtual void Change_Level();
 	virtual void Set_Equip(_int iKey) { m_iInputKey = iKey; m_bEquipped = true; }
 	virtual void Set_UnEquip() { m_iInputKey = 0; m_bEquipped = false; }
 	virtual HRESULT UseSkill()PURE;
+	_uint		Get_SkillSerialCode();
 	void Reduce_CoolTime(_float fTimeDelta);
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
 	HRESULT Render_CoolTime(class CTransform* pTransform, const _char* pConstantTransformName, class CShader* pShader, _uint iPassIndex, class CVIBuffer* pVIBuffer, const _char* pConstantTextureName);
@@ -59,7 +62,7 @@ protected:
 
 
 protected:
-	virtual HRESULT Initialize(void* pArg);
+	virtual HRESULT Initialize_Prototype(void* pArg);
 
 public:
 	virtual void Free() override;

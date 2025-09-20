@@ -44,6 +44,10 @@ _float CInfoInstance::Get_Status(_uint iType)
 {
 	return m_pPlayerInfo->Get_Status(iType);
 }
+_uint CInfoInstance::Get_SkillSerialCode(_uint iDestSlot)
+{
+	return m_pPlayerInfo->Get_SkillSerialCode(iDestSlot);
+}
 HRESULT CInfoInstance::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
 	m_pPlayerInfo->Skill_Equip(iSkillSerialCode, iDestSlot);
@@ -56,6 +60,11 @@ HRESULT CInfoInstance::Skill_UnEquip(_uint iDestSlot)
 	return S_OK;
 }
 
+HRESULT CInfoInstance::Skill_Initialize(_uint iSkillSerialCode, void* pArg) 
+{
+	m_pPlayerInfo->Skill_Initialize(iSkillSerialCode, pArg);
+	return S_OK;
+}
 HRESULT CInfoInstance::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
 	m_pPlayerInfo->Designate_Slot(iKey, pSlot);

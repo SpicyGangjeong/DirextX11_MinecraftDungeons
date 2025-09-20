@@ -9,6 +9,7 @@
 #include "Skill_SilentSmasher.h"
 #include "Skill_DanceofFury.h"
 #include "Skill_Nightmare.h"
+#include "Skill_Nightmare_Second.h"
 #include "Skill_SetBlock.h"
 #include "Skill_Potion.h"
 #include "Skill_TNT.h"
@@ -41,6 +42,11 @@ _float CPlayerInfo::Get_Status(_uint iType)
     return m_fStats[iType];
 }
 
+_uint CPlayerInfo::Get_SkillSerialCode(_uint iDestSlot)
+{
+    return m_pEquippedSkills[iDestSlot]->Get_SkillSerialCode();
+}
+
 HRESULT CPlayerInfo::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
     CSkill* pSkill = m_pSkills[iSkillSerialCode]; // 스킬을 꺼내고
@@ -69,6 +75,13 @@ HRESULT CPlayerInfo::Skill_UnEquip(_uint iDestSlot)
         m_pEquippedSkills[iDestSlot] = nullptr; // 비워준 다음에
         SAFE_RELEASE(pExistedSkill); // 레퍼카운터 내려줌
     }
+    return S_OK;
+}
+
+HRESULT CPlayerInfo::Skill_Initialize(_uint iSkillSerialCode, void* pArg)
+{
+    CSkill* pExistedSkill = m_pSkills[iSkillSerialCode];
+    pExistedSkill->Initialize(pArg);
     return S_OK;
 }
 
@@ -109,6 +122,11 @@ void CPlayerInfo::Change_Level()
         SAFE_RELEASE(pSlot);
     }
     memset(m_pSkillSlots, 0, sizeof(m_pSkillSlots));
+    for (CSkill* pSkill : m_pSkills) {
+        if (nullptr != pSkill) {
+            pSkill->Change_Level();
+        }
+    }
 }
 
 void CPlayerInfo::Change_Stance()
@@ -241,6 +259,11 @@ HRESULT CPlayerInfo::Initialize() {
         CSkill_Potion::tagSkill_Potion_DESC SkillDesc = {};
         SkillDesc.iSerialCode = 28;
         m_pSkills[SkillDesc.iSerialCode] = CSkill_Potion::Create(m_pDevice, m_pContext, &SkillDesc);
+    }
+    {
+        CSkill_Nightmare_Second::tagSkill_Nightmare_Second_DESC SkillDesc = {};
+        SkillDesc.iSerialCode = 29;
+        m_pSkills[SkillDesc.iSerialCode] = CSkill_Nightmare_Second::Create(m_pDevice, m_pContext, &SkillDesc);
     }
     m_InventoryItems.reserve(INVEN_SIZE);
     CItem::ITEMDESC ItemDesc = {};

@@ -135,7 +135,7 @@ void CZombie::OnCollision(CGameObject* pOther)
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
 		Set_Target(pOther);
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		_ubyte damageType = pHitBox->Get_DamageType();
+		_u64Flag damageType = pHitBox->Get_DamageType();
 
 		// 넉백 혹은 그랩 공격이라면
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
@@ -160,7 +160,7 @@ void CZombie::OnCollision(CGameObject* pOther)
 	}
 }
 
-void CZombie::OnHit(CGameObject* pOther)
+void CZombie::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 }
 

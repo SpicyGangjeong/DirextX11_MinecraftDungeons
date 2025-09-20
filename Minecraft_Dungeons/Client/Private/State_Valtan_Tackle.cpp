@@ -21,7 +21,7 @@ HRESULT CState_Valtan_Tackle::Await()
 
 HRESULT CState_Valtan_Tackle::Enter()
 {
-	Enable_State(VALTAN_STATE::TACKLE);
+	Enable_State(m_eStateType);
 	ChangeAnim();
 	GazeTarget();
 	return S_OK;
@@ -38,7 +38,7 @@ HRESULT CState_Valtan_Tackle::Update(_float fDeltaTime)
 
 HRESULT CState_Valtan_Tackle::Exit()
 {
-	Disable_State(VALTAN_STATE::TACKLE);
+	Disable_State(m_eStateType);
 	return S_OK;
 }
 

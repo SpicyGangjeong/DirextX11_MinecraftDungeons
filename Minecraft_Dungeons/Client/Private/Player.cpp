@@ -25,7 +25,8 @@
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
 #include "State_Player_ShadowDot.h"
-#include "Hostile.h"
+#include "HitBox.h"
+#include "Skill_Nightmare_Second.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -110,6 +111,12 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pNightmareTarget) {
+		if (true == m_pNightmareTarget->isDead() || (CInfoInstance::GetInstance()->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
+			m_pNightmareTarget = nullptr;
+		}
+	}
+
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -138,7 +145,47 @@ HRESULT CPlayer::Render()
 #endif
 	return S_OK;
 }
+void CPlayer::OnCollision(CGameObject* pOther) 
+{
 
+}
+void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
+{
+	if (pCaller == nullptr) {
+
+	}
+	else {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pCaller);
+
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
+			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
+			Desc.pTarget = pOther;
+			CInfoInstance::GetInstance()->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
+			CInfoInstance::GetInstance()->Skill_Initialize(29, &Desc);
+
+			m_pNightmareTarget = pOther;
+			// 스킬 인포가 레퍼런스 카운터를 관리해주므로 여기서 들고있으면 안됨.
+			// 왜냐하면 레벨 이동할 때 얘가 쥐고 있으면 상호참조 때문에 관리가 안됨
+			// 심지어 스킬 인포가 이 변수 사용을 제어하기 때문에 댕글링이 날 이유도 없음
+		}
+	}
+}
+
+void CPlayer::BackStep()
+{
+	CTransform* pTargetTransform = m_pNightmareTarget->Get_Component<CTransform>();
+	CNavigation* pTargetNavigation = m_pNightmareTarget->Get_Component<CNavigation>();
+
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	_vector vTargetPos = pTargetTransform->Get_State(STATE::POSITION);
+
+	_vector vDir = XMVector3Normalize(XMVectorSetY(vTargetPos - vCurrentPos, 0.f));
+	_vector vNewPos = XMVectorSetW(vTargetPos + (vDir * 2.f), 1.f);
+	m_pTransformCom->Set_State(STATE::POSITION, vNewPos);
+	m_pTransformCom->LookAt(vTargetPos);
+	m_pNavigationCom->Set_CurrentCellIndex(pTargetNavigation->Get_CurrentCellIndex());
+}
 
 HRESULT CPlayer::Ready_PartObjects()
 {

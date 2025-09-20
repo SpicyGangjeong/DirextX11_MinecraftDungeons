@@ -75,7 +75,7 @@ HRESULT CPortal::Ready_Components(void* pArg)
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
 		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 0.f, 0.f };
-		HitBoxDesc.pInfo.ubyteDamageType = {  };
+		HitBoxDesc.pInfo.u64DamageType = {  };
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_AABB::BOUNDING_AABB_DESC* AABBDesc = new CBounding_AABB::BOUNDING_AABB_DESC();
 		AABBDesc->eType = COLLIDER::AABB;
@@ -103,7 +103,7 @@ void CPortal::OnCollision(CGameObject* pOther)
 {
 }
 
-void CPortal::OnHit(CGameObject* pOther)
+void CPortal::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
 		m_pGameInstance->Set_LevelToChange();

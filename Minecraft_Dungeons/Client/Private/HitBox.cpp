@@ -63,7 +63,7 @@ HRESULT CHitBox::Finalize()
 void CHitBox::OnCollision(CGameObject* pOther)
 {
 	if (nullptr != m_Info.pCaster) {
-		m_Info.pCaster->OnHit(pOther);
+		m_Info.pCaster->OnHit(pOther, this);
 	}
 
 	m_isDead = true;
@@ -88,7 +88,7 @@ HRESULT CHitBox::Initialize(void* pArg)
 HRESULT CHitBox::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransform = {};
-	DescTransform.fRadius = 5.f;
+	DescTransform.fRadius = FLT_MAX; // 디버그모드에서 실제 존재하지만 콜라이더가 렌더링안되는 경우도 있음
 	DescTransform.fRotationPerSec = 0.f;
 	DescTransform.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransform))) {
@@ -102,6 +102,7 @@ HRESULT CHitBox::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Info.worldMatrix));
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 
 	return S_OK;
 }

@@ -40,6 +40,7 @@ public:
 		_float				fLerpDuration = {};
 		_uint				iCurrentAnimIndex = {};
 		_bool				bLoopAnim = {};
+		VALTAN_STATE		eStateType = {};
 	}STATE_VALTAN_DESC;
 protected:
 	CState_Valtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -66,6 +67,7 @@ protected:
 	const _float*	m_pTargetDistance = { nullptr };
 	const _int*		m_pOwnerHp = { nullptr };
 	const _float4*	m_pTargetPos = { nullptr };
+	VALTAN_STATE	m_eStateType = {};
 
 protected:
 	virtual HRESULT Initialize(void* pArg) override;

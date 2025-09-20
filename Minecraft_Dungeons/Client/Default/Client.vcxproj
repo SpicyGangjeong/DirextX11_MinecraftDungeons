@@ -169,6 +169,7 @@
     <ClInclude Include="..\Public\Marker.h" />
     <ClInclude Include="..\Public\Portal.h" />
     <ClInclude Include="..\Public\Skeleton.h" />
+    <ClInclude Include="..\Public\Skill_Nightmare_Second.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h" />
@@ -311,6 +312,7 @@
     <ClCompile Include="..\Private\Marker.cpp" />
     <ClCompile Include="..\Private\Portal.cpp" />
     <ClCompile Include="..\Private\Skeleton.cpp" />
+    <ClCompile Include="..\Private\Skill_Nightmare_Second.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp" />

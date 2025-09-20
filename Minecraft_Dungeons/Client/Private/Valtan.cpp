@@ -104,7 +104,7 @@ void CValtan::OnCollision(CGameObject* pOther)
 	}
 }
 
-void CValtan::OnHit(CGameObject* pOther)
+void CValtan::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 }
 
@@ -198,6 +198,7 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::IDLE;
 		Desc.iCurrentAnimIndex = { 3 };
 		Desc.bLoopAnim = { true };
 		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
@@ -212,6 +213,7 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::RUN;
 		Desc.iCurrentAnimIndex = { 4 };
 		Desc.bLoopAnim = { true };
 		Desc.fMinimumApproacingDistance = { 12.f };
@@ -226,13 +228,14 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::TACKLE;
 		Desc.iCurrentAnimIndex = { 43 };
 		Desc.bLoopAnim = { false };
 		Desc.funcAttackBehavior = [this]() { TackleBehavior(); };
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::TACKLE, (CState*)CState_Valtan_Tackle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Stackable::State_Valtan_Spin_DESC Desc = {};
+		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
@@ -240,6 +243,7 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::FINALSTART;
 		Desc.iCurrentAnimIndex = { 8 };
 		Desc.bLoopAnim = { true };
 		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return FinalStartBehavior(iCurrentStack, iAnimIndex); };
@@ -247,7 +251,7 @@ void CValtan::Ready_States()
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::FINALSTART, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Stackable::State_Valtan_Spin_DESC Desc = {};
+		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
@@ -255,6 +259,7 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::SPIN;
 		Desc.iCurrentAnimIndex = { 40 };
 		Desc.bLoopAnim = { true };
 		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return SpinBehavior(iCurrentStack, iAnimIndex, fDeltaTime); };
@@ -262,7 +267,7 @@ void CValtan::Ready_States()
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::SPIN, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Stackable::State_Valtan_Spin_DESC Desc = {};
+		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
@@ -270,6 +275,7 @@ void CValtan::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::GAZEATTACK;
 		Desc.iCurrentAnimIndex = { 13 };
 		Desc.bLoopAnim = { true };
 		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return GazeAttackBehavior(iCurrentStack, iAnimIndex); };
@@ -421,7 +427,7 @@ void CValtan::Create_TackleHitBox()
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
@@ -494,7 +500,7 @@ void CValtan::Create_SpinHitBox()
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
@@ -642,7 +648,7 @@ void CValtan::Create_FinalStartHitBox()
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
@@ -664,7 +670,7 @@ void CValtan::Create_FinalStartHitBox()
 		HitBoxDesc.pInfo.fDuration = 2.f;
 		HitBoxDesc.pInfo.fSpeed = 0.5f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
 		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 1.f, 0.f };
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, XMMatrixIdentity());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
@@ -690,7 +696,7 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 		HitBoxDesc.pInfo.fDuration = 0.5f;
 		HitBoxDesc.pInfo.fSpeed = 1.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
 		//HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 0.f, 0.f };
 		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, -2.f, 0.f };
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, XMMatrixIdentity());
