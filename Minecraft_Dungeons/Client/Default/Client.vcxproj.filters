@@ -403,6 +403,12 @@
     <Filter Include="04.Mechanic\Skill\29.Skill_Nightmare_Second">
       <UniqueIdentifier>{35a77697-2236-4702-b5bf-c96c5e494ec7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\MobSpawner">
+      <UniqueIdentifier>{399e92ac-2379-4fd5-9096-e229ea36db4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner">
+      <UniqueIdentifier>{d0ad9bba-7280-458f-b945-6fd560b084f2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -768,6 +774,12 @@
     <ClInclude Include="..\Public\Skill_Nightmare_Second.h">
       <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\MobSpawner.h">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Spawner.h">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1130,6 +1142,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Skill_Nightmare_Second.cpp">
       <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MobSpawner.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Spawner.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -15,6 +15,7 @@ class CMarker final : public CBase
 		SKELECTON,
 		ZOMBIE,
 		VALTAN,
+		MOBSPAWNER,
 		REDSTONEMONSTROSITY,
 	};
 
