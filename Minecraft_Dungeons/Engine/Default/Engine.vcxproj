@@ -450,6 +450,7 @@
     <ClCompile Include="..\Private\VIBuffer_Terrain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\Bin\Resources\ShaderFiles\Engine_Shader_Defines.hlsli" />
     <None Include="..\Public\Assimp\color4.inl" />
     <None Include="..\Public\Assimp\config.h.in" />
     <None Include="..\Public\Assimp\material.inl" />

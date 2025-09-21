@@ -116,7 +116,6 @@ HRESULT CLevel_Woods::Render()
 HRESULT CLevel_Woods::Ready_Lights()
 {
 
-
 	return S_OK;
 }
 

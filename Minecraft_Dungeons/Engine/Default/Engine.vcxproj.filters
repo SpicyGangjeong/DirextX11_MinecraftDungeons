@@ -1036,6 +1036,9 @@
     <None Include="..\Public\Assimp\vector3.inl">
       <Filter>99.Define\ASSIMP</Filter>
     </None>
+    <None Include="..\Bin\Resources\ShaderFiles\Engine_Shader_Defines.hlsli">
+      <Filter>99.Define\SHADER</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Engine.rc">
