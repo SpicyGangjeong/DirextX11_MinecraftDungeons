@@ -59,11 +59,12 @@ public: // INFO_PLAYER
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
+
 	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	
-	vector<CCell*>* m_pCurrentCells = { nullptr };
+	vector<CCell*>*			m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

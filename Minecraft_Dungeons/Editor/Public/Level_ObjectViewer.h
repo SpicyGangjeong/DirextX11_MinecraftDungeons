@@ -33,7 +33,7 @@ private:
 	_string item_Log = "LOG\n";
 private:
 	virtual HRESULT Initialize() override;
-	HRESULT Ready_Lights();
+	void Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Render_Welcome();

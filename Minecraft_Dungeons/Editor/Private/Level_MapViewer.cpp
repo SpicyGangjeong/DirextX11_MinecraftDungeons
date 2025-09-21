@@ -19,6 +19,9 @@ HRESULT CLevel_MapViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
+	if (FAILED(Ready_Layer_Lights(LAYER_BACKGROUND))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -234,10 +237,20 @@ HRESULT CLevel_MapViewer::Describe_CombinedChunk()
 {
 	GUI::Begin("Chunk_Option");
 	static _int ChunkID = 0;
+	ChunkID = 0;
 	vector<CChunk*>::iterator iter = m_CombinedChunk.begin();
-	for (; iter != m_CombinedChunk.end(); ++iter) {
+	for (; iter != m_CombinedChunk.end();) {
 		GUI::PushID(ChunkID++);
 		(*iter)->Describe_Entity();
+		if (GUI::Button("EraseThis")) {
+			(*iter)->Set_Dead();
+			iter = m_CombinedChunk.erase(iter);
+			SAFE_RELEASE(m_pSelectedChunk);
+			m_pSelectedChunk = nullptr;
+		}
+		else {
+			++iter;
+		}
 		GUI::PopID();
 	}
 
@@ -259,6 +272,22 @@ HRESULT CLevel_MapViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
+
+	return S_OK;
+}
+
+HRESULT CLevel_MapViewer::Ready_Layer_Lights(const _wstring& strLayerTag)
+{
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	if (FAILED(m_pGameInstance->Add_Light(LightDesc)))
+		return E_FAIL;
 
 	return S_OK;
 }

@@ -99,8 +99,13 @@ HRESULT CValtan::Initialize(void* pArg)
 
 void CValtan::OnCollision(CGameObject* pOther)
 {
-	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
 
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
+		Set_Target(pOther);
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(pHitBox->Get_Damage(), bCritical);
 	}
 }
 

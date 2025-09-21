@@ -37,10 +37,16 @@ HRESULT CLevel_Woods::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	if (FAILED(Parse_Markers())) {
+	if (FAILED(Ready_Cells())) {
 		return E_FAIL;
 	}
 
+	if (FAILED(Ready_Layer_Player(LAYER_PLAYER))) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Layer_Monster(LAYER_MONSTER))) {
+		return E_FAIL;
+	}
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
@@ -114,13 +120,11 @@ HRESULT CLevel_Woods::Ready_Lights()
 	return S_OK;
 }
 
-HRESULT CLevel_Woods::Parse_Markers()
+HRESULT CLevel_Woods::Ready_Cells()
 {
 	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
 	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
-	for (CMarker* pMarker : m_Markers) {
-		pMarker->ParseToObject(m_pCells);
-	}
+	
 	return S_OK;
 }
 
@@ -142,6 +146,16 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_Woods::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(3)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	return S_OK;
 }
 
@@ -168,11 +182,31 @@ HRESULT CLevel_Woods::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_Woods::Ready_Layer_Player(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(1)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	return S_OK;
 }
 
 HRESULT CLevel_Woods::Ready_Layer_Monster(const _wstring& strLayerTag)
 {
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end();) {
+		if ((*iter)->Compare_UnitCode(2)) {
+			(*iter)->ParseToObject(m_pCells);
+			iter = m_Markers.erase(iter);
+		}
+		else {
+			iter++;
+		}
+	}
 	{
 		CRedStoneMonstrosity* pObject = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {

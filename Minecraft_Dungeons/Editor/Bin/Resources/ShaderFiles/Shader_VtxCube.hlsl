@@ -2,7 +2,15 @@
 matrix g_matWorld, g_matView, g_matProj;
 
 Texture2DArray g_DiffuseTextureArray;
+vector g_vMtrlAmbient = vector(1.f, 1.f, 1.f, 1.f);
+vector g_vMtrlSpecular = vector(1.f, 1.f, 1.f, 1.f);
 
+vector g_vCamPosition;
+
+vector g_vLightDir;
+vector g_vLightDiffuse;
+vector g_vLightAmbient;
+vector g_vLightSpecular;
 
 sampler DefaultSampler = sampler_state
 {
@@ -13,7 +21,7 @@ sampler DefaultSampler = sampler_state
 struct VS_IN
 {
     float3 vPosition : POSITION;
-    float3 vNoraml : NORMAL;
+    float3 vNormal : NORMAL;
     float3 vTangent : TANGENT;
     float2 vTexCoord : TEXCOORD0;
     
@@ -24,6 +32,7 @@ struct VS_IN
 struct VS_OUT
 {
     float4 vPosition : SV_Position;
+    float4 vNormal : NORMAL;
     float2 vTexCoord : TEXCOORD0;
     nointerpolation uint INSTANCETEXTUREINDEX : INSTANCETEXTUREINDEX;
 };
@@ -40,6 +49,7 @@ VS_OUT VS_MAIN(VS_IN In)
     matWV = mul(g_matWorld, g_matView);
     matWVP = mul(matWV, g_matProj);
     
+    Out.vNormal = normalize(mul(vector(In.vNormal, 0.f), g_matWorld));
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
     Out.vTexCoord = In.vTexCoord;
     Out.INSTANCETEXTUREINDEX = In.INSTANCETEXTUREINDEX;
@@ -50,6 +60,7 @@ VS_OUT VS_MAIN(VS_IN In)
 struct PS_IN
 {
     float4 vPosition : SV_Position;
+    float4 vNormal : NORMAL;
     float2 vTexCoord : TEXCOORD0;
     nointerpolation uint INSTANCETEXTUREINDEX : INSTANCETEXTUREINDEX;
 };
@@ -63,9 +74,19 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_DiffuseTextureArray.Sample(DefaultSampler, float3(In.vTexCoord, In.INSTANCETEXTUREINDEX));
+    vector vMtrlDiffuse = g_DiffuseTextureArray.Sample(DefaultSampler, float3(In.vTexCoord, In.INSTANCETEXTUREINDEX));
     
-    clip(Out.vColor.a - 0.01f);
+    clip(vMtrlDiffuse.a - 0.01f);
+    
+    float fShade = max(dot(normalize(g_vLightDir) * -1.f, In.vNormal), 0.f);
+    
+    vector vReflect = normalize(reflect(normalize(g_vLightDir), In.vNormal));
+    vector vLook = In.vPosition - g_vCamPosition;
+    
+    float fSpecular = pow(max(dot(normalize(vLook) * -1.f, vReflect), 0.f), 50.f);
+    
+    Out.vColor = (g_vLightDiffuse * vMtrlDiffuse) * (fShade + (g_vLightAmbient * g_vMtrlAmbient)) +
+        (g_vLightSpecular * g_vMtrlSpecular) * fSpecular;
     
     return Out;
 }

@@ -42,7 +42,11 @@ HRESULT CState_Player_DanceofFury::Update(_float fDeltaTime)
 		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
 		switch (iPosition)
 		{
-		case 18: case 19: case 22:case 23:
+		case 2: case 3: 
+		case 6: case 7: 
+		case 10: case 11: 
+		case 14: case 15: 
+		case 29:case 30:
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
 				LookAtMousePos();
@@ -92,7 +96,7 @@ void CState_Player_DanceofFury::Create_DanceofFuryHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.f };
+		pBoundingDesc->fRadius = { 2.f };
 		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 1.f};
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
@@ -117,11 +121,11 @@ HRESULT CState_Player_DanceofFury::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.2f, 0.2f };
+	m_fAnimLerpDuration = { 0.2f, 0.0f };
 	m_bLoopAnim = { false, false };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
-	m_iReaperAnimStartIndex = { 16, m_iAdditionalAnimIndexMax.first };
+	m_iReaperAnimStartIndex = { 27, m_iAdditionalAnimIndexMax.first };
 	State_Player_DanceofFury_DESC* pDesc = static_cast<State_Player_DanceofFury_DESC*>(pArg);
 
 	return S_OK;

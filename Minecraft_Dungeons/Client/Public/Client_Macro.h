@@ -7,7 +7,11 @@ namespace Client {
 #ifndef TEXT
 #define TEXT(quote) __TEXT(quote)
 #endif // !TEXT
+	
 
+#pragma region AVOID_MAGIC_NUMBER
+#define STANCE_INITIAL		STANCE::STEVE
+#pragma endregion
 
 
 #pragma region FX_NAME

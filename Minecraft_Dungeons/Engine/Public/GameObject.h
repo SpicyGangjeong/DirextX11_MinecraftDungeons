@@ -21,6 +21,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr);
 	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);
 	_bool	isDead() const { return m_isDead; }
+	void	Set_Dead() { m_isDead = true; }
 	_uint	Get_ObjectTag() const { return m_iObjectTag; }
 	_uint	GetCollisionID() const { return m_iCollisionID; }
 

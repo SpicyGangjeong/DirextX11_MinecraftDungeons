@@ -19,10 +19,7 @@ CLevel_ObjectViewer::CLevel_ObjectViewer(ID3D11Device* pDevice, ID3D11DeviceCont
 
 HRESULT CLevel_ObjectViewer::Initialize()
 {
-	if (FAILED(Ready_Lights())) {
-		return E_FAIL;
-	}
-
+	Ready_Lights();
 	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
 	}
@@ -55,13 +52,18 @@ HRESULT CLevel_ObjectViewer::Render()
 	return S_OK;
 }
 
-HRESULT CLevel_ObjectViewer::Ready_Lights()
+
+void CLevel_ObjectViewer::Ready_Lights()
 {
+	LIGHT_DESC			LightDesc{};
 
-
-	return S_OK;
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	m_pGameInstance->Add_Light(LightDesc);
 }
-
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
 	return S_OK;

@@ -21,6 +21,9 @@ void CDebugCamera::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_GRAVE)) {
 		m_bMovable = !m_bMovable;
 	}
+	if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
+		m_pGameInstance->Toggle_MouseCenter();
+	}
 	if (m_bMovable) {
 #pragma region Position
 		_float fSpeed = 10.f;
@@ -55,9 +58,6 @@ void CDebugCamera::Update(_float fTimeDelta)
 
 #pragma endregion
 
-		if (m_pGameInstance->Mouse_Down(DIM_RBUTTON)) {
-			m_pGameInstance->Toggle_MouseCenter();
-		}
 	}
 	__super::Bind_Matrices();
 }

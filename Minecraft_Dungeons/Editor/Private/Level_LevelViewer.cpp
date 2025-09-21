@@ -27,6 +27,7 @@ HRESULT CLevel_LevelViewer::Initialize()
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
+	Ready_Lights();
 	m_descMarker.vRotationDegree = { 0.f, 0.f, 0.f }; m_descMarker.vScale = { 1.f, 1.f, 1.f };
 	return S_OK;
 }
@@ -55,6 +56,17 @@ HRESULT CLevel_LevelViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 		return E_FAIL;
 	}
 	return S_OK;
+}
+void CLevel_LevelViewer::Ready_Lights()
+{
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	m_pGameInstance->Add_Light(LightDesc);
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
@@ -96,40 +108,41 @@ void CLevel_LevelViewer::PlaceDot()
 {
 	CNaviDot* pOut = { nullptr };
 	_float3 vHittedPosition = {}; // 피킹의 위치
-	for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) { // 모든 터레인을 순회
-		if (SUCCEEDED(m_pGeneratedTerrain[i]->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
-			_uint iDotIndex = 0;
-			vector<CNaviDot*>::iterator iter = Find_Dot(iDotIndex, vHittedPosition);
+	if (nullptr == m_pSelectedTerrain) {
+		return;
+	}
+	if (SUCCEEDED(m_pSelectedTerrain->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
+		_uint iDotIndex = 0;
+		m_Dots.shrink_to_fit();
+		vector<CNaviDot*>::iterator iter = Find_Dot(iDotIndex, vHittedPosition);
 
-			if (m_Dots.end() == iter) { // 도트가 사전에 없었다면
+		if (m_Dots.end() == iter) { // 도트가 사전에 없었다면
 				
-				if (true == CreateNewDot(vHittedPosition, pOut)) {
+			if (true == CreateNewDot(vHittedPosition, pOut)) {
+				return;
+			}
+		}
+		else { // 도트가 사전에 있었다면
+			if (nullptr != m_pSelectedMainDot) {
+				if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
+					return; // 나가기
+				}
+			}
+
+			for (int i = 0; i < m_SelecetedDots.size(); ++i) {
+				if (true == m_SelecetedDots[i]->Compare_Coord(vHittedPosition)) { // 3점도트에 들고 있던 도트면
+					m_pSelectedMainDot = m_SelecetedDots[i]; // 메인도트를 갱신
 					return;
 				}
 			}
-			else { // 도트가 사전에 있었다면
-				if (nullptr != m_pSelectedMainDot) {
-					if (m_pSelectedMainDot->Compare_Coord(vHittedPosition)) { // 지금 들고 있던 도트면
-						return; // 나가기
-					}
-				}
 
-				for (int i = 0; i < m_SelecetedDots.size(); ++i) {
-					if (true == m_SelecetedDots[i]->Compare_Coord(vHittedPosition)) { // 3점도트에 들고 있던 도트면
-						m_pSelectedMainDot = m_SelecetedDots[i]; // 메인도트를 갱신
-						return;
-					}
-				}
-
-				// 뭔가 들고 있지 않았다면 선택하기
-				m_pSelectedMainDot = (*iter);
-				m_SelecetedDots.push_back((*iter)); // 3점도트 갱신 (삼각형 생성용 )
-				if (3 < m_SelecetedDots.size()) { // 초과시 비우기
-					m_SelecetedDots.pop_front();
-				}
-
+			// 뭔가 들고 있지 않았다면 선택하기
+			m_pSelectedMainDot = (*iter);
+			m_SelecetedDots.push_back((*iter)); // 3점도트 갱신 (삼각형 생성용 )
+			if (3 < m_SelecetedDots.size()) { // 초과시 비우기
+				m_SelecetedDots.pop_front();
 			}
-			
+
 		}
 	}
 }
@@ -156,22 +169,47 @@ bool CLevel_LevelViewer::CreateNewDot(const _float3& vNewPos, CNaviDot*& pOut)
 
 vector<class CNaviDot*>::iterator CLevel_LevelViewer::Find_Dot(_uint& iIndex, _float3& vHittedPosition)
 {
-	vector<CNaviDot*>::iterator iter = find_if(m_Dots.begin(), m_Dots.end(), [&](CNaviDot* pDot)->_bool {
-		if (true == pDot->Compare_Coord(vHittedPosition)) {
-			return true;
+	{
+		vector<CNaviDot*>::iterator iter = m_Dots.begin();
+		for (; iter != m_Dots.end();) {
+			if ((*iter) == nullptr) {
+				iter = m_Dots.erase(iter);
+			}
+			else {
+				iter++;
+			}
 		}
-		++iIndex;
-		return false;
-	});
-	return iter;
+		m_Dots.shrink_to_fit();
+	}
+
+	{
+		vector<CNaviDot*>::iterator iter = find_if(m_Dots.begin(), m_Dots.end(), [&](CNaviDot* pDot)->_bool {
+			if (true == pDot->Compare_Coord(vHittedPosition)) {
+				return true;
+			}
+			++iIndex;
+			return false;
+			});
+		return iter;
+	}
 }
 
 void CLevel_LevelViewer::KeyInput()
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
-		if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
+		if (m_pGameInstance->Key_Pressing(DIK_Z)) {
 			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
-					PlaceDot();
+				_float3 vHittedPosition = {}; // 피킹의 위치
+				for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) { // 모든 터레인을 순회
+					if (SUCCEEDED(m_pGeneratedTerrain[i]->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
+						m_pSelectedTerrain = m_pGeneratedTerrain[i];
+					}
+				}
+			}
+		}
+		else if (m_pGameInstance->Key_Pressing(DIK_LCONTROL)) {
+			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
+				PlaceDot();
 			}
 		}
 		else if (m_pGameInstance->Key_Pressing(DIK_LSHIFT)) {
@@ -184,7 +222,7 @@ void CLevel_LevelViewer::KeyInput()
 				}
 				unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(m_descMarker.iCellIndex);
 				if (m_Markers.end() == iter) {
-					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, 
+					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel,
 						CURRENT_LEVEL, LAYER_MARKER, &m_descMarker, nullptr, (CGameObject**)(&m_pSelectedMarker)))) {
 						assert(false);
 						return;
@@ -207,7 +245,8 @@ void CLevel_LevelViewer::KeyInput()
 					return;
 				}
 			}
-		} else  {
+		}
+		else {
 			if (nullptr != m_pSelectedMainDot) {
 				m_pSelectedMainDot->ExternKeyInput();
 			}
@@ -228,7 +267,6 @@ _bool CLevel_LevelViewer::EraseCell(_uint iCellIndex)
 	}
 	SAFE_RELEASE(m_PlacedCells[iCellIndex]);
 	m_PlacedCells.erase(m_PlacedCells.begin() + iCellIndex);
-	m_iCellIndex--;
 	for (_uint i = 0; i < m_PlacedCells.size(); ++i) {
 		m_PlacedCells[i]->ReallocatedCellIndex(i);
 	}
@@ -288,7 +326,7 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 {
 	if (nullptr != m_pSelectedMainDot) {
 		m_pSelectedMainDot->Describe_Entity();
-		if (GUI::Button("ERASE_THIS_DOT")) {
+		if (GUI::Button("ERASE_THIS_DOT") || m_pGameInstance->Key_Down(DIK_E)) {
 			ReplaceDot(m_pSelectedMainDot);
 		}
 	}
@@ -298,13 +336,13 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		m_SelecetedDots[i]->Describe_Entity();
 	}
 	if (iSize == 3) {
-		if (GUI::Button("CreateCell") || (m_pGameInstance->Key_Pressing(DIK_LCONTROL) && m_pGameInstance->Key_Up(DIK_RETURN))) {
+		if (GUI::Button("CreateCell") || (m_pGameInstance->Key_Pressing(DIK_LCONTROL) && m_pGameInstance->Key_Up(DIK_Q))) {
 			_float3 vPos[3] = {};
 			for (int i = 0; i < 3; ++i) {
 				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
 			}
 			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
-			m_PlacedCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, m_iCellIndex++));
+			m_PlacedCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, (_uint)m_Dots.size()));
 		}
 	}
 	if (NOT(m_PlacedCells.empty())) {
@@ -447,7 +485,6 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 	
 	if (nullptr != pCells) {
 		m_PlacedCells = *pCells;
-		m_iCellIndex = (_uint)pCells->size();
 	}
 
 	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {

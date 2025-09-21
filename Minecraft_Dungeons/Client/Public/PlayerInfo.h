@@ -42,7 +42,7 @@ private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
-	STANCE		m_eStance = STANCE::STEVE;
+	STANCE		m_eStance = STANCE_INITIAL;
 	CAMERAPOS	m_eCamPos = CAMERAPOS::TOP;
 
 	_float		m_fStats[ENUM_CLASS(STAT::END)] = {};

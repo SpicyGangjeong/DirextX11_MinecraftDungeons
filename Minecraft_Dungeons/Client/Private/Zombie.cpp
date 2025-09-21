@@ -44,7 +44,7 @@ HRESULT CZombie::Initialize(void* pArg)
 
 	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
-	Set_Target(m_pGameInstance->Get_Layer( 	NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
+	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;

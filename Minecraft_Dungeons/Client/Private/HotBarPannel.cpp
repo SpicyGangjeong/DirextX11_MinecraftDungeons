@@ -141,6 +141,8 @@ HRESULT	CHotBarPannel::Initialize(void* pArg)
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
+	m_eCurrentStance = STANCE_INITIAL;
+	Check_Stance();
 	m_eCurrentStance = *CInfoInstance::GetInstance()->Get_StancePtr();
 	m_bVisible = true;
 

@@ -29,15 +29,13 @@ public:
 
 
 private:
-
-	_uint					m_iCellIndex = { 0 };
 	_int					m_iSelectedCell = { INT_MAX };
 
 	CTerrain*				m_pTerrain = { nullptr };
 	CMarker*				m_pSelectedMarker = { nullptr };
 	CNaviDot*				m_pSelectedMainDot = { nullptr };
+	CChunk_Terrain*			m_pSelectedTerrain = { nullptr };
 	deque<CNaviDot*>		m_SelecetedDots = {};
-	
 
 
 	unordered_map<_int, CMarker*>			m_Markers = {};							// 실제로 저장된, 저장될 마커
@@ -51,6 +49,7 @@ private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
+	void Ready_Lights();
 
 	
 	
