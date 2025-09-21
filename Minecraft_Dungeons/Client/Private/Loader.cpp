@@ -46,6 +46,8 @@
 #include "Body_Skeleton.h"
 #include "Zombie.h"
 #include "Body_Zombie.h"
+#include "MobSpawner.h"
+#include "Body_Spawner.h"
 #include "Marker.h"
 #include "HitBox.h"
 #include "Portal.h"
@@ -449,10 +451,19 @@ HRESULT CLoader::Loading_For_Woods()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Add_Prototype<CMobSpawner>(g_iStaticLevel, CMobSpawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Spawner>(g_iStaticLevel, CBody_Spawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
 	CInfoInstance::GetInstance()->Change_Level();

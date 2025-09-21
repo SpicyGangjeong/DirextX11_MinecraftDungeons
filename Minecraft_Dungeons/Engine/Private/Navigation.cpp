@@ -54,7 +54,6 @@ void CNavigation::Update(_fmatrix WorldMatrix) {
 
 _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut)
 {
-	GUI::Text("CurrentCell : %d", m_iCurrentCellIndex);
 	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
 	_vector		vLocalCurrentPos = XMVector3TransformCoord(vCurrentPos, matLocal);
 	_vector		vCurrentDirection = XMVector3TransformNormal(vCurrentDir, matLocal);
@@ -131,6 +130,41 @@ _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& v
 
 	vCorrectOut = vCurrentDir;
 	return true;
+}
+
+_bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
+{
+	_vector		vLocalPos = XMVector3TransformCoord(vCurrentPos, XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
+
+	_int		iNeighborIndex = { -1 };
+
+	_bool		isIn = (*m_pCells)[m_iCurrentCellIndex]->isIn(vLocalPos, &iNeighborIndex);
+
+	if (true == isIn)
+	{
+		return true;
+	}
+	else
+	{
+		/* 나간 방향에 이웃이 있냐? */
+		if (-1 != iNeighborIndex)
+		{
+			while (true)
+			{
+				if (-1 == iNeighborIndex)
+					return false;
+
+				if (true == (*m_pCells)[iNeighborIndex]->isIn(vLocalPos, &iNeighborIndex))
+					break;
+			}
+
+
+			iDestCell = iNeighborIndex;
+			return true;
+		}
+		else
+			return false;
+	}
 }
 
 void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)

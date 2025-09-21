@@ -67,6 +67,13 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 HRESULT CMobSpawner::Ready_Components(void* pArg)
 {
 	{
+		/* Com_Navigation */
+		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
+		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+			return E_FAIL;
+		}
+	}
+	{
 		CBounding_OBB::BOUNDING_OBB_DESC OBBDesc = {};
 		OBBDesc.eType = COLLIDER::OBB;
 		OBBDesc.vSize = { 1.f, 2.f, 1.f };
@@ -84,11 +91,6 @@ HRESULT CMobSpawner::Ready_Components(void* pArg)
 
 void CMobSpawner::Priority_Update(_float fTimeDelta)
 {
-	if (m_pFSMCom->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER)) {
-		if (NOT(m_pFSMCom->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
-			m_pFSMCom->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER);
-		}
-	}
 	__super::Priority_Update(fTimeDelta);
 }
 
@@ -117,26 +119,8 @@ HRESULT CMobSpawner::Render()
 void CMobSpawner::OnCollision(CGameObject* pOther)
 {
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
-		Set_Target(pOther);
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
-
-		// 넉백 혹은 그랩 공격이라면
-		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
-			m_pFSMCom->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
-			m_pFSMCom->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
-		}
-		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
-			m_pFSMCom->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
-			m_pFSMCom->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
-		}
-		// 스턴상태가 아니고 다친 상태가 아니라면
-		if (NOT(m_pFSMCom->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN)) && NOT(m_pFSMCom->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
-			m_pFSMCom->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT);
-		}
-		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::HARD))) {
-			m_pFSMCom->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN);
-		}
 
 		_float fDamage = pHitBox->Get_Damage();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
@@ -189,9 +173,9 @@ void CMobSpawner::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
-		Desc.iCurrentAnimIndex = { 0 };
+		Desc.iCurrentAnimIndex = { 2 };
 		Desc.bLoopAnim = { true };
-		Desc.funcAttackBehavior = [this]() { NoveltyBehavior(); };
+		Desc.funcAttackBehavior = [this]() { AttackBehavior(); };
 		m_pStates.emplace(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK, (CState*)CState_Monster_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -203,31 +187,52 @@ void CMobSpawner::Ready_States()
 		Desc.pTargetDistance = &m_fTargetDistance;
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
-		Desc.iCurrentAnimIndex = { 2 };
+		Desc.iCurrentAnimIndex = { 0 };
 		Desc.bLoopAnim = { true };
 		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
 		m_pStates.emplace(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE, (CState*)CState_Monster_Idle::Create(m_pDevice, m_pContext, &Desc));
-	}
-	{
-		CState_Monster_Novelety::STATE_MONSTER_NOVELTY_DESC Desc = {};
-		Desc.pModel = m_pModel;
-		Desc.pOwner = this;
-		Desc.stateMask = &m_iStateMask;
-		Desc.pTargetPos = &m_vTargetPos;
-		Desc.pTargetDistance = &m_fTargetDistance;
-		Desc.iOwnerHp = &m_iHp;
-		Desc.fLerpDuration = { 0.06f };
-		Desc.iCurrentAnimIndex = { 3 };
-		Desc.bLoopAnim = { true };
-		m_pStates.emplace(CState_Monster_Novelety::MONSTER_BASIC_STATE::NOVELTY, (CState*)CState_Monster_Novelety::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 
 void CMobSpawner::IdleBehavior()
 {
+	if (m_pModel->IsFinishedAnim()) {
+		_uint iRand = m_pGameInstance->Random_Int(0, 3);
+		switch (iRand)
+		{
+		case 0:
+		case 1:
+			break;
+		case2:
+			m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
+		default:
+			break;
+		}
+	}
 }
-void CMobSpawner::NoveltyBehavior()
+void CMobSpawner::AttackBehavior()
 {
+	if (m_pModel->IsFinishedAnim()) {
+		_vector vDir = {};
+		_int iDestCell = {};
+		_uint iSpawnCounter = m_pGameInstance->Random_Int(3, 5);
+		while (iSpawnCounter == 0)
+		{
+			if (true == m_pNavigationCom->Get_NearCell(Get_RandomPos(), iDestCell)) {
+				iSpawnCounter--;
+
+				// spawn
+			}
+		}
+		m_pFSMCom->ChangeState(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE);
+	}
+}
+
+_vector CMobSpawner::Get_RandomPos()
+{
+	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
+	vPos += { m_pGameInstance->Random_Float(-3.f, 3.f), 0.f, m_pGameInstance->Random_Float(-3.f, 3.f), 0.f};
+	return vPos;
 }
 
 CMobSpawner* CMobSpawner::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

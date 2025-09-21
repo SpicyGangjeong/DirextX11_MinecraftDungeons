@@ -31,9 +31,11 @@ private:
 	HRESULT	Ready_PartObjects();
 	void Ready_States();
 	virtual void IdleBehavior();
-	virtual void NoveltyBehavior();
+	virtual void AttackBehavior();
+	_vector Get_RandomPos();
 	
 	CCollider*				m_pColliderCom = { nullptr };
+	CNavigation* m_pNavigationCom = { nullptr };
 	CFSM*					m_pFSMCom = { nullptr };
 	class CBody_Spawner*	m_pBody_Spawner = { nullptr };
 	unordered_map<size_t, CState*>	m_pStates = {};
