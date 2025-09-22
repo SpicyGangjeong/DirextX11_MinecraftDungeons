@@ -351,46 +351,76 @@ HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC*
 }
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
-	return m_pKey_Manager->Key_Pressing(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Pressing(_iKey);
+	}
+	return false;
 }
 bool		CGameInstance::Key_Up(int _iKey)
 {
-	return m_pKey_Manager->Key_Up(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Up(_iKey);
+	}
+	return false;
 }
 bool		CGameInstance::Key_Down(int _iKey)
 {
-	return m_pKey_Manager->Key_Down(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Down(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Pressing(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Pressing(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Pressing(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Up(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Up(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Up(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Down(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Down(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Down(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_StartMove()
 {
-	return m_pKey_Manager->Mouse_StartMove();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_StartMove();
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Moving()
 {
-	return m_pKey_Manager->Mouse_Moving();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Moving();
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_StopMove()
 {
-	return m_pKey_Manager->Mouse_StopMove();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_StopMove();
+	}
+	return false;
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
-	_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
-	vMouseMove.z = vKeyMove.z;
-	return vMouseMove;
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
+		_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
+		vMouseMove.z = vKeyMove.z;
+		return vMouseMove;
+	}
+	return { 0.f, 0.f, 0.f };
 }
 
 void    CGameInstance::Picking()

@@ -7,10 +7,6 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CLevel abstract 
 	: public CBase
 {
-public:
-	typedef struct tagLevel_Desc {
-
-	}LEVEL_DESC;
 protected:
 	CLevel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, _uint iLevelID);
 	virtual ~CLevel() = default;

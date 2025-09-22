@@ -60,7 +60,6 @@ HRESULT CPlayer::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
@@ -75,8 +74,11 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 HRESULT CPlayer::Ready_Components(void* pArg)
 {
+	PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
+
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	{
-		PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
 
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC		NavigationDesc{};

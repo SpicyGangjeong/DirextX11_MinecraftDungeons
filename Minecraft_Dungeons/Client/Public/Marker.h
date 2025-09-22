@@ -8,6 +8,7 @@ class CCell;
 NS_END
 
 NS_BEGIN(Client)
+class CTriggerBox;
 
 class CMarker final : public CBase
 {
@@ -30,20 +31,25 @@ private:
 	virtual ~CMarker() = default;
 
 public:
-	HRESULT ParseToObject(vector<CCell*>*	pCells);
+	HRESULT Ready(const vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes);
 	const MARKER_DESC* Get_MarkerDesc();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT CreateMonster(_fvector& vTranslation, const vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe);
 	_bool Compare_UnitCode(_int iCode);
+
 private:
 	MARKER_DESC		m_Desc = {};
 	CGameInstance* m_pGameInstance = { nullptr };
+	const vector<CCell*>* m_pCells = { nullptr };
 
 private:
-	HRESULT GenerateMonsters(vector<CCell*>* pCells);
-	HRESULT GenerateProps(vector<CCell*>* pCells);
-	HRESULT GeneratePlayer(vector<CCell*>* pCells);
-	HRESULT GeneratePortal(vector<CCell*>* pCells);
-	HRESULT GenerateCamera(vector<CCell*>* pCells);
+	HRESULT ParseToObject();
+
+	HRESULT GenerateMonsters();
+	HRESULT GenerateProps();
+	HRESULT GeneratePlayer();
+	HRESULT GeneratePortal();
+	HRESULT GenerateCamera();
 
 public:
 	static CMarker* Create();

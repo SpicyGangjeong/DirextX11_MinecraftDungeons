@@ -203,8 +203,9 @@ void CMobSpawner::IdleBehavior()
 		case 0:
 		case 1:
 			break;
-		case2:
+		case 2:
 			m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
+			break;
 		default:
 			break;
 		}
@@ -213,15 +214,16 @@ void CMobSpawner::IdleBehavior()
 void CMobSpawner::AttackBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
-		_vector vDir = {};
+		_vector vDestPos = {};
 		_int iDestCell = {};
 		_uint iSpawnCounter = m_pGameInstance->Random_Int(3, 5);
-		while (iSpawnCounter == 0)
-		{
-			if (true == m_pNavigationCom->Get_NearCell(Get_RandomPos(), iDestCell)) {
+		CMarker* pMarker = { nullptr };
+		while (iSpawnCounter == 0) {
+			vDestPos = Get_RandomPos();
+			if (true == m_pNavigationCom->Get_NearCell(vDestPos, iDestCell)) {
 				iSpawnCounter--;
-
-				// spawn
+				pMarker = CMarker::Create();
+				pMarker->CreateMonster(vDestPos, m_pNavigationCom->Get_CellPtr(), iDestCell, m_pGameInstance->Random_Int(0, 1));
 			}
 		}
 		m_pFSMCom->ChangeState(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE);

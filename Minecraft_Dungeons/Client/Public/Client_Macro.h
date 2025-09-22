@@ -49,6 +49,7 @@ namespace Client {
 #define LAYER_CELL			TEXT("Layer_Cell")
 #define LAYER_PORTAL		TEXT("Layer_Portal")
 #define LAYER_FONT			TEXT("Layer_Font")
+#define LAYER_TRIGGER		TEXT("Layer_Trigger")
 
 
 #pragma endregion

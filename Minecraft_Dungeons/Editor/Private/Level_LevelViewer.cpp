@@ -3,10 +3,6 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-#include "Material.h"
-#include "Model.h"
-#include "Mesh.h"
-#include "DummyObject.h"
 #include "Information.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
@@ -14,6 +10,7 @@
 #include "Marker.h"
 #include "NaviDot.h"
 #include "Cell.h"
+#include "TriggerBox.h"
 
 
 CLevel_LevelViewer::CLevel_LevelViewer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -28,7 +25,8 @@ HRESULT CLevel_LevelViewer::Initialize()
 		return E_FAIL;
 	}
 	Ready_Lights();
-	m_descMarker.vRotationDegree = { 0.f, 0.f, 0.f }; m_descMarker.vScale = { 1.f, 1.f, 1.f };
+	m_descMarker.vRotationDegree = { 0.f, 0.f, 0.f };
+	m_descTriggerBox.vScale = m_descMarker.vScale = { 1.f, 1.f, 1.f };
 	return S_OK;
 }
 
@@ -39,6 +37,8 @@ void CLevel_LevelViewer::Update(_float fTimeDelta)
 	}
 	KeyInput();
 	Render_CellInfo();
+	Render_MarkerInfo();
+	Render_TriggerBoxInfo();
 	Render_SaveLoadMenu();
 	Render_Welcome();
 }
@@ -200,9 +200,9 @@ void CLevel_LevelViewer::KeyInput()
 		if (m_pGameInstance->Key_Pressing(DIK_Z)) {
 			if (m_pGameInstance->Mouse_Up(DIM_LBUTTON)) {
 				_float3 vHittedPosition = {}; // 피킹의 위치
-				for (int i = 0; i < m_pGeneratedTerrain.size(); ++i) { // 모든 터레인을 순회
-					if (SUCCEEDED(m_pGeneratedTerrain[i]->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
-						m_pSelectedTerrain = m_pGeneratedTerrain[i];
+				for (int i = 0; i < m_GeneratedTerrain.size(); ++i) { // 모든 터레인을 순회
+					if (SUCCEEDED(m_GeneratedTerrain[i]->PickingNearest(vHittedPosition))) { // 피킹에 성공한 터레인
+						m_pSelectedTerrain = m_GeneratedTerrain[i];
 					}
 				}
 			}
@@ -232,6 +232,25 @@ void CLevel_LevelViewer::KeyInput()
 				else {
 					m_pSelectedMarker = (*iter).second;
 					m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
+				}
+			}
+			if (m_pGameInstance->Mouse_Up(DIM_RBUTTON)) {
+				if (FAILED(m_pTerrain->IsPicked(m_descTriggerBox.iCellIndex, m_descTriggerBox.vTranslation))) {
+					return;
+				}
+
+				unordered_map<_int, CTriggerBox*>::iterator iter = m_Triggers.find(m_descTriggerBox.iCellIndex);
+				if (m_Triggers.end() == iter) {
+					if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTriggerBox>(g_iStaticLevel,
+						CURRENT_LEVEL, LAYER_TRIGGER, &m_descTriggerBox, nullptr, (CGameObject**)(&m_pSelectedTriggerBox)))) {
+						assert(false);
+						return;
+					}
+					m_Triggers.emplace(m_descTriggerBox.iCellIndex, m_pSelectedTriggerBox);
+				}
+				else {
+					m_pSelectedTriggerBox = (*iter).second;
+					m_descTriggerBox = *m_pSelectedTriggerBox->Get_TriggerBoxDesc();
 				}
 			}
 		}
@@ -319,6 +338,14 @@ HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
 			LoadMarkersAsBinary();
 		}
 	}
+	if (GUI::Button("Save_Triggers")) {
+		SaveTriggerBoxAsBinary();
+	}
+	if (true == m_Triggers.empty()) {
+		if (GUI::Button("Load_Triggers")) {
+			LoadTriggerBoxAsBinary();
+		}
+	}
 	return S_OK;
 }
 
@@ -353,14 +380,76 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		}
 	}
 	GUI::End();
-	if (m_pSelectedMarker) {
+	return S_OK;
+}
+void CLevel_LevelViewer::Render_TriggerBoxInfo()
+{
+	if (nullptr != m_pSelectedTriggerBox) {
+		GUI::Begin("Selected TriggerBox");
+		m_pSelectedTriggerBox->Describe_Entity();
+		if (GUI::Button("COPY")) {
+			memset(m_descTriggerBox.strEventName, 0, sizeof(_char) * _MAX_PATH);
+			m_descTriggerBox = *m_pSelectedTriggerBox->Get_TriggerBoxDesc();
+		}
+		if (GUI::Button("Delete")) {
+			unordered_map<_int, CTriggerBox*>::iterator iter = m_Triggers.find(m_pSelectedTriggerBox->Get_TriggerBoxDesc()->iCellIndex);
+			if (iter == m_Triggers.end()) {
+				assert(false);
+			}
+			m_Triggers.erase(iter);
+			m_pSelectedTriggerBox->Set_Dead();
+			m_pSelectedTriggerBox = nullptr;
+			GUI::End();
+			return;
+		}
+		GUI::PushID(2);
+		GUI::Text("Copied Desc");
+		GUI::InputText("ActiveEvent", m_descTriggerBox.strEventName, _MAX_PATH); 
+		GUI::PopID();
+		GUI::End();
+	}
+	if (m_GeneratedEvents.size() > 0) {
+		vector<const char*> items;
+		items.reserve(m_GeneratedEvents.size());
+		for (auto& eventName : m_GeneratedEvents)
+			items.push_back(eventName.c_str());
+
+		ImGui::ListBox("Triggers", &m_iCurrentTrigger, items.data(), (int)items.size());
+	}
+	static _char szEventName[_MAX_PATH] = "";
+	GUI::InputText("InputEventName", szEventName, sizeof(_char) * _MAX_PATH); 
+	if (NOT(m_GeneratedEvents.empty())) { if (GUI::Button("Down Event")) { strcpy_s(szEventName, _MAX_PATH, m_GeneratedEvents[m_iCurrentTrigger].c_str()); } }
+	if (GUI::Button("GenerateEvent")) {
+		m_GeneratedEvents.emplace_back(szEventName);
+		memset(szEventName, 0, sizeof(_char) * _MAX_PATH);
+	}
+	if (GUI::Button("EraseEvent")) {
+		m_GeneratedEvents.erase(m_GeneratedEvents.begin() + m_iCurrentTrigger);
+	}
+}
+void CLevel_LevelViewer::Render_MarkerInfo()
+{
+	if (nullptr != m_pSelectedMarker) {
 		GUI::Begin("Selected Marker");
 		m_pSelectedMarker->Describe_Entity();
 		if (GUI::Button("COPY")) {
+			memset(m_descMarker.szActiveEventName, 0, sizeof(_char) * _MAX_PATH);
 			m_descMarker = *m_pSelectedMarker->Get_MarkerDesc();
+		}
+		if (GUI::Button("Delete")) {
+			unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(m_pSelectedMarker->Get_MarkerDesc()->iCellIndex);
+			if (iter == m_Markers.end()) {
+				assert(false);
+			}
+			m_Markers.erase(iter);
+			m_pSelectedMarker->Set_Dead();
+			m_pSelectedMarker = nullptr;
+			GUI::End();
+			return;
 		}
 		GUI::PushID(1);
 		GUI::Text("Copied Desc");
+		GUI::InputText("ActiveEvent", m_descMarker.szActiveEventName, _MAX_PATH); if (NOT(m_GeneratedEvents.empty())) { GUI::SameLine(); if (GUI::Button("Insert Event")) { strcpy_s(m_descMarker.szActiveEventName, _MAX_PATH, m_GeneratedEvents[m_iCurrentTrigger].c_str()); } }
 		GUI::Text("vPosition, %.1f , %.1f , %.1f ", m_descMarker.vTranslation.x, m_descMarker.vTranslation.y, m_descMarker.vTranslation.z);
 		GUI::Text("vDegrees, %.1f , %.1f , %.1f ", m_descMarker.vRotationDegree.x, m_descMarker.vRotationDegree.y, m_descMarker.vRotationDegree.z);
 		GUI::Text("iUnitCode, %d", m_descMarker.iUnitCode);
@@ -368,7 +457,6 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		GUI::PopID();
 		GUI::End();
 	}
-	return S_OK;
 }
 HRESULT CLevel_LevelViewer::LoadAsBinary()
 {
@@ -407,7 +495,7 @@ HRESULT CLevel_LevelViewer::LoadAsBinary()
 			}
 
 			chunkDesc.m_pTerrain_Height = pPartObject;
-			m_pGeneratedTerrain.push_back(pPartObject);
+			m_GeneratedTerrain.push_back(pPartObject);
 		}
 		{// Block
 			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
@@ -621,9 +709,7 @@ HRESULT CLevel_LevelViewer::LoadMarkersAsBinary()
 		return E_FAIL;
 	}
 	m_Markers.reserve(iSize);
-	_vector vPos = {};
 	CMarker* pMarker = { nullptr };
-	_float3 vNewPos = {};
 	for (_uint i = 0; i < iSize; ++i)
 	{
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMarker>(g_iStaticLevel, CURRENT_LEVEL, LAYER_MARKER, nullptr, nullptr, (CGameObject**)(&pMarker)))) {
@@ -633,6 +719,151 @@ HRESULT CLevel_LevelViewer::LoadMarkersAsBinary()
 		m_Markers.emplace(pMarker->Get_MarkerDesc()->iCellIndex, pMarker);
 	}
 	CloseHandle(hFile);
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::SaveTriggerBoxAsBinary()
+{
+	{
+		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInformation::GetInstance()->m_szMapName);
+		temp.append(".trg");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_WRITE, NULL,
+			NULL, CREATE_ALWAYS,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		iSize = (_uint)m_Triggers.size();
+		WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+		for (pair<_int, CTriggerBox*> pairTriggers : m_Triggers) {
+			pairTriggers.second->SaveAsBinary(hFile, dwByte);
+		}
+
+		CloseHandle(hFile);
+	}
+
+	{
+		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInformation::GetInstance()->m_szMapName);
+		temp.append(".txt");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_WRITE, NULL,
+			NULL, CREATE_ALWAYS,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Save Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = (_uint)m_GeneratedEvents.size();
+		WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
+		for (const _string& strEventName : m_GeneratedEvents) {
+			_uint istrLength = (_uint)strEventName.length();
+			WriteFile(hFile, &istrLength, sizeof(_uint), &dwByte, nullptr);
+			WriteFile(hFile, strEventName.c_str(), (DWORD)strEventName.length(), &dwByte, nullptr);
+		}
+
+		CloseHandle(hFile);
+	}
+
+
+	return S_OK;
+}
+
+HRESULT CLevel_LevelViewer::LoadTriggerBoxAsBinary()
+{
+	{
+		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInformation::GetInstance()->m_szMapName);
+		temp.append(".trg");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_Triggers.reserve(iSize);
+		CTriggerBox* pTrigger = { nullptr };
+		for (_uint i = 0; i < iSize; ++i)
+		{
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTriggerBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_TRIGGER, nullptr, nullptr, (CGameObject**)(&pTrigger)))) {
+				return E_FAIL;
+			}
+			pTrigger->LoadAsBinary(hFile, dwByte);
+			m_Triggers.emplace(pTrigger->Get_TriggerBoxDesc()->iCellIndex, pTrigger);
+		}
+		CloseHandle(hFile);
+	}
+	{
+		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInformation::GetInstance()->m_szMapName);
+		temp.append(".txt");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_GeneratedEvents.reserve(iSize);
+		for (_uint i = 0; i < iSize; ++i) {
+			_uint istrLength = {};
+			_string strName = {};
+			if (!ReadFile(hFile, &istrLength, sizeof(_uint), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			strName.resize(istrLength);
+			if (!ReadFile(hFile, (void*)strName.data(), (DWORD)strName.length(), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			m_GeneratedEvents.emplace_back(strName);
+		}
+		CloseHandle(hFile);
+	}
 	return S_OK;
 }
 

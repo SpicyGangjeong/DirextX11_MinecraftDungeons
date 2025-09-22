@@ -46,6 +46,7 @@ private:
 	_int		m_iUnitCode = { 0 };
 	_int		m_iUnitDescribe = { 0 };
 
+	_char		m_szActiveEventName[_MAX_PATH] = {};
 
 
 private:

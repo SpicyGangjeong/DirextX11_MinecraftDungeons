@@ -5,7 +5,6 @@
 #include "GameObject.h"
 
 NS_BEGIN(Engine)
-class CVIBuffer_Cube;
 class CShader;
 NS_END
 
@@ -13,11 +12,6 @@ NS_BEGIN(Editor)
 
 class CTriggerBox final : public CGameObject
 {
-public:
-	typedef struct tagTriggerBox {
-		_string strTriggerName;
-		_string strEventName;
-	}TRIGGERBOX_DESC;
 private:
 	CTriggerBox(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CTriggerBox(const CTriggerBox& rhs);
@@ -28,15 +22,14 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	const TRIGGERBOX_DESC* Get_TriggerBoxDesc() const;
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
 
 private:
-	_string m_strTriggerName = {};
-	_string m_strEventName = {};
-	CVIBuffer_Cube* m_pVIBufferCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
+	TRIGGERBOX_DESC m_Desc = {};
+	CCollider* m_pColliderCom = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

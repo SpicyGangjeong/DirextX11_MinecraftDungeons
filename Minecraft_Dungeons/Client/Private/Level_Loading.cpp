@@ -44,16 +44,18 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::GAMEPLAY: 
 		{
-			CLevel_GamePlay::LEVELGAMEPLAY_DESC Desc = {};
-			Desc.pChunks = m_pLoader->Get_Chunks();
-			Desc.pMarkers = m_pLoader->Get_Markers();
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
 			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		} break;
 		case LEVEL::WOODS: 
 		{
-			CLevel_Woods::LEVELGAMEPLAY_DESC Desc = {};
-			Desc.pChunks = m_pLoader->Get_Chunks();
-			Desc.pMarkers = m_pLoader->Get_Markers();
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
 			pNewLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		}
 			break;

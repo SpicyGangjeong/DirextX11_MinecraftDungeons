@@ -185,6 +185,11 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
 }
 
+const vector<class CCell*>* CNavigation::Get_CellPtr() const
+{
+	return m_pCells;
+}
+
 #ifdef _DEBUG
 
 void CNavigation::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType)

@@ -175,7 +175,16 @@ typedef struct tagMarkerDesc {
 
 	_int		iUnitCode = { 0 };
 	_int		iUnitDescribe = { 0 };
+
+	_char		szActiveEventName[_MAX_PATH] = {};
 }MARKER_DESC;
+
+typedef struct tagTriggerBox {
+	_int		iCellIndex = { -1 };
+	_float3		vScale = { 1.f, 1.f, 1.f };
+	_float3		vTranslation = { };
+	_char		strEventName[_MAX_PATH] = {};
+}TRIGGERBOX_DESC;
 
 struct LERPDESC {
 	_int iSlot;

@@ -9,6 +9,7 @@ CMarker::CMarker(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 CMarker::CMarker(const CMarker& rhs)
 	:CGameObject(rhs)
 {
+	memset(m_szActiveEventName, 0, sizeof(_char) * _MAX_PATH);
 }
 
 void CMarker::Priority_Update(_float fTimeDelta)
@@ -87,7 +88,7 @@ void CMarker::ApplyChange_NotIndex()
 	m_vDegrees = m_Desc.vRotationDegree;
 	m_iUnitCode = m_Desc.iUnitCode;
 	m_iUnitDescribe = m_Desc.iUnitDescribe;
-
+	strcpy_s(m_szActiveEventName, m_Desc.szActiveEventName);
 	m_pTransformCom->Set_WorldMatrix( // apply
 		XMMatrixScaling(m_Desc.vScale.x, m_Desc.vScale.y, m_Desc.vScale.z) *
 		XMMatrixRotationRollPitchYaw(XMConvertToRadians(m_Desc.vRotationDegree.x), XMConvertToRadians(m_Desc.vRotationDegree.y), XMConvertToRadians(m_Desc.vRotationDegree.z)) *
@@ -151,6 +152,7 @@ const MARKER_DESC* CMarker::Get_MarkerDesc()
 HRESULT CMarker::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	WriteFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr);
+
 	return S_OK;
 }
 HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
@@ -190,11 +192,13 @@ void CMarker::Free()
 
 void CMarker::Describe_Entity()
 {
+	GUI::InputText("ActiveEvent", m_szActiveEventName, _MAX_PATH);
 	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
 	GUI::DragFloat3("m_vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
 	GUI::InputInt("m_iUnitCode", &m_iUnitCode);
 	GUI::InputInt("m_iUnitDescribe", &m_iUnitDescribe);
 	if (GUI::Button("Modify")) {
+		strcpy_s(m_Desc.szActiveEventName, m_szActiveEventName);
 		m_Desc.vScale = m_vScale;
 		m_Desc.vTranslation = m_vTranslation;
 		m_Desc.iUnitCode = m_iUnitCode;

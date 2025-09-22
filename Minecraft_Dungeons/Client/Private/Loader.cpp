@@ -52,6 +52,7 @@
 #include "HitBox.h"
 #include "Portal.h"
 #include "FontObject_Damage.h"
+#include "TriggerBox.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -420,6 +421,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CHitBox>(g_iStaticLevel, CHitBox::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CTriggerBox>(g_iStaticLevel, CTriggerBox::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CFontObject_Damage>(g_iStaticLevel, CFontObject_Damage::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -533,7 +537,7 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 			return E_FAIL;
 		}
 	}
-	{
+	{ // Marker
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 		temp.append(".mar");
@@ -562,6 +566,44 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		{
 			(*m_pMarkers)[i] = CMarker::Create();
 			(*m_pMarkers)[i]->LoadAsBinary(hFile, dwByte);
+		}
+		CloseHandle(hFile);
+	}
+	{ // TriggerBox
+
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+		temp.append(".trg");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_pTriggerBox = new vector<CTriggerBox*>;
+		m_pTriggerBox->reserve(iSize);
+		TRIGGERBOX_DESC Desc = {};
+		CTriggerBox* pBox = { nullptr };
+		for (_uint i = 0; i < iSize; ++i)
+		{
+			if (!ReadFile(hFile, &Desc, sizeof(TRIGGERBOX_DESC), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			m_pGameInstance->Add_GameObject_ToLayer<CTriggerBox>(g_iStaticLevel, ENUM_CLASS(m_eNextLevelID), LAYER_TRIGGER, &Desc, nullptr, (CGameObject**)(&pBox));
+			m_pTriggerBox->push_back(pBox);
 		}
 		CloseHandle(hFile);
 	}
