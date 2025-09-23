@@ -412,6 +412,9 @@
     <Filter Include="02.GameObjects\Environment\TriggerBox">
       <UniqueIdentifier>{cfe7af30-30cf-48ca-af57-95069255dc38}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\HPBoard">
+      <UniqueIdentifier>{1f1535e1-a227-483f-98f7-7a187da61a5d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -786,6 +789,9 @@
     <ClInclude Include="..\Public\TriggerBox.h">
       <Filter>02.GameObjects\Environment\TriggerBox</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\HPBoard.h">
+      <Filter>02.GameObjects\UI\HPBoard</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1157,6 +1163,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\TriggerBox.cpp">
       <Filter>02.GameObjects\Environment\TriggerBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HPBoard.cpp">
+      <Filter>02.GameObjects\UI\HPBoard</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

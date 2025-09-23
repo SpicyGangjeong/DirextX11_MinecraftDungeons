@@ -131,40 +131,43 @@ _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& v
 	vCorrectOut = vCurrentDir;
 	return true;
 }
-
 _bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 {
-	_vector		vLocalPos = XMVector3TransformCoord(vCurrentPos, XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
+	const XMMATRIX matWorld = XMLoadFloat4x4(&s_WorldMatrix);
+	const XMMATRIX matInvWorld = XMMatrixInverse(nullptr, matWorld);
+	XMVECTOR vLocalPos = XMVector3TransformCoord(vCurrentPos, matInvWorld);
 
-	_int		iNeighborIndex = { -1 };
-
-	_bool		isIn = (*m_pCells)[m_iCurrentCellIndex]->isIn(vLocalPos, &iNeighborIndex);
-
-	if (true == isIn)
-	{
-		return true;
+	int outs[3] = { -2, -2, -2 };
+	if ((*m_pCells)[m_iCurrentCellIndex]->isIn(vLocalPos, outs)) {
+		iDestCell = m_iCurrentCellIndex;
+		return true; // 여전히 현재 셀 안
 	}
-	else
-	{
-		/* 나간 방향에 이웃이 있냐? */
-		if (-1 != iNeighborIndex)
-		{
-			while (true)
-			{
-				if (-1 == iNeighborIndex)
-					return false;
 
-				if (true == (*m_pCells)[iNeighborIndex]->isIn(vLocalPos, &iNeighborIndex))
-					break;
+	// 밖이라면, 통과한 이웃을 하나 선택 (여러 개면 아무거나 우선)
+	auto pick_next = [&](int iOuts[3])->int {
+		for (int i = 0; i < 3; ++i) {
+			if (iOuts[i] >= 0) {
+				return iOuts[i];
 			}
+		}
+		return -1; // 전부 막힘(-1) 또는 미통과(-2)
+	};
 
+	int next = pick_next(outs);
+	if (next < 0) return false; // 전부 막힘
 
-			iDestCell = iNeighborIndex;
+	// 큰 델타로 여러 셀을 연속 통과하는 경우 대비 (가드 한정)
+	for (int guard = 0; guard < 8; ++guard) {
+		int outs2[3] = { -2, -2, -2 };
+		if ((*m_pCells)[next]->isIn(vLocalPos, outs2)) {
+			iDestCell = next;
 			return true;
 		}
-		else
-			return false;
+		int nn = pick_next(outs2);
+		if (nn < 0) return false;
+		next = nn;
 	}
+	return false; // 비정상적 상황
 }
 
 void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
