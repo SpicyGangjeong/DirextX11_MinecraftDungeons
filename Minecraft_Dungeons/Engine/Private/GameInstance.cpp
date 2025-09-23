@@ -290,10 +290,10 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
-{
-	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
-}
+//HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
+//{
+//	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
+//}
 
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {

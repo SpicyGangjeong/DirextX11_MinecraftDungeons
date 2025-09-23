@@ -59,10 +59,6 @@ void CDummyObject::Late_Update(_float fTimeDelta)
 
 HRESULT CDummyObject::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -82,7 +78,7 @@ HRESULT CDummyObject::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+		if (FAILED(m_pShaderCom->Begin(1))) {
 			return E_FAIL;
 		}
 
@@ -90,12 +86,6 @@ HRESULT CDummyObject::Render()
 			return E_FAIL;
 		}
 	}
-
-
-
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }

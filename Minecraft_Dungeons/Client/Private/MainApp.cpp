@@ -127,7 +127,7 @@ HRESULT CMainApp::Ready_Prototypes()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
-		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		FX_POSTEX, VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(g_iStaticLevel, CLoadingPannel::Create(m_pDevice, m_pContext)))) {

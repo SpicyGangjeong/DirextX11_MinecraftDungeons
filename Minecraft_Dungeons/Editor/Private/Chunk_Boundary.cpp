@@ -83,14 +83,10 @@ HRESULT CChunk_Boundary::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT CChunk_Boundary::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -99,9 +95,6 @@ HRESULT CChunk_Boundary::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }

@@ -169,20 +169,20 @@ void CRenderer::Render_UI()
 	//}
 	//GUI::End();
 
-	ID3D11RasterizerState* pRSOld = { nullptr };
-	m_pContext->RSGetState(&pRSOld);
-	if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL")))) {
-		assert(false);
-		return;
-	}
-	ID3D11BlendState* pBSOld = { nullptr };
-	_float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f };
-	_uint r = 0xffffffff;
-	m_pContext->OMGetBlendState(&pBSOld,blendfactor, &r);
-	if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC")))) {
-		assert(false);
-		return;
-	}
+	//ID3D11RasterizerState* pRSOld = { nullptr };
+	//m_pContext->RSGetState(&pRSOld);
+	//if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL")))) {
+	//	assert(false);
+	//	return;
+	//}
+	//ID3D11BlendState* pBSOld = { nullptr };
+	//_float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f };
+	//_uint r = 0xffffffff;
+	//m_pContext->OMGetBlendState(&pBSOld,blendfactor, &r);
+	//if (FAILED(m_pGameInstance->Set_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC")))) {
+	//	assert(false);
+	//	return;
+	//}
 
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::UI)])
 	{
@@ -195,10 +195,10 @@ void CRenderer::Render_UI()
 		SAFE_RELEASE(pRenderObject);
 	}
 
-	m_pContext->RSSetState(pRSOld);
-	SAFE_RELEASE(pRSOld);
-	m_pContext->OMSetBlendState(pBSOld, blendfactor, r);
-	SAFE_RELEASE(pBSOld);
+	//m_pContext->RSSetState(pRSOld);
+	//SAFE_RELEASE(pRSOld);
+	//m_pContext->OMSetBlendState(pBSOld, blendfactor, r);
+	//SAFE_RELEASE(pBSOld);
 
 
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].clear();

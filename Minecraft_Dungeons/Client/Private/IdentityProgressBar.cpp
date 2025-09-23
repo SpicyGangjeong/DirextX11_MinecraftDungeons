@@ -57,15 +57,11 @@ HRESULT CIdentityProgressBar::Render()
 	rc.right = rc.left + (LONG)m_fRealSize;
 	m_pContext->RSSetScissorRects(1, &rc);
 
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"));
 
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -80,8 +76,6 @@ HRESULT CIdentityProgressBar::Render()
 	else {
 		m_pContext->RSSetScissorRects(iOld, nullptr);
 	}
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 	return S_OK;
 }
 
@@ -112,7 +106,7 @@ HRESULT			CIdentityProgressBar::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

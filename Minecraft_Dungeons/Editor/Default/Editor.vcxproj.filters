@@ -254,23 +254,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
-      <Filter>99.Define\SHADER</Filter>
-    </FxCompile>
-    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
-      <Filter>99.Define\SHADER</Filter>
-    </FxCompile>
-    <FxCompile Include="..\..\Client\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
-      <Filter>99.Define\SHADER</Filter>
-    </FxCompile>
-    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
-      <Filter>99.Define\SHADER</Filter>
-    </FxCompile>
-    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
-      <Filter>99.Define\SHADER</Filter>
-    </FxCompile>
-  </ItemGroup>
-  <ItemGroup>
     <Text Include="ObjectParse.csv">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </Text>
@@ -282,5 +265,25 @@
     <None Include="BlockMap.json">
       <Filter>01.Level\02.MapViewer</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPointParticle.hlsl">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

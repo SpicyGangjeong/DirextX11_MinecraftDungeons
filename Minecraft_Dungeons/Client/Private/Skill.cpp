@@ -63,12 +63,6 @@ HRESULT CSkill::Render_CoolTime(class CTransform* pTransform, const _char* pCons
 	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
 	GUI::End();
 
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld); // 레스터라이즈 스테이지 백업
-
-	// 시저렉트 스테이지로 변경
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"));
-
 	if (FAILED(pShader->Bind_Matrix(pConstantTransformName, &pCoverTransform))) {
 		return E_FAIL;
 	}
@@ -91,8 +85,6 @@ HRESULT CSkill::Render_CoolTime(class CTransform* pTransform, const _char* pCons
 	else {
 		m_pContext->RSSetScissorRects(iOld, nullptr);
 	}
-	m_pContext->RSSetState(pRsOld); // 이전 레스터라이즈 스테이트로 복귀
-	SAFE_RELEASE(pRsOld);
 	return S_OK;
 }
 

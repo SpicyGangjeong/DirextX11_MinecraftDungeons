@@ -51,15 +51,10 @@ HRESULT CHPProgressBar::Render()
 	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
 	GUI::End();
 
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -74,8 +69,6 @@ HRESULT CHPProgressBar::Render()
 	else {
 		m_pContext->RSSetScissorRects(iOld, nullptr);
 	}
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 	return S_OK;
 }
 
@@ -106,7 +99,7 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

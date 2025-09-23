@@ -5,14 +5,34 @@ RasterizerState RS_Default
     CullMode = Back;
 };
 
-RasterizerState RS_Wireframe
+RasterizerState RS_Nocull
 {
-    FillMode = Wireframe;
+    FillMode = Solid;
+    CullMode = None;
+    FrontCounterClockwise = false;
+    DepthClipEnable = false;
 };
 
-RasterizerState RS_Cull_Front
+RasterizerState RS_Nocull_Wireframe
 {
-    CullMode = Front;
+    FillMode = Wireframe;
+    CullMode = None;
+    FrontCounterClockwise = false;
+    DepthBias = 0;
+    SlopeScaledDepthBias = 0.f;
+    DepthBiasClamp = 0.f;
+    DepthClipEnable = false;
+    ScissorEnable = false;
+    MultisampleEnable = false;
+    AntialiasedLineEnable = false;
+};
+
+RasterizerState RS_Scissor
+{
+    FillMode = Solid;
+    CullMode = Back;
+    FrontCounterClockwise = false;
+    ScissorEnable = true;
 };
 
 DepthStencilState DSS_Default
@@ -38,8 +58,14 @@ BlendState BS_AlphaBlend
     BlendEnable[0] = true;
     BlendEnable[1] = true;
 
-    SrcBlend = Src_Alpha;
-    DestBlend = Inv_Src_Alpha;
-    BlendOp = Add;
+    SrcBlend       = Src_Alpha;
+    DestBlend      = Inv_Src_Alpha;
+    BlendOp        = Add;
+
+    SrcBlendAlpha  = One;
+    DestBlendAlpha = Zero;
+    BlendOpAlpha   = Add;
+
+    RenderTargetWriteMask[0] = 0x0F;   // RGBA 모두 출력
 };
 

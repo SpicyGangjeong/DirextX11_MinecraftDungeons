@@ -51,14 +51,6 @@ void CCollider_Player::Late_Update(_float fTimeDelta)
 
 HRESULT CCollider_Player::Render()
 {
-
-	_float blendfactor[4] = { 0.f, 0.f, 0.f, 0.f };
-	_uint r = 0xffffffff;
-	ID3D11BlendState* pBSOld = { nullptr };
-	m_pContext->OMGetBlendState(&pBSOld, blendfactor, &r);
-
-	m_pGameInstance->Set_RenderState(RENDERSTATE::BLEND, TEXT("BS_BASIC"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -75,7 +67,7 @@ HRESULT CCollider_Player::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+		if (FAILED(m_pShaderCom->Begin(3))) {
 			return E_FAIL;
 		}
 
@@ -83,10 +75,6 @@ HRESULT CCollider_Player::Render()
 			return E_FAIL;
 		}
 	}
-
-	m_pContext->OMSetBlendState(pBSOld, blendfactor, r);
-	SAFE_RELEASE(pBSOld);
-
 	return S_OK;
 }
 
