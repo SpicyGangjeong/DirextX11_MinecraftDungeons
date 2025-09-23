@@ -60,10 +60,10 @@ private:
 
 	
 	
-	void	Render_Welcome();
 	HRESULT Render_CellInfo();
-	void Render_TriggerBoxInfo();
-	void Render_MarkerInfo();
+	void	Render_Welcome();
+	void	Render_TriggerBoxInfo();
+	void	Render_MarkerInfo();
 	HRESULT Render_SaveLoadMenu();
 
 	

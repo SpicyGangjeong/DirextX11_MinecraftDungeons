@@ -23,6 +23,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	const TRIGGERBOX_DESC* Get_TriggerBoxDesc() const;
+	void SubtractIndex();
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 

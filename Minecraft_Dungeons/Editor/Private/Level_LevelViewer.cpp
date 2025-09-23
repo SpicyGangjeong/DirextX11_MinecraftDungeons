@@ -284,19 +284,55 @@ _bool CLevel_LevelViewer::EraseCell(_uint iCellIndex)
 	if (iCellIndex == INT_MAX) {
 		return false;
 	}
-	SAFE_RELEASE(m_PlacedCells[iCellIndex]);
-	m_PlacedCells.erase(m_PlacedCells.begin() + iCellIndex);
-	for (_uint i = 0; i < m_PlacedCells.size(); ++i) {
-		m_PlacedCells[i]->ReallocatedCellIndex(i);
+	{
+		SAFE_RELEASE(m_PlacedCells[iCellIndex]);
+		m_PlacedCells.erase(m_PlacedCells.begin() + iCellIndex);
+		for (_uint i = 0; i < m_PlacedCells.size(); ++i) {
+			m_PlacedCells[i]->ReallocatedCellIndex(i);
+		}
+		m_iSelectedCell = INT_MAX;
 	}
-	m_iSelectedCell = INT_MAX;
+	{
+		unordered_map<_int, CMarker*> newMarkers = {};
+		unordered_map<_int, CMarker*>::iterator iter = m_Markers.begin();
+		for (; iter != m_Markers.end(); ++iter) {
+			if ((_uint)(*iter).first < iCellIndex) { // 삭제된 셀 인덱스보다 작은 놈이었으면 그대로 두고
+				newMarkers.emplace((*iter).first, (*iter).second);
+				continue;
+			}
+			else if ((_uint)(*iter).first == iCellIndex) { // 같은 놈이었으면 지우고
+				(*iter).second->Set_Dead();
+				m_pSelectedMarker = nullptr;
+			}
+			else { // 큰 인덱스였던 놈은 인덱스를 줄여준다
+				CMarker* pMarker = (*iter).second;
+				pMarker->SubtractIndex();
+				newMarkers.emplace(pMarker->Get_MarkerDesc()->iCellIndex, pMarker);
+			}
+		} m_Markers = newMarkers;
+	}
+	{
+		unordered_map<_int, CTriggerBox*> newBoxes = {};
+		unordered_map<_int, CTriggerBox*>::iterator iter = m_Triggers.begin();
+		for (; iter != m_Triggers.end(); ++iter) {
+			if ((_uint)(*iter).first < iCellIndex) { // 삭제된 셀 인덱스보다 작은 놈이었으면 그대로 두고
+				newBoxes.emplace((*iter).first, (*iter).second);
+				continue;
+			}
+			else if ((_uint)(*iter).first == iCellIndex) { // 같은 놈이었으면 지우고
+				(*iter).second->Set_Dead();
+				m_pSelectedTriggerBox = nullptr;
+			}
+			else { // 큰 인덱스였던 놈은 인덱스를 줄여준다
+				CTriggerBox* pBox = (*iter).second;
+				pBox->SubtractIndex();
+				newBoxes.emplace(pBox->Get_TriggerBoxDesc()->iCellIndex, pBox);
+			}
+		} m_Triggers = newBoxes;
+	}
 
-	unordered_map<_int, CMarker*>::iterator iter = m_Markers.find(iCellIndex);
-	if (m_Markers.end() != iter) {
-		(*iter).second->Set_Dead();
-		m_Markers.erase(iter);
-		m_pSelectedMarker = nullptr;
-	}
+
+
 	return true;
 }
 

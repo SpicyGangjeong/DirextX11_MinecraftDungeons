@@ -30,6 +30,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	const MARKER_DESC* Get_MarkerDesc();
+	void SubtractIndex();
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	void Set_Dead();

@@ -58,6 +58,10 @@ const TRIGGERBOX_DESC* CTriggerBox::Get_TriggerBoxDesc() const
 	return &m_Desc;
 }
 
+void CTriggerBox::SubtractIndex()
+{
+	m_Desc.iCellIndex--;
+}
 HRESULT CTriggerBox::Initialize_Prototype()
 {
 	return S_OK;

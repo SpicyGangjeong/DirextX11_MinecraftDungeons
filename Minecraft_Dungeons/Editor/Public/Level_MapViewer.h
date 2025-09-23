@@ -32,9 +32,9 @@ private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Lights(const _wstring& strLayerTag);
-	void Render_Welcome();
 	HRESULT Render_UsedBlockID();
-	void KeyInput();
+	void	KeyInput();
+	void	Render_Welcome();
 
 	void	Ready_Maps();															// Json 로더
 	HRESULT Describe_CombinedChunk();												// 현재 저장될, 된 청크

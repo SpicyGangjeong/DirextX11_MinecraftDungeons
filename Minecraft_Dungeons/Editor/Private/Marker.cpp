@@ -149,6 +149,10 @@ const MARKER_DESC* CMarker::Get_MarkerDesc()
 {
 	return &m_Desc;
 }
+void CMarker::SubtractIndex()
+{
+	m_Desc.iCellIndex--;
+}
 HRESULT CMarker::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	WriteFile(hFile, &m_Desc, sizeof(MARKER_DESC), &dwByte, nullptr);
