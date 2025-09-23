@@ -22,7 +22,7 @@ public:
 	_float Compute_Height(_fvector vPoint);
 
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex);
 #ifdef _DEBUG
 public:
 	void ReallocatedCellIndex(_uint iIndex);

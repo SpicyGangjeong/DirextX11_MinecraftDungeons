@@ -67,7 +67,7 @@ HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _ws
         if (nullptr == pCell) {
             return E_FAIL;
         }
-        pCell->LoadAsBinary(hFile, dwByte);
+        pCell->LoadAsBinary(hFile, dwByte, i);
         pCells->push_back(pCell);
     }
     CloseHandle(hFile);

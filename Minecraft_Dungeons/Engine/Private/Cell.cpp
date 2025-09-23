@@ -122,27 +122,19 @@ HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 		assert(false); // 초기화 되지 않은 정점 저장 시도
 		return E_FAIL;
 	}
-	WriteFile(hFile, &m_iIndex, sizeof(_uint), &dwByte, nullptr);
-	
 	WriteFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr);
 	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
-	WriteFile(hFile, m_NeighborIndices, sizeof(_int) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
 	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
 	return S_OK;
 }
 
-HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex)
 {
-	if (!ReadFile(hFile, &m_iIndex, sizeof(_uint), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
+	m_iIndex = iCellIndex;
 	if (!ReadFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	if (!ReadFile(hFile, m_NeighborIndices, sizeof(_int) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr)) {
