@@ -61,7 +61,7 @@ HRESULT CIdentityProgressBar::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(2))) {
+	if (FAILED(m_pShaderCom->Begin(1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {

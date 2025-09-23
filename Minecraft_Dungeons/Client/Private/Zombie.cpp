@@ -14,6 +14,7 @@
 #include "Marker.h"
 #include "Layer.h"
 #include "Player.h"
+#include "HPBoard.h"
 
 CZombie::CZombie(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -209,6 +210,19 @@ HRESULT CZombie::Ready_SubParts()
 			return E_FAIL;
 		}
 	}
+	{
+		CHPBoard::HPBoard_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("Head");
+		Desc.iHpMax = &m_MaxHp;
+		Desc.iHpCurrent = &m_iHp;
+		Desc.fRatioX = (100.f / 110.f);
+		Desc.fRatioY = (13.f / 23.f );
+
+		if (FAILED(Add_PartObject<CHPBoard>("HPBoard", g_iStaticLevel, &m_pHPBoardPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -355,6 +369,7 @@ void CZombie::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pHPBoardPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
 	SAFE_RELEASE(m_pNavigationCom);

@@ -25,7 +25,7 @@ public:
 
 protected:
 	_int									m_MaxHp = 100;
-	_int									m_iHp	= 80;
+	_int									m_iHp	= 100;
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };

@@ -27,10 +27,11 @@ public:
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
 
 private:
-	class CFSM* m_pFSMPart = { nullptr };
-	class CBody_Zombie* m_pBodyPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
-	class CWeapon_Bow* m_pWeaponBowPart = { nullptr };
+	class CWeapon_Bow*		m_pWeaponBowPart = { nullptr };
+	class CFSM*				m_pFSMPart = { nullptr };
+	class CBody_Zombie*		m_pBodyPart = { nullptr };
+	class CHPBoard*			m_pHPBoardPart = { nullptr };
 
 	CCollider* m_pColliderCom = { nullptr };
 	CNavigation* m_pNavigationCom = { nullptr };

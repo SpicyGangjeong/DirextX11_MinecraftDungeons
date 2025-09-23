@@ -12,8 +12,11 @@ class CHPBoard final : public CPartObject
 public:
 	typedef struct tagHPBoard_Desc : public CPartObject::PARTOBJECT_DESC
 	{
+		_float fRatioX = {};
+		_float fRatioY = {};
 		_int* iHpMax = {};
 		_int* iHpCurrent = {};
+		const _float4x4* pSocketMatrix = { nullptr };
 	}HPBoard_DESC;
 private:
 	CHPBoard(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -32,9 +35,12 @@ private:
 	CVIBuffer_Rect*		m_pVIBufferCom = { nullptr };
 	CUIProgressBar*		m_pUIProgressBar = { nullptr };
 private:
+	_float				m_fRatioX = {};
+	_float				m_fRatioY = {};
 	_int*				m_pHpMax = { nullptr };
 	_int*				m_pHpCurrent = { nullptr };
-	_float				m_fRealSize = { 0.f };
+	_float4x4			m_matSub = {};
+	const _float4x4*	m_pSocketMatrix = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
