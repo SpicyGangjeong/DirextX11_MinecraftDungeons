@@ -14,6 +14,7 @@
 #include "PipeLine.h"
 #include "Light_Manager.h"
 #include "Collider_Manager.h"
+#include "Obstacle_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -79,6 +80,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pCollider_Manager) {
 		return E_FAIL;
 	}
+	m_pObstacle_Manager = CObstacle_Manager::Create();
+	if (nullptr == m_pCollider_Manager) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -99,6 +104,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 
 	m_pLevel_Manager->Update(fTimeDelta);
 	m_pObject_Manager->Clear_DeadObj();
+	m_pObstacle_Manager->Refresh_Region();
 }
 
 HRESULT CGameInstance::Draw()
@@ -488,11 +494,19 @@ void	CGameInstance::Collide(_uint iCollideGroupA, _uint iCollideGroupB)
 {
 	return m_pCollider_Manager->Collide(iCollideGroupA, iCollideGroupB);
 }
-
+HRESULT CGameInstance::Register_Region(_float2 vCurrentPos, _float vRadius)
+{
+	return m_pObstacle_Manager->Register_Region(vCurrentPos, vRadius);
+}
+HRESULT CGameInstance::IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float fRadius, _vector& vCorrectDir)
+{
+	return m_pObstacle_Manager->IsMove(vCurrentPos, vCurrentDir, fRadius, vCorrectDir);
+}
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pObstacle_Manager);
 	SAFE_RELEASE(m_pCollider_Manager);
 	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);

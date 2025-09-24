@@ -175,7 +175,7 @@ HRESULT CLevel_Woods::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
-	CameraDesc.fDistance = 10.f;
+	CameraDesc.fDistance = 20.f;
 
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, &CameraDesc))) {
 		return E_FAIL;

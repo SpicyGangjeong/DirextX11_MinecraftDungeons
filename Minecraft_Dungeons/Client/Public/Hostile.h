@@ -4,6 +4,7 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
+
 NS_END
 
 NS_BEGIN(Client)
@@ -29,12 +30,14 @@ protected:
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };
+	_float									m_fObstacleRadius = { 0.5f };
 	_float4									m_vTargetPos = {};
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	_vector			Get_TargetDistance();
+	void			ProccessMomentum(CNavigation* pNavigationCom);
 
 public:
 	virtual void Free() override;

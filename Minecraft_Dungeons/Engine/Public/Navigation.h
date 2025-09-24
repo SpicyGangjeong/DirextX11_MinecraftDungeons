@@ -37,6 +37,8 @@ public:
 private:
 	_int							m_iCurrentCellIndex = { -1 };
 	const vector<class CCell*>*			m_pCells = { nullptr };
+	
+
 #ifdef _DEBUG
 private:
 	class CShader* m_pShader = { nullptr };

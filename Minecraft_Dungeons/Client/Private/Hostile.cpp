@@ -100,6 +100,21 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
+void CHostile::ProccessMomentum(CNavigation* pNavigationCom)
+{
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	if (true == pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		HRESULT hr = m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir);
+		if (S_OK == hr) {
+			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos);
+		}
+		else {
+			m_pTransformCom->BookMomentum(XMVectorGetX(XMVector3LengthSq(vCurrentDir)) * m_pTransformCom->Get_State(STATE::RIGHT));
+		}
+	}
+}
+
 _vector CHostile::Get_TargetDistance()
 {
 	XMStoreFloat4(&m_vTargetPos, m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));

@@ -40,10 +40,11 @@ public:
 	_vector Go_Right(_float fTimeDelta);
 	_vector Go_Up(_float fTimeDelta);
 	_vector Go_Down(_float fTimeDelta);
-	void	AccumulateMomentum(_fvector vMove);
+	void	AccumulateMomentum(_fvector vMomentum);
 	_vector Get_CurrentMomentum();
 	_vector Get_EstimatedPositionByMomentum();
 	void	RewindMomentum();
+	void	BookMomentum(_fvector vMomentum);
 
 	void Turn(_fvector vAxis, _float fTimeDelta);
 	void Rotation(_fvector vAxis, _float fRadian);
@@ -57,6 +58,7 @@ private:
 	_float4x4			m_WorldMatrix = {};
 	_float				m_fRadius = {};
 	_float3				m_vMomentum = {};
+	_float3				m_vBackMomentum = {};
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

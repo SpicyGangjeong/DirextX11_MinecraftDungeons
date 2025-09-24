@@ -220,6 +220,9 @@
     <Filter Include="02.Element\02.GameObject\FontObject\Damage">
       <UniqueIdentifier>{6f2ab482-ff72-4888-9959-cd79cdf59190}</UniqueIdentifier>
     </Filter>
+    <Filter Include="03.Management\25.Obstacle_Manager">
+      <UniqueIdentifier>{42126407-868b-45e8-8c9c-f43c5998098d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -789,6 +792,9 @@
     <ClInclude Include="..\Public\FontObject_Damage.h">
       <Filter>02.Element\02.GameObject\FontObject\Damage</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Obstacle_Manager.h">
+      <Filter>03.Management\25.Obstacle_Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -988,6 +994,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\FontObject_Damage.cpp">
       <Filter>02.Element\02.GameObject\FontObject\Damage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Obstacle_Manager.cpp">
+      <Filter>03.Management\25.Obstacle_Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

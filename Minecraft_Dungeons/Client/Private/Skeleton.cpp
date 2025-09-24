@@ -97,6 +97,9 @@ void CSkeleton::Priority_Update(_float fTimeDelta)
 			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER);
 		}
 	}
+	_float3 vPos = {  };
+	XMStoreFloat3(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pGameInstance->Register_Region({vPos.x, vPos.z}, m_fObstacleRadius);
 	__super::Priority_Update(fTimeDelta);
 }
 
@@ -104,12 +107,8 @@ void CSkeleton::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
 
-	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
-	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	ProccessMomentum(m_pNavigationCom);
 
-	if (true == m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
-		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
-	}
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }

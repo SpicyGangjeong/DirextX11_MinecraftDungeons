@@ -72,7 +72,7 @@ HRESULT CValtan::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
-
+	m_fObstacleRadius = { 3.f };
 	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);

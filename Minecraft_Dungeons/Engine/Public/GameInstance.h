@@ -147,6 +147,10 @@ public:
 	void	Refresh_Collider_Manager();
 	void	Collide(_uint iCollideGroupA, _uint iCollideGroupB);
 #pragma endregion
+#pragma region OBSTACLE_MANAGER
+	HRESULT Register_Region(_float2 vCurrentPos, _float vRadius);
+	HRESULT IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float fRadius, _vector& vCorrectDir);
+#pragma endregion
 
 
 
@@ -164,6 +168,7 @@ private:
 	class CPipeLine*				m_pPipeLine = { nullptr };
 	class CLight_Manager*			m_pLight_Manager = { nullptr };
 	class CCollider_Manager*		m_pCollider_Manager = { nullptr };
+	class CObstacle_Manager*		m_pObstacle_Manager = { nullptr };
 
 #ifdef _DEBUG
 private:
