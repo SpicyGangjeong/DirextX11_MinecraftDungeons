@@ -149,7 +149,36 @@ HRESULT CPlayer::Render()
 }
 void CPlayer::OnCollision(CGameObject* pOther) 
 {
+	_uint iCollisionID = pOther->GetCollisionID();
+	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
+		//Set_Target(pOther);
+		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		//_u64Flag damageType = pHitBox->Get_DamageType();
 
+		//// 넉백 혹은 그랩 공격이라면
+		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
+		//	m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
+		//	m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
+		//}
+		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
+		//	m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
+		//	m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
+		//}
+		//// 스턴상태가 아니고 다친 상태가 아니라면
+		//if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
+		//	m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT);
+		//}
+		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::HARD))) {
+		//	m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN);
+		//}
+
+		//_float fDamage = pHitBox->Get_Damage();
+		//_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		//Get_Dammage(fDamage, bCritical);
+	}
+	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+
+	}
 }
 void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
