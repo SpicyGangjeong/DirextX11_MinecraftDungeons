@@ -99,6 +99,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model())){
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -106,6 +107,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model(m_strPath.c_str()))) {
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -114,6 +116,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, (_uint)item_current);
 		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -186,7 +189,10 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 			matPreTransform,
 			CInformation::GetInstance()->m_iModelRootBoneIndex[i] ))) 
 		{
-			return E_FAIL;
+			item_Log.append("Save Failed\t");
+			item_Log.append(CInformation::GetInstance()->m_szModelPaths[i]);
+			item_Log.append("\n");
+			//return E_FAIL;
 		}
 		Save_Model(
 			CInformation::GetInstance()->m_szModelPaths[i]
@@ -232,6 +238,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 	case 15:
 		{
 			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
+		} break;
+	case 19:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(-90)));
 		} break;
 	default:
 		{

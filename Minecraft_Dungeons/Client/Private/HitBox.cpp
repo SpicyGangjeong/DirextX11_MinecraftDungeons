@@ -19,13 +19,13 @@ void CHitBox::Priority_Update(_float fTimeDelta)
 
 void CHitBox::Update(_float fTimeDelta)
 {
-	if (true == m_isDead) {
+	if (true == m_bDead) {
 		return;
 	}
 	m_Info.fDuration -= fTimeDelta;
 	if (m_Info.fDuration <= 0.f) {
 		m_Info.fDuration = 0.f;
-		m_isDead = true;
+		m_bDead = true;
 	}
 	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_Info.vDeltaDirection) * m_Info.fSpeed);
 	m_pTransformCom->Mult_Scale(m_Info.vDeltaScale);
@@ -66,7 +66,7 @@ void CHitBox::OnCollision(CGameObject* pOther)
 		m_Info.pCaster->OnHit(pOther, this);
 	}
 
-	m_isDead = true;
+	m_bDead = true;
 }
 
 HRESULT CHitBox::Initialize_Prototype()

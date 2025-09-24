@@ -109,7 +109,7 @@ void CNaviDot::ExternKeyInput()
 
 HRESULT CNaviDot::Set_Dead()
 {
-	m_isDead = true;
+	m_bDead = true;
 	return S_OK;
 }
 

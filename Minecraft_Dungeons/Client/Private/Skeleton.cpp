@@ -11,6 +11,7 @@
 #include "Weapon_Bow.h"
 #include "FSM.h"
 #include "HitBox.h"
+#include "Arrow.h"
 #include "Marker.h"
 #include "Layer.h"
 #include "Player.h"
@@ -107,8 +108,10 @@ void CSkeleton::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
 
-	ProccessMomentum(m_pNavigationCom);
-
+	ProccessMomentum(m_pNavigationCom, m_pFSMPart, fTimeDelta);
+	GUI::PushID(2430);
+	GUI::Text("distance = %f", m_fTargetDistance);
+	GUI::PopID();
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
@@ -304,7 +307,7 @@ void CSkeleton::Ready_States()
 		Desc.fLerpDuration = { 0.06f };
 		Desc.iCurrentAnimIndex = { 5 };
 		Desc.bLoopAnim = { true };
-		Desc.fMinimumApproacingDistance = { 12.f };
+		Desc.fMinimumApproacingDistance = { 50.f };
 		m_pStates.emplace(CState_Monster_Run::MONSTER_BASIC_STATE::RUN, (CState*)CState_Monster_Run::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
@@ -313,15 +316,12 @@ void CSkeleton::IdleBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-		if (m_fTargetDistance < 10.f) {
+		if (m_fTargetDistance < 50.f) {
 			if (2 > iRandomBehavior) {
 				m_pFSMPart->ChangeState(CState_Monster_Basic::ATTACK);
 			}
-			else {
-				m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
-			}
 		}
-		else if (m_fTargetDistance < 30.f) {
+		else if (m_fTargetDistance < 70.f) {
 			if (2 > iRandomBehavior) {
 				m_pFSMPart->ChangeState(CState_Monster_Basic::RUN);
 			}
@@ -345,13 +345,19 @@ void CSkeleton::AttackBehavior()
 		*m_pMeshIndex = 3;
 	}
 	else if (iPosition < 22) {
+		m_bSkillConductor = true;
 		*m_pMeshIndex = 1;
 	}
 	else if (iPosition < 28) { // 25: 시위 루프 시작지점
+		if (true == m_bSkillConductor) {
+			m_bSkillConductor = false;
+			Create_Arrow();
+		}
 		*m_pMeshIndex = 0;
 	}
 	else if (iPosition < 41) { // 41 루프 번째 시위 시작지점
 		*m_pMeshIndex = 2;
+		m_bSkillConductor = true;
 	}
 	else if (iPosition < 47) {
 		*m_pMeshIndex = 3;
@@ -360,14 +366,44 @@ void CSkeleton::AttackBehavior()
 		*m_pMeshIndex = 1;
 	}
 	else if (iPosition < 59) {
+		if (true == m_bSkillConductor) {
+			m_bSkillConductor = false;
+			Create_Arrow();
+		}
 		*m_pMeshIndex = 0;
 	}
 	if (m_pModel->IsFinishedAnim()) {
 		m_pModel->Set_AnimProgressPostion("J_R_Hand", 25); // 루프 되돌리기
 		*m_pMeshIndex = 0;
-		if (m_fTargetDistance >= 15.f) {
+		if (m_fTargetDistance >= 50.f) {
 			m_pFSMPart->ChangeState(CState_Monster_Basic::IDLE);
 		}
+	}
+}
+
+void CSkeleton::Create_Arrow()
+{
+	{// 화살 ( 중력 적용 안받음. 나중에 추가할거 다 추가하고나서 중력 할지 말지 결정할 것임 )
+		CArrow::ARROW_DESC ArrowDesc = {};
+		ArrowDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
+		ArrowDesc.pInfo.pCaster = nullptr; // 화살이 주인이 되도록 할것임
+		ArrowDesc.pInfo.fDamage = 10.f;
+		ArrowDesc.pInfo.fDuration = 0.4f;
+		ArrowDesc.pInfo.fSpeed = 0.4f;
+		ArrowDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		ArrowDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL };
+		XMStoreFloat3(&ArrowDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&ArrowDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = 1.2f;
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.5f, 2.f };
+		ArrowDesc.pBoundingDesc = pBoundingDesc;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CArrow>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PROJECTILE, &ArrowDesc, this, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		ArrowDesc.pBoundingDesc = nullptr;
 	}
 }
 

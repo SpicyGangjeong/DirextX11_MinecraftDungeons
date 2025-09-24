@@ -35,6 +35,7 @@ private:
 
 	CModel* m_pModel = { nullptr };
 	_bool m_bSkillConductor = { false };
+
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;

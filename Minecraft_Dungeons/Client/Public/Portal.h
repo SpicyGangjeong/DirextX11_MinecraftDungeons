@@ -28,6 +28,7 @@ private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
+	void CreatePortalHitBox();
 	virtual void Warp_To();
 
 public:

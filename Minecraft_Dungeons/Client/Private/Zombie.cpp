@@ -110,7 +110,7 @@ void CZombie::Update(_float fTimeDelta)
 	__super::Update(fTimeDelta);
 
 
-	ProccessMomentum(m_pNavigationCom);
+	ProccessMomentum(m_pNavigationCom, m_pFSMPart, fTimeDelta);
 
 
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
@@ -322,13 +322,43 @@ void CZombie::AttackBehavior()
 	switch (iPosition)
 	{
 	case 14: case 15:
-
+		if (true == m_bSkillConductor) {
+			m_bSkillConductor = false;
+			CreateBiteHitBox();
+		}
 		break;
 	default:
+		m_bSkillConductor = true;
 		break;
 	}
 	if (m_pModel->IsFinishedAnim()) {
 		m_pFSMPart->ChangeState(CState_Monster_Basic::IDLE);
+	}
+}
+
+void CZombie::CreateBiteHitBox()
+{
+	{// ¶§¸®±â
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
+		HitBoxDesc.pInfo.pCaster = this;
+		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDuration = 1.f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = 1.2f;
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.5f, 2.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
 	}
 }
 

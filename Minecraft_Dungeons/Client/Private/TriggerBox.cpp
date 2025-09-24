@@ -32,7 +32,7 @@ void CTriggerBox::OnCollision(CGameObject* pOther)
 	for (function<void()> func : m_funcEvents) {
 		func();
 	}
-	m_isDead = true;
+	m_bDead = true;
 }
 HRESULT CTriggerBox::Register(_string& strKey, function<void()> funcEvent)
 {

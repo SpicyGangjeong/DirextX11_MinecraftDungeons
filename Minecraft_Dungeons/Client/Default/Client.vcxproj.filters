@@ -415,6 +415,9 @@
     <Filter Include="02.GameObjects\UI\HPBoard">
       <UniqueIdentifier>{1f1535e1-a227-483f-98f7-7a187da61a5d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\HitBox\Arrow">
+      <UniqueIdentifier>{19c3fbde-70a3-4316-ba3a-a32fd54c24be}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -792,6 +795,9 @@
     <ClInclude Include="..\Public\HPBoard.h">
       <Filter>02.GameObjects\UI\HPBoard</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Arrow.h">
+      <Filter>02.GameObjects\HitBox\Arrow</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1166,6 +1172,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\HPBoard.cpp">
       <Filter>02.GameObjects\UI\HPBoard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Arrow.cpp">
+      <Filter>02.GameObjects\HitBox\Arrow</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

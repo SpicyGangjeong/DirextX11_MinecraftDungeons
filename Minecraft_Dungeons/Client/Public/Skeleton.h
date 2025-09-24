@@ -38,6 +38,7 @@ private:
 
 	CModel* m_pModel = { nullptr };
 	_uint* m_pMeshIndex = { nullptr };
+	_bool m_bSkillConductor = { false };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
@@ -48,6 +49,7 @@ private:
 	void	Ready_States();
 	void	IdleBehavior();
 	void	AttackBehavior();
+	void	Create_Arrow();
 
 public:
 	static CSkeleton* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

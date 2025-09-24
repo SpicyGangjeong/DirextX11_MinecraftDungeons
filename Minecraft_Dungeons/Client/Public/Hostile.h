@@ -4,7 +4,7 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
-
+class CFSM;
 NS_END
 
 NS_BEGIN(Client)
@@ -31,13 +31,14 @@ protected:
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };
 	_float									m_fObstacleRadius = { 0.5f };
+	_float									m_fDelayedTime = { 0.f };
 	_float4									m_vTargetPos = {};
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	_vector			Get_TargetDistance();
-	void			ProccessMomentum(CNavigation* pNavigationCom);
+	void			ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _float fTimeDelta);
 
 public:
 	virtual void Free() override;

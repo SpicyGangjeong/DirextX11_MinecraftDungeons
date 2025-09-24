@@ -16,7 +16,7 @@ CGameObject::CGameObject(const CGameObject& rhs)
 	: m_pDevice ( rhs.m_pDevice )
 	, m_pContext ( rhs.m_pContext )
 	, m_pGameInstance ( rhs.m_pGameInstance )
-	, m_isDead ( rhs.m_isDead )
+	, m_bDead ( rhs.m_bDead )
 {
 	SAFE_ADDREF(m_pGameInstance);
 	SAFE_ADDREF(m_pDevice);

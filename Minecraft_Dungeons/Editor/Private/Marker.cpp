@@ -169,7 +169,7 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 void CMarker::Set_Dead()
 {
-	m_isDead = true;
+	m_bDead = true;
 }
 
 CMarker* CMarker::Clone(void* pArg, CGameObject* pOwner)

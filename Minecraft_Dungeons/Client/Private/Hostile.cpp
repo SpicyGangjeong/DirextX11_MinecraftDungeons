@@ -2,6 +2,7 @@
 #include "Hostile.h"
 #include "FSM.h"
 #include "FontObject_Damage.h"
+#include "State_Monster_Basic.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -63,7 +64,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	_uint iDamage = (_int)(fDamage + (fDamage * bCritical));
 	m_iHp -= iDamage;
 	if (m_iHp <= 0.f) {
-		m_isDead = true;
+		m_bDead = true;
 	}
 	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
 	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
@@ -100,7 +101,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
-void CHostile::ProccessMomentum(CNavigation* pNavigationCom)
+void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _float fTimeDelta)
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
@@ -108,9 +109,14 @@ void CHostile::ProccessMomentum(CNavigation* pNavigationCom)
 		HRESULT hr = m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir);
 		if (S_OK == hr) {
 			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos);
+			m_fDelayedTime = 0.f;
 		}
 		else {
+			m_fDelayedTime += fTimeDelta;
 			m_pTransformCom->BookMomentum(XMVectorGetX(XMVector3LengthSq(vCurrentDir)) * m_pTransformCom->Get_State(STATE::RIGHT));
+			if (m_fDelayedTime > 0.4f) {
+				pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
+			}
 		}
 	}
 }

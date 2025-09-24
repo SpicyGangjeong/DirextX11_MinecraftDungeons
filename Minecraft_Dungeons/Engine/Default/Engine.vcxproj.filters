@@ -85,9 +85,6 @@
     <Filter Include="99.Define\DXTK">
       <UniqueIdentifier>{5fe7e362-9481-4123-8440-e77d91fbe2c7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\01.Texture">
-      <UniqueIdentifier>{087c6ddf-1f03-48bb-b9a6-b18c588dc2be}</UniqueIdentifier>
-    </Filter>
     <Filter Include="99.Define\DEFAULT">
       <UniqueIdentifier>{93d9e237-01eb-450f-8000-f377f07255d7}</UniqueIdentifier>
     </Filter>
@@ -222,6 +219,9 @@
     </Filter>
     <Filter Include="03.Management\25.Obstacle_Manager">
       <UniqueIdentifier>{42126407-868b-45e8-8c9c-f43c5998098d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\01.Texture">
+      <UniqueIdentifier>{087c6ddf-1f03-48bb-b9a6-b18c588dc2be}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
