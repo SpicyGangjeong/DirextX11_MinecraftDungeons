@@ -1,12 +1,15 @@
 ﻿#include "pch.h"
 #include "Prototype_Manager.h"
+#include "GameInstance.h"
 
 CPrototype_Manager::CPrototype_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice(pDevice),
-	m_pContext(pContext)
+	m_pContext(pContext),
+	m_pGameInstance { CGameInstance::GetInstance() }
 {
 	SAFE_ADDREF(m_pDevice);
 	SAFE_ADDREF(m_pContext);
+	SAFE_ADDREF(m_pGameInstance);
 }
 
 HRESULT CPrototype_Manager::Initialize(_uint iNumLevels)
@@ -16,6 +19,9 @@ HRESULT CPrototype_Manager::Initialize(_uint iNumLevels)
 	m_pPrototypes = new map<size_t, CBase*>[iNumLevels];
 
 	if (FAILED(Ready_StaticComponents())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_EngineAssets())) {
 		return E_FAIL;
 	}
 
@@ -75,6 +81,19 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	return S_OK;
 }
 
+HRESULT CPrototype_Manager::Ready_EngineAssets()
+{
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
+		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
+		TEXT("FX_DEFERRED"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
 CPrototype_Manager* CPrototype_Manager::Create(_uint iNumLevels, ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CPrototype_Manager* pInstance = new CPrototype_Manager(pDevice, pContext);
@@ -103,4 +122,5 @@ void CPrototype_Manager::Free()
 
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
+	SAFE_RELEASE(m_pGameInstance);
 }

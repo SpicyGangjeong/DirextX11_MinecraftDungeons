@@ -29,6 +29,14 @@ HRESULT CSkill_ShadowDot::Initialize(void* pArg)
         return E_FAIL;
     }
 
+    return S_OK;
+}
+HRESULT CSkill_ShadowDot::Initialize_Prototype(void* pArg)
+{
+    if (FAILED(__super::Initialize_Prototype(pArg))) {
+        return E_FAIL;
+    }
+
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 04 }; // 텍스쳐 인덱스에 쓰이는거
     m_fRemainingCoolTime = { 4.f };
@@ -41,7 +49,7 @@ CSkill_ShadowDot* CSkill_ShadowDot::Create(ID3D11Device* pDevice, ID3D11DeviceCo
 {
     CSkill_ShadowDot* pInstance = new CSkill_ShadowDot(pDevice, pContext);
 
-    if (FAILED(pInstance->Initialize(pArg)))
+    if (FAILED(pInstance->Initialize_Prototype(pArg)))
     {
         MSG_BOX("Failed to Created : CSkill_ShadowDot");
         SAFE_RELEASE(pInstance);

@@ -35,7 +35,7 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
-	if (iPosition < 53) {
+	if (iPosition < 54) {
 		m_pFSM->Enable_State(HOVER);
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
@@ -45,8 +45,7 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
 		switch (iPosition)
 		{
-		case 60: case 61:
-		case 65:case 66:
+		case 55: case 56:
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
 				LookAtMousePos();
@@ -82,7 +81,7 @@ void CState_Player_SilentSmasher::Key_Input()
 
 void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -91,12 +90,12 @@ void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 		HitBoxDesc.pInfo.fDuration = 1.1f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.ubyteDamageType = { CHitBox::DAMAGE_TYPE::HARD };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.f };
+		pBoundingDesc->fRadius = { 1.5f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 1.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 

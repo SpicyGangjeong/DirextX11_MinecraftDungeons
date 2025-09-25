@@ -19,6 +19,7 @@
 #include "Collider.h"
 
 NS_BEGIN(Engine)
+class CGameInstance;
 
 class CPrototype_Manager final : public CBase
 {
@@ -68,14 +69,16 @@ public:
 		return dynamic_cast<T*>(pObject->Clone(_pArg, pOwner));
 	}
 private:
-	_uint										m_iLevelNumber = { };
-	ID3D11Device*								m_pDevice = { nullptr };
-	ID3D11DeviceContext*						m_pContext = { nullptr };
-	map<size_t, class CBase*>*					m_pPrototypes = { nullptr };
+	_uint								m_iLevelNumber = { };
+	ID3D11Device*						m_pDevice = { nullptr };
+	ID3D11DeviceContext*				m_pContext = { nullptr };
+	map<size_t, class CBase*>*			m_pPrototypes = { nullptr };
+	CGameInstance*						m_pGameInstance = { nullptr };
 
 private:
 	HRESULT Initialize(_uint iNumLevels);
 	HRESULT Ready_StaticComponents();
+	HRESULT Ready_EngineAssets();
 
 	template<typename T>
 	T* Find_Prototype(_uint _iLevelNumber)

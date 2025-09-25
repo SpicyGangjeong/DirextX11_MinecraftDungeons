@@ -18,12 +18,6 @@ void CLogoPannel::UI_Priority_Update(_float fTimeDelta)
 }
 void CLogoPannel::UI_Update(_float fTimeDelta) 
 {
-	GUI::Begin("LOGOPANNEL");
-	GUI::DragFloat("m_fSizeX", &m_fX);
-	GUI::DragFloat("m_fSizeY", &m_fY);
-	RECT rc = Get_UIRect();
-	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
-	GUI::End();
 	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_bVisible = false;
 	}
@@ -45,7 +39,7 @@ HRESULT CLogoPannel::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -84,7 +78,7 @@ HRESULT			CLogoPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

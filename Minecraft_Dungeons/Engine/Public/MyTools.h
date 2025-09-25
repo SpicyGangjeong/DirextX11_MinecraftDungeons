@@ -2,11 +2,37 @@
 #include "Engine_Define.h"
 
 NS_BEGIN(Engine)
-class CMyTools{
+class CMyTools {
 private:
 	CMyTools() = delete;
 	~CMyTools() = delete;
 public:
+
+	// RGBA --> Structure 변환
+	static _float4 ColorRGB_A_HEXtoFLOAT4(_uint hexCode, _float alpha) {
+		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
+		return _float4(r, g, b, a);
+	}
+
+	// RGBA --> Structure 변환
+	static _float4 ColorRGBA_HEXtoFLOAT4(_uint hexCode) {
+		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
+		return _float4(r, g, b, a);
+	}
+
+	// RGBA --> Structure 변환
+	static _vector ColorRGB_A_HEXtoVECTOR(_uint hexCode, _float alpha) {
+		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
+		return XMVectorSet(r, g, b, a);
+	}
+
+	// RGBA --> Structure 변환
+	static _vector ColorRGBA_HEXtoVECTOR(_uint hexCode) {
+		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
+		return XMVectorSet(r, g, b, a);
+	}
+
+
 	// wstring --> string 변환
 	static _string ToString(const _wstring& var)
 	{
@@ -55,8 +81,8 @@ public:
 
 	static _bool IntersectTri(
 		const _fvector& vPos, const _fvector& vDir,
-		const _fvector& vertexA,const _gvector& vertexB, const _hvector& vertexC, 
-		_float& t, _float& u, _float& v )
+		const _fvector& vertexA, const _gvector& vertexB, const _hvector& vertexC,
+		_float& t, _float& u, _float& v)
 	{
 		_vector edge1 = vertexB - vertexA;
 		_vector edge2 = vertexC - vertexA;
@@ -96,5 +122,21 @@ public:
 		return screen;
 	}
 
+private:
+	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)
+	{
+		if (hasAlpha) { // 0xRRGGBBAA
+			r = ((hex >> 24) & 0xFF) / 255.0f;
+			g = ((hex >> 16) & 0xFF) / 255.0f;
+			b = ((hex >> 8) & 0xFF) / 255.0f;
+			a = (hex & 0xFF) / 255.0f;
+		}
+		else { // 0xRRGGBB
+			r = ((hex >> 16) & 0xFF) / 255.0f;
+			g = ((hex >> 8) & 0xFF) / 255.0f;
+			b = (hex & 0xFF) / 255.0f;
+			a = 1.0f;
+		}
+	}
 };
 NS_END

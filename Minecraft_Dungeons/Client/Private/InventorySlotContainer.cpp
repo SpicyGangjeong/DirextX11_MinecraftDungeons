@@ -18,7 +18,7 @@ void CInventorySlotContainer::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventorySlotContainer::UI_Update(_float fTimeDelta)
 {
-	GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
+	//GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
@@ -45,7 +45,7 @@ HRESULT CInventorySlotContainer::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -89,7 +89,7 @@ HRESULT			CInventorySlotContainer::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

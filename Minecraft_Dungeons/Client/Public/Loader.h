@@ -12,6 +12,7 @@ NS_END
 NS_BEGIN(Client)
 class CMarker;
 class CChunk;
+class CTriggerBox;
 
 class CLoader final : public CBase
 {
@@ -25,8 +26,9 @@ public:
 
 public:
 	_bool isFinished() const { return m_isFinished; }
-	vector<CMarker*>* Get_Markers() const { return m_pMarkers; }
-	vector<CChunk*>* Get_Chunks() const { return m_pChunks; }
+	vector<CMarker*>*		Get_Markers() { return &m_pMarkers; }
+	vector<CChunk*>*		Get_Chunks() { return &m_pChunks; }
+	vector<CTriggerBox*>*	Get_TriggerBox() { return &m_pTriggerBox; }
 
 private:
 	CGameInstance*			m_pGameInstance = { nullptr };
@@ -40,8 +42,9 @@ private:
 	_bool					m_isFinished = { false };
 
 
-	vector<CMarker*>*		m_pMarkers = {};
-	vector<CChunk*>*		m_pChunks = {};
+	vector<CMarker*>		m_pMarkers = {};
+	vector<CChunk*>		m_pChunks = {};
+	vector<CTriggerBox*>	m_pTriggerBox = {};
 
 
 private:

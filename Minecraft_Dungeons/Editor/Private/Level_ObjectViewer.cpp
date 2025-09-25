@@ -19,10 +19,7 @@ CLevel_ObjectViewer::CLevel_ObjectViewer(ID3D11Device* pDevice, ID3D11DeviceCont
 
 HRESULT CLevel_ObjectViewer::Initialize()
 {
-	if (FAILED(Ready_Lights())) {
-		return E_FAIL;
-	}
-
+	Ready_Lights();
 	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
 		return E_FAIL;
 	}
@@ -55,13 +52,18 @@ HRESULT CLevel_ObjectViewer::Render()
 	return S_OK;
 }
 
-HRESULT CLevel_ObjectViewer::Ready_Lights()
+
+void CLevel_ObjectViewer::Ready_Lights()
 {
+	LIGHT_DESC			LightDesc{};
 
-
-	return S_OK;
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	m_pGameInstance->Add_Light(LightDesc);
 }
-
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
 	return S_OK;
@@ -97,6 +99,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model())){
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -104,6 +107,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bSaved = true;
 		m_bWelcome = false;
 		if (FAILED(Load_Model(m_strPath.c_str()))) {
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -112,6 +116,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, (_uint)item_current);
 		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
+			GUI::End();
 			return E_FAIL;
 		}
 	}
@@ -184,14 +189,17 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 			matPreTransform,
 			CInformation::GetInstance()->m_iModelRootBoneIndex[i] ))) 
 		{
-			return E_FAIL;
+			item_Log.append("Save Failed\t");
+			item_Log.append(CInformation::GetInstance()->m_szModelPaths[i]);
+			item_Log.append("\n");
+			//return E_FAIL;
 		}
 		Save_Model(
 			CInformation::GetInstance()->m_szModelPaths[i]
 		);
 	}
 	
-	return E_NOTIMPL;
+	return S_OK;
 }
 
 void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
@@ -214,6 +222,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		{
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(90)));
 		} break;
+	case 7:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.02f, 0.02f, 0.02f), XMMatrixRotationY(XMConvertToRadians(-90)));
+		} break;
 	case 9:
 		{
 			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
@@ -226,6 +238,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 	case 15:
 		{
 			matPreTransform = XMMatrixScaling(0.02f, 0.02f, 0.02f);
+		} break;
+	case 19:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(-90)));
 		} break;
 	default:
 		{
@@ -378,8 +394,9 @@ HRESULT CLevel_ObjectViewer::Save_Model(const _char* pModelFilePath)
 
 	CloseHandle(hFile);
 
+	item_Log.append("Save Success\t");
 	item_Log.append(szTextureFilePath);
-	item_Log.append("Save Success\n");
+	item_Log.append("\n");
 	//MessageBox(g_hWnd, wstrPath.c_str(), _T("성공"), MB_OK);
 
 	return S_OK;

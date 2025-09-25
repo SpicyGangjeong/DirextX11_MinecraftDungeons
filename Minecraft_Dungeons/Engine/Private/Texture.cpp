@@ -16,19 +16,19 @@ CTexture::CTexture(const CTexture& rhs)
 
 HRESULT CTexture::Bind_ShaderResource(CShader* pShader, const _char* pConstantName, _uint iTextureIndex)
 {
-	return pShader->Bind_SRV(pConstantName, (*m_pSRVs)[iTextureIndex]);
+	return pShader->Bind_SRV(pConstantName, m_pSRVs[iTextureIndex]);
 }
 
 HRESULT CTexture::Bind_ShaderResources(CShader* pShader, const _char* pConstantName, _uint iOffset, _uint iCount)
 {
 
-	_uint iCnt = (iCount == UINT_MAX) ? (_uint)m_pSRVs->size() : iCount;
-	return pShader->Bind_SRVs(pConstantName, m_pSRVs->data(), 0, iCnt);
+	_uint iCnt = (iCount == UINT_MAX) ? (_uint)m_pSRVs.size() : iCount;
+	return pShader->Bind_SRVs(pConstantName, m_pSRVs.data(), 0, iCnt);
 }
 
 ID3D11ShaderResourceView* CTexture::Get_SRV(_uint iTextureIndex)
 {
-	return (*m_pSRVs)[iTextureIndex];
+	return m_pSRVs[iTextureIndex];
 }
 
 HRESULT CTexture::Initialize_Prototype()
@@ -38,12 +38,12 @@ HRESULT CTexture::Initialize_Prototype()
 
 HRESULT CTexture::Initialize(void* pArg)
 {
-	m_pSRVs = static_cast<vector<ID3D11ShaderResourceView*>*>(pArg);
+	m_pSRVs = *static_cast<vector<ID3D11ShaderResourceView*>*>(pArg);
 	if (nullptr == pArg) {
 		return E_FAIL;
 	}
 
-	for (auto& iter : *m_pSRVs) {
+	for (auto& iter : m_pSRVs) {
 	    SAFE_ADDREF(iter);
 	}
 	return S_OK;
@@ -79,13 +79,9 @@ CComponent* CTexture::Clone(void* pArg, CGameObject* pOwner)
 void CTexture::Free()
 {
 	__super::Free();
-	if (m_bCloned) {
-		for (auto& pSRV : *m_pSRVs) {
-			SAFE_RELEASE(pSRV);
-		}
-		//m_pSRVs->clear(); 이거 부르면 원본의 배열정보가 클리어돼서 하면 안댐
+	for (auto& pSRV : m_pSRVs) {
+		SAFE_RELEASE(pSRV);
 	}
-
 }
 
 void CTexture::Describe_Entity()

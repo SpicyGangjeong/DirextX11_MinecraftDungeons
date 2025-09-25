@@ -19,13 +19,13 @@ void CHitBox::Priority_Update(_float fTimeDelta)
 
 void CHitBox::Update(_float fTimeDelta)
 {
-	if (true == m_isDead) {
+	if (true == m_bDead) {
 		return;
 	}
 	m_Info.fDuration -= fTimeDelta;
 	if (m_Info.fDuration <= 0.f) {
 		m_Info.fDuration = 0.f;
-		m_isDead = true;
+		m_bDead = true;
 	}
 	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_Info.vDeltaDirection) * m_Info.fSpeed);
 	m_pTransformCom->Mult_Scale(m_Info.vDeltaScale);
@@ -63,10 +63,10 @@ HRESULT CHitBox::Finalize()
 void CHitBox::OnCollision(CGameObject* pOther)
 {
 	if (nullptr != m_Info.pCaster) {
-		m_Info.pCaster->OnHit(pOther);
+		m_Info.pCaster->OnHit(pOther, this);
 	}
 
-	m_isDead = true;
+	m_bDead = true;
 }
 
 HRESULT CHitBox::Initialize_Prototype()
@@ -88,7 +88,7 @@ HRESULT CHitBox::Initialize(void* pArg)
 HRESULT CHitBox::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransform = {};
-	DescTransform.fRadius = 5.f;
+	DescTransform.fRadius = FLT_MAX; // 디버그모드에서 실제 존재하지만 콜라이더가 렌더링안되는 경우도 있음
 	DescTransform.fRotationPerSec = 0.f;
 	DescTransform.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransform))) {
@@ -102,6 +102,7 @@ HRESULT CHitBox::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Info.worldMatrix));
+	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 
 	return S_OK;
 }

@@ -20,7 +20,7 @@ void CFontObject_Damage::Update(_float fTimeDelta)
 {
 	m_fAccumultatedDuration += fTimeDelta;
 	if (m_fMaxDuration <= m_fAccumultatedDuration) {
-		m_isDead = true;
+		m_bDead = true;
 	}
 	if (0.65f > (m_fAccumultatedDuration / m_fMaxDuration)) {
 		_vector momentum = m_pTransformCom->Get_Speed() * XMLoadFloat3(&m_vInitialDirection);

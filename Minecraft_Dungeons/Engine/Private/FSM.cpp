@@ -24,7 +24,7 @@ void CFSM::ChangeState(size_t iHashState)
 		m_pCurrentState->Await();
 		SAFE_RELEASE(m_pCurrentState);
 	}
-	m_pCurrentState = (m_pStates)->at(iHashState);
+	m_pCurrentState = m_pStates->at(iHashState);
 	SAFE_ADDREF(m_pCurrentState);
 	m_pCurrentState->Enter();
 }
@@ -103,15 +103,13 @@ void CFSM::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pCurrentState);
+	
 	if (nullptr != m_pStates) {
-
-		SAFE_RELEASE(m_pCurrentState);
-
-		unordered_map<size_t, class CState*>::iterator iter = (m_pStates)->begin();
-		for (; iter != (m_pStates)->end(); ++iter) {
+		unordered_map<size_t, class CState*>::iterator iter = m_pStates->begin();
+		for (; iter != m_pStates->end(); ++iter) {
 			SAFE_RELEASE(iter->second);
 		}
-		m_pStates = nullptr;
 	}
 }
 

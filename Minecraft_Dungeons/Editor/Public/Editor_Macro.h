@@ -17,6 +17,7 @@ namespace Editor {
 #define FX_NORTEX			TEXT("FX_NORTEX")
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 #define FX_CELL				TEXT("FX_CELL")
+#define FX_DEFERRED			TEXT("FX_DEFFERED")
 
 #pragma endregion
 #pragma region MACRO_PROTOTYPE
@@ -47,6 +48,7 @@ namespace Editor {
 #define LAYER_CHUNK			TEXT("Layer_Chunk")
 #define LAYER_DOT			TEXT("Layer_Dot")
 #define LAYER_CELL			TEXT("Layer_Cell")
+#define LAYER_TRIGGER		TEXT("Layer_Trigger")
 
 
 #pragma endregion
@@ -58,7 +60,7 @@ namespace Editor {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
-#define MODEL_CNT			18
+#define MODEL_CNT			20
 
 #pragma endregion
 }

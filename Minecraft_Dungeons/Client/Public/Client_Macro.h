@@ -7,7 +7,11 @@ namespace Client {
 #ifndef TEXT
 #define TEXT(quote) __TEXT(quote)
 #endif // !TEXT
+	
 
+#pragma region AVOID_MAGIC_NUMBER
+#define STANCE_INITIAL		STANCE::STEVE
+#pragma endregion
 
 
 #pragma region FX_NAME
@@ -17,6 +21,7 @@ namespace Client {
 #define FX_NORTEX			TEXT("FX_NORTEX")
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 #define FX_CELL				TEXT("FX_CELL")
+#define FX_DEFERRED			TEXT("FX_DEFFERED")
 
 #pragma endregion
 
@@ -45,6 +50,8 @@ namespace Client {
 #define LAYER_CELL			TEXT("Layer_Cell")
 #define LAYER_PORTAL		TEXT("Layer_Portal")
 #define LAYER_FONT			TEXT("Layer_Font")
+#define LAYER_TRIGGER		TEXT("Layer_Trigger")
+#define LAYER_PROJECTILE	TEXT("Layer_Projectile")
 
 
 #pragma endregion

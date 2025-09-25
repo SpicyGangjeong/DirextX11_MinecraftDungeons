@@ -19,8 +19,9 @@ public:
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
 	virtual void OnCollision(CGameObject* pOther = nullptr);
-	virtual void OnHit(CGameObject * pOther);
-	_bool	isDead() const { return m_isDead; }
+	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);
+	_bool	isDead() const { return m_bDead; }
+	void	Set_Dead() { m_bDead = true; }
 	_uint	Get_ObjectTag() const { return m_iObjectTag; }
 	_uint	GetCollisionID() const { return m_iCollisionID; }
 
@@ -71,7 +72,7 @@ protected:
 	map<size_t, class CComponent*>		m_Components;
 	_uint	m_iCollisionID = {};
 	_uint	m_iObjectTag = {};
-	_bool	m_isDead = { false };
+	_bool	m_bDead = { false };
 protected:
 	virtual HRESULT		Bind_ShaderResources()PURE;
 	virtual HRESULT		Ready_Components(void* pArg);

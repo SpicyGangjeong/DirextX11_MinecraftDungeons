@@ -14,6 +14,8 @@
 #include "PipeLine.h"
 #include "Light_Manager.h"
 #include "Collider_Manager.h"
+#include "Obstacle_Manager.h"
+#include "RenderTarget_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -31,13 +33,27 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pGraphic_Device) {
 		return E_FAIL;
 	}
-	m_pTimer_Manager = CTimer_Manager::Create();
-	if (nullptr == m_pTimer_Manager) {
-		return E_FAIL;
-	}
-	m_pPrototype_Manager = CPrototype_Manager::Create(EngineDesc.iNumLevels, *ppDevice, *ppContext);
-	if (nullptr == m_pPrototype_Manager) {
-		return E_FAIL;
+	{
+		{
+			m_pAsset_Manager = CAsset_Manager::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pAsset_Manager) {
+				return E_FAIL;
+			}
+			m_pPrototype_Manager = CPrototype_Manager::Create(EngineDesc.iNumLevels, *ppDevice, *ppContext);
+			if (nullptr == m_pPrototype_Manager) {
+				return E_FAIL;
+			}
+		}
+		{
+			m_pRenderTarget_Manager = CRenderTarget_Manager::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pRenderTarget_Manager) {
+				return E_FAIL;
+			}
+			m_pRenderer = CRenderer::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pRenderer) {
+				return E_FAIL;
+			}
+		}
 	}
 	m_pObject_Manager = CGameObject_Manager::Create(EngineDesc.iNumLevels);
 	if (nullptr == m_pObject_Manager) {
@@ -47,16 +63,12 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pLevel_Manager) {
 		return E_FAIL;
 	}
-	m_pRenderer = CRenderer::Create(*ppDevice, *ppContext);
-	if (nullptr == m_pRenderer) {
+	m_pTimer_Manager = CTimer_Manager::Create();
+	if (nullptr == m_pTimer_Manager) {
 		return E_FAIL;
 	}
 	m_pSound_Manager = CSound_Manager::Create(*ppDevice, *ppContext);
 	if (nullptr == m_pSound_Manager) {
-		return E_FAIL;
-	}
-	m_pAsset_Manager = CAsset_Manager::Create(*ppDevice, *ppContext);
-	if (nullptr == m_pAsset_Manager) {
 		return E_FAIL;
 	}
 	m_pMouse_Manager = CMouse_Manager::Create(EngineDesc.hWnd, *ppDevice, *ppContext);
@@ -76,6 +88,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 		return E_FAIL;
 	}
 	m_pCollider_Manager = CCollider_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumCollidableGroup);
+	if (nullptr == m_pCollider_Manager) {
+		return E_FAIL;
+	}
+	m_pObstacle_Manager = CObstacle_Manager::Create();
 	if (nullptr == m_pCollider_Manager) {
 		return E_FAIL;
 	}
@@ -99,6 +115,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 
 	m_pLevel_Manager->Update(fTimeDelta);
 	m_pObject_Manager->Clear_DeadObj();
+	m_pObstacle_Manager->Refresh_Region();
 }
 
 HRESULT CGameInstance::Draw()
@@ -290,10 +307,10 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
-{
-	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
-}
+//HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
+//{
+//	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
+//}
 
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
@@ -351,46 +368,76 @@ HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC*
 }
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
-	return m_pKey_Manager->Key_Pressing(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Pressing(_iKey);
+	}
+	return false;
 }
 bool		CGameInstance::Key_Up(int _iKey)
 {
-	return m_pKey_Manager->Key_Up(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Up(_iKey);
+	}
+	return false;
 }
 bool		CGameInstance::Key_Down(int _iKey)
 {
-	return m_pKey_Manager->Key_Down(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Key_Down(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Pressing(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Pressing(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Pressing(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Up(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Up(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Up(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Down(int _iKey)
 {
-	return m_pKey_Manager->Mouse_Down(_iKey);
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Down(_iKey);
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_StartMove()
 {
-	return m_pKey_Manager->Mouse_StartMove();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_StartMove();
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_Moving()
 {
-	return m_pKey_Manager->Mouse_Moving();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_Moving();
+	}
+	return false;
 }
 _bool CGameInstance::Mouse_StopMove()
 {
-	return m_pKey_Manager->Mouse_StopMove();
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		return m_pKey_Manager->Mouse_StopMove();
+	}
+	return false;
 }
 _float3 CGameInstance::Get_MouseMove()
 {
-	_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
-	_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
-	vMouseMove.z = vKeyMove.z;
-	return vMouseMove;
+	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
+		_float3 vMouseMove = m_pMouse_Manager->Get_MouseMove();
+		_float3 vKeyMove = m_pKey_Manager->Get_MouseMove();
+		vMouseMove.z = vKeyMove.z;
+		return vMouseMove;
+	}
+	return { 0.f, 0.f, 0.f };
 }
 
 void    CGameInstance::Picking()
@@ -458,11 +505,46 @@ void	CGameInstance::Collide(_uint iCollideGroupA, _uint iCollideGroupB)
 {
 	return m_pCollider_Manager->Collide(iCollideGroupA, iCollideGroupB);
 }
-
+HRESULT CGameInstance::Register_Region(_float2 vCurrentPos, _float vRadius)
+{
+	return m_pObstacle_Manager->Register_Region(vCurrentPos, vRadius);
+}
+HRESULT CGameInstance::IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float fRadius, _vector& vCorrectDir)
+{
+	return m_pObstacle_Manager->IsMove(vCurrentPos, vCurrentDir, fRadius, vCorrectDir);
+}
+HRESULT CGameInstance::Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor)
+{
+	return m_pRenderTarget_Manager->Add_RenderTarget(strRenderTargetKey, iSizeX, iSizeY, ePixelFormat, vClearColor);
+}
+HRESULT CGameInstance::Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey)
+{
+	return m_pRenderTarget_Manager->Add_MRT(strMultiRenderTargetKey, strRenderTargetKey);
+}
+HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey)
+{
+	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey);
+}
+HRESULT CGameInstance::End_MRT()
+{
+	return m_pRenderTarget_Manager->End_MRT();
+}
+#ifdef _DEBUG
+HRESULT CGameInstance::Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY)
+{
+	return m_pRenderTarget_Manager->Ready_RenderTarget_Debug(strTargetTag, fX, fY, fSizeX, fSizeY);
+}
+HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer)
+{
+	return m_pRenderTarget_Manager->Render_RenderTarget_Debug(strMRTTag, pShader, pVIBuffer);
+}
+#endif // _DEBUG
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pRenderTarget_Manager);
+	SAFE_RELEASE(m_pObstacle_Manager);
 	SAFE_RELEASE(m_pCollider_Manager);
 	SAFE_RELEASE(m_pLight_Manager);
 	SAFE_RELEASE(m_pPipeLine);

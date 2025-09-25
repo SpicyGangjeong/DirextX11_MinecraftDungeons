@@ -16,8 +16,11 @@ class CPlayer final : public CContainerObject
 {
 public:
 	typedef struct tagPlayer_Desc {
-		_int			iCurrentCellIndex = { -1 };
-		vector<CCell*>* pCells = { nullptr };
+		_int					iCurrentCellIndex = { -1 };
+		_float3					vScale = { };
+		_float3					vTranslation = { };
+		_float3					vRotationDegree = { }; //RPY
+		const vector<CCell*>*	pCells = { nullptr };
 	}PLAYER_DESC;
 private:
 	CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -29,6 +32,9 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual void OnCollision(CGameObject* pOther = nullptr) override;
+	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
+	virtual void BackStep();
 
 
 private:
@@ -45,6 +51,7 @@ private:
 	CCollider*								m_pColliderCom = { nullptr };
 	CNavigation*							m_pNavigationCom = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
+	CGameObject*							m_pNightmareTarget = { nullptr };
 
 private:
 	HRESULT Bind_ShaderResources() override;
@@ -54,6 +61,7 @@ private:
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
 	void	Ready_States();
+	void Get_Dammage(_float fDammage, _bool bCritical);
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -19,7 +19,6 @@ private:
 	virtual ~CChunk_Block() = default;
 
 public:
-	void Set_Info(vector<BLOCKINFO>& infos) {m_Info = infos;}
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -45,6 +44,7 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
+	HRESULT Ready_InstancedMap();
 
 public:
 	static CChunk_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

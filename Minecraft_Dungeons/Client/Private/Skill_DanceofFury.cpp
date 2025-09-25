@@ -29,6 +29,14 @@ HRESULT CSkill_DanceofFury::Initialize(void* pArg)
         return E_FAIL;
     }
 
+    return S_OK;
+}
+HRESULT CSkill_DanceofFury::Initialize_Prototype(void* pArg)
+{
+    if (FAILED(__super::Initialize_Prototype(pArg))) {
+        return E_FAIL;
+    }
+
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 16 }; // 텍스쳐 인덱스에 쓰이는거
     m_fRemainingCoolTime = { 4.f };
@@ -41,7 +49,7 @@ CSkill_DanceofFury* CSkill_DanceofFury::Create(ID3D11Device* pDevice, ID3D11Devi
 {
     CSkill_DanceofFury* pInstance = new CSkill_DanceofFury(pDevice, pContext);
 
-    if (FAILED(pInstance->Initialize(pArg)))
+    if (FAILED(pInstance->Initialize_Prototype(pArg)))
     {
         MSG_BOX("Failed to Created : CSkill_DanceofFury");
         SAFE_RELEASE(pInstance);

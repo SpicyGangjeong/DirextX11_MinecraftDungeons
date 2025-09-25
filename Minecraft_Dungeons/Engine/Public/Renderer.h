@@ -16,16 +16,25 @@ public:
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
 
 private:
-	ID3D11Device*											m_pDevice = { nullptr };
-	ID3D11DeviceContext*									m_pContext = { nullptr };
-	list<class CGameObject*>								m_RenderObjects[ENUM_CLASS(RENDER::END)];
-	class CGameInstance*									m_pGameInstance = { nullptr };
-	_float4													m_vPlanes[6] = {};
-	_float3													m_CubeViewFrustum[8] = {};
-	_float3													m_CubeNDC[8] = {
+	ID3D11Device*				m_pDevice = { nullptr };
+	ID3D11DeviceContext*		m_pContext = { nullptr };
+	class CGameInstance*		m_pGameInstance = { nullptr };
+	list<class CGameObject*>	m_RenderObjects[ENUM_CLASS(RENDER::END)];
+
+private:
+	class CShader* m_pShader = { nullptr };
+	class CVIBuffer_Rect* m_pVIBuffer = { nullptr };
+
+private:
+	_float4x4					m_ViewMatrix = {};
+	_float4x4					m_ProjMatrix = {};
+	_float4						m_vPlanes[6] = {};
+	_float3						m_CubeViewFrustum[8] = {};
+	_float3						m_CubeNDC[8] = {
 		{ -1.f, -1.f, 0.f }, { 1.f, -1.f, 0.f }, { 1.f, 1.f, 0.f }, { -1.f, 1.f, 0.f },
 		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
 	};
+
 
 private:
 	HRESULT Initialize();
@@ -34,6 +43,11 @@ private:
 	void Render_Blend();
 	void Render_UI();
 
+#ifdef _DEBUG
+private:
+	void Render_Debug();
+
+#endif
 public:
 	static CRenderer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free();

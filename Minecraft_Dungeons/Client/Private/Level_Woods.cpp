@@ -10,6 +10,7 @@
 #include "InfoInstance.h"
 #include "Marker.h"
 #include "Chunk.h"
+#include "TriggerBox.h"
 
 
 
@@ -21,9 +22,10 @@ CLevel_Woods::CLevel_Woods(ID3D11Device* pDevice, ID3D11DeviceContext* pContext,
 
 HRESULT CLevel_Woods::Initialize(void* pArg)
 {
-	LEVELGAMEPLAY_DESC* pDesc = static_cast<LEVELGAMEPLAY_DESC*>(pArg);
+	CLIENT_LEVEL_DESC* pDesc = static_cast<CLIENT_LEVEL_DESC*>(pArg);
 	m_Chunks = *pDesc->pChunks;
 	m_Markers = *pDesc->pMarkers;
+	m_TriggerBox = *pDesc->pTriggerBox;
 
 	// for (CMarker* pMarker : *m_pMarkers) {
 	//	SAFE_ADDREF(pMarker);
@@ -32,31 +34,29 @@ HRESULT CLevel_Woods::Initialize(void* pArg)
 	for (CChunk* pChunks : m_Chunks) {
 		SAFE_ADDREF(pChunks);
 	}
+	for (CTriggerBox* pTriggerBox : m_TriggerBox) {
+		SAFE_ADDREF(pTriggerBox);
+	}
 
 	if (FAILED(Ready_Lights())) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Parse_Markers())) {
+	if (FAILED(Ready_Cells())) {
 		return E_FAIL;
 	}
-
+	if (FAILED(Ready_Markers())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_TriggerBox())) {
+		return E_FAIL;
+	}
 	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
 		return E_FAIL;
 	}
-
-	if (FAILED(Ready_Layer_BackGround(LAYER_BACKGROUND))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(Ready_Layer_Monster(LAYER_MONSTER))) {
-		return E_FAIL;
-	}
-
 	if (FAILED(Ready_Layer_Effect(LAYER_EFFECT))) {
 		return E_FAIL;
 	}
@@ -77,6 +77,7 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::TRIGGERBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::MONSTER));
 
 
@@ -94,6 +95,10 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
+
+
+
+
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
 			return;
@@ -110,20 +115,39 @@ HRESULT CLevel_Woods::Render()
 HRESULT CLevel_Woods::Ready_Lights()
 {
 
-
 	return S_OK;
 }
 
-HRESULT CLevel_Woods::Parse_Markers()
+HRESULT CLevel_Woods::Ready_Cells()
 {
-	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
-	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
-	for (CMarker* pMarker : m_Markers) {
-		pMarker->ParseToObject(m_pCells);
+	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
+	CInfoInstance::GetInstance()->Push_Cells(&m_pCells);
+	
+	return S_OK;
+}
+
+HRESULT CLevel_Woods::Ready_Markers()
+{
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end(); ++iter) {
+		if (FAILED((*iter)->Ready(&m_pCells, &m_TriggerBox))) {
+			return E_FAIL;
+		}
 	}
 	return S_OK;
 }
 
+HRESULT CLevel_Woods::Ready_TriggerBox()
+{
+	vector<CTriggerBox*>::iterator iter = m_TriggerBox.begin();
+	for (; iter != m_TriggerBox.end(); ++iter) {
+		if ((*iter)->ReadBox()->compare("BEGIN_PLAYER") == 0) {
+			(*iter)->OnCollision(nullptr);
+			break;
+		}
+	}
+	return S_OK;
+}
 HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 {
 	CUIObject::UIOBJECT_DESC UIDesc = {};
@@ -139,12 +163,6 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 
 	return S_OK;
 }
-
-HRESULT CLevel_Woods::Ready_Layer_BackGround(const _wstring& strLayerTag)
-{
-	return S_OK;
-}
-
 HRESULT CLevel_Woods::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
 	CCamera_Player::CAMERA_PLAYER_DESC			CameraDesc{};
@@ -157,29 +175,12 @@ HRESULT CLevel_Woods::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
 	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
-	CameraDesc.fDistance = 10.f;
+	CameraDesc.fDistance = 20.f;
 
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, &CameraDesc))) {
 		return E_FAIL;
 	}
 
-	return S_OK;
-}
-
-HRESULT CLevel_Woods::Ready_Layer_Player(const _wstring& strLayerTag)
-{
-	return S_OK;
-}
-
-HRESULT CLevel_Woods::Ready_Layer_Monster(const _wstring& strLayerTag)
-{
-	{
-		CRedStoneMonstrosity* pObject = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CRedStoneMonstrosity>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, nullptr, nullptr, (CGameObject**)&pObject))) {
-			return E_FAIL;
-		}
-		pObject->Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
-	}
 	return S_OK;
 }
 
@@ -212,4 +213,7 @@ void CLevel_Woods::Free()
 	for (CChunk* pChunks : m_Chunks) {
 		SAFE_RELEASE(pChunks);
 	} m_Chunks.clear();
+	for (CTriggerBox* pTrigger : m_TriggerBox) {
+		SAFE_RELEASE(pTrigger);
+	} m_TriggerBox.clear();
 }

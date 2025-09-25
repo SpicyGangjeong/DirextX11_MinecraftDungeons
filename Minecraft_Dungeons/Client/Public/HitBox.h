@@ -11,13 +11,18 @@ NS_BEGIN(Client)
 class CHitBox final : public CGameObject
 {
 public:
-	enum DAMAGE_TYPE{
+	enum DAMAGE_TYPE : _u64Flag {
 		NORMAL		= 1ULL << 0,
 		CRITICAL	= 1ULL << 1,
 		KNOCKBACK	= 1ULL << 2,
 		GRAPPLE		= 1ULL << 3,
 		HARD		= 1ULL << 4,
 		COUNTER		= 1ULL << 5,
+
+		SPECIAL		= 1ULL << 30,
+		NIGHTMARE	= 1ULL << 31,
+
+		END			= 1ULL << 63
 	};
 	typedef struct tagHitBoxInformation {
 		CGameObject*	pCaster;
@@ -28,7 +33,7 @@ public:
 		_float			fDuration;
 		_float			fDamage;
 		_uint			iColliderGroup;
-		_ubyte			ubyteDamageType;
+		_u64Flag		u64DamageType;
 	}HITBOX_INFO;
 	typedef struct tagHitBoxDesc {
 		HITBOX_INFO pInfo = { nullptr };
@@ -51,16 +56,16 @@ public:
 	queue<CGameObject*>* Get_Opponents() { return &m_qOpponents; }
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 
-	_float		Get_Damage() { return m_Info.fDamage; }
-	_ubyte		Get_DamageType() { return m_Info.ubyteDamageType; }
+	_float			Get_Damage() { return m_Info.fDamage; }
+	_u64Flag		Get_DamageType() { return m_Info.u64DamageType; }
 
 
 private:
-	CCollider* m_pColliderCom = { nullptr };
+	CCollider*				m_pColliderCom = { nullptr };
 
-	_bool		m_bCasted = { false };
-	HITBOX_INFO m_Info = {};
-	queue<CGameObject*>    m_qOpponents = {};
+	_bool					m_bCasted = { false };
+	HITBOX_INFO				m_Info = {};
+	queue<CGameObject*>		m_qOpponents = {};
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

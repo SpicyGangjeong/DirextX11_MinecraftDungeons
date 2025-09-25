@@ -43,25 +43,27 @@ public:
 	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
-	_float	Get_Status(_uint iType);
+	_float	Modify_Status(_uint iType, _float fVariation = 0.f);
+	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
+	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Stance();
 	pair<_float, _int> Get_RageInfo();
-	void Add_Rage(_float fAmount);
 	const STANCE* Get_StancePtr();
 	HRESULT UseSkill(_char cKey);
 
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
+
 	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	
-	vector<CCell*>* m_pCurrentCells = { nullptr };
+	vector<CCell*>			m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

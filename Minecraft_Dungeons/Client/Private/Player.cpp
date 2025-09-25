@@ -25,7 +25,9 @@
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
 #include "State_Player_ShadowDot.h"
-#include "Hostile.h"
+#include "HitBox.h"
+#include "Skill_Nightmare_Second.h"
+#include "FontObject_Damage.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -59,7 +61,6 @@ HRESULT CPlayer::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
@@ -74,8 +75,11 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 HRESULT CPlayer::Ready_Components(void* pArg)
 {
+	PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
+
+	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	{
-		PLAYER_DESC* pDesc = static_cast<PLAYER_DESC*>(pArg);
 
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC		NavigationDesc{};
@@ -110,6 +114,13 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pNightmareTarget) {
+		if (true == m_pNightmareTarget->isDead() || (CInfoInstance::GetInstance()->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
+			m_pNightmareTarget = nullptr;
+		}
+	}
+	
+
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -138,7 +149,69 @@ HRESULT CPlayer::Render()
 #endif
 	return S_OK;
 }
+void CPlayer::OnCollision(CGameObject* pOther) 
+{
+	_uint iCollisionID = pOther->GetCollisionID();
+	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
 
+		// 넉백 혹은 그랩 공격이라면
+		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
+
+		}
+		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
+
+		}
+		// 다친 상태가 아니라면
+		if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
+			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+		}
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+	}
+	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+
+	}
+}
+void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
+{
+	if (pCaller == nullptr) {
+
+	}
+	else {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pCaller);
+
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
+			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
+			Desc.pTarget = pOther;
+			CInfoInstance::GetInstance()->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
+			CInfoInstance::GetInstance()->Skill_Initialize(29, &Desc);
+
+			m_pNightmareTarget = pOther;
+			// 스킬 인포가 레퍼런스 카운터를 관리해주므로 여기서 들고있으면 안됨.
+			// 왜냐하면 레벨 이동할 때 얘가 쥐고 있으면 상호참조 때문에 관리가 안됨
+			// 심지어 스킬 인포가 이 변수(m_pNightmareTarget) 사용을 제어하기 때문에 댕글링이 날 이유도 없음
+		}
+	}
+}
+
+void CPlayer::BackStep()
+{
+	CTransform* pTargetTransform = m_pNightmareTarget->Get_Component<CTransform>();
+	CNavigation* pTargetNavigation = m_pNightmareTarget->Get_Component<CNavigation>();
+
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	_vector vTargetPos = pTargetTransform->Get_State(STATE::POSITION);
+
+	_vector vDir = XMVector3Normalize(XMVectorSetY(vTargetPos - vCurrentPos, 0.f));
+	_vector vNewPos = XMVectorSetW(vTargetPos + (vDir * 2.f), 1.f);
+	m_pTransformCom->Set_State(STATE::POSITION, vNewPos);
+	m_pTransformCom->LookAt(vTargetPos);
+	m_pNavigationCom->Set_CurrentCellIndex(pTargetNavigation->Get_CurrentCellIndex());
+}
 
 HRESULT CPlayer::Ready_PartObjects()
 {
@@ -318,6 +391,42 @@ void CPlayer::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::SILENTSMASHER, (CState*)CState_Player_SilentSmasher::Create(m_pDevice, m_pContext, &Desc));
+	}
+}
+
+void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
+{
+	fDamage += (fDamage * bCritical);
+	_float fHp = CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrFontKey = TEXT("HYHL");
+	if (fHp <= 0.f) {
+		m_bDead = true;
+	}
+	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	FontDesc.fSpeedPerSec = 0.075f;
+	FontDesc.fMaxDuration = 0.75f;
+	FontDesc.fRotationPerSec = 0.f;
+	FontDesc.fRadius = 10.f;
+	FontDesc.bCritical = bCritical;
+	FontDesc.pContents = &wstrContents;
+	FontDesc.pFontKey = &wstrFontKey;
+	{ // DAMAGE vInitialDirection
+		_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
+		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	}
+	if (true == bCritical) {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
+	}
+	else {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
+	}
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+		assert(false);
 	}
 }
 

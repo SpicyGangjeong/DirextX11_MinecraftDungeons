@@ -37,7 +37,7 @@ private:
 private:
 	size_t*						m_pStateMask = { 0 };
 	class CState*				m_pCurrentState = nullptr;
-	unordered_map<size_t, class CState*>* m_pStates = { nullptr };
+	unordered_map<size_t, class CState*>* m_pStates = {};
 public:
 	static CFSM* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CFSM* Clone(void* pArg, CGameObject* pOwner) override;

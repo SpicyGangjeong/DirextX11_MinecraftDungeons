@@ -48,10 +48,6 @@ void CDummyCube::Late_Update(_float fTimeDelta)
 
 HRESULT CDummyCube::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL"));
-
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
 
@@ -63,11 +59,7 @@ HRESULT CDummyCube::Render()
 		if (FAILED(m_pModelCom->Bind_Material((_uint)i, m_pShaderCom, "g_DiffuseTexture", 1, 0))) {
 			return E_FAIL;
 		}
-		//if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))){
-		//	return E_FAIL;
-		//}
-
-		if (FAILED(m_pShaderCom->Begin(0))) {
+		if (FAILED(m_pShaderCom->Begin(1))) {
 			return E_FAIL;
 		}
 
@@ -76,11 +68,6 @@ HRESULT CDummyCube::Render()
 			return E_FAIL;
 		}
 	}
-
-
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 
 	return S_OK;
@@ -104,7 +91,7 @@ HRESULT CDummyCube::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 

@@ -12,7 +12,7 @@ NS_BEGIN(Client)
 class CState_Player abstract : public Engine::CState
 {
 public:
-	enum PLAYER_STATE : unsigned long long {
+	enum PLAYER_STATE : _u64Flag {
 		IDLE				= 1ULL << 0,
 		ATTACK				= 1ULL << 1,
 		RUN					= 1ULL << 2,
@@ -29,6 +29,10 @@ public:
 		SHADOWDOT			= 1ULL << 36,
 		GLOWINGBRAND		= 1ULL << 37,
 		SILENTSMASHER		= 1ULL << 38,
+
+
+
+		NIGHTMARE_2			= 1ULL << 50,
 	};
 public:
 	typedef struct tagState_Player_Desc : public CState::STATEDESC {

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Portal.h"
 #include "HitBox.h"
+#include "Marker.h"
 
 CPortal::CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
@@ -59,36 +60,38 @@ HRESULT CPortal::Ready_Components(void* pArg)
 		}
 	}
 	{
-		CPortal::PORTAL_DESC* pDesc = static_cast<CPortal::PORTAL_DESC*>(pArg);
+		CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 
 		_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(),
 			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
 		m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	}
-	{
-		CHitBox::HITBOX_DESC HitBoxDesc = {};
-		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX);
-		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 0.f;
-		HitBoxDesc.pInfo.fDuration = FLT_MAX;
-		HitBoxDesc.pInfo.fSpeed = 0.f;
-		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 0.f, 0.f };
-		HitBoxDesc.pInfo.ubyteDamageType = {  };
-		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
-		CBounding_AABB::BOUNDING_AABB_DESC* AABBDesc = new CBounding_AABB::BOUNDING_AABB_DESC();
-		AABBDesc->eType = COLLIDER::AABB;
-		AABBDesc->vSize = { 2.f, 1.f, 2.f };
-		AABBDesc->vCenter = { 0.f, AABBDesc->vSize.y * 0.5f, 0.f };
-		HitBoxDesc.pBoundingDesc = AABBDesc;
-
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
-			assert(false);
-		}
-		Safe_Delete(AABBDesc);
-		HitBoxDesc.pBoundingDesc = nullptr;
-	}
+	CreatePortalHitBox();
 	return S_OK;
+}
+void CPortal::CreatePortalHitBox()
+{
+	CHitBox::HITBOX_DESC HitBoxDesc = {};
+	HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX);
+	HitBoxDesc.pInfo.pCaster = this;
+	HitBoxDesc.pInfo.fDamage = 0.f;
+	HitBoxDesc.pInfo.fDuration = FLT_MAX;
+	HitBoxDesc.pInfo.fSpeed = 0.f;
+	HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+	HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 0.f, 0.f };
+	HitBoxDesc.pInfo.u64DamageType = {};
+	XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+	CBounding_AABB::BOUNDING_AABB_DESC* AABBDesc = new CBounding_AABB::BOUNDING_AABB_DESC();
+	AABBDesc->eType = COLLIDER::AABB;
+	AABBDesc->vSize = { 2.f, 1.f, 2.f };
+	AABBDesc->vCenter = { 0.f, AABBDesc->vSize.y * 0.5f, 0.f };
+	HitBoxDesc.pBoundingDesc = AABBDesc;
+
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+		assert(false);
+	}
+	Safe_Delete(AABBDesc);
+	HitBoxDesc.pBoundingDesc = nullptr;
 }
 void CPortal::Warp_To()
 {
@@ -102,10 +105,13 @@ void CPortal::OnCollision(CGameObject* pOther)
 {
 }
 
-void CPortal::OnHit(CGameObject* pOther)
+void CPortal::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
 		m_pGameInstance->Set_LevelToChange();
+	}
+	else {
+		CreatePortalHitBox();
 	}
 }
 CPortal* CPortal::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

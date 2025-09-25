@@ -48,10 +48,6 @@ void CDummyCube::Late_Update(_float fTimeDelta)
 
 HRESULT CDummyCube::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
@@ -71,7 +67,7 @@ HRESULT CDummyCube::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+		if (FAILED(m_pShaderCom->Begin(2))) {
 			return E_FAIL;
 		}
 
@@ -80,11 +76,6 @@ HRESULT CDummyCube::Render()
 		}
 	}
 
-
-
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }

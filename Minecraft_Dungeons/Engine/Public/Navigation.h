@@ -12,7 +12,7 @@ public:
 	typedef struct tagNavigaionDesc
 	{
 		_int					iCurrentCellIndex = { -1 };
-		vector<class CCell*>*	pCells = { nullptr };
+		const vector<class CCell*>*	pCells = { nullptr };
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -22,7 +22,11 @@ private:
 public:
 	void Update(_fmatrix WorldMatrix);
 	_bool isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut);
+	_bool Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
 	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
+	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
+	void Set_CurrentCellIndex(_int iIndex) { m_iCurrentCellIndex = iIndex; }
+	vector<class CCell*>* Get_CellPtr();
 
 #ifdef _DEBUG
 public:
@@ -32,7 +36,9 @@ public:
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-	vector<class CCell*>*			m_pCells = { nullptr };
+	vector<class CCell*>			m_pCells = { nullptr };
+	
+
 #ifdef _DEBUG
 private:
 	class CShader* m_pShader = { nullptr };
