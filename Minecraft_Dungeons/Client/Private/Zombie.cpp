@@ -108,6 +108,9 @@ void CZombie::Priority_Update(_float fTimeDelta)
 void CZombie::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+	if (nullptr == m_pTarget) {
+		m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
+	}
 
 
 	ProccessMomentum(m_pNavigationCom, m_pFSMPart, fTimeDelta);

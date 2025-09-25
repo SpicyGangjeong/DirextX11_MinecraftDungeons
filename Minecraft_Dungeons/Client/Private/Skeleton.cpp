@@ -107,11 +107,12 @@ void CSkeleton::Priority_Update(_float fTimeDelta)
 void CSkeleton::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+	if (nullptr == m_pTarget) {
+		m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
+	}
 
 	ProccessMomentum(m_pNavigationCom, m_pFSMPart, fTimeDelta);
-	GUI::PushID(2430);
-	GUI::Text("distance = %f", m_fTargetDistance);
-	GUI::PopID();
+
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }

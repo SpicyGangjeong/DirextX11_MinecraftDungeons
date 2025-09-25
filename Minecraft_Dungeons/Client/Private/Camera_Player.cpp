@@ -28,29 +28,35 @@ void CCamera_Player::Update(_float fTimeDelta)
 	if (m_pGameInstance->Mouse_Pressing(DIM_RBUTTON)) {
 		CInfoInstance::GetInstance()->PickCells(m_pTransformCom->Get_WorldMatrixInv());
 	}
-	CTransform* pTargetTransform = m_pTarget->Get_Component<CTransform>();
-	if (m_bMovable) {
+	if (nullptr != m_pTarget) {
+		CTransform* pTargetTransform = m_pTarget->Get_Component<CTransform>();
+		if (m_bMovable) {
 #pragma region Position
-		_float3	fMove = m_pGameInstance->Get_MouseMove();
-		if (m_pGameInstance->Mouse_Moving()) {
-			_float fSpeed = 3.5f;
-			if (fabsf(fMove.x) > 0) {
-				m_pTransformCom->Go_Left(fTimeDelta * fMove.x * m_fMouseSensor * fSpeed);
+			_float3	fMove = m_pGameInstance->Get_MouseMove();
+			if (m_pGameInstance->Mouse_Moving()) {
+				_float fSpeed = 3.5f;
+				if (fabsf(fMove.x) > 0) {
+					m_pTransformCom->Go_Left(fTimeDelta * fMove.x * m_fMouseSensor * fSpeed);
+				}
+				if (fabsf(fMove.y) > 0) {
+					m_pTransformCom->Go_Up(fTimeDelta * fMove.y * m_fMouseSensor * fSpeed);
+				}
+				if (fabsf(fMove.z) > 0) {
+					m_pTransformCom->Go_Straight(fTimeDelta * fMove.z * m_fMouseSensor * fSpeed);
+				}
 			}
-			if (fabsf(fMove.y) > 0) {
-				m_pTransformCom->Go_Up(fTimeDelta * fMove.y * m_fMouseSensor * fSpeed);
-			}
-			if (fabsf(fMove.z) > 0) {
-				m_pTransformCom->Go_Straight(fTimeDelta * fMove.z * m_fMouseSensor * fSpeed);
-			}
-		}
 #pragma endregion
-		m_pTransformCom->LookAt(pTargetTransform->Get_State(STATE::POSITION));
-	}
-	else {
-		m_pTransformCom->Set_State(STATE::POSITION, pTargetTransform->Get_State(STATE::POSITION));
-		m_pTransformCom->Rotation(XMConvertToRadians(60.f), 0.f, 0.f);
-		m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::LOOK) * m_fDistance);
+			m_pTransformCom->LookAt(pTargetTransform->Get_State(STATE::POSITION));
+		}
+		else {
+			m_pTransformCom->Set_State(STATE::POSITION, pTargetTransform->Get_State(STATE::POSITION));
+			m_pTransformCom->Rotation(XMConvertToRadians(60.f), 0.f, 0.f);
+			m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::LOOK) * m_fDistance);
+		}
+		if (m_pTarget->isDead()) {
+			SAFE_RELEASE(m_pTarget);
+			m_pTarget = nullptr;
+		}
 	}
 
 	__super::Bind_Matrices();
@@ -76,6 +82,7 @@ HRESULT CCamera_Player::Initialize(void* pArg)
 	m_fMouseSensor = pDesc->fMouseSensor;
 	m_pTarget = pDesc->pTarget;
 	m_fDistance = pDesc->fDistance;
+	SAFE_ADDREF(m_pTarget);
 
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -130,6 +137,7 @@ CGameObject* CCamera_Player::Clone(void* pArg, CGameObject* pOwner)
 void CCamera_Player::Free()
 {
 	__super::Free();
+	SAFE_RELEASE(m_pTarget);
 }
 
 void CCamera_Player::Describe_Entity()

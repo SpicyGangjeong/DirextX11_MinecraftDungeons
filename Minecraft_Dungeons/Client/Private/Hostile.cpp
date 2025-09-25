@@ -22,11 +22,36 @@ void CHostile::Priority_Update(_float fTimeDelta)
 
 void CHostile::Update(_float fTimeDelta)
 {
-	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
+	if (nullptr == m_pTarget) {
+		
+	}
+	else {
+		m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
+
+		if (m_pTarget->isDead()) {
+			SAFE_RELEASE(m_pTarget);
+			m_pTarget = nullptr;
+		}
+	}
 	__super::Update(fTimeDelta);
-
 }
-
+//
+//void CHostile::Update(_float fTimeDelta)
+//{
+//	if (nullptr == m_pTarget) {
+//		__super::Update(fTimeDelta);
+//		return;
+//	}
+//	if (m_pTarget->isDead()) {
+//		SAFE_RELEASE(m_pTarget);
+//		m_pTarget = nullptr;
+//		__super::Update(fTimeDelta);
+//		return;
+//	}
+//	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
+//	__super::Update(fTimeDelta);
+//
+//}
 void CHostile::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);
@@ -111,7 +136,7 @@ void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _fl
 			m_fDelayedTime += fTimeDelta;
 			m_pTransformCom->BookMomentum(XMVectorGetX(XMVector3LengthSq(vCurrentDir)) * m_pTransformCom->Get_State(STATE::RIGHT));
 			if (m_fDelayedTime > 0.4f) {
-				pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
+				//pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
 			}
 		}
 	}

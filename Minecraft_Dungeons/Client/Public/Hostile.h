@@ -30,7 +30,7 @@ protected:
 	size_t									m_iStateMask = {  };
 	CGameObject*							m_pTarget = {};
 	_float									m_fTargetDistance = { 100.f };
-	_float									m_fObstacleRadius = { 0.5f };
+	_float									m_fObstacleRadius = { 0.35f };
 	_float									m_fDelayedTime = { 0.f };
 	_float4									m_vTargetPos = {};
 

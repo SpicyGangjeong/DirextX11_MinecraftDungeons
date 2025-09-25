@@ -1,5 +1,7 @@
 ﻿#include "pch.h"
 #include "HPProgressBar.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 
 CHPProgressBar::CHPProgressBar(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -17,7 +19,7 @@ void CHPProgressBar::UI_Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::UI_Update(_float fTimeDelta)
 {
-	GUI::DragFloat("fValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
+	m_fValue = CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP));
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
@@ -46,10 +48,6 @@ HRESULT CHPProgressBar::Render()
 	D3D11_RECT rc = Get_UIRect();
 	rc.top = rc.bottom - (LONG)m_fRealSize;
 	m_pContext->RSSetScissorRects(1, &rc);
-
-	GUI::Begin("HPProgressbar");
-	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
-	GUI::End();
 
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;

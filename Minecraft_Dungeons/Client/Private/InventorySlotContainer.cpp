@@ -18,7 +18,7 @@ void CInventorySlotContainer::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventorySlotContainer::UI_Update(_float fTimeDelta)
 {
-	GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
+	//GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
