@@ -43,9 +43,6 @@ unsigned long Safe_Release(T& pInstance)
 	if (nullptr != pInstance) {
 		dwRefCnt = pInstance->Release();
 	}
-	else {
-		int a = 0;
-	}
 	pInstance = nullptr;
 	return dwRefCnt;
 }

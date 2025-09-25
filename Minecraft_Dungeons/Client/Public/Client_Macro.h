@@ -21,6 +21,7 @@ namespace Client {
 #define FX_NORTEX			TEXT("FX_NORTEX")
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 #define FX_CELL				TEXT("FX_CELL")
+#define FX_DEFERRED			TEXT("FX_DEFFERED")
 
 #pragma endregion
 

@@ -35,23 +35,6 @@ void CHostile::Update(_float fTimeDelta)
 	}
 	__super::Update(fTimeDelta);
 }
-//
-//void CHostile::Update(_float fTimeDelta)
-//{
-//	if (nullptr == m_pTarget) {
-//		__super::Update(fTimeDelta);
-//		return;
-//	}
-//	if (m_pTarget->isDead()) {
-//		SAFE_RELEASE(m_pTarget);
-//		m_pTarget = nullptr;
-//		__super::Update(fTimeDelta);
-//		return;
-//	}
-//	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
-//	__super::Update(fTimeDelta);
-//
-//}
 void CHostile::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);

@@ -7,16 +7,6 @@ texture2D g_DiffuseTexture;
 
 matrix g_BoneMatrices[512];
 
-
-// D3D11_FILTER_MIN_MAG_MIP_POINT;
-// D3D11_FILTER;
-sampler DefaultSampler = sampler_state
-{
-    Filter = MIN_MAG_MIP_LINEAR;
-    AddressU = wrap;
-    AddressV = wrap;
-};
-
 struct VS_IN
 {
     float3 vPosition : POSITION;

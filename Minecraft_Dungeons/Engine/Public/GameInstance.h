@@ -151,8 +151,16 @@ public:
 	HRESULT Register_Region(_float2 vCurrentPos, _float vRadius);
 	HRESULT IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float fRadius, _vector& vCorrectDir);
 #pragma endregion
-
-
+#pragma region RENDERTARGET_MANAGER
+	HRESULT Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor);
+	HRESULT Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey);
+	HRESULT Begin_MRT(const _wstring& strMultiRenderTargetKey);
+	HRESULT End_MRT();
+#ifdef _DEBUG
+	HRESULT Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY);
+	HRESULT Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer);
+#endif // _DEBUG
+#pragma endregion
 
 private:
 	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
@@ -169,7 +177,7 @@ private:
 	class CLight_Manager*			m_pLight_Manager = { nullptr };
 	class CCollider_Manager*		m_pCollider_Manager = { nullptr };
 	class CObstacle_Manager*		m_pObstacle_Manager = { nullptr };
-
+	class CRenderTarget_Manager*	m_pRenderTarget_Manager = { nullptr };
 #ifdef _DEBUG
 private:
 	_float							m_fTimer_PriorityUpdate = { 0.f };

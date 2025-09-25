@@ -61,9 +61,6 @@
     <Filter Include="02.Element\03.Component">
       <UniqueIdentifier>{2a3155a6-b6d8-4fd3-b308-a15131a316be}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Utility\02.Colliderer">
-      <UniqueIdentifier>{ba8b0cc1-e992-4f9a-9633-46ad8eb69f8b}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Utility\01.Renderer">
       <UniqueIdentifier>{d8a8bfd5-6675-4f23-aaba-6b94946a68d3}</UniqueIdentifier>
     </Filter>
@@ -222,6 +219,18 @@
     </Filter>
     <Filter Include="02.Element\03.Component\01.Texture">
       <UniqueIdentifier>{087c6ddf-1f03-48bb-b9a6-b18c588dc2be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Management\26.Camera_Manager">
+      <UniqueIdentifier>{7f80e81e-1afb-4ab2-bc69-0bce73f24396}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\04.RenderTargets">
+      <UniqueIdentifier>{34687202-d863-4322-a4ac-49d5af374510}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\04.RenderTargets\RenderTarget_Manager">
+      <UniqueIdentifier>{994dd6fc-1889-4508-aff2-d27aa950348b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\02.Collider_Manager">
+      <UniqueIdentifier>{ba8b0cc1-e992-4f9a-9633-46ad8eb69f8b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -781,7 +790,7 @@
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Collider_Manager.h">
-      <Filter>01.Utility\02.Colliderer</Filter>
+      <Filter>01.Utility\02.Collider_Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\CustomFont.h">
       <Filter>02.Element\06.Font</Filter>
@@ -794,6 +803,15 @@
     </ClInclude>
     <ClInclude Include="..\Public\Obstacle_Manager.h">
       <Filter>03.Management\25.Obstacle_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Camera_Manager.h">
+      <Filter>03.Management\26.Camera_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\RenderTarget_Manager.h">
+      <Filter>01.Utility\04.RenderTargets\RenderTarget_Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\RenderTarget.h">
+      <Filter>01.Utility\04.RenderTargets</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -984,7 +1002,7 @@
       <Filter>02.Element\03.Component\07.Collider\DebugDraw</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Collider_Manager.cpp">
-      <Filter>01.Utility\02.Colliderer</Filter>
+      <Filter>01.Utility\02.Collider_Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\CustomFont.cpp">
       <Filter>02.Element\06.Font</Filter>
@@ -997,6 +1015,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\Obstacle_Manager.cpp">
       <Filter>03.Management\25.Obstacle_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Camera_Manager.cpp">
+      <Filter>03.Management\26.Camera_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\RenderTarget_Manager.cpp">
+      <Filter>01.Utility\04.RenderTargets\RenderTarget_Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\RenderTarget.cpp">
+      <Filter>01.Utility\04.RenderTargets</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1056,6 +1083,9 @@
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Engine_Shader_Defines.hlsli">
+      <Filter>99.Define\SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_Deferred.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
   </ItemGroup>

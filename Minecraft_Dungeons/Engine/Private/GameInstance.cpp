@@ -15,6 +15,7 @@
 #include "Light_Manager.h"
 #include "Collider_Manager.h"
 #include "Obstacle_Manager.h"
+#include "RenderTarget_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -32,13 +33,27 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pGraphic_Device) {
 		return E_FAIL;
 	}
-	m_pTimer_Manager = CTimer_Manager::Create();
-	if (nullptr == m_pTimer_Manager) {
-		return E_FAIL;
-	}
-	m_pPrototype_Manager = CPrototype_Manager::Create(EngineDesc.iNumLevels, *ppDevice, *ppContext);
-	if (nullptr == m_pPrototype_Manager) {
-		return E_FAIL;
+	{
+		{
+			m_pAsset_Manager = CAsset_Manager::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pAsset_Manager) {
+				return E_FAIL;
+			}
+			m_pPrototype_Manager = CPrototype_Manager::Create(EngineDesc.iNumLevels, *ppDevice, *ppContext);
+			if (nullptr == m_pPrototype_Manager) {
+				return E_FAIL;
+			}
+		}
+		{
+			m_pRenderTarget_Manager = CRenderTarget_Manager::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pRenderTarget_Manager) {
+				return E_FAIL;
+			}
+			m_pRenderer = CRenderer::Create(*ppDevice, *ppContext);
+			if (nullptr == m_pRenderer) {
+				return E_FAIL;
+			}
+		}
 	}
 	m_pObject_Manager = CGameObject_Manager::Create(EngineDesc.iNumLevels);
 	if (nullptr == m_pObject_Manager) {
@@ -48,16 +63,12 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pLevel_Manager) {
 		return E_FAIL;
 	}
-	m_pRenderer = CRenderer::Create(*ppDevice, *ppContext);
-	if (nullptr == m_pRenderer) {
+	m_pTimer_Manager = CTimer_Manager::Create();
+	if (nullptr == m_pTimer_Manager) {
 		return E_FAIL;
 	}
 	m_pSound_Manager = CSound_Manager::Create(*ppDevice, *ppContext);
 	if (nullptr == m_pSound_Manager) {
-		return E_FAIL;
-	}
-	m_pAsset_Manager = CAsset_Manager::Create(*ppDevice, *ppContext);
-	if (nullptr == m_pAsset_Manager) {
 		return E_FAIL;
 	}
 	m_pMouse_Manager = CMouse_Manager::Create(EngineDesc.hWnd, *ppDevice, *ppContext);
@@ -502,10 +513,37 @@ HRESULT CGameInstance::IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float
 {
 	return m_pObstacle_Manager->IsMove(vCurrentPos, vCurrentDir, fRadius, vCorrectDir);
 }
+HRESULT CGameInstance::Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor)
+{
+	return m_pRenderTarget_Manager->Add_RenderTarget(strRenderTargetKey, iSizeX, iSizeY, ePixelFormat, vClearColor);
+}
+HRESULT CGameInstance::Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey)
+{
+	return m_pRenderTarget_Manager->Add_MRT(strMultiRenderTargetKey, strRenderTargetKey);
+}
+HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey)
+{
+	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey);
+}
+HRESULT CGameInstance::End_MRT()
+{
+	return m_pRenderTarget_Manager->End_MRT();
+}
+#ifdef _DEBUG
+HRESULT CGameInstance::Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY)
+{
+	return m_pRenderTarget_Manager->Ready_RenderTarget_Debug(strTargetTag, fX, fY, fSizeX, fSizeY);
+}
+HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer)
+{
+	return m_pRenderTarget_Manager->Render_RenderTarget_Debug(strMRTTag, pShader, pVIBuffer);
+}
+#endif // _DEBUG
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pRenderTarget_Manager);
 	SAFE_RELEASE(m_pObstacle_Manager);
 	SAFE_RELEASE(m_pCollider_Manager);
 	SAFE_RELEASE(m_pLight_Manager);
