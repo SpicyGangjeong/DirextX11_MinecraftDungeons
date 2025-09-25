@@ -75,10 +75,10 @@ HRESULT CTerrain::Ready_Components(void* pArg)
 	}
 
 	TERRAIN_DESC* pDesc = static_cast<TERRAIN_DESC*>(pArg);
-	m_pCells = pDesc->pCells;
+	m_pCells = *pDesc->pCells;
 	CNavigation::NAVIGATION_DESC pDescNavigation = {};
 	pDescNavigation.iCurrentCellIndex = -1;
-	pDescNavigation.pCells = m_pCells;
+	pDescNavigation.pCells = pDesc->pCells;
 	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
 		return E_FAIL;
 	}

@@ -36,7 +36,7 @@ private:
 	vector<CMarker*>		m_Markers = { nullptr };
 	vector<CChunk*>			m_Chunks = { nullptr };
 	vector<CTriggerBox*>	m_TriggerBox = { nullptr };
-	vector<CCell*>*			m_pCells = { nullptr };
+	vector<CCell*>			m_pCells = { nullptr };
 public:
 	static CLevel_GamePlay* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg);
 	virtual void Free() override;

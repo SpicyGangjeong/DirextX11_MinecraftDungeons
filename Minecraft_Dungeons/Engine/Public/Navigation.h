@@ -26,7 +26,7 @@ public:
 	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
 	void Set_CurrentCellIndex(_int iIndex) { m_iCurrentCellIndex = iIndex; }
-	const vector<class CCell*>* Get_CellPtr() const;
+	vector<class CCell*>* Get_CellPtr();
 
 #ifdef _DEBUG
 public:
@@ -36,7 +36,7 @@ public:
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-	const vector<class CCell*>*			m_pCells = { nullptr };
+	vector<class CCell*>			m_pCells = { nullptr };
 	
 
 #ifdef _DEBUG

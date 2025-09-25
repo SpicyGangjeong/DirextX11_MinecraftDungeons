@@ -15,6 +15,8 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 {
 	m_pDevice = pDevice;
 	m_pContext = pContext;
+	SAFE_ADDREF(m_pDevice);
+	SAFE_ADDREF(m_pContext);
 
 	m_pPlayerInfo = CPlayerInfo::Create(pDevice, pContext);
 	if (nullptr == m_pPlayerInfo) {
@@ -26,7 +28,6 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 void CInfoInstance::Release_Informations()
 {
 	if (nullptr == m_pInstance) {
-		assert(false);
 		return;
 	}
 	DestroyInstance();
@@ -84,13 +85,11 @@ void CInfoInstance::Change_Level()
 
 void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
 {
-	if (nullptr != m_pCurrentCells) {
-		for (CCell* pCell : *m_pCurrentCells) {
-			SAFE_RELEASE(pCell);
-		}
+	for (CCell* pCell : m_pCurrentCells) {
+		SAFE_RELEASE(pCell);
 	}
-	m_pCurrentCells = Cells;
-	for (CCell* pCell : *m_pCurrentCells) {
+	m_pCurrentCells = *Cells;
+	for (CCell* pCell : m_pCurrentCells) {
 		SAFE_ADDREF(pCell);
 	}
 }
@@ -105,10 +104,10 @@ void CInfoInstance::PickCells(_fmatrix matWorldInv)
 	_matrix iden = XMMatrixIdentity();
 	_float3 vOut = {};
 	m_pGameInstance->Ray_WorldToLocal(&iden);
-	for (int i = 0; i < m_pCurrentCells->size(); ++i) {
-		if (true == (m_pGameInstance->MousePicking_InLocalSpace(*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::A), 
-			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::B),
-			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::C), vOut))) {
+	for (int i = 0; i < m_pCurrentCells.size(); ++i) {
+		if (true == (m_pGameInstance->MousePicking_InLocalSpace(*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::A), 
+			*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::B),
+			*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::C), vOut))) {
 			m_vPrevPickedCellPos = { vOut.x, vOut.y, vOut.z, 1.f };
 			return;
 		}
@@ -133,11 +132,11 @@ pair<_float, _int> CInfoInstance::Get_RageInfo()
 void CInfoInstance::Free()
 {
 	__super::Free();
-	if (nullptr != m_pCurrentCells) {
-		for (CCell* pCell : *m_pCurrentCells) {
-			SAFE_RELEASE(pCell);
-		}
-	}
 
+	for (CCell* pCell : m_pCurrentCells) {
+		SAFE_RELEASE(pCell);
+	}
 	SAFE_RELEASE(m_pGameInstance);
+	SAFE_RELEASE(m_pDevice);
+	SAFE_RELEASE(m_pContext);
 }

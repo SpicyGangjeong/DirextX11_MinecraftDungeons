@@ -120,8 +120,8 @@ HRESULT CLevel_Woods::Ready_Lights()
 
 HRESULT CLevel_Woods::Ready_Cells()
 {
-	m_pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
-	CInfoInstance::GetInstance()->Push_Cells(m_pCells);
+	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
+	CInfoInstance::GetInstance()->Push_Cells(&m_pCells);
 	
 	return S_OK;
 }
@@ -130,7 +130,7 @@ HRESULT CLevel_Woods::Ready_Markers()
 {
 	vector<CMarker*>::iterator iter = m_Markers.begin();
 	for (; iter != m_Markers.end(); ++iter) {
-		if (FAILED((*iter)->Ready(m_pCells, &m_TriggerBox))) {
+		if (FAILED((*iter)->Ready(&m_pCells, &m_TriggerBox))) {
 			return E_FAIL;
 		}
 	}

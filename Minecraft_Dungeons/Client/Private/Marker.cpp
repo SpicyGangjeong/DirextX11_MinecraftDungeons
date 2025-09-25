@@ -20,9 +20,9 @@ CMarker* CMarker::Create()
 {
 	return  new CMarker();
 }
-HRESULT CMarker::Ready(const vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes)
+HRESULT CMarker::Ready(vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes)
 {
-	m_pCells = pCells;
+	m_pCells = *pCells;
 	vector<CTriggerBox*>::const_iterator iter = pTriggerBoxes->begin();
 	_string strKey = m_Desc.szActiveEventName;
 	for (; iter != pTriggerBoxes->end(); ++iter) {
@@ -45,9 +45,9 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return S_OK;
 }
-HRESULT CMarker::CreateMonster(_fvector& vTranslation, const vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe)
+HRESULT CMarker::CreateMonster(_fvector& vTranslation, vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe)
 {
-	m_pCells = pCells;
+	m_pCells = *pCells;
 	m_Desc.iCellIndex = iCellIndex;
 	m_Desc.iUnitCode = 2;
 	m_Desc.iUnitDescribe = iUnitDescribe;
@@ -103,7 +103,7 @@ HRESULT  CMarker::GenerateMonsters()
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-			MarkerDesc.pCells = m_pCells;
+			MarkerDesc.pCells = &m_pCells;
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
@@ -117,7 +117,7 @@ HRESULT  CMarker::GenerateMonsters()
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-			MarkerDesc.pCells = m_pCells;
+			MarkerDesc.pCells = &m_pCells;
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
@@ -131,7 +131,7 @@ HRESULT  CMarker::GenerateMonsters()
 		MarkerDesc.vScale = m_Desc.vScale;
 		MarkerDesc.vTranslation = m_Desc.vTranslation;
 		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = m_pCells;
+		MarkerDesc.pCells = &m_pCells;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 			return E_FAIL;
 		}
@@ -153,7 +153,7 @@ HRESULT  CMarker::GeneratePlayer()
 {
 	CPlayer::PLAYER_DESC Desc = {};
 	Desc.iCurrentCellIndex = m_Desc.iCellIndex;
-	Desc.pCells = m_pCells;
+	Desc.pCells = &m_pCells;
 	Desc.vScale = m_Desc.vScale;
 	Desc.vRotationDegree = m_Desc.vRotationDegree;
 	Desc.vTranslation = m_Desc.vTranslation;

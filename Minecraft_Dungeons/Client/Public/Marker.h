@@ -31,16 +31,16 @@ private:
 	virtual ~CMarker() = default;
 
 public:
-	HRESULT Ready(const vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes);
+	HRESULT Ready(vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes);
 	const MARKER_DESC* Get_MarkerDesc();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT CreateMonster(_fvector& vTranslation, const vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe);
+	HRESULT CreateMonster(_fvector& vTranslation, vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe);
 	_bool Compare_UnitCode(_int iCode);
 
 private:
 	MARKER_DESC		m_Desc = {};
 	CGameInstance* m_pGameInstance = { nullptr };
-	const vector<CCell*>* m_pCells = { nullptr };
+	vector<CCell*> m_pCells = { nullptr };
 
 private:
 	HRESULT ParseToObject();

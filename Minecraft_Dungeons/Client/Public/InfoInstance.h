@@ -63,7 +63,7 @@ private:
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	
-	vector<CCell*>*			m_pCurrentCells = { nullptr };
+	vector<CCell*>			m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

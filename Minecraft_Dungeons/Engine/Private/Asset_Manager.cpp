@@ -602,10 +602,14 @@ CAsset_Manager* CAsset_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 void CAsset_Manager::Free()
 {
 	__super::Free();
+    DWORD dwCount = 0;
     {// Release Fonts
         unordered_map<_wstring, CCustomFont*>::iterator iter = m_mapFonts.begin();
         for (; iter != m_mapFonts.end();) {
-            SAFE_RELEASE(iter->second);
+            dwCount = SAFE_RELEASE(iter->second);
+            if (dwCount != 0) {
+                assert(false);
+            }
             iter = m_mapFonts.erase(iter);
         } m_mapFonts.clear();
 
@@ -616,7 +620,10 @@ void CAsset_Manager::Free()
             vector<CCell*>* pCells = (*iter).second;
             vector<CCell*>::iterator vecIter = pCells->begin();
             for (; vecIter != pCells->end();) {
-                SAFE_RELEASE((*vecIter));
+                dwCount = SAFE_RELEASE((*vecIter));
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pCells->erase(vecIter);
             }
             pCells->clear();
@@ -631,7 +638,10 @@ void CAsset_Manager::Free()
             vector<ID3D11ShaderResourceView*>* pTextures = (*iter).second;
             vector<ID3D11ShaderResourceView*>::iterator vecIter = pTextures->begin();
             for (; vecIter != pTextures->end();) {
-                SAFE_RELEASE((*vecIter));
+                dwCount = SAFE_RELEASE((*vecIter));
+                //if (dwCount != 0) {
+                //    assert(false);
+                //}
                 vecIter = pTextures->erase(vecIter);
             }
             pTextures->clear();
@@ -646,11 +656,17 @@ void CAsset_Manager::Free()
             pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> pairShaderInfo = (*iter).second;
             vector<ID3D11InputLayout*>::iterator vecIter = pairShaderInfo.second->begin();
             for (; vecIter != pairShaderInfo.second->end();) {
-                SAFE_RELEASE((*vecIter));
+                dwCount = SAFE_RELEASE((*vecIter));
+                //if (dwCount != 0) {
+                //    assert(false);
+                //}
                 vecIter = pairShaderInfo.second->erase(vecIter);
             }
             pairShaderInfo.second->clear();
-            SAFE_RELEASE(pairShaderInfo.first);
+            dwCount = SAFE_RELEASE(pairShaderInfo.first);
+            if (dwCount != 0) {
+                assert(false);
+            }
             if (pairShaderInfo.second->size() > 0) {
                 assert(false);
             }
@@ -666,7 +682,10 @@ void CAsset_Manager::Free()
                 vector<CMesh*>* pMeshes = (*outIter).second->pMeshes;
                 vector<CMesh*>::iterator vecIter = pMeshes->begin();
                 for (; vecIter != pMeshes->end();) {
-                    SAFE_RELEASE((*vecIter));
+                    dwCount = SAFE_RELEASE((*vecIter));
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMeshes->erase(vecIter);
                 }
                 pMeshes->clear();
@@ -676,7 +695,10 @@ void CAsset_Manager::Free()
                 vector<CMaterial*>* pMaterials = (*outIter).second->pMaterials;
                 vector<CMaterial*>::iterator vecIter = pMaterials->begin();
                 for (; vecIter != pMaterials->end();) {
-                    SAFE_RELEASE((*vecIter));
+                    dwCount = SAFE_RELEASE((*vecIter));
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMaterials->erase(vecIter);
                 }
                 pMaterials->clear();
@@ -686,7 +708,10 @@ void CAsset_Manager::Free()
                 vector<CBone*>* pBones = (*outIter).second->pBones;
                 vector<CBone*>::iterator vecIter= pBones->begin();
                 for (; vecIter != pBones->end();) {
-                    SAFE_RELEASE((*vecIter));
+                    dwCount = SAFE_RELEASE((*vecIter));
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pBones->erase(vecIter);
                 }
                 pBones->clear();

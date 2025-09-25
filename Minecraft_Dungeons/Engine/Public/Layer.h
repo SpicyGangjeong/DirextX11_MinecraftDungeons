@@ -49,23 +49,6 @@ public:
 		}
 		return nullptr;
 	}
-	template<typename T>
-	vector<T*>* Get_Objects()
-	{
-		vector<T*>* objVector = (new vector<T*>);
-		objVector->reserve(m_ObjectList.size());
-		size_t index = 0;
-		for (auto& iter : m_ObjectList)
-		{
-			if (typeid(*iter) == typeid(T))
-			{
-				objVector->push_back(dynamic_cast<T*>(iter));
-				SAFE_ADDREF(iter);
-			}
-		}
-		objVector->shrink_to_fit();
-		return objVector;
-	}
 private:
 	class CGameInstance* m_pGameInstance = { nullptr };
 	list<class CGameObject*> m_ObjectList;
