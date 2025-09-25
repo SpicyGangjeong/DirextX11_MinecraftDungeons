@@ -232,9 +232,6 @@
     <Filter Include="04.Mechanic\Skill\14.Skill_RageSpear">
       <UniqueIdentifier>{99e77670-def4-4bd3-acf3-3bf1d1551d91}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\Skill\NewFilter1">
-      <UniqueIdentifier>{04651f2b-fbe0-4095-b729-bc647672b9b3}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
       <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
     </Filter>
@@ -322,32 +319,11 @@
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity\09.RUN">
       <UniqueIdentifier>{3bfece66-f2ff-4e90-9876-448e93b5cfd4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton">
-      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton">
       <UniqueIdentifier>{049a7260-4da2-40bd-93fb-4186d5796b3a}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton">
       <UniqueIdentifier>{3ec0b8c5-9fb3-473c-a87e-93117fb2977a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\00.SHOT">
-      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\05.WALK">
-      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\01.HURT">
-      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\02.IDLE">
-      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\03.NOVELTY">
-      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\NPC\Skeleton\04.STUN">
-      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow">
       <UniqueIdentifier>{6838a71c-e761-48e3-b07c-251e01767f0c}</UniqueIdentifier>
@@ -358,9 +334,6 @@
     <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Body_Valtan">
       <UniqueIdentifier>{d68b410c-56fb-4ff3-8ffc-42fc5d3e3910}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
-      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFacePannel">
       <UniqueIdentifier>{c3d27125-7dd0-4c65-88e6-b412964faac4}</UniqueIdentifier>
     </Filter>
@@ -370,14 +343,80 @@
     <Filter Include="02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog">
       <UniqueIdentifier>{8519caf0-c865-448f-bafd-315d6e20ef3c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\Terrain">
-      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Environment\Marker">
       <UniqueIdentifier>{a971216e-4624-4ab1-8e5b-2577185cff2e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\Portal">
+    <Filter Include="02.GameObjects\HitBox">
+      <UniqueIdentifier>{48c58115-a4a2-480e-9d12-376e54437d4b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\Portal">
       <UniqueIdentifier>{1e4dfe83-0bd6-445b-9bc0-aa3429776f6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Terrain">
+      <UniqueIdentifier>{5f32d457-a2d5-4135-b3e2-3fa0bc49a253}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Zombie">
+      <UniqueIdentifier>{ebfdcfbb-5379-48e8-b89c-6df2117c9437}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster">
+      <UniqueIdentifier>{561e2d63-cc61-40f0-8ed1-e775a2e6827d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\00.SHOT">
+      <UniqueIdentifier>{5d8c8b82-005e-4428-b6bf-3835cad3c714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\01.HURT">
+      <UniqueIdentifier>{4d5b4fb4-2bac-4d22-b673-1c98159959db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\02.IDLE">
+      <UniqueIdentifier>{7d71b163-ad10-4382-87a3-8242e55009fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\03.NOVELTY">
+      <UniqueIdentifier>{4d67a291-f4a1-4e19-bfae-29740e839643}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\04.STUN">
+      <UniqueIdentifier>{f7b50d1d-f29f-4312-a214-18c500d6a786}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Zombie\Body_Zombie">
+      <UniqueIdentifier>{dcfa6faa-ab9d-4d74-af3e-3b0800fa41e0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan">
+      <UniqueIdentifier>{5980fe29-9e9d-4071-900b-6429d444b3a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan">
+      <UniqueIdentifier>{b18b39db-cf6d-41c5-b172-8a0c83794162}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\01.RUN">
+      <UniqueIdentifier>{11b69e29-d4e4-49da-9c28-8b74bdca9391}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\03.TACKLE">
+      <UniqueIdentifier>{8dc9c99c-74fc-4107-b798-d9e047ffda0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\02.IDLE">
+      <UniqueIdentifier>{0e3e35e8-9c60-450a-91f3-ae564a410ac3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\NormalMonster\05.RUN">
+      <UniqueIdentifier>{ee6e9e25-a21e-402d-94eb-94895e71dfa0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\04.Stackable">
+      <UniqueIdentifier>{61d10cfa-32da-4ce3-8828-2a555f77a1ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\Skill\29.Skill_Nightmare_Second">
+      <UniqueIdentifier>{35a77697-2236-4702-b5bf-c96c5e494ec7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\MobSpawner">
+      <UniqueIdentifier>{399e92ac-2379-4fd5-9096-e229ea36db4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner">
+      <UniqueIdentifier>{d0ad9bba-7280-458f-b945-6fd560b084f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\TriggerBox">
+      <UniqueIdentifier>{cfe7af30-30cf-48ca-af57-95069255dc38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\HPBoard">
+      <UniqueIdentifier>{1f1535e1-a227-483f-98f7-7a187da61a5d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\HitBox\Arrow">
+      <UniqueIdentifier>{19c3fbde-70a3-4316-ba3a-a32fd54c24be}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -669,38 +708,29 @@
     <ClInclude Include="..\Public\Body_Skeleton.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    <ClInclude Include="..\Public\State_Monster_Basic.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Shot.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    <ClInclude Include="..\Public\State_Monster_Shot.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Idle.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    <ClInclude Include="..\Public\State_Monster_Idle.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Hurt.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    <ClInclude Include="..\Public\State_Monster_Hurt.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Novelety.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    <ClInclude Include="..\Public\State_Monster_Novelety.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Walk.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    <ClInclude Include="..\Public\State_Monster_Run.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.RUN</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\State_Skeleton_Stun.h">
-      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    <ClInclude Include="..\Public\State_Monster_Stun.h">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Weapon_Bow.h">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Body_Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Weapon_Valtan.h">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
@@ -709,7 +739,64 @@
       <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Portal.h">
-      <Filter>02.GameObjects\Environment\Portal</Filter>
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\HitBox.h">
+      <Filter>02.GameObjects\HitBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Woods.h">
+      <Filter>01.Levels\10.Field</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Zombie.h">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Zombie.h">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\IdentityFog.h">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Weapon_Valtan.h">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\State_Valtan.h">
+      <Filter>04.Mechanic\State\NPC\Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Idle.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Run.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\01.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Tackle.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Stackable.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Skill_Nightmare_Second.h">
+      <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\MobSpawner.h">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Spawner.h">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\TriggerBox.h">
+      <Filter>02.GameObjects\Environment\TriggerBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\HPBoard.h">
+      <Filter>02.GameObjects\UI\HPBoard</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Arrow.h">
+      <Filter>02.GameObjects\HitBox\Arrow</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -999,38 +1086,29 @@
     <ClCompile Include="..\Private\Body_Skeleton.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Body_Skeleton</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton</Filter>
+    <ClCompile Include="..\Private\State_Monster_Basic.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\00.SHOT</Filter>
+    <ClCompile Include="..\Private\State_Monster_Shot.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\00.SHOT</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\02.IDLE</Filter>
+    <ClCompile Include="..\Private\State_Monster_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\02.IDLE</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\01.HURT</Filter>
+    <ClCompile Include="..\Private\State_Monster_Hurt.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\01.HURT</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\03.NOVELTY</Filter>
+    <ClCompile Include="..\Private\State_Monster_Novelety.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\03.NOVELTY</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\05.WALK</Filter>
+    <ClCompile Include="..\Private\State_Monster_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\05.RUN</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp">
-      <Filter>04.Mechanic\State\NPC\Skeleton\04.STUN</Filter>
+    <ClCompile Include="..\Private\State_Monster_Stun.cpp">
+      <Filter>04.Mechanic\State\NPC\NormalMonster\04.STUN</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Skeleton\Weapon_Bow</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Body_Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
-      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
       <Filter>02.GameObjects\Environment\Terrain</Filter>
@@ -1039,10 +1117,70 @@
       <Filter>02.GameObjects\Environment\Marker</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Portal.cpp">
-      <Filter>02.GameObjects\Environment\Portal</Filter>
+      <Filter>02.GameObjects\NPC\Ally\Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HitBox.cpp">
+      <Filter>02.GameObjects\HitBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Woods.cpp">
+      <Filter>01.Levels\10.Field</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Zombie.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Zombie\Body_Zombie</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\IdentityFog.cpp">
+      <Filter>02.GameObjects\UI\Pannel\10.HotBar\06.IdentityPannel\IdentityFog</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Body_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\Valtan\Weapon_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\01.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Tackle.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\03.TACKLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Stackable.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\04.Stackable</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Skill_Nightmare_Second.cpp">
+      <Filter>04.Mechanic\Skill\29.Skill_Nightmare_Second</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MobSpawner.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Spawner.cpp">
+      <Filter>02.GameObjects\NPC\Hostile\MobSpawner\Body_Spawner</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\TriggerBox.cpp">
+      <Filter>02.GameObjects\Environment\TriggerBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\HPBoard.cpp">
+      <Filter>02.GameObjects\UI\HPBoard</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Arrow.cpp">
+      <Filter>02.GameObjects\HitBox\Arrow</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPointParticle.hlsl">
+      <Filter>99.Define\01.SHADER</Filter>
+    </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
       <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
@@ -1050,6 +1188,12 @@
       <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
+      <Filter>99.Define\01.SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
+      <Filter>99.Define\01.SHADER</Filter>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
       <Filter>99.Define\01.SHADER</Filter>
     </FxCompile>
   </ItemGroup>

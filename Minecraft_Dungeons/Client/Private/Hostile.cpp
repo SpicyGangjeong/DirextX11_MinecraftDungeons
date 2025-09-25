@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Hostile.h"
 #include "FSM.h"
+#include "FontObject_Damage.h"
+#include "State_Monster_Basic.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -14,16 +16,25 @@ CHostile::CHostile(const CHostile& rhs)
 
 void CHostile::Priority_Update(_float fTimeDelta)
 {
+	m_pTransformCom->RewindMomentum();
 	__super::Priority_Update(fTimeDelta);
 }
 
 void CHostile::Update(_float fTimeDelta)
 {
-	m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
+	if (nullptr == m_pTarget) {
+		
+	}
+	else {
+		m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
 
+		if (m_pTarget->isDead()) {
+			SAFE_RELEASE(m_pTarget);
+			m_pTarget = nullptr;
+		}
+	}
 	__super::Update(fTimeDelta);
 }
-
 void CHostile::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);
@@ -36,6 +47,7 @@ HRESULT CHostile::Initialize_Prototype()
 
 HRESULT CHostile::Initialize(void* pArg)
 {
+	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::MONSTER);
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -55,9 +67,68 @@ void CHostile::Set_Target(CGameObject* pTarget)
 	SAFE_ADDREF(m_pTarget);
 }
 
+void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
+{
+	_uint iDamage = (_int)(fDamage + (fDamage * bCritical));
+	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrFontKey = TEXT("HYHL");
+	m_iHp -= iDamage;
+	if (m_iHp <= 0.f) {
+		m_bDead = true;
+	}
+	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	FontDesc.fSpeedPerSec = 0.075f;
+	FontDesc.fMaxDuration = 0.75f;
+	FontDesc.fRotationPerSec = 0.f;
+	FontDesc.fRadius = 10.f;
+	FontDesc.bCritical = bCritical;
+	FontDesc.pContents = &wstrContents;
+	FontDesc.pFontKey = &wstrFontKey;
+	{
+		_vector vDir = m_pTransformCom->Get_State(STATE::POSITION) - XMLoadFloat4(&m_vTargetPos);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		XMVECTOR vTilted = XMVector3Normalize(
+			XMVectorLerp(vDir, vUp, 0.78f)
+		);
+		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	}
+	if (true == bCritical) {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xefa3b6ff);
+	}
+	else {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0be88ff);;
+	}
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+		assert(false);
+	}
+}
+
+void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _float fTimeDelta)
+{
+	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	if (true == pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
+		HRESULT hr = m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir);
+		if (S_OK == hr) {
+			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos);
+			m_fDelayedTime = 0.f;
+		}
+		else {
+			m_fDelayedTime += fTimeDelta;
+			m_pTransformCom->BookMomentum(XMVectorGetX(XMVector3LengthSq(vCurrentDir)) * m_pTransformCom->Get_State(STATE::RIGHT));
+			if (m_fDelayedTime > 0.4f) {
+				//pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
+			}
+		}
+	}
+}
+
 _vector CHostile::Get_TargetDistance()
 {
-	return XMVector3Length(m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION) - m_pTransformCom->Get_State(STATE::POSITION));
+	XMStoreFloat4(&m_vTargetPos, m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+	return XMVector3LengthSq(XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CHostile::Free()

@@ -13,6 +13,12 @@ NS_BEGIN(Editor)
 
 class CMarker final : public CGameObject
 {
+	enum class MONSTER_DESC {
+		SKELECTON,
+		ZOMBIE,
+		VALTAN,
+		REDSTONEMONSTROSITY,
+	};
 private:
 	CMarker(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CMarker(const CMarker& rhs);
@@ -24,8 +30,10 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	const MARKER_DESC* Get_MarkerDesc();
+	void SubtractIndex();
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
+	void Set_Dead();
 
 private:
 	CModel*			m_pModelCom = { nullptr };
@@ -39,6 +47,7 @@ private:
 	_int		m_iUnitCode = { 0 };
 	_int		m_iUnitDescribe = { 0 };
 
+	_char		m_szActiveEventName[_MAX_PATH] = {};
 
 
 private:

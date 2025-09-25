@@ -61,7 +61,7 @@ HRESULT CChunk_Boundary::IsPicked()
 		XMStoreFloat3(&vA, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
 		XMStoreFloat3(&vB, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
 		XMStoreFloat3(&vC, XMVector3TransformCoord(XMLoadFloat3(&VTXIDXPair.first[VTXIDXPair.second[i++]]), WorldMatrix));
-		if (m_pGameInstance->MousePicking_InWorldSapce(vA, vB, vC, vHittedPosition)) {
+		if (m_pGameInstance->MousePicking_InWorldSpace(vA, vB, vC, vHittedPosition)) {
 			return S_OK;
 		}
 	}
@@ -83,14 +83,10 @@ HRESULT CChunk_Boundary::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT CChunk_Boundary::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
-
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -100,15 +96,12 @@ HRESULT CChunk_Boundary::Render()
 		return E_FAIL;
 	}
 
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
-
 	return S_OK;
 }
 HRESULT CChunk_Boundary::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRadius = 30.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {

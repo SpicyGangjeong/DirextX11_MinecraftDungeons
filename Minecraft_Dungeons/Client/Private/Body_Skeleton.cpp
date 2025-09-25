@@ -40,7 +40,7 @@ void CBody_Skeleton::Priority_Update(_float fTimeDelta)
 
 void CBody_Skeleton::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta);
+	m_pModelCom->Play_Animation(fTimeDelta * 2.f);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
@@ -86,7 +86,7 @@ HRESULT CBody_Skeleton::Render()
 HRESULT CBody_Skeleton::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRadius = 30.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {

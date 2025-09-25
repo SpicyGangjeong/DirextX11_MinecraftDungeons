@@ -22,7 +22,7 @@ public:
 
 private:
 	CChunk*									m_pSelectedChunk = { nullptr };
-	const _char*							m_szLevelName = "underhalls.json";		// Json로더에 의해 불릴 레벨 키
+	const _char*							m_szLevelName = "SpiderCave.json";		// Json로더에 의해 불릴 레벨 키
 	map<_string, CChunk*>					m_TemplateChunk = {};					// Json 로더에 의해 불러와진 맵
 	map<_uint, _uint>						m_BlocksSet = {};						// 현재 레벨에 사용된 블럭 <종류, 갯수>를 매핑
 	vector<CChunk*>							m_CombinedChunk = {};					// 실제로 저장된, 저장될 맵
@@ -31,9 +31,10 @@ private:
 private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
-	void Render_Welcome();
+	HRESULT Ready_Layer_Lights(const _wstring& strLayerTag);
 	HRESULT Render_UsedBlockID();
-	void KeyInput();
+	void	KeyInput();
+	void	Render_Welcome();
 
 	void	Ready_Maps();															// Json 로더
 	HRESULT Describe_CombinedChunk();												// 현재 저장될, 된 청크

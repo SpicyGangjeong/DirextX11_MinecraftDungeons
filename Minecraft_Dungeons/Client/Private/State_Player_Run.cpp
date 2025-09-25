@@ -49,7 +49,88 @@ void CState_Player_Run::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputSkill())) {
+		if (*m_pStance == STANCE::REAPER) { // 이거 맞아요? 일단 만들어 붙여 그리고 부숴 // 1. 스킬슬롯 교체 추가할 때를 고려해야함
+			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Q)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::DISTORTION);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_E)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SHADOWDOT);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_R)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SHADOWTRAP);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_F)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('F'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::NIGHTMARE);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Z)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Z'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::RAGESPEAR);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_X)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('X'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SILENTSMASHER);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_C)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('C'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::DANCEOFFURY);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_V)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('V'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::GLOWINGBRAND);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_T)) {
+				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+			}
+		}
+		else if (*m_pStance == STANCE::STEVE) {
+			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+				m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Q)) {
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
+					m_pFSM->ChangeState(PLAYER_STATE::SETBLOCK);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_E)) {
 
+			}
+			else if (m_pGameInstance->Key_Down(DIK_R)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_F)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_Z)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_X)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_C)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_V)) {
+
+			}
+			else if (m_pGameInstance->Key_Down(DIK_T)) {
+				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+			}
+		}
 	}
 	else if (SUCCEEDED(InputAttack())) {
 		m_pFSM->ChangeState(PLAYER_STATE::ATTACK);
@@ -60,7 +141,7 @@ void CState_Player_Run::Key_Input()
 		LookAtMousePos();
 	}
 	else {
-		if (IsEnable(PLAYER_STATE::RUN) && 1.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
+		if (IsEnable(PLAYER_STATE::RUN) && 2.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
 			m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 		}
 	}
@@ -92,7 +173,7 @@ HRESULT CState_Player_Run::Initialize(void* pArg)
 	m_fAnimLerpDuration = { 0.2f, 0.2f };
 	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 6, 0 };
-	m_iSteveAnimStartIndex = { 33, m_iAdditionalAnimIndexMax.first };
+	m_iSteveAnimStartIndex = { 17, m_iAdditionalAnimIndexMax.first };
 	m_iReaperAnimStartIndex = { 15, m_iAdditionalAnimIndexMax.second };
 	STATE_PLAYER_RUN_DESC* pDesc = static_cast<STATE_PLAYER_RUN_DESC*>(pArg);
 

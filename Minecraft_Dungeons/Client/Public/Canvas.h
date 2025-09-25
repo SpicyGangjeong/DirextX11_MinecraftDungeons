@@ -44,7 +44,7 @@ protected:
 	virtual HRESULT	Register_List(CUIObject* pObject) override;
 
 	list<class CPannel*>	m_PannelList = {};
-	list<CUIObject*>*	m_pUIProjectionList = {};
+	list<CUIObject*>	m_pUIProjectionList = {};
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

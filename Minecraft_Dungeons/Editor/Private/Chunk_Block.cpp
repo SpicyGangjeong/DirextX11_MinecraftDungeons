@@ -27,58 +27,17 @@ HRESULT CChunk_Block::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
 	}
+	CHUNKBLOCK_DESC* pDesc = static_cast<CHUNKBLOCK_DESC*>(pArg);
 
-
+	m_Info = pDesc->vBlockContainer;
+	Ready_InstancedMap();
 	return S_OK;
-}
-
-void CChunk_Block::Set_Info(vector<BLOCKINFO>& infos)
-{
-	m_Info = infos;
 }
 
 void CChunk_Block::Set_ParentTransform(CTransform* pTransform)
 {
 	m_pParentTransformCom = pTransform;
 	SAFE_ADDREF(m_pParentTransformCom);
-}
-
-HRESULT CChunk_Block::CheckInstanceCapacity(_uint iNeed)
-{
-	if (m_pInstanceBuffer && m_InstanceCapacity >= iNeed) {
-		return S_OK;
-	}
-
-	m_InstanceCapacity = max(iNeed, 1);
-
-	D3D11_BUFFER_DESC desc{};
-	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
-	desc.Usage = D3D11_USAGE_DYNAMIC;
-	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-
-	if (FAILED(m_pDevice->CreateBuffer(&desc, nullptr, &m_pInstanceBuffer))) {
-		return E_FAIL;
-	}
-	return S_OK;
-}
-
-HRESULT CChunk_Block::UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data)
-{
-	if (FAILED(CheckInstanceCapacity((UINT)data.size()))) {
-		return E_FAIL;
-	}
-	if (data.empty()) {
-		return S_OK;
-	}
-
-	D3D11_MAPPED_SUBRESOURCE mapped{};
-	if (FAILED(m_pContext->Map(m_pInstanceBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped))){
-		return E_FAIL;
-	}
-	memcpy(mapped.pData, data.data(), data.size() * sizeof(INSTANCEBLOCK));
-	m_pContext->Unmap(m_pInstanceBuffer, 0);
-	return S_OK;
 }
 
 void CChunk_Block::Priority_Update(_float fTimeDelta)
@@ -105,23 +64,6 @@ HRESULT CChunk_Block::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	const int count = (_int)m_Info.size();
-	if (count <= 0) {
-		return S_OK;
-	}
-
-	vector<INSTANCEBLOCK> Instances(count);
-	for (int i = 0; i < count; ++i)
-	{
-		Instances[i].vInstancePosition = XMFLOAT3(
-			m_Info[i].BlockPos[0],
-			m_Info[i].BlockPos[1],
-			m_Info[i].BlockPos[2]);
-		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID;
-	}
-	if (FAILED(UpdateInstanceBuffer(Instances))) {
-		return E_FAIL;
-	}
 
 	vector<_uint> strides;
 	strides.push_back(sizeof(INSTANCEBLOCK));
@@ -138,7 +80,7 @@ HRESULT CChunk_Block::Render()
 		return E_FAIL;
 	}
 
-	m_pContext->DrawIndexedInstanced(36, count, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
+	m_pContext->DrawIndexedInstanced(36, m_InstanceCapacity, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
 
 	return S_OK;
 }
@@ -179,6 +121,38 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	m_pTransformCom->Set_WorldMatrix(tempWorldMatrix);
+	Ready_InstancedMap();
+	return S_OK;
+}
+
+HRESULT CChunk_Block::Ready_InstancedMap()
+{
+	const int count = (_int)m_Info.size();
+	if (count <= 0) {
+		return S_OK;
+	}
+	vector<INSTANCEBLOCK> Instances(count);
+	for (int i = 0; i < count; ++i)
+	{
+		Instances[i].vInstancePosition = XMFLOAT3(
+			m_Info[i].BlockPos[0],
+			m_Info[i].BlockPos[1],
+			m_Info[i].BlockPos[2]);
+		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID;
+	}
+	m_InstanceCapacity = max((_uint)m_Info.size(), 1);
+
+	D3D11_BUFFER_DESC desc{};
+	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
+	desc.Usage = D3D11_USAGE_DEFAULT;
+	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	desc.CPUAccessFlags = 0;
+	D3D11_SUBRESOURCE_DATA SubResourceData = { };
+	SubResourceData.pSysMem = Instances.data();
+
+	if (FAILED(m_pDevice->CreateBuffer(&desc, &SubResourceData, &m_pInstanceBuffer))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -186,7 +160,7 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRadius = 30.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
@@ -229,6 +203,26 @@ HRESULT CChunk_Block::Bind_ShaderResources()
 	if (FAILED(m_pTextureCom->Bind_ShaderResources(m_pShaderCom, "g_DiffuseTextureArray", 0, 1))) {
 		return E_FAIL;
 	}
+	const LIGHT_DESC* pLightDesc = m_pGameInstance->Get_LightDesc(0);
+	if (nullptr == pLightDesc)
+		return E_FAIL;
+
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vLightDir", &pLightDesc->vDirection, sizeof(_float4)))){
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vLightDiffuse", &pLightDesc->vDiffuse, sizeof(_float4)))){
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vLightAmbient", &pLightDesc->vAmbient, sizeof(_float4)))){
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vLightSpecular", &pLightDesc->vSpecular, sizeof(_float4)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vCamPosition", m_pGameInstance->Get_CamPosition(), sizeof(_float4)))){
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 

@@ -29,10 +29,18 @@ HRESULT CSkill_Distortion::Initialize(void* pArg)
         return E_FAIL;
     }
 
+    return S_OK;
+}
+HRESULT CSkill_Distortion::Initialize_Prototype(void* pArg)
+{
+    if (FAILED(__super::Initialize_Prototype(pArg))) {
+        return E_FAIL;
+    }
+
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 8 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 10.f };
-    m_fInitialCoolTime = { 10.f };
+    m_fRemainingCoolTime = { 4.f };
+    m_fInitialCoolTime = { 4.f };
 
     return S_OK;
 }
@@ -41,7 +49,7 @@ CSkill_Distortion* CSkill_Distortion::Create(ID3D11Device* pDevice, ID3D11Device
 {
     CSkill_Distortion* pInstance = new CSkill_Distortion(pDevice, pContext);
 
-    if (FAILED(pInstance->Initialize(pArg)))
+    if (FAILED(pInstance->Initialize_Prototype(pArg)))
     {
         MSG_BOX("Failed to Created : CSkill_Distortion");
         SAFE_RELEASE(pInstance);

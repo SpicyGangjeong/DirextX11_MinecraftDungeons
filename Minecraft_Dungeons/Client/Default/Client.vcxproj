@@ -153,13 +153,27 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\HPBoard.h" />
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\Body_Skeleton.h" />
-    <ClInclude Include="..\Public\Body_Valtan.h" />
+    <ClInclude Include="..\Public\Body_Spawner.h" />
+    <ClInclude Include="..\Public\Body_Valtan.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_Zombie.h" />
+    <ClInclude Include="..\Public\HitBox.h" />
     <ClInclude Include="..\Public\Hostile.h" />
+    <ClInclude Include="..\Public\IdentityFog.h" />
+    <ClInclude Include="..\Public\Level_Woods.h" />
     <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\MobSpawner.h" />
     <ClInclude Include="..\Public\Portal.h" />
     <ClInclude Include="..\Public\Skeleton.h" />
+    <ClInclude Include="..\Public\Arrow.h" />
+    <ClInclude Include="..\Public\Skill_Nightmare_Second.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Awake.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Catapult.h" />
@@ -170,15 +184,26 @@
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shot.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Shotgun.h" />
     <ClInclude Include="..\Public\State_RedStoneMonstrosity_Stun.h" />
-    <ClInclude Include="..\Public\State_Skeleton.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Hurt.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Idle.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Novelety.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Shot.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Stun.h" />
-    <ClInclude Include="..\Public\State_Skeleton_Walk.h" />
+    <ClInclude Include="..\Public\State_Monster_Basic.h" />
+    <ClInclude Include="..\Public\State_Monster_Hurt.h" />
+    <ClInclude Include="..\Public\State_Monster_Idle.h" />
+    <ClInclude Include="..\Public\State_Monster_Novelety.h" />
+    <ClInclude Include="..\Public\State_Monster_Shot.h" />
+    <ClInclude Include="..\Public\State_Monster_Stun.h" />
+    <ClInclude Include="..\Public\State_Monster_Run.h" />
+    <ClInclude Include="..\public\State_Valtan.h" />
+    <ClInclude Include="..\Public\State_Valtan_Idle.h" />
+    <ClInclude Include="..\Public\State_Valtan_Run.h" />
+    <ClInclude Include="..\Public\State_Valtan_Stackable.h" />
+    <ClInclude Include="..\Public\State_Valtan_Tackle.h" />
     <ClInclude Include="..\Public\Terrain.h" />
-    <ClInclude Include="..\Public\Valtan.h" />
+    <ClInclude Include="..\Public\TriggerBox.h" />
+    <ClInclude Include="..\Public\Valtan.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="..\Public\Weapon_Bow.h" />
     <ClInclude Include="..\Public\Weapon_Reaper.h" />
     <ClInclude Include="..\Public\Body_Reaper.h" />
@@ -258,20 +283,45 @@
     <ClInclude Include="..\Public\VerticalButton.h" />
     <ClInclude Include="..\Public\VerticalSlider.h" />
     <ClInclude Include="..\Public\Weapon_Steve.h" />
-    <ClInclude Include="..\Public\Weapon_Valtan.h" />
+    <ClInclude Include="..\Public\Weapon_Valtan.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\Public\Zombie.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Client.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\HPBoard.cpp" />
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\Body_Skeleton.cpp" />
-    <ClCompile Include="..\Private\Body_Valtan.cpp" />
+    <ClCompile Include="..\Private\Body_Spawner.cpp" />
+    <ClCompile Include="..\Private\Body_Valtan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_Zombie.cpp" />
+    <ClCompile Include="..\Private\HitBox.cpp" />
     <ClCompile Include="..\Private\Hostile.cpp" />
+    <ClCompile Include="..\Private\IdentityFog.cpp" />
+    <ClCompile Include="..\Private\Level_Woods.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\MobSpawner.cpp" />
     <ClCompile Include="..\Private\Portal.cpp" />
     <ClCompile Include="..\Private\Skeleton.cpp" />
+    <ClCompile Include="..\Private\Arrow.cpp" />
+    <ClCompile Include="..\Private\Skill_Nightmare_Second.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Awake.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Catapult.cpp" />
@@ -282,15 +332,26 @@
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shot.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Shotgun.cpp" />
     <ClCompile Include="..\Private\State_RedStoneMonstrosity_Stun.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Hurt.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Idle.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Novelety.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Shot.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Stun.cpp" />
-    <ClCompile Include="..\Private\State_Skeleton_Walk.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Basic.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Hurt.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Novelety.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Shot.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Stun.cpp" />
+    <ClCompile Include="..\Private\State_Monster_Run.cpp" />
+    <ClCompile Include="..\Private\State_Valtan.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Idle.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Run.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Stackable.cpp" />
+    <ClCompile Include="..\Private\State_Valtan_Tackle.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
-    <ClCompile Include="..\Private\Valtan.cpp" />
+    <ClCompile Include="..\Private\TriggerBox.cpp" />
+    <ClCompile Include="..\Private\Valtan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\Private\Weapon_Bow.cpp" />
     <ClCompile Include="..\Private\Weapon_Reaper.cpp" />
     <ClCompile Include="..\Private\Body_Reaper.cpp" />
@@ -371,7 +432,18 @@
     <ClCompile Include="..\Private\VerticalButton.cpp" />
     <ClCompile Include="..\Private\VerticalSlider.cpp" />
     <ClCompile Include="..\Private\Weapon_Steve.cpp" />
-    <ClCompile Include="..\Private\Weapon_Valtan.cpp" />
+    <ClCompile Include="..\Private\Weapon_Valtan.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\Private\Zombie.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Client.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -382,11 +454,23 @@
     <Image Include="small.ico" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPointParticle.hlsl">
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>

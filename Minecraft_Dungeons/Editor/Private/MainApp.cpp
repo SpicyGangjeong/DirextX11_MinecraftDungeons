@@ -23,6 +23,7 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iStaticLevel = g_iStaticLevel;
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
+	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
 	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
 		return E_FAIL;
@@ -62,6 +63,10 @@ HRESULT CMainApp::Render()
 	m_pGameInstance->Draw();
 	GUI::Render();
 	ImGui_ImplDX11_RenderDrawData(GUI::GetDrawData());
+
+
+	m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
+
 	m_pGameInstance->Render_End();
 
 	return S_OK;
@@ -74,6 +79,9 @@ void CMainApp::Compute_FrameCount()
 
 HRESULT CMainApp::Ready_Default_Setting()
 {
+	if (FAILED(m_pGameInstance->Load_Font(TEXT("../Bin/Resources/Fonts/HYHL.spritefont"), TEXT("HYHL")))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -107,15 +115,15 @@ HRESULT CMainApp::Ready_IMGUI()
 	ImGui_ImplWin32_Init(g_hWnd);
 	ImGui_ImplDX11_Init(m_pDevice, m_pContext);
 
-	//string strFontTag = "C:\\Windows\\Fonts\\malgun.ttf";
-	string strFontTag = "../Bin/Resources/Fonts/SHOWG.TTF";
+	string strFontTag = "C:\\Windows\\Fonts\\malgun.ttf";
+	//string strFontTag = "../Bin/Resources/Fonts/SHOWG.TTF";
 
 	ifstream ifile;
 
 	ifile.open(strFontTag);
 	if (ifile)
 	{
-		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 10.f, NULL, io.Fonts->GetGlyphRangesKorean());
+		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 16.f, NULL, io.Fonts->GetGlyphRangesKorean());
 	}
 	IM_ASSERT(font != NULL);
 	return S_OK;

@@ -3,6 +3,9 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
+#include "HitBox.h"
 
 CState_Player_ShadowTrap::CState_Player_ShadowTrap(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -32,15 +35,23 @@ HRESULT CState_Player_ShadowTrap::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
-		if (m_iAdditionalAnimIndexOffset.second + 1 >= m_iAdditionalAnimIndexMax.second) {
-			m_pFSM->ChangeState(IDLE);
+		m_pFSM->ChangeState(IDLE);
+	}
+	else {
+		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 4: case 5:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_ShadowTrapHitBox(iPosition);
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
 		}
-		else {
-			m_pModels[ENUM_CLASS(*m_pStance)]->RefreshAnim();
-			IncreaseAnimIndexOffset();
-			ChangeAnim();
-		}
-
 	}
 	return S_OK;
 }
@@ -62,6 +73,34 @@ void CState_Player_ShadowTrap::Key_Input()
 	//else {
 	//	m_pFSM->ChangeState(PLAYER_STATE::IDLE);
 	//}
+}
+
+void CState_Player_ShadowTrap::Create_ShadowTrapHitBox(_uint iKeyFrame)
+{
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::GRAPPLE };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 1.f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, 0.1f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
 }
 
 HRESULT CState_Player_ShadowTrap::Exit()

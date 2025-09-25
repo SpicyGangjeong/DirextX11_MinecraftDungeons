@@ -39,9 +39,9 @@ HRESULT CNavigation::Initialize(void* pArg)
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-	m_pCells = pDesc->pCells;
+	m_pCells = *(pDesc->pCells);
 
-	for (auto pCell : *m_pCells){
+	for (auto& pCell : m_pCells){
 		SAFE_ADDREF(pCell);
 	}
 
@@ -54,14 +54,13 @@ void CNavigation::Update(_fmatrix WorldMatrix) {
 
 _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut)
 {
-	GUI::Text("CurrentCell : %d", m_iCurrentCellIndex);
 	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
 	_vector		vLocalCurrentPos = XMVector3TransformCoord(vCurrentPos, matLocal);
 	_vector		vCurrentDirection = XMVector3TransformNormal(vCurrentDir, matLocal);
 	_vector		vEstimatedDestination = vLocalCurrentPos + vCurrentDirection;
 
 	_int   iOuts[3] = { -2, -2, -2 };
-	CCell* pCell = (*m_pCells)[m_iCurrentCellIndex];
+	CCell* pCell = m_pCells[m_iCurrentCellIndex];
 
 	if (pCell->isIn(vEstimatedDestination, iOuts))
 	{
@@ -132,23 +131,66 @@ _bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& v
 	vCorrectOut = vCurrentDir;
 	return true;
 }
+_bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
+{
+	const XMMATRIX matWorld = XMLoadFloat4x4(&s_WorldMatrix);
+	const XMMATRIX matInvWorld = XMMatrixInverse(nullptr, matWorld);
+	XMVECTOR vLocalPos = XMVector3TransformCoord(vCurrentPos, matInvWorld);
 
-void CNavigation::Compute_Height(CTransform* pTransform, _bool bIsHover, _float fTimeDelta)
+	int outs[3] = { -2, -2, -2 };
+	if (m_pCells[m_iCurrentCellIndex]->isIn(vLocalPos, outs)) {
+		iDestCell = m_iCurrentCellIndex;
+		return true; // 여전히 현재 셀 안
+	}
+
+	// 밖이라면, 통과한 이웃을 하나 선택 (여러 개면 아무거나 우선)
+	auto pick_next = [&](int iOuts[3])->int {
+		for (int i = 0; i < 3; ++i) {
+			if (iOuts[i] >= 0) {
+				return iOuts[i];
+			}
+		}
+		return -1; // 전부 막힘(-1) 또는 미통과(-2)
+	};
+
+	int next = pick_next(outs);
+	if (next < 0) return false; // 전부 막힘
+
+	// 큰 델타로 여러 셀을 연속 통과하는 경우 대비 (가드 한정)
+	for (int guard = 0; guard < 8; ++guard) {
+		int outs2[3] = { -2, -2, -2 };
+		if (m_pCells[next]->isIn(vLocalPos, outs2)) {
+			iDestCell = next;
+			return true;
+		}
+		int nn = pick_next(outs2);
+		if (nn < 0) return false;
+		next = nn;
+	}
+	return false; // 비정상적 상황
+}
+
+void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
 {
 	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
 
 
-	_float		fHeight = (*m_pCells)[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
+	_float		fHeight = m_pCells[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
 	_float		fAttitude = XMVectorGetY(vLocalPos);
 	if (fAttitude <= fHeight) { // 기본적으로 땅보다 Y가 낮다면 
 		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // 땅 Y를 탐
 	}
 	// 땅보다 Y가 높으면
 	else if (NOT(bIsHover)) { // 공중스킬 사용 중이 아니라면
-		_float fEstimatedHeight = fAttitude - (9.8f * fTimeDelta);
+		_float fEstimatedHeight = fAttitude - (GRAVITY * fTimeDelta);
 		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // 중력가속도 영향을 받음
 	}
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
+}
+
+vector<CCell*>* CNavigation::Get_CellPtr()
+{
+	return &m_pCells;
 }
 
 #ifdef _DEBUG
@@ -160,14 +202,14 @@ void CNavigation::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType)
 		return;
 	}
 
-	for (auto pCell : *m_pCells) {
+	for (auto& pCell : m_pCells) {
 		pCell->Change_PrimitiveTopology(eType);
 	}
 }
 
 HRESULT CNavigation::Render()
 {
-	if (nullptr == m_pCells) {
+	if (m_pCells.empty()) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))){
@@ -203,10 +245,10 @@ HRESULT CNavigation::Render()
 
 	if (-1 != m_iCurrentCellIndex)
 	{
-		return (*m_pCells)[m_iCurrentCellIndex]->Render();
+		return m_pCells[m_iCurrentCellIndex]->Render();
 	}
 
-	for (auto pCell :*m_pCells){
+	for (auto& pCell :m_pCells){
 		pCell->Render();
 	}
 
@@ -249,11 +291,8 @@ void CNavigation::Free()
 #ifdef _DEBUG
 	SAFE_RELEASE(m_pShader);
 #endif
-	if (true == m_bCloned) {
-		for (CCell* pCell : *m_pCells) {
-			SAFE_RELEASE(pCell);
-		}
-		m_pCells = nullptr; // 벡터포인터라서 clear를 부르면 안되고 nullptr 을 가리키게 해야함
+	for (CCell*& pCell : m_pCells) {
+		SAFE_RELEASE(pCell);
 	}
 }
 

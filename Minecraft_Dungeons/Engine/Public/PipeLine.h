@@ -24,7 +24,6 @@ private:
 	_float4x4	m_TransformStateMatrixInverse[ENUM_CLASS(D3DTS::END)] = {};
 	_float4		m_vCamPosition = {};
 
-
 public:
 	static CPipeLine* Create();
 	virtual void Free() override;

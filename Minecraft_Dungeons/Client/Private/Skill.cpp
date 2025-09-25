@@ -59,16 +59,6 @@ HRESULT CSkill::Render_CoolTime(class CTransform* pTransform, const _char* pCons
 	rc.top = rc.bottom - (LONG)(pCoverTransform._22 * ( m_fRemainingCoolTime / m_fInitialCoolTime ));
 	m_pContext->RSSetScissorRects(1, &rc);
 
-	GUI::Begin("SkillCoolTime");
-	GUI::Text("L: %d, T: %d, R: %d, B: %d", rc.left, rc.top, rc.right, rc.bottom);
-	GUI::End();
-
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld); // 레스터라이즈 스테이지 백업
-
-	// 시저렉트 스테이지로 변경
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_SCISSOR"));
-
 	if (FAILED(pShader->Bind_Matrix(pConstantTransformName, &pCoverTransform))) {
 		return E_FAIL;
 	}
@@ -91,13 +81,27 @@ HRESULT CSkill::Render_CoolTime(class CTransform* pTransform, const _char* pCons
 	else {
 		m_pContext->RSSetScissorRects(iOld, nullptr);
 	}
-	m_pContext->RSSetState(pRsOld); // 이전 레스터라이즈 스테이트로 복귀
-	SAFE_RELEASE(pRsOld);
 	return S_OK;
 }
 
 
 HRESULT CSkill::Initialize(void* pArg) 
+{
+	return S_OK;
+}
+
+_uint CSkill::Get_SkillSerialCode()
+{
+	return m_iSerialCode;
+}
+
+void CSkill::Change_Level()
+{
+}
+
+
+
+HRESULT CSkill::Initialize_Prototype(void* pArg)
 {
 	if (nullptr == pArg) {
 		return E_FAIL;
@@ -106,13 +110,11 @@ HRESULT CSkill::Initialize(void* pArg)
 	if (nullptr == m_pTextureCom) {
 		return E_FAIL;
 	}
-	SAFE_ADDREF(m_pTextureCom); // 이거 해제하려면 맨 아래 텍스쳐 두번 해제해야함
 
 	m_pCoverTextureCom = m_pGameInstance->Clone_Prototype<CTexture>(g_iStaticLevel, m_pGameInstance->Find_Textures(TEXT("SkillSlot")));
 	if (nullptr == m_pCoverTextureCom) {
 		return E_FAIL;
 	}
-	SAFE_ADDREF(m_pCoverTextureCom); // 이거 해제하려면 맨 아래 텍스쳐 두번 해제해야함
 
 	SKILLDESC* pDesc = static_cast<SKILLDESC*>(pArg);
 	m_iSerialCode = pDesc->iSerialCode;
@@ -128,7 +130,5 @@ void CSkill::Free()
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
 	SAFE_RELEASE(m_pTextureCom);
-	SAFE_RELEASE(m_pTextureCom);
-	SAFE_RELEASE(m_pCoverTextureCom);
 	SAFE_RELEASE(m_pCoverTextureCom);
 }

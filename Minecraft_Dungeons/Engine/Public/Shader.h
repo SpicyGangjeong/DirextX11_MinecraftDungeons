@@ -21,7 +21,7 @@ public:
 
 private:
     ID3DX11Effect* m_pEffect = { nullptr };
-    vector<ID3D11InputLayout*>* m_pLayouts = { nullptr };
+    vector<ID3D11InputLayout*> m_pLayouts = { nullptr };
     _uint m_iPassNum = {};
 
 private:

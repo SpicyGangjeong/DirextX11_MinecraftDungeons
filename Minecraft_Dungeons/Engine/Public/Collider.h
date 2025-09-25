@@ -1,14 +1,12 @@
 #pragma once
 #include "Component.h"
+#include "Bounding_AABB.h"
+#include "Bounding_OBB.h"
+#include "Bounding_Sphere.h"
 NS_BEGIN(Engine)
 
 class ENGINE_DLL CCollider final : public CComponent
 {
-public:
-	typedef struct tagColliderDesc
-	{
-		COLLIDER	eType;
-	}COLLIDER_DESC;
 private:
 	CCollider(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CCollider(const CCollider& rhs);
@@ -18,6 +16,9 @@ public:
 
 public:
 	_bool Intersect(COLLIDER eType, CCollider* pTarget);
+	virtual void OnCollision(CGameObject* pOther = nullptr);
+	COLLIDER Get_ColliderType() { return m_eType; }
+	CGameObject* Get_Caster();
 
 private:
 	COLLIDER m_eType = { COLLIDER::END };
@@ -39,7 +40,7 @@ private:
 
 public:
 	static CCollider* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner) override;
+	virtual CComponent* Clone(void* pArg, class CGameObject* pOwner = nullptr) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 

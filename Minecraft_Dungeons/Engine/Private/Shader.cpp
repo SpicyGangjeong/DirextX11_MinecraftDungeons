@@ -86,7 +86,7 @@ HRESULT CShader::Begin(_uint iPassIndex)
 		return E_FAIL;
 	}
 
-	m_pContext->IASetInputLayout((*m_pLayouts)[iPassIndex]);
+	m_pContext->IASetInputLayout(m_pLayouts[iPassIndex]);
 
 	m_pEffect->GetTechniqueByIndex(0)->GetPassByIndex(iPassIndex)->Apply(0, m_pContext);
 
@@ -105,9 +105,9 @@ HRESULT CShader::Initialize(void* pArg)
 	}
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pPairInputs = static_cast<pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>*> (pArg);
 	m_pEffect = pPairInputs->first;
-	m_pLayouts = pPairInputs->second;
+	m_pLayouts = *pPairInputs->second;
 	SAFE_ADDREF(m_pEffect);
-	for (ID3D11InputLayout* iter : *m_pLayouts) {
+	for (ID3D11InputLayout* iter : m_pLayouts) {
 		SAFE_ADDREF(iter);
 		m_iPassNum++;
 	}
@@ -146,12 +146,21 @@ void CShader::Free()
 {
 	__super::Free();
 	if (m_bCloned) {
-		for (ID3D11InputLayout* iter : *m_pLayouts) {
-			SAFE_RELEASE(iter);
-		}
-		SAFE_RELEASE(m_pEffect);
+		for (ID3D11InputLayout* iter : m_pLayouts) {
+		SAFE_RELEASE(iter);
 	}
+	SAFE_RELEASE(m_pEffect);
 }
+}
+//void CShader::Free()
+//{
+//	__super::Free();
+//	for (ID3D11InputLayout* iter : m_pLayouts) {
+//		SAFE_RELEASE(iter);
+//	}
+//	SAFE_RELEASE(m_pEffect);
+//}
+//
 
 void CShader::Describe_Entity()
 {

@@ -27,7 +27,7 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	vector<CCell*>*		m_pCells = {};
+	vector<CCell*>		m_pCells = {};
 	CNavigation*		m_pNavigationCom = { nullptr };
 
 private:

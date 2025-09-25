@@ -15,6 +15,8 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 {
 	m_pDevice = pDevice;
 	m_pContext = pContext;
+	SAFE_ADDREF(m_pDevice);
+	SAFE_ADDREF(m_pContext);
 
 	m_pPlayerInfo = CPlayerInfo::Create(pDevice, pContext);
 	if (nullptr == m_pPlayerInfo) {
@@ -26,7 +28,6 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 void CInfoInstance::Release_Informations()
 {
 	if (nullptr == m_pInstance) {
-		assert(false);
 		return;
 	}
 	DestroyInstance();
@@ -40,6 +41,14 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
+_float CInfoInstance::Modify_Status(_uint iType, _float fVariation)
+{
+	return m_pPlayerInfo->Modify_Status(iType, fVariation);
+}
+_uint CInfoInstance::Get_SkillSerialCode(_uint iDestSlot)
+{
+	return m_pPlayerInfo->Get_SkillSerialCode(iDestSlot);
+}
 HRESULT CInfoInstance::Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot)
 {
 	m_pPlayerInfo->Skill_Equip(iSkillSerialCode, iDestSlot);
@@ -52,6 +61,11 @@ HRESULT CInfoInstance::Skill_UnEquip(_uint iDestSlot)
 	return S_OK;
 }
 
+HRESULT CInfoInstance::Skill_Initialize(_uint iSkillSerialCode, void* pArg) 
+{
+	m_pPlayerInfo->Skill_Initialize(iSkillSerialCode, pArg);
+	return S_OK;
+}
 HRESULT CInfoInstance::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
 	m_pPlayerInfo->Designate_Slot(iKey, pSlot);
@@ -71,13 +85,11 @@ void CInfoInstance::Change_Level()
 
 void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
 {
-	if (nullptr != m_pCurrentCells) {
-		for (CCell* pCell : *m_pCurrentCells) {
-			SAFE_RELEASE(pCell);
-		}
+	for (CCell* pCell : m_pCurrentCells) {
+		SAFE_RELEASE(pCell);
 	}
-	m_pCurrentCells = Cells;
-	for (CCell* pCell : *m_pCurrentCells) {
+	m_pCurrentCells = *Cells;
+	for (CCell* pCell : m_pCurrentCells) {
 		SAFE_ADDREF(pCell);
 	}
 }
@@ -92,10 +104,10 @@ void CInfoInstance::PickCells(_fmatrix matWorldInv)
 	_matrix iden = XMMatrixIdentity();
 	_float3 vOut = {};
 	m_pGameInstance->Ray_WorldToLocal(&iden);
-	for (int i = 0; i < m_pCurrentCells->size(); ++i) {
-		if (true == (m_pGameInstance->MousePicking_InLocalSpace(*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::A), 
-			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::B),
-			*(*m_pCurrentCells)[i]->Get_ConstPoint(NAVI_POINT::C), vOut))) {
+	for (int i = 0; i < m_pCurrentCells.size(); ++i) {
+		if (true == (m_pGameInstance->MousePicking_InLocalSpace(*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::A), 
+			*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::B),
+			*m_pCurrentCells[i]->Get_ConstPoint(NAVI_POINT::C), vOut))) {
 			m_vPrevPickedCellPos = { vOut.x, vOut.y, vOut.z, 1.f };
 			return;
 		}
@@ -117,19 +129,14 @@ pair<_float, _int> CInfoInstance::Get_RageInfo()
 {
 	return m_pPlayerInfo->Get_RageInfo();
 }
-void CInfoInstance::Add_Rage(_float fAmount)
-{
-	return m_pPlayerInfo->Add_Rage(fAmount);
-}
-
 void CInfoInstance::Free()
 {
 	__super::Free();
-	if (nullptr != m_pCurrentCells) {
-		for (CCell* pCell : *m_pCurrentCells) {
-			SAFE_RELEASE(pCell);
-		}
-	}
 
+	for (CCell* pCell : m_pCurrentCells) {
+		SAFE_RELEASE(pCell);
+	}
 	SAFE_RELEASE(m_pGameInstance);
+	SAFE_RELEASE(m_pDevice);
+	SAFE_RELEASE(m_pContext);
 }

@@ -1,0 +1,78 @@
+
+sampler DefaultSampler = sampler_state
+{
+    Filter = MIN_MAG_MIP_LINEAR;
+    AddressU = wrap;
+    AddressV = wrap;
+};
+
+RasterizerState RS_Default
+{
+    FillMode = Solid;
+    CullMode = Back;
+};
+
+RasterizerState RS_Nocull
+{
+    FillMode = Solid;
+    CullMode = None;
+    FrontCounterClockwise = false;
+    DepthClipEnable = false;
+};
+
+RasterizerState RS_Nocull_Wireframe
+{
+    FillMode = Wireframe;
+    CullMode = None;
+    FrontCounterClockwise = false;
+    DepthBias = 0;
+    SlopeScaledDepthBias = 0.f;
+    DepthBiasClamp = 0.f;
+    DepthClipEnable = false;
+    ScissorEnable = false;
+    MultisampleEnable = false;
+    AntialiasedLineEnable = false;
+};
+
+RasterizerState RS_Scissor
+{
+    FillMode = Solid;
+    CullMode = Back;
+    FrontCounterClockwise = false;
+    ScissorEnable = true;
+};
+
+DepthStencilState DSS_Default
+{
+    DepthEnable = true;
+    DepthWriteMask = all;
+    DepthFunc = less_equal;
+};
+
+DepthStencilState DSS_None
+{
+    DepthEnable = false;
+    DepthWriteMask = zero;
+};
+
+BlendState BS_None
+{
+    BlendEnable[0] = false;
+};
+
+BlendState BS_AlphaBlend
+{
+    BlendEnable[0] = true;
+    BlendEnable[1] = true;
+
+    SrcBlend       = Src_Alpha;
+    DestBlend      = Inv_Src_Alpha;
+    BlendOp        = Add;
+
+    SrcBlendAlpha  = One;
+    DestBlendAlpha = Zero;
+    BlendOpAlpha   = Add;
+
+    RenderTargetWriteMask[0] = 0x0F;   // RGBA 모두 출력
+};
+

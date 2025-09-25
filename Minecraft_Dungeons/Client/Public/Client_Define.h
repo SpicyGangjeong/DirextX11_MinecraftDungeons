@@ -11,6 +11,11 @@ namespace Client
 	const unsigned int			g_iWinSizeX = 1280;
 	const unsigned int			g_iWinSizeY = 720;
 
+	typedef struct tagClientLevel_Desc {
+		vector<class CMarker*>*			pMarkers = { nullptr };
+		vector<class CChunk*>*			pChunks = { nullptr };
+		vector<class CTriggerBox*>*		pTriggerBox = { nullptr };
+	}CLIENT_LEVEL_DESC;
 }
 
 using namespace Client;

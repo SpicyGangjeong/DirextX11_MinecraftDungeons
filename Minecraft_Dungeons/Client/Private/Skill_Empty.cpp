@@ -7,6 +7,15 @@ CSkill_Empty::CSkill_Empty(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 }
 
+HRESULT CSkill_Empty::Initialize(void* pArg)
+{
+    if (FAILED(__super::Initialize(pArg))) {
+        return E_FAIL;
+    }
+
+    return S_OK;
+}
+
 void CSkill_Empty::Update(_float fTimeDelta)
 {
     if (NOT(m_bEquipped)) {
@@ -23,7 +32,7 @@ HRESULT CSkill_Empty::UseSkill()
     }
     return E_FAIL;
 }
-HRESULT CSkill_Empty::Initialize(void* pArg)
+HRESULT CSkill_Empty::Initialize_Prototype(void* pArg)
 {
     if (FAILED(__super::Initialize(pArg))) {
         return E_FAIL;

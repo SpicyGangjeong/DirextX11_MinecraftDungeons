@@ -1,4 +1,6 @@
 
+#include "Engine_Shader_Defines.hlsli"
+
 matrix g_matWorld, g_matView, g_matProj;
 
 texture2D g_Texture;
@@ -15,7 +17,7 @@ sampler DefaultSampler = sampler_state
 struct VS_IN
 {
     float3 vPosition : POSITION;
-    float3 vNoraml : NORMAL;
+    float3 vNormal : NORMAL;
     float2 vTexCoord : TEXCOORD0;
 };
 
@@ -62,11 +64,24 @@ PS_OUT PS_MAIN(PS_IN In)
     return Out;
 }
 
-technique11 PosTexTechnique11
+technique11 NorTexTechnique11
 {
-    pass PosTexPass
+    pass NorTexPass
     {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN();
+    }
+    pass TerrainPass
+    {
+        SetRasterizerState(RS_Nocull_Wireframe);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
     }
  

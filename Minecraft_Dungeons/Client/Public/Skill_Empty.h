@@ -14,11 +14,12 @@ protected:
 	NO_COPY(CSkill_Empty)
 
 public:
+	virtual HRESULT Initialize(void* pArg) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual HRESULT UseSkill()override;
 
 private:
-	virtual HRESULT Initialize(void* pArg) override;
+	virtual HRESULT Initialize_Prototype(void* pArg) override;
 
 public:
 	virtual void Free() override;

@@ -23,9 +23,11 @@ public:
 	HRESULT Exit() override;
 
 private:
+	_bool m_bAttackable = true;
 
 private:
 	virtual void Key_Input()override;
+	void Create_DanceofFuryHitBox(_uint iKeyFrame);
 	HRESULT Initialize(void* pArg) override;
 
 public:

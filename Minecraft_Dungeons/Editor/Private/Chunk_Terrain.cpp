@@ -51,14 +51,10 @@ void CChunk_Terrain::Late_Update(_float fTimeDelta)
 
 HRESULT CChunk_Terrain::Render()
 {
-	ID3D11RasterizerState* pRsOld = {};
-	m_pContext->RSGetState(&pRsOld);
-	m_pGameInstance->Set_RenderState(RENDERSTATE::RASTERIZE, TEXT("RS_NOCULL_WIREFRAME"));
-
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
 
-	if (FAILED(m_pShaderCom->Begin(0)))
+	if (FAILED(m_pShaderCom->Begin(1)))
 		return E_FAIL;
 
 	if (FAILED(m_pVIBufferCom->Bind_Resources()))
@@ -66,9 +62,6 @@ HRESULT CChunk_Terrain::Render()
 
 	if (FAILED(m_pVIBufferCom->Render()))
 		return E_FAIL;
-
-	m_pContext->RSSetState(pRsOld);
-	SAFE_RELEASE(pRsOld);
 
 	return S_OK;
 }
@@ -162,7 +155,7 @@ void CChunk_Terrain::Set_ParentTransform(CTransform* pTransform)
 HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 300.f;
+	DescTransfrom.fRadius = 30.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {

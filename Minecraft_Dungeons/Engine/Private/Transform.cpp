@@ -147,7 +147,13 @@ _vector CTransform::Get_EstimatedPositionByMomentum()
 }
 void CTransform::RewindMomentum()
 {
-	m_vMomentum = { 0.f, 0.f, 0.f };
+	m_vMomentum = m_vBackMomentum;
+	m_vBackMomentum = { 0.f, 0.f, 0.f };
+}
+
+void CTransform::BookMomentum(_fvector vMomentum)
+{
+	XMStoreFloat3(&m_vBackMomentum, (XMLoadFloat3(&m_vBackMomentum) + XMVectorSetW(vMomentum, 0.f)));
 }
 
 void CTransform::Turn(_fvector vAxis, _float fTimeDelta)

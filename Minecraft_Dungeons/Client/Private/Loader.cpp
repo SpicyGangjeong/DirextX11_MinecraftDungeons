@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Loader.h"
 #include "Level_GamePlay.h"
+#include "Level_Woods.h"
 #include "LogoCanvas.h"
 #include "LogoPannel.h"
 #include "InventoryPannel.h"
@@ -34,13 +35,26 @@
 #include "Weapon_Steve.h"
 #include "Weapon_Reaper.h"
 #include "Weapon_Bow.h"
+#include "Weapon_Valtan.h"
 #include "Collider_Player.h"
 #include "Camera_Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
+#include "Valtan.h"
+#include "Body_Valtan.h"
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
+#include "Zombie.h"
+#include "Body_Zombie.h"
+#include "MobSpawner.h"
+#include "Body_Spawner.h"
 #include "Marker.h"
+#include "HitBox.h"
+#include "Portal.h"
+#include "FontObject_Damage.h"
+#include "TriggerBox.h"
+#include "HPBoard.h"
+#include "Arrow.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -95,6 +109,9 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::GAMEPLAY:
 		hr = Loading_For_GamePlay();
+		break;
+	case LEVEL::WOODS:
+		hr = Loading_For_Woods();
 		break;
 	}
 
@@ -202,6 +219,18 @@ HRESULT CLoader::Loading_For_Logo()
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkillIndicator>(g_iStaticLevel, CSkillIndicator::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CPortal>(g_iStaticLevel, CPortal::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	m_pGameInstance->Add_Light(LightDesc);
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;
@@ -235,6 +264,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Textures/HUD/heart_frame.dds"), TEXT("heart_frame"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/HUD/Healthbar/Health%d.png"), TEXT("HealthBar"), 6))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
@@ -298,6 +331,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.bin", TEXT("Desc_Reaper_Dagger")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.bin", TEXT("Desc_Valtan_Weapon")))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/TNTBox/TNTBox.bin", TEXT("Desc_TNTBox")))) {
 		return E_FAIL;
 	}
@@ -308,6 +344,15 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Bow/Bow.bin", TEXT("Desc_Bow")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Zombie/Zombie.bin", TEXT("Desc_Zombie")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Valtan/Valtan.bin", TEXT("Desc_Valtan")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Arrow/Arrow.bin", TEXT("Desc_Arrow")))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
@@ -340,6 +385,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Reaper>(g_iStaticLevel, CWeapon_Reaper::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Valtan>(g_iStaticLevel, CWeapon_Valtan::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Bow>(g_iStaticLevel, CWeapon_Bow::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -349,10 +397,22 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_RedStoneMonstrosity>(g_iStaticLevel, CBody_RedStoneMonstrosity::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CValtan>(g_iStaticLevel, CValtan::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Valtan>(g_iStaticLevel, CBody_Valtan::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CSkeleton>(g_iStaticLevel, CSkeleton::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Skeleton>(g_iStaticLevel, CBody_Skeleton::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CZombie>(g_iStaticLevel, CZombie::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Zombie>(g_iStaticLevel, CBody_Zombie::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPlayer>(g_iStaticLevel, CPlayer::Create(m_pDevice, m_pContext)))) {
@@ -367,11 +427,70 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CCollider_Player>(g_iStaticLevel, CCollider_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CHitBox>(g_iStaticLevel, CHitBox::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CTriggerBox>(g_iStaticLevel, CTriggerBox::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFontObject_Damage>(g_iStaticLevel, CFontObject_Damage::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CHPBoard>(g_iStaticLevel, CHPBoard::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CArrow>(g_iStaticLevel, CArrow::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
 
-	if (FAILED(m_pGameInstance->Load_Cells(TEXT("../Bin/Resources/Maps/Level_02.cel"), TEXT("Level_02")))) {
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Woods()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Add_Prototype<CMobSpawner>(g_iStaticLevel, CMobSpawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Spawner>(g_iStaticLevel, CBody_Spawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+	
+	CInfoInstance::GetInstance()->Change_Level();
+
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
 		return E_FAIL;
 	}
 
@@ -391,7 +510,7 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 {
 	{ // Chunk
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 		temp.append(".bin");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -415,27 +534,26 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		CChunk::CHUNK_DESC desc = {};
 		desc.hFile = hFile;
 		desc.dwByte = &dwByte;
-		m_pChunks = new vector<CChunk*>;
 		for (_uint i = 0; i < iSize; ++i) {
 			CChunk* pChunk = { nullptr };
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CChunk>(g_iStaticLevel,
-				NEXT_LEVEL, LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
+				ENUM_CLASS(m_eNextLevelID), LAYER_CHUNK, &desc, nullptr, (CGameObject**)&pChunk))) {
 				return E_FAIL;
 			}
-			m_pChunks->push_back(pChunk);
+			m_pChunks.push_back(pChunk);
 		}
 		CloseHandle(hFile);
 	}
 	{ // Cell
 		CTerrain::TERRAIN_DESC DescTerrain = {};
-		DescTerrain.pCells = m_pGameInstance->Find_Cells(TEXT("Level_02"));
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, NEXT_LEVEL, LAYER_CELL, &DescTerrain))) {
+		DescTerrain.pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]));
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CTerrain>(g_iStaticLevel, ENUM_CLASS(m_eNextLevelID), LAYER_CELL, &DescTerrain))) {
 			return E_FAIL;
 		}
 	}
-	{
+	{ // Marker
 		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-		temp.append(CInfoInstance::GetInstance()->m_szMapName);
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 		temp.append(".mar");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -456,12 +574,48 @@ HRESULT CLoader::LoadMapInfoAsBianary()
 		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
 			return E_FAIL;
 		}
-		m_pMarkers = new vector<CMarker*>;
-		m_pMarkers->resize(iSize);
+		m_pMarkers.resize(iSize);
 		for (_uint i = 0; i < iSize; ++i)
 		{
-			(*m_pMarkers)[i] = CMarker::Create();
-			(*m_pMarkers)[i]->LoadAsBinary(hFile, dwByte);
+			m_pMarkers[i] = CMarker::Create();
+			m_pMarkers[i]->LoadAsBinary(hFile, dwByte);
+		}
+		CloseHandle(hFile);
+	}
+	{ // TriggerBox
+
+		_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+		temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+		temp.append(".trg");
+		_wstring wstrPath = CMyTools::ToWstring(temp);
+		HANDLE	hFile = CreateFile(wstrPath.c_str(),
+			GENERIC_READ, NULL,
+			NULL, OPEN_EXISTING,
+			FILE_ATTRIBUTE_NORMAL, NULL
+		);
+
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
+			MessageBox(g_hWnd, wstrPath.c_str(), _T(" Load Fail"), MB_OK);
+			return E_FAIL;
+		}
+
+		DWORD	dwByte(0);
+
+		_uint iSize = {};
+		if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+			return E_FAIL;
+		}
+		m_pTriggerBox.reserve(iSize);
+		TRIGGERBOX_DESC Desc = {};
+		CTriggerBox* pBox = { nullptr };
+		for (_uint i = 0; i < iSize; ++i)
+		{
+			if (!ReadFile(hFile, &Desc, sizeof(TRIGGERBOX_DESC), &dwByte, nullptr)) {
+				return E_FAIL;
+			}
+			m_pGameInstance->Add_GameObject_ToLayer<CTriggerBox>(g_iStaticLevel, ENUM_CLASS(m_eNextLevelID), LAYER_TRIGGER, &Desc, nullptr, (CGameObject**)(&pBox));
+			m_pTriggerBox.push_back(pBox);
 		}
 		CloseHandle(hFile);
 	}
