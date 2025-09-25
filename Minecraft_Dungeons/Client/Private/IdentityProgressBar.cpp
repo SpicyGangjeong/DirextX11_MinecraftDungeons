@@ -18,18 +18,13 @@ void CIdentityProgressBar::UI_Priority_Update(_float fTimeDelta)
 }
 void CIdentityProgressBar::UI_Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Key_Down(DIK_RBRACKET)) {
-		CInfoInstance::GetInstance()->Add_Rage(+23);
+	{
+		pair<_float, _int> pairRage = CInfoInstance::GetInstance()->Get_RageInfo();
+		m_fValue = (pairRage.first) - (_float)(100 * pairRage.second);
+		m_iLoadingNum = pairRage.second;
+		_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
+		m_fRealSize = fRatio * m_vTexSize.x;
 	}
-	if (m_pGameInstance->Key_Down(DIK_LBRACKET)) {
-		CInfoInstance::GetInstance()->Add_Rage(-13);
-	}
-	pair<_float, _int> pairRage = CInfoInstance::GetInstance()->Get_RageInfo();
-	m_fValue = (pairRage.first) - (_float)(100 * pairRage.second);
-	m_iLoadingNum = pairRage.second;
-	GUI::DragFloat("fIdentityValue", &m_fValue, 1.f, -1.f, m_vTexSize.y);
-	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
-	m_fRealSize = fRatio * m_vTexSize.x;
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();

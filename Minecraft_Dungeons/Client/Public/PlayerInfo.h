@@ -20,8 +20,8 @@ public:
 public:
 	HRESULT Update(_float fTimeDelta);
 
-	_float	Get_Status(_uint iType);
-
+	_float	Modify_Status(_uint iType, _float fVariation);
+	
 
 	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);

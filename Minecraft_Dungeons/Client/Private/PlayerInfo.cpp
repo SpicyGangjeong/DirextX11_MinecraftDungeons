@@ -37,8 +37,9 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
     return S_OK;
 }
 
-_float CPlayerInfo::Get_Status(_uint iType)
+_float CPlayerInfo::Modify_Status(_uint iType, _float fVariation)
 {
+    m_fStats[iType] = max(0.f, m_fStats[iType] + fVariation);
     return m_fStats[iType];
 }
 

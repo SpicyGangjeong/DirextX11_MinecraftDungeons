@@ -40,9 +40,9 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
-_float CInfoInstance::Get_Status(_uint iType)
+_float CInfoInstance::Modify_Status(_uint iType, _float fVariation)
 {
-	return m_pPlayerInfo->Get_Status(iType);
+	return m_pPlayerInfo->Modify_Status(iType, fVariation);
 }
 _uint CInfoInstance::Get_SkillSerialCode(_uint iDestSlot)
 {
@@ -130,11 +130,6 @@ pair<_float, _int> CInfoInstance::Get_RageInfo()
 {
 	return m_pPlayerInfo->Get_RageInfo();
 }
-void CInfoInstance::Add_Rage(_float fAmount)
-{
-	return m_pPlayerInfo->Add_Rage(fAmount);
-}
-
 void CInfoInstance::Free()
 {
 	__super::Free();

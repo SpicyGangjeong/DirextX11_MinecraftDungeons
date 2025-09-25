@@ -43,7 +43,7 @@ public:
 	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
-	_float	Get_Status(_uint iType);
+	_float	Modify_Status(_uint iType, _float fVariation = 0.f);
 	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
@@ -52,7 +52,6 @@ public: // INFO_PLAYER
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Stance();
 	pair<_float, _int> Get_RageInfo();
-	void Add_Rage(_float fAmount);
 	const STANCE* Get_StancePtr();
 	HRESULT UseSkill(_char cKey);
 

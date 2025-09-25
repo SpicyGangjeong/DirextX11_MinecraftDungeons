@@ -61,6 +61,7 @@ private:
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
 	void	Ready_States();
+	void Get_Dammage(_float fDammage, _bool bCritical);
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

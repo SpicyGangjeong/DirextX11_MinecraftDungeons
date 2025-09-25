@@ -35,7 +35,7 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
-	if (iPosition < 58) {
+	if (iPosition < 54) {
 		m_pFSM->Enable_State(HOVER);
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
@@ -81,7 +81,7 @@ void CState_Player_SilentSmasher::Key_Input()
 
 void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

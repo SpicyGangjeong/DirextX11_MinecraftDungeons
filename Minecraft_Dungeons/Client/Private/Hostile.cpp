@@ -62,6 +62,8 @@ void CHostile::Set_Target(CGameObject* pTarget)
 void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 {
 	_uint iDamage = (_int)(fDamage + (fDamage * bCritical));
+	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrFontKey = TEXT("HYHL");
 	m_iHp -= iDamage;
 	if (m_iHp <= 0.f) {
 		m_bDead = true;
@@ -73,6 +75,9 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	FontDesc.fMaxDuration = 0.75f;
 	FontDesc.fRotationPerSec = 0.f;
 	FontDesc.fRadius = 10.f;
+	FontDesc.bCritical = bCritical;
+	FontDesc.pContents = &wstrContents;
+	FontDesc.pFontKey = &wstrFontKey;
 	{
 		_vector vDir = m_pTransformCom->Get_State(STATE::POSITION) - XMLoadFloat4(&m_vTargetPos);
 		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
@@ -81,20 +86,11 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 		);
 		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
 	}
-	
-
-	//XMStoreFloat3(&FontDesc.vInitialDirection, XMVectorSet(0.f, 1.f, 0.f, 0.f));
-	
-	FontDesc.bCritical = bCritical;
-	_wstring wstrContents = to_wstring(iDamage);
-	FontDesc.pContents = &wstrContents;
-	_wstring wstrFontKey = TEXT("HYHL");
-	FontDesc.pFontKey = &wstrFontKey;
 	if (true == bCritical) {
-		FontDesc.vColor = { 1.f, 0.f, 0.f, 1.f };
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xefa3b6ff);
 	}
 	else {
-		FontDesc.vColor = { 1.f, 0.5f, 1.f, 1.f };
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0be88ff);;
 	}
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
 		assert(false);
