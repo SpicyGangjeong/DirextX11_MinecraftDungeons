@@ -17,6 +17,7 @@ enum class D3DTS { VIEW, PROJ, END };
 enum class MODEL { ANIM, NONANIM };
 enum class NAVI_POINT { A, B, C, END };
 enum class NAVI_LINE { AB, BC, CA, END };
+enum class CAM_MODE { MAIN, SUB };
 
 
 enum class SD_CHANNEL_GROUP {
