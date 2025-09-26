@@ -725,23 +725,6 @@ void CAsset_Manager::Free()
         }
         m_mapModelDescription.clear();
     }
-    //{// States
-    //    for (auto& iter : m_mapRasterizerStates) {
-    //        SAFE_RELEASE((iter).second);
-    //    }
-    //    m_mapRasterizerStates.clear();
-
-    //    for (auto& iter : m_mapBlendStates) {
-    //        SAFE_RELEASE((iter).second);
-    //    }
-    //    m_mapBlendStates.clear();
-
-    //    for (auto& iter : m_mapDepthStencilState) {
-    //        SAFE_RELEASE((iter).second);
-    //    }
-    //    m_mapDepthStencilState.clear();
-
-    //}
 
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

@@ -5,7 +5,7 @@
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Level_Loading.h"
-#include "Camera_Player.h"
+#include "Camera_TopView.h"
 #include "Layer.h"
 #include "InfoInstance.h"
 #include "Marker.h"
@@ -51,7 +51,7 @@ HRESULT CLevel_Woods::Initialize(void* pArg)
 	if (FAILED(Ready_TriggerBox())) {
 		return E_FAIL;
 	}
-	if (FAILED(Ready_Layer_Camera(LAYER_CAMERA))) {
+	if (FAILED(Ready_Layer_Camera())) {
 		return E_FAIL;
 	}
 	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
@@ -163,24 +163,9 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 
 	return S_OK;
 }
-HRESULT CLevel_Woods::Ready_Layer_Camera(const _wstring& strLayerTag)
+HRESULT CLevel_Woods::Ready_Layer_Camera()
 {
-	CCamera_Player::CAMERA_PLAYER_DESC			CameraDesc{};
-	CameraDesc.fFovy = XMConvertToRadians(60.0f);
-	CameraDesc.fNear = 0.1f;
-	CameraDesc.fFar = 500.f;
-	CameraDesc.vEye = _float3(0.f, 10.f, -10.f);
-	CameraDesc.vAt = _float3(0.f, 0.f, 0.f);
-	CameraDesc.fSpeedPerSec = 5.f;
-	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
-	CameraDesc.fMouseSensor = 0.05f;
-	CameraDesc.pTarget = (CGameObject*)m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object_Reverse<CPlayer>();
-	CameraDesc.fDistance = 20.f;
-
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Player>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, &CameraDesc))) {
-		return E_FAIL;
-	}
-
+	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"));
 	return S_OK;
 }
 

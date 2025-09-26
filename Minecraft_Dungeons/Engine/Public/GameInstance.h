@@ -164,7 +164,7 @@ public:
 #pragma region CAMERA_MANAGER
 	HRESULT Clear_Cameras(_uint iLevel);
 	HRESULT Add_Camera(_uint iLevel, class CCamera* pCamera, const _wstring& strCameraKey);
-	HRESULT Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey);
 #pragma endregion
 
 private:

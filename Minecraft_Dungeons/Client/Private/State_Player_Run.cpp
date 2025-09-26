@@ -3,7 +3,7 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "Camera_Player.h"
+#include "Camera_TopView.h"
 #include "Layer.h"
 #include "FSM.h"
 

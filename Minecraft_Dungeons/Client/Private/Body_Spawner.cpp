@@ -145,7 +145,7 @@ CBody_Spawner* CBody_Spawner::Create(ID3D11Device* pDevice, ID3D11DeviceContext*
 CBody_Spawner* CBody_Spawner::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Spawner* pInstance = new CBody_Spawner(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Spawner");

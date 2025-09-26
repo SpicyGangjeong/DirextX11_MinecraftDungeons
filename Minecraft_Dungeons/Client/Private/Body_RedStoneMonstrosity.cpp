@@ -137,7 +137,7 @@ CBody_RedStoneMonstrosity* CBody_RedStoneMonstrosity::Create(ID3D11Device* pDevi
 CBody_RedStoneMonstrosity* CBody_RedStoneMonstrosity::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_RedStoneMonstrosity* pInstance = new CBody_RedStoneMonstrosity(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_RedStoneMonstrosity");

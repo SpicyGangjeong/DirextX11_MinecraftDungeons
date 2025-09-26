@@ -137,7 +137,7 @@ CBody_Skeleton* CBody_Skeleton::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 CBody_Skeleton* CBody_Skeleton::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Skeleton* pInstance = new CBody_Skeleton(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Skeleton");

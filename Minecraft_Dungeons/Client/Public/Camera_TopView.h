@@ -5,19 +5,18 @@
 
 NS_BEGIN(Client)
 
-class CCamera_Player final : public CCamera
+class CCamera_TopView final : public CCamera
 {
 public:
-	typedef struct tagCamera_Player : public CCamera::CAMERA_DESC
+	typedef struct tagCamera_TopView : public CCamera::CAMERA_DESC
 	{
-		class CGameObject* pTarget = { nullptr };
 		_float		fMouseSensor = {};
 		_float		fDistance = {};
-	}CAMERA_PLAYER_DESC;
+	}CAMERA_TOPVIEW_DESC;
 private:
-	CCamera_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CCamera_Player(const CCamera_Player& rhs);
-	virtual ~CCamera_Player() = default;
+	CCamera_TopView(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CCamera_TopView(const CCamera_TopView& rhs);
+	virtual ~CCamera_TopView() = default;
 
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
@@ -29,8 +28,7 @@ private:
 	_bool m_bMovable = true;
 	_float m_fMouseSensor = {};
 	_float m_fDistance = {};
-	_float m_fDistanceOffset = { 0.5f };
-	class CGameObject* m_pTarget = { nullptr };
+	_float m_fAccDegreeY = { };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
@@ -39,7 +37,7 @@ private:
 	HRESULT Bind_ShaderResources() override;
 
 public:
-	static CCamera_Player* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CCamera_TopView* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;

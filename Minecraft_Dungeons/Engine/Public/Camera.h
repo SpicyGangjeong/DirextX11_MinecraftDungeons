@@ -9,9 +9,13 @@ class ENGINE_DLL CCamera abstract : public CGameObject
 public:
 	typedef struct tagCameraDesc : public CTransform::TRANSFORM_DESC
 	{
-		_bool		bLerp{};
-		_float3		vEye{}, vAt{};
 		_float		fFovy{}, fNear{}, fFar{};
+		_bool		bTransitionLerp = {};
+		_bool		bFollowLerp = {};
+		_bool		bLookLerp = {};
+		CGameObject* pFollowTarget = { nullptr };
+		CGameObject* pLookTarget = { nullptr };;
+
 	}CAMERA_DESC;
 
 protected:
@@ -22,7 +26,6 @@ protected:
 public:
 	virtual void Active_Camera();
 	virtual void DeActive_Camera();
-	virtual void Target_Camera(CGameObject* pTarget);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -34,9 +37,12 @@ protected:
 	_float			m_fAspect = {};
 	_float			m_fNear = {};
 	_float			m_fFar = {};
-	_bool			m_bLerp = { false };
+	_bool			m_bTransitionLerp = { false };
+	_bool			m_bLookLerp = { false };
+	_bool			m_bFollowLerp = { false };
 	_bool			m_bActive = { false };
-	CGameObject*	m_pTarget = { nullptr };
+	CGameObject*	m_pFollowTarget = { nullptr };
+	CGameObject*	m_pLookTarget = { nullptr };
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

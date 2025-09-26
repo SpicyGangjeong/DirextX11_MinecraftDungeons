@@ -13,7 +13,7 @@ private:
 public:
 	HRESULT Clear_Cameras(_uint iLevel);
 	HRESULT Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey);
-	HRESULT Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey);
 
 
 private:

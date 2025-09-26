@@ -29,7 +29,7 @@ private:
 	HRESULT Ready_Markers();
 	HRESULT Ready_TriggerBox();
 	HRESULT Ready_Layer_UI(const _wstring& strLayerTag);
-	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
+	HRESULT Ready_Layer_Camera();
 	HRESULT Ready_Layer_Effect(const _wstring& strLayerTag);
 
 private:

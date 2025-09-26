@@ -22,18 +22,18 @@ HRESULT CCamera_Manager::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstri
     }
 
     m_Cameras[iLevel].emplace(strCameraKey, pCamera);
-    SAFE_ADDREF(m_pCurrentMainCamera);
+    SAFE_ADDREF(pCamera);
 
     return S_OK;
 }
 
-HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey)
+HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey)
 {
-    CCamera* pCamera = Find_Camera(iLevel, strMultiCameraKey);
+    CCamera* pCamera = Find_Camera(iLevel, strCameraKey);
     if (nullptr == pCamera) {
         return E_FAIL;
     }
-    {
+    if (nullptr != m_pCurrentMainCamera) {
         m_pCurrentMainCamera->DeActive_Camera();
         SAFE_RELEASE(m_pCurrentMainCamera);
     }
@@ -67,6 +67,7 @@ CCamera* CCamera_Manager::Find_Camera(_uint iLevel, const _wstring& strCameraKey
 
 HRESULT CCamera_Manager::Clear_Cameras(_uint iLevel)
 {
+    SAFE_RELEASE(m_pCurrentMainCamera);
     for (auto& iter : m_Cameras[iLevel]) {
         SAFE_RELEASE(iter.second);
     }

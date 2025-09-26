@@ -554,9 +554,9 @@ HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
 {
 	return m_pCamera_Manager->Clear_Cameras(iLevel);
 }
-HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey)
+HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey)
 {
-	return m_pCamera_Manager->Bind_Camera(iLevel, strMultiCameraKey);
+	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey);
 }
 
 void CGameInstance::Release_Engine()

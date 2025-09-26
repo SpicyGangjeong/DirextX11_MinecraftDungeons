@@ -142,7 +142,7 @@ CWeapon_Steve* CWeapon_Steve::Create(ID3D11Device* pDevice, ID3D11DeviceContext*
 CWeapon_Steve* CWeapon_Steve::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CWeapon_Steve* pInstance = new CWeapon_Steve(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CWeapon_Steve");
