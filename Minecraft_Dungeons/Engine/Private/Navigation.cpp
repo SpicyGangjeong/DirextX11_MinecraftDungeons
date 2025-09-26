@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Navigation.h"
 
 #include "Cell.h"
@@ -52,122 +52,144 @@ void CNavigation::Update(_fmatrix WorldMatrix) {
 		XMStoreFloat4x4(&s_WorldMatrix, WorldMatrix);
 }
 
-_bool CNavigation::isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut)
+HRESULT CNavigation::isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut)
 {
 	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
 	_vector		vLocalCurrentPos = XMVector3TransformCoord(vCurrentPos, matLocal);
 	_vector		vCurrentDirection = XMVector3TransformNormal(vCurrentDir, matLocal);
 	_vector		vEstimatedDestination = vLocalCurrentPos + vCurrentDirection;
 
-	_int   iOuts[3] = { -2, -2, -2 };
+	_float  fOuts[3] = {  };
+	_uint	iCrossCount = { 0 };
 	CCell* pCell = m_pCells[m_iCurrentCellIndex];
 
-	if (pCell->isIn(vEstimatedDestination, iOuts))
-	{
-		vCorrectOut = vCurrentDir;
-		return true;
+	if (SUCCEEDED(pCell->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
+		vCorrectOut = XMVector3TransformNormal(vCurrentDirection, XMLoadFloat4x4(&s_WorldMatrix));
+		return S_OK;
 	}
 
-	_int blockedLine = -1; 
-	_int blockedCnt = 0;
-	_int iNeighborLines[3]; 
-	_int iNeighborIndices[3]; 
-	_int iNeighborCnt = 0;
-
-	for (_int i = 0; i < 3; ++i)
+	// iCrossCount > 0 ì´ë¯€ë¡œ
+	// ìŠ¬ë¼ì´ë”© í˜¹ì€ ì´ì›ƒì°¾ê¸° í˜¹ì€ ë¸”ë¡
+	_uint iCrossedNeighborCount = 0;
+	_int iBlockedLine = -1;
+	_int iCrossedNeighbor = -1;
 	{
-		_int iValue = iOuts[i];
-		if (iValue == -2) {
-			continue;
-		}
-		if (iValue == -1) {
-			blockedLine = i; // i´Â ½ÇÁ¦ ¼¿ÀÇ ÀÎµ¦½º ¼ø¼­¿Í °°À½
-			blockedCnt++;
-		}
-		else { 
-			iNeighborLines[iNeighborCnt] = i; // ¶óÀÎÀÎµ¦½ºµµ i¶û °°À½
-			iNeighborIndices[iNeighborCnt] = iValue; // iValue´Â ÇØ´ç¹æÇâ¿¡ ÀÖ´Â ¼¿ÀÇ ÀÎµ¦½º
-			iNeighborCnt++;
-		}
-	}
-
-	if (blockedCnt >= 2)
-	{
-		return false; // ÀÌµ¿Ãë¼Ò
-	}
-
-	if (blockedCnt == 1 && iNeighborCnt == 0) // ½½¶óÀÌµùÀÎµ¥ ÇÑÂÊ ¸é¿¡ Á¦´ë·Î ¹ÚÀº ½½¶óÀÌµù, µÎ ¼±ºĞÀ» µ¿½Ã¿¡ Áö³ªÄ¡Áö ¾ÊÀº°Å
-	{
-		_vector vNeighborNormal = XMLoadFloat3(pCell->Get_Normarl((NAVI_LINE)blockedLine));
-		vCorrectOut = vCurrentDir - XMVector3Dot(vCurrentDir, vNeighborNormal) * vNeighborNormal;
-		return true;
-	}
-
-	if (iNeighborCnt > 0)
-	{
-		_float BestSimilar = -FLT_MAX;
-		_int   BestSimilarIndex = 0;
-
-		for (int iNeigborIndex = 0; iNeigborIndex < iNeighborCnt; ++iNeigborIndex)
-		{
-			XMVECTOR vDestNeighborNormal = XMLoadFloat3(pCell->Get_Normarl((NAVI_LINE)iNeighborLines[iNeigborIndex]));
-			//XMVector3Dot(vCurrentDirection, vDestNeighborNormal) -> ÇØ´ç ¸éÀÌ ³» ÇöÀç ÀÌµ¿º¤ÅÍ¶û ¾ó¸¶³ª
-			// ÀÌµ¿¹æÇâÀÌ °°ÀºÁö¸¦ ³ªÅ¸³¿
-			// ±×·¡¼­ ÀÌ¿ôcnt°¡ ¿©·µÀÌ¸é ±× ÀÌ¿ôÀ¸·Î ÇâÇÏ´Â ³ë¸»º¤ÅÍ¿Í ³» º¤ÅÍ¸¦ ºñ±³ÇØ¼­ ³ª°¡´Â ¹æÇâÀÌ ¾ó¸¶³ª ÀÏÄ¡ÇÏ´ÂÁö¿¡ µû¶ó¼­
-			// Áï, ¾î´À ¸é¿¡ Á¦´ë·Î ¹Ú¾Ò´ÂÁö¿¡ µû¶ó¼­ ±× ¹æÇâÀÇ  ÀÎµ¦½º·Î ³» ÇöÀç ÀÎµ¦½º¸¦ ¼³Á¤ÇÔ
-			_float vSimilarCalculated = XMVectorGetX(XMVector3Dot(vCurrentDirection, vDestNeighborNormal));
-			if (vSimilarCalculated > BestSimilar) { // ³»ÀûÀÌ¶ó¼­ ¹æÇâÀÌ °°À¸¸é °°À»¼ö·Ï ¾ç¼ö·Î ´õ Ä¿Áü
-				BestSimilar = vSimilarCalculated;
-				BestSimilarIndex = iNeigborIndex;
+		_int iTempNeighbor = -1;
+		for (int i = 0; i < 3; ++i) {
+			if (fOuts[i] < 0.f) { // ì„ ë¶„ì— ê°€ë¡œë§‰í˜”ëŠ”ë°
+				iTempNeighbor = m_pCells[m_iCurrentCellIndex]->Get_Neighbor((NAVI_LINE)i);
+				if (-1 != iTempNeighbor) { // ì´ì›ƒìœ¼ë¡œ í–¥í•˜ëŠ” ê¸¸ ì´ë©´
+					iCrossedNeighborCount++;
+					iCrossedNeighbor = iTempNeighbor;
+				}
+				else {
+					iBlockedLine = i; // ì§„ì§œ ë§‰íŒ ê¸¸ì´ë©´  ì €ì¥
+				}
 			}
 		}
-
-		m_iCurrentCellIndex = iNeighborIndices[BestSimilarIndex];
-		vCorrectOut = vCurrentDir;
-		return true;
 	}
-	assert(false);
+	// 10 11
+	// 20 21 22
+	if (iCrossCount == iCrossedNeighborCount) // ê°€ë¡œë§‰í˜”ë˜ ê¸¸ì´ ëª¨ë‘ ì´ì›ƒì´ ìˆëŠ” ê¸¸ì´ì—ˆìœ¼ë©´
+	{
+		m_iCurrentCellIndex = iCrossedNeighbor; // ì•„ë¬´ ë°©í–¥ìœ¼ë¡œë‚˜
+		vCorrectOut = XMVector3TransformNormal(vCurrentDirection, XMLoadFloat4x4(&s_WorldMatrix));
+		return S_OK; // ì´ë™
+	}
 
-	vCorrectOut = vCurrentDir;
-	return true;
+	// 10
+	// 20 21
+	if (iCrossCount > iCrossedNeighborCount ) // ê°€ë¡œë§‰í˜”ë˜ ê¸¸ ì¤‘ ì´ì›ƒìœ¼ë¡œ í–¥í•˜ëŠ” ê¸¸ì´ ë” ì ë‹¤ë©´
+	{ 
+		if (iCrossCount == 2 && iCrossedNeighborCount == 0) {// ê°€ë¡œë§‰í˜”ë˜ ê¸¸ì´ ë‘˜ ë‹¤ ë§‰íŒ ê¸¸ì´ì—ˆìœ¼ë©´ ì´ë™ë¶ˆê°€ëŠ¥
+			return E_FAIL;
+		}
+
+		// 10
+		// 21
+		// ë§‰íŒ ê¸¸ë¡œ ìŠ¬ë¼ì´ë”© íƒ€ë©´ ë¨
+		
+		// ìŠ¬ë¼ì´ë”© ë²¡í„°
+		_vector vNeighborNormal = -XMLoadFloat3(pCell->Get_Normarl((NAVI_LINE)iBlockedLine));
+		vCurrentDirection = vCurrentDirection - XMVector3Dot(vCurrentDirection, vNeighborNormal) * vNeighborNormal;
+		if (iCrossedNeighborCount == 0) {
+			// 1 0
+			vCorrectOut = XMVector3TransformNormal(vCurrentDirection, XMLoadFloat4x4(&s_WorldMatrix));
+		}
+		else {
+			// 2 1
+			vEstimatedDestination = vLocalCurrentPos + vCurrentDirection;
+			memset(fOuts, 0, sizeof(_float) * 3);
+			iCrossCount = { 0 };
+			if (SUCCEEDED(m_pCells[iCrossedNeighbor]->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
+				m_iCurrentCellIndex = iCrossedNeighbor;
+			}
+			else { // K ì ë„¤ë¹„ë„íŠ¸ê°€ ìˆì„ ë•Œ ì•„ë˜ ì‚¼ê°í˜•ì—ì„œ ë°”ë¡œ ìœ—ì‚¼ê°í˜•ìœ¼ë¡œ ê°”ì„ ê²½ìš°ì„
+				int iFoundCell = Find_Cell_ByPosition(vEstimatedDestination, m_iCurrentCellIndex, 5);
+
+				if (iFoundCell >= 0)
+				{
+					m_iCurrentCellIndex = iFoundCell;
+					vCorrectOut = XMVector3TransformNormal(vCurrentDirection, XMLoadFloat4x4(&s_WorldMatrix));
+					return S_OK;
+				}
+				else
+				{
+					return E_FAIL; // ì™„ì „íˆ ë„¤ë¹„ ë°–
+				}
+			}
+		}
+		return S_OK;
+	}
+	else {
+		assert(false);
+		// ë¶ˆê°€ëŠ¥, 
+		// ê²½ìš°ì˜ ìˆ˜ê°€ ì—†ìŒ
+	}
+	return S_OK;
 }
 _bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 {
-	const XMMATRIX matWorld = XMLoadFloat4x4(&s_WorldMatrix);
-	const XMMATRIX matInvWorld = XMMatrixInverse(nullptr, matWorld);
-	XMVECTOR vLocalPos = XMVector3TransformCoord(vCurrentPos, matInvWorld);
+	return false; // ë¹„ì •ìƒì  ìƒí™©
+}
+_int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth)
+{
+	const _uint iCellCount = (_uint)m_pCells.size();
+	vector<_bool> visited(iCellCount, false);
 
-	int outs[3] = { -2, -2, -2 };
-	if (m_pCells[m_iCurrentCellIndex]->isIn(vLocalPos, outs)) {
-		iDestCell = m_iCurrentCellIndex;
-		return true; // ¿©ÀüÈ÷ ÇöÀç ¼¿ ¾È
-	}
+	struct Node { _int idx; _uint depth; };
+	deque<Node> q;
 
-	// ¹ÛÀÌ¶ó¸é, Åë°úÇÑ ÀÌ¿ôÀ» ÇÏ³ª ¼±ÅÃ (¿©·¯ °³¸é ¾Æ¹«°Å³ª ¿ì¼±)
-	auto pick_next = [&](int iOuts[3])->int {
-		for (int i = 0; i < 3; ++i) {
-			if (iOuts[i] >= 0) {
-				return iOuts[i];
+	q.push_back({ (_int)iStartCell, 0 });
+	visited[iStartCell] = true;
+
+	while (!q.empty())
+	{
+		Node cur = q.front();
+		q.pop_front();
+
+		_float fOuts[3] = {};
+		_uint iCrossCnt = 0;
+		if (SUCCEEDED(m_pCells[cur.idx]->isIn(vLocalPos, fOuts, iCrossCnt)))
+		{
+			return cur.idx;
+		}
+
+		if (cur.depth < iMaxDepth)
+		{
+			for (int i = 0; i < 3; ++i)
+			{
+				_int iNeighbor = m_pCells[cur.idx]->Get_Neighbor((NAVI_LINE)i);
+				if (iNeighbor >= 0 && !visited[iNeighbor])
+				{
+					visited[iNeighbor] = true;
+					q.push_back({ iNeighbor, cur.depth + 1 });
+				}
 			}
 		}
-		return -1; // ÀüºÎ ¸·Èû(-1) ¶Ç´Â ¹ÌÅë°ú(-2)
-	};
-
-	int next = pick_next(outs);
-	if (next < 0) return false; // ÀüºÎ ¸·Èû
-
-	// Å« µ¨Å¸·Î ¿©·¯ ¼¿À» ¿¬¼Ó Åë°úÇÏ´Â °æ¿ì ´ëºñ (°¡µå ÇÑÁ¤)
-	for (int guard = 0; guard < 8; ++guard) {
-		int outs2[3] = { -2, -2, -2 };
-		if (m_pCells[next]->isIn(vLocalPos, outs2)) {
-			iDestCell = next;
-			return true;
-		}
-		int nn = pick_next(outs2);
-		if (nn < 0) return false;
-		next = nn;
 	}
-	return false; // ºñÁ¤»óÀû »óÈ²
+
+	return -1;
 }
 
 void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
@@ -177,13 +199,13 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 
 	_float		fHeight = m_pCells[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
 	_float		fAttitude = XMVectorGetY(vLocalPos);
-	if (fAttitude <= fHeight) { // ±âº»ÀûÀ¸·Î ¶¥º¸´Ù Y°¡ ³·´Ù¸é 
-		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // ¶¥ Y¸¦ Å½
+	if (fAttitude <= fHeight) { // ê¸°ë³¸ì ìœ¼ë¡œ ë•…ë³´ë‹¤ Yê°€ ë‚®ë‹¤ë©´ 
+		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // ë•… Yë¥¼ íƒ
 	}
-	// ¶¥º¸´Ù Y°¡ ³ôÀ¸¸é
-	else if (NOT(bIsHover)) { // °øÁß½ºÅ³ »ç¿ë ÁßÀÌ ¾Æ´Ï¶ó¸é
+	// ë•…ë³´ë‹¤ Yê°€ ë†’ìœ¼ë©´
+	else if (NOT(bIsHover)) { // ê³µì¤‘ìŠ¤í‚¬ ì‚¬ìš© ì¤‘ì´ ì•„ë‹ˆë¼ë©´
 		_float fEstimatedHeight = fAttitude - (GRAVITY * fTimeDelta);
-		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // Áß·Â°¡¼Óµµ ¿µÇâÀ» ¹ŞÀ½
+		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // ì¤‘ë ¥ê°€ì†ë„ ì˜í–¥ì„ ë°›ìŒ
 	}
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
 }
@@ -191,6 +213,16 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 vector<CCell*>* CNavigation::Get_CellPtr()
 {
 	return &m_pCells;
+}
+
+HRESULT CNavigation::isIn(_fvector vLocalPos)
+{
+
+	_float  fOuts[3] = {  };
+	_uint	iCrossCount = { 0 };
+	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
+	_vector		vLocalCurrentPos = XMVector3TransformCoord(vLocalPos, matLocal);
+	return m_pCells[m_iCurrentCellIndex]->isIn(vLocalCurrentPos, fOuts, iCrossCount);
 }
 
 #ifdef _DEBUG
