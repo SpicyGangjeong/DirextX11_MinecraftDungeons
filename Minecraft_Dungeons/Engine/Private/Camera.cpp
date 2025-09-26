@@ -30,6 +30,7 @@ HRESULT CCamera::Initialize(void* pArg)
     m_fAspect = vp.Width / vp.Height;
     m_fNear = pDesc->fNear;
     m_fFar = pDesc->fFar;
+    m_bLerp = pDesc->bLerp;
 
     return S_OK;
 }
@@ -40,6 +41,26 @@ HRESULT CCamera::Bind_Matrices()
     m_pGameInstance->Set_Transform(D3DTS::PROJ, XMMatrixPerspectiveFovLH(m_fFovy, m_fAspect, m_fNear, m_fFar));
 
     return S_OK;
+}
+
+void CCamera::Active_Camera()
+{
+    m_bActive = true;
+}
+
+void CCamera::DeActive_Camera()
+{
+    m_bActive = false;
+}
+
+void CCamera::Target_Camera(CGameObject* pTarget)
+{
+    if (nullptr == pTarget) {
+        return;
+    }
+    SAFE_RELEASE(m_pTarget);
+    m_pTarget = pTarget;
+    SAFE_ADDREF(m_pTarget);
 }
 
 void CCamera::Priority_Update(_float fTimeDelta)
@@ -81,4 +102,5 @@ void CCamera::Free()
     __super::Free();
 
 
+    SAFE_RELEASE(m_pTarget);
 }

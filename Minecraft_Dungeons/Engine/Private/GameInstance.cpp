@@ -16,6 +16,7 @@
 #include "Collider_Manager.h"
 #include "Obstacle_Manager.h"
 #include "RenderTarget_Manager.h"
+#include "Camera_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -92,7 +93,11 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 		return E_FAIL;
 	}
 	m_pObstacle_Manager = CObstacle_Manager::Create();
-	if (nullptr == m_pCollider_Manager) {
+	if (nullptr == m_pObstacle_Manager) {
+		return E_FAIL;
+	}
+	m_pCamera_Manager = CCamera_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumLevels);
+	if (nullptr == m_pCamera_Manager) {
 		return E_FAIL;
 	}
 
@@ -135,6 +140,7 @@ HRESULT CGameInstance::Draw()
 void CGameInstance::Clear_Resources(_uint iLevelIndex)
 {
 	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
+	m_pCamera_Manager->Clear_Cameras(iLevelIndex);
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
@@ -539,10 +545,25 @@ HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, clas
 	return m_pRenderTarget_Manager->Render_RenderTarget_Debug(strMRTTag, pShader, pVIBuffer);
 }
 #endif // _DEBUG
+
+HRESULT CGameInstance::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey)
+{
+	return m_pCamera_Manager->Add_Camera(iLevel, pCamera, strCameraKey);
+}
+HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
+{
+	return m_pCamera_Manager->Clear_Cameras(iLevel);
+}
+HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey)
+{
+	return m_pCamera_Manager->Bind_Camera(iLevel, strMultiCameraKey);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pCamera_Manager);
 	SAFE_RELEASE(m_pRenderTarget_Manager);
 	SAFE_RELEASE(m_pObstacle_Manager);
 	SAFE_RELEASE(m_pCollider_Manager);

@@ -11,26 +11,26 @@ private:
 	virtual ~CCamera_Manager() = default;
 
 public:
-	HRESULT Add_Camera(CCamera* pCamera, const _wstring& strCameraKey);
-	HRESULT Add_MultiCamera(const _wstring& strMultiCameraKey, const _wstring& strCameraKey);
-	HRESULT Bind_MultiCamera(const _wstring& strMultiCameraKey);
+	HRESULT Clear_Cameras(_uint iLevel);
+	HRESULT Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& strMultiCameraKey);
 
 
 private:
 	ID3D11Device*								m_pDevice = { nullptr };
 	ID3D11DeviceContext*						m_pContext = { nullptr };
 
-	unordered_map<_wstring, CCamera*>*			m_Cameras;
-	unordered_map<_wstring, list<CCamera*>>*	m_MultiCameras;
+	unordered_map<_wstring, CCamera*>*			m_Cameras = { nullptr };
 
 	_uint										m_iLevelNumber = { };
+	CCamera*									m_pCurrentMainCamera = { nullptr };
 
 private:
-	class CRenderTarget* Find_RenderTarget(const _wstring& strRenderTargetKey);
-	list<class CRenderTarget*>* Find_MRT(const _wstring& strMultiRenderTargetKey);
+	HRESULT Initialize(_uint iLevelNumber);
+	CCamera* Find_Camera(_uint iLevel, const _wstring& strCameraKey);
 
 public:
-	static CCamera_Manager* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CCamera_Manager* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, _uint iLevelNumber);
 	virtual void Free()override;
 };
 

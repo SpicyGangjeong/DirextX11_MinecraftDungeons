@@ -13,9 +13,9 @@ CRenderTarget_Manager::CRenderTarget_Manager(ID3D11Device* pDevice, ID3D11Device
 
 HRESULT CRenderTarget_Manager::Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor)
 {
-    if (nullptr != Find_RenderTarget(strRenderTargetKey))
+    if (nullptr != Find_RenderTarget(strRenderTargetKey)){
         return E_FAIL;
-
+    }
     CRenderTarget* pRenderTarget = CRenderTarget::Create(m_pDevice, m_pContext, iSizeX, iSizeY, ePixelFormat, vClearColor);
     if (nullptr == pRenderTarget)
         return E_FAIL;
@@ -111,8 +111,9 @@ CRenderTarget* CRenderTarget_Manager::Find_RenderTarget(const _wstring& strRende
 {
     auto    iter = m_RenderTargets.find(strRenderTargetKey);
 
-    if (iter == m_RenderTargets.end())
+    if (iter == m_RenderTargets.end()){
         return nullptr;
+    }
 
     return iter->second;
 }
