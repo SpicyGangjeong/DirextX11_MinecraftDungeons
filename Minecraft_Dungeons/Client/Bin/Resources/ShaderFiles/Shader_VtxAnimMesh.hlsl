@@ -7,6 +7,7 @@ texture2D g_DiffuseTexture;
 
 matrix g_BoneMatrices[512];
 
+
 struct VS_IN
 {
     float3 vPosition : POSITION;

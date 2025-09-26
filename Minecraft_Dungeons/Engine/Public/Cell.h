@@ -15,9 +15,10 @@ public:
 	const _float3* Get_ConstPoint(NAVI_POINT ePoint);
 	const _float3* Get_Normarl(NAVI_LINE eLine);
 	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor);
+	_int Get_Neighbor(NAVI_LINE eLine);
 
 public:
-	_bool isIn(_fvector vLocalPos, _int* iOuts);
+	HRESULT isIn(_fvector vLocalPos, _float* fOuts, _uint& iCrossCnt);
 	_bool Compare(_fvector vSourPoint, _fvector vDestPoint);
 	_float Compute_Height(_fvector vPoint);
 
@@ -34,6 +35,7 @@ private:
 	_uint					m_iIndex = { UINT_MAX };
 	_float3					m_vPoints[ENUM_CLASS(NAVI_POINT::END)] = {};
 	_float3					m_vNormals[ENUM_CLASS(NAVI_LINE::END)] = {};
+	_float3					m_vLines[ENUM_CLASS(NAVI_LINE::END)] = {};
 
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };

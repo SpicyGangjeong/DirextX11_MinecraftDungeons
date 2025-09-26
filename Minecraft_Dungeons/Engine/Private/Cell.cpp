@@ -31,6 +31,11 @@ void CCell::Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor)
 	m_NeighborIndices[ENUM_CLASS(eLine)] = pNeighbor->m_iIndex;
 }
 
+_int CCell::Get_Neighbor(NAVI_LINE eLine)
+{
+	return m_NeighborIndices[ENUM_CLASS(eLine)];
+}
+
 HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 {
 	if (nullptr == pPoints) {
@@ -38,15 +43,13 @@ HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 	}
 	memcpy(m_vPoints, pPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END));
 
-	_float3			vLines[ENUM_CLASS(NAVI_LINE::END)] = {};
+	XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::AB)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)])));
+	XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::BC)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)])));
+	XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::CA)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)])));
 
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::AB)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)])));
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::BC)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)])));
-	XMStoreFloat3(&vLines[ENUM_CLASS(NAVI_LINE::CA)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)])));
-
-	m_vNormals[ENUM_CLASS(NAVI_LINE::AB)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::AB)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::AB)].x);
-	m_vNormals[ENUM_CLASS(NAVI_LINE::BC)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::BC)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::BC)].x);
-	m_vNormals[ENUM_CLASS(NAVI_LINE::CA)] = _float3( vLines[ENUM_CLASS(NAVI_LINE::CA)].z * -1.f, 0.f, vLines[ENUM_CLASS(NAVI_LINE::CA)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::AB)] = _float3(m_vLines[ENUM_CLASS(NAVI_LINE::AB)].z * -1.f, 0.f, m_vLines[ENUM_CLASS(NAVI_LINE::AB)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::BC)] = _float3(m_vLines[ENUM_CLASS(NAVI_LINE::BC)].z * -1.f, 0.f, m_vLines[ENUM_CLASS(NAVI_LINE::BC)].x);
+	m_vNormals[ENUM_CLASS(NAVI_LINE::CA)] = _float3(m_vLines[ENUM_CLASS(NAVI_LINE::CA)].z * -1.f, 0.f, m_vLines[ENUM_CLASS(NAVI_LINE::CA)].x);
 
 	m_iIndex = iIndex;
 
@@ -59,22 +62,19 @@ HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 	return S_OK;
 }
 
-_bool CCell::isIn(_fvector vLocalPos, _int* iOuts)
+HRESULT CCell::isIn(_fvector vLocalPos, _float* fOuts, _uint& iCrossCnt)
 {
-	_bool inside = true;
+	HRESULT inside = S_OK; iCrossCnt = 0;
 	for (int i = 0; i < 3; ++i)
 	{
-		_vector vToPosition = vLocalPos - XMLoadFloat3(&m_vPoints[i]);
-		_vector vNormalLine = XMLoadFloat3(&m_vNormals[i]);
+		_vector vToPosition = XMVectorSetY(vLocalPos - XMLoadFloat3(&m_vPoints[i]), 0.f);
+		_vector vLine = XMVectorSetY(XMLoadFloat3(&m_vLines[i]), 0.f);
 
-		if (XMVectorGetX(XMVector3Dot(vToPosition, vNormalLine)) > 0.f)
+		fOuts[i] = XMVectorGetY(XMVector3Cross(vLine, vToPosition));
+		if (fOuts[i] < 0.f)
 		{
-			inside = false;
-			iOuts[i] = m_NeighborIndices[i]; // -1=막힘
-		}
-		else
-		{
-			iOuts[i] = -2; // 이 라인은 적어도 지나가지 않음
+			iCrossCnt++;
+			inside = E_FAIL;
 		}
 	}
 	return inside; 
@@ -123,6 +123,7 @@ HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	WriteFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr);
+	WriteFile(hFile, m_vLines, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
 	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
 	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
 	return S_OK;
@@ -134,12 +135,19 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex)
 	if (!ReadFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
+	if (!ReadFile(hFile, m_vLines, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 	if (!ReadFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
+	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::AB)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)])));
+	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::BC)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)])));
+	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::CA)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)])));
+
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, m_vPoints);
 	return S_OK;
 }

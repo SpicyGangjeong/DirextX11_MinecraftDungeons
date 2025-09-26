@@ -5,6 +5,7 @@ matrix g_matWorld, g_matView, g_matProj;
 
 texture2D g_Texture;
 
+
 struct VS_IN
 {
     float3 vPosition : POSITION;

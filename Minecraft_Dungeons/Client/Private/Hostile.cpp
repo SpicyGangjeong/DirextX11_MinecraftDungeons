@@ -109,11 +109,13 @@ void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _fl
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
-	if (true == pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
-		HRESULT hr = m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir);
-		if (S_OK == hr) {
-			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos);
-			m_fDelayedTime = 0.f;
+	if (SUCCEEDED(pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
+		if (SUCCEEDED(m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir))) {
+			_vector vDest = XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos;
+			if (SUCCEEDED(pNavigationCom->isIn(vDest))) {
+				m_fDelayedTime = 0.f;
+				m_pTransformCom->Set_State(STATE::POSITION, vDest);
+			}
 		}
 		else {
 			m_fDelayedTime += fTimeDelta;

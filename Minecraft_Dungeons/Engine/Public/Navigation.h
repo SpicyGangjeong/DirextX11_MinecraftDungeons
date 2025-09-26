@@ -21,12 +21,14 @@ private:
 
 public:
 	void Update(_fmatrix WorldMatrix);
-	_bool isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut);
+	HRESULT isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut);
 	_bool Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
+	_int Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth);
 	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
 	void Set_CurrentCellIndex(_int iIndex) { m_iCurrentCellIndex = iIndex; }
 	vector<class CCell*>* Get_CellPtr();
+	HRESULT isIn(_fvector vLocalPos);
 
 #ifdef _DEBUG
 public:
