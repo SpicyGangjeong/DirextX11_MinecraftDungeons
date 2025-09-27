@@ -140,7 +140,7 @@ CBody_Steve* CBody_Steve::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 CBody_Steve* CBody_Steve::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Steve* pInstance = new CBody_Steve(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Steve");

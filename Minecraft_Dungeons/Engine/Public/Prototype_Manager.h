@@ -23,7 +23,6 @@ class CGameInstance;
 
 class CPrototype_Manager final : public CBase
 {
-	// 게임 내부의 고정된 타입을 찍어내기 위한 용도, 각 클래스에서 만들어지는 변형 타입을 좁힐 수 있음
 private:
 	CPrototype_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CPrototype_Manager() = default;

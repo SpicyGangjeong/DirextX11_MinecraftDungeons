@@ -22,6 +22,11 @@ public:
 	_bool Compare(_fvector vSourPoint, _fvector vDestPoint);
 	_float Compute_Height(_fvector vPoint);
 
+	inline void	 Enable_Attribute(_ubyte attributeMask) { m_ubyteCellAttribute |= attributeMask; }
+	inline void	 Disable_Attribute(_ubyte attributeMask) { m_ubyteCellAttribute &= ~attributeMask; }
+	inline _bool IsEnable(_ubyte attributeMask) const { return (m_ubyteCellAttribute & attributeMask) != 0; }
+	inline void	 Set_Attribute(_ubyte attributeMask) { m_ubyteCellAttribute = attributeMask; }
+
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex);
 #ifdef _DEBUG
@@ -41,6 +46,7 @@ private:
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 
 	_int					m_NeighborIndices[ENUM_CLASS(NAVI_LINE::END)] = { -1, -1, -1 };
+	_ubyte					m_ubyteCellAttribute = { 1 };
 
 	_float4					m_vPlane = {};
 

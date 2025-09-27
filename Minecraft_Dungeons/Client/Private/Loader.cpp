@@ -37,7 +37,7 @@
 #include "Weapon_Bow.h"
 #include "Weapon_Valtan.h"
 #include "Collider_Player.h"
-#include "Camera_Player.h"
+#include "Camera_TopView.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
 #include "Valtan.h"
@@ -55,6 +55,8 @@
 #include "TriggerBox.h"
 #include "HPBoard.h"
 #include "Arrow.h"
+#include "CamPosition_Player.h"
+#include "CameraArm.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -367,7 +369,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CFSM>(g_iStaticLevel, CFSM::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Player>(g_iStaticLevel, CCamera_Player::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_TopView>(g_iStaticLevel, CCamera_TopView::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CTerrain>(g_iStaticLevel, CTerrain::Create(m_pDevice, m_pContext)))) {
@@ -440,6 +442,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CArrow>(g_iStaticLevel, CArrow::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamPosition_Player>(g_iStaticLevel, CCamPosition_Player::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CCameraArm>(g_iStaticLevel, CCameraArm::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

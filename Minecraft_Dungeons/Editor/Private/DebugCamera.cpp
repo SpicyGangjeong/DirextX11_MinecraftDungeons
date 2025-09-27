@@ -88,8 +88,10 @@ HRESULT CDebugCamera::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&pDesc->vEye), 1.f));
+	m_pTransformCom->LookAt(XMVectorSetW(XMLoadFloat3(&pDesc->vAt), 1.f));
 	m_matInitial = *m_pTransformCom->Get_WorldMatrixPtr();
+	m_bActive = true;
 	return S_OK;
 }
 
