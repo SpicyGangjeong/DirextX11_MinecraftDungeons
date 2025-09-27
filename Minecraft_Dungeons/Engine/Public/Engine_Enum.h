@@ -17,7 +17,12 @@ enum class D3DTS { VIEW, PROJ, END };
 enum class MODEL { ANIM, NONANIM };
 enum class NAVI_POINT { A, B, C, END };
 enum class NAVI_LINE { AB, BC, CA, END };
-
+enum class CAM_MODE { MAIN, SUB };
+enum class CELL_ATTRIBUTE : _ubyte {
+    WALKABLE = 1 << 0,
+    DROPPABLE = 1 << 1,
+    DAMMAGABLE = 1 << 2,
+    END };
 
 enum class SD_CHANNEL_GROUP {
 	BGM,

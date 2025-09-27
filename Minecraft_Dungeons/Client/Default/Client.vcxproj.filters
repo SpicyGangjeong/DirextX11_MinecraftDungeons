@@ -262,9 +262,6 @@
     <Filter Include="02.GameObjects\NPC">
       <UniqueIdentifier>{eed46dea-857c-492e-b10c-d0e5c5fd10ad}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\CamPosition">
-      <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Player\Weapon_Steve">
       <UniqueIdentifier>{f3ef1d2e-8328-47e0-b3fe-e2417499b8fd}</UniqueIdentifier>
     </Filter>
@@ -276,9 +273,6 @@
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity">
       <UniqueIdentifier>{e8c73f3d-b133-4b1a-8c1a-afec4e6f9f30}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Camera_Player">
-      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile">
       <UniqueIdentifier>{f81e906b-49b5-4303-948d-b94910a269cc}</UniqueIdentifier>
@@ -417,6 +411,18 @@
     </Filter>
     <Filter Include="02.GameObjects\HitBox\Arrow">
       <UniqueIdentifier>{19c3fbde-70a3-4316-ba3a-a32fd54c24be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition">
+      <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Camera_TopView">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\PlayerModelCamPosition">
+      <UniqueIdentifier>{8243289f-ec60-428f-89a4-0aa921b00cba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CameraArm">
+      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -567,8 +573,8 @@
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Camera_Player.h">
-      <Filter>02.GameObjects\Camera_Player</Filter>
+    <ClInclude Include="..\Public\Camera_TopView.h">
+      <Filter>02.GameObjects\Camera_TopView</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Idle.h">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -798,6 +804,15 @@
     <ClInclude Include="..\Public\Arrow.h">
       <Filter>02.GameObjects\HitBox\Arrow</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\CamPosition.h">
+      <Filter>02.GameObjects\CamPosition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Player.h">
+      <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CameraArm.h">
+      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -948,8 +963,8 @@
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Camera_Player.cpp">
-      <Filter>02.GameObjects\Camera_Player</Filter>
+    <ClCompile Include="..\Private\Camera_TopView.cpp">
+      <Filter>02.GameObjects\Camera_TopView</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Idle.cpp">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -1175,6 +1190,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\Arrow.cpp">
       <Filter>02.GameObjects\HitBox\Arrow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition.cpp">
+      <Filter>02.GameObjects\CamPosition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Player.cpp">
+      <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CameraArm.cpp">
+      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

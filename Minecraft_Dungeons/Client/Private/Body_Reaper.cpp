@@ -140,7 +140,7 @@ CBody_Reaper* CBody_Reaper::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 CBody_Reaper* CBody_Reaper::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Reaper* pInstance = new CBody_Reaper(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Reaper");

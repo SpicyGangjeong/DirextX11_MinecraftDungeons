@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Camera_Player.h"
+#include "Camera_TopView.h"
 #include "Player.h"
 #include "Body_Reaper.h"
 #include "Weapon_Steve.h"
@@ -28,6 +28,8 @@
 #include "HitBox.h"
 #include "Skill_Nightmare_Second.h"
 #include "FontObject_Damage.h"
+#include "CamPosition_Player.h"
+#include "CameraArm.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -119,7 +121,12 @@ void CPlayer::Update(_float fTimeDelta)
 			m_pNightmareTarget = nullptr;
 		}
 	}
-	
+	if (m_pGameInstance->Key_Up(DIK_1)) {
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
+	}
+	if (m_pGameInstance->Key_Up(DIK_2)) {
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"));
+	}
 
 	__super::Update(fTimeDelta);
 
@@ -297,6 +304,93 @@ HRESULT CPlayer::Ready_Subparts()
 			return E_FAIL;
 		}
 	}
+	{
+		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
+		Desc.pStance = m_pStance;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget"),
+			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget") 
+		};
+
+		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_TopDown_Look", g_iStaticLevel, &m_pCamPosition_TopDown_LookPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCameraArm::CameraArm_DESC Desc{};
+		XMStoreFloat3(&Desc.fAt, m_pTransformCom->Get_State(STATE::POSITION));
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fEye = { 0.f, 20.f, -10.f };
+		Desc.fMouseSensor = 0.4f;
+		Desc.fDistance = 20.f;
+		Desc.pParentTransform = m_pTransformCom;
+
+		if (FAILED(Add_PartObject<CCameraArm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
+		Desc.pStance = m_pStance;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratHead"),
+			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratHead") 
+		};
+
+		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_Head_Follow", g_iStaticLevel, &m_pCamPosition_Head_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
+		Desc.pStance = m_pStance;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_fc_root"),
+			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_Head") 
+		};
+
+		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_Head_Look", g_iStaticLevel, &m_pCamPosition_Head_LookPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 300.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = false;
+		Desc.bLookLerp = false;
+		Desc.bTransitionLerp = false;
+		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+
+		CCamera_TopView* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_TOPVIEW"));
+	}
+	{
+		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 5.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = false;
+		Desc.bLookLerp = false;
+		Desc.bTransitionLerp = false;
+		Desc.pFollowTarget = m_pCamPosition_Head_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_Head_LookPart;
+
+		CCamera_TopView* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_HEAD_PLAYER"));
+	}
 	return S_OK;
 }
 
@@ -458,8 +552,16 @@ CGameObject* CPlayer::Clone(void* pArg, CGameObject* pOwner)
 
 void CPlayer::Free()
 {
+	for (auto& Pair : m_PartObjects) {
+		Pair.second->Set_Dead();
+	}
+
 	__super::Free();
 
+	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
+	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
+	SAFE_RELEASE(m_pCamPosition_Head_LookPart);
+	SAFE_RELEASE(m_pCamPosition_Head_FollowPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponReaperPart);

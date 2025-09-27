@@ -144,7 +144,7 @@ CWeapon_Valtan* CWeapon_Valtan::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 CWeapon_Valtan* CWeapon_Valtan::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CWeapon_Valtan* pInstance = new CWeapon_Valtan(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CWeapon_Valtan");

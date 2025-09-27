@@ -105,6 +105,15 @@ void CNaviDot::ExternKeyInput()
 		m_vNewPos[2] += -0.5f;
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
 	}
+	else if (m_pGameInstance->Key_Up(DIK_T)) {
+		m_vNewPos[1] += +0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
+	else if (m_pGameInstance->Key_Up(DIK_G)) {
+		m_vNewPos[1] += -0.5f;
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
+	}
+
 }
 
 HRESULT CNaviDot::Set_Dead()
