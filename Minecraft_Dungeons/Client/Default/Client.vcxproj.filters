@@ -418,11 +418,11 @@
     <Filter Include="02.GameObjects\Camera_TopView">
       <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\NewFilter1">
-      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\CamPosition\PlayerModelCamPosition">
       <UniqueIdentifier>{8243289f-ec60-428f-89a4-0aa921b00cba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CameraArm">
+      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -810,6 +810,9 @@
     <ClInclude Include="..\Public\CamPosition_Player.h">
       <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\CameraArm.h">
+      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1193,6 +1196,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\CamPosition_Player.cpp">
       <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CameraArm.cpp">
+      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -35,6 +35,7 @@ public:
 	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Ready_InstancedMap();
+	void	Fill_BlockMap(map<_uint, _uint>* BlockMap);
 
 
 private:

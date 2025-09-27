@@ -190,4 +190,8 @@ struct LERPDESC {
 	_int iSlot;
 	tagKeyFrame tagKeyFrame;
 };
+
+
+	
+
 NS_END

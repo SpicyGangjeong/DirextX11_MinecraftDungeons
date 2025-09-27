@@ -48,10 +48,10 @@ private:
 	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 
-	class CCamPosition_Player*						m_pCamPosition_TopDown_LookPart = { nullptr };
-	class CCamPosition_Player*						m_pCamPosition_TopDown_FollowPart = { nullptr };
-	class CCamPosition_Player*						m_pCamPosition_Head_LookPart = { nullptr };
-	class CCamPosition_Player*						m_pCamPosition_Head_FollowPart = { nullptr };
+	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };
+	class CCameraArm*						m_pCamPosition_TopDown_FollowPart = { nullptr };
+	class CCamPosition_Player*				m_pCamPosition_Head_LookPart = { nullptr };
+	class CCamPosition_Player*				m_pCamPosition_Head_FollowPart = { nullptr };
 
 private:
 	CCollider*								m_pColliderCom = { nullptr };

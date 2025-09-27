@@ -63,7 +63,7 @@ void CLevel_MapViewer::Render_Welcome()
 HRESULT CLevel_MapViewer::Render_UsedBlockID()
 {
 	GUI::Text("Blocks");
-	for (pair<_uint, _uint> PairBlock : m_BlocksSet) {
+	for (pair<_uint, _uint> PairBlock : m_BlocksMap) {
 		GUI::Text("%u, %u", PairBlock.first, PairBlock.second);
 	}
 	return S_OK;
@@ -148,11 +148,11 @@ void CLevel_MapViewer::Ready_Maps()
 				return;
 			}
 			for (auto& iter : vBlockContainer) {
-				if (m_BlocksSet.find(iter.BlockID) == m_BlocksSet.end()) {
-					m_BlocksSet.emplace(iter.BlockID, 1);
+				if (m_BlocksMap.find(iter.BlockID) == m_BlocksMap.end()) {
+					m_BlocksMap.emplace(iter.BlockID, 1);
 				}
 				else {
-					m_BlocksSet[iter.BlockID]++;
+					m_BlocksMap[iter.BlockID]++;
 				}
 			}
 			chunkDesc.pBlocks = pPartObject;
@@ -350,6 +350,7 @@ HRESULT CLevel_MapViewer::LoadAsBinary()
 				return E_FAIL;
 			}
 			m_CombinedChunk.push_back(pChunk);
+			chunkDesc.pBlocks->Fill_BlockMap(&m_BlocksMap);
 		}
 	}
 

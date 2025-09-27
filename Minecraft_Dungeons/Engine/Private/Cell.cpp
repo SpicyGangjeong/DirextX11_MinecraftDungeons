@@ -126,6 +126,7 @@ HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	WriteFile(hFile, m_vLines, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
 	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
 	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
+	WriteFile(hFile, &m_ubyteCellAttribute, sizeof(_ubyte), &dwByte, nullptr);
 	return S_OK;
 }
 
@@ -144,9 +145,9 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex)
 	if (!ReadFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::AB)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)])));
-	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::BC)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::B)])));
-	//XMStoreFloat3(&m_vLines[ENUM_CLASS(NAVI_LINE::CA)], XMVector3Normalize(XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::A)]) - XMLoadFloat3(&m_vPoints[ENUM_CLASS(NAVI_POINT::C)])));
+	if (!ReadFile(hFile, &m_ubyteCellAttribute, sizeof(_ubyte), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
 
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, m_vPoints);
 	return S_OK;

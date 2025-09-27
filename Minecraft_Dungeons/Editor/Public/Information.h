@@ -148,6 +148,11 @@ public:
 		"regions",
 		"tags"
 	};
+	const char* const m_szCellAttributes[ENUM_CLASS(CELL_ATTRIBUTE::END)] = {
+		"WALKABLE",
+		"DROPPABLE",
+		"DAMMAGABLE",
+	};
 
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;

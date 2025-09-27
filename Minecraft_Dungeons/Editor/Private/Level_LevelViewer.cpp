@@ -74,6 +74,8 @@ HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	CameraDesc.fFovy = XMConvertToRadians(60.0f);
 	CameraDesc.fNear = 0.1f;
 	CameraDesc.fFar = 500.f;
+	CameraDesc.vEye = { 0.f, 0.f, 0.f };
+	CameraDesc.vAt = { 0.f, 0.f, 1.f };
 	CameraDesc.fSpeedPerSec = 5.f;
 	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
 	CameraDesc.fMouseSensor = 0.05f;
@@ -407,8 +409,18 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		}
 	}
 	if (NOT(m_PlacedCells.empty())) {
-		GUI::Text("%d", m_iSelectedCell);
-		GUI::SameLine();
+		if (m_iSelectedCell < m_PlacedCells.size()) {
+			GUI::Text("%d", m_iSelectedCell);
+			for (int i = 0; i < 3; ++i) {
+				GUI::Text((*m_PlacedCells[m_iSelectedCell]).IsEnable(1 << i) ? "true\t" : "false\t");
+				GUI::SameLine();
+				if (GUI::Button(CInformation::GetInstance()->m_szCellAttributes[i])) {
+					(*m_PlacedCells[m_iSelectedCell]).IsEnable(1 << i) ?
+						(*m_PlacedCells[m_iSelectedCell]).Disable_Attribute(1 << i) :
+						(*m_PlacedCells[m_iSelectedCell]).Enable_Attribute(1 << i);
+				}
+			}
+		}
 		if (GUI::Button("EraseCell")) {
 			EraseCell(m_iSelectedCell);
 		}

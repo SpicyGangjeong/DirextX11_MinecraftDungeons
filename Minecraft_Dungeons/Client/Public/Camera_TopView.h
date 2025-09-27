@@ -10,8 +10,6 @@ class CCamera_TopView final : public CCamera
 public:
 	typedef struct tagCamera_TopView : public CCamera::CAMERA_DESC
 	{
-		_float		fMouseSensor = {};
-		_float		fDistance = {};
 	}CAMERA_TOPVIEW_DESC;
 private:
 	CCamera_TopView(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,12 +21,6 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
-
-private:
-	_bool m_bMovable = true;
-	_float m_fMouseSensor = {};
-	_float m_fDistance = {};
-	_float m_fAccDegreeY = { };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

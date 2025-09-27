@@ -29,6 +29,7 @@
 #include "Skill_Nightmare_Second.h"
 #include "FontObject_Damage.h"
 #include "CamPosition_Player.h"
+#include "CameraArm.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -315,16 +316,19 @@ HRESULT CPlayer::Ready_Subparts()
 			return E_FAIL;
 		}
 	}
-	//{
-	//	CCamPosition::CAMERAPOSITION_DESC Desc{};
-	//	Desc.pStance = m_pStance;
-	//	Desc.pParentTransform = m_pTransformCom;
-	//	Desc.pSocketMatrices = XMMatrixIdentity();
+	{
+		CCameraArm::CameraArm_DESC Desc{};
+		XMStoreFloat3(&Desc.fAt, m_pTransformCom->Get_State(STATE::POSITION));
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fEye = { 0.f, 20.f, -10.f };
+		Desc.fMouseSensor = 0.4f;
+		Desc.fDistance = 20.f;
+		Desc.pParentTransform = m_pTransformCom;
 
-	//	if (FAILED(Add_PartObject<CCamPosition>("Cam_Look_TopDown", g_iStaticLevel, &m_pCamPosition_TopDown_LookPart, &Desc))) {
-	//		return E_FAIL;
-	//	}
-	//}
+		if (FAILED(Add_PartObject<CCameraArm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
 	{
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
@@ -356,12 +360,10 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fFar = 300.f;
 		Desc.fSpeedPerSec = 5.f;
 		Desc.fRotationPerSec = XMConvertToRadians(90.f);
-		Desc.fMouseSensor = 0.4f;
-		Desc.fDistance = 20.f;
 		Desc.bFollowLerp = false;
 		Desc.bLookLerp = false;
 		Desc.bTransitionLerp = false;
-		Desc.pFollowTarget = this;
+		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 
 		CCamera_TopView* pCamera = { nullptr };
@@ -377,8 +379,6 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fFar = 5.f;
 		Desc.fSpeedPerSec = 5.f;
 		Desc.fRotationPerSec = XMConvertToRadians(90.f);
-		Desc.fMouseSensor = 0.05f;
-		Desc.fDistance = 20.f;
 		Desc.bFollowLerp = false;
 		Desc.bLookLerp = false;
 		Desc.bTransitionLerp = false;
