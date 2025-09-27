@@ -7,6 +7,7 @@
 #include "Valtan.h"
 #include "Layer.h"
 #include "Portal.h"
+#include "MobSpawner.h"
 #include "TriggerBox.h"
 
 CMarker::CMarker()
@@ -57,8 +58,6 @@ HRESULT CMarker::CreateMonster(_fvector& vTranslation, vector<CCell*>* pCells, _
 	ParseToObject();
 	return S_OK;
 }
-
-
 
 HRESULT CMarker::ParseToObject()
 {
@@ -136,12 +135,25 @@ HRESULT  CMarker::GenerateMonsters()
 			return E_FAIL;
 		}
 		} break;
+	case MONSTER_DESC::MOBSPAWNER:
+	{
+		CMobSpawner* pMonster = { nullptr };
+		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vScale = m_Desc.vScale;
+		MarkerDesc.vTranslation = m_Desc.vTranslation;
+		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+		MarkerDesc.pCells = &m_pCells;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMobSpawner>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+			return E_FAIL;
+		}
+	}  break;
 	case MONSTER_DESC::REDSTONEMONSTROSITY:
 		{
 
 		} break;
-		default:
-			break;
+	default:
+		break;
 	}
 	return S_OK;
 }

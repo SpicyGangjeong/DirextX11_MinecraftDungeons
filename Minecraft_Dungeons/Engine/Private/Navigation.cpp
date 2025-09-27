@@ -39,9 +39,9 @@ HRESULT CNavigation::Initialize(void* pArg)
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-	m_pCells = *(pDesc->pCells);
+	m_pCells = (pDesc->pCells);
 
-	for (auto& pCell : m_pCells){
+	for (auto& pCell : *m_pCells){
 		SAFE_ADDREF(pCell);
 	}
 
@@ -61,7 +61,7 @@ HRESULT CNavigation::isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& 
 
 	_float  fOuts[3] = {  };
 	_uint	iCrossCount = { 0 };
-	CCell* pCell = m_pCells[m_iCurrentCellIndex];
+	CCell* pCell = (*m_pCells)[m_iCurrentCellIndex];
 
 	if (SUCCEEDED(pCell->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
 		vCorrectOut = XMVector3TransformNormal(vCurrentDirection, XMLoadFloat4x4(&s_WorldMatrix));
@@ -77,7 +77,7 @@ HRESULT CNavigation::isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& 
 		_int iTempNeighbor = -1;
 		for (int i = 0; i < 3; ++i) {
 			if (fOuts[i] < 0.f) { // 선분에 가로막혔는데
-				iTempNeighbor = m_pCells[m_iCurrentCellIndex]->Get_Neighbor((NAVI_LINE)i);
+				iTempNeighbor = (*m_pCells)[m_iCurrentCellIndex]->Get_Neighbor((NAVI_LINE)i);
 				if (-1 != iTempNeighbor) { // 이웃으로 향하는 길 이면
 					iCrossedNeighborCount++;
 					iCrossedNeighbor = iTempNeighbor;
@@ -121,7 +121,7 @@ HRESULT CNavigation::isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& 
 			vEstimatedDestination = vLocalCurrentPos + vCurrentDirection;
 			memset(fOuts, 0, sizeof(_float) * 3);
 			iCrossCount = { 0 };
-			if (SUCCEEDED(m_pCells[iCrossedNeighbor]->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
+			if (SUCCEEDED((*m_pCells)[iCrossedNeighbor]->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
 				m_iCurrentCellIndex = iCrossedNeighbor;
 			}
 			else { // K 자 네비도트가 있을 때 아래 삼각형에서 바로 윗삼각형으로 갔을 경우임
@@ -154,7 +154,7 @@ _bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 }
 _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth)
 {
-	const _uint iCellCount = (_uint)m_pCells.size();
+	const _uint iCellCount = (_uint)(*m_pCells).size();
 	vector<_bool> visited(iCellCount, false);
 
 	struct Node { _int idx; _uint depth; };
@@ -170,7 +170,7 @@ _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _ui
 
 		_float fOuts[3] = {};
 		_uint iCrossCnt = 0;
-		if (SUCCEEDED(m_pCells[cur.idx]->isIn(vLocalPos, fOuts, iCrossCnt)))
+		if (SUCCEEDED((*m_pCells)[cur.idx]->isIn(vLocalPos, fOuts, iCrossCnt)))
 		{
 			return cur.idx;
 		}
@@ -179,7 +179,7 @@ _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _ui
 		{
 			for (int i = 0; i < 3; ++i)
 			{
-				_int iNeighbor = m_pCells[cur.idx]->Get_Neighbor((NAVI_LINE)i);
+				_int iNeighbor = (*m_pCells)[cur.idx]->Get_Neighbor((NAVI_LINE)i);
 				if (iNeighbor >= 0 && !visited[iNeighbor])
 				{
 					visited[iNeighbor] = true;
@@ -197,7 +197,7 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
 
 
-	_float		fHeight = m_pCells[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
+	_float		fHeight = (*m_pCells)[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
 	_float		fAttitude = XMVectorGetY(vLocalPos);
 	if (fAttitude <= fHeight) { // 기본적으로 땅보다 Y가 낮다면 
 		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // 땅 Y를 탐
@@ -210,9 +210,9 @@ void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _boo
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
 }
 
-vector<CCell*>* CNavigation::Get_CellPtr()
+ vector<CCell*>* CNavigation::Get_CellPtr()
 {
-	return &m_pCells;
+	return m_pCells;
 }
 
 HRESULT CNavigation::isIn(_fvector vLocalPos)
@@ -222,7 +222,7 @@ HRESULT CNavigation::isIn(_fvector vLocalPos)
 	_uint	iCrossCount = { 0 };
 	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
 	_vector		vLocalCurrentPos = XMVector3TransformCoord(vLocalPos, matLocal);
-	return m_pCells[m_iCurrentCellIndex]->isIn(vLocalCurrentPos, fOuts, iCrossCount);
+	return (*m_pCells)[m_iCurrentCellIndex]->isIn(vLocalCurrentPos, fOuts, iCrossCount);
 }
 
 #ifdef _DEBUG
@@ -234,14 +234,14 @@ void CNavigation::Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType)
 		return;
 	}
 
-	for (auto& pCell : m_pCells) {
+	for (auto& pCell : *m_pCells) {
 		pCell->Change_PrimitiveTopology(eType);
 	}
 }
 
 HRESULT CNavigation::Render()
 {
-	if (m_pCells.empty()) {
+	if ((*m_pCells).empty()) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShader->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))){
@@ -277,10 +277,10 @@ HRESULT CNavigation::Render()
 
 	if (-1 != m_iCurrentCellIndex)
 	{
-		return m_pCells[m_iCurrentCellIndex]->Render();
+		return (*m_pCells)[m_iCurrentCellIndex]->Render();
 	}
 
-	for (auto& pCell :m_pCells){
+	for (auto& pCell :*m_pCells){
 		pCell->Render();
 	}
 
@@ -323,8 +323,10 @@ void CNavigation::Free()
 #ifdef _DEBUG
 	SAFE_RELEASE(m_pShader);
 #endif
-	for (CCell*& pCell : m_pCells) {
-		SAFE_RELEASE(pCell);
+	if (nullptr != m_pCells) {
+		for (CCell*& pCell : (*m_pCells)) {
+			SAFE_RELEASE(pCell);
+		}
 	}
 }
 

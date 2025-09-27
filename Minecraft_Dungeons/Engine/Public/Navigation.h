@@ -12,7 +12,7 @@ public:
 	typedef struct tagNavigaionDesc
 	{
 		_int					iCurrentCellIndex = { -1 };
-		const vector<class CCell*>*	pCells = { nullptr };
+		vector<class CCell*>*	pCells = { nullptr };
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -38,7 +38,7 @@ public:
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-	vector<class CCell*>			m_pCells = { nullptr };
+	vector<class CCell*>*			m_pCells = { nullptr };
 	
 
 #ifdef _DEBUG
