@@ -121,6 +121,12 @@ public:
 
 		return screen;
 	}
+	static _bool ContainsString(const char* source, const char* keyword) {
+		if (!source || !keyword) {
+			return false;
+		}
+		return (strstr(source, keyword) != nullptr);
+	}
 
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)

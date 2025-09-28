@@ -5,7 +5,7 @@
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Level_Loading.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Layer.h"
 #include "InfoInstance.h"
 #include "Marker.h"
@@ -73,6 +73,8 @@ HRESULT CLevel_Woods::Initialize()
 void CLevel_Woods::Update(_float fTimeDelta)
 {
 	{
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::REGION));
+
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));

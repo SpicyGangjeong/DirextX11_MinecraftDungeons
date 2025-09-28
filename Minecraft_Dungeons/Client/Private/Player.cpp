@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Player.h"
 #include "Body_Reaper.h"
 #include "Weapon_Steve.h"
@@ -29,7 +29,7 @@
 #include "Skill_Nightmare_Second.h"
 #include "FontObject_Damage.h"
 #include "CamPosition_Player.h"
-#include "CameraArm.h"
+#include "CamPosition_Arm.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -317,7 +317,7 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
-		CCameraArm::CameraArm_DESC Desc{};
+		CCamPosition_Arm::CameraArm_DESC Desc{};
 		XMStoreFloat3(&Desc.fAt, m_pTransformCom->Get_State(STATE::POSITION));
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fEye = { 0.f, 20.f, -10.f };
@@ -325,7 +325,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fDistance = 20.f;
 		Desc.pParentTransform = m_pTransformCom;
 
-		if (FAILED(Add_PartObject<CCameraArm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
+		if (FAILED(Add_PartObject<CCamPosition_Arm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -354,7 +354,7 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
-		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_TOPVIEW_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 300.f;
@@ -366,14 +366,14 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 
-		CCamera_TopView* pCamera = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
 			return E_FAIL;
 		}
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_TOPVIEW"));
 	}
 	{
-		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_TOPVIEW_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 5.f;
@@ -385,8 +385,8 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.pFollowTarget = m_pCamPosition_Head_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_Head_LookPart;
 
-		CCamera_TopView* pCamera = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
 			return E_FAIL;
 		}
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_HEAD_PLAYER"));

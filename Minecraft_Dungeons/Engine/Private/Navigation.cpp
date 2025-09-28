@@ -39,8 +39,9 @@ HRESULT CNavigation::Initialize(void* pArg)
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-	m_pCells = (pDesc->pCells);
 
+	m_pCells = pDesc->pCells;
+	
 	for (auto& pCell : *m_pCells){
 		SAFE_ADDREF(pCell);
 	}
@@ -327,6 +328,8 @@ void CNavigation::Free()
 		for (CCell*& pCell : (*m_pCells)) {
 			SAFE_RELEASE(pCell);
 		}
+
+		Safe_Delete(m_pCells);
 	}
 }
 

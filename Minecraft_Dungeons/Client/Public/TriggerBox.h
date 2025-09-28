@@ -17,7 +17,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther)override;
 
 public:
-	HRESULT Register(_string& strKey, function<void()> funcEvent);
+	HRESULT Register(_string& strKey, function<void(const _float4x4*)> funcEvent);
 	_string* ReadBox();
 
 #ifdef _DEBUG
@@ -28,8 +28,9 @@ public:
 private:
 	CCollider*					m_pColliderCom = { nullptr };
 	_string						m_strEventName = {};
-	vector<function<void()>>	m_funcEvents = { };
-	
+	vector<function<void(const _float4x4*)>>	m_funcEvents = { };
+	_bool						m_bReusable = { false };
+	_bool						m_bFixedCam = { false };
 
 private:
 	virtual HRESULT Initialize_Prototype();

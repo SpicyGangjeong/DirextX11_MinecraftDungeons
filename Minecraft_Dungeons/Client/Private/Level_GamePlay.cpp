@@ -8,7 +8,7 @@
 #include "Skeleton.h"
 #include "Body_Skeleton.h"
 #include "Level_Loading.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Terrain.h"
 #include "Layer.h"
 #include "InfoInstance.h"
@@ -78,6 +78,9 @@ HRESULT CLevel_GamePlay::Initialize()
 void CLevel_GamePlay::Update(_float fTimeDelta)
 {
 	{
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::REGION));
+
+
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
@@ -164,7 +167,8 @@ HRESULT CLevel_GamePlay::Ready_TriggerBox()
 {
 	vector<CTriggerBox*>::iterator iter = m_TriggerBox.begin();
 	for (; iter != m_TriggerBox.end(); ++iter) {
-		if ((*iter)->ReadBox()->compare("BEGIN_PLAYER") == 0) {
+		_string* strBox = (*iter)->ReadBox();
+		if (strBox->compare("BEGIN_PLAYER") == 0) {
 			(*iter)->OnCollision(nullptr);
 			break;
 		}

@@ -28,10 +28,11 @@ private:
 #ifdef _DEBUG
 public:
 	virtual HRESULT Render();
+	virtual HRESULT Render(_float3 m_vColor);
 private:
-	PrimitiveBatch<DirectX::VertexPositionColor>* m_pBatch = { nullptr };
-	BasicEffect* m_pEffect = { nullptr };
-	ID3D11InputLayout* m_pInputLayout = { nullptr };
+	PrimitiveBatch<DirectX::VertexPositionColor>*	m_pBatch = { nullptr };
+	BasicEffect*									m_pEffect = { nullptr };
+	ID3D11InputLayout*								m_pInputLayout = { nullptr };
 #endif // DEBUG
 
 private:

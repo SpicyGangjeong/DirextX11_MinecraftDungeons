@@ -28,11 +28,28 @@ namespace Editor
 
 	enum class LEVELPATH { LOBY, GAMEPLAY, WOODS, TOWER, VALTAN, END }; // Level_Editor의 문자열 순서와 일치해야함 주의
 	enum class SAVEKIND { WALL = 1, BOUNDS = 2, MARKER = 4, PREFAB = 8, END };
-	enum class MARKER_KIND {
-		LIGHT, DOOR, PORTAL, PROP, PLAYER_START_POS, MONSTER, TRIGGER, CAMERA, PARTICLE, SOUND,
-		NOT_IMPL0, NOT_IMPL1, NOT_IMPL2, END
+	enum class MONSTER_DESC {
+		SKELECTON,
+		ZOMBIE,
+		VALTAN,
+		MOBSPAWNER,
+		REDSTONEMONSTROSITY,
 	};
-
+		//case 0:
+		//	hr = GenerateProps();
+		//	break;
+		//case 1:
+		//	hr = GeneratePlayer();
+		//	break;
+		//case 2:
+		//	hr = GenerateMonsters();
+		//	break;
+		//case 3:
+		//	hr = GeneratePortal();
+		//	break;
+		//case 4:
+		//	hr = GenerateCamera();
+		//	break;
 }
 
 using namespace Editor;

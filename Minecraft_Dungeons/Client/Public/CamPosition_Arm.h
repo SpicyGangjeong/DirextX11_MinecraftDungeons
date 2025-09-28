@@ -4,7 +4,7 @@
 
 NS_BEGIN(Client)
 
-class CCameraArm final : public CCamPosition
+class CCamPosition_Arm final : public CCamPosition
 {
 public:
 	typedef struct tagCameraArm_Desc : public CCamPosition::CAMERAPOSITION_DESC
@@ -14,9 +14,9 @@ public:
 		_float		fDistance{};
 	}CameraArm_DESC;
 private:
-	CCameraArm(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CCameraArm(const CCameraArm& rhs);
-	virtual ~CCameraArm() = default;
+	CCamPosition_Arm(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CCamPosition_Arm(const CCamPosition_Arm& rhs);
+	virtual ~CCamPosition_Arm() = default;
 
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
@@ -35,8 +35,8 @@ private:
 	_float	m_fAccDegreeY = { };
 
 public:
-	static CCameraArm* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CCameraArm* Clone(void* pArg, class CGameObject* pOWner) override;
+	static CCamPosition_Arm* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CCamPosition_Arm* Clone(void* pArg, class CGameObject* pOWner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

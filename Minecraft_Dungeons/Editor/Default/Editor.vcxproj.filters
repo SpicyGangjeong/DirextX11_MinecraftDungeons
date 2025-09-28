@@ -82,6 +82,15 @@
     <Filter Include="02.GameObjects\Terrain\Dot">
       <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Camera">
+      <UniqueIdentifier>{4ee2a616-8dc2-424e-9013-662024a0442e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Camera\FixedCamera">
+      <UniqueIdentifier>{1ab5bd91-e4e3-45c0-beec-7475f60ce4d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Camera\SliderCamera">
+      <UniqueIdentifier>{fa45f82f-235b-4b65-b0cf-5a51daa4d45e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -174,6 +183,15 @@
     <ClInclude Include="..\Public\NaviDot.h">
       <Filter>02.GameObjects\Terrain\Dot</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SliderCamera.h">
+      <Filter>02.GameObjects\Camera\SliderCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FixedCamera.h">
+      <Filter>02.GameObjects\Camera\FixedCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DummyCamera.h">
+      <Filter>02.GameObjects\Camera</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -246,6 +264,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\NaviDot.cpp">
       <Filter>02.GameObjects\Terrain\Dot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SliderCamera.cpp">
+      <Filter>02.GameObjects\Camera\SliderCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FixedCamera.cpp">
+      <Filter>02.GameObjects\Camera\FixedCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DummyCamera.cpp">
+      <Filter>02.GameObjects\Camera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -368,10 +368,14 @@ MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
 	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
+
+#ifdef EDITOR_PROJECT
 HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
+
+#endif
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {

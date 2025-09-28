@@ -415,14 +415,26 @@
     <Filter Include="02.GameObjects\CamPosition">
       <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Camera_TopView">
-      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    <Filter Include="02.GameObjects\Cameras">
+      <UniqueIdentifier>{c745cc70-e77a-45bc-a308-a35be6ee5da5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\CamPosition\PlayerModelCamPosition">
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Arm">
+      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Player">
       <UniqueIdentifier>{8243289f-ec60-428f-89a4-0aa921b00cba}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\CamPosition\CameraArm">
-      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Hangger">
+      <UniqueIdentifier>{3131a2b6-44c9-4aeb-874c-9eea3a41414e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Camera_Gaze">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Container">
+      <UniqueIdentifier>{dcf54317-9424-4d43-96b6-45db0fe629b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Container\FixedCamera">
+      <UniqueIdentifier>{1bf9167f-cd15-4aeb-a169-a8b1326e0f73}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -573,8 +585,8 @@
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Camera_TopView.h">
-      <Filter>02.GameObjects\Camera_TopView</Filter>
+    <ClInclude Include="..\Public\Camera_Gaze.h">
+      <Filter>02.GameObjects\Cameras\Camera_Gaze</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Idle.h">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -808,10 +820,16 @@
       <Filter>02.GameObjects\CamPosition</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\CamPosition_Player.h">
-      <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
+      <Filter>02.GameObjects\CamPosition\CamPosition_Player</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\CameraArm.h">
-      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
+    <ClInclude Include="..\Public\CamPosition_Arm.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Arm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Hangger.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Hangger</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FixedCamera_Container.h">
+      <Filter>02.GameObjects\Cameras\Container\FixedCamera</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -963,8 +981,8 @@
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Camera_TopView.cpp">
-      <Filter>02.GameObjects\Camera_TopView</Filter>
+    <ClCompile Include="..\Private\Camera_Gaze.cpp">
+      <Filter>02.GameObjects\Cameras\Camera_Gaze</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Idle.cpp">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -1195,10 +1213,16 @@
       <Filter>02.GameObjects\CamPosition</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\CamPosition_Player.cpp">
-      <Filter>02.GameObjects\CamPosition\PlayerModelCamPosition</Filter>
+      <Filter>02.GameObjects\CamPosition\CamPosition_Player</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\CameraArm.cpp">
-      <Filter>02.GameObjects\CamPosition\CameraArm</Filter>
+    <ClCompile Include="..\Private\CamPosition_Arm.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Arm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Hangger.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Hangger</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FixedCamera_Container.cpp">
+      <Filter>02.GameObjects\Cameras\Container\FixedCamera</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
