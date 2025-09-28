@@ -145,6 +145,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\CameraRail.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\Chunk_Boundary.h" />
@@ -180,6 +181,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\CameraRail.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\Chunk_Boundary.cpp" />

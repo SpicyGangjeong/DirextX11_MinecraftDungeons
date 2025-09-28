@@ -4,7 +4,11 @@
 
 #include "ContainerObject.h"
 
+NS_BEGIN(Engine)
+NS_END
+
 NS_BEGIN(Client)
+class CCamera_Gaze;
 
 class CFixedCamera_Container final : public CContainerObject
 {
@@ -29,6 +33,7 @@ public:
 
 private:
 	class CCamPosition_Hangger*		m_pCamPosition_Hangger_FollowPart = { nullptr };
+	CCamera_Gaze*					m_pCamera = { nullptr };
 	CCollider*						m_pColliderCom = { nullptr };
 	_bool							m_bActive = { false };
 	_wstring						m_wstrCameraKey = {};

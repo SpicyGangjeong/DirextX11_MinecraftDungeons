@@ -102,6 +102,9 @@ void CLevel_GamePlay::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
+	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
+		m_pGameInstance->Set_LevelToChange();
+	}
 
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {

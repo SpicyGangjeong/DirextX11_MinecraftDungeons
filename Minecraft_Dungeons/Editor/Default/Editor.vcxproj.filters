@@ -91,6 +91,9 @@
     <Filter Include="02.GameObjects\Camera\SliderCamera">
       <UniqueIdentifier>{fa45f82f-235b-4b65-b0cf-5a51daa4d45e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\CameraRail">
+      <UniqueIdentifier>{7d5009c2-aa9d-410c-9790-6bf1579f6b22}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -192,6 +195,9 @@
     <ClInclude Include="..\Public\DummyCamera.h">
       <Filter>02.GameObjects\Camera</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\CameraRail.h">
+      <Filter>02.GameObjects\CameraRail</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -273,6 +279,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\DummyCamera.cpp">
       <Filter>02.GameObjects\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CameraRail.cpp">
+      <Filter>02.GameObjects\CameraRail</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

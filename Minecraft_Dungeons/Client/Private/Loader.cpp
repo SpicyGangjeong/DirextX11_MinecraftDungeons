@@ -59,6 +59,8 @@
 #include "CamPosition_Arm.h"
 #include "CamPosition_Hangger.h"
 #include "FixedCamera_Container.h"
+#include "Level_Spiral.h"
+#include "Level_Final.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -116,6 +118,14 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::WOODS:
 		hr = Loading_For_Woods();
+		break;
+	case LEVEL::SPIRAL:
+		hr = Loading_For_SPIRAL();
+		break;
+	case LEVEL::FINAL:
+		hr = Loading_For_FINAL();
+		break;
+	default:
 		break;
 	}
 
@@ -501,6 +511,70 @@ HRESULT CLoader::Loading_For_Woods()
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
+	CInfoInstance::GetInstance()->Change_Level();
+
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_SPIRAL()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+
+	CInfoInstance::GetInstance()->Change_Level();
+
+	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
+	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
+	temp.append(".cel");
+	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(LoadMapInfoAsBianary())) {
+		return E_FAIL;
+	}
+
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_FINAL()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+
 	CInfoInstance::GetInstance()->Change_Level();
 
 	_string temp = CInfoInstance::GetInstance()->m_szMapPath;

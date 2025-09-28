@@ -30,8 +30,8 @@ public:
 		"Level_LOBY",
 		"Level_02",
 		"Level_03",
-		"Level_TOWER",
-		"Level_REDSTONEMONSTROSITY",
+		"Level_04",
+		"Level_05",
 	};
 
 

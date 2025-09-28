@@ -157,6 +157,11 @@
     <ClInclude Include="..\Public\CamPosition.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
+    <ClInclude Include="..\Public\DropItem.h" />
+    <ClInclude Include="..\Public\Level_Final.h" />
+    <ClInclude Include="..\Public\Level_Spiral.h" />
+    <ClInclude Include="..\Public\MonsterInfo.h" />
+    <ClInclude Include="..\Public\VerticalCamera_Container.h" />
     <ClInclude Include="..\Public\FixedCamera_Container.h" />
     <ClInclude Include="..\Public\HPBoard.h" />
     <ClInclude Include="..\Public\Body_RedStoneMonstrosity.h" />
@@ -310,6 +315,11 @@
     <ClCompile Include="..\Private\CamPosition.cpp" />
     <ClCompile Include="..\Private\CamPosition_Hangger.cpp" />
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
+    <ClCompile Include="..\Private\DropItem.cpp" />
+    <ClCompile Include="..\Private\Level_Final.cpp" />
+    <ClCompile Include="..\Private\Level_Spiral.cpp" />
+    <ClCompile Include="..\Private\MonsterInfo.cpp" />
+    <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />
     <ClCompile Include="..\Private\HPBoard.cpp" />
     <ClCompile Include="..\Private\Body_RedStoneMonstrosity.cpp" />

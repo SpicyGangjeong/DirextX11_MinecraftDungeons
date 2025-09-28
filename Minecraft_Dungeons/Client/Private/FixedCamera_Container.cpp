@@ -50,7 +50,9 @@ void CFixedCamera_Container::OnCollision(CGameObject* pOther)
     if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
         if (false == m_bActive){
             m_bActive = true;
-            m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey);
+            if (false == m_pCamera->IsActive()) {
+                m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey);
+            }
         }
     }
 }
@@ -126,12 +128,12 @@ HRESULT CFixedCamera_Container::Ready_PartObjects(FIXEDCAMERACONTAINER_DESC* pAr
         Desc.pFollowTarget = m_pCamPosition_Hangger_FollowPart;
         Desc.pLookTarget = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
 
-        CCamera_Gaze* pCamera = { nullptr };
-        if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+        if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&m_pCamera))) {
             return E_FAIL;
         }
+        SAFE_ADDREF(m_pCamera);
         m_wstrCameraKey = CMyTools::ToWstring(*pArg->pEventName);
-        m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, m_wstrCameraKey);
+        m_pGameInstance->Add_Camera(NEXT_LEVEL, m_pCamera, m_wstrCameraKey);
     }
     return S_OK;
 }
@@ -169,6 +171,7 @@ void CFixedCamera_Container::Free()
     __super::Free();
 
     SAFE_RELEASE(m_pColliderCom);
+    SAFE_RELEASE(m_pCamera);
     SAFE_RELEASE(m_pCamPosition_Hangger_FollowPart);
 }
 void CFixedCamera_Container::Describe_Entity()

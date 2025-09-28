@@ -28,11 +28,11 @@ private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
-	HRESULT	Ready_PartObjects();
-	void Ready_States();
-	virtual void IdleBehavior();
-	virtual void AttackBehavior();
-	_vector Get_RandomPos();
+	HRESULT			Ready_PartObjects();
+	void			Ready_States();
+	virtual void	IdleBehavior();
+	virtual void	AttackBehavior();
+	_vector			Get_RandomPos();
 	
 	CCollider*				m_pColliderCom = { nullptr };
 	CNavigation* m_pNavigationCom = { nullptr };

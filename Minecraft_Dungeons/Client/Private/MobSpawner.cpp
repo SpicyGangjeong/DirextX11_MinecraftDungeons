@@ -218,9 +218,9 @@ void CMobSpawner::AttackBehavior()
 		_int iDestCell = {};
 		_uint iSpawnCounter = m_pGameInstance->Random_Int(3, 5);
 		CMarker* pMarker = { nullptr };
-		while (iSpawnCounter == 0) {
+		while (iSpawnCounter > 0) {
 			vDestPos = Get_RandomPos();
-			if (true == m_pNavigationCom->Get_NearCell(vDestPos, iDestCell)) {
+			if (SUCCEEDED(m_pNavigationCom->Get_NearCell(vDestPos, iDestCell))) {
 				iSpawnCounter--;
 				pMarker = CMarker::Create();
 				pMarker->CreateMonster(vDestPos, m_pNavigationCom->Get_CellPtr(), iDestCell, m_pGameInstance->Random_Int(0, 1));

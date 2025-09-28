@@ -49,14 +49,14 @@ HRESULT CMarker::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT CMarker::CreateMonster(_fvector& vTranslation, vector<CCell*>* pCells, _int iCellIndex, _int iUnitDescribe)
 {
-	//m_pCells = *pCells; m_bParsed = true;
-	//m_Desc.iCellIndex = iCellIndex;
-	//m_Desc.iUnitCode = 2;
-	//m_Desc.iUnitDescribe = iUnitDescribe;
-	//m_Desc.vRotationDegree = { 0.f, 0.f, 0.f };
-	//m_Desc.vScale = { 1.f, 1.f, 1.f };
-	//XMStoreFloat3(&m_Desc.vTranslation, vTranslation);
-	//ParseToObject(nullptr);
+	m_pCells = new vector<CCell*>(*pCells);
+	m_Desc.iCellIndex = iCellIndex;
+	m_Desc.iUnitCode = 2;
+	m_Desc.iUnitDescribe = iUnitDescribe;
+	m_Desc.vRotationDegree = { 0.f, 0.f, 0.f };
+	m_Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&m_Desc.vTranslation, vTranslation);
+	ParseToObject(nullptr);
 	return S_OK;
 }
 

@@ -161,23 +161,23 @@ void CPlayer::OnCollision(CGameObject* pOther)
 {
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		_u64Flag damageType = pHitBox->Get_DamageType();
+		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		//_u64Flag damageType = pHitBox->Get_DamageType();
 
-		// 넉백 혹은 그랩 공격이라면
-		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
+		//// 넉백 혹은 그랩 공격이라면
+		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
 
-		}
-		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
+		//}
+		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
 
-		}
-		// 다친 상태가 아니라면
-		if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
-			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-		}
-		_float fDamage = pHitBox->Get_Damage();
-		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		Get_Dammage(fDamage, bCritical);
+		//}
+		//// 다친 상태가 아니라면
+		//if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
+		//	m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+		//}
+		//_float fDamage = pHitBox->Get_Damage();
+		//_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		//Get_Dammage(fDamage, bCritical);
 	}
 	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 

@@ -31,6 +31,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
+	_bool IsActive() { return m_bActive; }
 
 protected:
 	_float			m_fFovy = {};

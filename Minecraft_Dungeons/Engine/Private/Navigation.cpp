@@ -149,9 +149,48 @@ HRESULT CNavigation::isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& 
 	}
 	return S_OK;
 }
-_bool CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
+HRESULT CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 {
-	return false; // 비정상적 상황
+	_matrix		matLocal = XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix));
+	_vector		vEstimatedDestination = XMVector3TransformCoord(vCurrentPos, matLocal);
+
+	_float  fOuts[3] = {  };
+	_uint	iCrossCount = { 0 };
+	CCell* pCell = (*m_pCells)[m_iCurrentCellIndex];
+
+	if (SUCCEEDED(pCell->isIn(vEstimatedDestination, fOuts, iCrossCount))) {
+		iDestCell = m_iCurrentCellIndex;
+		return S_OK;
+	}
+
+	// iCrossCount > 0 이므로
+	// 슬라이딩 혹은 이웃찾기 혹은 블록
+	_uint iCrossedNeighborCount = 0;
+	_int iBlockedLine = -1;
+	_int iCrossedNeighbor = -1;
+	{
+		_int iTempNeighbor = -1;
+		for (int i = 0; i < 3; ++i) {
+			if (fOuts[i] < 0.f) { // 선분에 가로막혔는데
+				iTempNeighbor = (*m_pCells)[m_iCurrentCellIndex]->Get_Neighbor((NAVI_LINE)i);
+				if (-1 != iTempNeighbor) { // 이웃으로 향하는 길 이면
+					iCrossedNeighborCount++;
+					iCrossedNeighbor = iTempNeighbor;
+				}
+				else {
+					iBlockedLine = i; // 진짜 막힌 길이면  저장
+				}
+			}
+		}
+	}
+	// 10 11
+	// 20 21 22
+	if (iCrossCount == iCrossedNeighborCount) // 가로막혔던 길이 모두 이웃이 있는 길이었으면
+	{
+		iDestCell = iCrossedNeighbor;
+		return S_OK; // 이동
+	}
+	return E_FAIL;
 }
 _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth)
 {
