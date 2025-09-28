@@ -8,9 +8,9 @@ NS_BEGIN(Client)
 class CCamera_Gaze final : public CCamera
 {
 public:
-	typedef struct tagCamera_TopView : public CCamera::CAMERA_DESC
+	typedef struct tagCamera_Gaze : public CCamera::CAMERA_DESC
 	{
-	}CAMERA_TOPVIEW_DESC;
+	}CAMERA_GAZE_DESC;
 private:
 	CCamera_Gaze(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CCamera_Gaze(const CCamera_Gaze& rhs);

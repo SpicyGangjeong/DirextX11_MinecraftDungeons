@@ -18,8 +18,13 @@ void CCamera_Gaze::Priority_Update(_float fTimeDelta)
 	if (false == m_bActive) {
 		return;
 	}
-	m_pTransformCom->Set_State(STATE::POSITION, m_pFollowTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
-	m_pTransformCom->LookAt(m_pLookTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+	Transition(fTimeDelta);
+
+
+	if (false == m_bIsCurrentTransition) {
+		m_pTransformCom->Set_State(STATE::POSITION, m_pFollowTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+		m_pTransformCom->LookAt(m_pLookTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+	}
 
 	__super::Bind_Matrices();
 }

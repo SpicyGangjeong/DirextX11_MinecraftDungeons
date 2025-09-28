@@ -24,8 +24,8 @@ protected:
 	virtual ~CCamera() = default;
 
 public:
-	virtual void Active_Camera();
-	virtual void DeActive_Camera();
+	virtual void Active_Camera(pair<_float4, _float3>& pairTransitionInfo);
+	virtual void DeActive_Camera(pair<_float4, _float3>& pairTransition);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
@@ -37,6 +37,9 @@ protected:
 	_float			m_fAspect = {};
 	_float			m_fNear = {};
 	_float			m_fFar = {};
+	_float			m_fTransitionMaxTime = { 3.f };
+	_float			m_fTransitionCurrentTime = { 0.f };
+	_bool			m_bIsCurrentTransition = { false };
 	_bool			m_bTransitionLerp = { false };
 	_bool			m_bLookLerp = { false };
 	_bool			m_bFollowLerp = { false };
@@ -48,6 +51,7 @@ protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Bind_Matrices();
+	void Transition(_float fTimeDelta);
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

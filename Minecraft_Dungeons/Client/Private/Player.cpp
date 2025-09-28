@@ -128,6 +128,7 @@ void CPlayer::Update(_float fTimeDelta)
 		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"));
 	}
 
+
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -354,7 +355,7 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
-		CCamera_Gaze::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 300.f;
@@ -362,7 +363,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fRotationPerSec = XMConvertToRadians(90.f);
 		Desc.bFollowLerp = false;
 		Desc.bLookLerp = false;
-		Desc.bTransitionLerp = false;
+		Desc.bTransitionLerp = true;
 		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 
@@ -373,7 +374,7 @@ HRESULT CPlayer::Ready_Subparts()
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_TOPVIEW"));
 	}
 	{
-		CCamera_Gaze::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 5.f;

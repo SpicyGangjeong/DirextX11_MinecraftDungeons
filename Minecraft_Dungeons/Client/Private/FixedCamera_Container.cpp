@@ -114,7 +114,7 @@ HRESULT CFixedCamera_Container::Ready_PartObjects(FIXEDCAMERACONTAINER_DESC* pAr
         }
     }
     {
-        CCamera_Gaze::CAMERA_TOPVIEW_DESC Desc{};
+        CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
         Desc.fFovy = XMConvertToRadians(60.0f);
         Desc.fNear = 0.1f;
         Desc.fFar = 300.f;
@@ -122,7 +122,7 @@ HRESULT CFixedCamera_Container::Ready_PartObjects(FIXEDCAMERACONTAINER_DESC* pAr
         Desc.fRotationPerSec = XMConvertToRadians(90.f);
         Desc.bFollowLerp = false;
         Desc.bLookLerp = false;
-        Desc.bTransitionLerp = false;
+        Desc.bTransitionLerp = true;
         Desc.pFollowTarget = m_pCamPosition_Hangger_FollowPart;
         Desc.pLookTarget = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
 
