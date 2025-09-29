@@ -62,6 +62,7 @@
 #include "Level_Spiral.h"
 #include "Level_Final.h"
 #include "TNT.h"
+#include "DropItem.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -370,6 +371,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Arrow/Arrow.bin", TEXT("Desc_Arrow")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Emerald/Emerald.bin", TEXT("Desc_Emerald")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
@@ -470,6 +474,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CTNT>(g_iStaticLevel, CTNT::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CDropItem>(g_iStaticLevel, CDropItem::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

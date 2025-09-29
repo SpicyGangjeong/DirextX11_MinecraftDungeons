@@ -35,7 +35,6 @@ private:
 	_vector			Get_RandomPos();
 	
 private:
-	CNavigation*					m_pNavigationCom = { nullptr };
 	CCollider*						m_pColliderCom = { nullptr };
 	CFSM*							m_pFSMCom = { nullptr };
 	class CBody_Spawner*			m_pBody_Spawner = { nullptr };

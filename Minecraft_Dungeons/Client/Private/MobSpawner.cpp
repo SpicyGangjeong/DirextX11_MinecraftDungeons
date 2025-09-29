@@ -267,7 +267,6 @@ void CMobSpawner::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pBody_Spawner);
-	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMCom);
 }

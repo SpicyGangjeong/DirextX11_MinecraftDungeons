@@ -111,7 +111,7 @@ void CSkeleton::Update(_float fTimeDelta)
 		m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
 	}
 
-	ProccessMomentum(m_pNavigationCom, m_pFSMPart, fTimeDelta);
+	ProccessMomentum(m_pFSMPart, fTimeDelta);
 
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
@@ -440,7 +440,6 @@ void CSkeleton::Free()
 	SAFE_RELEASE(m_pHPBoardPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
-	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponBowPart);
 	SAFE_RELEASE(m_pBodyPart);
 }

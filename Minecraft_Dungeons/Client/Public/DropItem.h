@@ -16,6 +16,7 @@ public:
 	typedef struct tagDropItem_Desc {
 		_uint iItemCode = {};
 		_float3 vDeltaDirection = {};
+		_float3 vInitialPos = {};
 		CNavigation::NAVIGATION_DESC Desc = {};
 	}DROPITEM_DESC;
 private:
@@ -28,15 +29,18 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual void OnCollision(CGameObject* pOther = nullptr) override;
+	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 
 private:
-	CModel* m_pModelCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
-	CNavigation* m_pNavigationCom = { nullptr };
-	_uint		m_iItemCode = {};
-	_float3		m_vDeltaDirection = {};
-	_float		m_fMaxDuration = {};
-	_float		m_fAccumultatedDuration = { 0.f };
+	CModel*			m_pModelCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
+	CNavigation*	m_pNavigationCom = { nullptr };
+	CCollider*		m_pColliderCom = { nullptr };
+	_uint			m_iItemCode = {};
+	_float3			m_vDeltaDirection = {};
+	_float			m_fMaxDuration = {};
+	_float			m_fAccumultatedDuration = { 0.f };
 	
 private:
 	virtual HRESULT Initialize_Prototype() override;
