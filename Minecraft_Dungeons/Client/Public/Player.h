@@ -8,6 +8,7 @@ class CFSM;
 class CNavigation;
 class CCollider;
 class CCell;
+class CState;
 NS_END
 
 NS_BEGIN(Client)
@@ -50,15 +51,16 @@ private:
 	class CFSM*								m_pFSMPart = { nullptr };
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };
-	class CCamPosition_Arm*						m_pCamPosition_TopDown_FollowPart = { nullptr };
+	class CCamPosition_Arm*					m_pCamPosition_TopDown_FollowPart = { nullptr };
 	class CCamPosition_Player*				m_pCamPosition_Head_LookPart = { nullptr };
 	class CCamPosition_Player*				m_pCamPosition_Head_FollowPart = { nullptr };
+	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };
 
 private:
 	CCollider*								m_pColliderCom = { nullptr };
 	CNavigation*							m_pNavigationCom = { nullptr };
 	CGameObject*							m_pNightmareTarget = { nullptr };
-	unordered_map<size_t, class CState*>	m_pStates = {};
+	unordered_map<size_t, CState*>	m_pStates = {};
 	class CTNT*								m_pTNT = { nullptr };
 
 private:

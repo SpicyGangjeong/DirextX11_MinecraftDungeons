@@ -460,6 +460,9 @@
     <Filter Include="04.Mechanic\State\Player\39.SuperCadenza">
       <UniqueIdentifier>{ce195f59-d56d-4822-964d-b4ec92691a87}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Cinematic">
+      <UniqueIdentifier>{313939aa-1028-4310-9a92-9423e23eaedf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -876,6 +879,9 @@
     <ClInclude Include="..\Public\State_Player_Cadenza.h">
       <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Cinematic.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1289,6 +1295,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Cadenza.cpp">
       <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Cinematic.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -5,6 +5,7 @@
 #include "FSM.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
+#include "CamPosition_Cinematic.h"
 #include "HitBox.h"
 
 CState_Player_Cadenza::CState_Player_Cadenza(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -26,7 +27,90 @@ HRESULT CState_Player_Cadenza::Enter()
 	Enable_State(PLAYER_STATE::CADENZA);
 	ChangeAnim();
 	LookAtMousePos();
+	Cadenza_Cinematic_SequenceZero();
+	m_iCadenzaSequence = 1;
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"));
 	return S_OK;
+}
+
+void CState_Player_Cadenza::Cadenza_Cinematic_SequenceZero()
+{
+	m_iCadenzaSequence = 1;
+	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
+	Desc.fMaxAccumulateTime = 1.f;
+	Desc.NextTargetMatrix = {};
+	_float4x4 fMatStart = {};
+	_float4x4 fMatEnd = {};
+	Desc.NextTargetMatrix = &fMatEnd;
+	Desc.StartTargetMatrix = &fMatStart;
+	{
+		_vector vLook = m_pTransform->Get_State(STATE::LOOK);
+		_vector vTilted = -XMVectorLerp(XMVectorSet(0.f, 1.f, 0.f, 0.f), vLook, 1.5f);
+		_matrix matStart =
+			XMMatrixRotationAxis(m_pTransform->Get_State(STATE::RIGHT), XMConvertToRadians(45.f)) *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 5.f, 0.f, 0.f) + vTilted);
+		XMStoreFloat4x4(&fMatStart, matStart);
+	}
+	{
+		_matrix matEnd =
+			XMMatrixRotationAxis(m_pTransform->Get_State(STATE::RIGHT), XMConvertToRadians(-45.f)) *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - m_pTransform->Get_State(STATE::LOOK) * 10.f);
+		XMStoreFloat4x4(&fMatEnd, matEnd);
+	}
+
+	m_pCamFollowCinematic->Set_NextTargetMatrix(Desc);
+}
+
+void CState_Player_Cadenza::Cadenza_Cinematic_SequenceOne()
+{
+	m_iCadenzaSequence = 2;
+	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
+	Desc.fMaxAccumulateTime = 0.3f;
+	Desc.NextTargetMatrix = {};
+	_float4x4 fMatStart = {};
+	_float4x4 fMatEnd = {};
+	Desc.NextTargetMatrix = &fMatEnd;
+	Desc.StartTargetMatrix = &fMatStart;
+	{
+		_matrix matStart = 
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f)) *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.1f, 1.f, 0.1f, 0.f));
+		XMStoreFloat4x4(&fMatStart, matStart);
+	}
+	{
+		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f));
+		_matrix matEnd = matRot *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - matRot.r[2] * 10.f);
+		XMStoreFloat4x4(&fMatEnd, matEnd);
+	}
+
+	m_pCamFollowCinematic->Set_NextTargetMatrix(Desc);
+}
+
+void CState_Player_Cadenza::Cadenza_Cinematic_SequenceTwo()
+{
+	m_iCadenzaSequence = 0;
+	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
+	Desc.fMaxAccumulateTime = 0.5f;
+	Desc.NextTargetMatrix = {};
+	_float4x4 fMatStart = {};
+	_float4x4 fMatEnd = {};
+	Desc.NextTargetMatrix = &fMatEnd;
+	Desc.StartTargetMatrix = &fMatStart;
+	{
+		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f));
+		_matrix matStart = matRot *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - matRot.r[2] * 10.f);
+		XMStoreFloat4x4(&fMatStart, matStart);
+	}
+	{
+		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(45.f), 0.f, 0.f);
+		_matrix matEnd = matRot *
+			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - matRot.r[2] * 10.f);
+		XMStoreFloat4x4(&fMatEnd, matEnd);
+	}
+
+	m_pCamFollowCinematic->Set_NextTargetMatrix(Desc);
 }
 
 HRESULT CState_Player_Cadenza::Update(_float fDeltaTime)
@@ -36,11 +120,24 @@ HRESULT CState_Player_Cadenza::Update(_float fDeltaTime)
 	}
 	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
 	m_pFSM->Enable_State(HOVER);
+	if (true == m_pCamFollowCinematic->IsFinishedLerp()) {
+		switch (m_iCadenzaSequence)
+		{
+		case 1:
+			Cadenza_Cinematic_SequenceOne();
+			break;
+		case 2:
+			Cadenza_Cinematic_SequenceTwo();
+			break;
+		default:
+			break;
+		}
+	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
 		m_pFSM->ChangeState(IDLE);
 	}
 	else {
-		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("bip001-pelvis");
 		switch (iPosition)
 		{
 		case 61: case 62: 
@@ -118,8 +215,15 @@ HRESULT CState_Player_Cadenza::Exit()
 	Disable_State(PLAYER_STATE::CADENZA);
 	m_iAdditionalAnimIndexOffset.first = 0;
 	m_iAdditionalAnimIndexOffset.second = 0;
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
 
 	return S_OK;
+}
+
+void CState_Player_Cadenza::Ready_CameraAnim(CCamPosition_Cinematic* pCamFollowCinematic)
+{
+	m_pCamFollowCinematic = pCamFollowCinematic;
+
 }
 
 HRESULT CState_Player_Cadenza::Initialize(void* pArg)

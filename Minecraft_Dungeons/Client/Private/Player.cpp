@@ -30,6 +30,7 @@
 #include "Skill_Nightmare_Second.h"
 #include "FontObject_Damage.h"
 #include "CamPosition_Player.h"
+#include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
 #include "TNT.h"
 
@@ -385,6 +386,15 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
+		CPartObject::PARTOBJECT_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		if (FAILED(Add_PartObject<CCamPosition_Cinematic>("Cam_Cinematic_Follow", g_iStaticLevel, &m_pCamPosition_Cinematic_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+		static_cast<CState_Player_Cadenza*>(m_pStates.at(static_cast<size_t>(CState_Player::PLAYER_STATE::CADENZA)))->Ready_CameraAnim(m_pCamPosition_Cinematic_FollowPart);
+		
+	}
+	{
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
 		Desc.pParentTransform = m_pTransformCom;
@@ -433,6 +443,26 @@ HRESULT CPlayer::Ready_Subparts()
 			return E_FAIL;
 		}
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_HEAD_PLAYER"));
+	}
+	{
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 100.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = false;
+		Desc.bLookLerp = false;
+		Desc.bTransitionLerp = false;
+		Desc.pFollowTarget = m_pCamPosition_Cinematic_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_CINEMATIC_PLAYER"));
+		
 	}
 	return S_OK;
 }
@@ -608,6 +638,7 @@ void CPlayer::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pTNT);
+	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_Head_LookPart);

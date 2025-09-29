@@ -155,6 +155,7 @@
   <ItemGroup>
     <ClInclude Include="..\Public\CamPosition_Arm.h" />
     <ClInclude Include="..\Public\CamPosition.h" />
+    <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
     <ClInclude Include="..\Public\State_Player_Cadenza.h" />
@@ -315,6 +316,7 @@
   <ItemGroup>
     <ClCompile Include="..\Private\CamPosition_Arm.cpp" />
     <ClCompile Include="..\Private\CamPosition.cpp" />
+    <ClCompile Include="..\Private\CamPosition_Cinematic.cpp" />
     <ClCompile Include="..\Private\CamPosition_Hangger.cpp" />
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />

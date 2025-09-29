@@ -21,10 +21,17 @@ public:
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
 	HRESULT Exit() override;
+	void Ready_CameraAnim(class CCamPosition_Cinematic* pCamFollowCinematic);
 
 private:
 	_bool m_bAttackable = true;
+	_uint m_iCadenzaSequence = { 0};
+	class CCamPosition_Cinematic* m_pCamFollowCinematic = { nullptr };
+
 private:
+	void Cadenza_Cinematic_SequenceZero();
+	void Cadenza_Cinematic_SequenceOne();
+	void Cadenza_Cinematic_SequenceTwo();
 	virtual void Key_Input()override;
 	void Create_Cadenza_SpreadingHitBox(_uint iKeyFrame);
 	HRESULT Initialize(void* pArg) override;

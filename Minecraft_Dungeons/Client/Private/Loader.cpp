@@ -63,7 +63,7 @@
 #include "Level_Final.h"
 #include "TNT.h"
 #include "DropItem.h"
-
+#include "CamPosition_Cinematic.h"
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
@@ -468,6 +468,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamPosition_Hangger>(g_iStaticLevel, CCamPosition_Hangger::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamPosition_Cinematic>(g_iStaticLevel, CCamPosition_Cinematic::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CFixedCamera_Container>(g_iStaticLevel, CFixedCamera_Container::Create(m_pDevice, m_pContext)))) {

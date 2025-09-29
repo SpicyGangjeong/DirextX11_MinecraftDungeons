@@ -57,7 +57,6 @@ void CCamera::Transition(_float fTimeDelta)
     if (false == m_bIsCurrentTransition) {
         return;
     }
-    GUI::Text("%f \t TransitionTransitionTransitionTransitionTransitionTransitionTransitionTransitionTransitionTransitionTransitionTransition", m_fTransitionCurrentTime);
     m_fTransitionCurrentTime += fTimeDelta;
     _float fRatio = m_fTransitionCurrentTime / m_fTransitionMaxTime;
     if (fRatio > 1.f) {
