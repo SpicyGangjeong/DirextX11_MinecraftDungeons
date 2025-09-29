@@ -24,6 +24,7 @@
 #include "State_Player_ShadowTrap.h"
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
+#include "State_Player_Cadenza.h"
 #include "State_Player_ShadowDot.h"
 #include "HitBox.h"
 #include "Skill_Nightmare_Second.h"
@@ -134,6 +135,10 @@ void CPlayer::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_2)) {
 		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"));
 	}
+	if (m_pGameInstance->Key_Up(DIK_3)) {
+		CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
+	}
+
 
 
 	__super::Update(fTimeDelta);
@@ -523,6 +528,12 @@ void CPlayer::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::SILENTSMASHER, (CState*)CState_Player_SilentSmasher::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Cadenza::State_Player_Cadenza_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::CADENZA, (CState*)CState_Player_Cadenza::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 

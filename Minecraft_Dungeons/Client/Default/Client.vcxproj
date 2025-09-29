@@ -157,6 +157,7 @@
     <ClInclude Include="..\Public\CamPosition.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
+    <ClInclude Include="..\Public\State_Player_Cadenza.h" />
     <ClInclude Include="..\public\TNT.h" />
     <ClInclude Include="..\Public\DropItem.h" />
     <ClInclude Include="..\Public\Level_Final.h" />
@@ -320,6 +321,7 @@
     <ClCompile Include="..\Private\Level_Final.cpp" />
     <ClCompile Include="..\Private\Level_Spiral.cpp" />
     <ClCompile Include="..\Private\MonsterInfo.cpp" />
+    <ClCompile Include="..\Private\State_Player_Cadenza.cpp" />
     <ClCompile Include="..\Private\TNT.cpp" />
     <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />

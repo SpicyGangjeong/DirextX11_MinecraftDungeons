@@ -454,11 +454,11 @@
     <Filter Include="03.Information\01.MonsterInfo">
       <UniqueIdentifier>{69299c09-4fe5-4210-abc8-03d32fc89dda}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\Skill\30.Skill_ThrowTNT">
-      <UniqueIdentifier>{63faa513-47c6-4288-9878-1573f7099225}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\HitBox\TNT">
       <UniqueIdentifier>{f64d0b6b-18ed-4a30-a222-92569c737fd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\39.SuperCadenza">
+      <UniqueIdentifier>{ce195f59-d56d-4822-964d-b4ec92691a87}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -873,6 +873,9 @@
     <ClInclude Include="..\public\TNT.h">
       <Filter>02.GameObjects\HitBox\TNT</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Cadenza.h">
+      <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1283,6 +1286,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\TNT.cpp">
       <Filter>02.GameObjects\HitBox\TNT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Cadenza.cpp">
+      <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

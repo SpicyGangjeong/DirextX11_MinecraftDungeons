@@ -30,6 +30,7 @@ public:
 		SHADOWDOT			= 1ULL << 36,
 		GLOWINGBRAND		= 1ULL << 37,
 		SILENTSMASHER		= 1ULL << 38,
+		CADENZA				= 1ULL << 39,
 
 
 

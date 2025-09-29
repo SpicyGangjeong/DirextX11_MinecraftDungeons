@@ -86,6 +86,16 @@ HRESULT CPlayerInfo::Skill_Initialize(_uint iSkillSerialCode, void* pArg)
     return S_OK;
 }
 
+HRESULT CPlayerInfo::Use_SuperCadenza()
+{
+    _uint iRage = ENUM_CLASS(STAT::RAGE);
+    if (200.f > m_fStats[iRage]) {
+        return E_FAIL;
+    }
+    m_fStats[iRage] = 0.f;
+    return S_OK;
+}
+
 HRESULT CPlayerInfo::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
     if (nullptr != m_pSkillSlots[iKey] || nullptr == pSlot) {

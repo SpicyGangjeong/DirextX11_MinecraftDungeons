@@ -54,7 +54,7 @@ public: // INFO_PLAYER
 	pair<_float, _int> Get_RageInfo();
 	const STANCE* Get_StancePtr();
 	HRESULT UseSkill(_char cKey);
-
+	HRESULT Use_SuperCadenza();
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
