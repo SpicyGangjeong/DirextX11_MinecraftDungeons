@@ -39,8 +39,6 @@ void CArrow::Update(_float fTimeDelta)
 {
 	if (true == m_pHitBox->isDead()) { 
 		m_bDead = true; 
-		SAFE_RELEASE(m_pHitBox);
-		m_pHitBox = nullptr;
 	}
 
 	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_vDeltaDir) * m_pTransformCom->Get_Speed());
@@ -87,8 +85,6 @@ void CArrow::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
 		m_bDead = true;
-		SAFE_RELEASE(m_pHitBox);
-		m_pHitBox = nullptr;
 	}
 }
 
@@ -134,7 +130,6 @@ HRESULT CArrow::Ready_Components(void* pArg)
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, pArg, this, (CGameObject**)(&m_pHitBox)))) {
 			assert(false);
 		}
-		SAFE_ADDREF(m_pHitBox);
 	}
 	return S_OK;
 }
@@ -184,7 +179,6 @@ void CArrow::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pModelCom);
-	SAFE_RELEASE(m_pHitBox);
 	SAFE_RELEASE(m_pShaderCom);
 }
 

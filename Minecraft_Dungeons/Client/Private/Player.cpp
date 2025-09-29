@@ -30,6 +30,7 @@
 #include "FontObject_Damage.h"
 #include "CamPosition_Player.h"
 #include "CamPosition_Arm.h"
+#include "TNT.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -116,6 +117,12 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pTNT) {
+		if (m_pTNT->isDead()) {
+			SAFE_RELEASE(m_pTNT);
+			m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+		}
+	}
 	if (nullptr != m_pNightmareTarget) {
 		if (true == m_pNightmareTarget->isDead() || (CInfoInstance::GetInstance()->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
 			m_pNightmareTarget = nullptr;
@@ -219,6 +226,36 @@ void CPlayer::BackStep()
 	m_pTransformCom->Set_State(STATE::POSITION, vNewPos);
 	m_pTransformCom->LookAt(vTargetPos);
 	m_pNavigationCom->Set_CurrentCellIndex(pTargetNavigation->Get_CurrentCellIndex());
+}
+
+HRESULT CPlayer::ThrowTNT()
+{
+	if (nullptr == m_pTNT) {
+		return E_FAIL;
+	}
+
+	_float3 vDirection = {};
+	{
+		_vector vDir = m_pTransformCom->Get_State(STATE::LOOK);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		XMVECTOR vTilted = XMVector3Normalize(
+			XMVectorLerp(vDir, vUp, 0.28f)
+		);
+		XMStoreFloat3(&vDirection, vTilted);
+	}
+	m_pTNT->Throw(vDirection, m_pNavigationCom->Get_CurrentCellIndex(), m_pNavigationCom->Get_CellPtr());
+	SAFE_RELEASE(m_pTNT);
+	m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+	return S_OK;
+}
+
+void CPlayer::EquipTNT()
+{
+	if (nullptr != m_pTNT) {
+		return;
+	}
+	m_pGameInstance->Add_GameObject_ToLayer<CTNT>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PROJECTILE, nullptr, this, (CGameObject**) & m_pTNT);
+	SAFE_ADDREF(m_pTNT);
 }
 
 HRESULT CPlayer::Ready_PartObjects()
@@ -559,6 +596,7 @@ void CPlayer::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pTNT);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_Head_LookPart);

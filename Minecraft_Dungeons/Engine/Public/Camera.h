@@ -38,7 +38,7 @@ protected:
 	_float			m_fAspect = {};
 	_float			m_fNear = {};
 	_float			m_fFar = {};
-	_float			m_fTransitionMaxTime = { 3.f };
+	_float			m_fTransitionMaxTime = { 1.f };
 	_float			m_fTransitionCurrentTime = { 0.f };
 	_bool			m_bIsCurrentTransition = { false };
 	_bool			m_bTransitionLerp = { false };

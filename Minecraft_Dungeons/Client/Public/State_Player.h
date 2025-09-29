@@ -21,6 +21,7 @@ public:
 		HURT				= 1ULL << 5,
 		HOVER				= 1ULL << 6,
 		SETBLOCK			= 1ULL << 21,
+		TNT					= 1ULL << 22,
 		DISTORTION			= 1ULL << 31,
 		DANCEOFFURY			= 1ULL << 32,
 		NIGHTMARE			= 1ULL << 33,

@@ -36,6 +36,7 @@ private:
 	CCamera_Gaze*					m_pCamera = { nullptr };
 	CCollider*						m_pColliderCom = { nullptr };
 	_bool							m_bActive = { false };
+	_bool							m_bNextFrameUnBined = { false };
 	_wstring						m_wstrCameraKey = {};
 private:
 	HRESULT Bind_ShaderResources() override;

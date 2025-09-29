@@ -35,7 +35,8 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 	virtual void BackStep();
-
+	HRESULT ThrowTNT();
+	void	EquipTNT();
 
 private:
 	size_t									m_iStateMask = {};
@@ -58,6 +59,7 @@ private:
 	CNavigation*							m_pNavigationCom = { nullptr };
 	CGameObject*							m_pNightmareTarget = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
+	class CTNT*								m_pTNT = { nullptr };
 
 private:
 	HRESULT Bind_ShaderResources() override;

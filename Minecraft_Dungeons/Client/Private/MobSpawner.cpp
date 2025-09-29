@@ -216,14 +216,14 @@ void CMobSpawner::AttackBehavior()
 	if (m_pModel->IsFinishedAnim()) {
 		_vector vDestPos = {};
 		_int iDestCell = {};
-		_uint iSpawnCounter = m_pGameInstance->Random_Int(3, 5);
+		_uint iSpawnCounter = m_pGameInstance->Random_Int(2, 5);
 		CMarker* pMarker = { nullptr };
 		while (iSpawnCounter > 0) {
 			vDestPos = Get_RandomPos();
 			if (SUCCEEDED(m_pNavigationCom->Get_NearCell(vDestPos, iDestCell))) {
 				iSpawnCounter--;
 				pMarker = CMarker::Create();
-				pMarker->CreateMonster(vDestPos, m_pNavigationCom->Get_CellPtr(), iDestCell, m_pGameInstance->Random_Int(0, 1));
+				pMarker->CreateMonster(vDestPos, m_pNavigationCom->Get_CellPtr(), iDestCell, m_pGameInstance->Random_Int(0, 2));
 			}
 		}
 		m_pFSMCom->ChangeState(CState_Monster_Idle::MONSTER_BASIC_STATE::IDLE);
@@ -233,7 +233,7 @@ void CMobSpawner::AttackBehavior()
 _vector CMobSpawner::Get_RandomPos()
 {
 	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
-	vPos += { m_pGameInstance->Random_Float(-3.f, 3.f), 0.f, m_pGameInstance->Random_Float(-3.f, 3.f), 0.f};
+	vPos += { m_pGameInstance->Random_Float(-5.f, 5.f), 0.f, m_pGameInstance->Random_Float(-5.f, 5.f), 0.f};
 	return vPos;
 }
 
@@ -266,6 +266,8 @@ void CMobSpawner::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pBody_Spawner);
+	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMCom);
 }

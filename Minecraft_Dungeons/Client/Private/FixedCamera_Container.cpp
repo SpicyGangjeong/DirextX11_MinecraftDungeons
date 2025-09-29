@@ -23,10 +23,13 @@ void CFixedCamera_Container::Priority_Update(_float fTimeDelta)
 void CFixedCamera_Container::Update(_float fTimeDelta)
 {
     __super::Update(fTimeDelta);
-    if (true == m_bActive) {
-        m_bActive = false;
+    if (true == m_pCamera->IsActive() && true == m_bNextFrameUnBined) {
         m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
     }
+    if (true == m_bActive) {
+        m_bActive = false;
+    }
+    m_bNextFrameUnBined = true;
 }
 
 void CFixedCamera_Container::Late_Update(_float fTimeDelta)
@@ -50,6 +53,7 @@ void CFixedCamera_Container::OnCollision(CGameObject* pOther)
     if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
         if (false == m_bActive){
             m_bActive = true;
+            m_bNextFrameUnBined = false;
             if (false == m_pCamera->IsActive()) {
                 m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey);
             }

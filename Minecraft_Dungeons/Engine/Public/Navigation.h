@@ -26,7 +26,7 @@ public:
 	HRESULT isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut);
 	HRESULT Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
 	_int Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth);
-	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
+	_bool Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
 	void Set_CurrentCellIndex(_int iIndex) { m_iCurrentCellIndex = iIndex; }
 	vector<class CCell*>* Get_CellPtr();

@@ -6,6 +6,7 @@
 #include "Camera_Gaze.h"
 #include "Layer.h"
 #include "FSM.h"
+#include "Player.h"
 
 CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -107,7 +108,22 @@ void CState_Player_Run::Key_Input()
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_E)) {
-
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
+					if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+						LookAtMousePos();
+						static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+					}
+					else {
+						m_pFSM->Enable_State(PLAYER_STATE::TNT);
+						static_cast<CPlayer*>(m_pOwner)->EquipTNT();
+					}
+				}
+				else {
+					if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+						LookAtMousePos();
+						static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+					}
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_R)) {
 

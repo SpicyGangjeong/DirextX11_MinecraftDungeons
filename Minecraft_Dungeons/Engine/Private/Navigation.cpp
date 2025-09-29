@@ -232,22 +232,27 @@ _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _ui
 	return -1;
 }
 
-void CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
+_bool CNavigation::Compute_Height(CTransform* pTransform, _float fTimeDelta, _bool bIsHover)
 {
 	_vector		vLocalPos = XMVector3TransformCoord(pTransform->Get_State(STATE::POSITION), XMMatrixInverse(nullptr, XMLoadFloat4x4(&s_WorldMatrix)));
-
+	_bool bResult = false;
 
 	_float		fHeight = (*m_pCells)[m_iCurrentCellIndex]->Compute_Height(vLocalPos);
 	_float		fAttitude = XMVectorGetY(vLocalPos);
 	if (fAttitude <= fHeight) { // 기본적으로 땅보다 Y가 낮다면 
 		vLocalPos = XMVectorSetY(vLocalPos, fHeight); // 땅 Y를 탐
+		bResult = true;
 	}
 	// 땅보다 Y가 높으면
 	else if (NOT(bIsHover)) { // 공중스킬 사용 중이 아니라면
 		_float fEstimatedHeight = fAttitude - (GRAVITY * fTimeDelta);
-		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // 중력가속도 영향을 받음
+		vLocalPos = XMVectorSetY(vLocalPos, max(fHeight, fEstimatedHeight)); // 중력 영향을 받음
+		if (fHeight > fEstimatedHeight) {
+			bResult = true;
+		}
 	}
 	pTransform->Set_State(STATE::POSITION, XMVector3TransformCoord(vLocalPos, XMLoadFloat4x4(&s_WorldMatrix)));
+	return bResult;
 }
 
  vector<CCell*>* CNavigation::Get_CellPtr()
