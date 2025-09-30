@@ -38,6 +38,9 @@ public:
 	void					Add_Rage(_float fAmount);
 	HRESULT					UseSkill(_char cKey);
 
+	void					Push_Item(class CItem* pItem);
+	void					Swap_ItemSlots(_int iSrcIndex, _int iDestIndex);
+
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
@@ -56,6 +59,9 @@ private:
 private:
 	HRESULT Initialize();
 	void Clipping_Rage();
+
+	_int Find_EmptyItemSlot();
+	class CItem* Find_ItemByCode(_uint itemCode);
 public:
 	static CPlayerInfo* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free() override;

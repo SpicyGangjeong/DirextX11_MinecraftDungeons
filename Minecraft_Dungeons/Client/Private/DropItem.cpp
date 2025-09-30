@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "DropItem.h"
+#include "Item.h"
 #include "InfoInstance.h"
 #include "GameInstance.h"
 
@@ -35,21 +36,7 @@ void CDropItem::Priority_Update(_float fTimeDelta)
 
 void CDropItem::Update(_float fTimeDelta)
 {
-	//m_fAccumultatedDuration += fTimeDelta;
-	//if (m_fMaxDuration <= m_fAccumultatedDuration) {
-	//	m_bDead = true;
-	//}
-	//if (0.65f > (m_fAccumultatedDuration / m_fMaxDuration)) {
-	//	_vector momentum = m_pTransformCom->Get_Speed() * XMLoadFloat3(&m_vDeltaDirection);
-	//	m_pTransformCom->AccumulateMomentum(momentum);
-	//}
-	//else {
-	//	_vector momentum = XMVectorSet(0.f, -0.05f, 0.f, 0.f);
-	//	m_pTransformCom->AccumulateMomentum(momentum);
-	//}
 
-	//// 여기다 이동로직
-	//m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
@@ -82,7 +69,7 @@ HRESULT CDropItem::Render()
 			return E_FAIL;
 		}
 	}
-
+	m_pColliderCom->Render();
 
 	return S_OK;
 }
@@ -91,6 +78,10 @@ void CDropItem::OnCollision(CGameObject* pOther)
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
 		m_bDead = true;
+		CItem::ITEMDESC Desc{};
+		Desc.iNumItem = 1;
+		Desc.iSerialCode = m_pGameInstance->Random_Int(3, 6);
+		CInfoInstance::GetInstance()->Push_Item(CItem::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 void CDropItem::OnHit(CGameObject* pOther, CGameObject* pCaller)
@@ -133,7 +124,7 @@ HRESULT CDropItem::Ready_Components(void* pArg)
 	{
 		CBounding_Sphere::BOUNDING_SPHERE_DESC Desc{};
 		Desc.eType = COLLIDER::SPHERE;
-		Desc.fRadius = 0.3f;
+		Desc.fRadius = 0.8f;
 		Desc.vCenter = { 0.f, 0.f, 0.f };
 		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, &m_pColliderCom, &Desc))) {
 			return E_FAIL;

@@ -44,7 +44,7 @@ HRESULT CAsset_Manager::Render_Font(const _wstring& wstrFontKey, const _tchar* p
 HRESULT CAsset_Manager::Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey)
 {
     if (nullptr != Find_Cells(wstrTextureKey)) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
 
     // Load_Cells

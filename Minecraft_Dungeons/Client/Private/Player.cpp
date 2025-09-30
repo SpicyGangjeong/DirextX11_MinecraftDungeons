@@ -131,10 +131,10 @@ void CPlayer::Update(_float fTimeDelta)
 		}
 	}
 	if (m_pGameInstance->Key_Up(DIK_1)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
 	}
 	if (m_pGameInstance->Key_Up(DIK_2)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"));
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), false);
 	}
 	if (m_pGameInstance->Key_Up(DIK_3)) {
 		CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
@@ -418,6 +418,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.bTransitionLerp = true;
 		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+		Desc.iPriority = 51;
 
 		CCamera_Gaze* pCamera = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
@@ -437,6 +438,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.bTransitionLerp = false;
 		Desc.pFollowTarget = m_pCamPosition_Head_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_Head_LookPart;
+		Desc.iPriority = 99;
 
 		CCamera_Gaze* pCamera = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
@@ -456,6 +458,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.bTransitionLerp = false;
 		Desc.pFollowTarget = m_pCamPosition_Cinematic_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+		Desc.iPriority = 88;
 
 		CCamera_Gaze* pCamera = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {

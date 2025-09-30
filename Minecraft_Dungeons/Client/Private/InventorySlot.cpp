@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "InventorySlot.h"
 #include "InfoInstance.h"
+#include "FontObject_UI.h"
 #include "Item.h"
 
 CInventorySlot::CInventorySlot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -23,13 +24,23 @@ void CInventorySlot::UI_Update(_float fTimeDelta)
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
+	
 }
 void CInventorySlot::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
-		__super::UI_Late_Update(fTimeDelta);
+		if (nullptr != (*m_pItem)) {
+			m_pNumFont->RewriteContents(to_wstring((*m_pItem)->Get_ItemCount()));
+			_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+			m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
+			__super::UI_Late_Update(fTimeDelta);
+			{
+				_uint iVP = 1;
+				D3D11_VIEWPORT vp;
+				m_pContext->RSGetViewports(&iVP, &vp);
+				m_pNumFont->Set_ViewPortPos({ vp.Width * 0.5f + vPos->x, vp.Height * 0.5f - vPos->y });
+			}
+		}
 	}
 }
 HRESULT CInventorySlot::Render()
@@ -46,13 +57,13 @@ HRESULT CInventorySlot::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
+	m_pNumFont->Render();
 	return S_OK;
 }
 
 void CInventorySlot::Designate_Item(CItem** ppItem)
 {
-	m_pItem = *ppItem;
-	SAFE_ADDREF(m_pItem);
+	m_pItem = ppItem;
 }
 
 
@@ -61,7 +72,7 @@ HRESULT			CInventorySlot::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pItem->Bind_ShaderResource(m_pShaderCom, "g_Texture"))) {
+	if (FAILED((*m_pItem)->Bind_ShaderResource(m_pShaderCom, "g_Texture"))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -132,6 +143,22 @@ HRESULT	CInventorySlot::Initialize(void* pArg)
 }
 HRESULT			CInventorySlot::Organize_UI()
 {
+	CFontObject_UI::FONTOBJECTUI_DESC Desc{};
+	Desc.fRadius = FLT_MAX;
+	Desc.fRotationPerSec = 3.f;
+	Desc.fSpeedPerSec = 3.f;
+	_wstring wstrZero = TEXT("0");
+	_wstring wstrFontKey = TEXT("HYHL");
+	Desc.pContents = &wstrZero;
+	Desc.pFontKey = &wstrFontKey;
+	Desc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xffffffff);
+	Desc.pVisible = &m_bVisible;
+	XMStoreFloat3(&Desc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_UI>(g_iStaticLevel, NEXT_LEVEL, LAYER_FONT, &Desc, this, (CGameObject**)&m_pNumFont))) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(m_pNumFont);
 	return S_OK;
 }
 
@@ -163,7 +190,7 @@ void CInventorySlot::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pItem);
+	SAFE_RELEASE(m_pNumFont);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pVIBufferCom);
 	SAFE_RELEASE(m_pUIButtonCom);

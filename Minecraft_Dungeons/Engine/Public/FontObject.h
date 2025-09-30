@@ -24,6 +24,8 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual void RewriteContents(const _wstring& wstrContents);
+	void Set_ViewPortPos(_float2 vViewPortPos);
 
 protected:
 	_wstring	m_wstrContents = { };

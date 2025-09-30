@@ -131,6 +131,12 @@ HRESULT CInfoInstance::Use_SuperCadenza()
 	return m_pPlayerInfo->Use_SuperCadenza();
 }
 
+void CInfoInstance::Push_Item(CItem* pSrcItem)
+{
+	return m_pPlayerInfo->Push_Item(pSrcItem);
+}
+
+
 pair<_float, _int> CInfoInstance::Get_RageInfo()
 {
 	return m_pPlayerInfo->Get_RageInfo();

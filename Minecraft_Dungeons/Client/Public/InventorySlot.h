@@ -7,6 +7,7 @@ NS_BEGIN(Engine)
 class CShader;
 class CVIBuffer_Rect;
 class CUIButton;
+class CFontObject_UI;
 NS_END
 
 NS_BEGIN(Client)
@@ -33,10 +34,11 @@ public:
 	virtual void Designate_Item(class CItem** ppItem);
 
 private:
-	class CItem* m_pItem = { nullptr };
+	class CItem** m_pItem = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
 	CUIButton* m_pUIButtonCom = { nullptr };
+	CFontObject_UI* m_pNumFont = { nullptr };
 
 	_uint m_iRow = {};
 	_uint m_iCol = {};

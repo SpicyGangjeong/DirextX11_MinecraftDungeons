@@ -50,11 +50,12 @@ public: // INFO_PLAYER
 	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-	void Change_Stance();
+	void	Change_Stance();
 	pair<_float, _int> Get_RageInfo();
 	const STANCE* Get_StancePtr();
 	HRESULT UseSkill(_char cKey);
 	HRESULT Use_SuperCadenza();
+	void	Push_Item(class CItem* pItem);
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
