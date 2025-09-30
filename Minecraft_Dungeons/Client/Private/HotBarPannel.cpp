@@ -6,6 +6,7 @@
 #include "SteveSkillPannel.h"
 #include "SkillPannelCover.h"
 #include "ReaperSkillPannel.h"
+#include "InfoInstance.h"
 
 CHotBarPannel::CHotBarPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -35,7 +36,8 @@ void CHotBarPannel::UI_Update(_float fTimeDelta)
 void CHotBarPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }
@@ -45,7 +47,7 @@ HRESULT CHotBarPannel::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -59,9 +61,9 @@ HRESULT CHotBarPannel::Render()
 
 void CHotBarPannel::Check_Stance()
 {
-	_int iCurrStance = CInfoInstance::GetInstance()->Get_Stance();
-	if (m_iCurrentStance != iCurrStance) {
-		m_iCurrentStance = iCurrStance;
+	const STANCE* eCurrStance = CInfoInstance::GetInstance()->Get_StancePtr();
+	if (m_eCurrentStance != *eCurrStance) {
+		m_eCurrentStance = *eCurrStance;
 		swap(m_PairSkillPannels_fPos.first, m_PairSkillPannels_fPos.second);
 		swap(m_PairSkillPannels_fScale.first, m_PairSkillPannels_fScale.second);
 
@@ -88,18 +90,18 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("hotbarBackground"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -117,7 +119,7 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
 		};
-	if (FAILED(Add_Component<CUIButton>(ENUM_CLASS(LEVEL::STATIC), &m_pUIButtonCom, &UIDesc))) {
+	if (FAILED(Add_Component<CUIButton>(g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -139,7 +141,9 @@ HRESULT	CHotBarPannel::Initialize(void* pArg)
 	if (FAILED(Organize_UI())) {
 		return E_FAIL;
 	}
-	m_iCurrentStance = CInfoInstance::GetInstance()->Get_Stance();
+	m_eCurrentStance = STANCE_INITIAL;
+	Check_Stance();
+	m_eCurrentStance = *CInfoInstance::GetInstance()->Get_StancePtr();
 	m_bVisible = true;
 
 	return S_OK;
@@ -154,7 +158,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHpBarPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -166,7 +170,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -181,7 +185,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED((m_pGameInstance->Add_GameObject_ToLayer<CSteveSkillPannel>(
-			ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, 
+			g_iStaticLevel, NEXT_LEVEL, LAYER_UI, 
 			&UIDesc, this, reinterpret_cast<CGameObject**>(&m_PairSkillPannels_PTR.first))))) 
 		{
 			return E_FAIL;
@@ -198,7 +202,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CReaperSkillPannel>(
-			ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, 
+			g_iStaticLevel, NEXT_LEVEL, LAYER_UI, 
 			&UIDesc, this, reinterpret_cast<CGameObject**>(&m_PairSkillPannels_PTR.second)))) 
 		{
 			return E_FAIL;
@@ -214,7 +218,7 @@ HRESULT			CHotBarPannel::Organize_UI()
 		UIDesc.fScaleY = m_PairSkillPannels_fScale.second.y = 0.67f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillPannelCover>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}

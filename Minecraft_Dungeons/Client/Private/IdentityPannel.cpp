@@ -1,7 +1,6 @@
 ﻿#include "pch.h"
 #include "IdentityPannel.h"
-
-#include "Canvas.h"
+#include "IdentityProgressBar.h"
 
 CIdentityPannel::CIdentityPannel(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CPannel(pDevice, pContext)
@@ -26,7 +25,8 @@ void CIdentityPannel::UI_Update(_float fTimeDelta)
 void CIdentityPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }
@@ -53,8 +53,12 @@ HRESULT			CIdentityPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
+
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", m_iLoadingNum++))) {
 		return E_FAIL;
+	}
+	if (m_iLoadingNum >= m_iLoadingMax) {
+		m_iLoadingNum = 0;
 	}
 	return S_OK;
 }
@@ -63,18 +67,18 @@ HRESULT			CIdentityPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("octagon_frame"))))) {
+		m_pGameInstance->Find_Textures(TEXT("IdentityReaper"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -104,7 +108,19 @@ HRESULT	CIdentityPannel::Initialize(void* pArg)
 }
 HRESULT			CIdentityPannel::Organize_UI()
 {
-	return S_OK;
+	{
+		CUIObject::UIOBJECT_DESC UIDesc = {};
+		UIDesc.fSizeX = 113.f;
+		UIDesc.fSizeY = 52.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = -m_fY;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityProgressBar>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+			return E_FAIL;
+		}
+	}
+	return S_OK; 
 }
 
 CIdentityPannel* CIdentityPannel::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

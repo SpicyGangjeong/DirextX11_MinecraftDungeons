@@ -1,0 +1,66 @@
+#pragma once
+
+#include "Client_Define.h"
+#include "Hostile.h"
+
+NS_BEGIN(Engine)
+class CFSM;
+class CState;
+NS_END
+
+NS_BEGIN(Client)
+
+class CValtan final : public CHostile
+{
+private:
+	CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CValtan(const CValtan& rhs);
+	virtual ~CValtan() = default;
+
+public:
+	virtual void Priority_Update(_float fTimeDelta) override;
+	virtual void Update(_float fTimeDelta) override;
+	virtual void Late_Update(_float fTimeDelta) override;
+	virtual HRESULT Render() override;
+	virtual void OnCollision(CGameObject* pOther = nullptr)override;
+	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
+private:
+	class CFSM* m_pFSMPart = { nullptr };
+	class CBody_Valtan* m_pBodyPart = { nullptr };
+	class CWeapon_Valtan* m_pWeaponPart = { nullptr };
+	unordered_map<size_t, class CState*>	m_pStates = {};
+
+	CCollider* m_pColliderCom = { nullptr };
+
+	CModel* m_pModel = { nullptr };
+	_bool m_bSkillConductor = { false };
+
+private:
+	HRESULT Bind_ShaderResources() override;
+	virtual HRESULT Initialize_Prototype() override;
+	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Ready_Components(void* pArg);
+	HRESULT Ready_PartObjects();
+	HRESULT Ready_SubParts();
+	void	GazeTarget();
+	void	Ready_States();
+	void	IdleBehavior();
+	void	TackleBehavior();
+	_bool	GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
+	void	Create_TackleHitBox();
+	_bool	SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
+	void	Create_SpinHitBox();
+	void	ApproachToPlayer(_float fDeltaTime);
+	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
+	void	Create_FinalStartHitBox();
+	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
+
+public:
+	static CValtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
+	virtual void Free() override;
+
+	void Describe_Entity() override;
+};
+
+NS_END

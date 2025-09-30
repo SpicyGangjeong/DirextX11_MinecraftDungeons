@@ -18,10 +18,12 @@ public:
 	virtual void Update(_float fTimeDelta);
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
-
-	_bool isDead() const {
-		return m_isDead;
-	}
+	virtual void OnCollision(CGameObject* pOther = nullptr);
+	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);
+	_bool	isDead() const { return m_bDead; }
+	void	Set_Dead() { m_bDead = true; }
+	_uint	Get_ObjectTag() const { return m_iObjectTag; }
+	_uint	GetCollisionID() const { return m_iCollisionID; }
 
 public:
 	template<typename T>
@@ -64,11 +66,13 @@ protected:
 	ID3D11Device*				m_pDevice = { nullptr };
 	ID3D11DeviceContext*		m_pContext = { nullptr };
 	class CGameInstance*		m_pGameInstance = { nullptr };
-	_bool						m_isDead = { false };
 	class CGameObject*			m_pOwner = { nullptr };
 	class CTransform*			m_pTransformCom = { nullptr };
 
 	map<size_t, class CComponent*>		m_Components;
+	_uint	m_iCollisionID = {};
+	_uint	m_iObjectTag = {};
+	_bool	m_bDead = { false };
 protected:
 	virtual HRESULT		Bind_ShaderResources()PURE;
 	virtual HRESULT		Ready_Components(void* pArg);

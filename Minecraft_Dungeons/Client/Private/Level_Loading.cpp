@@ -6,6 +6,9 @@
 
 #include "Level_Logo.h"
 #include "Level_GamePlay.h"
+#include "Level_Woods.h"
+#include "Level_Spiral.h"
+#include "Level_Final.h"
 #include "LoadingCanvas.h"
 
 CLevel_Loading::CLevel_Loading(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -41,8 +44,42 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		case LEVEL::LOGO:
 			pNewLevel = CLevel_Logo::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
-		case LEVEL::GAMEPLAY:
-			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID);
+		case LEVEL::GAMEPLAY: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		} break;
+		case LEVEL::WOODS: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		case LEVEL::SPIRAL: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_Spiral::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		case LEVEL::FINAL: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_Final::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		default:
 			break;
 		}
 
@@ -67,7 +104,7 @@ HRESULT CLevel_Loading::Ready_Layer_BackGround(const _wstring& strLayerTag)
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), strLayerTag, &UIDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingCanvas>(g_iStaticLevel, ENUM_CLASS(LEVEL::LOADING), strLayerTag, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;

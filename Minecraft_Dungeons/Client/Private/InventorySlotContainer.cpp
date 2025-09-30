@@ -18,7 +18,7 @@ void CInventorySlotContainer::UI_Priority_Update(_float fTimeDelta)
 }
 void CInventorySlotContainer::UI_Update(_float fTimeDelta)
 {
-	GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
+	//GUI::Text("%f, %f, %f", m_fMinPosY, m_fRenderStartPosY, m_fMaxPosY);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTexture();
@@ -26,7 +26,8 @@ void CInventorySlotContainer::UI_Update(_float fTimeDelta)
 void CInventorySlotContainer::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		Calc_ScissoringRect();
 		RECT rcCollision = { };
 		/* __super::UI_Late_Update(fTimeDelta) */
@@ -44,7 +45,7 @@ HRESULT CInventorySlotContainer::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -77,18 +78,18 @@ HRESULT			CInventorySlotContainer::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Inventory"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -139,7 +140,7 @@ HRESULT			CInventorySlotContainer::Organize_UI()
 				}
 				UIDesc.fX = (-(m_vTexSize.x * 0.5f) + UIDesc.fSizeX * 0.5f) + ((iPadding + UIDesc.fSizeX) * UIDesc.iCol);
 				UIDesc.fY = (-(m_vTexSize.y * 0.5f) + UIDesc.fSizeY * 0.5f) + ((iPadding + UIDesc.fSizeY) * UIDesc.iRow);
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventorySlot>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this
 					, reinterpret_cast<CGameObject**>(&m_pSlots[UIDesc.iIndex])
 				))) {
 					return E_FAIL;

@@ -14,38 +14,44 @@ private:
 
 public:
 	enum class STAT { POWER, AGILITY, INTELLIGENT, MAXHP, HP, ARMOR, SPEED, RAGE, END };
-	enum class STANCE { STEVE, RAGE, END};
 	enum class CAMERAPOS { TOP, LSHOULDER, RSHOULDER, END};
 	enum class SKILLSLOT { STEVE0, STEVE1, STEVE2, REAPER0, REAPER1, REAPER2, REAPER3, REAPER4, REAPER5, REAPER6, REAPER7, END };
 
 public:
 	HRESULT Update(_float fTimeDelta);
+
+	_float	Modify_Status(_uint iType, _float fVariation);
+
+	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
+	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
+	HRESULT Use_SuperCadenza();
 
 	// UI랑  실제 정보랑 링크
-	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
-	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-	void Change_Level();
-	void Change_Stance();
-	_int Get_Stance() { return ENUM_CLASS(m_eStance); }
-	pair<_float, _int> Get_RageInfo();
-	void Add_Rage(_float fAmount);
+	HRESULT					Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT					Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
+	void					Change_Level();
+	void					Change_Stance();
+	const STANCE*			Get_PlayerStancePtr() { return &m_eStance; }
+	pair<_float, _int>		Get_RageInfo();
+	void					Add_Rage(_float fAmount);
+	HRESULT					UseSkill(_char cKey);
 
 private:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
-	STANCE		m_eStance = STANCE::STEVE;
+	STANCE		m_eStance = STANCE_INITIAL;
 	CAMERAPOS	m_eCamPos = CAMERAPOS::TOP;
 
 	_float		m_fStats[ENUM_CLASS(STAT::END)] = {};
 	_int		m_iRageLevel = { 0 };
 
-	class CSkillIndicator* m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
-	class CSkill* m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
-	class CSkill* m_pSkills[32] = { nullptr };
-	vector<class CItem*> m_InventoryItems = {};
+	class CSkillIndicator*	m_pSkillSlots[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
+	class CSkill*			m_pEquippedSkills[ENUM_CLASS(SKILLSLOT::END)] = { nullptr };
+	class CSkill*			m_pSkills[SKILL_SIZE] = { nullptr };
+	vector<class CItem*>	m_InventoryItems = {};
 
 private:
 	HRESULT Initialize();

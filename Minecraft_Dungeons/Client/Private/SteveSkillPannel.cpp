@@ -27,7 +27,8 @@ void CSteveSkillPannel::UI_Update(_float fTimeDelta)
 void CSteveSkillPannel::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }
@@ -36,7 +37,7 @@ HRESULT CSteveSkillPannel::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -64,18 +65,18 @@ HRESULT			CSteveSkillPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("SkillSide"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -116,7 +117,7 @@ HRESULT			CSteveSkillPannel::Organize_UI()
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		UIDesc.iInputKey = ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0) + i;
 		CSkillSlot** ppResult = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this, reinterpret_cast<CGameObject**>(ppResult)))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkillSlot>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this, reinterpret_cast<CGameObject**>(ppResult)))) {
 			return E_FAIL;
 		}
 		//(*ppResult)

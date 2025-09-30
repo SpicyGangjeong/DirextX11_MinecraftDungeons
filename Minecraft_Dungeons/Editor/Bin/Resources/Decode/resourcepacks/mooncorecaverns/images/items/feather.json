@@ -1,0 +1,34 @@
+[
+  {
+    "Type": "Texture2D",
+    "Name": "feather",
+    "Class": "UScriptClass'Texture2D'",
+    "Properties": {
+      "ImportedSize": {
+        "X": 16,
+        "Y": 16
+      },
+      "LightingGuid": "A49A474E-4ACD0701-661C1791-426D8A3D",
+      "CompressionSettings": "TC_EditorIcon",
+      "LODGroup": "TEXTUREGROUP_Pixels2D"
+    },
+    "SizeX": 16,
+    "SizeY": 16,
+    "PackedData": 1,
+    "PixelFormat": "PF_B8G8R8A8",
+    "FirstMipToSerialize": 0,
+    "Mips": [
+      {
+        "BulkData": {
+          "BulkDataFlags": "BULKDATA_SingleUse | BULKDATA_ForceInlinePayload",
+          "ElementCount": 1024,
+          "SizeOnDisk": 1024,
+          "OffsetInFile": "0xD8A"
+        },
+        "SizeX": 16,
+        "SizeY": 16,
+        "SizeZ": 1
+      }
+    ]
+  }
+]

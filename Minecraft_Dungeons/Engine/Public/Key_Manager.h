@@ -41,6 +41,8 @@ private:
 
 
 private:
+	HANDLE		m_ghWnd;
+
 	_byte		m_byOldKeyState[DIK_MAX+1]; // 255 + 1
 	_byte		m_byNewKeyState[DIK_MAX+1];
 

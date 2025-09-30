@@ -82,7 +82,12 @@ HRESULT CLayer::Clear_Layer()
 
 	return S_OK;
 }
-
+void CLayer::Render_Describe()
+{
+	for (auto& iter : m_ObjectList) {
+		iter->Describe_Entity();
+	}
+}
 void CLayer::Free()
 {
 	__super::Free();

@@ -1,11 +1,13 @@
 ﻿#include "pch.h"
 #include "Key_Manager.h"
+#include "FSM.h"
 
 CKey_Manager::CKey_Manager()
 {
 	ZeroMemory(m_byOldKeyState, sizeof(m_byOldKeyState));
 	ZeroMemory(m_byNewKeyState, sizeof(m_byNewKeyState));
 }
+
 
 bool CKey_Manager::Key_Pressing(int _iKey) const
 {
@@ -110,22 +112,33 @@ _float3 CKey_Manager::Get_MouseMove() const
 
 void CKey_Manager::Update()
 {
-	// 이전 정보를 저장해주고
-	memcpy_s(m_byOldKeyState, sizeof(m_byOldKeyState), m_byNewKeyState, sizeof(m_byNewKeyState));
-	memcpy_s(&m_tOldMouseState, sizeof(m_tOldMouseState), &m_tNewMouseState, sizeof(m_tNewMouseState));
+	if (GetForegroundWindow() == m_ghWnd) {
+		// 이전 상태 저장
+		memcpy_s(m_byOldKeyState, sizeof(m_byOldKeyState), m_byNewKeyState, sizeof(m_byNewKeyState));
+		memcpy_s(&m_tOldMouseState, sizeof(m_tOldMouseState), &m_tNewMouseState, sizeof(m_tNewMouseState));
 
-	// 새로운 값을 읽어들임
-	m_pKeyBoard->GetDeviceState(DIK_MAX + 1, m_byNewKeyState);
-	m_pMouse->GetDeviceState(sizeof(m_tNewMouseState), &m_tNewMouseState);
+		// 장치 상태 읽기
+		HRESULT hrKeyboard = m_pKeyBoard->GetDeviceState(DIK_MAX + 1, m_byNewKeyState);
+		if (FAILED(hrKeyboard)) {
+			m_pKeyBoard->Acquire(); // 다시 획득
+		}
 
-	//GUI::Begin("Mouse_State");
-	//GUI::Text("%d %d %d", m_tNewMouseState.lX, m_tNewMouseState.lY, m_tNewMouseState.lZ);
-	//GUI::Text("%d %d %d", m_tNewMouseState.rgbButtons[0], m_tNewMouseState.rgbButtons[1], m_tNewMouseState.rgbButtons[2]);
-	//GUI::End();
+		HRESULT hrMouse = m_pMouse->GetDeviceState(sizeof(m_tNewMouseState), &m_tNewMouseState);
+		if (FAILED(hrMouse)) {
+			m_pMouse->Acquire(); // 다시 획득
+		}
+	}
+	else {
+		// 비활성화 상태라면 그냥 무시
+		ZeroMemory(m_byNewKeyState, sizeof(m_byNewKeyState));
+		ZeroMemory(&m_tNewMouseState, sizeof(m_tNewMouseState));
+	}
 }
 
 HRESULT CKey_Manager::Initialize(HINSTANCE hInst, HWND hWnd)
 {
+	m_ghWnd = hWnd;
+
 	if (FAILED(DirectInput8Create(hInst, DIRECTINPUT_VERSION, IID_IDirectInput8, (void**)&m_pInputSDK, NULL))) {
 		return E_FAIL;
 	}
@@ -138,7 +151,7 @@ HRESULT CKey_Manager::Initialize(HINSTANCE hInst, HWND hWnd)
 
 	m_pKeyBoard->SetDataFormat(&c_dfDIKeyboard);
 
-	m_pKeyBoard->SetCooperativeLevel(hWnd, DISCL_BACKGROUND | DISCL_NONEXCLUSIVE);
+	m_pKeyBoard->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
 
 	m_pKeyBoard->Acquire();
 
@@ -150,7 +163,7 @@ HRESULT CKey_Manager::Initialize(HINSTANCE hInst, HWND hWnd)
 
 	m_pMouse->SetDataFormat(&c_dfDIMouse2);
 
-	m_pMouse->SetCooperativeLevel(hWnd, DISCL_BACKGROUND | DISCL_NONEXCLUSIVE);
+	m_pMouse->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
 
 	m_pMouse->Acquire();
 
@@ -164,7 +177,7 @@ CKey_Manager* CKey_Manager::Create(HINSTANCE hInstance, HWND hWnd)
 	if (FAILED(pInstance->Initialize(hInstance, hWnd)))
 	{
 		MSG_BOX("Failed to Created : CKey_Manager");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -173,7 +186,7 @@ CKey_Manager* CKey_Manager::Create(HINSTANCE hInstance, HWND hWnd)
 void CKey_Manager::Free()
 {
 	__super::Free();
-	Safe_Release(m_pKeyBoard);
-	Safe_Release(m_pMouse);
-	Safe_Release(m_pInputSDK);
+	SAFE_RELEASE(m_pKeyBoard);
+	SAFE_RELEASE(m_pMouse);
+	SAFE_RELEASE(m_pInputSDK);
 }

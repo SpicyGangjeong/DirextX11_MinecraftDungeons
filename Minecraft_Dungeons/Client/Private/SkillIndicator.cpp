@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include "InfoInstance.h"
 #include "SkillIndicator.h"
 #include "Skill.h"
 
@@ -25,7 +26,8 @@ void CSkillIndicator::UI_Update(_float fTimeDelta)
 void CSkillIndicator::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 		__super::UI_Late_Update(fTimeDelta);
 	}
 }
@@ -37,7 +39,7 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -46,7 +48,7 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, 0, m_pVIBufferCom, "g_Texture"))) {
+	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, 1, m_pVIBufferCom, "g_Texture"))) {
 		return E_FAIL;
 	}
 
@@ -85,13 +87,13 @@ HRESULT			CSkillIndicator::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

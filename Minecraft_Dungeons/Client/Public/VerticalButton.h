@@ -16,8 +16,8 @@ class CVerticalButton final : public CPannel
 {
 public:
 	typedef struct tagVerticalSliderButtonDesc : public CUIObject::UIOBJECT_DESC {
-		_int iMinPosY;
-		_int iMaxPosY;
+		_int iMinPosY{};
+		_int iMaxPosY{};
 	}VERTICALSLIDERBUTTON_DESC;
 private:
 	CVerticalButton(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

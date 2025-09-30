@@ -36,7 +36,8 @@ void CLoadingCanvas::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		SortUI();
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 	list<CPannel*> TempPannelList = m_PannelList;
 	for (auto& iter : TempPannelList) {
@@ -49,7 +50,7 @@ HRESULT CLoadingCanvas::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -68,18 +69,18 @@ HRESULT CLoadingCanvas::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -137,7 +138,7 @@ HRESULT CLoadingCanvas::Organize_UI()
 	UIDesc.fY = (m_fY * 0.75f);
 	UIDesc.fSpeedPerSec = 5.f;
 	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), ENUM_CLASS(LEVEL::LOADING), LAYER_UI, &UIDesc, this))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLoadingPannel>(g_iStaticLevel, ENUM_CLASS(LEVEL::LOADING), LAYER_UI, &UIDesc, this))) {
 		return E_FAIL;
 	}
 	return S_OK;

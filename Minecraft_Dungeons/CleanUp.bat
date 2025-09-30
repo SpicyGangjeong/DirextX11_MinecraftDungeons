@@ -5,12 +5,15 @@ rmdir	.\EngineSDK\Lib\Release\		/s /q
 
 rmdir	.\Engine\Default\x64\			/s /q
 rmdir	.\Client\Default\x64\			/s /q
+rmdir	.\Editor\Default\x64\			/s /q
 
 rmdir	.\Engine\Bin\Debug\				/s /q
 rmdir	.\Client\Bin\Debug\				/s /q
+rmdir	.\Editor\Bin\Debug\				/s /q
 
 rmdir	.\Engine\Bin\Release\			/s /q
 rmdir	.\Client\Bin\Release\			/s /q
+rmdir	.\Editor\Bin\Release\			/s /q
 rmdir	.\.vs\							/s /q
 
 

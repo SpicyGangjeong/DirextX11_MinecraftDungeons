@@ -1,16 +1,9 @@
 
+#include "Engine_Shader_Defines.hlsli"
+
 matrix g_matWorld, g_matView, g_matProj;
 
-texture2D g_Texture;
-
-
-// D3D11_FILTER_MIN_MAG_MIP_POINT;
-// D3D11_FILTER;
-sampler DefaultSampler = sampler_state
-{
-    Filter = MIN_MAG_MIP_LINEAR;
-    
-};
+texture2D g_DiffuseTexture;
 
 struct VS_IN
 {
@@ -56,19 +49,52 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
+    Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
     
     clip(Out.vColor.a - 0.01f);
     
     return Out;
 }
 
-technique11 PosTexTechnique11
+technique11 MeshTechnique11
 {
-    pass PosTexPass
+    pass MeshPass
     {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN();
+    }
+
+    pass RS_NocullPass
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
     }
  
+    pass CubePass
+    {
+        SetRasterizerState(RS_Nocull_Wireframe);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN();
+    }
+
+    pass ALPHABlendPass
+    {
+        SetRasterizerState(RS_Nocull_Wireframe);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN();
+    }
 }

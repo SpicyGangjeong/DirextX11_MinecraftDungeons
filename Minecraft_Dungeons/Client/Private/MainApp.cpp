@@ -2,7 +2,7 @@
 #include "MainApp.h"
 
 #include "GameInstance.h"
-
+#include "InfoInstance.h"
 #include "Level_Loading.h"
 #include "LoadingPannel.h"
 #include "LoadingCanvas.h"
@@ -26,9 +26,10 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.eWindowMode = WINMODE::WIN;
 	EngineDesc.iWinSizeX = g_iWinSizeX;
 	EngineDesc.iWinSizeY = g_iWinSizeY;
-	EngineDesc.iStaticLevel = ENUM_CLASS(LEVEL::STATIC);
+	EngineDesc.iStaticLevel = g_iStaticLevel;
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
+	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
 	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
 		return E_FAIL;
@@ -67,6 +68,7 @@ HRESULT CMainApp::Render()
 
 	m_pGameInstance->Draw();
 	GUI::Render();
+	m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
 	ImGui_ImplDX11_RenderDrawData(GUI::GetDrawData());
 	m_pGameInstance->Render_End();
 
@@ -96,6 +98,9 @@ HRESULT CMainApp::Initialize_Information(ID3D11Device* pDevice, ID3D11DeviceCont
 
 HRESULT CMainApp::Ready_Default_Setting()
 {
+	if (FAILED(m_pGameInstance->Load_Font(TEXT("../Bin/Resources/Fonts/HYHL.spritefont"), TEXT("HYHL")))){
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -111,25 +116,20 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 HRESULT CMainApp::Ready_Prototypes()
 {
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.png"), TEXT("LoadingScreen"), 40))) {
+		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.dds"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.png"), TEXT("loader"), 59))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Terrain.png"), TEXT("Terrain"), 1))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/MyHeight.bmp"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
-		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(g_iStaticLevel, CLoadingPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(ENUM_CLASS(LEVEL::STATIC), CLoadingPannel::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingCanvas>(ENUM_CLASS(LEVEL::STATIC), CLoadingCanvas::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingCanvas>(g_iStaticLevel, CLoadingCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -156,7 +156,7 @@ HRESULT CMainApp::Ready_IMGUI()
 	ifile.open(strFontTag);
 	if (ifile)
 	{
-		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 16.f, NULL, io.Fonts->GetGlyphRangesKorean());
+		font = io.Fonts->AddFontFromFileTTF(strFontTag.c_str(), 10.f, NULL, io.Fonts->GetGlyphRangesKorean());
 	}
 	IM_ASSERT(font != NULL);
 	return S_OK;

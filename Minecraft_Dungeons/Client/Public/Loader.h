@@ -10,6 +10,9 @@ class CGameInstance;
 NS_END
 
 NS_BEGIN(Client)
+class CMarker;
+class CChunk;
+class CTriggerBox;
 
 class CLoader final : public CBase
 {
@@ -22,31 +25,39 @@ public:
 	void Output();
 
 public:
-	_bool isFinished() const {
-		return m_isFinished;
-	}
+	_bool isFinished() const { return m_isFinished; }
+	vector<CMarker*>*		Get_Markers() { return &m_pMarkers; }
+	vector<CChunk*>*		Get_Chunks() { return &m_pChunks; }
+	vector<CTriggerBox*>*	Get_TriggerBox() { return &m_pTriggerBox; }
 
 private:
-	ID3D11Device* m_pDevice = { nullptr };
-	ID3D11DeviceContext* m_pContext = { nullptr };
-	LEVEL				m_eNextLevelID = { LEVEL::END };
+	CGameInstance*			m_pGameInstance = { nullptr };
+	ID3D11Device*			m_pDevice = { nullptr };
+	ID3D11DeviceContext*	m_pContext = { nullptr };
+	LEVEL					m_eNextLevelID = { LEVEL::END };
 
-	HANDLE				m_hThread = {};
+	HANDLE					m_hThread = {};
+	CRITICAL_SECTION		m_CriticalSection = {};
+	_wstring				m_strMessage = {};
+	_bool					m_isFinished = { false };
 
-	_wstring			m_strMessage = {};
-	_bool				m_isFinished = { false };
 
-	CRITICAL_SECTION	m_CriticalSection = {};
+	vector<CMarker*>		m_pMarkers = {};
+	vector<CChunk*>		m_pChunks = {};
+	vector<CTriggerBox*>	m_pTriggerBox = {};
 
-	CGameInstance* m_pGameInstance = { nullptr };
 
 private:
 	HRESULT Initialize(LEVEL eNextLevelID);
 	HRESULT Loading_For_Logo();
 	HRESULT Loading_For_GamePlay();
+	HRESULT Loading_For_Woods();
+	HRESULT Loading_For_SPIRAL();
+	HRESULT Loading_For_FINAL();
 
 
-
+private:
+	HRESULT LoadMapInfoAsBianary();
 public:
 	static CLoader* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eNextLevelID);
 	virtual void Free() override;

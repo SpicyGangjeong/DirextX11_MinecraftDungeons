@@ -2,8 +2,12 @@
 #include "Client_Define.h"
 #include "Base.h"
 
+NS_BEGIN(Engine)
+class CGameInstance;
+class CCell;
+NS_END
+
 NS_BEGIN(Client)
-class CPlayerInfo;
 
 class CInfoInstance final : public CBase
 {
@@ -17,22 +21,49 @@ public:
 	void Release_Informations();
 
 public:
+	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
+	_char m_szMapName[ENUM_CLASS(LEVEL::END)][_MAX_PATH] = {
+		"Level_STATIC",
+		"Level_LOADING",
+		"Level_BACKUP",
+		"Level_LOGO",
+		"Level_LOBY",
+		"Level_02",
+		"Level_03",
+		"Level_04",
+		"Level_05",
+	};
+
+
+public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level();
+	void Push_Cells(vector<CCell*>* Cells);
+	_float4* Get_BeforeMousePickedCellPos();
+	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
+	_float	Modify_Status(_uint iType, _float fVariation = 0.f);
+	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
+	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
 	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
 	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
 	void Change_Stance();
-	_int Get_Stance();
 	pair<_float, _int> Get_RageInfo();
-	void Add_Rage(_float fAmount);
+	const STANCE* Get_StancePtr();
+	HRESULT UseSkill(_char cKey);
+	HRESULT Use_SuperCadenza();
 private:
-	ID3D11Device* m_pDevice = { nullptr };
-	ID3D11DeviceContext* m_pContext = { nullptr };
-	CPlayerInfo* m_pPlayerInfo = { nullptr };
+	ID3D11Device*			m_pDevice = { nullptr };
+	ID3D11DeviceContext*	m_pContext = { nullptr };
+
+	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
+	CGameInstance*			m_pGameInstance = { nullptr };
+	_float4					m_vPrevPickedCellPos = { };
+	
+	vector<CCell*>			m_pCurrentCells = { nullptr };
 
 public:
 	virtual void Free() override;

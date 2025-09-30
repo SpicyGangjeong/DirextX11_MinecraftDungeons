@@ -16,6 +16,7 @@ public:
 	HRESULT Add_GameObject(class CGameObject* _pGameObject);
 	void	Clear_DeadObj();
 	HRESULT Clear_Layer();
+	void Render_Describe();
 public:
 	virtual void Free() override;
 	static CLayer* Create();
@@ -47,23 +48,6 @@ public:
 			}
 		}
 		return nullptr;
-	}
-	template<typename T>
-	vector<T*>* Get_Objects()
-	{
-		vector<T*>* objVector = (new vector<T*>);
-		objVector->reserve(m_ObjectList.size());
-		size_t index = 0;
-		for (auto& iter : m_ObjectList)
-		{
-			if (typeid(*iter) == typeid(T))
-			{
-				objVector->push_back(dynamic_cast<T*>(iter));
-				SAFE_ADDREF(iter);
-			}
-		}
-		objVector->shrink_to_fit();
-		return objVector;
 	}
 private:
 	class CGameInstance* m_pGameInstance = { nullptr };

@@ -1,12 +1,15 @@
 ﻿#include "pch.h"
 #include "Prototype_Manager.h"
+#include "GameInstance.h"
 
 CPrototype_Manager::CPrototype_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice(pDevice),
-	m_pContext(pContext)
+	m_pContext(pContext),
+	m_pGameInstance { CGameInstance::GetInstance() }
 {
 	SAFE_ADDREF(m_pDevice);
 	SAFE_ADDREF(m_pContext);
+	SAFE_ADDREF(m_pGameInstance);
 }
 
 HRESULT CPrototype_Manager::Initialize(_uint iNumLevels)
@@ -16,6 +19,9 @@ HRESULT CPrototype_Manager::Initialize(_uint iNumLevels)
 	m_pPrototypes = new map<size_t, CBase*>[iNumLevels];
 
 	if (FAILED(Ready_StaticComponents())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_EngineAssets())) {
 		return E_FAIL;
 	}
 
@@ -45,7 +51,7 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CVIBuffer_Rect>(g_iStaticLevel, CVIBuffer_Rect::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Height1.bmp"))))) {
+	if (FAILED(Add_Prototype<CVIBuffer_Cube>(g_iStaticLevel, CVIBuffer_Cube::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Prototype<CShader>(g_iStaticLevel, CShader::Create(m_pDevice, m_pContext)))) {
@@ -58,6 +64,31 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 		return E_FAIL;
 	}
 	if (FAILED(Add_Prototype<CModel>(g_iStaticLevel, CModel::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CVIBuffer_ChunkTerrain>(g_iStaticLevel, CVIBuffer_ChunkTerrain::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CVIBuffer_CellDot>(g_iStaticLevel, CVIBuffer_CellDot::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CNavigation>(g_iStaticLevel, CNavigation::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CCollider>(g_iStaticLevel, CCollider::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CPrototype_Manager::Ready_EngineAssets()
+{
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
+		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
+		TEXT("FX_DEFERRED"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -91,4 +122,5 @@ void CPrototype_Manager::Free()
 
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
+	SAFE_RELEASE(m_pGameInstance);
 }

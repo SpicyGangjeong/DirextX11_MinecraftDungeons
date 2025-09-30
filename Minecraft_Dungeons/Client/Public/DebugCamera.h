@@ -10,7 +10,7 @@ class CDebugCamera final : public CCamera
 public:
 	typedef struct tagCamera_Debug : public CCamera::CAMERA_DESC
 	{
-		_float		fMouseSensor;
+		_float		fMouseSensor{};
 	}CAMERA_DEBUG_DESC;
 private:
 	CDebugCamera(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -24,13 +24,16 @@ public:
 	virtual HRESULT Render() override;
 
 private:
+	_bool m_bMovable = true;
 	_float m_fMouseSensor = {};
+	_float4x4 m_matInitial = {};
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	HRESULT Bind_ShaderResources() override;
+	void Set_InitialPos();
 
 public:
 	static CDebugCamera* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -18,6 +18,10 @@ public:
 	HRESULT Draw();
 	void Clear_Resources(_uint iLevelIndex);
 
+	_float Random_Normal();
+	_float Random_Float(_float fMin, _float fMax);
+	_int   Random_Int(_int iMin, _int iMax);
+
 #pragma region GRAPHIC_DEVICE
 public:
 	void Render_Begin(const _float4* pClearColor);
@@ -38,6 +42,8 @@ public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
 	_uint	Get_CurrentLevelID();
 	_uint	Get_NextLevelID();
+	_bool	Check_LevelShouldChange();
+	void	Set_LevelToChange();
 #pragma endregion
 
 #pragma region PROTOTYPE_MANAGER
@@ -72,7 +78,7 @@ public:
 	}
 
 	class CLayer* Get_Layer(_uint iLayerLevelIndex, const _wstring& strLayerTag);
-
+	void Render_Describe();
 	//void MoveLayerTo(_uint SourceLevel, _uint DestinationLevel, const _wstring& strLayerTag);
 	//void MovePlayerReosorcesToLayer(_uint SourceLevel, _uint DestinationLevel);
 	void Clear_Objects_With_Layers(_uint iLevelIndex);
@@ -81,19 +87,27 @@ public:
 
 
 #pragma region RENDERER
-	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
+	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
 
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #pragma endregion
 
 #pragma region ASSET_MANAGER
+	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
+	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColorr = XMVectorSet(1.f, 1.f, 1.f, 1.f));
+	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
+	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
-	HRESULT Load_Meshes(const _char* pMeshesFilePath, const _wstring& wstrMeshesKey);
-	vector<class CMesh*>* Find_Meshes(const _wstring& wstrMeshesKey);
+	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
+	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
+	//HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
+#ifdef EDITOR_PROJECT
+	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
+#endif // EDITOR_PROJECT
+
 #pragma endregion
 
 #pragma region KEY_MANAGER
@@ -112,6 +126,10 @@ public:
 	POINT	Get_MouseViewPortPos();
 	_bool	Toggle_MouseCenter();
 	_float3		Get_MouseMove();
+	void    Picking();
+	HRESULT Ray_WorldToLocal(_fmatrix* InvWorldMatrix);
+	_bool   MousePicking_InLocalSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
+	_bool   MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
 #pragma endregion
 
 #pragma region PIPELINE
@@ -119,6 +137,34 @@ public:
 	const _float4x4* Get_Transform_Float4x4(D3DTS eState);
 	_matrix Get_Transform_Matrix(D3DTS eState);
 	const _float4* Get_CamPosition();
+#pragma endregion
+#pragma region LIGHT_MANAGER
+	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
+	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
+#pragma endregion
+#pragma region COLLIDER_MANAGER
+	HRESULT Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding);
+	void	Refresh_Collider_Manager();
+	void	Collide(_uint iCollideGroupA, _uint iCollideGroupB);
+#pragma endregion
+#pragma region OBSTACLE_MANAGER
+	HRESULT Register_Region(_float2 vCurrentPos, _float vRadius);
+	HRESULT IsMove(_fvector vCurrentPos, _fvector vCurrentDir, _float fRadius, _vector& vCorrectDir);
+#pragma endregion
+#pragma region RENDERTARGET_MANAGER
+	HRESULT Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor);
+	HRESULT Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey);
+	HRESULT Begin_MRT(const _wstring& strMultiRenderTargetKey);
+	HRESULT End_MRT();
+#ifdef _DEBUG
+	HRESULT Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY);
+	HRESULT Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer);
+#endif // _DEBUG
+#pragma endregion
+#pragma region CAMERA_MANAGER
+	HRESULT Clear_Cameras(_uint iLevel);
+	HRESULT Add_Camera(_uint iLevel, class CCamera* pCamera, const _wstring& strCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey);
 #pragma endregion
 
 private:
@@ -133,7 +179,11 @@ private:
 	class CMouse_Manager*			m_pMouse_Manager = { nullptr };
 	class CKey_Manager*				m_pKey_Manager = { nullptr };
 	class CPipeLine*				m_pPipeLine = { nullptr };
-
+	class CLight_Manager*			m_pLight_Manager = { nullptr };
+	class CCollider_Manager*		m_pCollider_Manager = { nullptr };
+	class CObstacle_Manager*		m_pObstacle_Manager = { nullptr };
+	class CRenderTarget_Manager*	m_pRenderTarget_Manager = { nullptr };
+	class CCamera_Manager*			m_pCamera_Manager = { nullptr };
 #ifdef _DEBUG
 private:
 	_float							m_fTimer_PriorityUpdate = { 0.f };

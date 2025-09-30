@@ -1,0 +1,187 @@
+﻿#pragma once
+
+#include "Base.h"
+
+#include "Editor_Define.h"
+
+NS_BEGIN(Editor)
+
+class CInformation final :public CBase
+{
+	DECLARE_SINGLETON(CInformation)
+private:
+	CInformation();
+	virtual ~CInformation() = default;
+public:
+	const char* const	m_szModelPaths[MODEL_CNT] = {
+		/*00*/	"../Bin/Resources/Models/Player/player.fbx",
+		/*01*/	"../Bin/Resources/Models/AssassinArmor/AssassinArmor.fbx",
+		/*02*/	"../Bin/Resources/Models/Fiona/Fiona.fbx",
+		/*03*/	"../Bin/Resources/Models/Box/Box.fbx",
+		/*04*/	"../Bin/Resources/Models/VIAPET/VIAPET.fbx",
+		/*05*/	"../Bin/Resources/Models/Reaper/Reaper.fbx",
+		/*06*/	"../Bin/Resources/Models/Coral_Blue/Coral_Blue.fbx",
+		/*07*/	"../Bin/Resources/Models/Valtan/Valtan.fbx",
+		/*08*/	"../Bin/Resources/Models/Dagger/dagger.fbx",
+		/*09*/	"../Bin/Resources/Models/Reaper_Dagger/Reaper_Dagger.fbx",
+		/*10*/	"../Bin/Resources/Models/RedStoneMonstrosity/RedStoneMonstrosity.fbx",
+		/*11*/	"../Bin/Resources/Models/TNTBox/TNTBox.fbx",
+		/*12*/	"../Bin/Resources/Models/Bat/Bat.fbx",
+		/*13*/	"../Bin/Resources/Models/Skeleton/Skeleton.fbx",
+		/*14*/	"../Bin/Resources/Models/Bow/Bow.fbx",
+		/*15*/	"../Bin/Resources/Models/Valtan_Weapon/Valtan_Weapon.fbx",
+		/*16*/	"../Bin/Resources/Models/Chess_Rook_Statue/Chess_Rook_Statue.fbx",
+		/*17*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
+		/*18*/	"../Bin/Resources/Models/MobSpawner/MobSpawner.fbx",
+		/*19*/	"../Bin/Resources/Models/Arrow/Arrow.fbx",
+		/*20*/	"../Bin/Resources/Models/Emerald/Emerald.fbx",
+	};
+	const char* const	m_szModelKeys[MODEL_CNT] = {
+		/*00*/		"Desc_Player",
+		/*01*/		"Desc_AssassinArmor",
+		/*02*/		"Desc_Fiona",
+		/*03*/		"Desc_Box",
+		/*04*/		"Desc_VIAPET",
+		/*05*/		"Desc_Reaper",
+		/*06*/		"Desc_Coral_Blue",
+		/*07*/		"Desc_Valtan",
+		/*08*/		"Desc_Dagger",
+		/*09*/		"Desc_Reaper_Dagger",
+		/*10*/		"Desc_RedStoneMonstosity",
+		/*11*/		"Desc_TNTBox",
+		/*12*/		"Desc_Bat",
+		/*13*/		"Desc_Skeleton",
+		/*14*/		"Desc_Bow",
+		/*15*/		"Desc_Valtan_Weapon",
+		/*16*/		"Desc_Chess_Rook_Statue",
+		/*17*/		"Desc_Zombie",
+		/*18*/		"Desc_MobSpawner",
+		/*19*/		"Desc_Arrow",
+		/*20*/		"Desc_Emerald",
+	};
+	const MODEL	m_eModelTypes[MODEL_CNT] = {
+		/*00*/		MODEL::ANIM,
+		/*01*/		MODEL::NONANIM,
+		/*02*/		MODEL::ANIM,
+		/*03*/		MODEL::NONANIM,
+		/*04*/		MODEL::ANIM,
+		/*05*/		MODEL::ANIM,
+		/*06*/		MODEL::NONANIM,
+		/*07*/		MODEL::ANIM,
+		/*08*/		MODEL::NONANIM,
+		/*09*/		MODEL::NONANIM,
+		/*10*/		MODEL::ANIM,
+		/*11*/		MODEL::NONANIM,
+		/*12*/		MODEL::ANIM,
+		/*13*/		MODEL::ANIM,
+		/*14*/		MODEL::ANIM,
+		/*15*/		MODEL::ANIM,
+		/*16*/		MODEL::NONANIM,
+		/*17*/		MODEL::ANIM,
+		/*18*/		MODEL::ANIM,
+		/*19*/		MODEL::NONANIM,
+		/*20*/		MODEL::NONANIM,
+	};
+	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
+		/*00*/		0,
+		/*01*/		0,
+		/*02*/		3,
+		/*03*/		0,
+		/*04*/		16,
+		/*05*/		2,
+		/*06*/		0,
+		/*07*/		2,
+		/*08*/		0,
+		/*09*/		0,
+		/*10*/		2,
+		/*11*/		0,
+		/*12*/		2,
+		/*13*/		2,
+		/*14*/		0,
+		/*15*/		1,
+		/*16*/		0,
+		/*17*/		2,
+		/*18*/		0,
+		/*19*/		0,
+		/*20*/		0,
+	};
+
+	const char* const m_szObjectGroupPaths[1] = {
+		"../Bin/Resources/Decode/lovika/objectgroups/"
+	};
+	const char* const m_szResourcePackPaths[1] = {
+		"../Bin/Resources/Decode/resourcepacks/"
+	};
+	const char* const m_szLevelPaths[1] = {
+		"../Bin/Resources/Decode/lovika/levels/"
+	};
+	const char* const m_szMapSavePath[1] = {
+		"../Bin/Resources/Maps/"
+	};
+
+	_char m_szMapName[_MAX_PATH] = "Level_02";	// 저장될 맵 이름
+
+	const char* const	m_szLevelMember[12] = {
+		"id",
+		"resource-packs",
+		"object-groups",
+		"objectives",
+		"stretches",
+		"mob-groups",
+		"props",
+		"tiles",
+		"prop-groups",
+		"tile-groups",
+		"challenges",
+		"dungeons",
+	};
+	const char* const	m_szObjectGroupMember[15] = {
+		"id",
+		"blocks",
+		"boundaries",
+		"walkable-plane",
+		"height-plane",
+		"region-plane",
+		"region-y-plane",
+		"pos",
+		"size",
+		"y",
+		"doors",
+		"is-leaky",
+		"locked",
+		"regions",
+		"tags"
+	};
+	const char* const m_szCellAttributes[ENUM_CLASS(CELL_ATTRIBUTE::END)] = {
+		"WALKABLE",
+		"DROPPABLE",
+		"DAMMAGABLE",
+	};
+
+	set<_string> m_PathObjectGroupMember;
+	set<_string> m_TilesMember;
+	map<_string , ObjectGroupMember> m_ObjectGroupMember;
+
+
+public:
+	void DecodeJson_Level(_string strPath);
+	void LimitJson_Tiles();
+	void DecodeJson_ObjectGroups(_string strPath);
+	void Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut);
+
+private:
+	JsonLoadResult LoadJsonFile(_string strPath);
+	void ParseBlocks(_string& value);
+	vector<_ubyte> DecompressZLibString(const string& b64);
+	vector<_ubyte> Base64Decode_WinCrypt(const string& b64);
+	vector<_ubyte> ZlibInflate(const vector<_ubyte>& in);
+
+private:
+	vector<_string> m_pObjectGroup = { };
+	vector<_string> m_pSelectedObjectGroup = { };
+
+
+};
+
+
+NS_END

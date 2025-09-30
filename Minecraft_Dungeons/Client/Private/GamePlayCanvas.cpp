@@ -3,6 +3,8 @@
 
 #include "GameInstance.h"
 #include "HotBarPannel.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 #include "InventoryPannel.h"
 
 CGamePlayCanvas::CGamePlayCanvas(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -37,7 +39,8 @@ void CGamePlayCanvas::UI_Late_Update(_float fTimeDelta)
 {
 	if (m_bVisible) {
 		SortUI();
-		m_pGameInstance->Add_RenderGroup(RENDER::UI, this);
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::UI, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 	list<CPannel*> TempPannelList = m_PannelList;
 	for (auto& iter : TempPannelList) {
@@ -50,7 +53,7 @@ HRESULT CGamePlayCanvas::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(2))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -61,9 +64,9 @@ HRESULT CGamePlayCanvas::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(ENUM_CLASS(LEVEL::STATIC),
+	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_POSTEX"))))) {
+		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -119,7 +122,7 @@ HRESULT CGamePlayCanvas::Organize_UI()
 		UIDesc.fY = m_fY - (UIDesc.fSizeY * 0.5f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHotBarPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}
@@ -131,9 +134,25 @@ HRESULT CGamePlayCanvas::Organize_UI()
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(ENUM_CLASS(LEVEL::STATIC), NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CInventoryPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
+	}
+	{
+
+		CInfoInstance::GetInstance()->Skill_Equip(8, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER0));
+		CInfoInstance::GetInstance()->Skill_Equip(4, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER1));
+		CInfoInstance::GetInstance()->Skill_Equip(12, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER2));
+		CInfoInstance::GetInstance()->Skill_Equip(21, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
+
+		CInfoInstance::GetInstance()->Skill_Equip(14, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER4));
+		CInfoInstance::GetInstance()->Skill_Equip(15, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER5));
+		CInfoInstance::GetInstance()->Skill_Equip(16, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER6));
+		CInfoInstance::GetInstance()->Skill_Equip(13, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER7));
+
+		CInfoInstance::GetInstance()->Skill_Equip(26, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE0));
+		CInfoInstance::GetInstance()->Skill_Equip(27, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE1));
+		CInfoInstance::GetInstance()->Skill_Equip(28, ENUM_CLASS(CPlayerInfo::SKILLSLOT::STEVE2));
 	}
 	return S_OK;
 }

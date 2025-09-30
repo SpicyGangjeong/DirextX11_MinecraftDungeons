@@ -7,9 +7,23 @@ namespace Client {
 #ifndef TEXT
 #define TEXT(quote) __TEXT(quote)
 #endif // !TEXT
+	
+
+#pragma region AVOID_MAGIC_NUMBER
+#define STANCE_INITIAL		STANCE::STEVE
+#pragma endregion
 
 
+#pragma region FX_NAME
+#define FX_ANIMMESH			TEXT("FX_ANIMMESH")
+#define FX_MESH				TEXT("FX_MESH")
+#define FX_POSTEX			TEXT("FX_POSTEX")
+#define FX_NORTEX			TEXT("FX_NORTEX")
+#define FX_CUBEMESH			TEXT("FX_CUBEMESH")
+#define FX_CELL				TEXT("FX_CELL")
+#define FX_DEFERRED			TEXT("FX_DEFFERED")
 
+#pragma endregion
 
 #pragma region MACRO_PROTOTYPE
 #define CURRENT_LEVEL	m_pGameInstance->Get_CurrentLevelID()
@@ -23,11 +37,7 @@ namespace Client {
 
 #pragma endregion
 #pragma region MACRO_LAYER
-
-#define LAYER_FLOOR			TEXT("Layer_Floor")
-#define LAYER_WALL			TEXT("Layer_Wall")
 #define LAYER_CUBE			TEXT("Layer_Cube")
-#define LAYER_EDITOR_CAMERA TEXT("Layer_Editor_Camera")
 #define LAYER_BACKGROUND	TEXT("Layer_BackGround")
 #define LAYER_MARKER		TEXT("Layer_Marker")
 #define LAYER_PLAYER		TEXT("Layer_Player")
@@ -36,6 +46,14 @@ namespace Client {
 #define LAYER_UI			TEXT("Layer_UI")
 #define LAYER_EFFECT		TEXT("Layer_Effect")
 #define LAYER_HITBOX		TEXT("Layer_HitBox")
+#define LAYER_CHUNK			TEXT("Layer_Chunk")
+#define LAYER_CELL			TEXT("Layer_Cell")
+#define LAYER_PORTAL		TEXT("Layer_Portal")
+#define LAYER_FONT			TEXT("Layer_Font")
+#define LAYER_TRIGGER		TEXT("Layer_Trigger")
+#define LAYER_PROJECTILE	TEXT("Layer_Projectile")
+#define LAYER_REGION		TEXT("Layer_Region")
+#define LAYER_ITEM			TEXT("Layer_Item")
 
 
 #pragma endregion
@@ -47,6 +65,7 @@ namespace Client {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
+#define SKILL_SIZE			32
 
 #pragma endregion
 }

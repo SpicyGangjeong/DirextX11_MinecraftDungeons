@@ -1,18 +1,20 @@
-﻿#pragma once
+#pragma once
 
 #include "Client_Define.h"
 #include "GameObject.h"
-
 NS_BEGIN(Engine)
-class CVIBuffer_Terrain;
-class CTexture;
-class CShader;
+class CCell;
+class CNavigation;
 NS_END
 
 NS_BEGIN(Client)
 
-class CTerrain final : public CGameObject
+class CTerrain : public CGameObject
 {
+public:
+	typedef struct tagTerrainDesc {
+		vector<CCell*>* pCells = { nullptr };
+	}TERRAIN_DESC;
 private:
 	CTerrain(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CTerrain(const CTerrain& rhs);
@@ -25,9 +27,8 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	CVIBuffer_Terrain* m_pVIBufferCom = { nullptr };
-	CTexture* m_pTextureCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
+	vector<CCell*>		m_pCells = {};
+	CNavigation*		m_pNavigationCom = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
