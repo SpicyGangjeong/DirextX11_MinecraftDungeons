@@ -30,8 +30,8 @@ public:
 		"Level_LOBY",
 		"Level_02",
 		"Level_03",
-		"Level_TOWER",
-		"Level_REDSTONEMONSTROSITY",
+		"Level_04",
+		"Level_05",
 	};
 
 
@@ -54,7 +54,7 @@ public: // INFO_PLAYER
 	pair<_float, _int> Get_RageInfo();
 	const STANCE* Get_StancePtr();
 	HRESULT UseSkill(_char cKey);
-
+	HRESULT Use_SuperCadenza();
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };

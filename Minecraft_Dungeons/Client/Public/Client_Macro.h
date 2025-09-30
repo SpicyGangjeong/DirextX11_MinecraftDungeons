@@ -52,6 +52,8 @@ namespace Client {
 #define LAYER_FONT			TEXT("Layer_Font")
 #define LAYER_TRIGGER		TEXT("Layer_Trigger")
 #define LAYER_PROJECTILE	TEXT("Layer_Projectile")
+#define LAYER_REGION		TEXT("Layer_Region")
+#define LAYER_ITEM			TEXT("Layer_Item")
 
 
 #pragma endregion

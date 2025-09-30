@@ -121,7 +121,30 @@ public:
 
 		return screen;
 	}
+	static _bool ContainsString(const char* source, const char* keyword) {
+		if (!source || !keyword) {
+			return false;
+		}
+		return (strstr(source, keyword) != nullptr);
+	}
+	static void MatrixLerp(_float fRatio, _float4x4* pMatOrigin, _float4x4* pMatTarget, _float4x4& matOut) {
+		if (0.f > fRatio) {
+			fRatio = 0.f;
+		}
+		if (1.f < fRatio) {
+			fRatio = 1.f;
+		}
+		_vector vTargetScale{}, vTargetRotq{}, vTargetTrans{};
+		_vector vOriginScale{}, vOriginRotq{}, vOriginTrans{};
+		XMMatrixDecompose(&vTargetScale, &vTargetRotq, &vTargetTrans, XMLoadFloat4x4(pMatTarget));
+		XMMatrixDecompose(&vOriginScale, &vOriginRotq, &vOriginTrans, XMLoadFloat4x4(pMatOrigin));
 
+		vTargetScale	= XMVectorLerp(vOriginScale, vTargetScale, fRatio);
+		vTargetRotq		= XMQuaternionSlerp(vOriginRotq, vTargetRotq, fRatio);
+		vTargetTrans	= XMVectorLerp(vOriginTrans, vTargetTrans, fRatio);
+
+		XMStoreFloat4x4(&matOut, (XMMatrixAffineTransformation(vTargetScale, XMVectorZero(), vTargetRotq, vTargetTrans)));
+	}
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)
 	{

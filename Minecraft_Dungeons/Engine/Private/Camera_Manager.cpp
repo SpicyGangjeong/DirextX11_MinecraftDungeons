@@ -33,15 +33,20 @@ HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey)
     if (nullptr == pCamera) {
         return E_FAIL;
     }
+    pair<_float4, _float3> pairTransitionInfo = { };
     if (nullptr != m_pCurrentMainCamera) {
-        m_pCurrentMainCamera->DeActive_Camera();
+        m_pCurrentMainCamera->DeActive_Camera(pairTransitionInfo);
         SAFE_RELEASE(m_pCurrentMainCamera);
     }
+    else {
+        XMStoreFloat4(&pairTransitionInfo.first, XMQuaternionIdentity());
+    }
+
     {
         m_pCurrentMainCamera = pCamera;
     }
     {
-        m_pCurrentMainCamera->Active_Camera();
+        m_pCurrentMainCamera->Active_Camera(pairTransitionInfo);
         SAFE_ADDREF(m_pCurrentMainCamera);
     }
     return E_NOTIMPL;

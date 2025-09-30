@@ -5,16 +5,16 @@
 
 NS_BEGIN(Client)
 
-class CCamera_TopView final : public CCamera
+class CCamera_Gaze final : public CCamera
 {
 public:
-	typedef struct tagCamera_TopView : public CCamera::CAMERA_DESC
+	typedef struct tagCamera_Gaze : public CCamera::CAMERA_DESC
 	{
-	}CAMERA_TOPVIEW_DESC;
+	}CAMERA_GAZE_DESC;
 private:
-	CCamera_TopView(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CCamera_TopView(const CCamera_TopView& rhs);
-	virtual ~CCamera_TopView() = default;
+	CCamera_Gaze(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CCamera_Gaze(const CCamera_Gaze& rhs);
+	virtual ~CCamera_Gaze() = default;
 
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
@@ -29,7 +29,7 @@ private:
 	HRESULT Bind_ShaderResources() override;
 
 public:
-	static CCamera_TopView* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CCamera_Gaze* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;

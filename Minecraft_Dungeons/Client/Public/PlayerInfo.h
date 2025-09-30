@@ -21,12 +21,12 @@ public:
 	HRESULT Update(_float fTimeDelta);
 
 	_float	Modify_Status(_uint iType, _float fVariation);
-	
 
 	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
+	HRESULT Use_SuperCadenza();
 
 	// UI랑  실제 정보랑 링크
 	HRESULT					Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);

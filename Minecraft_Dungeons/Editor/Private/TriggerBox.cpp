@@ -48,7 +48,7 @@ void CTriggerBox::Late_Update(_float fTimeDelta)
 HRESULT CTriggerBox::Render()
 {
 #ifdef _DEBUG
-	m_pColliderCom->Render();
+	m_pColliderCom->Render(_float3(0.f, 1.f, 1.f));
 #endif
 	return S_OK;
 }

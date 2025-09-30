@@ -7,6 +7,8 @@
 #include "Level_Logo.h"
 #include "Level_GamePlay.h"
 #include "Level_Woods.h"
+#include "Level_Spiral.h"
+#include "Level_Final.h"
 #include "LoadingCanvas.h"
 
 CLevel_Loading::CLevel_Loading(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
@@ -58,6 +60,26 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
 			pNewLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		}
+			break;
+		case LEVEL::SPIRAL: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_Spiral::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		case LEVEL::FINAL: 
+		{
+			CLIENT_LEVEL_DESC Desc = {};
+			Desc.pChunks		= m_pLoader->Get_Chunks();
+			Desc.pMarkers		= m_pLoader->Get_Markers();
+			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
+			pNewLevel = CLevel_Final::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		default:
 			break;
 		}
 

@@ -60,7 +60,7 @@ namespace Editor {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
-#define MODEL_CNT			20
+#define MODEL_CNT			21
 
 #pragma endregion
 }

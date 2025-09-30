@@ -125,6 +125,12 @@ const STANCE* CInfoInstance::Get_StancePtr()
 HRESULT CInfoInstance::UseSkill(_char cKey) {
 	return m_pPlayerInfo->UseSkill(cKey);
 }
+
+HRESULT CInfoInstance::Use_SuperCadenza()
+{
+	return m_pPlayerInfo->Use_SuperCadenza();
+}
+
 pair<_float, _int> CInfoInstance::Get_RageInfo()
 {
 	return m_pPlayerInfo->Get_RageInfo();

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Player.h"
 #include "Body_Reaper.h"
 #include "Weapon_Steve.h"
@@ -24,12 +24,15 @@
 #include "State_Player_ShadowTrap.h"
 #include "State_Player_GlowingBrand.h"
 #include "State_Player_SilentSmasher.h"
+#include "State_Player_Cadenza.h"
 #include "State_Player_ShadowDot.h"
 #include "HitBox.h"
 #include "Skill_Nightmare_Second.h"
 #include "FontObject_Damage.h"
 #include "CamPosition_Player.h"
-#include "CameraArm.h"
+#include "CamPosition_Cinematic.h"
+#include "CamPosition_Arm.h"
+#include "TNT.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -116,6 +119,12 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pTNT) {
+		if (m_pTNT->isDead()) {
+			SAFE_RELEASE(m_pTNT);
+			m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+		}
+	}
 	if (nullptr != m_pNightmareTarget) {
 		if (true == m_pNightmareTarget->isDead() || (CInfoInstance::GetInstance()->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
 			m_pNightmareTarget = nullptr;
@@ -127,6 +136,11 @@ void CPlayer::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Up(DIK_2)) {
 		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"));
 	}
+	if (m_pGameInstance->Key_Up(DIK_3)) {
+		CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
+	}
+
+
 
 	__super::Update(fTimeDelta);
 
@@ -160,23 +174,23 @@ void CPlayer::OnCollision(CGameObject* pOther)
 {
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		_u64Flag damageType = pHitBox->Get_DamageType();
+		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		//_u64Flag damageType = pHitBox->Get_DamageType();
 
-		// 넉백 혹은 그랩 공격이라면
-		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
+		//// 넉백 혹은 그랩 공격이라면
+		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
 
-		}
-		else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
+		//}
+		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
 
-		}
-		// 다친 상태가 아니라면
-		if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
-			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-		}
-		_float fDamage = pHitBox->Get_Damage();
-		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		Get_Dammage(fDamage, bCritical);
+		//}
+		//// 다친 상태가 아니라면
+		//if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
+		//	m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+		//}
+		//_float fDamage = pHitBox->Get_Damage();
+		//_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		//Get_Dammage(fDamage, bCritical);
 	}
 	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 
@@ -218,6 +232,36 @@ void CPlayer::BackStep()
 	m_pTransformCom->Set_State(STATE::POSITION, vNewPos);
 	m_pTransformCom->LookAt(vTargetPos);
 	m_pNavigationCom->Set_CurrentCellIndex(pTargetNavigation->Get_CurrentCellIndex());
+}
+
+HRESULT CPlayer::ThrowTNT()
+{
+	if (nullptr == m_pTNT) {
+		return E_FAIL;
+	}
+
+	_float3 vDirection = {};
+	{
+		_vector vDir = m_pTransformCom->Get_State(STATE::LOOK);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		XMVECTOR vTilted = XMVector3Normalize(
+			XMVectorLerp(vDir, vUp, 0.28f)
+		);
+		XMStoreFloat3(&vDirection, vTilted);
+	}
+	m_pTNT->Throw(vDirection, m_pNavigationCom->Get_CurrentCellIndex(), m_pNavigationCom->Get_CellPtr());
+	SAFE_RELEASE(m_pTNT);
+	m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+	return S_OK;
+}
+
+void CPlayer::EquipTNT()
+{
+	if (nullptr != m_pTNT) {
+		return;
+	}
+	m_pGameInstance->Add_GameObject_ToLayer<CTNT>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PROJECTILE, nullptr, this, (CGameObject**) & m_pTNT);
+	SAFE_ADDREF(m_pTNT);
 }
 
 HRESULT CPlayer::Ready_PartObjects()
@@ -317,7 +361,7 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
-		CCameraArm::CameraArm_DESC Desc{};
+		CCamPosition_Arm::CameraArm_DESC Desc{};
 		XMStoreFloat3(&Desc.fAt, m_pTransformCom->Get_State(STATE::POSITION));
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fEye = { 0.f, 20.f, -10.f };
@@ -325,7 +369,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fDistance = 20.f;
 		Desc.pParentTransform = m_pTransformCom;
 
-		if (FAILED(Add_PartObject<CCameraArm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
+		if (FAILED(Add_PartObject<CCamPosition_Arm>("Cam_TopDown_Follow", g_iStaticLevel, &m_pCamPosition_TopDown_FollowPart, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -342,6 +386,15 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
+		CPartObject::PARTOBJECT_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		if (FAILED(Add_PartObject<CCamPosition_Cinematic>("Cam_Cinematic_Follow", g_iStaticLevel, &m_pCamPosition_Cinematic_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+		static_cast<CState_Player_Cadenza*>(m_pStates.at(static_cast<size_t>(CState_Player::PLAYER_STATE::CADENZA)))->Ready_CameraAnim(m_pCamPosition_Cinematic_FollowPart);
+		
+	}
+	{
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
 		Desc.pParentTransform = m_pTransformCom;
@@ -354,7 +407,7 @@ HRESULT CPlayer::Ready_Subparts()
 		}
 	}
 	{
-		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 300.f;
@@ -362,18 +415,18 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fRotationPerSec = XMConvertToRadians(90.f);
 		Desc.bFollowLerp = false;
 		Desc.bLookLerp = false;
-		Desc.bTransitionLerp = false;
+		Desc.bTransitionLerp = true;
 		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 
-		CCamera_TopView* pCamera = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
 			return E_FAIL;
 		}
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_TOPVIEW"));
 	}
 	{
-		CCamera_TopView::CAMERA_TOPVIEW_DESC Desc{};
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
 		Desc.fFovy = XMConvertToRadians(60.0f);
 		Desc.fNear = 0.1f;
 		Desc.fFar = 5.f;
@@ -385,11 +438,31 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.pFollowTarget = m_pCamPosition_Head_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_Head_LookPart;
 
-		CCamera_TopView* pCamera = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_TopView>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
 			return E_FAIL;
 		}
 		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_HEAD_PLAYER"));
+	}
+	{
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 100.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = false;
+		Desc.bLookLerp = false;
+		Desc.bTransitionLerp = false;
+		Desc.pFollowTarget = m_pCamPosition_Cinematic_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_CINEMATIC_PLAYER"));
+		
 	}
 	return S_OK;
 }
@@ -486,6 +559,12 @@ void CPlayer::Ready_States()
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::SILENTSMASHER, (CState*)CState_Player_SilentSmasher::Create(m_pDevice, m_pContext, &Desc));
 	}
+	{
+		CState_Player_Cadenza::State_Player_Cadenza_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::CADENZA, (CState*)CState_Player_Cadenza::Create(m_pDevice, m_pContext, &Desc));
+	}
 }
 
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
@@ -558,6 +637,8 @@ void CPlayer::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pTNT);
+	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_Head_LookPart);

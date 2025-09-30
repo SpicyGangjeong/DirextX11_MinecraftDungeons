@@ -34,9 +34,8 @@ private:
 	class CHPBoard*			m_pHPBoardPart = { nullptr };
 
 	CCollider* m_pColliderCom = { nullptr };
-	CNavigation* m_pNavigationCom = { nullptr };
-
 	CModel* m_pModel = { nullptr };
+
 	_uint* m_pMeshIndex = { nullptr };
 	_bool m_bSkillConductor = { false };
 private:
