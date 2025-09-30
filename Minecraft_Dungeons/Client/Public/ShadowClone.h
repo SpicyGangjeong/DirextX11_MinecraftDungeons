@@ -17,9 +17,7 @@ class CShadowClone final : public CContainerObject
 public:
 	typedef struct tagShadowClone_Desc {
 		_int					iCurrentCellIndex = { -1 };
-		_float3					vScale = { };
-		_float3					vTranslation = { };
-		_float3					vRotationDegree = { }; //RPY
+		_float4x4				matWorld = {};
 		vector<CCell*>*			pCells = { nullptr };
 	}ShadowClone_DESC;
 private:
@@ -57,6 +55,13 @@ private:
 	HRESULT Ready_Subparts();
 	void	Get_Dammage(_float fDammage, _bool bCritical);
 	void	Ready_States();
+
+
+	void	IdleBehavior();
+	void	RageSpearBehavior();
+	_bool	DanceOfFuryBehavior();
+	void	Create_DanceOfFuryHitBox();
+	void	Create_RageSpearHitBox();
 public:
 	static CShadowClone* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;

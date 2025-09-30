@@ -33,6 +33,7 @@
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
 #include "TNT.h"
+#include "ShadowClone.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -140,6 +141,13 @@ void CPlayer::Update(_float fTimeDelta)
 	}
 	if (m_pGameInstance->Key_Up(DIK_3)) {
 		m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
+	}
+	if (m_pGameInstance->Key_Up(DIK_4)) {
+		CShadowClone::ShadowClone_DESC Desc{};
+		Desc.iCurrentCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
+		Desc.pCells = m_pNavigationCom->Get_CellPtr();
+		Desc.matWorld = *m_pTransformCom->Get_WorldMatrixPtr();
+		m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, nullptr, this);
 	}
 
 

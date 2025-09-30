@@ -32,6 +32,7 @@ void CHostile::Update(_float fTimeDelta)
 	}
 	else {
 		Set_Target(pairTarget.first);
+		XMStoreFloat4(&m_vTargetPos, pairTarget.first->Get_Component<CTransform>()->Get_State(STATE::POSITION));
 		m_fTargetDistance = pairTarget.second;
 		if (m_pTarget->isDead()) {
 			SAFE_RELEASE(m_pTarget);

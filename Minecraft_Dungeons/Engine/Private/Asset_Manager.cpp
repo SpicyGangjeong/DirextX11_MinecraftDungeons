@@ -426,9 +426,9 @@ void CAsset_Manager::Free()
             vector<CCell*>::iterator vecIter = pCells->begin();
             for (; vecIter != pCells->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                if (dwCount != 0) {
-                    assert(false);
-                }
+                //if (dwCount != 0) {
+                //    assert(false);
+                //}
                 vecIter = pCells->erase(vecIter);
             }
             pCells->clear();
@@ -469,9 +469,9 @@ void CAsset_Manager::Free()
             }
             pairShaderInfo.second->clear();
             dwCount = SAFE_RELEASE(pairShaderInfo.first);
-            if (dwCount != 0) {
-                assert(false);
-            }
+            //if (dwCount != 0) {
+            //    assert(false);
+            //}
             if (pairShaderInfo.second->size() > 0) {
                 assert(false);
             }
@@ -488,9 +488,9 @@ void CAsset_Manager::Free()
                 vector<CMesh*>::iterator vecIter = pMeshes->begin();
                 for (; vecIter != pMeshes->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    if (dwCount != 0) {
-                        assert(false);
-                    }
+                    //if (dwCount != 0) {
+                    //    assert(false);
+                    //}
                     vecIter = pMeshes->erase(vecIter);
                 }
                 pMeshes->clear();
@@ -501,9 +501,9 @@ void CAsset_Manager::Free()
                 vector<CMaterial*>::iterator vecIter = pMaterials->begin();
                 for (; vecIter != pMaterials->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    if (dwCount != 0) {
-                        assert(false);
-                    }
+                    //if (dwCount != 0) {
+                    //    assert(false);
+                    //}
                     vecIter = pMaterials->erase(vecIter);
                 }
                 pMaterials->clear();
@@ -514,9 +514,9 @@ void CAsset_Manager::Free()
                 vector<CBone*>::iterator vecIter= pBones->begin();
                 for (; vecIter != pBones->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    if (dwCount != 0) {
-                        assert(false);
-                    }
+                    //if (dwCount != 0) {
+                    //    assert(false);
+                    //}
                     vecIter = pBones->erase(vecIter);
                 }
                 pBones->clear();

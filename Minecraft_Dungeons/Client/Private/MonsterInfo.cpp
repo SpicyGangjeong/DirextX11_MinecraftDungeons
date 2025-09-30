@@ -31,7 +31,7 @@ pair<CGameObject*, _float> CMonsterInfo::Get_NearestPlayerForce(_fvector vPositi
 	_float fLength = FLT_MAX;
 	CGameObject* pNearest = { nullptr };
 
-	for (vector<CGameObject*>::iterator iter; iter != m_pPlayerForces.end();++iter) {
+	for (vector<CGameObject*>::iterator iter = m_pPlayerForces.begin(); iter != m_pPlayerForces.end();++iter) {
 
 		CTransform* pTransform = (*iter)->Get_Component<CTransform>();
 		_float fNewLength = XMVectorGetX(XMVector3LengthSq(pTransform->Get_State(STATE::POSITION) - vPosition));
@@ -51,7 +51,7 @@ pair<CGameObject*, _float> CMonsterInfo::Get_NearestPlayerForce(_fvector vPositi
 
 HRESULT CMonsterInfo::Update(_float fTimeDelta)
 {
-	for (vector<CGameObject*>::iterator iter; iter != m_pPlayerForces.end();) {
+	for (vector<CGameObject*>::iterator iter = m_pPlayerForces.begin() ; iter != m_pPlayerForces.end();) {
 		if (true == (*iter)->isDead()) {
 			SAFE_RELEASE(*iter);
 			iter = m_pPlayerForces.erase(iter);

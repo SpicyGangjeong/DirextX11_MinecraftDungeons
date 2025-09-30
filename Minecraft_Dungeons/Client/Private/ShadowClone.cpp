@@ -6,6 +6,10 @@
 #include "InfoInstance.h"
 #include "State_Player.h"
 #include "FontObject_Damage.h"
+#include "State_ShadowClone.h"
+#include "State_ShadowClone_Idle.h"
+#include "State_ShadowClone_Run.h"
+#include "State_ShadowClone_Attack.h"
 
 CShadowClone::CShadowClone(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -26,14 +30,13 @@ HRESULT CShadowClone::Initialize_Prototype()
 
 HRESULT CShadowClone::Initialize(void* pArg)
 {
-	CTransform::TRANSFORM_DESC Desc{};
-	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
-	Desc.fSpeedPerSec = 10.f;
-
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
 	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
 	m_pInfoInstance->Push_PlayerForce(this);
 
+	CTransform::TRANSFORM_DESC Desc{};
+	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+	Desc.fSpeedPerSec = 10.f;
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
 	}
@@ -56,8 +59,7 @@ HRESULT CShadowClone::Ready_Components(void* pArg)
 {
 	ShadowClone_DESC* pDesc = static_cast<ShadowClone_DESC*>(pArg);
 
-	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
-	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+	m_pTransformCom->Set_WorldMatrix(pDesc->matWorld);
 	{
 
 		/* Com_Navigation */
@@ -196,6 +198,67 @@ HRESULT CShadowClone::Ready_Subparts()
 }
 
 void CShadowClone::Ready_States()
+{
+	CModel* m_pModel = m_pBodyReaperPart->Get_Component<CModel>();
+	{
+		CState_ShadowClone_Idle::State_ShadowClone_Idle_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::IDLE;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
+		Desc.iAnimStartIndex = 8;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::IDLE, (CState*)CState_ShadowClone_Idle::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_ShadowClone_Run::State_ShadowClone_Run_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::RUN;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.fMinimumApproacingDistance = 1.f;
+		Desc.iAnimStartIndex = 15;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::RUN, (CState*)CState_ShadowClone_Run::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_ShadowClone_Attack::State_ShadowClone_Attack_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::DANCEOFFURY;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.funcAttackBehavior = [this]() { DanceOfFuryBehavior(); };
+		Desc.iAnimStartIndex = 27;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::DANCEOFFURY, (CState*)CState_ShadowClone_Attack::Create(m_pDevice, m_pContext, &Desc));
+	}
+}
+
+void CShadowClone::IdleBehavior()
+{
+
+}
+void CShadowClone::RageSpearBehavior()
+{
+}
+
+_bool CShadowClone::DanceOfFuryBehavior()
+{
+	return _bool();
+}
+
+void CShadowClone::Create_DanceOfFuryHitBox()
+{
+}
+
+void CShadowClone::Create_RageSpearHitBox()
 {
 }
 

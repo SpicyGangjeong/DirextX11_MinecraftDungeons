@@ -466,6 +466,18 @@
     <Filter Include="02.GameObjects\NPC\Ally\ShadowClone">
       <UniqueIdentifier>{740637db-e8fc-4b4f-a1ff-61b8e5c437df}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone">
+      <UniqueIdentifier>{2bdcdd41-55f6-42e7-b36a-7d447f72453c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\01.RUN">
+      <UniqueIdentifier>{6d0c8485-46a1-4a68-8ebd-fb5cc058fc2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\03.Attack">
+      <UniqueIdentifier>{ad2aa152-fa5d-4e37-959b-b328a8ebba73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\02.IDLE">
+      <UniqueIdentifier>{b54cc7f4-d17a-4ce4-951b-d0b0cf298537}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -888,6 +900,18 @@
     <ClInclude Include="..\Public\ShadowClone.h">
       <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Attack.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\03.Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Idle.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Run.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1307,6 +1331,18 @@
     </ClCompile>
     <ClCompile Include="..\Private\ShadowClone.cpp">
       <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Attack.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\03.Attack</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

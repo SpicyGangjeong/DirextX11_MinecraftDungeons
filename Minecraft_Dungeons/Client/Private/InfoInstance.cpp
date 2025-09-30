@@ -39,6 +39,7 @@ void CInfoInstance::Release_Informations()
 	DestroyInstance();
 
 	SAFE_RELEASE(m_pPlayerInfo);
+	SAFE_RELEASE(m_pMonsterInfo);
 }
 
 HRESULT CInfoInstance::Update(_float fTimeDelta)
