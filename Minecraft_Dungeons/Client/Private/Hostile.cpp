@@ -4,6 +4,7 @@
 #include "FontObject_Damage.h"
 #include "State_Monster_Basic.h"
 #include "DropItem.h"
+#include "InfoInstance.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -11,8 +12,10 @@ CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CHostile::CHostile(const CHostile& rhs)
-	:CContainerObject(rhs)
+	:CContainerObject(rhs),
+	m_pInfoInstance(CInfoInstance::GetInstance())
 {
+	SAFE_ADDREF(m_pInfoInstance);
 }
 
 void CHostile::Priority_Update(_float fTimeDelta)
@@ -23,15 +26,15 @@ void CHostile::Priority_Update(_float fTimeDelta)
 
 void CHostile::Update(_float fTimeDelta)
 {
-	if (nullptr == m_pTarget) {
-		
+	pair<CGameObject*, _float> pairTarget = m_pInfoInstance->Get_NearestPlayerForce(m_pTransformCom->Get_State(STATE::POSITION));
+	if (nullptr == pairTarget.first) {
+
 	}
 	else {
-		m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
-
+		Set_Target(pairTarget.first);
+		m_fTargetDistance = pairTarget.second;
 		if (m_pTarget->isDead()) {
 			SAFE_RELEASE(m_pTarget);
-			m_pTarget = nullptr;
 		}
 	}
 	__super::Update(fTimeDelta);
@@ -140,18 +143,13 @@ void CHostile::DropItem()
 	m_pGameInstance->Add_GameObject_ToLayer<CDropItem>(g_iStaticLevel, CURRENT_LEVEL, LAYER_ITEM, &Desc);
 }
 
-_vector CHostile::Get_TargetDistance()
-{
-	XMStoreFloat4(&m_vTargetPos, m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
-	return XMVector3LengthSq(XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION));
-}
-
 void CHostile::Free()
 {
 	__super::Free();
 
 	SAFE_RELEASE(m_pTarget);
 	SAFE_RELEASE(m_pNavigationCom);
+	SAFE_RELEASE(m_pInfoInstance);
 }
 
 void CHostile::Describe_Entity()

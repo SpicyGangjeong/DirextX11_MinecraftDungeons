@@ -463,6 +463,9 @@
     <Filter Include="02.GameObjects\CamPosition\CamPosition_Cinematic">
       <UniqueIdentifier>{313939aa-1028-4310-9a92-9423e23eaedf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\ShadowClone">
+      <UniqueIdentifier>{740637db-e8fc-4b4f-a1ff-61b8e5c437df}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -882,6 +885,9 @@
     <ClInclude Include="..\Public\CamPosition_Cinematic.h">
       <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\ShadowClone.h">
+      <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1298,6 +1304,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\CamPosition_Cinematic.cpp">
       <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ShadowClone.cpp">
+      <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

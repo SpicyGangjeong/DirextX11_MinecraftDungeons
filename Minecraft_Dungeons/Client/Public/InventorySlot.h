@@ -32,6 +32,8 @@ public:
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "InventorySlot_Pannel"; }
 	virtual void Designate_Item(class CItem** ppItem);
+	_bool Compare(const CInventorySlot& rhs);
+	_bool Get_ItemSlotIndex();
 
 private:
 	class CItem** m_pItem = { nullptr };
@@ -42,6 +44,7 @@ private:
 
 	_uint m_iRow = {};
 	_uint m_iCol = {};
+	_uint m_iIndex = {};
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;
@@ -49,6 +52,8 @@ private:
 	virtual HRESULT			Initialize_Prototype() override;
 	virtual HRESULT			Initialize(void* pArg) override;
 	virtual HRESULT			Organize_UI() override;
+	void RollBackInitialPos();
+	void DropItemSlot();
 
 public:
 	static CInventorySlot* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

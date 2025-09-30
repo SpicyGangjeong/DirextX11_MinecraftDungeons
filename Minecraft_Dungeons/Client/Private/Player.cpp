@@ -40,8 +40,10 @@ CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CPlayer::CPlayer(const CPlayer& Prototype)
-	: CContainerObject{ Prototype }
+	: CContainerObject{ Prototype },
+	m_pInfoInstance(CInfoInstance::GetInstance())
 {
+	SAFE_ADDREF(m_pInfoInstance);
 }
 
 HRESULT CPlayer::Initialize_Prototype()
@@ -57,7 +59,8 @@ HRESULT CPlayer::Initialize(void* pArg)
 
 	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
 	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
-	m_pStance = CInfoInstance::GetInstance()->Get_StancePtr();
+	m_pStance = m_pInfoInstance->Get_StancePtr();
+	m_pInfoInstance->Push_PlayerForce(this);
 
 	if (FAILED(__super::Initialize(&Desc))){
 		return E_FAIL;
@@ -69,7 +72,6 @@ HRESULT CPlayer::Initialize(void* pArg)
 	if (FAILED(Ready_PartObjects())){
 		return E_FAIL;
 	}
-
 	if (FAILED(Ready_Subparts())) {
 		return E_FAIL;
 	}
@@ -126,7 +128,7 @@ void CPlayer::Update(_float fTimeDelta)
 		}
 	}
 	if (nullptr != m_pNightmareTarget) {
-		if (true == m_pNightmareTarget->isDead() || (CInfoInstance::GetInstance()->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
+		if (true == m_pNightmareTarget->isDead() || (m_pInfoInstance->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
 			m_pNightmareTarget = nullptr;
 		}
 	}
@@ -137,7 +139,7 @@ void CPlayer::Update(_float fTimeDelta)
 		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), false);
 	}
 	if (m_pGameInstance->Key_Up(DIK_3)) {
-		CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
+		m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
 	}
 
 
@@ -208,8 +210,8 @@ void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
 			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
 			Desc.pTarget = pOther;
-			CInfoInstance::GetInstance()->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
-			CInfoInstance::GetInstance()->Skill_Initialize(29, &Desc);
+			m_pInfoInstance->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
+			m_pInfoInstance->Skill_Initialize(29, &Desc);
 
 			m_pNightmareTarget = pOther;
 			// 스킬 인포가 레퍼런스 카운터를 관리해주므로 여기서 들고있으면 안됨.
@@ -573,7 +575,7 @@ void CPlayer::Ready_States()
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
 	fDamage += (fDamage * bCritical);
-	_float fHp = CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	_float fHp = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
 	_wstring wstrContents = to_wstring(fDamage);
 	_wstring wstrFontKey = TEXT("HYHL");
 	if (fHp <= 0.f) {
@@ -655,6 +657,7 @@ void CPlayer::Free()
 	SAFE_RELEASE(m_pBodyReaperPart);
 	SAFE_RELEASE(m_pBodyStevePart);
 	SAFE_RELEASE(m_pFSMPart);
+	SAFE_RELEASE(m_pInfoInstance);
 }
 
 HRESULT CPlayer::Bind_ShaderResources()

@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "InventorySlot.h"
+#include "InventorySlotContainer.h"
 #include "InfoInstance.h"
 #include "FontObject_UI.h"
 #include "Item.h"
@@ -66,6 +67,10 @@ void CInventorySlot::Designate_Item(CItem** ppItem)
 	m_pItem = ppItem;
 }
 
+_bool CInventorySlot::Compare(const CInventorySlot& rhs)
+{
+	return m_iRow == rhs.m_iRow && m_iCol == rhs.m_iCol;
+}
 
 HRESULT			CInventorySlot::Bind_ShaderResources()
 {
@@ -107,6 +112,9 @@ HRESULT			CInventorySlot::Ready_Components(void* pArg)
 		_float3 fMove = m_pGameInstance->Get_MouseMove();
 		Add_UIPos(fMove.x, fMove.y);
 		};
+	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::UP)] = [this]() {
+		DropItemSlot();
+		};
 	if (FAILED(Add_Component<CUIButton>(g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
@@ -130,6 +138,7 @@ HRESULT	CInventorySlot::Initialize(void* pArg)
 	INVENTORYSLOTDESC* pDesc = static_cast<INVENTORYSLOTDESC*>(pArg);
 	m_iRow = pDesc->iRow;
 	m_iCol = pDesc->iCol;
+	m_iIndex = pDesc->iIndex;
 	CInfoInstance::GetInstance()->Designate_Slot(pDesc->iIndex, this);
 
 
@@ -160,6 +169,23 @@ HRESULT			CInventorySlot::Organize_UI()
 	}
 	SAFE_ADDREF(m_pNumFont);
 	return S_OK;
+}
+
+void CInventorySlot::RollBackInitialPos()
+{
+	m_fX = m_vInitialPos.x;
+	m_fY = m_vInitialPos.y;
+}
+
+void CInventorySlot::DropItemSlot()
+{
+	CInventorySlot* pSlot = static_cast<CInventorySlotContainer*>(m_pOwner)->CheckMouseInSlot(this);
+	if (nullptr == pSlot) {
+		RollBackInitialPos();
+		return;
+	}
+	CInfoInstance::GetInstance()->Swap_ItemSlots(m_iIndex, pSlot->m_iIndex);
+	RollBackInitialPos();
 }
 
 CInventorySlot* CInventorySlot::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
