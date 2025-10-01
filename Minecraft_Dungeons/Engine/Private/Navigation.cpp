@@ -297,11 +297,12 @@ HRESULT CNavigation::Render()
 	}
 
 	_float4		vColor = { };
+	_float4 vRed = { 1.f, 0.f, 0.f, 1.f };
 	_float4x4	WorldMatrix = s_WorldMatrix;
 	{
 		if (-1 != m_iCurrentCellIndex) {
 			WorldMatrix._42 += 0.25f;
-			vColor = _float4(1.f, 0.f, 0.f, 1.f);
+			vColor = vRed;
 		}
 		else
 		{
@@ -326,6 +327,18 @@ HRESULT CNavigation::Render()
 	}
 
 	for (auto& pCell :*m_pCells){
+		if (true == pCell->IsEnable((_ubyte)CELL_ATTRIBUTE::DAMMAGABLE)) {
+			if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vRed, sizeof(_float4)))) {
+				return E_FAIL;
+			}
+			m_pShader->Begin(0);
+			pCell->Render();
+			if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4)))) {
+				return E_FAIL;
+			}
+			m_pShader->Begin(0);
+			continue;
+		}
 		pCell->Render();
 	}
 
