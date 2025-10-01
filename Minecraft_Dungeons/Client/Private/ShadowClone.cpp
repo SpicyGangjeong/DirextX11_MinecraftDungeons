@@ -10,6 +10,9 @@
 #include "State_ShadowClone_Idle.h"
 #include "State_ShadowClone_Run.h"
 #include "State_ShadowClone_Attack.h"
+#include "HitBox.h"
+#include "PlayerInfo.h"
+
 
 CShadowClone::CShadowClone(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -30,7 +33,7 @@ HRESULT CShadowClone::Initialize_Prototype()
 
 HRESULT CShadowClone::Initialize(void* pArg)
 {
-	m_iStateMask = CState_Player::PLAYER_STATE::IDLE;
+	m_iStateMask = CState_Player::PLAYER_STATE::RUN;
 	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
 	m_pInfoInstance->Push_PlayerForce(this);
 
@@ -199,7 +202,7 @@ HRESULT CShadowClone::Ready_Subparts()
 
 void CShadowClone::Ready_States()
 {
-	CModel* m_pModel = m_pBodyReaperPart->Get_Component<CModel>();
+	m_pModel = m_pBodyReaperPart->Get_Component<CModel>();
 	{
 		CState_ShadowClone_Idle::State_ShadowClone_Idle_DESC Desc = {};
 		Desc.pOwner = this;
@@ -239,6 +242,52 @@ void CShadowClone::Ready_States()
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::DANCEOFFURY, (CState*)CState_ShadowClone_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
+	{
+		CState_ShadowClone_Attack::State_ShadowClone_Attack_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::RAGESPEAR;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.funcAttackBehavior = [this]() { RageSpearBehavior(); };
+		Desc.iAnimStartIndex = 17;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::RAGESPEAR, (CState*)CState_ShadowClone_Attack::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_ShadowClone_Attack::State_ShadowClone_Attack_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::GLOWINGBRAND;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.funcAttackBehavior = [this]() { GlowingBrandBehavior(); };
+		Desc.iAnimStartIndex = 18;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::GLOWINGBRAND, (CState*)CState_ShadowClone_Attack::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_ShadowClone_Attack::State_ShadowClone_Attack_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.bLoopAnim = true;
+		Desc.eStateType = CState_ShadowClone::SILENTSMASHER;
+		Desc.fAnimLerpDuration = 0.1f;
+		Desc.funcAttackBehavior = [this]() { SilentSmasherBehavior(); };
+		Desc.iAnimStartIndex = 21;
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_ShadowClone::SHADOWCLONE_STATE::SILENTSMASHER, (CState*)CState_ShadowClone_Attack::Create(m_pDevice, m_pContext, &Desc));
+	}
+}
+
+void CShadowClone::LookAtMousePos()
+{
+	m_pInfoInstance->PickCells(m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW));
+	_vector vDir = XMVectorSetY(XMLoadFloat4(m_pInfoInstance->Get_BeforeMousePickedCellPos()), XMVectorGetY(m_pTransformCom->Get_State(STATE::POSITION)));
+	m_pTransformCom->LookAt(XMVectorSetW(vDir, 1.f));
 }
 
 void CShadowClone::IdleBehavior()
@@ -247,19 +296,223 @@ void CShadowClone::IdleBehavior()
 }
 void CShadowClone::RageSpearBehavior()
 {
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_ShadowClone::IDLE);
+	}
+	else {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 8: case 9:
+		case 12:case 13:
+		case 15:case 16:
+		case 19:case 20:
+		case 26:case 27:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_RageSpearHitBox();
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
+		}
+	}
 }
 
-_bool CShadowClone::DanceOfFuryBehavior()
+void CShadowClone::DanceOfFuryBehavior()
 {
-	return _bool();
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_ShadowClone::IDLE);
+	}
+	else {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 2: case 3:
+		case 6: case 7:
+		case 10: case 11:
+		case 14: case 15:
+		case 29:case 30:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_DanceOfFuryHitBox();
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
+		}
+	}
 }
 
-void CShadowClone::Create_DanceOfFuryHitBox()
+void CShadowClone::GlowingBrandBehavior()
 {
+	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+	if (iPosition < 23) {
+		m_pFSMPart->Enable_State(CState_ShadowClone::HOVER);
+	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_ShadowClone::IDLE);
+	}
+	else {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 29: case 30: case 31:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_GlowingBrandHitBox();
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
+		}
+	}
+}
+
+void CShadowClone::SilentSmasherBehavior()
+{
+	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+	if (iPosition < 54) {
+		m_pFSMPart->Enable_State(CState_ShadowClone::HOVER);
+	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_ShadowClone::IDLE);
+	}
+	else {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+		switch (iPosition)
+		{
+		case 55: case 56:
+			if (true == m_bAttackable) {
+				m_bAttackable = false;
+				LookAtMousePos();
+				Create_SilentSmasherHitBox();
+			}
+			break;
+		default:
+			m_bAttackable = true;
+			break;
+		}
+	}
 }
 
 void CShadowClone::Create_RageSpearHitBox()
 {
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
+		pBoundingDesc->eType = COLLIDER::OBB;
+		pBoundingDesc->vAngles = { 0.f, 0.f, 0.f };
+		pBoundingDesc->vSize = { 1.f, 1.f, 5.f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+void CShadowClone::Create_DanceOfFuryHitBox()
+{
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 2.f };
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 1.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+
+void CShadowClone::Create_GlowingBrandHitBox()
+{
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 2.f };
+		pBoundingDesc->vCenter = { 0.f, 0.f, 0.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+
+void CShadowClone::Create_SilentSmasherHitBox()
+{
+	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 1.5f };
+		pBoundingDesc->vCenter = { 0.f, 0.f, 1.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
 }
 
 void CShadowClone::Get_Dammage(_float fDamage, _bool bCritical)

@@ -45,8 +45,12 @@ public:
 protected:
 	virtual HRESULT OnAttacked()PURE;
 	virtual HRESULT OnDead();
+	HRESULT InputSkill();
 	virtual HRESULT OnDamaged();
+	void LookAtMousePos();
 	void			ChangeAnim();
+	virtual void KeyInput();
+	void ProcessSkill();
 
 protected:
 	 _float 				m_fAnimLerpDuration = { 0.1f };
