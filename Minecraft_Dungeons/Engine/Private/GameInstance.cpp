@@ -16,6 +16,7 @@
 #include "Collider_Manager.h"
 #include "Obstacle_Manager.h"
 #include "RenderTarget_Manager.h"
+#include "Camera_Manager.h"
 
 IMPLEMENT_SINGLETON(CGameInstance)
 
@@ -92,7 +93,11 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 		return E_FAIL;
 	}
 	m_pObstacle_Manager = CObstacle_Manager::Create();
-	if (nullptr == m_pCollider_Manager) {
+	if (nullptr == m_pObstacle_Manager) {
+		return E_FAIL;
+	}
+	m_pCamera_Manager = CCamera_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumLevels);
+	if (nullptr == m_pCamera_Manager) {
 		return E_FAIL;
 	}
 
@@ -135,6 +140,7 @@ HRESULT CGameInstance::Draw()
 void CGameInstance::Clear_Resources(_uint iLevelIndex)
 {
 	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
+	m_pCamera_Manager->Clear_Cameras(iLevelIndex);
 	m_pObject_Manager->Clear(iLevelIndex);
 }
 
@@ -307,10 +313,6 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-//HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
-//{
-//	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
-//}
 
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
@@ -362,10 +364,14 @@ MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
 	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
+
+#ifdef EDITOR_PROJECT
 HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
+
+#endif
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
@@ -539,10 +545,25 @@ HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, clas
 	return m_pRenderTarget_Manager->Render_RenderTarget_Debug(strMRTTag, pShader, pVIBuffer);
 }
 #endif // _DEBUG
+
+HRESULT CGameInstance::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey)
+{
+	return m_pCamera_Manager->Add_Camera(iLevel, pCamera, strCameraKey);
+}
+HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
+{
+	return m_pCamera_Manager->Clear_Cameras(iLevel);
+}
+HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
+{
+	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey, bIgnorePriority);
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pCamera_Manager);
 	SAFE_RELEASE(m_pRenderTarget_Manager);
 	SAFE_RELEASE(m_pObstacle_Manager);
 	SAFE_RELEASE(m_pCollider_Manager);

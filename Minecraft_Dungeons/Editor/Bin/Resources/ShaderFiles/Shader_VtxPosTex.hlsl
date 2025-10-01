@@ -6,14 +6,6 @@ matrix g_matWorld, g_matView, g_matProj;
 texture2D g_Texture;
 
 
-// D3D11_FILTER_MIN_MAG_MIP_POINT;
-// D3D11_FILTER;
-sampler DefaultSampler = sampler_state
-{
-    Filter = MIN_MAG_MIP_LINEAR;
-    
-};
-
 struct VS_IN
 {
     float3 vPosition : POSITION;

@@ -157,6 +157,18 @@ HRESULT CChunk_Block::Ready_InstancedMap()
 }
 
 
+void CChunk_Block::Fill_BlockMap(map<_uint, _uint>* BlockMap)
+{
+	for (auto& iter : m_Info) {
+		if (BlockMap->find(iter.BlockID) == BlockMap->end()) {
+			BlockMap->emplace(iter.BlockID, 1);
+		}
+		else {
+			(*BlockMap)[iter.BlockID]++;
+		}
+	}
+}
+
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};

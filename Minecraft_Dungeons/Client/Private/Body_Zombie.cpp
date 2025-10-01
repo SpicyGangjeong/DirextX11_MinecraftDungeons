@@ -137,7 +137,7 @@ CBody_Zombie* CBody_Zombie::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 CBody_Zombie* CBody_Zombie::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Zombie* pInstance = new CBody_Zombie(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Zombie");

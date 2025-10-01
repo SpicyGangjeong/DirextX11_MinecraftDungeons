@@ -10,6 +10,7 @@ class CItem final : public CBase
 public:
 	typedef struct tagItemDesc {
 		_uint iSerialCode;
+		_uint iNumItem;
 	}ITEMDESC;
 protected:
 	CItem(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -20,6 +21,13 @@ public:
 	virtual void Update(_float fTimeDelta);
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
 
+	_uint Get_Code() { return m_iSerialCode; }
+	_uint Get_ItemCount() { return m_iNumItem; }
+
+
+	_bool Compare(_uint iItemCode);
+	_bool Push_AdditionalItem(_uint iCount);
+
 protected:
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
@@ -28,8 +36,7 @@ protected:
 	CTexture*	m_pTextureCom = { nullptr };
 
 	_uint		m_iSerialCode = { UINT_MAX }; // 텍스쳐 인덱스에 쓰이는거
-	_int		m_iNumItem = { INT_MAX };
-	_int		m_iMaxNumItem = { INT_MAX };
+	_int		m_iNumItem = { 0 };
 
 protected:
 	virtual HRESULT Initialize(void* pArg);

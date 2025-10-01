@@ -12,7 +12,9 @@ public:
 	typedef struct tagNavigaionDesc
 	{
 		_int					iCurrentCellIndex = { -1 };
-		const vector<class CCell*>*	pCells = { nullptr };
+		vector<class CCell*>*	pCells = { nullptr }; 
+		// 클라이언트에서 셀은 무조건 에셋매니저에서 관리가 되므로 pCells에 담길 친구는 무조건 new vector 해서 가져와야함
+		// 에디터에서 셀은 
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -21,12 +23,14 @@ private:
 
 public:
 	void Update(_fmatrix WorldMatrix);
-	_bool isMove(_fvector vCurrentPos, _fvector vCurrentDir, _vector& vCorrectOut);
-	_bool Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
-	void Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
+	HRESULT isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut);
+	HRESULT Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
+	_int Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth);
+	_bool Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
 	void Set_CurrentCellIndex(_int iIndex) { m_iCurrentCellIndex = iIndex; }
 	vector<class CCell*>* Get_CellPtr();
+	HRESULT isIn(_fvector vLocalPos);
 
 #ifdef _DEBUG
 public:
@@ -36,8 +40,9 @@ public:
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-	vector<class CCell*>			m_pCells = { nullptr };
-	
+
+	vector<class CCell*>*			m_pCells = { nullptr };
+
 
 #ifdef _DEBUG
 private:

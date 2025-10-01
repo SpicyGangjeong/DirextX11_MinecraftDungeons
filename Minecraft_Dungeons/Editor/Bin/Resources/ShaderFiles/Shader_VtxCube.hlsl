@@ -14,12 +14,6 @@ vector g_vLightDiffuse;
 vector g_vLightAmbient;
 vector g_vLightSpecular;
 
-sampler DefaultSampler = sampler_state
-{
-    Filter = MIN_MAG_MIP_LINEAR;
-    
-};
-
 struct VS_IN
 {
     float3 vPosition : POSITION;

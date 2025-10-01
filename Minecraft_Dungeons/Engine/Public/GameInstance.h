@@ -161,6 +161,11 @@ public:
 	HRESULT Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer);
 #endif // _DEBUG
 #pragma endregion
+#pragma region CAMERA_MANAGER
+	HRESULT Clear_Cameras(_uint iLevel);
+	HRESULT Add_Camera(_uint iLevel, class CCamera* pCamera, const _wstring& strCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority);
+#pragma endregion
 
 private:
 	class CGraphic_Device*			m_pGraphic_Device = { nullptr };
@@ -178,6 +183,7 @@ private:
 	class CCollider_Manager*		m_pCollider_Manager = { nullptr };
 	class CObstacle_Manager*		m_pObstacle_Manager = { nullptr };
 	class CRenderTarget_Manager*	m_pRenderTarget_Manager = { nullptr };
+	class CCamera_Manager*			m_pCamera_Manager = { nullptr };
 #ifdef _DEBUG
 private:
 	_float							m_fTimer_PriorityUpdate = { 0.f };

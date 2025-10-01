@@ -3,6 +3,8 @@
 #include "FSM.h"
 #include "FontObject_Damage.h"
 #include "State_Monster_Basic.h"
+#include "DropItem.h"
+#include "InfoInstance.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -10,8 +12,10 @@ CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CHostile::CHostile(const CHostile& rhs)
-	:CContainerObject(rhs)
+	:CContainerObject(rhs),
+	m_pInfoInstance(CInfoInstance::GetInstance())
 {
+	SAFE_ADDREF(m_pInfoInstance);
 }
 
 void CHostile::Priority_Update(_float fTimeDelta)
@@ -22,15 +26,16 @@ void CHostile::Priority_Update(_float fTimeDelta)
 
 void CHostile::Update(_float fTimeDelta)
 {
-	if (nullptr == m_pTarget) {
-		
+	pair<CGameObject*, _float> pairTarget = m_pInfoInstance->Get_NearestPlayerForce(m_pTransformCom->Get_State(STATE::POSITION));
+	if (nullptr == pairTarget.first) {
+
 	}
 	else {
-		m_fTargetDistance = XMVectorGetZ(Get_TargetDistance());
-
+		Set_Target(pairTarget.first);
+		XMStoreFloat4(&m_vTargetPos, pairTarget.first->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+		m_fTargetDistance = pairTarget.second;
 		if (m_pTarget->isDead()) {
 			SAFE_RELEASE(m_pTarget);
-			m_pTarget = nullptr;
 		}
 	}
 	__super::Update(fTimeDelta);
@@ -74,6 +79,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	_wstring wstrFontKey = TEXT("HYHL");
 	m_iHp -= iDamage;
 	if (m_iHp <= 0.f) {
+		DropItem();
 		m_bDead = true;
 	}
 	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
@@ -105,15 +111,17 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
-void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _float fTimeDelta)
+void CHostile::ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta)
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
-	if (true == pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir)) {
-		HRESULT hr = m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir);
-		if (S_OK == hr) {
-			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos);
-			m_fDelayedTime = 0.f;
+	if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
+		if (SUCCEEDED(m_pGameInstance->IsMove(vCurrentPos, vCurrentDir, m_fObstacleRadius, vCurrentDir))) {
+			_vector vDest = XMVectorSetW(vCurrentDir, 0.f) + vCurrentPos;
+			if (SUCCEEDED(m_pNavigationCom->isIn(vDest))) {
+				m_fDelayedTime = 0.f;
+				m_pTransformCom->Set_State(STATE::POSITION, vDest);
+			}
 		}
 		else {
 			m_fDelayedTime += fTimeDelta;
@@ -125,10 +133,15 @@ void CHostile::ProccessMomentum(CNavigation* pNavigationCom, CFSM* pFSMPart, _fl
 	}
 }
 
-_vector CHostile::Get_TargetDistance()
+void CHostile::DropItem()
 {
-	XMStoreFloat4(&m_vTargetPos, m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION));
-	return XMVector3LengthSq(XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION));
+	CDropItem::DROPITEM_DESC Desc{};
+	Desc.iItemCode = 0;
+	Desc.vDeltaDirection = { 0.f, 0.f, 0.f };
+	Desc.Desc.iCurrentCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
+	Desc.Desc.pCells = new vector<CCell*>(*m_pNavigationCom->Get_CellPtr());
+	XMStoreFloat3(&Desc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pGameInstance->Add_GameObject_ToLayer<CDropItem>(g_iStaticLevel, CURRENT_LEVEL, LAYER_ITEM, &Desc);
 }
 
 void CHostile::Free()
@@ -136,6 +149,8 @@ void CHostile::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pTarget);
+	SAFE_RELEASE(m_pNavigationCom);
+	SAFE_RELEASE(m_pInfoInstance);
 }
 
 void CHostile::Describe_Entity()

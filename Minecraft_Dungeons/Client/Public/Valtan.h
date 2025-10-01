@@ -31,7 +31,6 @@ private:
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 	CCollider* m_pColliderCom = { nullptr };
-	CNavigation* m_pNavigationCom = { nullptr };
 
 	CModel* m_pModel = { nullptr };
 	_bool m_bSkillConductor = { false };

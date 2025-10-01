@@ -34,6 +34,7 @@ public:
 		/*17*/	"../Bin/Resources/Models/Zombie/Zombie.fbx",
 		/*18*/	"../Bin/Resources/Models/MobSpawner/MobSpawner.fbx",
 		/*19*/	"../Bin/Resources/Models/Arrow/Arrow.fbx",
+		/*20*/	"../Bin/Resources/Models/Emerald/Emerald.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 		/*00*/		"Desc_Player",
@@ -56,6 +57,7 @@ public:
 		/*17*/		"Desc_Zombie",
 		/*18*/		"Desc_MobSpawner",
 		/*19*/		"Desc_Arrow",
+		/*20*/		"Desc_Emerald",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 		/*00*/		MODEL::ANIM,
@@ -78,6 +80,7 @@ public:
 		/*17*/		MODEL::ANIM,
 		/*18*/		MODEL::ANIM,
 		/*19*/		MODEL::NONANIM,
+		/*20*/		MODEL::NONANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
 		/*00*/		0,
@@ -100,6 +103,7 @@ public:
 		/*17*/		2,
 		/*18*/		0,
 		/*19*/		0,
+		/*20*/		0,
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {
@@ -147,6 +151,11 @@ public:
 		"locked",
 		"regions",
 		"tags"
+	};
+	const char* const m_szCellAttributes[ENUM_CLASS(CELL_ATTRIBUTE::END)] = {
+		"WALKABLE",
+		"DROPPABLE",
+		"DAMMAGABLE",
 	};
 
 	set<_string> m_PathObjectGroupMember;

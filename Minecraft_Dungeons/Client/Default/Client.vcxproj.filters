@@ -262,9 +262,6 @@
     <Filter Include="02.GameObjects\NPC">
       <UniqueIdentifier>{eed46dea-857c-492e-b10c-d0e5c5fd10ad}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\CamPosition">
-      <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Player\Weapon_Steve">
       <UniqueIdentifier>{f3ef1d2e-8328-47e0-b3fe-e2417499b8fd}</UniqueIdentifier>
     </Filter>
@@ -276,9 +273,6 @@
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\RedStoneMonstrosity">
       <UniqueIdentifier>{e8c73f3d-b133-4b1a-8c1a-afec4e6f9f30}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Camera_Player">
-      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\NPC\Hostile">
       <UniqueIdentifier>{f81e906b-49b5-4303-948d-b94910a269cc}</UniqueIdentifier>
@@ -417,6 +411,72 @@
     </Filter>
     <Filter Include="02.GameObjects\HitBox\Arrow">
       <UniqueIdentifier>{19c3fbde-70a3-4316-ba3a-a32fd54c24be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition">
+      <UniqueIdentifier>{89f3f0ff-3d8a-4cb9-98d9-becac9032413}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras">
+      <UniqueIdentifier>{c745cc70-e77a-45bc-a308-a35be6ee5da5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Arm">
+      <UniqueIdentifier>{e968b03d-d340-4c14-9e19-5b0b69ab4429}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Player">
+      <UniqueIdentifier>{8243289f-ec60-428f-89a4-0aa921b00cba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Hangger">
+      <UniqueIdentifier>{3131a2b6-44c9-4aeb-874c-9eea3a41414e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Camera_Gaze">
+      <UniqueIdentifier>{7d95b797-2020-418f-af92-b9ae0ac2b839}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Container">
+      <UniqueIdentifier>{dcf54317-9424-4d43-96b6-45db0fe629b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Container\FixedCamera">
+      <UniqueIdentifier>{1bf9167f-cd15-4aeb-a169-a8b1326e0f73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Cameras\Container\DollyCamera">
+      <UniqueIdentifier>{8840b56b-4b41-448e-812e-f32ab3dfd7fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\00.Woods">
+      <UniqueIdentifier>{30bfd73c-aa84-4fff-8ff9-13a5ba92396a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\01.Spiral">
+      <UniqueIdentifier>{25a5428a-582b-4047-8ccc-ac718bcb253a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\02.Final">
+      <UniqueIdentifier>{fe0a83c1-fcc9-4eac-a3e9-37d153809a26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\DropItem">
+      <UniqueIdentifier>{858be9cb-1411-406c-b07b-53766e3b2314}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Information\01.MonsterInfo">
+      <UniqueIdentifier>{69299c09-4fe5-4210-abc8-03d32fc89dda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\HitBox\TNT">
+      <UniqueIdentifier>{f64d0b6b-18ed-4a30-a222-92569c737fd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\39.SuperCadenza">
+      <UniqueIdentifier>{ce195f59-d56d-4822-964d-b4ec92691a87}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Cinematic">
+      <UniqueIdentifier>{313939aa-1028-4310-9a92-9423e23eaedf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\ShadowClone">
+      <UniqueIdentifier>{740637db-e8fc-4b4f-a1ff-61b8e5c437df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone">
+      <UniqueIdentifier>{2bdcdd41-55f6-42e7-b36a-7d447f72453c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\01.RUN">
+      <UniqueIdentifier>{6d0c8485-46a1-4a68-8ebd-fb5cc058fc2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\03.Attack">
+      <UniqueIdentifier>{ad2aa152-fa5d-4e37-959b-b328a8ebba73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\ShadowClone\02.IDLE">
+      <UniqueIdentifier>{b54cc7f4-d17a-4ce4-951b-d0b0cf298537}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -567,8 +627,8 @@
     <ClInclude Include="..\Public\Chunk_Block.h">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Camera_Player.h">
-      <Filter>02.GameObjects\Camera_Player</Filter>
+    <ClInclude Include="..\Public\Camera_Gaze.h">
+      <Filter>02.GameObjects\Cameras\Camera_Gaze</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Idle.h">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -744,9 +804,6 @@
     <ClInclude Include="..\Public\HitBox.h">
       <Filter>02.GameObjects\HitBox</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Level_Woods.h">
-      <Filter>01.Levels\10.Field</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Zombie.h">
       <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClInclude>
@@ -797,6 +854,63 @@
     </ClInclude>
     <ClInclude Include="..\Public\Arrow.h">
       <Filter>02.GameObjects\HitBox\Arrow</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition.h">
+      <Filter>02.GameObjects\CamPosition</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Player.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Player</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Arm.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Arm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Hangger.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Hangger</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FixedCamera_Container.h">
+      <Filter>02.GameObjects\Cameras\Container\FixedCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VerticalCamera_Container.h">
+      <Filter>02.GameObjects\Cameras\Container\DollyCamera</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Woods.h">
+      <Filter>01.Levels\10.Field\00.Woods</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Spiral.h">
+      <Filter>01.Levels\10.Field\01.Spiral</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Final.h">
+      <Filter>01.Levels\10.Field\02.Final</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\DropItem.h">
+      <Filter>02.GameObjects\DropItem</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\MonsterInfo.h">
+      <Filter>03.Information\01.MonsterInfo</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\TNT.h">
+      <Filter>02.GameObjects\HitBox\TNT</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Cadenza.h">
+      <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Cinematic.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ShadowClone.h">
+      <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Attack.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\03.Attack</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Idle.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\02.IDLE</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_ShadowClone_Run.h">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -948,8 +1062,8 @@
     <ClCompile Include="..\Private\Chunk_Block.cpp">
       <Filter>02.GameObjects\Environment\Chunk\Chunk_Block</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Camera_Player.cpp">
-      <Filter>02.GameObjects\Camera_Player</Filter>
+    <ClCompile Include="..\Private\Camera_Gaze.cpp">
+      <Filter>02.GameObjects\Cameras\Camera_Gaze</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Idle.cpp">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
@@ -1122,9 +1236,6 @@
     <ClCompile Include="..\Private\HitBox.cpp">
       <Filter>02.GameObjects\HitBox</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Level_Woods.cpp">
-      <Filter>01.Levels\10.Field</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Zombie.cpp">
       <Filter>02.GameObjects\NPC\Hostile\Zombie</Filter>
     </ClCompile>
@@ -1175,6 +1286,63 @@
     </ClCompile>
     <ClCompile Include="..\Private\Arrow.cpp">
       <Filter>02.GameObjects\HitBox\Arrow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition.cpp">
+      <Filter>02.GameObjects\CamPosition</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Player.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Arm.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Arm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Hangger.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Hangger</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FixedCamera_Container.cpp">
+      <Filter>02.GameObjects\Cameras\Container\FixedCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VerticalCamera_Container.cpp">
+      <Filter>02.GameObjects\Cameras\Container\DollyCamera</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Woods.cpp">
+      <Filter>01.Levels\10.Field\00.Woods</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Spiral.cpp">
+      <Filter>01.Levels\10.Field\01.Spiral</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Final.cpp">
+      <Filter>01.Levels\10.Field\02.Final</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\DropItem.cpp">
+      <Filter>02.GameObjects\DropItem</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\MonsterInfo.cpp">
+      <Filter>03.Information\01.MonsterInfo</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\TNT.cpp">
+      <Filter>02.GameObjects\HitBox\TNT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Cadenza.cpp">
+      <Filter>04.Mechanic\State\Player\39.SuperCadenza</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Cinematic.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Cinematic</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ShadowClone.cpp">
+      <Filter>02.GameObjects\NPC\Ally\ShadowClone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Attack.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\03.Attack</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Idle.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\02.IDLE</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_ShadowClone_Run.cpp">
+      <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

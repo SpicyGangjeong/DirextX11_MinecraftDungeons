@@ -102,7 +102,7 @@ HRESULT CBody_Spawner::Ready_Components(void* pArg)
 	}
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
-		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Skeleton"))))) {
+		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_MobSpawner"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
@@ -145,7 +145,7 @@ CBody_Spawner* CBody_Spawner::Create(ID3D11Device* pDevice, ID3D11DeviceContext*
 CBody_Spawner* CBody_Spawner::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Spawner* pInstance = new CBody_Spawner(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Spawner");

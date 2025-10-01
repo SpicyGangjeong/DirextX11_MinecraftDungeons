@@ -137,7 +137,7 @@ CBody_Valtan* CBody_Valtan::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 CBody_Valtan* CBody_Valtan::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CBody_Valtan* pInstance = new CBody_Valtan(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CBody_Valtan");

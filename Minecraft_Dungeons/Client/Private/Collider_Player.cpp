@@ -131,7 +131,7 @@ CCollider_Player* CCollider_Player::Create(ID3D11Device* pDevice, ID3D11DeviceCo
 CCollider_Player* CCollider_Player::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CCollider_Player* pInstance = new CCollider_Player(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CCollider_Player");

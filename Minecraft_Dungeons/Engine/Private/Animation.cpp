@@ -87,7 +87,7 @@ vector<_int>* CAnimation::Capture_Bones()
 	}
 	return &m_DestBones;
 }
-
+#ifdef EDITOR_PROJECT
 HRESULT CAnimation::Initialize(const vector<CBone*>& Bones, const aiAnimation* pAIAnimation)
 {
 	m_strName = pAIAnimation->mName.data;
@@ -140,6 +140,7 @@ CAnimation* CAnimation::Create(const vector<CBone*>& Bones, const aiAnimation* p
 	}
 	return pInstance;
 }
+#endif
 
 
 HRESULT CAnimation::Initialize(HANDLE hFile, DWORD& dwByte)

@@ -142,7 +142,7 @@ CWeapon_Reaper* CWeapon_Reaper::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 CWeapon_Reaper* CWeapon_Reaper::Clone(void* pArg, class CGameObject* pOWner)
 {
 	CWeapon_Reaper* pInstance = new CWeapon_Reaper(*this);
-
+	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CWeapon_Reaper");

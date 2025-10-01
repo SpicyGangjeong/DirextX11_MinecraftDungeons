@@ -1,39 +1,108 @@
 #include "pch.h"
 #include "Camera_Manager.h"
+#include "Camera.h"
 #include "GameInstance.h"
 
 CCamera_Manager::CCamera_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     :CBase(),
     m_pDevice{ pDevice },
-    m_pContext{ pContext },
-    m_pGameInstance{ CGameInstance::GetInstance() }
+    m_pContext{ pContext }
 {
     SAFE_ADDREF(m_pDevice);
     SAFE_ADDREF(m_pContext);
-    SAFE_ADDREF(m_pGameInstance);
 }
 
-HRESULT CCamera_Manager::Update(_float fTimeDelta)
+HRESULT CCamera_Manager::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey)
 {
-	return S_OK;
+    if (nullptr != Find_Camera(iLevel, strCameraKey)){
+        return E_FAIL;
+    }
+    if (nullptr == pCamera){
+        return E_FAIL;
+    }
+
+    m_Cameras[iLevel].emplace(strCameraKey, pCamera);
+    SAFE_ADDREF(pCamera);
+
+    return S_OK;
 }
-HRESULT CCamera_Manager::Initialize()
+
+HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
-	return S_OK;
+    CCamera* pNextCamera = Find_Camera(iLevel, strCameraKey);
+    if (nullptr == pNextCamera) {
+        return E_FAIL;
+    }
+    pair<_float4, _float3> pairTransitionInfo = { };
+    if (nullptr != m_pCurrentMainCamera) {
+        if (false == bIgnorePriority && false == pNextCamera->IsImportantThan(m_pCurrentMainCamera)) {
+            return E_FAIL;
+        }
+        m_pCurrentMainCamera->DeActive_Camera(pairTransitionInfo);
+        SAFE_RELEASE(m_pCurrentMainCamera);
+    }
+    else {
+        XMStoreFloat4(&pairTransitionInfo.first, XMQuaternionIdentity());
+    }
+
+    {
+        m_pCurrentMainCamera = pNextCamera;
+    }
+    {
+        m_pCurrentMainCamera->Active_Camera(pairTransitionInfo);
+        SAFE_ADDREF(m_pCurrentMainCamera);
+    }
+    return S_OK;
 }
-CCamera_Manager* CCamera_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext) 
+
+HRESULT CCamera_Manager::Initialize(_uint iLevelNumber)
+{
+    m_iLevelNumber = iLevelNumber;
+    m_Cameras      = new unordered_map<_wstring, CCamera*>[iLevelNumber];
+    return S_OK;
+}
+
+CCamera* CCamera_Manager::Find_Camera(_uint iLevel, const _wstring& strCameraKey)
+{
+    auto    iter = m_Cameras[iLevel].find(strCameraKey);
+
+    if (iter == m_Cameras[iLevel].end()){
+        return nullptr;
+    }
+
+    return iter->second;
+}
+
+HRESULT CCamera_Manager::Clear_Cameras(_uint iLevel)
+{
+    SAFE_RELEASE(m_pCurrentMainCamera);
+    for (auto& iter : m_Cameras[iLevel]) {
+        SAFE_RELEASE(iter.second);
+    }
+    m_Cameras[iLevel].clear();
+    return S_OK;
+}
+
+CCamera_Manager* CCamera_Manager::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, _uint iLevelNumber)
 {
     CCamera_Manager* pInstance = new CCamera_Manager(pDevice, pContext);
-    if (FAILED(pInstance->Initialize())) {
+    if (FAILED(pInstance->Initialize(iLevelNumber))) {
         SAFE_RELEASE(pInstance);
     }
     return pInstance;
 }
+
 void CCamera_Manager::Free()
 {
-	__super::Free();
+    __super::Free();
 
+    for (_uint i = 0; i < m_iLevelNumber; ++i) {
+        Clear_Cameras(i);
+    }
+
+    SAFE_RELEASE(m_pCurrentMainCamera);
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);
-    SAFE_RELEASE(m_pGameInstance);
+
+    Safe_Delete_Array(m_Cameras);
 }

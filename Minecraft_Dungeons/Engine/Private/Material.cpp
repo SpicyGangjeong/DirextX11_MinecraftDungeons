@@ -10,7 +10,7 @@ CMaterial::CMaterial(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	SAFE_ADDREF(m_pDevice);
 	SAFE_ADDREF(m_pContext);
 }
-
+#ifdef EDITOR_PROJECT
 HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAIMaterial)
 {
 	for (size_t i = 0; i < AI_TEXTURE_TYPE_MAX; i++)
@@ -72,12 +72,6 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 
 	return S_OK;
 }
-
-HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
-{
-	return pShader->Bind_SRV(pConstantName, m_SRVs[iType][iTextureIndex]);
-}
-
 HRESULT CMaterial::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	// 실제 값을 저장하지 않고 파일이름.확장자명의 문자열을 저장해서 수정하기 편하게 만들기
@@ -97,6 +91,25 @@ HRESULT CMaterial::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return S_OK;
 }
+CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, const aiMaterial* pAIMaterial)
+{
+	CMaterial* pInstance = new CMaterial(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize(pModelFilePath, pAIMaterial)))
+	{
+		MSG_BOX("Failed to Created : CMaterial");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+#endif
+
+HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
+{
+	return pShader->Bind_SRV(pConstantName, m_SRVs[iType][iTextureIndex]);
+}
+
 
 HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& dwByte)
 {
@@ -172,18 +185,6 @@ CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
 }
 
 
-CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _char* pModelFilePath, const aiMaterial* pAIMaterial)
-{
-	CMaterial* pInstance = new CMaterial(pDevice, pContext);
-
-	if (FAILED(pInstance->Initialize(pModelFilePath, pAIMaterial)))
-	{
-		MSG_BOX("Failed to Created : CMaterial");
-		SAFE_RELEASE(pInstance);
-	}
-
-	return pInstance;
-}
 void CMaterial::Free()
 {
 	__super::Free();

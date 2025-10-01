@@ -7,7 +7,7 @@
 CChannel::CChannel()
 {
 }
-
+#ifdef EDITOR_PROJECT
 HRESULT CChannel::Initialize(const vector<CBone*>& Bones, const aiNodeAnim* pAIChannel)
 {
 	strcpy_s(m_szName, pAIChannel->mNodeName.data);
@@ -59,18 +59,7 @@ HRESULT CChannel::Initialize(const vector<CBone*>& Bones, const aiNodeAnim* pAIC
 	return S_OK;
 }
 
-HRESULT CChannel::Initialize(const vector<CBone*>& Bones, _uint iIndex)
-{
-	m_iBoneIndex = iIndex;
-	memcpy_s(m_szName, sizeof(_char) * MAX_PATH, Bones[iIndex]->Get_Name(), sizeof(_char) * MAX_PATH);
-
-	m_iNumKeyFrames = 2;
-	m_KeyFrames.resize(m_iNumKeyFrames);
-
-	return S_OK;
-}
-
-HRESULT CChannel::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
+HRESULT CChannel::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	string strName = m_szName;
 	strName.shrink_to_fit();
@@ -82,6 +71,30 @@ HRESULT CChannel::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	for (auto& keyFrame : m_KeyFrames) {
 		WriteFile(hFile, &keyFrame, sizeof(KEYFRAME), &dwByte, nullptr);
 	}
+	return S_OK;
+}
+
+CChannel* CChannel::Create(const vector<CBone*>& Bones, const aiNodeAnim* pAIChannel)
+{
+	CChannel* pInstance = new CChannel();
+
+	if (FAILED(pInstance->Initialize(Bones, pAIChannel))) {
+		MSG_BOX("Failed to Created : CChannel");
+		SAFE_RELEASE(pInstance);
+	}
+	return pInstance;
+}
+
+#endif
+
+HRESULT CChannel::Initialize(const vector<CBone*>& Bones, _uint iIndex)
+{
+	m_iBoneIndex = iIndex;
+	memcpy_s(m_szName, sizeof(_char) * MAX_PATH, Bones[iIndex]->Get_Name(), sizeof(_char) * MAX_PATH);
+
+	m_iNumKeyFrames = 2;
+	m_KeyFrames.resize(m_iNumKeyFrames);
+
 	return S_OK;
 }
 
@@ -132,17 +145,6 @@ void CChannel::Update_TransformationMatirx(const vector<CBone*>& Bones, _float f
 	_matrix BoneTransformationMatrix = XMMatrixAffineTransformation(vScale, XMVectorSet(0.f, 0.f, 0.f, 1.f), vRotation, vTranslation);
 
 	Bones[m_iBoneIndex]->Set_TransformationMatrix(BoneTransformationMatrix);
-}
-
-CChannel* CChannel::Create(const vector<CBone*>& Bones, const aiNodeAnim* pAIChannel)
-{
-	CChannel* pInstance = new CChannel();
-	
-	if (FAILED(pInstance->Initialize(Bones, pAIChannel))) {
-		MSG_BOX("Failed to Created : CChannel");
-		SAFE_RELEASE(pInstance);
-	}
-	return pInstance;
 }
 
 

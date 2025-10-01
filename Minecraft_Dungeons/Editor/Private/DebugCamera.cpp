@@ -18,6 +18,9 @@ void CDebugCamera::Priority_Update(_float fTimeDelta)
 
 void CDebugCamera::Update(_float fTimeDelta)
 {
+	_float3 vCamPos = {};
+	XMStoreFloat3(&vCamPos, m_pTransformCom->Get_State(STATE::POSITION));
+	GUI::Text("Cam Coord %.2f, %.2f, %.2f", vCamPos.x, vCamPos.y, vCamPos.z);
 	if (m_pGameInstance->Key_Up(DIK_GRAVE)) {
 		m_bMovable = !m_bMovable;
 	}
@@ -88,8 +91,10 @@ HRESULT CDebugCamera::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
+	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&pDesc->vEye), 1.f));
+	m_pTransformCom->LookAt(XMVectorSetW(XMLoadFloat3(&pDesc->vAt), 1.f));
 	m_matInitial = *m_pTransformCom->Get_WorldMatrixPtr();
+	m_bActive = true;
 	return S_OK;
 }
 
