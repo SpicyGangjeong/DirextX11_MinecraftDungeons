@@ -37,7 +37,7 @@ HRESULT CMesh::Render_Indexed(_uint IndexCount, _uint StartIndexLocation, _uint 
 	m_pContext->DrawIndexed(IndexCount, StartIndexLocation, BaseVertexLocation);
 	return S_OK;
 }
-
+#ifdef EDITOR_PROJECT
 HRESULT CMesh::Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	strcpy_s(m_szName, pAIMesh->mName.data);
@@ -98,7 +98,7 @@ HRESULT CMesh::Initialize_Prototype(MODEL eType, vector<class CBone*>& Bones, co
 
 	return S_OK;
 }
-
+#endif
 HRESULT CMesh::Initialize_Prototype(HANDLE hFile, DWORD& dwByte)
 {
 	{ // 멤버변수
@@ -242,6 +242,7 @@ HRESULT CMesh::Initialize(void* pArg)
 	return S_OK;
 }
 
+#ifdef EDITOR_PROJECT
 CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, MODEL eType, vector<class CBone*>& Bones, const aiMesh* pAIMesh, _fmatrix& PreTransformMatrix)
 {
 	CMesh* pInstance = new CMesh(pDevice, pContext);
@@ -455,6 +456,7 @@ HRESULT CMesh::Ready_VertexBuffer_For_Anim(vector<class CBone*>& Bones, const ai
 
 	return S_OK;
 }
+#endif
 
 CMesh* CMesh::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, HANDLE hFile, DWORD& dwByte)
 {

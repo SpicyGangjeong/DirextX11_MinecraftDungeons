@@ -86,6 +86,16 @@ HRESULT CPlayerInfo::Skill_Initialize(_uint iSkillSerialCode, void* pArg)
     return S_OK;
 }
 
+HRESULT CPlayerInfo::Use_SuperCadenza()
+{
+    _uint iRage = ENUM_CLASS(STAT::RAGE);
+    if (200.f > m_fStats[iRage]) {
+        return E_FAIL;
+    }
+    m_fStats[iRage] = 0.f;
+    return S_OK;
+}
+
 HRESULT CPlayerInfo::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 {
     if (nullptr != m_pSkillSlots[iKey] || nullptr == pSlot) {
@@ -103,7 +113,7 @@ HRESULT CPlayerInfo::Designate_Slot(_uint iKey, CSkillIndicator* pSlot)
 
 HRESULT CPlayerInfo::Designate_Slot(_uint iIndex, CInventorySlot* pSlot)
 {
-    if (nullptr == m_InventoryItems[iIndex] || nullptr == pSlot) {
+    if (nullptr == pSlot) {
         assert(false);
         return E_FAIL;
     }
@@ -194,6 +204,29 @@ HRESULT CPlayerInfo::UseSkill(_char cKey)
     return S_OK;
 }
 
+void CPlayerInfo::Push_Item(CItem* pSrcItem)
+{
+    CItem* pDestItem = Find_ItemByCode(pSrcItem->Get_Code());
+    if (nullptr == pDestItem) {
+        _int iSlotIndex =  Find_EmptyItemSlot();
+        if (-1 == iSlotIndex) {
+            m_InventoryItems.push_back(pSrcItem);
+        }
+        else {
+            m_InventoryItems[iSlotIndex] = pSrcItem;
+        }
+        return;
+    }
+
+    pDestItem->Push_AdditionalItem(pSrcItem->Get_ItemCount());
+    SAFE_RELEASE(pSrcItem);
+}
+
+void CPlayerInfo::Swap_ItemSlots(_int iSrcIndex, _int iDestIndex)
+{
+    swap(m_InventoryItems[iSrcIndex], m_InventoryItems[iDestIndex]);
+}
+
 HRESULT CPlayerInfo::Initialize() {
     m_fStats[ENUM_CLASS(STAT::POWER)] = 10;
     m_fStats[ENUM_CLASS(STAT::AGILITY)] = 10;
@@ -266,12 +299,8 @@ HRESULT CPlayerInfo::Initialize() {
         SkillDesc.iSerialCode = 29;
         m_pSkills[SkillDesc.iSerialCode] = CSkill_Nightmare_Second::Create(m_pDevice, m_pContext, &SkillDesc);
     }
-    m_InventoryItems.reserve(INVEN_SIZE);
-    CItem::ITEMDESC ItemDesc = {};
-    for (int i = 0; i < INVEN_SIZE; ++i) {
-        ItemDesc.iSerialCode = i;
-        m_InventoryItems.push_back(CItem::Create(m_pDevice, m_pContext, &ItemDesc));
-    }
+    m_InventoryItems.resize(INVEN_SIZE);
+
 
     return S_OK;
 }
@@ -298,6 +327,29 @@ void CPlayerInfo::Clipping_Rage()
     else {
         m_iRageLevel = 0;
     }
+}
+
+_int CPlayerInfo::Find_EmptyItemSlot()
+{
+    for (_int i = 0; i < m_InventoryItems.size(); ++i) {
+        if (nullptr == m_InventoryItems[i]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+CItem* CPlayerInfo::Find_ItemByCode(_uint itemCode)
+{
+    for (int i = 0; i < m_InventoryItems.size(); ++i) {
+        if (nullptr == m_InventoryItems[i]) {
+            continue;
+        }
+        if (true == m_InventoryItems[i]->Compare(itemCode)) {
+            return m_InventoryItems[i];
+        }
+    }
+    return nullptr;
 }
 
 

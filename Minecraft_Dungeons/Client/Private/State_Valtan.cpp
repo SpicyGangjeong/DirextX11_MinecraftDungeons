@@ -61,7 +61,7 @@ HRESULT CState_Valtan::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	m_pModel = pDesc->pModel;
-	if (nullptr == m_pFSM) {
+	if (nullptr == m_pModel) {
 		assert(false);
 		return E_FAIL;
 	}

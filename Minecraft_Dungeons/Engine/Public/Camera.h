@@ -13,6 +13,7 @@ public:
 		_bool		bTransitionLerp = {};
 		_bool		bFollowLerp = {};
 		_bool		bLookLerp = {};
+		_uint		iPriority = { UINT_MAX };
 		CGameObject* pFollowTarget = { nullptr };
 		CGameObject* pLookTarget = { nullptr };;
 
@@ -24,19 +25,25 @@ protected:
 	virtual ~CCamera() = default;
 
 public:
-	virtual void Active_Camera();
-	virtual void DeActive_Camera();
+	virtual void Active_Camera(pair<_float4, _float3>& pairTransitionInfo);
+	virtual void DeActive_Camera(pair<_float4, _float3>& pairTransition);
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
+	_bool IsActive() { return m_bActive; }
+	_bool IsImportantThan(CCamera* pOther);
 
 protected:
 	_float			m_fFovy = {};
 	_float			m_fAspect = {};
 	_float			m_fNear = {};
 	_float			m_fFar = {};
+	_float			m_fTransitionMaxTime = { 1.f };
+	_float			m_fTransitionCurrentTime = { 0.f };
+	_uint			m_iPriority = { UINT_MAX };
+	_bool			m_bIsCurrentTransition = { false };
 	_bool			m_bTransitionLerp = { false };
 	_bool			m_bLookLerp = { false };
 	_bool			m_bFollowLerp = { false };
@@ -48,6 +55,7 @@ protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Bind_Matrices();
+	void Transition(_float fTimeDelta);
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

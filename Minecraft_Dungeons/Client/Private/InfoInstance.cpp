@@ -1,7 +1,9 @@
 ﻿#include "pch.h"
 #include "InfoInstance.h"
 #include "GameInstance.h"
+#include "GameObject.h"
 #include "PlayerInfo.h"
+#include "MonsterInfo.h"
 #include "Cell.h"
 
 IMPLEMENT_SINGLETON(CInfoInstance)
@@ -22,6 +24,10 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 	if (nullptr == m_pPlayerInfo) {
 		return E_FAIL;
 	}
+	m_pMonsterInfo = CMonsterInfo::Create(pDevice, pContext);
+	if (nullptr == m_pMonsterInfo) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -33,11 +39,13 @@ void CInfoInstance::Release_Informations()
 	DestroyInstance();
 
 	SAFE_RELEASE(m_pPlayerInfo);
+	SAFE_RELEASE(m_pMonsterInfo);
 }
 
 HRESULT CInfoInstance::Update(_float fTimeDelta)
 {
 	m_pPlayerInfo->Update(fTimeDelta);
+	m_pMonsterInfo->Update(fTimeDelta);
 	return S_OK;
 }
 
@@ -81,6 +89,7 @@ HRESULT CInfoInstance::Designate_Slot(_uint iKey, CInventorySlot* pSlot)
 void CInfoInstance::Change_Level()
 {
 	m_pPlayerInfo->Change_Level();
+	m_pMonsterInfo->Change_Level();
 }
 
 void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
@@ -94,6 +103,14 @@ void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
 	}
 }
 
+void CInfoInstance::Push_PlayerForce(CGameObject* pObject)
+{
+	return m_pMonsterInfo->Push_PlayerForce(pObject);
+}
+pair<CGameObject*, _float> CInfoInstance::Get_NearestPlayerForce(_fvector vPosition)
+{
+	return m_pMonsterInfo->Get_NearestPlayerForce(vPosition);
+}
 _float4* CInfoInstance::Get_BeforeMousePickedCellPos()
 {
 	return &m_vPrevPickedCellPos;
@@ -125,6 +142,22 @@ const STANCE* CInfoInstance::Get_StancePtr()
 HRESULT CInfoInstance::UseSkill(_char cKey) {
 	return m_pPlayerInfo->UseSkill(cKey);
 }
+
+HRESULT CInfoInstance::Use_SuperCadenza()
+{
+	return m_pPlayerInfo->Use_SuperCadenza();
+}
+
+void CInfoInstance::Push_Item(CItem* pSrcItem)
+{
+	return m_pPlayerInfo->Push_Item(pSrcItem);
+}
+void CInfoInstance::Swap_ItemSlots(_int iSrcIndex, _int iDestIndex)
+{
+	return m_pPlayerInfo->Swap_ItemSlots(iSrcIndex, iDestIndex);
+}
+
+
 pair<_float, _int> CInfoInstance::Get_RageInfo()
 {
 	return m_pPlayerInfo->Get_RageInfo();
@@ -136,6 +169,7 @@ void CInfoInstance::Free()
 	for (CCell* pCell : m_pCurrentCells) {
 		SAFE_RELEASE(pCell);
 	}
+	SAFE_RELEASE(m_pMonsterInfo);
 	SAFE_RELEASE(m_pGameInstance);
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);

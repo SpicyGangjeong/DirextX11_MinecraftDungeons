@@ -1,24 +1,24 @@
 #include "pch.h"
-#include "CameraArm.h"
+#include "CamPosition_Arm.h"
 #include "GameInstance.h"
 #include "InfoInstance.h"
 
-CCameraArm::CCameraArm(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CCamPosition_Arm::CCamPosition_Arm(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CCamPosition(pDevice, pContext)
 {
 }
 
-CCameraArm::CCameraArm(const CCameraArm& rhs)
+CCamPosition_Arm::CCamPosition_Arm(const CCamPosition_Arm& rhs)
 	: CCamPosition(rhs)
 {
 }
 
-HRESULT CCameraArm::Initialize_Prototype()
+HRESULT CCamPosition_Arm::Initialize_Prototype()
 {
 	return S_OK;
 }
 
-HRESULT CCameraArm::Initialize(void* pArg)
+HRESULT CCamPosition_Arm::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -36,7 +36,7 @@ HRESULT CCameraArm::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CCameraArm::Priority_Update(_float fTimeDelta)
+void CCamPosition_Arm::Priority_Update(_float fTimeDelta)
 {
 	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
 		m_pGameInstance->Toggle_MouseCenter();
@@ -59,20 +59,20 @@ void CCameraArm::Priority_Update(_float fTimeDelta)
 	m_pTransformCom->Set_State(STATE::POSITION, m_pParentTransformCom->Get_State(STATE::POSITION) - XMVector3Normalize(m_pTransformCom->Get_State(STATE::LOOK)) * m_fDistance);
 }
 
-void CCameraArm::Update(_float fTimeDelta)
+void CCamPosition_Arm::Update(_float fTimeDelta)
 {
 }
 
-void CCameraArm::Late_Update(_float fTimeDelta)
+void CCamPosition_Arm::Late_Update(_float fTimeDelta)
 {
 }
 
-HRESULT CCameraArm::Render()
+HRESULT CCamPosition_Arm::Render()
 {
 	return S_OK;
 }
 
-HRESULT CCameraArm::Ready_Components(void* pArg)
+HRESULT CCamPosition_Arm::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
 	DescTransfrom.fRadius = 30.f;
@@ -84,41 +84,41 @@ HRESULT CCameraArm::Ready_Components(void* pArg)
 	return S_OK;
 }
 
-HRESULT CCameraArm::Bind_ShaderResources()
+HRESULT CCamPosition_Arm::Bind_ShaderResources()
 {
 	return S_OK;
 }
 
-CCameraArm* CCameraArm::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CCamPosition_Arm* CCamPosition_Arm::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CCameraArm* pInstance = new CCameraArm(pDevice, pContext);
+	CCamPosition_Arm* pInstance = new CCamPosition_Arm(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CCameraArm");
+		MSG_BOX("Failed to Created : CCamPosition_Arm");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
-CCameraArm* CCameraArm::Clone(void* pArg, class CGameObject* pOWner)
+CCamPosition_Arm* CCamPosition_Arm::Clone(void* pArg, class CGameObject* pOWner)
 {
-	CCameraArm* pInstance = new CCameraArm(*this);
+	CCamPosition_Arm* pInstance = new CCamPosition_Arm(*this);
 	pInstance->m_pOwner = pOWner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CCameraArm");
+		MSG_BOX("Failed to Cloned : CCamPosition_Arm");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CCameraArm::Free()
+void CCamPosition_Arm::Free()
 {
 	__super::Free();
 }
 
-void CCameraArm::Describe_Entity()
+void CCamPosition_Arm::Describe_Entity()
 {
 }

@@ -773,7 +773,6 @@ void CValtan::Free()
 
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
-	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pWeaponPart);
 	SAFE_RELEASE(m_pBodyPart);
 }

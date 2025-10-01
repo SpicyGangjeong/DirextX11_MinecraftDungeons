@@ -29,10 +29,10 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
 
-	CModel* m_pModelCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
-	const size_t* m_pParentState = { nullptr };
-	_bool						m_isAnimFinish = { false };
+	CModel*			m_pModelCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
+	const size_t*	m_pParentState = { nullptr };
+	_bool			m_isAnimFinish = { false };
 
 
 

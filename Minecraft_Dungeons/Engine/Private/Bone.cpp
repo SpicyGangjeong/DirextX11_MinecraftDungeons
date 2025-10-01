@@ -42,6 +42,7 @@ _float3 CBone::Get_LocalPosition()
 	_float3 vPos = { m_TransformationMatrix.m[3][0], m_TransformationMatrix.m[3][1], m_TransformationMatrix.m[3][2] };
 	return vPos;
 }
+#ifdef EDITOR_PROJECT
 HRESULT CBone::SaveAsBinary(HANDLE hFile, DWORD& dwByte) 
 {
 	string strName = m_szName;
@@ -81,6 +82,7 @@ HRESULT CBone::Initialize(const aiNode* pAINode, _int iParentIndex)
 
 	return S_OK;
 }
+#endif
 
 
 HRESULT CBone::Initialize(HANDLE hFile, DWORD& dwByte)

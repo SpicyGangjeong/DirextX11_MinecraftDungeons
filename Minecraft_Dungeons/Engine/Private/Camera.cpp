@@ -34,6 +34,7 @@ HRESULT CCamera::Initialize(void* pArg)
     m_bLookLerp  = pDesc->bLookLerp;
     m_bFollowLerp  = pDesc->bFollowLerp;
     m_bActive = false;
+    m_iPriority = pDesc->iPriority;
     m_pFollowTarget = pDesc->pFollowTarget;
     SAFE_ADDREF(m_pFollowTarget);
     m_pLookTarget  = pDesc->pLookTarget;
@@ -52,14 +53,53 @@ HRESULT CCamera::Bind_Matrices()
     return S_OK;
 }
 
-void CCamera::Active_Camera()
+void CCamera::Transition(_float fTimeDelta)
 {
+    if (false == m_bIsCurrentTransition) {
+        return;
+    }
+    m_fTransitionCurrentTime += fTimeDelta;
+    _float fRatio = m_fTransitionCurrentTime / m_fTransitionMaxTime;
+    if (fRatio > 1.f) {
+        fRatio = 1.f;
+        m_bIsCurrentTransition = false;
+    }
+
+    CTransform* pLookTransform = m_pLookTarget->Get_Component<CTransform>();
+    _vector vFollowTarget = m_pFollowTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION);
+    _vector vLookTarget = pLookTransform->Get_State(STATE::POSITION);
+    _matrix matTarget = XMMatrixInverse(nullptr, XMMatrixLookAtLH(vFollowTarget, vLookTarget, XMVectorSet(0.f, 1.f, 0.f, 0.f)));
+
+    _vector vTargetScale{}, vTargetRotq{}, vTargetTrans{}, vOriginScale{}, vOriginRotq{}, vOriginTrans{};
+    XMMatrixDecompose(&vTargetScale, &vTargetRotq, &vTargetTrans, matTarget);
+    XMMatrixDecompose(&vOriginScale, &vOriginRotq, &vOriginTrans, m_pTransformCom->Get_XMWorldMatrix());
+    
+    vTargetScale = XMVectorLerp(vOriginScale, vTargetScale, fRatio);
+    vTargetRotq = XMQuaternionSlerp(vOriginRotq, vTargetRotq, fRatio);
+    vTargetTrans = XMVectorLerp(vOriginTrans, vTargetTrans, fRatio);
+    
+    m_pTransformCom->Set_WorldMatrix(XMMatrixAffineTransformation(vTargetScale, XMVectorZero(), vTargetRotq, vTargetTrans));
+}
+
+void CCamera::Active_Camera(pair<_float4, _float3>& pairTransitionInfo)
+{
+    if (true == m_bTransitionLerp) {
+        m_pTransformCom->Set_WorldMatrix(XMMatrixAffineTransformation(XMVectorSplatOne(), XMVectorZero(),
+            XMLoadFloat4(&pairTransitionInfo.first), XMLoadFloat3(&pairTransitionInfo.second)));
+        m_fTransitionCurrentTime = 0.f;
+        m_bIsCurrentTransition = true;
+    }
     m_bActive = true;
 }
 
-void CCamera::DeActive_Camera()
+void CCamera::DeActive_Camera(pair<_float4, _float3>& pairTransition)
 {
     m_bActive = false;
+    m_bIsCurrentTransition = false;
+    _vector vScale{}, vRotq{}, vTrans{};
+    XMMatrixDecompose(&vScale, &vRotq, &vTrans, m_pTransformCom->Get_XMWorldMatrix());
+    XMStoreFloat4(&pairTransition.first, vRotq);
+    XMStoreFloat3(&pairTransition.second, vTrans);
 }
 
 void CCamera::Priority_Update(_float fTimeDelta)
@@ -87,6 +127,11 @@ HRESULT CCamera::Ready_Components(void* pArg)
     }
     
     return S_OK;
+}
+
+_bool CCamera::IsImportantThan(CCamera* pOther)
+{
+    return m_iPriority > pOther->m_iPriority;
 }
 
 void CCamera::Free()

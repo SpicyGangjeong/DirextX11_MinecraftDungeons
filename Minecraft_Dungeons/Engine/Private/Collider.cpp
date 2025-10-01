@@ -88,8 +88,21 @@ HRESULT CCollider::Render()
 	m_pEffect->Apply(m_pContext);
 
 	return m_pBounding->Render(m_pBatch, false == m_isCollide ? XMVectorSet(0.f, 1.f, 0.f, 1.f) : XMVectorSet(1.f, 0.f, 0.f, 1.f));
+}
 
-	return S_OK;
+HRESULT CCollider::Render(_float3 m_vColor)
+{
+	if (nullptr == m_pBounding)
+		return E_FAIL;
+
+	m_pEffect->SetWorld(XMMatrixIdentity());
+	m_pEffect->SetView(m_pGameInstance->Get_Transform_Matrix(D3DTS::VIEW));
+	m_pEffect->SetProjection(m_pGameInstance->Get_Transform_Matrix(D3DTS::PROJ));
+
+	m_pContext->IASetInputLayout(m_pInputLayout);
+	m_pEffect->Apply(m_pContext);
+
+	return m_pBounding->Render(m_pBatch, XMLoadFloat3(&m_vColor));
 }
 
 _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
