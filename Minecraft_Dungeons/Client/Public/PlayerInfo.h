@@ -21,22 +21,25 @@ public:
 	HRESULT Update(_float fTimeDelta);
 
 	_float	Modify_Status(_uint iType, _float fVariation);
-	
 
 	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
+	HRESULT Use_SuperCadenza();
 
 	// UI랑  실제 정보랑 링크
-	HRESULT					Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
-	HRESULT					Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-	void					Change_Level();
-	void					Change_Stance();
-	const STANCE*			Get_PlayerStancePtr() { return &m_eStance; }
-	pair<_float, _int>		Get_RageInfo();
-	void					Add_Rage(_float fAmount);
-	HRESULT					UseSkill(_char cKey);
+	HRESULT				Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT				Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
+	void				Change_Level();
+	void				Change_Stance();
+	const STANCE*		Get_PlayerStancePtr() { return &m_eStance; }
+	pair<_float, _int>	Get_RageInfo();
+	void				Add_Rage(_float fAmount);
+	HRESULT				UseSkill(_char cKey);
+
+	void				Push_Item(class CItem* pItem);
+	void				Swap_ItemSlots(_int iSrcIndex, _int iDestIndex);
 
 private:
 	ID3D11Device* m_pDevice = { nullptr };
@@ -56,6 +59,9 @@ private:
 private:
 	HRESULT Initialize();
 	void Clipping_Rage();
+
+	_int Find_EmptyItemSlot();
+	class CItem* Find_ItemByCode(_uint itemCode);
 public:
 	static CPlayerInfo* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free() override;

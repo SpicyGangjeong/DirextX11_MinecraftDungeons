@@ -27,24 +27,32 @@ HRESULT CCamera_Manager::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstri
     return S_OK;
 }
 
-HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey)
+HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
-    CCamera* pCamera = Find_Camera(iLevel, strCameraKey);
-    if (nullptr == pCamera) {
+    CCamera* pNextCamera = Find_Camera(iLevel, strCameraKey);
+    if (nullptr == pNextCamera) {
         return E_FAIL;
     }
+    pair<_float4, _float3> pairTransitionInfo = { };
     if (nullptr != m_pCurrentMainCamera) {
-        m_pCurrentMainCamera->DeActive_Camera();
+        if (false == bIgnorePriority && false == pNextCamera->IsImportantThan(m_pCurrentMainCamera)) {
+            return E_FAIL;
+        }
+        m_pCurrentMainCamera->DeActive_Camera(pairTransitionInfo);
         SAFE_RELEASE(m_pCurrentMainCamera);
     }
+    else {
+        XMStoreFloat4(&pairTransitionInfo.first, XMQuaternionIdentity());
+    }
+
     {
-        m_pCurrentMainCamera = pCamera;
+        m_pCurrentMainCamera = pNextCamera;
     }
     {
-        m_pCurrentMainCamera->Active_Camera();
+        m_pCurrentMainCamera->Active_Camera(pairTransitionInfo);
         SAFE_ADDREF(m_pCurrentMainCamera);
     }
-    return E_NOTIMPL;
+    return S_OK;
 }
 
 HRESULT CCamera_Manager::Initialize(_uint iLevelNumber)

@@ -63,7 +63,7 @@ protected:
 	_float		m_fX{}, m_fY{};
 	_float		m_fViewPortSizeX{}, m_fViewPortSizeY{};
 	_float      m_fZPos = { 1.1f };
-
+	_float2		m_vInitialPos = {};
 
 public:
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner)PURE;

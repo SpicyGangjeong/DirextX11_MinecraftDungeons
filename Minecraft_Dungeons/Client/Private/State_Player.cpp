@@ -58,7 +58,8 @@ HRESULT CState_Player::InputSkill()
 		|| m_pGameInstance->Key_Down(DIK_X)
 		|| m_pGameInstance->Key_Down(DIK_C)
 		|| m_pGameInstance->Key_Down(DIK_V)
-		|| m_pGameInstance->Key_Down(DIK_T))
+		|| m_pGameInstance->Key_Down(DIK_T)
+		|| m_pGameInstance->Key_Down(DIK_G))
 	{
 		return S_OK;
 	}

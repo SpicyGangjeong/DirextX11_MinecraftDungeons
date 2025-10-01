@@ -5,7 +5,7 @@
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
 #include "Level_Loading.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Layer.h"
 #include "InfoInstance.h"
 #include "Marker.h"
@@ -73,12 +73,14 @@ HRESULT CLevel_Woods::Initialize()
 void CLevel_Woods::Update(_float fTimeDelta)
 {
 	{
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::REGION));
+
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::TRIGGERBOX));
-		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::MONSTER));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::ITEM));
 
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
@@ -95,12 +97,16 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
-
-
-
-
+	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
+		m_pGameInstance->Set_LevelToChange();
+	}
+	if (m_pGameInstance->Key_Down(DIK_K)) {
+		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+			return;
+		}
+	}
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
-		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::SPIRAL)))) {
 			return;
 		}
 	}
@@ -165,7 +171,7 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 }
 HRESULT CLevel_Woods::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"));
+	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 	return S_OK;
 }
 

@@ -145,16 +145,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\CameraRail.h" />
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Terrain.h" />
     <ClInclude Include="..\Public\Chunk_Boundary.h" />
     <ClInclude Include="..\Public\DebugCamera.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
+    <ClInclude Include="..\Public\DummyCamera.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\DummyObject.h" />
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
+    <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\Information.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
@@ -164,6 +167,7 @@
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\SliderCamera.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\NaviDot.h" />
     <ClInclude Include="..\Public\nLohmann\json.hpp" />
@@ -177,13 +181,16 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\CameraRail.cpp" />
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
     <ClCompile Include="..\Private\Chunk_Boundary.cpp" />
     <ClCompile Include="..\Private\DebugCamera.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
+    <ClCompile Include="..\Private\DummyCamera.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
+    <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />
@@ -193,6 +200,7 @@
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\SliderCamera.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\NaviDot.cpp" />
     <ClCompile Include="..\Private\TriggerBox.cpp" />

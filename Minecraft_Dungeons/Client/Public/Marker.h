@@ -38,18 +38,19 @@ public:
 	_bool Compare_UnitCode(_int iCode);
 
 private:
-	MARKER_DESC		m_Desc = {};
-	CGameInstance* m_pGameInstance = { nullptr };
-	vector<CCell*> m_pCells = { nullptr };
+	MARKER_DESC			m_Desc = {};
+	CGameInstance*		m_pGameInstance = { nullptr };
+	vector<CCell*>*		m_pCells = { nullptr };
+	_bool				m_bParsed = { false };
 
 private:
-	HRESULT ParseToObject();
+	HRESULT ParseToObject(const _float4x4* pTriggerredWorldMatrix);
 
 	HRESULT GenerateMonsters();
 	HRESULT GenerateProps();
 	HRESULT GeneratePlayer();
 	HRESULT GeneratePortal();
-	HRESULT GenerateCamera();
+	HRESULT GenerateCamera(const _float4x4* pTriggerredWorldMatrix);
 
 public:
 	static CMarker* Create();

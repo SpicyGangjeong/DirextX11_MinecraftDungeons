@@ -10,6 +10,7 @@ class CVIBuffer_Rect;
 NS_END
 
 NS_BEGIN(Client)
+class CInventorySlot;
 
 class CInventorySlotContainer final : public CPannel
 {
@@ -25,6 +26,7 @@ public:
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "InventorySlotContainer"; }
 	void Calc_RenderStartingPos(_float fRatio);
+	CInventorySlot* CheckMouseInSlot(CInventorySlot* pExceptSlot);
 
 private:
 	CTexture* m_pTextureCom = { nullptr };
@@ -35,7 +37,7 @@ private:
 	_float	m_fMaxPosY = {};
 	_float	m_fRenderStartPosY = {};
 	RECT	m_rcScissor = {};
-	class CInventorySlot* m_pSlots[INVEN_SIZE] = { nullptr };
+	CInventorySlot* m_pSlots[INVEN_SIZE] = { nullptr };
 
 private:
 	virtual HRESULT			Bind_ShaderResources() override;

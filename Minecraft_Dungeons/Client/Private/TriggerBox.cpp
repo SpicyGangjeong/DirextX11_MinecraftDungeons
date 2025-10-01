@@ -29,12 +29,12 @@ HRESULT CTriggerBox::Render()
 
 void CTriggerBox::OnCollision(CGameObject* pOther)
 {
-	for (function<void()> func : m_funcEvents) {
-		func();
+	for (function<void(const _float4x4*)> func : m_funcEvents) {
+		func(m_pTransformCom->Get_WorldMatrixPtr());
 	}
 	m_bDead = true;
 }
-HRESULT CTriggerBox::Register(_string& strKey, function<void()> funcEvent)
+HRESULT CTriggerBox::Register(_string& strKey, function<void(const _float4x4*)> funcEvent)
 {
 	if (m_strEventName.compare(strKey) == 0) {
 		m_funcEvents.push_back(funcEvent);
@@ -76,7 +76,7 @@ HRESULT		CTriggerBox::Ready_Components(void* pArg)
 			return E_FAIL;
 		}
 		m_pTransformCom->Set_Scale(pDesc->vScale);
-		m_pTransformCom->Set_State(STATE::POSITION, XMLoadFloat3(&pDesc->vTranslation));
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&pDesc->vTranslation), 1.f));
 	}
 	{
 		CBounding_AABB::BOUNDING_AABB_DESC BoundingDesc = {};

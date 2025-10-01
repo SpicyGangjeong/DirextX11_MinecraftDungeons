@@ -313,10 +313,6 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-//HRESULT CGameInstance::Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag)
-//{
-//	return m_pAsset_Manager->Set_RenderState(eRenderState, wstrRenderStateTag);
-//}
 
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
@@ -368,10 +364,14 @@ MODEL_DESC* CGameInstance::Find_Model_Desc(const _wstring& wstrModelKey)
 {
 	return m_pAsset_Manager->Find_Model_Desc(wstrModelKey);
 }
+
+#ifdef EDITOR_PROJECT
 HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc)
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
+
+#endif
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
@@ -554,9 +554,9 @@ HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
 {
 	return m_pCamera_Manager->Clear_Cameras(iLevel);
 }
-HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey)
+HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
-	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey);
+	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey, bIgnorePriority);
 }
 
 void CGameInstance::Release_Engine()

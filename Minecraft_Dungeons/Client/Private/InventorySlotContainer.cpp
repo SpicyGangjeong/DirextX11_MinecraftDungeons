@@ -171,6 +171,23 @@ void CInventorySlotContainer::Calc_ScissoringRect()
 	};
 }
 
+CInventorySlot* CInventorySlotContainer::CheckMouseInSlot(CInventorySlot* pExceptSlot)
+{
+	RECT rc = {};
+	POINT pt = m_pGameInstance->Get_MouseViewPortPos();
+	CInventorySlot* pFinalSlot = { nullptr };
+	for (int i = 0; i < INVEN_SIZE; ++i) {
+		rc = m_pSlots[i]->Get_UIRect();
+		if (PtInRect(&rc, pt)) {
+			if (true == pExceptSlot->Compare((*m_pSlots[i]))) {
+				continue;
+			}
+			pFinalSlot = m_pSlots[i];
+		}
+	}
+	return pFinalSlot;
+}
+
 
 CInventorySlotContainer* CInventorySlotContainer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {

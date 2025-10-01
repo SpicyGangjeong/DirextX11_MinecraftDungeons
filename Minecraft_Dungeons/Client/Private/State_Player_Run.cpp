@@ -3,9 +3,10 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "Camera_TopView.h"
+#include "Camera_Gaze.h"
 #include "Layer.h"
 #include "FSM.h"
+#include "Player.h"
 
 CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -96,6 +97,11 @@ void CState_Player_Run::Key_Input()
 			else if (m_pGameInstance->Key_Down(DIK_T)) {
 				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
 			}
+			else if (m_pGameInstance->Key_Down(DIK_G)) {
+				if (SUCCEEDED(m_pInfoInstance->Use_SuperCadenza())) {
+					m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
+				}
+			}
 		}
 		else if (*m_pStance == STANCE::STEVE) {
 			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
@@ -107,7 +113,22 @@ void CState_Player_Run::Key_Input()
 				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_E)) {
-
+				if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
+					if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+						LookAtMousePos();
+						static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+					}
+					else {
+						m_pFSM->Enable_State(PLAYER_STATE::TNT);
+						static_cast<CPlayer*>(m_pOwner)->EquipTNT();
+					}
+				}
+				else {
+					if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+						LookAtMousePos();
+						static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+					}
+				}
 			}
 			else if (m_pGameInstance->Key_Down(DIK_R)) {
 
@@ -129,6 +150,12 @@ void CState_Player_Run::Key_Input()
 			}
 			else if (m_pGameInstance->Key_Down(DIK_T)) {
 				m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+			}
+			else if (m_pGameInstance->Key_Down(DIK_G)) {
+				if (SUCCEEDED(m_pInfoInstance->Use_SuperCadenza())) {
+					m_pInfoInstance->Change_Stance();
+					m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
+				}
 			}
 		}
 	}
