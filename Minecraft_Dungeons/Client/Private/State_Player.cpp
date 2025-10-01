@@ -5,6 +5,8 @@
 #include "Body_Steve.h"
 #include "ContainerObject.h"
 #include "FSM.h"
+#include "ShadowClone.h"
+#include "Player.h"
 
 
 CState_Player::CState_Player(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -83,6 +85,139 @@ HRESULT CState_Player::InputRun()
 		return S_OK;
 	}
 	return E_FAIL;
+}
+
+void CState_Player::ProcessSkill()
+{
+
+	if (*m_pStance == STANCE::REAPER) { // 이거 맞아요? 일단 만들어 붙여 그리고 부숴 // 1. 스킬슬롯 교체 추가할 때를 고려해야함
+		if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+			m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+		}
+		else if (m_pGameInstance->Key_Down(DIK_Q)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::DISTORTION);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_E)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::SHADOWDOT);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_R)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::SHADOWTRAP);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_F)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('F'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::NIGHTMARE);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_Z)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('Z'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::RAGESPEAR);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_X)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('X'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::SILENTSMASHER);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_C)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('C'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::DANCEOFFURY);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_V)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('V'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::GLOWINGBRAND);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_T)) {
+			m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+		}
+		else if (m_pGameInstance->Key_Down(DIK_G)) {
+			if (SUCCEEDED(m_pInfoInstance->Use_SuperCadenza())) {
+				m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_B)) {
+			CShadowClone::ShadowClone_DESC Desc{};
+			CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+			Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
+			Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
+			Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
+			if (m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, &Desc, m_pOwner)) {
+				return;
+			}
+		}
+	}
+	else if (*m_pStance == STANCE::STEVE) {
+		if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+			m_pFSM->ChangeState(PLAYER_STATE::ROLL);
+		}
+		else if (m_pGameInstance->Key_Down(DIK_Q)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('Q'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::SETBLOCK);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_E)) {
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('E'))) {
+				if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+					LookAtMousePos();
+					static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+				}
+				else {
+					m_pFSM->Enable_State(PLAYER_STATE::TNT);
+					static_cast<CPlayer*>(m_pOwner)->EquipTNT();
+				}
+			}
+			else {
+				if (m_pFSM->IsEnable(PLAYER_STATE::TNT)) {
+					LookAtMousePos();
+					static_cast<CPlayer*>(m_pOwner)->ThrowTNT();
+				}
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_R)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_F)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_Z)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_X)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_C)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_V)) {
+
+		}
+		else if (m_pGameInstance->Key_Down(DIK_T)) {
+			m_pFSM->ChangeState(PLAYER_STATE::TRANSITION);
+		}
+		else if (m_pGameInstance->Key_Down(DIK_G)) {
+			if (SUCCEEDED(m_pInfoInstance->Use_SuperCadenza())) {
+				m_pInfoInstance->Change_Stance();
+				m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
+			}
+		}
+		else if (m_pGameInstance->Key_Down(DIK_B)) {
+			CShadowClone::ShadowClone_DESC Desc{};
+			CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+			Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
+			Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
+			Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
+			if (m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, &Desc, m_pOwner)) {
+				return;
+			}
+		}
+	}
 }
 
 void CState_Player::IncreaseAnimIndexOffset()

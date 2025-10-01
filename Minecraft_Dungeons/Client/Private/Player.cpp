@@ -134,10 +134,10 @@ void CPlayer::Update(_float fTimeDelta)
 		}
 	}
 	if (m_pGameInstance->Key_Up(DIK_1)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 	}
 	if (m_pGameInstance->Key_Up(DIK_2)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), false);
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), true);
 	}
 	if (m_pGameInstance->Key_Up(DIK_3)) {
 		m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);

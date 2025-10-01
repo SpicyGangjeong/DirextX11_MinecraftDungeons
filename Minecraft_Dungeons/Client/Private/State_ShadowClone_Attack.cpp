@@ -23,7 +23,7 @@ HRESULT CState_ShadowClone_Attack::Enter()
 {
 	Enable_State(m_eState);
 	ChangeAnim();
-	//GazeTarget();
+	LookAtMousePos();
 	return S_OK;
 }
 
@@ -39,6 +39,7 @@ HRESULT CState_ShadowClone_Attack::Update(_float fDeltaTime)
 HRESULT CState_ShadowClone_Attack::Exit()
 {
 	Disable_State(m_eState);
+	m_pOwner->Set_Dead();
 	return S_OK;
 }
 

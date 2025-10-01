@@ -25,6 +25,8 @@ public:
 private:
 	_float m_fMinimumApproacingDistance = {};
 
+	_float3 m_vDestination = {};
+
 private:
 	void Move(_float fDeltaTime);
 	HRESULT Initialize(void* pArg) override;

@@ -31,6 +31,8 @@ HRESULT CState_ShadowClone_Idle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	LookAtMousePos();
+	KeyInput();
 	m_funcIdleBehavior();
 	return S_OK;
 }

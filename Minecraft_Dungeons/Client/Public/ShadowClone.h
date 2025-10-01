@@ -43,8 +43,10 @@ private:
 	size_t									m_iStateMask = {  };
 	CCollider* m_pColliderCom = { nullptr };
 	CNavigation* m_pNavigationCom = { nullptr };
+	CModel* m_pModel = { nullptr };
 	class CInfoInstance* m_pInfoInstance = { nullptr };
 	STANCE		m_eStance = STANCE::REAPER;
+	_bool m_bAttackable = { true };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
@@ -57,10 +59,15 @@ private:
 	void	Ready_States();
 
 
+	void LookAtMousePos();
 	void	IdleBehavior();
 	void	RageSpearBehavior();
-	_bool	DanceOfFuryBehavior();
+	void	DanceOfFuryBehavior();
+	void	GlowingBrandBehavior();
+	void	SilentSmasherBehavior();
 	void	Create_DanceOfFuryHitBox();
+	void	Create_GlowingBrandHitBox();
+	void	Create_SilentSmasherHitBox();
 	void	Create_RageSpearHitBox();
 public:
 	static CShadowClone* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

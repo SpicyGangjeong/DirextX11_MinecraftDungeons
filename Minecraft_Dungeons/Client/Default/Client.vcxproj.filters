@@ -1068,9 +1068,6 @@
     <ClCompile Include="..\Private\State_Player_Idle.cpp">
       <Filter>04.Mechanic\State\Player\00.IDLE</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\State_Player.cpp">
-      <Filter>04.Mechanic\State\Player</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\State_Player_Attack.cpp">
       <Filter>04.Mechanic\State\Player\01.ATTACK</Filter>
     </ClCompile>
@@ -1343,6 +1340,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_ShadowClone_Run.cpp">
       <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player.cpp">
+      <Filter>04.Mechanic\State\Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
