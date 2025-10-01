@@ -65,6 +65,7 @@
 #include "TNT.h"
 #include "DropItem.h"
 #include "CamPosition_Cinematic.h"
+#include "ShadowClone.h"
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
@@ -493,6 +494,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Spawner>(g_iStaticLevel, CBody_Spawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CShadowClone>(g_iStaticLevel, CShadowClone::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

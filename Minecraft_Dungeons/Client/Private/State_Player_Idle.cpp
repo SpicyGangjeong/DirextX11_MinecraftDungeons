@@ -2,6 +2,7 @@
 #include "State_Player_Idle.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
+#include "ShadowClone.h"
 #include "InfoInstance.h"
 #include "FSM.h"
 #include "Player.h"
@@ -97,6 +98,16 @@ void CState_Player_Idle::Key_Input()
 					m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
 				}
 			}
+			else if (m_pGameInstance->Key_Down(DIK_B)) {
+				CShadowClone::ShadowClone_DESC Desc{};
+				CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+				Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
+				Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
+				Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
+				if (m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, &Desc, m_pOwner)) {
+					return;
+				}
+			}
 		}
 		else if (*m_pStance == STANCE::STEVE) {
 			if (m_pGameInstance->Key_Down(DIK_SPACE)) {
@@ -149,6 +160,16 @@ void CState_Player_Idle::Key_Input()
 				if (SUCCEEDED(m_pInfoInstance->Use_SuperCadenza())) {
 					m_pInfoInstance->Change_Stance();
 					m_pFSM->ChangeState(PLAYER_STATE::CADENZA);
+				}
+			}
+			else if (m_pGameInstance->Key_Down(DIK_B)) {
+				CShadowClone::ShadowClone_DESC Desc{};
+				CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+				Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
+				Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
+				Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
+				if (m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, &Desc, m_pOwner)) {
+					return;
 				}
 			}
 		}
