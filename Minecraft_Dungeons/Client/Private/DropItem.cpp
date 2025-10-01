@@ -2,6 +2,8 @@
 #include "DropItem.h"
 #include "Item.h"
 #include "InfoInstance.h"
+#include "Layer.h"
+#include "Player.h"
 #include "GameInstance.h"
 
 CDropItem::CDropItem(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -21,28 +23,41 @@ HRESULT CDropItem::Initialize_Prototype()
 
 HRESULT CDropItem::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg)))
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Components(pArg)))
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
+	}
+	m_fMaxDuration = 10.f;
+	m_pTarget = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
 
 	return S_OK;
 }
 
 void CDropItem::Priority_Update(_float fTimeDelta)
 {
+	m_pTransformCom->RewindMomentum();
 }
 
 void CDropItem::Update(_float fTimeDelta)
 {
+	m_fMinimumWaitTime -= fTimeDelta;
+	if (m_fMinimumWaitTime > 0) {
 
+	}
+	else {
+		m_fAccumultatedDuration += fTimeDelta;
+		Get_Momentum();
+	}
+
+	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
 void CDropItem::Late_Update(_float fTimeDelta)
 {
-
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_ColliderGroup(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), m_pColliderCom);
@@ -146,6 +161,13 @@ HRESULT CDropItem::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	return S_OK;
+}
+
+void CDropItem::Get_Momentum()
+{
+	_vector vDest = m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION);
+	_vector vCurrent = m_pTransformCom->Get_State(STATE::POSITION);
+	m_pTransformCom->AccumulateMomentum(XMVectorLerp(vCurrent, vDest, min(m_fAccumultatedDuration / m_fMaxDuration, 1.f)) - vCurrent);
 }
 
 CDropItem* CDropItem::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

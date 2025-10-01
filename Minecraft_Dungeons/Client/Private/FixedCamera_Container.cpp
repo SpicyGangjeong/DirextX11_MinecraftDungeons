@@ -97,7 +97,7 @@ HRESULT CFixedCamera_Container::Ready_Components(FIXEDCAMERACONTAINER_DESC* pArg
     m_pTransformCom->Set_WorldMatrix(WorldMatrix);
     {
         CBounding_AABB::BOUNDING_AABB_DESC AABBDesc = {};
-        AABBDesc.eType = COLLIDER::OBB;
+        AABBDesc.eType = COLLIDER::AABB;
         AABBDesc.vSize = { 1.f, 1.f, 1.f };
         AABBDesc.vCenter = { 0.f, 0.f, 0.f };
 
