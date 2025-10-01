@@ -58,6 +58,7 @@ protected:
 	HRESULT InputSkill();
 	HRESULT InputAttack();
 	HRESULT InputRun();
+	void ProcessSkill();
 
 	void IncreaseAnimIndexOffset();
 	void ChangeAnim();

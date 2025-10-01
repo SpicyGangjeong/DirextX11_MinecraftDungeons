@@ -23,6 +23,9 @@ HRESULT CState_ShadowClone_Run::Enter()
 {
 	Enable_State(m_eState);
 	ChangeAnim();
+	LookAtMousePos();
+	_float4 vTemp = *m_pInfoInstance->Get_BeforeMousePickedCellPos();
+	m_vDestination = { vTemp.x, vTemp.y, vTemp.z };
 	return S_OK;
 }
 
@@ -32,10 +35,10 @@ HRESULT CState_ShadowClone_Run::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	//GazeTarget();
-	//if (*m_pTargetDistance < m_fMinimumApproacingDistance) {
-	//	m_pFSM->ChangeState(IDLE);
-	//}
+	KeyInput();
+	if (IsEnable(SHADOWCLONE_STATE::RUN) && 2.f > XMVectorGetX(XMVector3LengthSq(XMLoadFloat3(&m_vDestination) - m_pTransform->Get_State(STATE::POSITION)))) {
+		m_pFSM->ChangeState(SHADOWCLONE_STATE::IDLE);
+	}
 	return S_OK;
 }
 
@@ -59,12 +62,12 @@ HRESULT CState_ShadowClone_Run::Initialize(void* pArg)
 
 void CState_ShadowClone_Run::Move(_float fDeltaTime)
 {
-	//_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
-	//_vector vPos = m_pTransform->Get_State(STATE::POSITION);
-	//_vector vDirection = XMLoadFloat4(m_pTargetPos) - vPos;
-	//vDirection = fSpeed * XMVector3Normalize(vDirection);
+	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;
+	_vector vPos = m_pTransform->Get_State(STATE::POSITION);
+	_vector vDirection = XMLoadFloat3(&m_vDestination) - vPos;
+	vDirection = fSpeed * XMVector3Normalize(vDirection);
 
-	//m_pTransform->AccumulateMomentum(vDirection);
+	m_pTransform->AccumulateMomentum(vDirection);
 }
 CState_ShadowClone_Run* CState_ShadowClone_Run::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
