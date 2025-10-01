@@ -152,7 +152,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"));
+	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 	return S_OK;
 }
 

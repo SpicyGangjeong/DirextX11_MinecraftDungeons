@@ -20,6 +20,17 @@ HRESULT CItem::Bind_ShaderResource(CShader* pShader, const _char* pConstantName)
 	return m_pTextureCom->Bind_ShaderResource(pShader, pConstantName, m_iSerialCode);
 }
 
+_bool CItem::Compare(_uint iItemCode)
+{
+	return m_iSerialCode == iItemCode;
+}
+
+_bool CItem::Push_AdditionalItem(_uint iCount)
+{
+	m_iNumItem += iCount;
+	return true;
+}
+
 HRESULT CItem::Initialize(void* pArg) 
 {
 	if (nullptr == pArg) {
@@ -32,6 +43,7 @@ HRESULT CItem::Initialize(void* pArg)
 
 	ITEMDESC* pDesc = static_cast<ITEMDESC*>(pArg);
 	m_iSerialCode = pDesc->iSerialCode;
+	m_iNumItem = pDesc->iNumItem;
 
 	return S_OK;
 }

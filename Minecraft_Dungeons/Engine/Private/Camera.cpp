@@ -34,6 +34,7 @@ HRESULT CCamera::Initialize(void* pArg)
     m_bLookLerp  = pDesc->bLookLerp;
     m_bFollowLerp  = pDesc->bFollowLerp;
     m_bActive = false;
+    m_iPriority = pDesc->iPriority;
     m_pFollowTarget = pDesc->pFollowTarget;
     SAFE_ADDREF(m_pFollowTarget);
     m_pLookTarget  = pDesc->pLookTarget;
@@ -126,6 +127,11 @@ HRESULT CCamera::Ready_Components(void* pArg)
     }
     
     return S_OK;
+}
+
+_bool CCamera::IsImportantThan(CCamera* pOther)
+{
+    return m_iPriority > pOther->m_iPriority;
 }
 
 void CCamera::Free()

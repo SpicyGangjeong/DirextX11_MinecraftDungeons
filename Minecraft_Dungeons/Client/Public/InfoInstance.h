@@ -4,6 +4,7 @@
 
 NS_BEGIN(Engine)
 class CGameInstance;
+class CGameObject;
 class CCell;
 NS_END
 
@@ -39,27 +40,32 @@ public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level();
 	void Push_Cells(vector<CCell*>* Cells);
+	void Push_PlayerForce(CGameObject* pObject);
+	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 	_float4* Get_BeforeMousePickedCellPos();
 	void	PickCells(_fmatrix matWorldInv);
 
 public: // INFO_PLAYER
-	_float	Modify_Status(_uint iType, _float fVariation = 0.f);
-	_uint	Get_SkillSerialCode(_uint iDestSlot);
-	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
-	HRESULT Skill_UnEquip(_uint iDestSlot);
-	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
-	HRESULT Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
-	HRESULT Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
-	void Change_Stance();
-	pair<_float, _int> Get_RageInfo();
-	const STANCE* Get_StancePtr();
-	HRESULT UseSkill(_char cKey);
-	HRESULT Use_SuperCadenza();
+	_float				Modify_Status(_uint iType, _float fVariation = 0.f);
+	_uint				Get_SkillSerialCode(_uint iDestSlot);
+	HRESULT				Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
+	HRESULT				Skill_UnEquip(_uint iDestSlot);
+	HRESULT				Skill_Initialize(_uint iSkillSerialCode, void* pArg);
+	HRESULT				Designate_Slot(_uint iKey, class CSkillIndicator* pSlot);
+	HRESULT				Designate_Slot(_uint iIndex, class CInventorySlot* pSlot);
+	void				Change_Stance();
+	pair<_float, _int>	Get_RageInfo();
+	const STANCE*		Get_StancePtr();
+	HRESULT				UseSkill(_char cKey);
+	HRESULT				Use_SuperCadenza();
+	void				Push_Item(class CItem* pItem);
+	void				Swap_ItemSlots(_int iSrcIndex, _int iDestIndex);
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 
 	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
+	class CMonsterInfo*		m_pMonsterInfo = { nullptr };
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	
