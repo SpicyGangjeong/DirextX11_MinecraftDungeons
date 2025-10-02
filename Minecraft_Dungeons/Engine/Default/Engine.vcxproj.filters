@@ -232,6 +232,9 @@
     <Filter Include="01.Utility\02.Collider_Manager">
       <UniqueIdentifier>{ba8b0cc1-e992-4f9a-9633-46ad8eb69f8b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\02.GameObject\FontObject\UI">
+      <UniqueIdentifier>{2134cd24-a7ad-451c-82ec-7bf8f2118d95}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -813,6 +816,9 @@
     <ClInclude Include="..\Public\RenderTarget.h">
       <Filter>01.Utility\04.RenderTargets</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\FontObject_UI.h">
+      <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1024,6 +1030,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\RenderTarget.cpp">
       <Filter>01.Utility\04.RenderTargets</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FontObject_UI.cpp">
+      <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

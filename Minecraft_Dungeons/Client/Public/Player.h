@@ -60,8 +60,9 @@ private:
 	CCollider*								m_pColliderCom = { nullptr };
 	CNavigation*							m_pNavigationCom = { nullptr };
 	CGameObject*							m_pNightmareTarget = { nullptr };
-	unordered_map<size_t, CState*>	m_pStates = {};
+	unordered_map<size_t, CState*>			m_pStates = {};
 	class CTNT*								m_pTNT = { nullptr };
+	class CInfoInstance*					m_pInfoInstance = { nullptr };
 
 private:
 	HRESULT Bind_ShaderResources() override;

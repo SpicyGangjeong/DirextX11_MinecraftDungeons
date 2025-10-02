@@ -54,6 +54,7 @@ namespace Client {
 #define LAYER_PROJECTILE	TEXT("Layer_Projectile")
 #define LAYER_REGION		TEXT("Layer_Region")
 #define LAYER_ITEM			TEXT("Layer_Item")
+#define LAYER_CLONE			TEXT("Layer_Clone")
 
 
 #pragma endregion

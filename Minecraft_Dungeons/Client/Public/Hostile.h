@@ -34,11 +34,11 @@ protected:
 	_float									m_fDelayedTime = { 0.f };
 	_float4									m_vTargetPos = {};
 
-	CNavigation* m_pNavigationCom = { nullptr };
+	CNavigation*							m_pNavigationCom = { nullptr };
+	class CInfoInstance*					m_pInfoInstance = { nullptr };
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	_vector			Get_TargetDistance();
 	void			ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta);
 	void			DropItem();
 public:

@@ -37,16 +37,19 @@ private:
 	CShader*		m_pShaderCom = { nullptr };
 	CNavigation*	m_pNavigationCom = { nullptr };
 	CCollider*		m_pColliderCom = { nullptr };
+	CGameObject*	m_pTarget = { nullptr };
 	_uint			m_iItemCode = {};
 	_float3			m_vDeltaDirection = {};
 	_float			m_fMaxDuration = {};
 	_float			m_fAccumultatedDuration = { 0.f };
+	_float			m_fMinimumWaitTime = { 2.f };
 	
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
+	void Get_Momentum();
 
 public:
 	static CDropItem* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

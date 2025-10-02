@@ -292,6 +292,7 @@
     <ClInclude Include="..\Public\fMod\fmod_output.h" />
     <ClInclude Include="..\Public\FontObject.h" />
     <ClInclude Include="..\Public\FontObject_Damage.h" />
+    <ClInclude Include="..\Public\FontObject_UI.h" />
     <ClInclude Include="..\Public\FSM.h" />
     <ClInclude Include="..\Public\FX11\d3dx11effect.h" />
     <ClInclude Include="..\Public\FX11\d3dxGlobal.h" />
@@ -368,6 +369,7 @@
     <ClCompile Include="..\Private\DebugDraw.cpp" />
     <ClCompile Include="..\Private\FontObject.cpp" />
     <ClCompile Include="..\Private\FontObject_Damage.cpp" />
+    <ClCompile Include="..\Private\FontObject_UI.cpp" />
     <ClCompile Include="..\Private\FSM.cpp" />
     <ClCompile Include="..\Private\GameInstance.cpp" />
     <ClCompile Include="..\Private\GameObject.cpp" />

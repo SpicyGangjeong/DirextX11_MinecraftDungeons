@@ -80,7 +80,7 @@ void CLevel_Woods::Update(_float fTimeDelta)
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::TRIGGERBOX));
-		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::MONSTER));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::ITEM));
 
 
 		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
@@ -99,6 +99,11 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
 		m_pGameInstance->Set_LevelToChange();
+	}
+	if (m_pGameInstance->Key_Down(DIK_K)) {
+		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+			return;
+		}
 	}
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::SPIRAL)))) {
@@ -166,7 +171,7 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 }
 HRESULT CLevel_Woods::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"));
+	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 	return S_OK;
 }
 

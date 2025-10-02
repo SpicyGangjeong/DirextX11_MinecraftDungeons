@@ -13,6 +13,7 @@ public:
 		_bool		bTransitionLerp = {};
 		_bool		bFollowLerp = {};
 		_bool		bLookLerp = {};
+		_uint		iPriority = { UINT_MAX };
 		CGameObject* pFollowTarget = { nullptr };
 		CGameObject* pLookTarget = { nullptr };;
 
@@ -32,6 +33,7 @@ public:
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
 	_bool IsActive() { return m_bActive; }
+	_bool IsImportantThan(CCamera* pOther);
 
 protected:
 	_float			m_fFovy = {};
@@ -40,6 +42,7 @@ protected:
 	_float			m_fFar = {};
 	_float			m_fTransitionMaxTime = { 1.f };
 	_float			m_fTransitionCurrentTime = { 0.f };
+	_uint			m_iPriority = { UINT_MAX };
 	_bool			m_bIsCurrentTransition = { false };
 	_bool			m_bTransitionLerp = { false };
 	_bool			m_bLookLerp = { false };

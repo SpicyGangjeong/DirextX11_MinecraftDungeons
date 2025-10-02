@@ -24,7 +24,7 @@ void CFixedCamera_Container::Update(_float fTimeDelta)
 {
     __super::Update(fTimeDelta);
     if (true == m_pCamera->IsActive() && true == m_bNextFrameUnBined) {
-        m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
+        m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
     }
     if (true == m_bActive) {
         m_bActive = false;
@@ -55,7 +55,7 @@ void CFixedCamera_Container::OnCollision(CGameObject* pOther)
             m_bActive = true;
             m_bNextFrameUnBined = false;
             if (false == m_pCamera->IsActive()) {
-                m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey);
+                m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey, false);
             }
         }
     }
@@ -97,7 +97,7 @@ HRESULT CFixedCamera_Container::Ready_Components(FIXEDCAMERACONTAINER_DESC* pArg
     m_pTransformCom->Set_WorldMatrix(WorldMatrix);
     {
         CBounding_AABB::BOUNDING_AABB_DESC AABBDesc = {};
-        AABBDesc.eType = COLLIDER::OBB;
+        AABBDesc.eType = COLLIDER::AABB;
         AABBDesc.vSize = { 1.f, 1.f, 1.f };
         AABBDesc.vCenter = { 0.f, 0.f, 0.f };
 
@@ -131,6 +131,7 @@ HRESULT CFixedCamera_Container::Ready_PartObjects(FIXEDCAMERACONTAINER_DESC* pAr
         Desc.bTransitionLerp = true;
         Desc.pFollowTarget = m_pCamPosition_Hangger_FollowPart;
         Desc.pLookTarget = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
+        Desc.iPriority = 66;
 
         if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&m_pCamera))) {
             return E_FAIL;

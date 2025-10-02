@@ -1,6 +1,9 @@
 #include "pch.h"
 #include "DropItem.h"
+#include "Item.h"
 #include "InfoInstance.h"
+#include "Layer.h"
+#include "Player.h"
 #include "GameInstance.h"
 
 CDropItem::CDropItem(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -20,42 +23,41 @@ HRESULT CDropItem::Initialize_Prototype()
 
 HRESULT CDropItem::Initialize(void* pArg)
 {
-	if (FAILED(__super::Initialize(pArg)))
+	if (FAILED(__super::Initialize(pArg))){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Components(pArg)))
+	if (FAILED(Ready_Components(pArg))){
 		return E_FAIL;
+	}
+	m_fMaxDuration = 10.f;
+	m_pTarget = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
 
 	return S_OK;
 }
 
 void CDropItem::Priority_Update(_float fTimeDelta)
 {
+	m_pTransformCom->RewindMomentum();
 }
 
 void CDropItem::Update(_float fTimeDelta)
 {
-	//m_fAccumultatedDuration += fTimeDelta;
-	//if (m_fMaxDuration <= m_fAccumultatedDuration) {
-	//	m_bDead = true;
-	//}
-	//if (0.65f > (m_fAccumultatedDuration / m_fMaxDuration)) {
-	//	_vector momentum = m_pTransformCom->Get_Speed() * XMLoadFloat3(&m_vDeltaDirection);
-	//	m_pTransformCom->AccumulateMomentum(momentum);
-	//}
-	//else {
-	//	_vector momentum = XMVectorSet(0.f, -0.05f, 0.f, 0.f);
-	//	m_pTransformCom->AccumulateMomentum(momentum);
-	//}
+	m_fMinimumWaitTime -= fTimeDelta;
+	if (m_fMinimumWaitTime > 0) {
 
-	//// 여기다 이동로직
-	//m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
+	}
+	else {
+		m_fAccumultatedDuration += fTimeDelta;
+		Get_Momentum();
+	}
+
+	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
 void CDropItem::Late_Update(_float fTimeDelta)
 {
-
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_ColliderGroup(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), m_pColliderCom);
@@ -82,7 +84,7 @@ HRESULT CDropItem::Render()
 			return E_FAIL;
 		}
 	}
-
+	m_pColliderCom->Render();
 
 	return S_OK;
 }
@@ -91,6 +93,10 @@ void CDropItem::OnCollision(CGameObject* pOther)
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
 		m_bDead = true;
+		CItem::ITEMDESC Desc{};
+		Desc.iNumItem = 1;
+		Desc.iSerialCode = m_pGameInstance->Random_Int(3, 6);
+		CInfoInstance::GetInstance()->Push_Item(CItem::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 void CDropItem::OnHit(CGameObject* pOther, CGameObject* pCaller)
@@ -133,7 +139,7 @@ HRESULT CDropItem::Ready_Components(void* pArg)
 	{
 		CBounding_Sphere::BOUNDING_SPHERE_DESC Desc{};
 		Desc.eType = COLLIDER::SPHERE;
-		Desc.fRadius = 0.3f;
+		Desc.fRadius = 0.8f;
 		Desc.vCenter = { 0.f, 0.f, 0.f };
 		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, &m_pColliderCom, &Desc))) {
 			return E_FAIL;
@@ -155,6 +161,13 @@ HRESULT CDropItem::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	return S_OK;
+}
+
+void CDropItem::Get_Momentum()
+{
+	_vector vDest = m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION);
+	_vector vCurrent = m_pTransformCom->Get_State(STATE::POSITION);
+	m_pTransformCom->AccumulateMomentum(XMVectorLerp(vCurrent, vDest, min(m_fAccumultatedDuration / m_fMaxDuration, 1.f)) - vCurrent);
 }
 
 CDropItem* CDropItem::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
