@@ -34,7 +34,6 @@ public:
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	DWORD	Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
-	HRESULT Ready_InstancedMap();
 	void	Fill_BlockMap(map<_uint, _uint>* BlockMap);
 
 
@@ -43,10 +42,10 @@ private:
 	CShader*			m_pShaderCom = { nullptr };
 	CVIBuffer_Cube*		m_pVIBufferCom = { nullptr };
 	CTexture*			m_pTextureCom = { nullptr };
-	ID3D11Buffer*		m_pInstanceBuffer = { nullptr };
+	ID3D11Buffer*		m_pBlocksBuffer = { nullptr };
 
 	_bool m_bRender = { true };
-	_uint m_InstanceCapacity = { 0 };
+	_uint m_BlockCapacity = { 0 };
 	
 
 private:
@@ -54,6 +53,7 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
+	HRESULT Ready_BlockMap();
 
 public:
 	static CChunk_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

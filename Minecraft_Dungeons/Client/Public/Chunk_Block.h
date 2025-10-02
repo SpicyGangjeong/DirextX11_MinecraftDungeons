@@ -32,19 +32,17 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Cube* m_pVIBufferCom = { nullptr };
 	CTexture* m_pTextureCom = { nullptr };
-	ID3D11Buffer* m_pInstanceBuffer = { nullptr };
+	ID3D11Buffer* m_pBlocksBuffer = { nullptr };
 
-	_uint m_InstanceCapacity = { 0 };
+	_uint m_BlockCapacity = { 0 };
 
 
 private:
-	HRESULT CheckInstanceCapacity(_uint iNeed);
-	HRESULT UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data);
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	virtual HRESULT Ready_Components(void* pArg) override;
 	virtual HRESULT Bind_ShaderResources() override;
-	HRESULT Ready_InstancedMap();
+	HRESULT Ready_BlockMap();
 
 public:
 	static CChunk_Block* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -31,44 +31,6 @@ HRESULT CChunk_Block::Initialize(void* pArg)
 	return S_OK;
 }
 
-HRESULT CChunk_Block::CheckInstanceCapacity(_uint iNeed)
-{
-	if (m_pInstanceBuffer && m_InstanceCapacity >= iNeed) {
-		return S_OK;
-	}
-
-	m_InstanceCapacity = max(iNeed, 1);
-
-	D3D11_BUFFER_DESC desc{};
-	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
-	desc.Usage = D3D11_USAGE_DYNAMIC;
-	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-
-	if (FAILED(m_pDevice->CreateBuffer(&desc, nullptr, &m_pInstanceBuffer))) {
-		return E_FAIL;
-	}
-	return S_OK;
-}
-
-HRESULT CChunk_Block::UpdateInstanceBuffer(const vector<INSTANCEBLOCK>& data)
-{
-	if (FAILED(CheckInstanceCapacity((UINT)data.size()))) {
-		return E_FAIL;
-	}
-	if (data.empty()) {
-		return S_OK;
-	}
-
-	D3D11_MAPPED_SUBRESOURCE mapped{};
-	if (FAILED(m_pContext->Map(m_pInstanceBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped))) {
-		return E_FAIL;
-	}
-	memcpy(mapped.pData, data.data(), data.size() * sizeof(INSTANCEBLOCK));
-	m_pContext->Unmap(m_pInstanceBuffer, 0);
-	return S_OK;
-}
-
 void CChunk_Block::Priority_Update(_float fTimeDelta)
 {
 
@@ -91,30 +53,12 @@ HRESULT CChunk_Block::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	const int count = (_int)m_Info.size();
-	if (count <= 0) {
-		return S_OK;
-	}
-
-	vector<INSTANCEBLOCK> Instances(count);
-	for (int i = 0; i < count; ++i)
-	{
-		Instances[i].vInstancePosition = XMFLOAT3(
-			m_Info[i].BlockPos[0],
-			m_Info[i].BlockPos[1],
-			m_Info[i].BlockPos[2]);
-		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID;
-	}
-	if (FAILED(UpdateInstanceBuffer(Instances))) {
-		return E_FAIL;
-	}
-
 	vector<_uint> strides;
-	strides.push_back(sizeof(INSTANCEBLOCK));
+	strides.push_back(sizeof(tagCHUNKBLOCK));
 	vector<_uint> offsets;
 	offsets.push_back(0);
 	vector<ID3D11Buffer*> buffers;
-	buffers.push_back(m_pInstanceBuffer);
+	buffers.push_back(m_pBlocksBuffer);
 
 	if (FAILED(m_pVIBufferCom->Bind_Resources(0, 1, buffers, strides, offsets))) {
 		return E_FAIL;
@@ -124,7 +68,7 @@ HRESULT CChunk_Block::Render()
 		return E_FAIL;
 	}
 
-	m_pContext->DrawIndexedInstanced(36, count, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
 
 	return S_OK;
 }
@@ -148,6 +92,7 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	m_pTransformCom->Set_WorldMatrix(tempWorldMatrix);
+	Ready_BlockMap();
 	return S_OK;
 }
 
@@ -164,7 +109,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	/* Com_Texture */
 	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("Block"))))) {
+		m_pGameInstance->Find_Textures(TEXT("Cube"))))) {
 		return E_FAIL;
 	}
 
@@ -184,34 +129,33 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	return S_OK;
 }
 
-HRESULT CChunk_Block::Ready_InstancedMap()
+HRESULT CChunk_Block::Ready_BlockMap()
 {
-	const int count = (_int)m_Info.size();
-	if (count <= 0) {
+	if (0 != m_BlockCapacity) {
 		return S_OK;
 	}
-	vector<INSTANCEBLOCK> Instances(count);
+	_int count = m_BlockCapacity = (_int)m_Info.size();
+	vector<tagCHUNKBLOCK> Blocks(count);
 	for (int i = 0; i < count; ++i)
 	{
-		Instances[i].vInstancePosition = XMFLOAT3(
+		Blocks[i].vBlockPosition = XMFLOAT3(
 			m_Info[i].BlockPos[0],
 			m_Info[i].BlockPos[1],
 			m_Info[i].BlockPos[2]);
-		Instances[i].fInstanceTextureIndex = m_Info[i].BlockID;
+		Blocks[i].fBlockTextureIndex = m_Info[i].BlockID;
 	}
-	m_InstanceCapacity = max((_uint)m_Info.size(), 1);
 
 	D3D11_BUFFER_DESC desc{};
-	desc.ByteWidth = sizeof(INSTANCEBLOCK) * m_InstanceCapacity;
-	desc.Usage = D3D11_USAGE_DEFAULT;
+	desc.ByteWidth = sizeof(tagCHUNKBLOCK) * m_BlockCapacity;
+	desc.Usage = D3D11_USAGE_IMMUTABLE;
 	desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 	desc.CPUAccessFlags = 0;
 	D3D11_SUBRESOURCE_DATA SubResourceData = { };
-	SubResourceData.pSysMem = Instances.data();
-
-	if (FAILED(m_pDevice->CreateBuffer(&desc, &SubResourceData, &m_pInstanceBuffer))) {
+	SubResourceData.pSysMem = Blocks.data();
+	if (FAILED(m_pDevice->CreateBuffer(&desc, &SubResourceData, &m_pBlocksBuffer))) {
 		return E_FAIL;
 	}
+	D3D_SET_OBJECT_NAME_A(m_pBlocksBuffer, "Chunk_Block_Buffer");
 	return S_OK;
 }
 HRESULT CChunk_Block::Bind_ShaderResources()
@@ -281,7 +225,7 @@ void CChunk_Block::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pInstanceBuffer);
+	SAFE_RELEASE(m_pBlocksBuffer);
 	SAFE_RELEASE(m_pVIBufferCom);
 	SAFE_RELEASE(m_pShaderCom);
 	SAFE_RELEASE(m_pTextureCom);

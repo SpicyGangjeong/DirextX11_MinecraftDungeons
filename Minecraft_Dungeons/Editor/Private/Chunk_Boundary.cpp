@@ -52,7 +52,7 @@ void CChunk_Boundary::Late_Update(_float fTimeDelta)
 HRESULT CChunk_Boundary::IsPicked()
 {
 	_matrix WorldMatrix = XMLoadFloat4x4(&m_CombinedWorldMatrix);
-	pair<_float3*, _uint*> VTXIDXPair = m_pVIBufferCom->Get_VBPosition();
+	pair<_float3*, _uint*> VTXIDXPair = m_pVIBufferCom->Get_VIPair();
 	_float3 vA = {};
 	_float3 vB = {};
 	_float3 vC = {};

@@ -3,7 +3,8 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
-Texture2DArray g_DiffuseTextureArray;
+TextureCubeArray g_DiffuseTextureArray;
+
 vector g_vMtrlAmbient = vector(1.f, 1.f, 1.f, 1.f);
 vector g_vMtrlSpecular = vector(1.f, 1.f, 1.f, 1.f);
 
@@ -19,27 +20,27 @@ struct VS_IN
     float3 vPosition : POSITION;
     float3 vNormal : NORMAL;
     float3 vTangent : TANGENT;
-    float2 vTexCoord : TEXCOORD0;
+    float3 vTexCoord : TEXCOORD0;
     
-    float3 INSTANCEPOSITION : INSTANCEPOSITION; // slot1
-    nointerpolation uint INSTANCETEXTUREINDEX : INSTANCETEXTUREINDEX;
+    float3 vBlockPosition : BLOCKPOSITION; // slot1
+    nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
 };
 
 struct VS_OUT
 {
     float4 vPosition : SV_Position;
     float4 vNormal : NORMAL;
-    float2 vTexCoord : TEXCOORD0;
-    nointerpolation uint INSTANCETEXTUREINDEX : INSTANCETEXTUREINDEX;
+    float3 vTexCoord : TEXCOORD0;
+    nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
 };
 
 VS_OUT VS_MAIN(VS_IN In)
 {
     VS_OUT Out;
     
-    In.vPosition.x += In.INSTANCEPOSITION.x;
-    In.vPosition.y += In.INSTANCEPOSITION.y;
-    In.vPosition.z += In.INSTANCEPOSITION.z;
+    In.vPosition.x += In.vBlockPosition.x;
+    In.vPosition.y += In.vBlockPosition.y;
+    In.vPosition.z += In.vBlockPosition.z;
     
     matrix matWV, matWVP;
     matWV = mul(g_matWorld, g_matView);
@@ -48,7 +49,7 @@ VS_OUT VS_MAIN(VS_IN In)
     Out.vNormal = normalize(mul(vector(In.vNormal, 0.f), g_matWorld));
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
     Out.vTexCoord = In.vTexCoord;
-    Out.INSTANCETEXTUREINDEX = In.INSTANCETEXTUREINDEX;
+    Out.BlockTextureIndex = In.BlockTextureIndex;
     
     return Out;
 }
@@ -57,8 +58,8 @@ struct PS_IN
 {
     float4 vPosition : SV_Position;
     float4 vNormal : NORMAL;
-    float2 vTexCoord : TEXCOORD0;
-    nointerpolation uint INSTANCETEXTUREINDEX : INSTANCETEXTUREINDEX;
+    float3 vTexCoord : TEXCOORD0;
+    nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
 };
 
 struct PS_OUT
@@ -70,7 +71,7 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    vector vMtrlDiffuse = g_DiffuseTextureArray.Sample(DefaultSampler, float3(In.vTexCoord, In.INSTANCETEXTUREINDEX));
+    vector vMtrlDiffuse = g_DiffuseTextureArray.Sample(DefaultSampler, float4(In.vTexCoord, In.BlockTextureIndex));
     
     clip(vMtrlDiffuse.a - 0.01f);
     
