@@ -25,7 +25,7 @@ void CVerticalCamera_Container::Update(_float fTimeDelta)
     __super::Update(fTimeDelta);
     if (true == m_bActive) {
         m_bActive = false;
-        m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
+        m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
     }
 }
 
@@ -50,7 +50,7 @@ void CVerticalCamera_Container::OnCollision(CGameObject* pOther)
     if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
         if (false == m_bActive) {
             m_bActive = true;
-            m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey);
+            m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey, true);
         }
         CTransform* pTransform = pOther->Get_Component<CTransform>();
         m_pCamPosition_Hangger_FollowPart->Get_Component<CTransform>()->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 10.f, 0.f, 0.f));
@@ -127,6 +127,7 @@ HRESULT CVerticalCamera_Container::Ready_PartObjects(FIXEDCAMERACONTAINER_DESC* 
         Desc.bTransitionLerp = true;
         Desc.pFollowTarget = m_pCamPosition_Hangger_FollowPart;
         Desc.pLookTarget = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
+		Desc.iPriority = 66;
 
         CCamera_Gaze* pCamera = { nullptr };
         if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {

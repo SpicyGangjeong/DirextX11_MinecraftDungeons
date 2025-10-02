@@ -29,6 +29,16 @@ HRESULT CFontObject::Render()
 	return S_OK;
 }
 
+void CFontObject::RewriteContents(const _wstring& wstrContents)
+{
+	m_wstrContents = wstrContents;
+}
+
+void CFontObject::Set_ViewPortPos(_float2 vViewPortPos)
+{
+	m_vViewPortPos = vViewPortPos;
+}
+
 HRESULT CFontObject::Initialize_Prototype()
 {
 	return S_OK;

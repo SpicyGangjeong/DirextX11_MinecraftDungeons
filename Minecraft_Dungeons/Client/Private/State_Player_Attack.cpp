@@ -45,7 +45,7 @@ void CState_Player_Attack::Key_Input()
 
 	}
 	else if (SUCCEEDED(InputSkill())) {
-
+		ProcessSkill();
 	}
 	else if (SUCCEEDED(InputAttack())) {
 		if (*m_pStance == STANCE::REAPER) {

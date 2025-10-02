@@ -49,6 +49,7 @@ HRESULT CUIObject::Initialize(void* pArg)
 	m_pContext->RSGetViewports(&iDestViewPort, &vp);
 	m_fViewPortSizeX = (FLOAT)vp.Width;
 	m_fViewPortSizeY = (FLOAT)vp.Height;
+	m_vInitialPos = { m_fX, m_fY };
 
 	if (m_pOwner != nullptr) {
 		if (FAILED(static_cast<CUIObject*>(m_pOwner)->Register_List(this))) {

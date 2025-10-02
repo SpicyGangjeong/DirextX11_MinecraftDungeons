@@ -52,6 +52,7 @@
 #include "HitBox.h"
 #include "Portal.h"
 #include "FontObject_Damage.h"
+#include "FontObject_UI.h"
 #include "TriggerBox.h"
 #include "HPBoard.h"
 #include "Arrow.h"
@@ -64,6 +65,7 @@
 #include "TNT.h"
 #include "DropItem.h"
 #include "CamPosition_Cinematic.h"
+#include "ShadowClone.h"
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
@@ -374,6 +376,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Emerald/Emerald.bin", TEXT("Desc_Emerald")))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
@@ -455,6 +460,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CFontObject_Damage>(g_iStaticLevel, CFontObject_Damage::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFontObject_UI>(g_iStaticLevel, CFontObject_UI::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CHPBoard>(g_iStaticLevel, CHPBoard::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -480,6 +488,15 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDropItem>(g_iStaticLevel, CDropItem::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CMobSpawner>(g_iStaticLevel, CMobSpawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Spawner>(g_iStaticLevel, CBody_Spawner::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CShadowClone>(g_iStaticLevel, CShadowClone::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
@@ -510,19 +527,10 @@ HRESULT CLoader::Loading_For_Woods()
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
-		return E_FAIL;
-	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Add_Prototype<CMobSpawner>(g_iStaticLevel, CMobSpawner::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Spawner>(g_iStaticLevel, CBody_Spawner::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
 	CInfoInstance::GetInstance()->Change_Level();
@@ -530,7 +538,9 @@ HRESULT CLoader::Loading_For_Woods()
 	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 	temp.append(".cel");
-	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+	HRESULT hr = {};
+	hr = m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]));
+	if (E_FAIL == hr) {
 		return E_FAIL;
 	}
 

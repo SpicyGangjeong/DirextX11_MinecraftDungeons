@@ -29,7 +29,7 @@ HRESULT CState_Player_Cadenza::Enter()
 	LookAtMousePos();
 	Cadenza_Cinematic_SequenceZero();
 	m_iCadenzaSequence = 1;
-	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"));
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
 	return S_OK;
 }
 
@@ -54,7 +54,7 @@ void CState_Player_Cadenza::Cadenza_Cinematic_SequenceZero()
 	{
 		_matrix matEnd =
 			XMMatrixRotationAxis(m_pTransform->Get_State(STATE::RIGHT), XMConvertToRadians(-45.f)) *
-			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - m_pTransform->Get_State(STATE::LOOK) * 10.f);
+			XMMatrixTranslationFromVector(XMVectorSet(0.f, 3.f, 0.f, 0.f) + m_pTransform->Get_State(STATE::POSITION) - m_pTransform->Get_State(STATE::LOOK) * 10.f);
 		XMStoreFloat4x4(&fMatEnd, matEnd);
 	}
 
@@ -65,20 +65,22 @@ void CState_Player_Cadenza::Cadenza_Cinematic_SequenceOne()
 {
 	m_iCadenzaSequence = 2;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 0.3f;
+	Desc.fMaxAccumulateTime = 0.5f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};
 	Desc.NextTargetMatrix = &fMatEnd;
 	Desc.StartTargetMatrix = &fMatStart;
+
+	_float3 vRot	= { 65.f, 90.f, 0.f };
 	{
 		_matrix matStart = 
-			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f)) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRot.x), XMConvertToRadians(vRot.y), XMConvertToRadians(vRot.z)) *
 			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.1f, 1.f, 0.1f, 0.f));
 		XMStoreFloat4x4(&fMatStart, matStart);
 	}
 	{
-		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f));
+		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRot.x), XMConvertToRadians(vRot.y), XMConvertToRadians(vRot.z));
 		_matrix matEnd = matRot *
 			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - matRot.r[2] * 10.f);
 		XMStoreFloat4x4(&fMatEnd, matEnd);
@@ -97,8 +99,9 @@ void CState_Player_Cadenza::Cadenza_Cinematic_SequenceTwo()
 	_float4x4 fMatEnd = {};
 	Desc.NextTargetMatrix = &fMatEnd;
 	Desc.StartTargetMatrix = &fMatStart;
+	_float3 vRot = { 65.f, 90.f, 0.f };
 	{
-		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), 0.f, XMConvertToRadians(45.f));
+		_matrix matRot = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRot.x), XMConvertToRadians(vRot.y), XMConvertToRadians(vRot.z));
 		_matrix matStart = matRot *
 			XMMatrixTranslationFromVector(m_pTransform->Get_State(STATE::POSITION) - matRot.r[2] * 10.f);
 		XMStoreFloat4x4(&fMatStart, matStart);
@@ -198,7 +201,7 @@ void CState_Player_Cadenza::Create_Cadenza_SpreadingHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 5.f };
+		pBoundingDesc->fRadius = { 7.f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 0.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
@@ -215,7 +218,7 @@ HRESULT CState_Player_Cadenza::Exit()
 	Disable_State(PLAYER_STATE::CADENZA);
 	m_iAdditionalAnimIndexOffset.first = 0;
 	m_iAdditionalAnimIndexOffset.second = 0;
-	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"));
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 
 	return S_OK;
 }
