@@ -222,6 +222,7 @@
     <Text Include="ObjectParse.csv" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="BlockBitMapHEADER.py" />
     <None Include="BlockMap.json" />
   </ItemGroup>
   <ItemGroup>

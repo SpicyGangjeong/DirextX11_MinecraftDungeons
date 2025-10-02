@@ -301,6 +301,9 @@
     <None Include="BlockMap.json">
       <Filter>01.Level\02.MapViewer</Filter>
     </None>
+    <None Include="BlockBitMapHEADER.py">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
