@@ -93,17 +93,12 @@ HRESULT CLoader::Loading_For_Logo()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
-
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Terrain.png"), TEXT("Terrain"), 1))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Textures/CubeArray.dds"), TEXT("Cube"), 1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Dot%d.png"), TEXT("Dot"), 2))) {
+		TEXT("../Bin/Resources/Textures/Dot%d.dds"), TEXT("Dot"), 2))) {
 		return E_FAIL;
 	}
 

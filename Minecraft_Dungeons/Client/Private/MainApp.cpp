@@ -120,10 +120,7 @@ HRESULT CMainApp::Ready_Prototypes()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.png"), TEXT("loader"), 59))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/MyHeight.bmp"))))) {
+		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.dds"), TEXT("loader"), 59))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(g_iStaticLevel, CLoadingPannel::Create(m_pDevice, m_pContext)))) {

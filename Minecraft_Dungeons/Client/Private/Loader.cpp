@@ -261,10 +261,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Terrain.png"), TEXT("Terrain"), 1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
 		TEXT("../Bin/Resources/Textures/CubeArray.dds"), TEXT("Cube"), 1))) {
 		return E_FAIL;
 	}
@@ -273,7 +269,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/identityreaper%d.png"), TEXT("IdentityReaper"), 27))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/identityreaper%d.dds"), TEXT("IdentityReaper"), 27))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
@@ -293,11 +289,11 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSlot%d.png"), TEXT("SkillSlot"), 4))) {
+		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSlot%d.dds"), TEXT("SkillSlot"), 4))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/HUD/Skill/SKill%d.png"), TEXT("Skill"), 32))) {
+		TEXT("../Bin/Resources/Textures/HUD/Skill/SKill%d.dds"), TEXT("Skill"), 32))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
@@ -313,7 +309,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Item/Item%d.png"), TEXT("Item"),95))) {
+		TEXT("../Bin/Resources/Textures/Item/Item%d.dds"), TEXT("Item"),95))) {
 		return E_FAIL;
 	}
 
