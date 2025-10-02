@@ -88,7 +88,7 @@ HRESULT CTerrain::Ready_Components(void* pArg)
 	m_pCells = pDesc->pCells;
 	CNavigation::NAVIGATION_DESC pDescNavigation = {};
 	pDescNavigation.iCurrentCellIndex = -1;
-	pDescNavigation.pCells = new vector<CCell*>(*pDesc->pCells);
+	pDescNavigation.pCells = pDesc->pCells;
 	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
 		return E_FAIL;
 	}
