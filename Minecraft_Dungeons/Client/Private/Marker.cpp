@@ -189,6 +189,9 @@ HRESULT CMarker::GeneratePortal()
 }
 HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 {
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
 	{
 		CFixedCamera_Container::FIXEDCAMERACONTAINER_DESC Desc = {};
 		Desc.pColliderRegion = pTriggerredWorldMatrix;
@@ -202,6 +205,12 @@ HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFixedCamera_Container>(g_iStaticLevel, NEXT_LEVEL, LAYER_REGION, &Desc, nullptr))) {
 			return E_FAIL;
 		}
+	}
+		break;
+	case 1:
+		break;
+	default:
+		break;
 	}
 
 	return S_OK;
