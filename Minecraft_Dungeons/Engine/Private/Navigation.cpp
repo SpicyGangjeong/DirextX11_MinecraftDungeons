@@ -39,7 +39,7 @@ HRESULT CNavigation::Initialize(void* pArg)
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-
+	m_bReleaseVectorSelf = pDesc->bReleaseVectorSelf;
 	m_pCells = pDesc->pCells;
 	
 	for (auto& pCell : *m_pCells){
@@ -386,7 +386,9 @@ void CNavigation::Free()
 			SAFE_RELEASE(pCell);
 		}
 
-		Safe_Delete(m_pCells);
+		if (true == m_bReleaseVectorSelf){
+			Safe_Delete(m_pCells);
+		}
 	}
 }
 

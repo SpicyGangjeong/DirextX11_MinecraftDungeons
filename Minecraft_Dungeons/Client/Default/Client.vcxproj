@@ -158,6 +158,12 @@
     <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
+    <ClInclude Include="..\Public\Level_Restart.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="..\Public\ShadowClone.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -192,7 +198,6 @@
     <ClInclude Include="..\public\TNT.h" />
     <ClInclude Include="..\Public\DropItem.h" />
     <ClInclude Include="..\Public\Level_Final.h" />
-    <ClInclude Include="..\Public\Level_Spiral.h" />
     <ClInclude Include="..\Public\MonsterInfo.h" />
     <ClInclude Include="..\Public\VerticalCamera_Container.h" />
     <ClInclude Include="..\Public\FixedCamera_Container.h" />
@@ -351,7 +356,12 @@
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />
     <ClCompile Include="..\Private\Level_Final.cpp" />
-    <ClCompile Include="..\Private\Level_Spiral.cpp" />
+    <ClCompile Include="..\Private\Level_Restart.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\Private\MonsterInfo.cpp" />
     <ClCompile Include="..\Private\ShadowClone.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

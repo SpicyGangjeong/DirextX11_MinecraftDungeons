@@ -177,13 +177,24 @@ HRESULT  CMarker::GeneratePlayer()
 }
 HRESULT CMarker::GeneratePortal()
 {
-	CPortal* pPortal = { nullptr };
-	CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-	MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-	MarkerDesc.vScale = m_Desc.vScale;
-	MarkerDesc.vTranslation = m_Desc.vTranslation;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
-		return E_FAIL;
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
+	{
+		CPortal* pPortal = { nullptr };
+		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vScale = m_Desc.vScale;
+		MarkerDesc.vTranslation = m_Desc.vTranslation;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
+			return E_FAIL;
+		}
+	}
+		break;
+	case 1:
+		break;
+	default:
+		break;
 	}
 	return S_OK;
 }

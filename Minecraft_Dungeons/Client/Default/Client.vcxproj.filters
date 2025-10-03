@@ -442,12 +442,6 @@
     <Filter Include="01.Levels\10.Field\00.Woods">
       <UniqueIdentifier>{30bfd73c-aa84-4fff-8ff9-13a5ba92396a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\10.Field\01.Spiral">
-      <UniqueIdentifier>{25a5428a-582b-4047-8ccc-ac718bcb253a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Levels\10.Field\02.Final">
-      <UniqueIdentifier>{fe0a83c1-fcc9-4eac-a3e9-37d153809a26}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DropItem">
       <UniqueIdentifier>{858be9cb-1411-406c-b07b-53766e3b2314}</UniqueIdentifier>
     </Filter>
@@ -477,6 +471,12 @@
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\ShadowClone\02.IDLE">
       <UniqueIdentifier>{b54cc7f4-d17a-4ce4-951b-d0b0cf298537}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\01.Final">
+      <UniqueIdentifier>{fe0a83c1-fcc9-4eac-a3e9-37d153809a26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\02.ReStart">
+      <UniqueIdentifier>{2c68ef55-a98f-4b9e-b6e6-e0d3e307b4f4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -876,11 +876,8 @@
     <ClInclude Include="..\Public\Level_Woods.h">
       <Filter>01.Levels\10.Field\00.Woods</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Level_Spiral.h">
-      <Filter>01.Levels\10.Field\01.Spiral</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Level_Final.h">
-      <Filter>01.Levels\10.Field\02.Final</Filter>
+      <Filter>01.Levels\10.Field\01.Final</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DropItem.h">
       <Filter>02.GameObjects\DropItem</Filter>
@@ -911,6 +908,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\State_ShadowClone_Run.h">
       <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Restart.h">
+      <Filter>01.Levels\10.Field\02.ReStart</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1305,11 +1305,8 @@
     <ClCompile Include="..\Private\Level_Woods.cpp">
       <Filter>01.Levels\10.Field\00.Woods</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Level_Spiral.cpp">
-      <Filter>01.Levels\10.Field\01.Spiral</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Level_Final.cpp">
-      <Filter>01.Levels\10.Field\02.Final</Filter>
+      <Filter>01.Levels\10.Field\01.Final</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DropItem.cpp">
       <Filter>02.GameObjects\DropItem</Filter>
@@ -1343,6 +1340,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player.cpp">
       <Filter>04.Mechanic\State\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Restart.cpp">
+      <Filter>01.Levels\10.Field\02.ReStart</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

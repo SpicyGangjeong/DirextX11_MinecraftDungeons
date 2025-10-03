@@ -106,7 +106,7 @@ void CLevel_Woods::Update(_float fTimeDelta)
 		}
 	}
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
-		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::SPIRAL)))) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::FINAL)))) {
 			return;
 		}
 	}

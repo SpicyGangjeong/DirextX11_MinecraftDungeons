@@ -101,6 +101,10 @@ HRESULT CLoader::Loading_For_Logo()
 		TEXT("../Bin/Resources/Textures/Dot%d.dds"), TEXT("Dot"), 2))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Textures/Terrain.dds"), TEXT("Terrain"), 1))) {
+		return E_FAIL;
+	}
 
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");

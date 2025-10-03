@@ -60,7 +60,6 @@
 #include "CamPosition_Arm.h"
 #include "CamPosition_Hangger.h"
 #include "FixedCamera_Container.h"
-#include "Level_Spiral.h"
 #include "Level_Final.h"
 #include "TNT.h"
 #include "DropItem.h"
@@ -122,9 +121,6 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::WOODS:
 		hr = Loading_For_Woods();
-		break;
-	case LEVEL::SPIRAL:
-		hr = Loading_For_SPIRAL();
 		break;
 	case LEVEL::FINAL:
 		hr = Loading_For_FINAL();
