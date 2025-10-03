@@ -26,6 +26,7 @@ public:
 	void Update(_fmatrix WorldMatrix);
 	HRESULT isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut);
 	HRESULT Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
+	_ubyte Get_CellAttribute();
 	_int Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth);
 	_bool Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }

@@ -71,6 +71,7 @@ private:
 	bool CreateNewDot(const _float3& vHittedPosition, CNaviDot*& pOut);
 	void PlaceDot();
 	void ReplaceDot(CNaviDot* pDot);
+	void ToggleVisibleDot();
 	void KeyInput();
 	_bool EraseCell(_uint iCellIndex);
 

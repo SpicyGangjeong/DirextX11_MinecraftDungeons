@@ -192,6 +192,11 @@ HRESULT CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 	}
 	return E_FAIL;
 }
+_ubyte CNavigation::Get_CellAttribute()
+{
+	return (*m_pCells)[m_iCurrentCellIndex]->Get_CellAttribute();
+}
+
 _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth)
 {
 	const _uint iCellCount = (_uint)(*m_pCells).size();

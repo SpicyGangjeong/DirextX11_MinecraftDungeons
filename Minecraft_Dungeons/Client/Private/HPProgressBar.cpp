@@ -19,7 +19,7 @@ void CHPProgressBar::UI_Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::UI_Update(_float fTimeDelta)
 {
-	m_fValue = CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP));
+	m_fValue = CInfoInstance::GetInstance()->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP));
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);

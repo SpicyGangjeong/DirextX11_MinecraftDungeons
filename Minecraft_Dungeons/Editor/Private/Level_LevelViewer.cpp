@@ -270,6 +270,9 @@ void CLevel_LevelViewer::KeyInput()
 				m_pSelectedMainDot->ExternKeyInput();
 			}
 		}
+		if (m_pGameInstance->Key_Down(DIK_0)) {
+			ToggleVisibleDot();
+		}
 		if (m_pGameInstance->Key_Down(DIK_MINUS)) {
 			m_pTerrain->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
 		}
@@ -346,6 +349,13 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 	m_Dots.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
 	m_SelecetedDots.clear();
 	m_pSelectedMainDot = nullptr;
+}
+
+void CLevel_LevelViewer::ToggleVisibleDot()
+{
+	for (int i = 0; i < m_Dots.size(); ++i) {
+		m_Dots[i]->Toggle_VisibleDot();
+	}
 }
 
 HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()

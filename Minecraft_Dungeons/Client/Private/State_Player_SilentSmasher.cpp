@@ -81,7 +81,7 @@ void CState_Player_SilentSmasher::Key_Input()
 
 void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

@@ -36,6 +36,11 @@ _int CCell::Get_Neighbor(NAVI_LINE eLine)
 	return m_NeighborIndices[ENUM_CLASS(eLine)];
 }
 
+_ubyte CCell::Get_CellAttribute()
+{
+	return m_ubyteCellAttribute;
+}
+
 HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 {
 	if (nullptr == pPoints) {

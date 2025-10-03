@@ -50,7 +50,8 @@ public:
 	LEVEL Get_RestartLevel();
 
 public: // INFO_PLAYER
-	_float				Modify_Status(_uint iType, _float fVariation = 0.f);
+	_float				Modify_Stat(_uint iType, _float fVariation = 0.f);
+	void				Set_Stat(_uint iType, _float fVariation);
 	_uint				Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT				Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT				Skill_UnEquip(_uint iDestSlot);
@@ -64,6 +65,7 @@ public: // INFO_PLAYER
 	HRESULT				Use_SuperCadenza();
 	void				Push_Item(class CItem* pItem);
 	void				Swap_ItemSlots(_int iSrcIndex, _int iDestIndex);
+	void				ReduceRageSkillCoolTime();
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };

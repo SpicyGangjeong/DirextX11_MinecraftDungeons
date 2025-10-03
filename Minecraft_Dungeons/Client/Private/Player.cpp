@@ -122,47 +122,53 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-	if (nullptr != m_pTNT) {
-		if (m_pTNT->isDead()) {
-			SAFE_RELEASE(m_pTNT);
-			m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+	{ // 특수스킬 처리
+		if (nullptr != m_pTNT) {
+			if (m_pTNT->isDead()) {
+				SAFE_RELEASE(m_pTNT);
+				m_pFSMPart->Disable_State(CState_Player::PLAYER_STATE::TNT);
+			}
 		}
-	}
-	if (nullptr != m_pNightmareTarget) {
-		if (true == m_pNightmareTarget->isDead() || (m_pInfoInstance->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
-			m_pNightmareTarget = nullptr;
+		if (nullptr != m_pNightmareTarget) {
+			if (true == m_pNightmareTarget->isDead() || (m_pInfoInstance->Get_SkillSerialCode(ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3)) == 21)) {
+				m_pNightmareTarget = nullptr;
+			}
 		}
-	}
-	if (m_pGameInstance->Key_Up(DIK_1)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
-	}
-	if (m_pGameInstance->Key_Up(DIK_2)) {
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), true);
-	}
-	if (m_pGameInstance->Key_Up(DIK_3)) {
-		m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
-	}
-	if (m_pGameInstance->Key_Up(DIK_4)) {
-		CShadowClone::ShadowClone_DESC Desc{};
-		Desc.iCurrentCellIndex = m_pNavigationCom->Get_CurrentCellIndex();
-		Desc.pCells = m_pNavigationCom->Get_CellPtr();
-		Desc.matWorld = *m_pTransformCom->Get_WorldMatrixPtr();
-		m_pGameInstance->Add_GameObject_ToLayer<CShadowClone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_CLONE, nullptr, this);
 	}
 
+	{ // 디버그 입력
+		if (m_pGameInstance->Key_Up(DIK_1)) {
+			m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+		}
+		if (m_pGameInstance->Key_Up(DIK_2)) {
+			m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_HEAD_PLAYER"), true);
+		}
+		if (m_pGameInstance->Key_Up(DIK_3)) {
+			m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 26.f);
+		}
+	}
 
 
 	__super::Update(fTimeDelta);
 
-	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
-	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
 
-	if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
-		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	{ // 이동 처리
+		_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
+		_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+
+		if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
+			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+		}
+		m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Player::HOVER));
+		m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 	}
-	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Player::HOVER));
-	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
-	m_pTransformCom->Describe_Entity();
+
+	{ // 용암 셀 체크
+		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
+		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
+			Get_Dammage(1.f, false);
+		}
+	}
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
@@ -184,23 +190,17 @@ void CPlayer::OnCollision(CGameObject* pOther)
 {
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		//_u64Flag damageType = pHitBox->Get_DamageType();
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
 
-		//// 넉백 혹은 그랩 공격이라면
-		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
-
-		//}
-		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
-
-		//}
-		//// 다친 상태가 아니라면
-		//if (NOT(m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::HURT))) {
-		//	m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-		//}
-		//_float fDamage = pHitBox->Get_Damage();
-		//_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		//Get_Dammage(fDamage, bCritical);
+		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
+		{
+			// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
+			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+		}
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
 	}
 	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 
@@ -215,6 +215,11 @@ void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 		CHitBox* pHitBox = static_cast<CHitBox*>(pCaller);
 
 		_u64Flag damageType = pHitBox->Get_DamageType();
+		if (0 != (damageType & CHitBox::DAMAGE_TYPE::ABSORB)) {
+			m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 36.f);
+		}
+
+
 		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
 			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
 			Desc.pTarget = pOther;
@@ -583,7 +588,7 @@ void CPlayer::Ready_States()
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
 	fDamage += (fDamage * bCritical);
-	_float fHp = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
 	_wstring wstrContents = to_wstring(fDamage);
 	_wstring wstrFontKey = TEXT("HYHL");
 	if (fHp <= 0.f) {

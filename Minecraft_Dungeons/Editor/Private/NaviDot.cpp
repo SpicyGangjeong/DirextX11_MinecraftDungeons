@@ -59,8 +59,10 @@ void CNaviDot::Update(_float fTimeDelta)
 
 void CNaviDot::Late_Update(_float fTimeDelta)
 {
-	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	if (m_bVisible) {
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 
 HRESULT CNaviDot::Render()
@@ -114,6 +116,11 @@ void CNaviDot::ExternKeyInput()
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSet(m_vNewPos[0], m_vNewPos[1], m_vNewPos[2], 1.f));
 	}
 
+}
+
+void CNaviDot::Toggle_VisibleDot()
+{
+	m_bVisible = !m_bVisible;
 }
 
 HRESULT CNaviDot::Set_Dead()

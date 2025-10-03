@@ -39,6 +39,13 @@ void CHostile::Update(_float fTimeDelta)
 		}
 	}
 	__super::Update(fTimeDelta);
+
+	{ // ¿ë¾Ï ¼¿ Ã¼Å©
+		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
+		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
+			Get_Dammage(1.f, false);
+		}
+	}
 }
 void CHostile::Late_Update(_float fTimeDelta)
 {

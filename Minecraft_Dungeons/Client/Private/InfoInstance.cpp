@@ -49,9 +49,14 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
-_float CInfoInstance::Modify_Status(_uint iType, _float fVariation)
+_float CInfoInstance::Modify_Stat(_uint iType, _float fVariation)
 {
-	return m_pPlayerInfo->Modify_Status(iType, fVariation);
+	return m_pPlayerInfo->Modify_Stat(iType, fVariation);
+}
+
+void	CInfoInstance::Set_Stat(_uint iType, _float fVariation) 
+{
+	return m_pPlayerInfo->Set_Stat(iType, fVariation);
 }
 _uint CInfoInstance::Get_SkillSerialCode(_uint iDestSlot)
 {
@@ -179,6 +184,10 @@ void CInfoInstance::Push_Item(CItem* pSrcItem)
 void CInfoInstance::Swap_ItemSlots(_int iSrcIndex, _int iDestIndex)
 {
 	return m_pPlayerInfo->Swap_ItemSlots(iSrcIndex, iDestIndex);
+}
+void CInfoInstance::ReduceRageSkillCoolTime()
+{
+	return m_pPlayerInfo->ReduceRageSkillCoolTime();
 }
 
 

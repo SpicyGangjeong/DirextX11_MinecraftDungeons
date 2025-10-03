@@ -2,6 +2,7 @@
 #include "Level_Restart.h"
 #include "GameInstance.h"
 #include "InfoInstance.h"
+#include "PlayerInfo.h"
 #include "Level_Loading.h"
 
 
@@ -21,6 +22,10 @@ HRESULT CLevel_Restart::Initialize()
 
 void CLevel_Restart::Update(_float fTimeDelta)
 {
+	CInfoInstance::GetInstance()->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), 
+		CInfoInstance::GetInstance()->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
+
+
 	if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, m_eNextLevel)))) {
 		return;
 	}

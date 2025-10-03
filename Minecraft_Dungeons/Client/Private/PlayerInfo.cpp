@@ -37,10 +37,15 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
     return S_OK;
 }
 
-_float CPlayerInfo::Modify_Status(_uint iType, _float fVariation)
+_float CPlayerInfo::Modify_Stat(_uint iType, _float fVariation)
 {
     m_fStats[iType] = max(0.f, m_fStats[iType] + fVariation);
     return m_fStats[iType];
+}
+
+void CPlayerInfo::Set_Stat(_uint iType, _float fVariation)
+{
+    m_fStats[iType] = fVariation;
 }
 
 _uint CPlayerInfo::Get_SkillSerialCode(_uint iDestSlot)
@@ -84,6 +89,13 @@ HRESULT CPlayerInfo::Skill_Initialize(_uint iSkillSerialCode, void* pArg)
     CSkill* pExistedSkill = m_pSkills[iSkillSerialCode];
     pExistedSkill->Initialize(pArg);
     return S_OK;
+}
+
+void CPlayerInfo::ReduceRageSkillCoolTime()
+{
+    for (int i = ENUM_CLASS(SKILLSLOT::REAPER4); i < ENUM_CLASS(SKILLSLOT::END); ++i) {
+        m_pEquippedSkills[i]->Reduce_CoolTime(1.5f);
+    }
 }
 
 HRESULT CPlayerInfo::Use_SuperCadenza()

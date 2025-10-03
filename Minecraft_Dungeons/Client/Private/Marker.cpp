@@ -174,6 +174,7 @@ HRESULT  CMarker::GeneratePlayer()
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, NEXT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)(&pPlayer)))) {
 		return E_FAIL;
 	}
+	CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
 	return S_OK;
 }
 HRESULT CMarker::GeneratePortal()
