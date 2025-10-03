@@ -125,6 +125,9 @@ HRESULT CLoader::Loading()
 	case LEVEL::FINAL:
 		hr = Loading_For_FINAL();
 		break;
+	case LEVEL::RESTART:
+		hr = Loading_For_Restart();
+		break;
 	default:
 		break;
 	}
@@ -173,10 +176,10 @@ HRESULT CLoader::Loading_For_Logo()
 
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), CLogoPannel::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoPannel>(g_iStaticLevel, CLogoPannel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), CLogoCanvas::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CLogoCanvas>(g_iStaticLevel, CLogoCanvas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDebugCamera>(g_iStaticLevel, CDebugCamera::Create(m_pDevice, m_pContext)))) {
@@ -525,7 +528,7 @@ HRESULT CLoader::Loading_For_Woods()
 
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 	
-	CInfoInstance::GetInstance()->Change_Level();
+	CInfoInstance::GetInstance()->Change_Level(m_eNextLevelID);
 
 	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
@@ -547,7 +550,7 @@ HRESULT CLoader::Loading_For_Woods()
 	return S_OK;
 }
 
-HRESULT CLoader::Loading_For_SPIRAL()
+HRESULT CLoader::Loading_For_Restart()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
@@ -559,18 +562,7 @@ HRESULT CLoader::Loading_For_SPIRAL()
 
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 
-	CInfoInstance::GetInstance()->Change_Level();
-
-	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
-	temp.append(".cel");
-	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(LoadMapInfoAsBianary())) {
-		return E_FAIL;
-	}
+	CInfoInstance::GetInstance()->Change_Level(m_eNextLevelID);
 
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
@@ -591,12 +583,14 @@ HRESULT CLoader::Loading_For_FINAL()
 
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
 
-	CInfoInstance::GetInstance()->Change_Level();
+	CInfoInstance::GetInstance()->Change_Level(m_eNextLevelID);
 
 	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 	temp.append(".cel");
-	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
+	HRESULT hr = {};
+	hr = m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]));
+	if (E_FAIL == hr) {
 		return E_FAIL;
 	}
 

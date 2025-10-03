@@ -23,12 +23,10 @@ public:
 
 private:
 	virtual HRESULT Initialize() override;
-	HRESULT Initialize(void* pArg);
-	HRESULT Ready_Layer_UI(const _wstring& strLayerTag);
 private:
-
+	LEVEL m_eNextLevel = {};
 public:
-	static CLevel_Restart* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg);
+	static CLevel_Restart* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual void Free() override;
 };
 

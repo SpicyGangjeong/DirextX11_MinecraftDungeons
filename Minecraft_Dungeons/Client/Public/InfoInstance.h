@@ -37,12 +37,17 @@ public:
 
 public:
 	HRESULT Update(_float fTimeDelta);
-	void Change_Level();
+	void Change_Level(LEVEL eNextLevel);
 	void Push_Cells(vector<CCell*>* Cells);
 	void Push_PlayerForce(CGameObject* pObject);
 	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 	_float4* Get_BeforeMousePickedCellPos();
-	void	PickCells(_fmatrix matWorldInv);
+	void PickCells(_fmatrix matWorldInv);
+
+	_bool IsRestartable();
+	void Set_RestartPosition(const _char* szRestartTriggerBoxName, LEVEL eRestartLevel);
+	const _char* Get_RestartPosition();
+	LEVEL Get_RestartLevel();
 
 public: // INFO_PLAYER
 	_float				Modify_Status(_uint iType, _float fVariation = 0.f);
@@ -69,6 +74,10 @@ private:
 	_float4					m_vPrevPickedCellPos = { };
 	
 	vector<CCell*>			m_pCurrentCells = { nullptr };
+
+	_char m_szRestartTriggerBoxName[MAX_PATH] = {};
+	_bool m_bRestartable = { false };
+	LEVEL m_eLevelRestart = { LEVEL::END };
 
 public:
 	virtual void Free() override;

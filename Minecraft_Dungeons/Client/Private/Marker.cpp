@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Marker.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
 #include "Player.h"
 #include "Skeleton.h"
 #include "Zombie.h"
@@ -192,6 +193,12 @@ HRESULT CMarker::GeneratePortal()
 	}
 		break;
 	case 1:
+	{
+		if (CInfoInstance::GetInstance()->IsRestartable()) {
+			GeneratePlayer();
+		}
+		CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
+	}
 		break;
 	default:
 		break;

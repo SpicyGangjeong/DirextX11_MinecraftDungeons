@@ -3,8 +3,9 @@
 
 #include "Loader.h"
 #include "GameInstance.h"
-
+#include "InfoInstance.h"
 #include "Level_Logo.h"
+#include "Level_Restart.h"
 #include "Level_GamePlay.h"
 #include "Level_Woods.h"
 #include "Level_Final.h"
@@ -67,6 +68,11 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pMarkers		= m_pLoader->Get_Markers();
 			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
 			pNewLevel = CLevel_Final::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+		}
+			break;
+		case LEVEL::RESTART: 
+		{
+			pNewLevel = CLevel_Restart::Create(m_pDevice, m_pContext, m_eNextLevelID);
 		}
 			break;
 		default:

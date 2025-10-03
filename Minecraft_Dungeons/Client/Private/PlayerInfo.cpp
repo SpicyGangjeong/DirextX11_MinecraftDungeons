@@ -129,11 +129,17 @@ HRESULT CPlayerInfo::Designate_Slot(_uint iIndex, CInventorySlot* pSlot)
 void CPlayerInfo::Change_Level()
 {
     for (CSkillIndicator* pSlot : m_pSkillSlots) {
+        if (nullptr == pSlot) {
+            continue;
+        }
         pSlot->DeSubscribe_Skill();
         SAFE_RELEASE(pSlot);
     }
     memset(m_pSkillSlots, 0, sizeof(m_pSkillSlots));
     for (CSkill* pSkill : m_pSkills) {
+        if (nullptr == pSkill) {
+            continue;
+        }
         if (nullptr != pSkill) {
             pSkill->Change_Level();
         }

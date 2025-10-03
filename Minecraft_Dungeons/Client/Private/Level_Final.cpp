@@ -97,10 +97,15 @@ void CLevel_Final::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
+	if (m_pGameInstance->Key_Down(DIK_K)) {
+		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::RESTART)))) {
+			return;
+		}
+	}
+
 	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
 		m_pGameInstance->Set_LevelToChange();
 	}
-
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::GAMEPLAY)))) {
 			return;
@@ -141,14 +146,22 @@ HRESULT CLevel_Final::Ready_Markers()
 
 HRESULT CLevel_Final::Ready_TriggerBox()
 {
-	vector<CTriggerBox*>::iterator iter = m_TriggerBox.begin();
-	for (; iter != m_TriggerBox.end(); ++iter) {
-		if ((*iter)->ReadBox()->compare("BEGIN_PLAYER") == 0) {
-			(*iter)->OnCollision(nullptr);
-			break;
+	const _char* szStartTriggerBox = "BEGIN_PLAYER";
+
+	if (true == CInfoInstance::GetInstance()->IsRestartable()) {
+		szStartTriggerBox = CInfoInstance::GetInstance()->Get_RestartPosition();
+	}
+	{
+		vector<CTriggerBox*>::iterator iter = m_TriggerBox.begin();
+		for (; iter != m_TriggerBox.end(); ++iter) {
+			if ((*iter)->ReadBox()->compare(szStartTriggerBox) == 0) {
+				(*iter)->OnCollision(nullptr);
+				break;
+			}
 		}
 	}
 	return S_OK;
+
 }
 HRESULT CLevel_Final::Ready_Layer_UI(const _wstring& strLayerTag)
 {
