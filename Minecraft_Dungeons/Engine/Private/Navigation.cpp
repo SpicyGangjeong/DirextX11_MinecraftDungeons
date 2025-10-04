@@ -319,7 +319,9 @@ HRESULT CNavigation::Render()
 	if (FAILED(m_pShader->Bind_Matrix("g_matWorld", &WorldMatrix))){
 		return E_FAIL;
 	}
-
+	if (FAILED(m_pShader->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4)))){
 		return E_FAIL;
 	}

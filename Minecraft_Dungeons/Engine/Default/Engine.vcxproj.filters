@@ -163,12 +163,6 @@
     <Filter Include="02.Element\04.State\00.Manager">
       <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\05.Light">
-      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\05.Light\Manager">
-      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\06.Navigation">
       <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
     </Filter>
@@ -231,6 +225,12 @@
     </Filter>
     <Filter Include="02.Element\02.GameObject\FontObject\UI">
       <UniqueIdentifier>{2134cd24-a7ad-451c-82ec-7bf8f2118d95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\05.Light">
+      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\05.Light\Manager">
+      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -751,10 +751,10 @@
       <Filter>02.Element\04.State\00.Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light_Manager.h">
-      <Filter>02.Element\05.Light\Manager</Filter>
+      <Filter>01.Utility\05.Light\Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light.h">
-      <Filter>02.Element\05.Light</Filter>
+      <Filter>01.Utility\05.Light</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Navigation.h">
       <Filter>02.Element\03.Component\06.Navigation</Filter>
@@ -963,10 +963,10 @@
       <Filter>02.Element\04.State\00.Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light_Manager.cpp">
-      <Filter>02.Element\05.Light\Manager</Filter>
+      <Filter>01.Utility\05.Light\Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light.cpp">
-      <Filter>02.Element\05.Light</Filter>
+      <Filter>01.Utility\05.Light</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Navigation.cpp">
       <Filter>02.Element\03.Component\06.Navigation</Filter>

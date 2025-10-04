@@ -28,6 +28,7 @@ public:
 		TACKLE				= 1ULL << 12,
 		TURN				= 1ULL << 13,
 		HURT				= 1ULL << 14,
+		INTRO				= 1ULL << 31,
 	};
 public:
 	typedef struct tagState_Valtan_Desc : public CState::STATEDESC {

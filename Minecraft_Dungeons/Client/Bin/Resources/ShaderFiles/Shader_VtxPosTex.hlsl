@@ -3,6 +3,8 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
+float g_fFar;
+
 texture2D g_Texture;
 
 
@@ -50,7 +52,7 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
     
-    if (Out.vColor.a < 0.3f)
+    if (Out.vColor.a < 0.4f)
     {
         discard;
     }

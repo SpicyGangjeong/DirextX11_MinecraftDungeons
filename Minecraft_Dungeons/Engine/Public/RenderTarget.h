@@ -15,6 +15,7 @@ public:
 
 public:
 	HRESULT Initialize(_uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor);
+	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
 	void Clear();
 
 #ifdef _DEBUG
@@ -31,7 +32,7 @@ private:
 	ID3D11Texture2D* m_pTexture2D = { nullptr };
 	ID3D11RenderTargetView* m_pRTV = { nullptr };
 	ID3D11ShaderResourceView* m_pSRV = { nullptr };
-	_float3		m_vClearColor = {};
+	_float4		m_vClearColor = {};
 
 #ifdef _DEBUG
 private:

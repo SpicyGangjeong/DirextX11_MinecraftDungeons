@@ -136,11 +136,14 @@ public:
 	void Set_Transform(D3DTS eState, _fmatrix TransformStateMatrix);
 	const _float4x4* Get_Transform_Float4x4(D3DTS eState);
 	_matrix Get_Transform_Matrix(D3DTS eState);
+	const _float4x4* Get_Transform_Float4x4_Inverse(D3DTS eState);
+	_matrix Get_Transform_Matrix_Inverse(D3DTS eState);
 	const _float4* Get_CamPosition();
 #pragma endregion
 #pragma region LIGHT_MANAGER
 	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
 	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
+	HRESULT Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer);
 #pragma endregion
 #pragma region COLLIDER_MANAGER
 	HRESULT Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding);
@@ -156,6 +159,7 @@ public:
 	HRESULT Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey);
 	HRESULT Begin_MRT(const _wstring& strMultiRenderTargetKey);
 	HRESULT End_MRT();
+	HRESULT Bind_RenderTarget(const _wstring& strTargetTag, class CShader* pShader, const _char* pConstantName);
 #ifdef _DEBUG
 	HRESULT Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY);
 	HRESULT Render_RenderTarget_Debug(const _wstring& strMRTTag, class CShader* pShader, class CVIBuffer_Rect* pVIBuffer);
@@ -165,6 +169,7 @@ public:
 	HRESULT Clear_Cameras(_uint iLevel);
 	HRESULT Add_Camera(_uint iLevel, class CCamera* pCamera, const _wstring& strCameraKey);
 	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority);
+	const _float* Get_CurrentCameraFar();
 #pragma endregion
 
 private:

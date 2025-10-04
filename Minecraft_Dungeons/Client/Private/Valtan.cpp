@@ -6,11 +6,15 @@
 #include "State_Valtan_Run.h"
 #include "State_Valtan_Tackle.h"
 #include "State_Valtan_Stackable.h"
+#include "State_Valtan_Intro.h"
 #include "FSM.h"
 #include "HitBox.h"
 #include "Marker.h"
 #include "Layer.h"
 #include "Player.h"
+#include "CamPosition_Valtan.h"
+#include "CamPosition_Cinematic.h"
+#include "Camera_Gaze.h"
 
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -34,10 +38,22 @@ void CValtan::Update(_float fTimeDelta)
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
+	_vector vCorrectedDir = vCurrentDir;
 
-	if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
-		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+	if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCorrectedDir))) {
+		if (CMyTools::DirectionCompare(vCurrentDir, vCorrectedDir) < 0.98f /* (cos 10)Degree */) {
+			if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::TACKLE)) {
+				m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+			}
+		}
+		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCorrectedDir + vCurrentPos, 1.f));
 	}
+	else {
+		if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::TACKLE)) {
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+		}
+	}
+
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
@@ -71,7 +87,7 @@ HRESULT CValtan::Initialize(void* pArg)
 {
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
-	Desc.fSpeedPerSec = 10.f;
+	Desc.fSpeedPerSec = 5.f;
 	m_fObstacleRadius = { 3.f };
 	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
 
@@ -101,7 +117,6 @@ void CValtan::OnCollision(CGameObject* pOther)
 {
 
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
-		Set_Target(pOther);
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
@@ -158,13 +173,13 @@ HRESULT CValtan::Ready_PartObjects()
 			return E_FAIL;
 		}
 	}
-	if (FAILED(Ready_SubParts())) {
-		return E_FAIL;
-	}
 	/* States */
 	{
 		Ready_States();
 		m_pFSMPart->ChangeState(m_iStateMask);
+	}
+	if (FAILED(Ready_SubParts())) {
+		return E_FAIL;
 	}
 	return S_OK;
 }
@@ -179,6 +194,43 @@ HRESULT CValtan::Ready_SubParts()
 		if (FAILED(Add_PartObject<CWeapon_Valtan>("Weapon_Valtan", g_iStaticLevel, &m_pWeaponPart, &Desc))) {
 			return E_FAIL;
 		}
+	}
+	{
+		CCamPosition_Valtan::CAMERAPOSITION_VALTAN_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget");
+		if (FAILED(Add_PartObject<CCamPosition_Valtan>("Cam_TopDown_Look", g_iStaticLevel, &m_pCamPosition_TopDown_LookPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CPartObject::PARTOBJECT_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		if (FAILED(Add_PartObject<CCamPosition_Cinematic>("Cam_Cinematic_Follow", g_iStaticLevel, &m_pCamPosition_Cinematic_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+		static_cast<CState_Valtan_Intro*>(m_pStates.at(static_cast<size_t>(CState_Valtan_Intro::VALTAN_STATE::INTRO)))->Ready_CameraAnim(m_pCamPosition_Cinematic_FollowPart);
+	}
+	{
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 100.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = false;
+		Desc.bLookLerp = false;
+		Desc.bTransitionLerp = false;
+		Desc.pFollowTarget = m_pCamPosition_Cinematic_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+		Desc.iPriority = 88;
+
+		CCamera_Gaze* pCamera = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+
 	}
 	return S_OK;
 }
@@ -287,57 +339,65 @@ void CValtan::Ready_States()
 		Desc.iMaxStack = 3;
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::GAZEATTACK, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
+	{
+		CState_Valtan_Intro::State_Valtan_Intro_DESC Desc = {};
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::INTRO;
+		Desc.iCurrentAnimIndex = { 3 };
+		Desc.bLoopAnim = { true };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::INTRO, (CState*)CState_Valtan_Intro::Create(m_pDevice, m_pContext, &Desc));
+	}
 }
 
 void CValtan::IdleBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
-		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 10);
-		switch (iRandomBehavior)
-		{
-		case 0:
+		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
+		if (m_fTargetDistance < 10.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
+			}
+			else {
+				m_pFSMPart->ChangeState(CState_Valtan::SPIN);
+			}
+		}
+		else if (m_fTargetDistance < 30.f) {
+			if (2 > iRandomBehavior) {
+				m_pFSMPart->ChangeState(CState_Valtan::RUN);
+			}
+			else if (4 > iRandomBehavior) {
+				m_pFSMPart->ChangeState(CState_Valtan::TACKLE);
+			}
+			else {
+				m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
+			}
+		}
+		else {
 			m_pFSMPart->ChangeState(CState_Valtan::RUN);
-			break;
-		case 1:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 2:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 3:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 4:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 5:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 6:
-			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			break;
-		case 7:
-			m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
-			break;
-		case 8:
-			m_pFSMPart->ChangeState(CState_Valtan::SPIN);
-			break;
-		case 9:
-			m_pFSMPart->ChangeState(CState_Valtan::TACKLE);
-			break;
-		default:
-			break;
 		}
 	}
 }
 void CValtan::TackleBehavior()
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-	if (78 <= iPosition && iPosition <= 113) {
+	if (78 <= iPosition && iPosition <= 103) {
 		Create_TackleHitBox();
 	}
 	if (58 >= iPosition) {
 		GazeTarget();
+		m_fTackleTime = 0;
+	}
+	if (103 < iPosition) {
+		m_fTackleTime++;
+		if (m_fTackleTime < 5) {
+			m_pModel->Set_AnimProgressPostion("b_root", 86);
+		}
 	}
 	if (m_pModel->IsFinishedAnim()) {
 		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);

@@ -15,7 +15,6 @@ void CCamPosition_Cinematic::Priority_Update(_float fTimeDelta)
 void CCamPosition_Cinematic::Update(_float fTimeDelta)
 {
 	if (true == m_bLerp) {
-		GUI::Text("%f \t CCamPosition_CinematicCCamPosition_CinematicCCamPosition_CinematicCCamPosition_Cinematic", m_fCurrentAccumultatedTime);
 		m_fCurrentAccumultatedTime += fTimeDelta;
 		_float fRatio = (m_fCurrentAccumultatedTime / m_fMaxAccumulateTime);
 		if (fRatio > 1.f) {

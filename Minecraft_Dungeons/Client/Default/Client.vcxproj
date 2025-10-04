@@ -158,6 +158,7 @@
     <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
+    <ClInclude Include="..\Public\CamPosition_Valtan.h" />
     <ClInclude Include="..\Public\Level_Restart.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -195,6 +196,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Intro.h" />
     <ClInclude Include="..\public\TNT.h" />
     <ClInclude Include="..\Public\DropItem.h" />
     <ClInclude Include="..\Public\Level_Final.h" />
@@ -354,6 +356,7 @@
     <ClCompile Include="..\Private\CamPosition_Cinematic.cpp" />
     <ClCompile Include="..\Private\CamPosition_Hangger.cpp" />
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
+    <ClCompile Include="..\Private\CamPosition_Valtan.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />
     <ClCompile Include="..\Private\Level_Final.cpp" />
     <ClCompile Include="..\Private\Level_Restart.cpp">
@@ -394,6 +397,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Intro.cpp" />
     <ClCompile Include="..\Private\TNT.cpp" />
     <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />

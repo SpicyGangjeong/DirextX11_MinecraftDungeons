@@ -145,6 +145,13 @@ public:
 
 		XMStoreFloat4x4(&matOut, (XMMatrixAffineTransformation(vTargetScale, XMVectorZero(), vTargetRotq, vTargetTrans)));
 	}
+	// 비슷하면 1 직교하면 0 완전 반대방향일수록 -1
+	static _float DirectionCompare(_vector a, _vector b)
+	{
+		_vector vNormalA = XMVector3Normalize(a);
+		_vector vNormalB = XMVector3Normalize(b);
+		return XMVectorGetX(XMVector3Dot(vNormalA, vNormalB));
+	}
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)
 	{

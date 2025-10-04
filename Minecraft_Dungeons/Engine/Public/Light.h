@@ -14,6 +14,8 @@ public:
 	const LIGHT_DESC* Get_LightDesc() const { return &m_LightDesc; }
 public:
 	HRESULT Initialize(const LIGHT_DESC& LightDesc);
+	HRESULT Render(class CShader* pShader, class CVIBuffer* pVIBuffer);
+
 private:
 	LIGHT_DESC m_LightDesc{};
 public:

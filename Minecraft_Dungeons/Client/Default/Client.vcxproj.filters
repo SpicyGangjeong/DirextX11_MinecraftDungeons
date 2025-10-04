@@ -478,6 +478,12 @@
     <Filter Include="01.Levels\10.Field\02.ReStart">
       <UniqueIdentifier>{2c68ef55-a98f-4b9e-b6e6-e0d3e307b4f4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\00.INTRO">
+      <UniqueIdentifier>{ea264775-2d06-44c2-959d-990a3f661be3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Valtan">
+      <UniqueIdentifier>{3c5b5fad-4f17-4ba5-85a4-162f45f07e13}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -912,6 +918,12 @@
     <ClInclude Include="..\Public\Level_Restart.h">
       <Filter>01.Levels\10.Field\02.ReStart</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Intro.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.INTRO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Valtan.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1343,6 +1355,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\Level_Restart.cpp">
       <Filter>01.Levels\10.Field\02.ReStart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Intro.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.INTRO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Valtan.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -134,6 +134,11 @@ _bool CCamera::IsImportantThan(CCamera* pOther)
     return m_iPriority > pOther->m_iPriority;
 }
 
+const _float* CCamera::Get_CurrentFar()
+{
+    return &m_fFar;
+}
+
 void CCamera::Free()
 {
     __super::Free();

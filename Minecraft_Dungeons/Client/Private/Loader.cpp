@@ -240,14 +240,6 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 
-	LIGHT_DESC			LightDesc{};
-
-	LightDesc.eType = LIGHT::DIRECTIONAL;
-	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
-	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
-	m_pGameInstance->Add_Light(LightDesc);
 	m_strMessage = TEXT("로딩이 완료되었습니다..");
 
 	m_isFinished = true;

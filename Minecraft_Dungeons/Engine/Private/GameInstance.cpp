@@ -483,6 +483,14 @@ _matrix CGameInstance::Get_Transform_Matrix(D3DTS eState)
 {
 	return m_pPipeLine->Get_Transform_Matrix(eState);
 }
+const _float4x4* CGameInstance::Get_Transform_Float4x4_Inverse(D3DTS eState)
+{
+	return m_pPipeLine->Get_Transform_Float4x4_Inverse(eState);
+}
+_matrix CGameInstance::Get_Transform_Matrix_Inverse(D3DTS eState)
+{
+	return m_pPipeLine->Get_Transform_Matrix_Inverse(eState);
+}
 const _float4* CGameInstance::Get_CamPosition()
 {
 	return m_pPipeLine->Get_CamPosition();
@@ -498,6 +506,10 @@ HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
 	return m_pLight_Manager->Add_Light(LightDesc);
 }
 
+HRESULT CGameInstance::Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer)
+{
+	return m_pLight_Manager->Render_Lights(pShader, pVIBuffer);
+}
 
 HRESULT CGameInstance::Add_ColliderGroup(_uint iColliderGroup, class CCollider* pBounding)
 {
@@ -535,6 +547,10 @@ HRESULT CGameInstance::End_MRT()
 {
 	return m_pRenderTarget_Manager->End_MRT();
 }
+HRESULT CGameInstance::Bind_RenderTarget(const _wstring& strTargetTag, CShader* pShader, const _char* pConstantName)
+{
+	return m_pRenderTarget_Manager->Bind_RenderTarget(strTargetTag, pShader, pConstantName);
+}
 #ifdef _DEBUG
 HRESULT CGameInstance::Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY)
 {
@@ -557,6 +573,10 @@ HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
 HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
 	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey, bIgnorePriority);
+}
+const _float* CGameInstance::Get_CurrentCameraFar()
+{
+	return m_pCamera_Manager->Get_CurrentCameraFar();
 }
 
 void CGameInstance::Release_Engine()

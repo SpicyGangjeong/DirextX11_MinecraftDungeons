@@ -83,6 +83,15 @@ HRESULT CRenderTarget_Manager::End_MRT()
     return S_OK;
 }
 
+HRESULT CRenderTarget_Manager::Bind_RenderTarget(const _wstring& strTargetTag, CShader* pShader, const _char* pConstantName)
+{
+    CRenderTarget* pRenderTarget = Find_RenderTarget(strTargetTag);
+    if (nullptr == pRenderTarget)
+        return E_FAIL;
+
+    return pRenderTarget->Bind_ShaderResource(pShader, pConstantName);
+}
+
 HRESULT CRenderTarget_Manager::Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY)
 {
     CRenderTarget* pRenderTarget = Find_RenderTarget(strTargetTag);
