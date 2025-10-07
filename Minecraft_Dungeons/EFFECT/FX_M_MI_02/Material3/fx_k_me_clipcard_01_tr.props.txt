@@ -1,0 +1,59 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_symbol_054'
+    ReferencedTextures[1] = Texture2D'fx_i_environment_002'
+}
+Expressions[45] =
+{
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[13] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_80'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_29'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_me_clipcard_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[19] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_78'
+    Expressions[20] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_75'
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_76'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_me_clipcard_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[42] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_79'
+    Expressions[43] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionstaticswitchparameter_77'
+    Expressions[44] = MaterialExpressionVectorParameter'fx_m.fx_k_me_clipcard_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_symbol_054'
+        Name = emissive_tex
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_i_environment_002'
+        Name = diffuse_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.8, G=0.7, B=1, A=1 }
+        Name = emissive_edgecolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,92 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_014'
+    ReferencedTextures[1] = Texture2D'fx_a_rainripple_n_001'
+    ReferencedTextures[2] = Texture2D'fx_a_cloud_020_cl'
+}
+Expressions[125] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_52'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_56'
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_124'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_82'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_12'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_81'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_80'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_0'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_1'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_5'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_6'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_23'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_24'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_25'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_27'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_26'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_30'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_31'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_34'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_35'
+    Expressions[96] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_2'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_3'
+    Expressions[105] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[112] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[116] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_4'
+    Expressions[124] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_bloodgate_01_tr.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[24] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=distortion_str, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=distortion_pow, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=total_power, Group=total }
+    CollectedScalarParameters[3] = { Value=5, Name=tex_01_extex_lerp, Group=tex_01 }
+    CollectedScalarParameters[4] = { Value=0.05, Name=tex_01_intensity, Group=tex_01 }
+    CollectedScalarParameters[5] =
+    {
+        Value = 50
+        Name = tex_01_extex_intensity
+        Group = tex_01
+    }
+    CollectedScalarParameters[6] = { Value=1, Name=tex_01_extex_power, Group=tex_01 }
+    CollectedScalarParameters[7] = { Value=0.5, Name=timesine, Group=emissive_time }
+    CollectedScalarParameters[8] = { Value=0.3, Name=sphere_size, Group=emissive_time }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.5
+        Name = specular_intensity
+        Group = specular
+    }
+    CollectedScalarParameters[10] = { Value=30, Name=specular_power, Group=specular }
+    CollectedScalarParameters[11] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[12] = { Value=0, Name=flow_pan_v, Group=flow }
+    CollectedScalarParameters[13] = { Value=-0.2, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[14] = { Value=2, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[15] = { Value=2, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[16] = { Value=-0.1, Name=flownoise_pan_u, Group=flow }
+    CollectedScalarParameters[17] = { Value=0, Name=flownoise_pan_v, Group=flow }
+    CollectedScalarParameters[18] = { Value=0, Name=niose_pan_u, Group=main }
+    CollectedScalarParameters[19] = { Value=0, Name=niose_pan_v, Group=main }
+    CollectedScalarParameters[20] = { Value=1.5, Name=tex_coord, Group=None }
+    CollectedScalarParameters[21] = { Value=3, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[22] = { Value=0, Name=y_time, Group=None }
+    CollectedScalarParameters[23] = { Value=0.01, Name=noise_str, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

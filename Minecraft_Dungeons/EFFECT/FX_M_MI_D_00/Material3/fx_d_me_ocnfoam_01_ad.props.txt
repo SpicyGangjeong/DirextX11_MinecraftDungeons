@@ -1,0 +1,36 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[1] = Texture2D'fx_d_environ_067'
+    ReferencedTextures[2] = Texture2D'fx_d_environ_068'
+    ReferencedTextures[3] = Texture2D'fx_d_fluid_053_cl'
+}
+Expressions[48] =
+{
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_ocnfoam_01_ad.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_fluid_053_cl'
+        Name = 01.tex
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

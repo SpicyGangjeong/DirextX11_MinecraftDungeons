@@ -1,0 +1,284 @@
+Parent = Material3'fx_m.fx_e_pa_line_01_tr'
+ScalarParameterValues[38] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 50
+        ParameterName = mask_u_end_bias
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 80
+        ParameterName = mask_u_start_bias
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.95
+        ParameterName = mask_u_start_power
+    }
+    ScalarParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = 10
+        ParameterName = tex_01_extex_intensity
+    }
+    ScalarParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = 10
+        ParameterName = tex_01_extex_lerp
+    }
+    ScalarParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = -0.03
+        ParameterName = tex_01_extex_panning_x
+    }
+    ScalarParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_01_extex_panning_y
+    }
+    ScalarParameterValues[7] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_01_extex_power
+    }
+    ScalarParameterValues[8] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_01_intensity
+    }
+    ScalarParameterValues[9] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_01_noise_intensity
+    }
+    ScalarParameterValues[10] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_01_noise_panning_x
+    }
+    ScalarParameterValues[11] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.4
+        ParameterName = tex_01_noise_panning_y
+    }
+    ScalarParameterValues[12] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = tex_01_noise_tilling
+    }
+    ScalarParameterValues[13] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.025
+        ParameterName = tex_01_x_tiling
+    }
+    ScalarParameterValues[14] =
+    {
+        ParameterInfo = 
+        ParameterValue = 7
+        ParameterName = tex_01_y_tiling
+    }
+    ScalarParameterValues[15] =
+    {
+        ParameterInfo = 
+        ParameterValue = 16
+        ParameterName = tex_02_extex_intensity
+    }
+    ScalarParameterValues[16] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = tex_02_extex_panning_x
+    }
+    ScalarParameterValues[17] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_02_extex_panning_y
+    }
+    ScalarParameterValues[18] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.2
+        ParameterName = tex_02_extex_power
+    }
+    ScalarParameterValues[19] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_02_intensity
+    }
+    ScalarParameterValues[20] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = tex_02_noise_intensity
+    }
+    ScalarParameterValues[21] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_02_noise_panning_x
+    }
+    ScalarParameterValues[22] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.2
+        ParameterName = tex_02_noise_panning_y
+    }
+    ScalarParameterValues[23] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_02_noise_tilling
+    }
+    ScalarParameterValues[24] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.25
+        ParameterName = tex_02_x_tiling
+    }
+    ScalarParameterValues[25] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = tex_02_y_tiling
+    }
+    ScalarParameterValues[26] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = tex_03_intensity
+    }
+    ScalarParameterValues[27] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_03_noise_intensity
+    }
+    ScalarParameterValues[28] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_03_noise_panning_x
+    }
+    ScalarParameterValues[29] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.25
+        ParameterName = tex_03_noise_panning_y
+    }
+    ScalarParameterValues[30] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = tex_03_noise_tilling
+    }
+    ScalarParameterValues[31] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = tex_03_x_tiling
+    }
+    ScalarParameterValues[32] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = tex_03_y_tiling
+    }
+    ScalarParameterValues[33] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = total_power
+    }
+    ScalarParameterValues[34] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = distortion_pow
+    }
+    ScalarParameterValues[35] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = distortion_str
+    }
+    ScalarParameterValues[36] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = mask_u_end_coord
+    }
+    ScalarParameterValues[37] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = mask_u_start_coord
+    }
+}
+TextureParameterValues[6] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_01
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_01_noise_tex
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_02
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_02_noise_tex
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_03
+    }
+    TextureParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_e_line_004_cl'
+        ParameterName = tex_03_noise_tex
+    }
+}
+VectorParameterValues[0] = {}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

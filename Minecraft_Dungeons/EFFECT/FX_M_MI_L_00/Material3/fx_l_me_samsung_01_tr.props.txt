@@ -1,0 +1,83 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_l_samsung_04_cl'
+    ReferencedTextures[1] = Texture2D'fx_l_samsung_05_cl'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_009'
+}
+Expressions[52] =
+{
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_7'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_8'
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_samsung_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[18] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_samsung_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_2'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_3'
+    Expressions[27] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[31] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_6'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_9'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_0'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[43] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_1'
+    Expressions[46] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_l_me_samsung_01_tr.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_samsung_05_cl'
+        Name = tex_a
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_l_samsung_04_cl'
+        Name = tex_b
+        Group = tex
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 6
+        Name = 11.gradient_hardness
+        Group = 03_dissolve
+    }
+    CollectedScalarParameters[1] = { Value=9, Name=00.rotateuv, Group=03_dissolve }
+    CollectedScalarParameters[2] =
+    {
+        Value = -0.085
+        Name = y_position_a
+        Group = texcoord_a
+    }
+    CollectedScalarParameters[3] = { Value=-0.5, Name=x_position_a, Group=texcoord_a }
+    CollectedScalarParameters[4] = { Value=0, Name=x_position_b, Group=texcoord_b }
+    CollectedScalarParameters[5] = { Value=-0.03, Name=y_position-b, Group=texcoord_b }
+    CollectedScalarParameters[6] =
+    {
+        Value = 6.28
+        Name = tex_a_rotation
+        Group = texcoord_a
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=tex_switching, Group=tex }
+    CollectedScalarParameters[8] = { Value=0, Name=tex_b_rotation, Group=texcoord_b }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

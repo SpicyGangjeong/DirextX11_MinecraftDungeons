@@ -1,0 +1,65 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_l_fireworks_mokoko_01'
+    ReferencedTextures[1] = Texture2D'fx_l_fireworks_mokoko_02'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_009'
+}
+Expressions[42] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionscalarparameter_7'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_12'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_14'
+    Expressions[16] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_16'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_10'
+    Expressions[21] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_8'
+    Expressions[23] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionstaticswitchparameter_18'
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionscalarparameter_9'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionscalarparameter_6'
+    Expressions[33] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionscalarparameter_2'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_subimage_switching_01_ad.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_fireworks_mokoko_02'
+        Name = tex_b
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_l_fireworks_mokoko_01'
+        Name = tex_a
+        Group = tex
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 6
+        Name = 11.gradient_hardness
+        Group = 03_dissolve
+    }
+    CollectedScalarParameters[1] = { Value=0, Name=y_position-b, Group=texcoord_b }
+    CollectedScalarParameters[2] = { Value=0, Name=x_position_b, Group=texcoord_b }
+    CollectedScalarParameters[3] = { Value=0, Name=y_position_a, Group=texcoord_a }
+    CollectedScalarParameters[4] = { Value=0, Name=x_position_a, Group=texcoord_a }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

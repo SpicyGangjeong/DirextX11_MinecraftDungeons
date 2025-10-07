@@ -1,0 +1,328 @@
+Parent = Material3'fx_m.fx_d_pa_dissolve_01_ma'
+ScalarParameterValues[40] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 02.map_e_uvscale_r
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 03.map_e_uvscale_g
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.1
+        ParameterName = 04.map_e_panning_x
+    }
+    ScalarParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.1
+        ParameterName = 05.map_e_panning_y
+    }
+    ScalarParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.7
+        ParameterName = 12.desaturation
+    }
+    ScalarParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 15.emissiion_power
+    }
+    ScalarParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 16.emissiion_str
+    }
+    ScalarParameterValues[7] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 45.emismask.uv.x
+    }
+    ScalarParameterValues[8] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 46.emismask.uv.y
+    }
+    ScalarParameterValues[9] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = 51.emimask.rotateuv
+    }
+    ScalarParameterValues[10] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 55.emissiion_power
+    }
+    ScalarParameterValues[11] =
+    {
+        ParameterInfo = 
+        ParameterValue = 50
+        ParameterName = 56.emissiion_str
+    }
+    ScalarParameterValues[12] =
+    {
+        ParameterInfo = 
+        ParameterValue = 20
+        ParameterName = 65.fresemissiion_power
+    }
+    ScalarParameterValues[13] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = 66.fresemissiion_str
+    }
+    ScalarParameterValues[14] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 12.ditmap_uv.x
+    }
+    ScalarParameterValues[15] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 13.ditmap_uv.y
+    }
+    ScalarParameterValues[16] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 14.dirt_desat
+    }
+    ScalarParameterValues[17] =
+    {
+        ParameterInfo = 
+        ParameterValue = 3.5
+        ParameterName = 15.dirt_power
+    }
+    ScalarParameterValues[18] =
+    {
+        ParameterInfo = 
+        ParameterValue = -20
+        ParameterName = 18.bump_height
+    }
+    ScalarParameterValues[19] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.25
+        ParameterName = 42.n-map_uv.x
+    }
+    ScalarParameterValues[20] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.25
+        ParameterName = 43.n-map_uv.y
+    }
+    ScalarParameterValues[21] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 45.n-map_str
+    }
+    ScalarParameterValues[22] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 05.specmap_uvscale.x
+    }
+    ScalarParameterValues[23] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 06.specmap_uvscale.y
+    }
+    ScalarParameterValues[24] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.65
+        ParameterName = 07.desaturation
+    }
+    ScalarParameterValues[25] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 08.specmap_power
+    }
+    ScalarParameterValues[26] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = 09.lightpower
+    }
+    ScalarParameterValues[27] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 10.lightstr
+    }
+    ScalarParameterValues[28] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.05
+        ParameterName = 05.distort_str
+    }
+    ScalarParameterValues[29] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 07.map_d_uvscale_r
+    }
+    ScalarParameterValues[30] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 08.map_d_uvscale_g
+    }
+    ScalarParameterValues[31] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = 09.map_d_panning_x
+    }
+    ScalarParameterValues[32] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.02
+        ParameterName = 10.map_d_panning_y
+    }
+    ScalarParameterValues[33] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 07.radius
+    }
+    ScalarParameterValues[34] =
+    {
+        ParameterInfo = 
+        ParameterValue = 10
+        ParameterName = 08.phase_str
+    }
+    ScalarParameterValues[35] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 09.gap_offset
+    }
+    ScalarParameterValues[36] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 12.map_dd_uvscale_r
+    }
+    ScalarParameterValues[37] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 13.map_dd_uvscale_g
+    }
+    ScalarParameterValues[38] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = 14.map_dd_panning_x
+    }
+    ScalarParameterValues[39] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = 15.map_dd_panning_y
+    }
+}
+TextureParameterValues[7] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_b_atypical_004'
+        ParameterName = 01.map_e
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_d_decal_005'
+        ParameterName = 40.emissionmask
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_a_fire_018'
+        ParameterName = 11.dirtmap
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_d_normal_066'
+        ParameterName = 41.normalmap
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_d_environ_022'
+        ParameterName = 01.specmap
+    }
+    TextureParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_d_normal_002_n'
+        ParameterName = 06.map
+    }
+    TextureParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_a_cloud_022'
+        ParameterName = 11.edge_map
+    }
+}
+VectorParameterValues[4] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=1, G=0.1, B=0, A=1 }
+        ParameterName = 59.emissiion_color
+    }
+    VectorParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=5, G=0.2, B=0, A=0.5 }
+        ParameterName = 16.dirt_color
+    }
+    VectorParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.08, G=0.07, B=0.05, A=1 }
+        ParameterName = 09.specmap_color
+    }
+    VectorParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=1, G=1, B=1, A=1 }
+        ParameterName = 02.darksidecolor
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

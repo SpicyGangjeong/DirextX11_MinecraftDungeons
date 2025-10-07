@@ -3,6 +3,7 @@
 #include "Level_MapViewer.h"
 #include "Level_ObjectViewer.h"
 #include "Level_LevelViewer.h"
+#include "Level_EffectViewer.h"
 #include "Loader.h"
 #include "GameInstance.h"
 
@@ -49,6 +50,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::COMBINED:
 			pNewLevel = CLevel_LevelViewer::Create(m_pDevice, m_pContext, m_eNextLevelID);
+			break;
+		case LEVEL::EFFECT:
+			pNewLevel = CLevel_EffectViewer::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		}
 

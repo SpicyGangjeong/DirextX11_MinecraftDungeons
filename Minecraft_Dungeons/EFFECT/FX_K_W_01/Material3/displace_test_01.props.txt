@@ -1,0 +1,35 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_liquid_02'
+    ReferencedTextures[1] = Texture2D'fx_k_cloudtilie_01'
+}
+Expressions[115] =
+{
+    Expressions[72] = MaterialExpressionScalarParameter'displace_test_01.materialexpressionscalarparameter_4'
+    Expressions[74] = MaterialExpressionScalarParameter'displace_test_01.materialexpressionscalarparameter_5'
+    Expressions[76] = MaterialExpressionScalarParameter'displace_test_01.materialexpressionscalarparameter_6'
+    Expressions[77] = MaterialExpressionScalarParameter'displace_test_01.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.2
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity_bias, Group=opacity }
+    CollectedScalarParameters[1] = { Value=0.5, Name=opacity_scale, Group=opacity }
+    CollectedScalarParameters[2] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[3] = { Value=0.5, Name=opacity_str, Group=opacity }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

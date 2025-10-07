@@ -1,0 +1,72 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_001_n'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_070'
+    ReferencedTextures[2] = Texture2D'fx_m_atypical_n_001'
+    ReferencedTextures[3] = Texture2D'fx_i_noise_04'
+    ReferencedTextures[4] = Texture2D'fx_c_cloud_002_cl'
+    ReferencedTextures[5] = Texture2D'fx_d_atypical_010'
+    ReferencedTextures[6] = Texture2D'fx_a_fluid_003'
+    ReferencedTextures[7] = Texture2D'fx_c_water_001'
+}
+Expressions[97] =
+{
+    Expressions[11] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionvectorparameter_1'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionscalarparameter_3'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionscalarparameter_4'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionscalarparameter_5'
+    Expressions[63] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionvectorparameter_3'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackwave_01_tr.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=11.bigwave_str, Group=displacement }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.3
+        Name = 12.mainwave_str
+        Group = displacement
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.1
+        Name = 13.detailwave_str
+        Group = displacement
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = -0.003
+        Name = 14.sundissolve
+        Group = reflection
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.15, G=0.15, B=0.4, A=1 }
+        Name = 03.normal_multiply(3)
+        Group = displacement
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=2.5, B=2, A=50 }
+        Name = 16.suncolor
+        Group = reflection
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

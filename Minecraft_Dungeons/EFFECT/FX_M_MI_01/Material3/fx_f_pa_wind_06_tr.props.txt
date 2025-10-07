@@ -1,0 +1,38 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_014'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_008_n'
+    ReferencedTextures[2] = Texture2D'fx_c_atypical_016'
+    ReferencedTextures[3] = Texture2D'fx_a_atypical_003'
+    ReferencedTextures[4] = Texture2D'fx_c_noise_002'
+    ReferencedTextures[5] = Texture2D'fx_a_fire_003'
+}
+Expressions[35] =
+{
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_wind_06_tr.materialexpressiontexturesampleparameter2d_13'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_noise_002'
+        Name = edgedeco texture01
+        Group = edge
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

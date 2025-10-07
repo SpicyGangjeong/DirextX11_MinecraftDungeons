@@ -163,6 +163,8 @@ public:
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
 
 
+
+
 public:
 	void DecodeJson_Level(_string strPath);
 	void LimitJson_Tiles();

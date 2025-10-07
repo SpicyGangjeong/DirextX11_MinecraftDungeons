@@ -1,0 +1,49 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.wp_mn_rpbf_01_n'
+    ReferencedTextures[1] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[2] = Texture2D'tex.wp_mn_rpbf_01_d'
+}
+Expressions[37] =
+{
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_o_me_rpbf_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_o_me_rpbf_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_o_me_rpbf_01_tr.materialexpressiontexturesampleparameter2d_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.wp_mn_rpbf_01_n'
+        Name = normal_color
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.wp_mn_rpbf_01_n'
+        Name = texture_normal
+        Group = nomal
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.wp_mn_rpbf_01_d'
+        Name = texture_diffuse
+        Group = diffuse
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

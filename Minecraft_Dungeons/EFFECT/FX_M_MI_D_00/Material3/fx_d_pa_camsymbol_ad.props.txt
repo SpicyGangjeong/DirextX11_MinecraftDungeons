@@ -1,0 +1,78 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_f_symbol_025' }
+Expressions[117] =
+{
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_camsymbol_ad.materialexpressionscalarparameter_0'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_camsymbol_ad.materialexpressionscalarparameter_1'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_12'
+    Expressions[59] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_8'
+    Expressions[68] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_6'
+    Expressions[78] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[87] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_camsymbol_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_camsymbol_ad.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_f_symbol_025'
+        Name = tex
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=-30, Name=bumpoffsetheight, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=tex.uvscale, Group=None }
+    CollectedScalarParameters[2] =
+    {
+        Value = 20
+        Name = alpha-cameraoffset.str
+        Group = None
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

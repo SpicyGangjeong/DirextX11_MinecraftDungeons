@@ -1,0 +1,97 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'tex.lv_matte_d_15'
+    ReferencedTextures[1] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[2] = Texture2D'fx_l_environment_001'
+    ReferencedTextures[3] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[4] = Texture2D'fx_d_noise_041'
+    ReferencedTextures[5] = Texture2D'fx_d_noise_031'
+    ReferencedTextures[6] = Texture2D'fx_d_environ_022'
+    ReferencedTextures[7] = Texture2D'fx_d_noise_033'
+}
+Expressions[202] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_8'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_9'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_1'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_5'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_3'
+    Expressions[132] = MaterialExpressionVectorParameter'fx_m.test_trision_open.materialexpressionvectorparameter_3'
+    Expressions[137] = MaterialExpressionVectorParameter'fx_m.test_trision_open.materialexpressionvectorparameter_2'
+    Expressions[149] = MaterialExpressionVectorParameter'fx_m.test_trision_open.materialexpressionvectorparameter_1'
+    Expressions[152] = MaterialExpressionVectorParameter'fx_m.test_trision_open.materialexpressionvectorparameter_0'
+    Expressions[176] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_2'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_m.test_trision_open.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 5
+        Name = 52.dissolvelinepower
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[1] = { Value=0.1, Name=51.dissolveline, Group=01_alpha }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = 55.dissolvelinenoisepan
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[3] = { Value=5, Name=02.dissolvepower, Group=01_alpha }
+    CollectedScalarParameters[4] = { Value=0, Name=01.dissolve, Group=01_alpha }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.4
+        Name = 02.shockwave.choppy
+        Group = 03_shockwave
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.3
+        Name = 01.shockwave.radius
+        Group = 03_shockwave
+    }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.703319, G=0.635373, B=1, A=1 }
+        Name = 01.space.color
+        Group = 02_space
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=3, A=50 }
+        Name = 05.dissolve.color
+        Group = 01_alpha
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=7, G=3, B=1, A=50 }
+        Name = 55.dissolveline.color
+        Group = 01_alpha
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=0.5, B=0.1, A=0 }
+        Name = 05.shockwave.color
+        Group = 03_shockwave
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

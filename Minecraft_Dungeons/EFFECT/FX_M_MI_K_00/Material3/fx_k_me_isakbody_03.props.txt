@@ -1,0 +1,37 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_liquid_02_n'
+    ReferencedTextures[1] = Texture2D'fx_s_liquid_diffuse_01_1'
+}
+Expressions[146] =
+{
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_03.materialexpressionscalarparameter_68'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_03.materialexpressionscalarparameter_71'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_03.materialexpressionscalarparameter_70'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_03.materialexpressionscalarparameter_69'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_03.materialexpressionscalarparameter_67'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.2
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[1] = { Value=0.3, Name=flow_pan_v, Group=flow }
+    CollectedScalarParameters[2] = { Value=0.2, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[3] = { Value=0.5, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[4] = { Value=1, Name=flow_tile_u, Group=flow }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

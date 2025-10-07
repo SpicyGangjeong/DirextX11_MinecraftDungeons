@@ -1,0 +1,96 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_tex.fx_d_normal_057_1'
+    ReferencedTextures[1] = Texture2D'fx_tex.fx_d_normal_057'
+    ReferencedTextures[2] = Texture2D'fx_e_noise_001'
+    ReferencedTextures[4] = Texture2D'fx_d_atypical_105'
+    ReferencedTextures[5] = Texture2D'fx_d_environ_056'
+}
+Expressions[189] =
+{
+    Expressions[9] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_28'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'ta.oceanmap_fluidnormal.materialexpressiontexturesampleparameter2d_4'
+    Expressions[19] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_29'
+    Expressions[37] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_30'
+    Expressions[45] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_31'
+    Expressions[116] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_32'
+    Expressions[121] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_33'
+    Expressions[139] = MaterialExpressionVectorParameter'ta.oceanmap_fluidnormal.materialexpressionvectorparameter_34'
+    Expressions[161] = MaterialExpressionScalarParameter'ta.oceanmap_fluidnormal.materialexpressionscalarparameter_12'
+    Expressions[176] = MaterialExpressionScalarParameter'ta.oceanmap_fluidnormal.materialexpressionscalarparameter_13'
+    Expressions[182] = MaterialExpressionScalarParameter'ta.oceanmap_fluidnormal.materialexpressionscalarparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_environ_056'
+        Name = reflection_texmap
+        Group = reflection
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=60, Name=depth_bias, Group=opacity }
+    CollectedScalarParameters[1] = { Value=3, Name=tessel_xy_multy, Group=None }
+    CollectedScalarParameters[2] = { Value=3, Name=height, Group=displacement }
+}
+CollectedVectorParameters[7] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=2.5, B=2, A=1.1 }
+        Name = sumcolor
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1.5, G=1.25, B=1, A=0.25 }
+        Name = skycolor
+        Group = reflection
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.1, G=0.4, B=0.7, A=0.1 }
+        Name = color2
+        Group = None
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.26, G=0.82, B=0.82, A=1.3 }
+        Name = color1
+        Group = None
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=0.5, G=0.5, B=0.2, A=5 }
+        Name = detailnormal.str & detailnormal.timescale
+        Group = displacement
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=0.1, G=0.1, B=0.4, A=1 }
+        Name = normal_multiply
+        Group = None
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=4, G=4, B=0.023, A=0.033 }
+        Name = normalscale----normalspeed
+        Group = displacement
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

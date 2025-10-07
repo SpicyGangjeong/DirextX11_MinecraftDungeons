@@ -1,0 +1,65 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_067'
+    ReferencedTextures[2] = Texture2D'fx_d_symbol_004_cl'
+}
+Expressions[72] =
+{
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionscalarparameter_12'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionscalarparameter_10'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionscalarparameter_9'
+    Expressions[61] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionvectorparameter_7'
+    Expressions[63] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_stackbuff_tr.materialexpressionvectorparameter_2'
+    Expressions[64] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_stackbuff_tr.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_symbol_004_cl'
+        Name = 01.alphatex
+        Group = 02_coloralpha
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=02.max, Group=03_stack }
+    CollectedScalarParameters[1] = { Value=0.09, Name=01.min, Group=03_stack }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.5
+        Name = 02.inactivealpha
+        Group = 02_coloralpha
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.8, G=0.9, B=1, A=0.5 }
+        Name = 11.basecolor
+        Group = 02_coloralpha
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=0.4, B=0, A=1.5 }
+        Name = 15.highlightcolor
+        Group = 02_coloralpha
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

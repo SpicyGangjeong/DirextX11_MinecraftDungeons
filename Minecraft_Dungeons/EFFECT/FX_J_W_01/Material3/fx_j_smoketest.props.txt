@@ -1,0 +1,30 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_glow_009'
+    ReferencedTextures[1] = Texture2D'tex.test34'
+}
+Expressions[17] =
+{
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_smoketest.materialexpressionstaticswitchparameter_0'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_j_smoketest.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=0.3, Name=depth_bias, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

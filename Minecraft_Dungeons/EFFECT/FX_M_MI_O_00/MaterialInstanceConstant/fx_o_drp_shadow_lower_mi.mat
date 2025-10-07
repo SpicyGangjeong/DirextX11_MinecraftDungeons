@@ -1,0 +1,13 @@
+Diffuse=fx_o_shadow_lower_01
+Normal=pc_dbl_00_lower_n_loc_int
+Specular=pc_dbl_00_lower_s1
+SpecPower=brdf_beckmann_spec
+Other[0]=pc_dbl_00_lower_cm
+Other[1]=pc_dbl_00_lower_m1
+Other[2]=spec
+Other[3]=hdr07_1
+Other[4]=normal
+Other[5]=diffuse
+Other[6]=flat_red
+Other[7]=flat_black
+Other[8]=statefx_default

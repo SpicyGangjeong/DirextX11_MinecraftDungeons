@@ -1,0 +1,46 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_mirnoise_01'
+    ReferencedTextures[1] = Texture2D'fx_g_glass_01'
+}
+Expressions[56] =
+{
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressionscalarparameter_5'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressionscalarparameter_4'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressionscalarparameter_2'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressionscalarparameter_0'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_n_me_shieldbrk_01_tr.materialexpressionscalarparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_g_glass_01'
+        Name = crack_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=crack_posy, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=crack_posx, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=crack_v, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=crack_u, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=blur_str, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -157,6 +157,7 @@ void CDummyObject::Free()
 {
 	__super::Free();
 
+
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

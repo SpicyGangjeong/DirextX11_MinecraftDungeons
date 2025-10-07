@@ -1,0 +1,103 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_03_n'
+    ReferencedTextures[1] = Texture2D'fx_k_auraline_08'
+    ReferencedTextures[2] = Texture2D'fx_i_atypical_03_ycl'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_042_1_cl'
+}
+Expressions[112] =
+{
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionstaticswitchparameter_17'
+    Expressions[19] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_37'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_blackfog_02_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_39'
+    Expressions[54] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_blackfog_02_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[56] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_41'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_40'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_42'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_43'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_44'
+    Expressions[79] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[82] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_blackfog_02_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[84] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[89] = MaterialExpressionVectorParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionvectorparameter_1'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_4'
+    Expressions[107] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_1'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_8'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_blackfog_02_tr.materialexpressionscalarparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_ycl'
+        Name = 01.alphamap
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_flow_03_n'
+        Name = 01.uvdistortionmap
+        Group = 08_uv
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_k_auraline_08'
+        Name = 02.alphamap2
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=11.bias, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=0.1, Name=00.uvdistortionstr, Group=08_uv }
+    CollectedScalarParameters[2] = { Value=0, Name=03.uvdistortion.ypan, Group=08_uv }
+    CollectedScalarParameters[3] =
+    {
+        Value = -0.1
+        Name = 02.uvdistortion.xpan
+        Group = 08_uv
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = -0.2
+        Name = 05.alphamap.xpanning
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[5] = { Value=0.03, Name=12.waveampli, Group=08_uv }
+    CollectedScalarParameters[6] = { Value=0.5, Name=11.wavetimescale, Group=08_uv }
+    CollectedScalarParameters[7] = { Value=0, Name=29.cmap.direct, Group=01_alpha }
+    CollectedScalarParameters[8] = { Value=1, Name=04.alphamap.xscale, Group=01_alpha }
+    CollectedScalarParameters[9] = { Value=1, Name=10.wavexscale, Group=08_uv }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1.5
+        Name = 04.uvdistortion.xscale
+        Group = 08_uv
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.230664, G=0.25, B=0.243555, A=1 }
+        Name = 01.smokecolor
+        Group = 02_emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

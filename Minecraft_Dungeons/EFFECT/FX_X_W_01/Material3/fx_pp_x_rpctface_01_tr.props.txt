@@ -1,0 +1,54 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_011'
+    ReferencedTextures[3] = Texture2D'fx_x_symbol_05_1_cl'
+}
+Expressions[88] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_11'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_12'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_14'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_15'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_17'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_20'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_21'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_mm.fx_pp_x_rpctface_01_tr.materialexpressionscalarparameter_29'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_x_symbol_05_1_cl'
+        Name = maintexture
+        Group = main
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=opacity, Group=opacity }
+    CollectedScalarParameters[1] = { Value=2, Name=mainopenspeed, Group=main }
+    CollectedScalarParameters[2] = { Value=3, Name=opacityopenspeed, Group=opacity }
+    CollectedScalarParameters[3] = { Value=1.5, Name=mainusize, Group=main }
+    CollectedScalarParameters[4] = { Value=2, Name=mainvsize, Group=main }
+    CollectedScalarParameters[5] = { Value=-0.219, Name=mainuoffset, Group=main }
+    CollectedScalarParameters[6] = { Value=0, Name=mainvoffset, Group=main }
+    CollectedScalarParameters[7] = { Value=1, Name=speed, Group=main }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

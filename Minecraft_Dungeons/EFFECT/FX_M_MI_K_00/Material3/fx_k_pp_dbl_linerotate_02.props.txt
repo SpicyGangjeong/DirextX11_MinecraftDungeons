@@ -1,0 +1,80 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[7] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_mirnoise_01'
+    ReferencedTextures[1] = Texture2D'fx_k_longgra_01'
+    ReferencedTextures[2] = Texture2D'fx_k_bubblentile_01'
+    ReferencedTextures[3] = Texture2D'fx_k_dbl_sword_03'
+    ReferencedTextures[4] = Texture2D'fx_h_trail_01_1'
+    ReferencedTextures[5] = Texture2D'fx_f_symbol_041_cl'
+    ReferencedTextures[6] = Texture2D'fx_e_line_004_cl'
+}
+Expressions[297] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_25'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_22'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_21'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_30'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_18'
+    Expressions[134] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_3'
+    Expressions[200] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_1'
+    Expressions[249] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_2'
+    Expressions[276] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_dbl_linerotate_02.materialexpressionscalarparameter_35'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[1] = { Value=2, Name=zoomsize_y, Group=zoom }
+    CollectedScalarParameters[2] = { Value=2, Name=zoomsize_x, Group=zoom }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[8] = { Value=0.1, Name=postnoise_str, Group=noise }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

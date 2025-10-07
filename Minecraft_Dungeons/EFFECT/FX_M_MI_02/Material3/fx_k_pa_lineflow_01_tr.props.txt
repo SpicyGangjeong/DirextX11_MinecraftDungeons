@@ -1,0 +1,40 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_trail_001_cl' }
+Expressions[36] =
+{
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_lineflow_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[18] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_lineflow_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_lineflow_01_tr.materialexpressionscalarparameter_0'
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_lineflow_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_lineflow_01_tr.materialexpressionscalarparameter_1'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_lineflow_01_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_trail_001_cl'
+        Name = texture
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=-6.28, Name=texturerotation, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=tilingx, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=tilingy, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

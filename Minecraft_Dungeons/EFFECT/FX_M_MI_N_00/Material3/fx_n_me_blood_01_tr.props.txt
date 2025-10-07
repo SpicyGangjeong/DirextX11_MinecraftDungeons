@@ -1,0 +1,114 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.fx_m_blood_02_n'
+    ReferencedTextures[1] = Texture2D'tex.lightbox_cube3'
+    ReferencedTextures[2] = Texture2D'tex.fx_m_blood_02'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_030'
+}
+Expressions[51] =
+{
+    Expressions[12] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_blood_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_2'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_0'
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_blood_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_blood_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[27] = MaterialExpressionVectorParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionvectorparameter_0'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_3'
+    Expressions[33] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_blood_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_4'
+    Expressions[35] = MaterialExpressionVectorParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionvectorparameter_1'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_6'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_7'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_8'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_9'
+    Expressions[46] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_n_me_blood_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_030'
+        Name = dissolve_tex
+        Group = disslove
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.fx_m_blood_02'
+        Name = main_alpha_tex
+        Group = emissive
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.fx_m_blood_02_n'
+        Name = main_alpha_tex_n
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.lightbox_cube3'
+        Name = reflection_tex
+        Group = reflection
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=dissolve_uvscale_x, Group=disslove }
+    CollectedScalarParameters[1] = { Value=3, Name=dissolve_uvscale_y, Group=disslove }
+    CollectedScalarParameters[2] =
+    {
+        Value = 100
+        Name = dissolve_hardness
+        Group = disslove
+    }
+    CollectedScalarParameters[3] = { Value=0.08, Name=shadow_velue, Group=emissive }
+    CollectedScalarParameters[4] = { Value=1.3, Name=hightlight_power, Group=emissive }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.8
+        Name = reflection_velue
+        Group = reflection
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = reflection_panspeed
+        Group = reflection
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0
+        Name = maintex_satureation
+        Group = emissive
+    }
+    CollectedScalarParameters[8] = { Value=0, Name=rotator, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.2, G=0.05, B=0.05, A=1 }
+        Name = emitcolor
+        Group = emissive
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.06, G=0.015, B=0, A=1 }
+        Name = hightlight_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

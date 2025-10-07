@@ -1,0 +1,69 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.space_02_d'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_h_atypical_01_1'
+    ReferencedTextures[3] = Texture2D'fx_c_hit_003'
+}
+Expressions[60] =
+{
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionscalarparameter_13'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionscalarparameter_14'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_pa_master_02_ad.materialexpressiontexturesampleparameter2d_6'
+    Expressions[39] = MaterialExpressionVectorParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionvectorparameter_8'
+    Expressions[43] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_pa_master_02_ad.materialexpressiontexturesampleparameter2d_7'
+    Expressions[49] = MaterialExpressionVectorParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionvectorparameter_9'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionscalarparameter_16'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_master_02_ad.materialexpressionscalarparameter_17'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.space_02_d'
+        Name = fx2_texture
+        Group = fx2
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.space_02_d'
+        Name = fx2_texture
+        Group = fx2
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=0.025, Name=fx2_speed_x, Group=fx2 }
+    CollectedScalarParameters[1] = { Value=0.025, Name=fx2_speed_y, Group=fx2 }
+    CollectedScalarParameters[2] = { Value=0.05, Name=fx2_speed2_x, Group=fx2 }
+    CollectedScalarParameters[3] = { Value=0.05, Name=fx2_speed2_y, Group=fx2 }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=2, B=1, A=1 }
+        Name = fx2_uv_tile
+        Group = fx2
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=2, B=1, A=1 }
+        Name = fx2_uv_tile2
+        Group = fx2
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

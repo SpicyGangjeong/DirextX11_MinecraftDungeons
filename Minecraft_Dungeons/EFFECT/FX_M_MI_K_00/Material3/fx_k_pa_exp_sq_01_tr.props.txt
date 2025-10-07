@@ -1,0 +1,54 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_fire_019'
+    ReferencedTextures[1] = Texture2D'fx_d_fire_019_1'
+}
+Expressions[23] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionscalarparameter_33'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionscalarparameter_34'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionscalarparameter_35'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionscalarparameter_36'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionscalarparameter_37'
+    Expressions[21] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionvectorparameter_0'
+    Expressions[22] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_exp_sq_01_tr.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[1] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[2] = { Value=1, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[3] = { Value=0, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[4] = { Value=0, Name=flow_pan_v, Group=flow }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.7, B=0.5, A=1 }
+        Name = diff_color
+        Group = diff
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=10, G=2, B=0.5, A=1 }
+        Name = emissive_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

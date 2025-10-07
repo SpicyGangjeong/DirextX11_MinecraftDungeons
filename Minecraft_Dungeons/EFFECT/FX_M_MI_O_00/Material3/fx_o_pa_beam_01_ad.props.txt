@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[1] = Texture2D'fx_i_noise_04'
+}
+Expressions[68] =
+{
+    Expressions[4] = MaterialExpressionStaticSwitchParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_15'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_16'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_17'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_18'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_19'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_20'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_21'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_22'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_23'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_24'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_25'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_26'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_27'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_34'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_35'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_36'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_37'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_38'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_beam_01_ad.materialexpressionscalarparameter_39'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[19] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=mask_v_start_coord, Group=None }
+    CollectedScalarParameters[1] = { Value=35, Name=mask_v_start_bias, Group=mask }
+    CollectedScalarParameters[2] = { Value=0.83, Name=mask_v_start_power, Group=mask }
+    CollectedScalarParameters[3] = { Value=1, Name=mask_v_end_coord, Group=None }
+    CollectedScalarParameters[4] = { Value=50, Name=mask_v_end_bias, Group=mask }
+    CollectedScalarParameters[5] = { Value=-0.95, Name=mask_v_end_power, Group=mask }
+    CollectedScalarParameters[6] = { Value=30, Name=core_pow, Group=None }
+    CollectedScalarParameters[7] = { Value=15, Name=addmap_str, Group=addmap }
+    CollectedScalarParameters[8] = { Value=0.55, Name=addmap_pow, Group=addmap }
+    CollectedScalarParameters[9] = { Value=1, Name=addmap_ucoord, Group=addmap }
+    CollectedScalarParameters[10] = { Value=10, Name=addmap_vcoord, Group=addmap }
+    CollectedScalarParameters[11] = { Value=2, Name=addmap_uspeed, Group=addmap }
+    CollectedScalarParameters[12] = { Value=0, Name=addmap_vspeed, Group=addmap }
+    CollectedScalarParameters[13] = { Value=4, Name=colormap_uspeed, Group=colormap }
+    CollectedScalarParameters[14] = { Value=0.75, Name=colormap_ucoord, Group=colormap }
+    CollectedScalarParameters[15] = { Value=0, Name=colormap_vspeed, Group=colormap }
+    CollectedScalarParameters[16] = { Value=2, Name=colormap_str, Group=colormap }
+    CollectedScalarParameters[17] = { Value=1, Name=colormap_pow, Group=colormap }
+    CollectedScalarParameters[18] = { Value=4, Name=colormap_vcoord, Group=colormap }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

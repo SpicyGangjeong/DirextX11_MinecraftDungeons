@@ -1,0 +1,43 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_line_002'
+    ReferencedTextures[1] = Texture2D'fx_l_symbol_09_cl'
+    ReferencedTextures[2] = Texture2D'fx_l_environment_001'
+}
+Expressions[84] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_l_sound_wave_01.materialexpressionscalarparameter_2'
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_l_sound_wave_01.materialexpressionscalarparameter_3'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_l_sound_wave_01.materialexpressionscalarparameter_4'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_l_sound_wave_01.materialexpressionscalarparameter_5'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_l_sound_wave_01.materialexpressionscalarparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.4, Name=angle, Group=06_fanshape }
+    CollectedScalarParameters[1] =
+    {
+        Value = 20
+        Name = 51.fan_hardness
+        Group = 06_fanshape
+    }
+    CollectedScalarParameters[2] = { Value=0, Name=rotate, Group=line }
+    CollectedScalarParameters[3] = { Value=2.5, Name=line strength, Group=line }
+    CollectedScalarParameters[4] = { Value=0.25, Name=line speed, Group=line }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

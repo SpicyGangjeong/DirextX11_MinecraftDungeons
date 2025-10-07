@@ -1,0 +1,69 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_symbol_005_cl'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_005'
+}
+Expressions[82] =
+{
+    Expressions[4] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_5'
+    Expressions[77] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[78] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[79] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[80] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_6'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_me_mark_02_ad.materialexpressiontexturesampleparameter2d_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_005'
+        Name = dissolvetexture1
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_symbol_005_cl'
+        Name = symboltex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_b_symbol_005_cl'
+        Name = symboltex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_b_symbol_005_cl'
+        Name = symboltex
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_b_symbol_005_cl'
+        Name = symboltex
+        Group = None
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_b_symbol_005_cl'
+        Name = symboltex
+        Group = None
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

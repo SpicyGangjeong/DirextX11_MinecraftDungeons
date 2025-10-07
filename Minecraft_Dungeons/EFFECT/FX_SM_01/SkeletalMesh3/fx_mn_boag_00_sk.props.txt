@@ -1,0 +1,302 @@
+LODInfo[3] =
+{
+    LODInfo[0] =
+    {
+        DisplayFactor = 1
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[3] = { true, true, true }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+    LODInfo[1] =
+    {
+        DisplayFactor = 0.333333
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[3] = { true, true, true }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+    LODInfo[2] =
+    {
+        DisplayFactor = 0.166667
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[3] = { true, true, true }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+}
+Sockets[32] =
+{
+    Sockets[0] =
+    {
+        SocketName = interactionkey
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[1] =
+    {
+        SocketName = fx_state_03_l
+        BoneName = bip001-l-upperarm
+        RelativeLocation = { X=-30, Y=-30, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[2] =
+    {
+        SocketName = fx_state_03_r
+        BoneName = bip001-r-upperarm
+        RelativeLocation = { X=-30, Y=-30, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[3] =
+    {
+        SocketName = fx_buff_01
+        BoneName = b_root
+        RelativeLocation = { X=0, Y=50, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[4] =
+    {
+        SocketName = fx_state_02
+        BoneName = bip001-head
+        RelativeLocation = { X=20, Y=-10, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[5] =
+    {
+        SocketName = fx_down_01
+        BoneName = b_effectroot
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[6] =
+    {
+        SocketName = fx_hit_01
+        BoneName = bip001-neck
+        RelativeLocation = { X=25, Y=-15, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[7] =
+    {
+        SocketName = fx_hit_02
+        BoneName = bip001-spine2
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[8] =
+    {
+        SocketName = fx_hit_03
+        BoneName = bip001-l-upperarm
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[9] =
+    {
+        SocketName = fx_hit_04
+        BoneName = bip001-r-upperarm
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[10] =
+    {
+        SocketName = fx_hit_05
+        BoneName = bip001-l-forearm
+        RelativeLocation = { X=30, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[11] =
+    {
+        SocketName = fx_hit_06
+        BoneName = bip001-r-forearm
+        RelativeLocation = { X=30, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[12] =
+    {
+        SocketName = fx_hit_07
+        BoneName = bip001-head
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[13] =
+    {
+        SocketName = fx_l_hand
+        BoneName = bip001-l-hand
+        RelativeLocation = { X=0, Y=0, Z=-5 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[14] =
+    {
+        SocketName = fx_r_hand
+        BoneName = bip001-r-hand
+        RelativeLocation = { X=0, Y=0, Z=-18.2961 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[15] =
+    {
+        SocketName = fx_r_foot
+        BoneName = bip001-r-foot
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[16] =
+    {
+        SocketName = fx_l_foot
+        BoneName = bip001-l-foot
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[17] =
+    {
+        SocketName = fx_hit_08
+        BoneName = bip001-neck2
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[18] =
+    {
+        SocketName = fx_hit_09
+        BoneName = bip001-l-thigh
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[19] =
+    {
+        SocketName = fx_hit_10
+        BoneName = bip001-r-thigh
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[20] =
+    {
+        SocketName = fx_hit_11
+        BoneName = bip001-l-horselink
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[21] =
+    {
+        SocketName = fx_hit_12
+        BoneName = bip001-r-horselink
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[22] =
+    {
+        SocketName = fx_hit_13
+        BoneName = bip001-tail1
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[23] =
+    {
+        SocketName = fx_mark_01
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=275, Z=-100 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[24] =
+    {
+        SocketName = fx_mark_02
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=275, Z=-100 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[25] =
+    {
+        SocketName = fx_mark_03
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=0, Z=25 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[26] =
+    {
+        SocketName = fx_mark_04
+        BoneName = bip001-head
+        RelativeLocation = { X=80, Y=40, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[27] =
+    {
+        SocketName = fx_state_04_r
+        BoneName = bip001-head
+        RelativeLocation = { X=0, Y=40, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[28] =
+    {
+        SocketName = fx_state_04_l
+        BoneName = b_chest
+        RelativeLocation = { X=15, Y=15, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[29] =
+    {
+        SocketName = fx_state_01
+        BoneName = bip001-neck1
+        RelativeLocation = { X=0, Y=40, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[30] =
+    {
+        SocketName = fx_eye_01
+        BoneName = bip001-head
+        RelativeLocation = { X=26, Y=-24, Z=15 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[31] =
+    {
+        SocketName = fx_eye_02
+        BoneName = bip001-head
+        RelativeLocation = { X=26, Y=-24, Z=-15 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=32768 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+}
+bHasVertexColors = false
+EnableTwistBoneFixers = true
+EnableClavicleFixer = true
+Skeleton = None
+Materials[3] =
+{
+    Materials[0] = MaterialInstanceConstant'mat.mn_boag_00_b_mi_dead'
+    Materials[1] = MaterialInstanceConstant'mat.mn_boag_00_c_mi_dead'
+    Materials[2] = MaterialInstanceConstant'mat.mn_boag_00_a_mi_dead'
+}

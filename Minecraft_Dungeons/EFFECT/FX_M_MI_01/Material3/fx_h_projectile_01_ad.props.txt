@@ -1,0 +1,110 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_002'
+    ReferencedTextures[1] = Texture2D'fx_c_noise_003'
+}
+Expressions[146] =
+{
+    Expressions[33] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_0'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_1'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_2'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_3'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_4'
+    Expressions[43] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_12'
+    Expressions[59] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_20'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_11'
+    Expressions[77] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_12'
+    Expressions[79] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_25'
+    Expressions[85] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_projectile_01_ad.materialexpressiontexturesampleparameter2d_8'
+    Expressions[93] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_projectile_01_ad.materialexpressiontexturesampleparameter2d_9'
+    Expressions[94] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_30'
+    Expressions[97] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_34'
+    Expressions[98] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_36'
+    Expressions[99] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_13'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_7'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_16'
+    Expressions[120] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_17'
+    Expressions[121] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_projectile_01_ad.materialexpressionstaticswitchparameter_18'
+    Expressions[124] = MaterialExpressionScalarParameter'fx_m.fx_h_projectile_01_ad.materialexpressionscalarparameter_24'
+    Expressions[134] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_projectile_01_ad.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_noise_008'
+        Name = twirl texture 01
+        Group = twirl
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = twirl texture 02
+        Group = twirl
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_noise_003'
+        Name = dust texture
+        Group = dust
+    }
+}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=rose_tiling, Group=rose_curve }
+    CollectedScalarParameters[1] = { Value=2, Name=rose_scale, Group=rose_curve }
+    CollectedScalarParameters[2] = { Value=2, Name=bias, Group=polarcoordinate }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = polar_tiling
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1.7
+        Name = polar_scale
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[5] = { Value=5, Name=twirl mask power, Group=twirl }
+    CollectedScalarParameters[6] = { Value=0.5, Name=twirl strength, Group=twirl }
+    CollectedScalarParameters[7] = { Value=0.5, Name=texture blending, Group=twirl }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = dynamic_parameter_explanation
+        Group = dynamic
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 3
+        Name = opacity edge hardness
+        Group = opacity
+    }
+    CollectedScalarParameters[10] = { Value=0.5, Name=opacity scale, Group=opacity }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0.1
+        Name = center light scale
+        Group = centerlight
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

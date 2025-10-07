@@ -1,0 +1,36 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_trail_004'
+    ReferencedTextures[1] = Texture2D'fx_l_symbol_22_cl'
+}
+Expressions[149] =
+{
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_22_tr.materialexpressionscalarparameter_0'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_22_tr.materialexpressionscalarparameter_1'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_22_tr.materialexpressionscalarparameter_2'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_22_tr.materialexpressionscalarparameter_3'
+    Expressions[147] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_22_tr.materialexpressionstaticswitchparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1.2, Name=02.tex.uvscale, Group=texture }
+    CollectedScalarParameters[1] = { Value=0.3, Name=01.timescale, Group=time }
+    CollectedScalarParameters[2] = { Value=0.1, Name=02.sinescale, Group=time }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -12,6 +12,7 @@
 #include "DummyCube.h"
 #include "DummyObject.h"
 #include "Chunk_Boundary.h"
+#include "EffectObject.h"
 #include "NaviDot.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -73,6 +74,9 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::COMBINED:
 		hr = Loading_For_CombinedViewer();
+		break;
+	case LEVEL::EFFECT:
+		hr = Loading_For_Effect();
 		break;
 	}
 
@@ -269,6 +273,39 @@ HRESULT CLoader::Loading_For_CombinedViewer()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CNaviDot>(g_iStaticLevel, CNaviDot::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Effect()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Effect/Diffuse/fire%d.png"), TEXT("Fire"), 5))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+		TEXT("../Bin/Resources/Effect/Diffuse/ShadowDot%d.png"), TEXT("ShadowDot"), 6))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectObject>(g_iStaticLevel, CEffectObject::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");

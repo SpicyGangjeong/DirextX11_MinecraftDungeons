@@ -1,0 +1,35 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_atypical_005_ycl' }
+Expressions[113] =
+{
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_17'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_18'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_15'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_7'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_16'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_x_disortzoomeffect_01.materialexpressionscalarparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.3, Name=wvblur_strength, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[2] = { Value=0.45, Name=y_coordinate, Group=None }
+    CollectedScalarParameters[3] = { Value=8, Name=x_coordinate, Group=None }
+    CollectedScalarParameters[4] = { Value=0.2, Name=disort_strenght, Group=None }
+    CollectedScalarParameters[5] = { Value=0.02, Name=zoomvectorpower, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

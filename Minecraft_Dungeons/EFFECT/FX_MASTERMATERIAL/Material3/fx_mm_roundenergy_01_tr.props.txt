@@ -1,0 +1,210 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_line_018_ycl' }
+Expressions[259] =
+{
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[24] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[26] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[27] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[28] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_14'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_5'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_6'
+    Expressions[32] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_16'
+    Expressions[33] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_18'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_8'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[92] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_7'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_9'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_10'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_15'
+    Expressions[113] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[114] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_18'
+    Expressions[116] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[128] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_22'
+    Expressions[134] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_29'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_32'
+    Expressions[149] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[155] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_16'
+    Expressions[166] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_17'
+    Expressions[167] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[181] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[187] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_23'
+    Expressions[198] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[211] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[219] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[220] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[222] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_13'
+    Expressions[223] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[224] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_17'
+    Expressions[225] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_roundenergy_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[226] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_19'
+    Expressions[227] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_21'
+    Expressions[231] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_27'
+    Expressions[232] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_28'
+    Expressions[233] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_30'
+    Expressions[234] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_33'
+    Expressions[235] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_34'
+    Expressions[236] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_35'
+    Expressions[241] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_36'
+    Expressions[251] = MaterialExpressionVectorParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionvectorparameter_14'
+    Expressions[253] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_31'
+    Expressions[255] = MaterialExpressionVectorParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionvectorparameter_15'
+    Expressions[256] = MaterialExpressionScalarParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionscalarparameter_37'
+    Expressions[257] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_roundenergy_01_tr.materialexpressionstaticswitchparameter_30'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[7] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = None
+        Name = opacity texture
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_atypical_004_cl'
+        Name = coverenergy texture
+        Group = coverenergy
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_atypical_004_cl'
+        Name = coverenergy texture
+        Group = coverenergy
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_d_line_018_ycl'
+        Name = linerotation texture
+        Group = linerotation
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_d_line_018_ycl'
+        Name = linerotation texture
+        Group = linerotation
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_d_line_018_ycl'
+        Name = linerotation texture
+        Group = linerotation
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_d_noise_005'
+        Name = noisedistort texture
+        Group = linerotation
+    }
+}
+CollectedScalarParameters[23] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=hole alpha scale, Group=opacity }
+    CollectedScalarParameters[1] =
+    {
+        Value = 3
+        Name = opacity edge hardness
+        Group = opacity
+    }
+    CollectedScalarParameters[2] = { Value=80, Name=depth_alpha_bias, Group=opacity }
+    CollectedScalarParameters[3] =
+    {
+        Value = 3
+        Name = coverenergy tiling
+        Group = coverenergy
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = coverenergy bias
+        Group = coverenergy
+    }
+    CollectedScalarParameters[5] = { Value=0.5, Name=opacity scale, Group=opacity }
+    CollectedScalarParameters[6] = { Value=1, Name=hole alpha hardness, Group=opacity }
+    CollectedScalarParameters[7] = { Value=3, Name=linealpha hardness, Group=opacity }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.33
+        Name = noisedistort strength
+        Group = linerotation
+    }
+    CollectedScalarParameters[9] = { Value=2, Name=line03 num, Group=linerotation }
+    CollectedScalarParameters[10] = { Value=0.7, Name=line03 scale, Group=linerotation }
+    CollectedScalarParameters[11] = { Value=2, Name=line02 num, Group=linerotation }
+    CollectedScalarParameters[12] = { Value=0.7, Name=line02 scale, Group=linerotation }
+    CollectedScalarParameters[13] = { Value=2, Name=line01 num, Group=linerotation }
+    CollectedScalarParameters[14] =
+    {
+        Value = -0.3
+        Name = line03 rotation
+        Group = linerotation
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0.3
+        Name = line02 rotation
+        Group = linerotation
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0
+        Name = line01 rotation
+        Group = linerotation
+    }
+    CollectedScalarParameters[17] = { Value=0.9, Name=line01 scale, Group=linerotation }
+    CollectedScalarParameters[18] =
+    {
+        Value = 0.4
+        Name = sphere mask scale
+        Group = linerotation
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 0.9
+        Name = sphere mask hardness
+        Group = linerotation
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 1
+        Name = dynamic_parameter_explanation
+        Group = dynamic
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 0
+        Name = opacity texture rotate
+        Group = opacity
+    }
+    CollectedScalarParameters[22] = { Value=3, Name=opacity intencity, Group=opacity }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=0, A=1 }
+        Name = opacity texture tiling
+        Group = opacity
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = opacity texture position
+        Group = opacity
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

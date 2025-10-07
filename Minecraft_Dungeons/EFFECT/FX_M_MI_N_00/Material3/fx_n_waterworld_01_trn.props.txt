@@ -1,0 +1,190 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[10] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_softriver_02_n'
+    ReferencedTextures[1] = Texture2D'texture.fx_d_ocnsky_03'
+    ReferencedTextures[2] = Texture2D'texture.fx_d_ocnsky_01'
+    ReferencedTextures[3] = Texture2D'texture.fx_d_ocnsky_02'
+    ReferencedTextures[4] = Texture2D'texture.fx_d_ocnsky_04'
+    ReferencedTextures[5] = Texture2D'texture.fx_d_ocnnormal_02'
+    ReferencedTextures[7] = Texture2D'texture.fx_d_ocnfoam_02'
+    ReferencedTextures[8] = Texture2D'texture.fx_d_ocnfoam_01'
+    ReferencedTextures[9] = Texture2D'texture.fx_d_ocnnormal_03'
+}
+Expressions[380] =
+{
+    Expressions[18] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_9'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_8'
+    Expressions[27] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_1'
+    Expressions[39] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_9'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_59'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_65'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_101'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_100'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_99'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_98'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_7'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_56'
+    Expressions[147] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_55'
+    Expressions[149] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_54'
+    Expressions[156] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_22'
+    Expressions[185] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_57'
+    Expressions[232] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_1'
+    Expressions[296] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_7'
+    Expressions[299] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_11'
+    Expressions[314] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_6'
+    Expressions[323] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_2'
+    Expressions[325] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_3'
+    Expressions[335] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_0'
+    Expressions[338] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_15'
+    Expressions[341] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_10'
+    Expressions[350] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_5'
+    Expressions[351] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_11'
+    Expressions[352] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_12'
+    Expressions[353] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_13'
+    Expressions[358] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_14'
+    Expressions[372] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_15'
+    Expressions[373] = MaterialExpressionTextureSampleParameter2D'fx_n_waterworld_01_trn.materialexpressiontexturesampleparameter2d_0'
+    Expressions[374] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_2'
+    Expressions[375] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_3'
+    Expressions[376] = MaterialExpressionScalarParameter'fx_n_waterworld_01_trn.materialexpressionscalarparameter_4'
+    Expressions[377] = MaterialExpressionVectorParameter'fx_n_waterworld_01_trn.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_bg_softriver_02_n'
+        Name = maintex
+        Group = maintex
+    }
+}
+CollectedScalarParameters[26] =
+{
+    CollectedScalarParameters[0] = { Value=1.5, Name=02.fogdistanceexp, Group=06_fog }
+    CollectedScalarParameters[1] = { Value=20000, Name=01.fogdistance, Group=06_fog }
+    CollectedScalarParameters[2] = { Value=1, Name=09.skypower, Group=09_reflection }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = 08.skydesaturation
+        Group = 09_reflection
+    }
+    CollectedScalarParameters[4] = { Value=0, Name=04.sky_d_str, Group=09_reflection }
+    CollectedScalarParameters[5] = { Value=0, Name=03.sky_c_str, Group=09_reflection }
+    CollectedScalarParameters[6] = { Value=0, Name=02.sky_b_str, Group=09_reflection }
+    CollectedScalarParameters[7] = { Value=1, Name=01.sky_a_str, Group=09_reflection }
+    CollectedScalarParameters[8] = { Value=0, Name=11.foamheightamount, Group=08_foam }
+    CollectedScalarParameters[9] = { Value=1, Name=05.peak, Group=01_wave_main }
+    CollectedScalarParameters[10] = { Value=0.7, Name=04.steepness, Group=01_wave_main }
+    CollectedScalarParameters[11] = { Value=0.05, Name=03.numwave, Group=01_wave_main }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0.15
+        Name = 02.worldtexture.uvscale.distortbias
+        Group = 00_gerenaloption
+    }
+    CollectedScalarParameters[13] = { Value=0, Name=12.foamamount, Group=08_foam }
+    CollectedScalarParameters[14] = { Value=2, Name=51.alphapower, Group=07_ocean }
+    CollectedScalarParameters[15] =
+    {
+        Value = 20
+        Name = 10.normalintensityforglitter
+        Group = 10_glitter
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0.1
+        Name = 02.glitterdissolve
+        Group = 10_glitter
+    }
+    CollectedScalarParameters[17] = { Value=0, Name=maintex_panspeed_x, Group=maintex }
+    CollectedScalarParameters[18] =
+    {
+        Value = -0.1
+        Name = maintex_panspeed_y
+        Group = maintex
+    }
+    CollectedScalarParameters[19] = { Value=1, Name=maintex_tile_x, Group=maintex }
+    CollectedScalarParameters[20] = { Value=3, Name=maintex_tile_y, Group=maintex }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = maintex_texcoordpower
+        Group = maintex
+    }
+    CollectedScalarParameters[22] = { Value=0.5, Name=noise_spherealpha, Group=maintex }
+    CollectedScalarParameters[23] = { Value=30, Name=distortion, Group=None }
+    CollectedScalarParameters[24] = { Value=-50, Name=depthalpha, Group=None }
+    CollectedScalarParameters[25] = { Value=0.5, Name=sphere_mask, Group=None }
+}
+CollectedVectorParameters[9] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.8, G=0.85, B=1, A=0.5 }
+        Name = 10.colorfog
+        Group = 06_fog
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=5 }
+        Name = 10.colorsky
+        Group = 09_reflection
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=0.5, A=0.5 }
+        Name = 01.amplitude(a, b, c, d)
+        Group = 01_wave_main
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1.1, B=1.2, A=1 }
+        Name = 01.color_foam
+        Group = 08_foam
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=0.2, G=0.2, B=0.2, A=1 }
+        Name = 12.colorenvironment
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=0.1, G=0.1, B=0.1, A=1 }
+        Name = 02.color_high
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=0.01, G=0.01, B=0.01, A=0.5 }
+        Name = 01.color_low
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=0.5, G=0.5, B=0.5, A=1000 }
+        Name = 01.glittercolor
+        Group = 10_glitter
+    }
+    CollectedVectorParameters[8] =
+    {
+        Value = { R=0, G=0, B=1, A=1 }
+        Name = normal_z_pos
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

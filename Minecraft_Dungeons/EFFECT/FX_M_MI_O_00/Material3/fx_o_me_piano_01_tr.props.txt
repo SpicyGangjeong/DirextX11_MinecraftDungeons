@@ -1,0 +1,35 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.bg_ocn_common_piano02_n_ldy'
+    ReferencedTextures[1] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[2] = Texture2D'fx_o_piano_a_01'
+}
+Expressions[39] =
+{
+    Expressions[16] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_o_me_piano_01_tr.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.bg_ocn_common_piano02_n_ldy'
+        Name = normal_color
+        Group = tex
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

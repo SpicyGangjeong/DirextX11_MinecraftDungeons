@@ -1,0 +1,15 @@
+Diffuse=mn_volh_01_d
+Normal=mn_volh_01_n
+Specular=mn_volh_01_s
+SpecPower=brdf_beckmann_spec
+Emissive=mn_volh_01_e
+Other[0]=mn_volh_00_panning
+Other[1]=mn_volh_01_cm
+Other[2]=mn_volh_01-1_d
+Other[3]=diffuse
+Other[4]=normal
+Other[5]=spec
+Other[6]=fx_a_ice_003
+Other[7]=hdr07_1
+Other[8]=flat_red
+Other[9]=statefx_default

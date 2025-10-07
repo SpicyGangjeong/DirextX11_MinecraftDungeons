@@ -1,0 +1,52 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_atypical_027' }
+Expressions[39] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_4'
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_80'
+    Expressions[6] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_29'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressiontexturesampleparameter2d_0'
+    Expressions[8] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_78'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_75'
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_76'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_0'
+    Expressions[15] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_79'
+    Expressions[16] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionstaticswitchparameter_77'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionscalarparameter_1'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionscalarparameter_3'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackplate_tr_ts_01.materialexpressionscalarparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_atypical_027'
+        Name = emissive_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = -15
+        Name = depth_alpha_bias
+        Group = depth_alpha
+    }
+    CollectedScalarParameters[1] = { Value=1, Name=emissive_power, Group=emissive }
+    CollectedScalarParameters[2] = { Value=1, Name=alpha_power, Group=depth_alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

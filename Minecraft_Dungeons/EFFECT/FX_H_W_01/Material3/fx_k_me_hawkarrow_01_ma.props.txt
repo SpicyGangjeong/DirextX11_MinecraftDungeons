@@ -1,0 +1,88 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_hawkeye_arrow_01'
+    ReferencedTextures[1] = Texture2D'fx_h_speedline_01_01'
+}
+Expressions[53] =
+{
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_0'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_1'
+    Expressions[24] = MaterialExpressionVectorParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionvectorparameter_0'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_2'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_3'
+    Expressions[27] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_4'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_5'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_6'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_7'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_8'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_9'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionscalarparameter_10'
+    Expressions[42] = MaterialExpressionVectorParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionvectorparameter_1'
+    Expressions[43] = MaterialExpressionVectorParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionvectorparameter_2'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_hawkarrow_01_ma.materialexpressionstaticswitchparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_h_speedline_01_01'
+        Name = emissive_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=diff_pow, Group=diff }
+    CollectedScalarParameters[1] = { Value=1, Name=diff_str, Group=diff }
+    CollectedScalarParameters[2] = { Value=1, Name=tail_pow, Group=tail }
+    CollectedScalarParameters[3] = { Value=100, Name=tail_str, Group=tail }
+    CollectedScalarParameters[4] =
+    {
+        Value = 6.28
+        Name = emissive_rotation
+        Group = emissive
+    }
+    CollectedScalarParameters[5] = { Value=1, Name=emissive_u_pan, Group=emissive }
+    CollectedScalarParameters[6] = { Value=0.1, Name=emissive_v_pan, Group=emissive }
+    CollectedScalarParameters[7] = { Value=0.5, Name=emissive_u_tile, Group=emissive }
+    CollectedScalarParameters[8] = { Value=1, Name=emissive_v_tile, Group=emissive }
+    CollectedScalarParameters[9] = { Value=-0.2, Name=tail_v_pos, Group=tail }
+    CollectedScalarParameters[10] = { Value=3, Name=tail_ramp_pow, Group=tail }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1.5, B=3, A=1 }
+        Name = head_color
+        Group = head
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=2, G=5, B=10, A=1 }
+        Name = tail_low_color
+        Group = tail
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=2, G=3, B=5, A=1 }
+        Name = tail_high_color
+        Group = tail
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

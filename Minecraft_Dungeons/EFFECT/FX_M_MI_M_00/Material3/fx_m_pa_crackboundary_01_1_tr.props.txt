@@ -1,0 +1,71 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_084_1'
+    ReferencedTextures[1] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_013'
+    ReferencedTextures[3] = Texture2D'fx_d_normal_084'
+}
+Expressions[128] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_12'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_11'
+    Expressions[91] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[92] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[98] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_0'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_1'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_2'
+    Expressions[121] = MaterialExpressionVectorParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionvectorparameter_0'
+    Expressions[126] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_3'
+    Expressions[127] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_crackboundary_01_1_tr.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 10
+        Name = 02.nearbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 100
+        Name = 01.farbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[2] = { Value=0.2, Name=11.radius, Group=01_alpha }
+    CollectedScalarParameters[3] = { Value=0.0035, Name=cracktile, Group=None }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.25
+        Name = spheredissolve_hardness
+        Group = None
+    }
+    CollectedScalarParameters[5] = { Value=6, Name=crackcolorpower, Group=None }
+    CollectedScalarParameters[6] = { Value=0.25, Name=basecolor_power, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=-1, G=-1, B=-1, A=1 }
+        Name = basecolor_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

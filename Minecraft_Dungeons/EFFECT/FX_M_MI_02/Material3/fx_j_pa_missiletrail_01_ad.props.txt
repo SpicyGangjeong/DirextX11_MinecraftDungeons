@@ -1,0 +1,25 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[1] = Texture2D'fx_j_bullettrail_01_1_xcl'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_028'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_043'
+}
+Expressions[73] = {  }
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

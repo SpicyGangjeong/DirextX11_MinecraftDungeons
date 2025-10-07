@@ -1,0 +1,91 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_014'
+    ReferencedTextures[2] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_003'
+}
+Expressions[126] =
+{
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_0'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_54'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_77'
+    Expressions[110] = MaterialExpressionVectorParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionvectorparameter_8'
+    Expressions[111] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_po_assimilate_pain_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[112] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_po_assimilate_pain_01.materialexpressiontexturesampleparameter2d_5'
+    Expressions[113] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_po_assimilate_pain_01.materialexpressiontexturesampleparameter2d_6'
+    Expressions[114] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_78'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_80'
+    Expressions[118] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_83'
+    Expressions[119] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_84'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_86'
+    Expressions[124] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_87'
+    Expressions[125] = MaterialExpressionScalarParameter'fx_m.fx_t_po_assimilate_pain_01.materialexpressionscalarparameter_88'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fire_014'
+        Name = emissive_tex_01
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = emissive_tex_02
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = emissive_tex_03
+        Group = None
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=emissive_str, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=emissive_bright, Group=None }
+    CollectedScalarParameters[3] = { Value=4, Name=emissive_tex_01_tile_x, Group=None }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.7
+        Name = emissive_tex_01_tile_y
+        Group = None
+    }
+    CollectedScalarParameters[5] = { Value=5, Name=emissive_tex_02_tile_x, Group=None }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1.2
+        Name = emissive_tex_02_tile_y
+        Group = None
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=speed, Group=None }
+    CollectedScalarParameters[8] = { Value=4, Name=darkness_pow, Group=None }
+    CollectedScalarParameters[9] = { Value=0.3, Name=darkness_str, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=10, G=0.5, B=0.1, A=1 }
+        Name = emissive_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

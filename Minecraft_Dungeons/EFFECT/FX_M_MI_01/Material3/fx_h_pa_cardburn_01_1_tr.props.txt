@@ -1,0 +1,40 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_softriver_01_n'
+    ReferencedTextures[1] = Texture2D'fx_e_symbol_054'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_001'
+    ReferencedTextures[3] = Texture2D'fx_e_noise_002'
+}
+Expressions[139] =
+{
+    Expressions[130] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_pa_cardburn_01_1_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[133] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_pa_cardburn_01_1_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[135] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_pa_cardburn_01_1_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[136] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_pa_cardburn_01_1_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[138] = MaterialExpressionVectorParameter'fx_m.fx_h_pa_cardburn_01_1_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=10, G=3, B=10, A=1 }
+        Name = line_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

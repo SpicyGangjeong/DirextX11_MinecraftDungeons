@@ -1,0 +1,60 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[1] = Texture2D'fx_k_fluidtile_01'
+}
+Expressions[74] =
+{
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[36] = MaterialExpressionVectorParameter'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressionvectorparameter_0'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressionscalarparameter_0'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressionscalarparameter_2'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressionscalarparameter_1'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_d_me_meshboundaryline_01_ad.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_fluidtile_01'
+        Name = 01.map
+        Group = 02_emission
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_fluidtile_01'
+        Name = 01.map
+        Group = 02_emission
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=100, Name=21.distance_max, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=20, Name=22.distance_min, Group=01_alpha }
+    CollectedScalarParameters[2] = { Value=1, Name=94.alphapower, Group=01_alpha }
+    CollectedScalarParameters[3] = { Value=1, Name=93.alphastr, Group=01_alpha }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=2, B=0.1, A=-0.15 }
+        Name = 02.mapscale__panscale
+        Group = 02_emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

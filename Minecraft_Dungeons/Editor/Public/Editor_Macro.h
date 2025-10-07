@@ -61,6 +61,7 @@ namespace Editor {
 
 #define INVEN_SIZE			70
 #define MODEL_CNT			21
+#define EFFECT_MESH_CNT		3
 
 #pragma endregion
 }

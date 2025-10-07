@@ -1,0 +1,145 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[1] = Texture2D'fx_m_spatter_001_xyclamp'
+    ReferencedTextures[2] = Texture2D'fx_m_watertile_001'
+}
+Expressions[75] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionstaticswitchparameter_14'
+    Expressions[3] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_106'
+    Expressions[8] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_113'
+    Expressions[10] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_114'
+    Expressions[11] = MaterialExpressionTextureSampleParameter2D'water.fx_u_me_worldoffset_01_tr.materialexpressiontexturesampleparameter2d_14'
+    Expressions[14] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_110'
+    Expressions[15] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_108'
+    Expressions[24] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_111'
+    Expressions[25] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_109'
+    Expressions[26] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_105'
+    Expressions[27] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_103'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'water.fx_u_me_worldoffset_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[34] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_102'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'water.fx_u_me_worldoffset_01_tr.materialexpressiontexturesampleparameter2d_12'
+    Expressions[43] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_101'
+    Expressions[44] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_100'
+    Expressions[45] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_99'
+    Expressions[46] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_98'
+    Expressions[49] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_97'
+    Expressions[50] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_94'
+    Expressions[53] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_95'
+    Expressions[58] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_93'
+    Expressions[74] = MaterialExpressionScalarParameter'water.fx_u_me_worldoffset_01_tr.materialexpressionscalarparameter_92'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_watertile_001'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_spatter_001_xyclamp'
+        Name = alpha_texture2
+        Group = alpha
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_noise_002'
+        Name = uv_noise_texture
+        Group = uv_noise
+    }
+}
+CollectedScalarParameters[19] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = distortion_strength
+        Group = distortion
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 10
+        Name = emissive_core_strength
+        Group = emissive
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1.5
+        Name = emissive_core_power
+        Group = emissive
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = emissive_tex_01_move_v
+        Group = emissive
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = emissive_tex_01_move_u
+        Group = emissive
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.5
+        Name = emissive_tex_01_tile_v
+        Group = emissive
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.5
+        Name = emissive_tex_01_tile_u
+        Group = emissive
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.02
+        Name = emissive_tex_01_panspeed_y
+        Group = emissive
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = emissive_tex_01_panspeed_x
+        Group = emissive
+    }
+    CollectedScalarParameters[9] = { Value=0.2, Name=uv_noise_velue, Group=uv_noise }
+    CollectedScalarParameters[10] = { Value=1, Name=uv_noise_tile_v, Group=uv_noise }
+    CollectedScalarParameters[11] = { Value=1, Name=uv_noise_tile_u, Group=uv_noise }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0.01
+        Name = uv_noise_panspeed_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 0
+        Name = uv_noise_panspeed_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[14] = { Value=-0.5, Name=mainalpha_move_v, Group=alpha }
+    CollectedScalarParameters[15] = { Value=0, Name=mainalpha_move_u, Group=alpha }
+    CollectedScalarParameters[16] = { Value=0.3, Name=mainalpha_tile_v, Group=alpha }
+    CollectedScalarParameters[17] = { Value=1, Name=mainalpha_tile_u, Group=alpha }
+    CollectedScalarParameters[18] = { Value=1, Name=alpha_tex_power, Group=alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,114 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.kyg_crack_n'
+    ReferencedTextures[1] = Texture2D'tex.lv_common_ground_89_n'
+    ReferencedTextures[2] = Texture2D'tex.lv_common_ground_89_d'
+    ReferencedTextures[3] = Texture2D'fx_m_noise_001'
+}
+Expressions[59] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_0'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_1'
+    Expressions[10] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_destructedground_test_01.materialexpressiontexturesampleparameter2d_0'
+    Expressions[11] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_destructedground_test_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[12] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_destructedground_test_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_2'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_3'
+    Expressions[18] = MaterialExpressionVectorParameter'fx_m.fx_l_destructedground_test_01.materialexpressionvectorparameter_0'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_4'
+    Expressions[21] = MaterialExpressionVectorParameter'fx_m.fx_l_destructedground_test_01.materialexpressionvectorparameter_1'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_5'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_7'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_8'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_11'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_12'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_21'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_9'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_6'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_10'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_13'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_15'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_18'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_l_destructedground_test_01.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.lv_common_ground_89_d'
+        Name = main_tex
+        Group = 0_diffuse
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.kyg_crack_n'
+        Name = tex_normal
+        Group = 2_normal
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.lv_common_ground_89_n'
+        Name = tex_detailnormal
+        Group = 2_normal
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] = { Value=0.1, Name=range, Group=1_depth }
+    CollectedScalarParameters[1] = { Value=0.3, Name=smoothness, Group=1_depth }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = intensity_detailnormal
+        Group = 2_normal
+    }
+    CollectedScalarParameters[3] = { Value=0.2, Name=depth_offset, Group=1_depth }
+    CollectedScalarParameters[4] = { Value=2, Name=intensity_normal, Group=2_normal }
+    CollectedScalarParameters[5] = { Value=0.2, Name=lit_ratio, Group=0_diffuse }
+    CollectedScalarParameters[6] = { Value=1, Name=uv_scale_x, Group=3_fx_animation }
+    CollectedScalarParameters[7] = { Value=1, Name=uv_scale_y, Group=3_fx_animation }
+    CollectedScalarParameters[8] = { Value=0, Name=uv_move_x, Group=3_fx_animation }
+    CollectedScalarParameters[9] = { Value=0, Name=uv_move_y, Group=3_fx_animation }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0.001
+        Name = anim_speed
+        Group = 3_fx_animation
+    }
+    CollectedScalarParameters[11] = { Value=0.01, Name=depthoffset, Group=depth }
+    CollectedScalarParameters[12] = { Value=0, Name=depthoffset_sub, Group=depth }
+    CollectedScalarParameters[13] = { Value=30, Name=movez, Group=test_wpo }
+    CollectedScalarParameters[14] = { Value=10, Name=bounce, Group=test_wpo }
+    CollectedScalarParameters[15] = { Value=3, Name=power, Group=test_wpo }
+    CollectedScalarParameters[16] = { Value=0, Name=opaoffset, Group=opa }
+    CollectedScalarParameters[17] = { Value=500, Name=opadiv, Group=opa }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = color_diffuse
+        Group = 0_diffuse
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = color_shadow
+        Group = 0_diffuse
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

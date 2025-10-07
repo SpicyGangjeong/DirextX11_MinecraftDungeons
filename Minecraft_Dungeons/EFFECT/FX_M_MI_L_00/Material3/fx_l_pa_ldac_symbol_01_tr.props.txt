@@ -1,0 +1,95 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_l_symbol_59'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_002'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_008_n'
+    ReferencedTextures[3] = Texture2D'fx_c_noise_002'
+}
+Expressions[104] =
+{
+    Expressions[52] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionvectorparameter_1'
+    Expressions[57] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionvectorparameter_3'
+    Expressions[63] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressiontexturesampleparameter2d_40'
+    Expressions[66] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressiontexturesampleparameter2d_42'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionscalarparameter_73'
+    Expressions[90] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionvectorparameter_2'
+    Expressions[92] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[93] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[94] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[96] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[97] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[98] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[102] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_ldac_symbol_01_tr.materialexpressionstaticswitchparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_noise_002'
+        Name = edgedeco texture01
+        Group = edge
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_008_n'
+        Name = edgedeco distortion texture
+        Group = edge
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_l_symbol_50'
+        Name = main_tex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_l_symbol_50'
+        Name = main_tex
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_l_symbol_50'
+        Name = main_tex
+        Group = tex
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=6, Name=edgedeco intencity, Group=edge }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=4, A=0.5 }
+        Name = color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=2.8, B=8, A=5 }
+        Name = outlinecolor1
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=0, B=0, A=1 }
+        Name = color2
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

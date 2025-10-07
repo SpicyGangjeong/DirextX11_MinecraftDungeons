@@ -1,0 +1,54 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[1] = Texture2D'fx_a_environ_008'
+}
+Expressions[57] =
+{
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_hole_02_ad.materialexpressiontexturesampleparameter2d_8'
+    Expressions[49] = MaterialExpressionVectorParameter'fx_m.fx_p_hole_02_ad.materialexpressionvectorparameter_0'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_02_ad.materialexpressionscalarparameter_0'
+    Expressions[56] = MaterialExpressionVectorParameter'fx_m.fx_p_hole_02_ad.materialexpressionvectorparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = 05.map_b
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=inner_ragne, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.1, B=0.1, A=1 }
+        Name = colora
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.2, G=0.05, B=2, A=1 }
+        Name = colorb
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

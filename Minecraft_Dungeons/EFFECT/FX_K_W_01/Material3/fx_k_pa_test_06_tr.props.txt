@@ -1,0 +1,134 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_flowmask_01_v'
+    ReferencedTextures[1] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[2] = Texture2D'fx_k_flowmask_01_d'
+    ReferencedTextures[3] = Texture2D'fx_j_smoke_01_cl'
+}
+Expressions[101] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_159'
+    Expressions[1] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_155'
+    Expressions[3] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_42'
+    Expressions[5] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_148'
+    Expressions[6] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_156'
+    Expressions[7] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_150'
+    Expressions[8] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_149'
+    Expressions[9] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_144'
+    Expressions[10] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_160'
+    Expressions[11] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_162'
+    Expressions[12] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_161'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_43'
+    Expressions[14] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_145'
+    Expressions[15] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_146'
+    Expressions[16] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_147'
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_41'
+    Expressions[18] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_157'
+    Expressions[19] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_152'
+    Expressions[20] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_158'
+    Expressions[21] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_153'
+    Expressions[22] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_40'
+    Expressions[23] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_142'
+    Expressions[24] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_138'
+    Expressions[25] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_143'
+    Expressions[26] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_140'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[50] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[56] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[58] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_30'
+    Expressions[59] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_31'
+    Expressions[62] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[63] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_32'
+    Expressions[64] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_33'
+    Expressions[65] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_34'
+    Expressions[66] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_35'
+    Expressions[67] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_36'
+    Expressions[69] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_37'
+    Expressions[78] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_38'
+    Expressions[85] = MaterialExpressionScalarParameter'test.fx_k_pa_test_06_tr.materialexpressionscalarparameter_39'
+    Expressions[90] = MaterialExpressionTextureSampleParameter2D'test.fx_k_pa_test_06_tr.materialexpressiontexturesampleparameter2d_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[13] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=opacity_tex, Group=opacity }
+    CollectedTextureParameters[1] = { Texture=None, Name=mask_tex, Group=opacity }
+    CollectedTextureParameters[2] = { Texture=None, Name=diff_tex2, Group=diff }
+    CollectedTextureParameters[3] = { Texture=None, Name=diff_tex1, Group=diff }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = diff_tex2
+        Group = diff
+    }
+    CollectedTextureParameters[5] = { Texture=None, Name=diff_tex1, Group=diff }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_k_flowmask_01_d'
+        Name = diff_tex1
+        Group = diff
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_j_smoke_01_cl'
+        Name = diff_tex3
+        Group = diff
+    }
+    CollectedTextureParameters[8] = { Texture=None, Name=diff_tex1, Group=diff }
+    CollectedTextureParameters[9] = { Texture=None, Name=diff_tex1, Group=diff }
+    CollectedTextureParameters[10] = { Texture=None, Name=opacity_tex, Group=opacity }
+    CollectedTextureParameters[11] = { Texture=None, Name=mask_tex, Group=opacity }
+    CollectedTextureParameters[12] = { Texture=None, Name=diff_tex1, Group=diff }
+}
+CollectedScalarParameters[31] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[1] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[2] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[3] = { Value=0, Name=flow_pan_v, Group=flow }
+    CollectedScalarParameters[4] = { Value=0, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[5] = { Value=2, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[6] = { Value=4, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[7] = { Value=0, Name=opacity_rot, Group=opacity }
+    CollectedScalarParameters[8] = { Value=2, Name=opacity_tile_v, Group=opacity }
+    CollectedScalarParameters[9] = { Value=3, Name=opacity_tile_u, Group=opacity }
+    CollectedScalarParameters[10] = { Value=15, Name=diff_str, Group=diff }
+    CollectedScalarParameters[11] = { Value=0.8, Name=diff_pow, Group=diff }
+    CollectedScalarParameters[12] = { Value=0, Name=diff_des, Group=diff }
+    CollectedScalarParameters[13] = { Value=-0.2, Name=diff2_pan_v, Group=diff }
+    CollectedScalarParameters[14] = { Value=0, Name=diff2_pan_u, Group=diff }
+    CollectedScalarParameters[15] = { Value=3, Name=diff2_tile_v, Group=diff }
+    CollectedScalarParameters[16] = { Value=5, Name=diff2_tile_u, Group=diff }
+    CollectedScalarParameters[17] = { Value=0, Name=diff1_pan_v, Group=diff }
+    CollectedScalarParameters[18] = { Value=0.1, Name=diff1_pan_u, Group=diff }
+    CollectedScalarParameters[19] = { Value=1, Name=diff1_tile_v, Group=diff }
+    CollectedScalarParameters[20] = { Value=3, Name=diff1_tile_u, Group=diff }
+    CollectedScalarParameters[21] = { Value=1, Name=opacity_bias, Group=opacity }
+    CollectedScalarParameters[22] = { Value=0.5, Name=opacity_scale, Group=opacity }
+    CollectedScalarParameters[23] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[24] = { Value=2, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[25] = { Value=0.7, Name=mask_pow, Group=opacity }
+    CollectedScalarParameters[26] = { Value=5, Name=mask_str, Group=opacity }
+    CollectedScalarParameters[27] = { Value=1, Name=mask_tile_u, Group=opacity }
+    CollectedScalarParameters[28] = { Value=1, Name=mask_tile_v, Group=opacity }
+    CollectedScalarParameters[29] = { Value=1, Name=gra_pow, Group=opacity }
+    CollectedScalarParameters[30] = { Value=1, Name=gra_pow, Group=opacity }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

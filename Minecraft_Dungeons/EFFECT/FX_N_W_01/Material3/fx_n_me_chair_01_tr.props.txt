@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.bg_ocn_common_piano02_n_ldy'
+    ReferencedTextures[1] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_014'
+}
+Expressions[72] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionscalarparameter_19'
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_chair_01_tr.materialexpressiontexturesampleparameter2d_12'
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionscalarparameter_16'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[23] = MaterialExpressionVectorParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionvectorparameter_4'
+    Expressions[38] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_chair_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[62] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionscalarparameter_3'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionscalarparameter_5'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionscalarparameter_7'
+    Expressions[70] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_chair_01_tr.materialexpressionstaticswitchparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_014'
+        Name = dissolvetexture
+        Group = dissolve
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.bg_ocn_common_piano02_n_ldy'
+        Name = normal_color
+        Group = tex
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.02, Name=outlinethickness, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=dissolvetexsize, Group=dissolve }
+    CollectedScalarParameters[2] = { Value=-50, Name=depsh_bias, Group=depsh }
+    CollectedScalarParameters[3] = { Value=1, Name=depsh_pow, Group=depsh }
+    CollectedScalarParameters[4] = { Value=1, Name=depsh_str, Group=depsh }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=20, G=0.5, B=0.8, A=1 }
+        Name = dissolveoutlinecolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

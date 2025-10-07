@@ -1,0 +1,44 @@
+TwoSided = false
+bDisableDepthTest = true
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_fire_013' }
+Expressions[81] =
+{
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_2'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_1'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_0'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_4'
+    Expressions[47] = MaterialExpressionVectorParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionvectorparameter_1'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_5'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_ddmstate_ddt_tr.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.565, Name=sphere_radius, Group=None }
+    CollectedScalarParameters[1] = { Value=0.5, Name=sphere_y, Group=None }
+    CollectedScalarParameters[2] = { Value=0.38, Name=sphere_x, Group=None }
+    CollectedScalarParameters[3] = { Value=1.9, Name=rot_mask, Group=None }
+    CollectedScalarParameters[4] = { Value=2, Name=mask_coord, Group=None }
+    CollectedScalarParameters[5] = { Value=0.1, Name=edge_stroke, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=30, G=50, B=10, A=1 }
+        Name = edge_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

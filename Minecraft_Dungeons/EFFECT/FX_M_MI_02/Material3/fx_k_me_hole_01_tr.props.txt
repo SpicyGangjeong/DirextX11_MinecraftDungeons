@@ -1,0 +1,38 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_mirnoise_01'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_043'
+    ReferencedTextures[3] = Texture2D'fx_m_wave_001_ycl'
+    ReferencedTextures[4] = Texture2D'fx_c_noise_008'
+    ReferencedTextures[5] = Texture2D'fx_f_aura_004_1'
+}
+Expressions[91] =
+{
+    Expressions[90] = MaterialExpressionVectorParameter'fx_m.fx_k_me_hole_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=3, B=3, A=1 }
+        Name = emissive_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

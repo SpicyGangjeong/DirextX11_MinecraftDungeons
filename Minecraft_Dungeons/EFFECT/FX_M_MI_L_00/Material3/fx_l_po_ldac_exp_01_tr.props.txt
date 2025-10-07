@@ -1,0 +1,76 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[11] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_line_001_1'
+    ReferencedTextures[1] = Texture2D'fx_l_symbol_61'
+    ReferencedTextures[2] = Texture2D'fx_d_typical_004'
+    ReferencedTextures[3] = Texture2D'fx_i_noise_04'
+    ReferencedTextures[4] = Texture2D'fx_i_noise_03'
+    ReferencedTextures[5] = Texture2D'fx_k_noisetile_01'
+    ReferencedTextures[6] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[7] = Texture2D'fx_a_decal_020_n'
+    ReferencedTextures[8] = Texture2D'fx_g_sy_rune_02'
+    ReferencedTextures[9] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[10] = Texture2D'fx_l_environment_001'
+}
+Expressions[212] =
+{
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[187] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressionscalarparameter_1'
+    Expressions[189] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[190] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressionscalarparameter_0'
+    Expressions[204] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressionscalarparameter_3'
+    Expressions[206] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressionscalarparameter_4'
+    Expressions[208] = MaterialExpressionVectorParameter'fx_m.fx_l_po_ldac_exp_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_l_symbol_61'
+        Name = symbol_tex
+        Group = tex
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=01.timescale, Group=03_time }
+    CollectedScalarParameters[1] = { Value=0, Name=symbol_tex_rotation, Group=tex }
+    CollectedScalarParameters[2] = { Value=0.6, Name=x_size, Group=None }
+    CollectedScalarParameters[3] = { Value=0.6, Name=y_size, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=5, B=5, A=1 }
+        Name = symbol_tex_color
+        Group = tex
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

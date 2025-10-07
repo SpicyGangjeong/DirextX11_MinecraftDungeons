@@ -1,0 +1,46 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_broken_01'
+    ReferencedTextures[1] = Texture2D'fx_h_brokenglass_03_1'
+    ReferencedTextures[2] = Texture2D'fx_h_brokenglass_01_1'
+    ReferencedTextures[3] = Texture2D'fx_h_atypical_01_1'
+}
+Expressions[64] =
+{
+    Expressions[17] = MaterialExpressionScalarParameter'fx_h_me_brokenglass_01_1.materialexpressionscalarparameter_41'
+    Expressions[20] = MaterialExpressionVectorParameter'fx_h_me_brokenglass_01_1.materialexpressionvectorparameter_8'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_h_me_brokenglass_01_1.materialexpressionscalarparameter_39'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_h_me_brokenglass_01_1.materialexpressionscalarparameter_38'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_h_me_brokenglass_01_1.materialexpressionscalarparameter_44'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1.5, Name=reflection_power, Group=None }
+    CollectedScalarParameters[1] = { Value=0.2, Name=nonev, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=noneu, Group=None }
+    CollectedScalarParameters[3] = { Value=0.1, Name=None, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3.5, G=4, B=5, A=1 }
+        Name = reflection_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

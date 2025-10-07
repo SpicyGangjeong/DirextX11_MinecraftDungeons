@@ -1,0 +1,109 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'tex.itr_02340_d'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_008_n'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_037'
+    ReferencedTextures[3] = Texture2D'tex.itr_02340_n'
+    ReferencedTextures[4] = Texture2D'fx_c_noise_002'
+    ReferencedTextures[5] = Texture2D'fx_c_line_001'
+    ReferencedTextures[6] = Texture2D'tex.cloud'
+    ReferencedTextures[7] = Texture2D'fx_a_cloud_022'
+}
+Expressions[141] =
+{
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_5'
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_18'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_17'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[61] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_8'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_14'
+    Expressions[123] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_6'
+    Expressions[124] = MaterialExpressionVectorParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionvectorparameter_5'
+    Expressions[125] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_13'
+    Expressions[130] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_20'
+    Expressions[132] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[133] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_0'
+    Expressions[134] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[135] = MaterialExpressionScalarParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionscalarparameter_2'
+    Expressions[138] = MaterialExpressionVectorParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionvectorparameter_0'
+    Expressions[139] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_itr_hologram_02_ad.materialexpressionstaticswitchparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_cloud_022'
+        Name = detail texture
+        Group = detailtexture
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_cloud_022'
+        Name = detail texture
+        Group = detailtexture
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.itr_02340_n'
+        Name = normal_color
+        Group = tex
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.itr_02340_d'
+        Name = diffuse_color
+        Group = tex
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_c_noise_002'
+        Name = noise_tex_b
+        Group = tex
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_d_noise_037'
+        Name = noise_tex_a
+        Group = tex
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=dead, Group=you_do_not_touch_this }
+    CollectedScalarParameters[1] = { Value=10, Name=opacity_power, Group=opacity }
+    CollectedScalarParameters[2] = { Value=0.5, Name=main_tex_desaturation, Group=tex }
+    CollectedScalarParameters[3] = { Value=0.1, Name=bright, Group=None }
+    CollectedScalarParameters[4] = { Value=0.1, Name=bright, Group=None }
+    CollectedScalarParameters[5] = { Value=0.5, Name=noise_tex_b_str, Group=tex }
+    CollectedScalarParameters[6] = { Value=1, Name=noise_tex_a_str, Group=tex }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=5, B=7, A=1 }
+        Name = tex_color
+        Group = tex
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=20, B=30, A=1 }
+        Name = line_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -157,8 +157,10 @@
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
+    <ClInclude Include="..\Public\EffectObject.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\Information.h" />
+    <ClInclude Include="..\Public\Level_EffectViewer.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
     <ClInclude Include="..\Public\Level_Loading.h" />
@@ -190,8 +192,10 @@
     <ClCompile Include="..\Private\DummyCamera.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
+    <ClCompile Include="..\Private\EffectObject.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
+    <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />
     <ClCompile Include="..\Private\Level_Loading.cpp" />

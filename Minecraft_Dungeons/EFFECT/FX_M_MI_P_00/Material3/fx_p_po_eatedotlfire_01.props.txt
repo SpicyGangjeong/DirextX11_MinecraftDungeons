@@ -1,0 +1,68 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[12] =
+{
+    ReferencedTextures[0] = Texture2D'tex.bg_rhd_palacedp_floor03_d_hht'
+    ReferencedTextures[1] = Texture2D'tex.bg_rhd_palacedp_floor03_n_hht'
+    ReferencedTextures[2] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_012'
+    ReferencedTextures[4] = Texture2D'fx_m_bubble_001'
+    ReferencedTextures[5] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[6] = Texture2D'fx_j_mirnoise_01'
+    ReferencedTextures[7] = Texture2D'fx_m_flow_01_n'
+    ReferencedTextures[8] = Texture2D'screenwaterdropnormal_02'
+    ReferencedTextures[9] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[10] = Texture2D'fx_c_noise_009'
+    ReferencedTextures[11] = Texture2D'fx_d_environ_035'
+}
+Expressions[155] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_p_po_eatedotlfire_01.materialexpressionscalarparameter_2'
+    Expressions[93] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_po_eatedotlfire_01.materialexpressiontexturesampleparameter2d_1'
+    Expressions[149] = MaterialExpressionVectorParameter'fx_m.fx_p_po_eatedotlfire_01.materialexpressionvectorparameter_0'
+    Expressions[150] = MaterialExpressionScalarParameter'fx_m.fx_p_po_eatedotlfire_01.materialexpressionscalarparameter_0'
+    Expressions[152] = MaterialExpressionScalarParameter'fx_m.fx_p_po_eatedotlfire_01.materialexpressionscalarparameter_3'
+    Expressions[154] = MaterialExpressionVectorParameter'fx_m.fx_p_po_eatedotlfire_01.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_flow_01_n'
+        Name = screennormal
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=desaturation01, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=desaturation02, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=2, G=0.4, B=0.2, A=0 }
+        Name = maincolor
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=0.05, B=0.05, A=1 }
+        Name = subcolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

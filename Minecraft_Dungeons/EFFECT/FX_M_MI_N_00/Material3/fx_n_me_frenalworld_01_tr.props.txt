@@ -1,0 +1,48 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_environ_062' }
+Expressions[44] =
+{
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_frenalworld_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_n_me_frenalworld_01_tr.materialexpressionscalarparameter_0'
+    Expressions[40] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_frenalworld_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_frenalworld_01_tr.materialexpressiontexturesampleparameter2d_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_environ_062'
+        Name = world_tex_01
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_environ_062'
+        Name = world_tex_01
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_environ_062'
+        Name = world_tex_01
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=world_uv, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

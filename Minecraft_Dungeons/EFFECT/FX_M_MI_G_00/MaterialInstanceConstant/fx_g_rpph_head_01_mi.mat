@@ -1,0 +1,12 @@
+Diffuse=wp_mn_lrck_01a_d
+Normal=wp_mn_lrck_01_n
+Specular=wp_mn_lrck_01a_s
+SpecPower=brdf_beckmann_spec
+Emissive=wp_mn_lrck_01_e
+Other[0]=wp_mn_lrck_01_cm
+Other[1]=normal
+Other[2]=diffuse
+Other[3]=flat_red
+Other[4]=hdr07_1
+Other[5]=flat_black
+Other[6]=statefx_default

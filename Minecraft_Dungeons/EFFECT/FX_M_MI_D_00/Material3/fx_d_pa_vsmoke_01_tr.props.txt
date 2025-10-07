@@ -1,0 +1,71 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[1] = Texture2D'fx_d_cloud_054'
+    ReferencedTextures[2] = Texture2D'fx_d_cloud_054_n'
+    ReferencedTextures[3] = Texture2D'fx_c_cloud_014_n'
+    ReferencedTextures[4] = Texture2D'fx_a_cloud_016'
+}
+Expressions[70] =
+{
+    Expressions[5] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressionvectorparameter_1'
+    Expressions[8] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressiontexturesampleparameter2d_16'
+    Expressions[57] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[61] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressionvectorparameter_3'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_vsmoke_01_tr.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_cloud_054'
+        Name = alphatex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_c_cloud_014_n'
+        Name = normaltex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_cloud_054_n'
+        Name = normaltex
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=100, Name=depthbiasalpha, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.7, G=0.8, B=1, A=0.15 }
+        Name = color.environment
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.95, G=0.975, B=1, A=2 }
+        Name = color.cloud
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

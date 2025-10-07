@@ -12,8 +12,8 @@ protected:
 	virtual ~CVIBuffer() = default;
 
 public:
-	HRESULT Bind_Resources();
-	HRESULT Render();
+	virtual HRESULT Bind_Resources();
+	virtual HRESULT Render();
 
 protected:
 	ID3D11Buffer*					m_pVB = { nullptr };

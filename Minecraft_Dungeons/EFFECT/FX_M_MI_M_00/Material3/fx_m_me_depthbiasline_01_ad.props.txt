@@ -1,0 +1,49 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_noise_008'
+    ReferencedTextures[1] = Texture2D'fx_m_runetext_008'
+    ReferencedTextures[2] = Texture2D'fx_m_noise_001'
+}
+Expressions[39] =
+{
+    Expressions[23] = MaterialExpressionStaticSwitchParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_0'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_1'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_2'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_3'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_4'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_5'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_7'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_10'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_13'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_01_ad.materialexpressionscalarparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=50, Name=texture_strength, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=texture_power, Group=None }
+    CollectedScalarParameters[2] = { Value=0.2, Name=line_backstrenth, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=line02_power, Group=None }
+    CollectedScalarParameters[4] = { Value=5, Name=line02_strength, Group=None }
+    CollectedScalarParameters[5] = { Value=0, Name=bias02, Group=None }
+    CollectedScalarParameters[6] = { Value=200, Name=bias, Group=None }
+    CollectedScalarParameters[7] = { Value=0, Name=bias03, Group=None }
+    CollectedScalarParameters[8] = { Value=5, Name=line03_strength, Group=None }
+    CollectedScalarParameters[9] = { Value=1, Name=line03_power, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,147 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_noise_002' }
+Expressions[178] =
+{
+    Expressions[33] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_projectile_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_0'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_1'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_2'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_3'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_4'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[49] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[60] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_20'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_11'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_12'
+    Expressions[80] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_25'
+    Expressions[86] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_projectile_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[94] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_projectile_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[95] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_30'
+    Expressions[98] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_34'
+    Expressions[99] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_36'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_13'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_7'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_14'
+    Expressions[105] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[107] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_projectile_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[109] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[114] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[124] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[128] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[130] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_16'
+    Expressions[138] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_17'
+    Expressions[139] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_19'
+    Expressions[140] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_20'
+    Expressions[150] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_21'
+    Expressions[160] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_26'
+    Expressions[162] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_21'
+    Expressions[167] = MaterialExpressionVectorParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionvectorparameter_18'
+    Expressions[169] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_40'
+    Expressions[171] = MaterialExpressionVectorParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionvectorparameter_19'
+    Expressions[172] = MaterialExpressionScalarParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionscalarparameter_41'
+    Expressions[173] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_projectile_01_tr.materialexpressionstaticswitchparameter_29'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=base texture, Group=texture }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_e_noise_008'
+        Name = twirl texture 01
+        Group = twirl
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = twirl texture 02
+        Group = twirl
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = None
+        Name = opacity texture
+        Group = opacity
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=rose_tiling, Group=rose_curve }
+    CollectedScalarParameters[1] = { Value=2, Name=rose_scale, Group=rose_curve }
+    CollectedScalarParameters[2] = { Value=2, Name=bias, Group=polarcoordinate }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = polar_tiling
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1.7
+        Name = polar_scale
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[5] = { Value=5, Name=twirl mask power, Group=twirl }
+    CollectedScalarParameters[6] = { Value=0.5, Name=twirl strength, Group=twirl }
+    CollectedScalarParameters[7] = { Value=0.5, Name=texture blending, Group=twirl }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = dynamic_parameter_explanation
+        Group = dynamic
+    }
+    CollectedScalarParameters[9] = { Value=80, Name=depth_alpha_bias, Group=opacity }
+    CollectedScalarParameters[10] =
+    {
+        Value = 3
+        Name = opacity edge hardness
+        Group = opacity
+    }
+    CollectedScalarParameters[11] = { Value=0.5, Name=opacity scale, Group=opacity }
+    CollectedScalarParameters[12] = { Value=1, Name=hole alpha hardness, Group=opacity }
+    CollectedScalarParameters[13] = { Value=1, Name=hole alpha scale, Group=opacity }
+    CollectedScalarParameters[14] = { Value=3, Name=linealpha hardness, Group=opacity }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0.1
+        Name = center light scale
+        Group = centerlight
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0
+        Name = opacity texture rotate
+        Group = opacity
+    }
+    CollectedScalarParameters[17] = { Value=3, Name=opacity intencity, Group=opacity }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=0, A=1 }
+        Name = opacity texture tiling
+        Group = opacity
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = opacity texture position
+        Group = opacity
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

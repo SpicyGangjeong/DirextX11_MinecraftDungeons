@@ -1,0 +1,113 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'tex.mn_isak_00_n1'
+    ReferencedTextures[1] = Texture2D'fx_k_liquid_02'
+    ReferencedTextures[2] = Texture2D'tex.mn_isak_00_e1'
+    ReferencedTextures[3] = Texture2D'tex.fx_a_noise_018'
+    ReferencedTextures[4] = Texture2D'tex.statefx_default'
+}
+Expressions[77] =
+{
+    Expressions[37] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_6'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_4'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_me_isakbody_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_01.materialexpressionscalarparameter_4'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_01.materialexpressionscalarparameter_5'
+    Expressions[45] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_7'
+    Expressions[46] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_5'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_8'
+    Expressions[48] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_1'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_4'
+    Expressions[55] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_3'
+    Expressions[57] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_5'
+    Expressions[59] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_9'
+    Expressions[62] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_6'
+    Expressions[63] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_me_isakbody_01.materialexpressionstaticswitchparameter_10'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_01.materialexpressionscalarparameter_2'
+    Expressions[65] = MaterialExpressionVectorParameter'fx_m.fx_k_me_isakbody_01.materialexpressionvectorparameter_7'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_k_me_isakbody_01.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.2
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.fx_a_noise_018'
+        Name = texture_dead
+        Group = you_do_not_touch_this
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 3
+        Name = dead_texture_tiling
+        Group = you_do_not_touch_this
+    }
+    CollectedScalarParameters[1] = { Value=0, Name=dead, Group=you_do_not_touch_this }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = constantoutline
+        Group = you_do_not_touch_this
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.5
+        Name = constantoutline_blink
+        Group = you_do_not_touch_this
+    }
+}
+CollectedVectorParameters[6] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.2, G=3, B=5, A=1 }
+        Name = fx_dead_edgecolor
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = fx_dead_worldoffset
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = state
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = transcolor
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = buffcolor
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = constantoutline_color
+        Group = you_do_not_touch_this
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

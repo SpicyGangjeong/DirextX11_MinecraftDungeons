@@ -1,0 +1,79 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_010'
+    ReferencedTextures[1] = Texture2D'fx_c_cloud_001_cl'
+}
+Expressions[39] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_4'
+    Expressions[1] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_5'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_o_pa_smoke_test.materialexpressionscalarparameter_3'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_o_pa_smoke_test.materialexpressionscalarparameter_4'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_8'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_o_pa_smoke_test.materialexpressionscalarparameter_9'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_9'
+    Expressions[27] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_10'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_o_pa_smoke_test.materialexpressionscalarparameter_10'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_smoke_test.materialexpressiontexturesampleparameter2d_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = bottom
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = top
+        Group = tex
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = back
+        Group = tex
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = front
+        Group = tex
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = left
+        Group = tex
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_a_cloud_010'
+        Name = right
+        Group = tex
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=xy-scale, Group=None }
+    CollectedScalarParameters[1] = { Value=500, Name=texturescale, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=yz-scale, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=xz-scale, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

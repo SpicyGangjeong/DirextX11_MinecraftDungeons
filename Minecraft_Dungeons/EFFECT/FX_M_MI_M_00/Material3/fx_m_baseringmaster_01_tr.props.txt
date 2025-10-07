@@ -1,0 +1,424 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_blankwhite_01' }
+Expressions[304] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_117'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_119'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_120'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_122'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_123'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_124'
+    Expressions[24] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_134'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_136'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_137'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_138'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_139'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_140'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_152'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_153'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_154'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_155'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_156'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_157'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_158'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_159'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_160'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_161'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_162'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_163'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_166'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_169'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_170'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_172'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_183'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_184'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_186'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_187'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_188'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_189'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_190'
+    Expressions[114] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_192'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_202'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_203'
+    Expressions[120] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_204'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_205'
+    Expressions[132] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_206'
+    Expressions[135] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_207'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_208'
+    Expressions[140] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_209'
+    Expressions[141] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_210'
+    Expressions[142] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_211'
+    Expressions[143] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_212'
+    Expressions[147] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_213'
+    Expressions[148] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_214'
+    Expressions[159] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_215'
+    Expressions[162] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_216'
+    Expressions[163] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_217'
+    Expressions[166] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_218'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_219'
+    Expressions[168] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[169] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[177] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[180] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[182] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_220'
+    Expressions[184] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_2'
+    Expressions[189] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_3'
+    Expressions[190] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_4'
+    Expressions[195] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_5'
+    Expressions[197] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[198] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[201] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[203] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[206] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_18'
+    Expressions[208] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_0'
+    Expressions[211] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_11'
+    Expressions[212] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_13'
+    Expressions[223] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_26'
+    Expressions[225] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_27'
+    Expressions[227] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_28'
+    Expressions[229] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_29'
+    Expressions[231] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_30'
+    Expressions[233] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_31'
+    Expressions[247] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_36'
+    Expressions[253] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_37'
+    Expressions[254] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_38'
+    Expressions[260] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_39'
+    Expressions[262] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_52'
+    Expressions[265] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_53'
+    Expressions[268] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_6'
+    Expressions[274] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_7'
+    Expressions[277] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[278] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[286] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_1'
+    Expressions[287] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_8'
+    Expressions[290] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_9'
+    Expressions[291] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_12'
+    Expressions[293] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[294] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionstaticswitchparameter_13'
+    Expressions[298] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_23'
+    Expressions[302] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_24'
+    Expressions[303] = MaterialExpressionScalarParameter'fx_m.fx_m_baseringmaster_01_tr.materialexpressionscalarparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[77] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = 10_distort01_udynamicspeed
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0
+        Name = 04_distort01_uoffset
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 02_distort01_utile
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = 03_distort01_vtile
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = 11_distort01_vdynamicspeed
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0
+        Name = 05_distort01_voffset
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0
+        Name = 10_distort02_udynamicspeed
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = 02_distort02_utile
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = 04_distort02_uoffset
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0
+        Name = 11_distort02_vdynamicspeed
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = 03_distort02_vtile
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0
+        Name = 05_distort02_voffset
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0
+        Name = 10_color_udynamicspeed
+        Group = 0_color
+    }
+    CollectedScalarParameters[13] = { Value=0, Name=08_color_utwist, Group=0_color }
+    CollectedScalarParameters[14] = { Value=0, Name=06_color_uspeed, Group=0_color }
+    CollectedScalarParameters[15] = { Value=0, Name=04_color_uoffset, Group=0_color }
+    CollectedScalarParameters[16] = { Value=1, Name=02_color_utile, Group=0_color }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0
+        Name = 11_color_vdynamicspeed
+        Group = 0_color
+    }
+    CollectedScalarParameters[18] = { Value=1, Name=03_color_vtile, Group=0_color }
+    CollectedScalarParameters[19] = { Value=0, Name=09_color_vtwist, Group=0_color }
+    CollectedScalarParameters[20] = { Value=0, Name=07_color_vspeed, Group=0_color }
+    CollectedScalarParameters[21] = { Value=0, Name=05_color_voffset, Group=0_color }
+    CollectedScalarParameters[22] =
+    {
+        Value = 0
+        Name = 12_color_distortscale
+        Group = 0_color
+    }
+    CollectedScalarParameters[23] = { Value=1, Name=02_color_power, Group=99_funtion }
+    CollectedScalarParameters[24] =
+    {
+        Value = 1
+        Name = 03_color_multiply
+        Group = 99_funtion
+    }
+    CollectedScalarParameters[25] =
+    {
+        Value = 1
+        Name = 05_alpha01_multiply
+        Group = 99_funtion
+    }
+    CollectedScalarParameters[26] = { Value=1, Name=04_alpha_power, Group=99_funtion }
+    CollectedScalarParameters[27] =
+    {
+        Value = 0
+        Name = 12_alpha01_distortscale
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[28] =
+    {
+        Value = 0
+        Name = 10_alpha01_udynamicspeed
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[29] = { Value=0, Name=08_alpha01_utwist, Group=1_alpha01 }
+    CollectedScalarParameters[30] =
+    {
+        Value = 0
+        Name = 04_alpha01_uoffset
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[31] = { Value=1, Name=02_alpha01_utile, Group=1_alpha01 }
+    CollectedScalarParameters[32] =
+    {
+        Value = 0
+        Name = 11_alpha01_vdynamicspeed
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[33] = { Value=1, Name=03_alpha01_vtile, Group=1_alpha01 }
+    CollectedScalarParameters[34] = { Value=0, Name=09_alpha01_vtwist, Group=1_alpha01 }
+    CollectedScalarParameters[35] =
+    {
+        Value = 0
+        Name = 05_alpha01_voffset
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[36] =
+    {
+        Value = 0
+        Name = 10_alpha02_udynamicspeed
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[37] = { Value=0, Name=08_alpha02_utwist, Group=2_alpha02 }
+    CollectedScalarParameters[38] =
+    {
+        Value = 0
+        Name = 04_alpha02_uoffset
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[39] = { Value=1, Name=02_alpha02_utile, Group=2_alpha02 }
+    CollectedScalarParameters[40] =
+    {
+        Value = 0
+        Name = 11_alpha02_vdynamicspeed
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[41] =
+    {
+        Value = 0
+        Name = 12_alpha02_distortscale
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[42] = { Value=1, Name=03_alpha02_vtile, Group=2_alpha02 }
+    CollectedScalarParameters[43] = { Value=0, Name=09_alpha02_vtwist, Group=2_alpha02 }
+    CollectedScalarParameters[44] =
+    {
+        Value = 0
+        Name = 05_alpha02_voffset
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[45] =
+    {
+        Value = 0
+        Name = 10_alpha03_udynamicspeed
+        Group = 3_alpha03
+    }
+    CollectedScalarParameters[46] = { Value=0, Name=08_alpha03_utwist, Group=3_alpha03 }
+    CollectedScalarParameters[47] =
+    {
+        Value = 0
+        Name = 04_alpha03_uoffset
+        Group = 3_alpha03
+    }
+    CollectedScalarParameters[48] = { Value=1, Name=02_alpha03_utile, Group=3_alpha03 }
+    CollectedScalarParameters[49] =
+    {
+        Value = 0
+        Name = 11_alpha03_vdynamicspeed
+        Group = 3_alpha03
+    }
+    CollectedScalarParameters[50] =
+    {
+        Value = 0
+        Name = 12_alpha03_distortscale
+        Group = 3_alpha03
+    }
+    CollectedScalarParameters[51] = { Value=1, Name=03_alpha03_vtile, Group=3_alpha03 }
+    CollectedScalarParameters[52] = { Value=0, Name=09_alpha03_vtwist, Group=3_alpha03 }
+    CollectedScalarParameters[53] =
+    {
+        Value = 0
+        Name = 05_alpha03_voffset
+        Group = 3_alpha03
+    }
+    CollectedScalarParameters[54] = { Value=0, Name=01_depthbias, Group=99_funtion }
+    CollectedScalarParameters[55] =
+    {
+        Value = 0
+        Name = 08_distort01_utwist
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[56] =
+    {
+        Value = 0
+        Name = 09_distort01_vtwist
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[57] =
+    {
+        Value = 0
+        Name = 08_distort02_utwist
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[58] =
+    {
+        Value = 0
+        Name = 09_distort02_vtwist
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[59] =
+    {
+        Value = 0
+        Name = 13_color_desaturation
+        Group = 0_color
+    }
+    CollectedScalarParameters[60] =
+    {
+        Value = 1
+        Name = 99_distort01_scale
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[61] =
+    {
+        Value = 1
+        Name = 99_distort02_scale
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[62] =
+    {
+        Value = 0
+        Name = 06_distort01_uspeed
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[63] =
+    {
+        Value = 0
+        Name = 07_distort01_vspeed
+        Group = 3_distort01
+    }
+    CollectedScalarParameters[64] =
+    {
+        Value = 0
+        Name = 06_distort02_uspeed
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[65] =
+    {
+        Value = 0
+        Name = 07_distort02_vspeed
+        Group = 4_distort02
+    }
+    CollectedScalarParameters[66] = { Value=0, Name=07_a02_vspeed, Group=2_alpha02 }
+    CollectedScalarParameters[67] = { Value=0, Name=07_a02_uspeed, Group=2_alpha02 }
+    CollectedScalarParameters[68] = { Value=0, Name=07_a01_uspeed, Group=1_alpha01 }
+    CollectedScalarParameters[69] = { Value=0, Name=07_a01_vspeed, Group=1_alpha01 }
+    CollectedScalarParameters[70] = { Value=1, Name=03_fresmultiply, Group=5_fresnel }
+    CollectedScalarParameters[71] = { Value=1, Name=02_frespower, Group=5_fresnel }
+    CollectedScalarParameters[72] =
+    {
+        Value = 1
+        Name = 99_alpha01_multiply
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[73] =
+    {
+        Value = 1
+        Name = 99_alpha02_multiply
+        Group = 2_alpha02
+    }
+    CollectedScalarParameters[74] = { Value=0, Name=07_a03_uspeed, Group=3_alpha03 }
+    CollectedScalarParameters[75] = { Value=0, Name=07_a03_vspeed, Group=3_alpha03 }
+    CollectedScalarParameters[76] = { Value=-1, Name=lodbias, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,112 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_softriver_01_n'
+    ReferencedTextures[1] = Texture2D'fx_a_fluid_003'
+    ReferencedTextures[2] = Texture2D'fx_d_environ_049'
+    ReferencedTextures[3] = Texture2D'fx_k_electile_02'
+    ReferencedTextures[4] = Texture2D'fx_d_normal_088'
+}
+Expressions[159] =
+{
+    Expressions[8] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionstaticswitchparameter_4'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionstaticswitchparameter_2'
+    Expressions[51] = MaterialExpressionVectorParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionvectorparameter_0'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionscalarparameter_0'
+    Expressions[82] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressiontexturesampleparameter2d_1'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionscalarparameter_3'
+    Expressions[117] = MaterialExpressionVectorParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionvectorparameter_1'
+    Expressions[128] = MaterialExpressionVectorParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionvectorparameter_3'
+    Expressions[131] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionscalarparameter_1'
+    Expressions[145] = MaterialExpressionVectorParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionvectorparameter_4'
+    Expressions[150] = MaterialExpressionScalarParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionscalarparameter_2'
+    Expressions[152] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressiontexturesampleparameter2d_2'
+    Expressions[156] = MaterialExpressionScalarParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionscalarparameter_4'
+    Expressions[157] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_pillarofgate_01_ma.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.1
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_normal_088'
+        Name = 01.normaltexturemap
+        Group = 04_normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_environ_049'
+        Name = 01.diffusetexturemap
+        Group = 01_diffuse
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_k_electile_02'
+        Name = 01.emissiontexturemap
+        Group = 02_emission
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=05.normalstr, Group=04_normal }
+    CollectedScalarParameters[1] = { Value=1, Name=02.normaluvscale, Group=04_normal }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 02.diffuseuvscale
+        Group = 01_diffuse
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = 02.emissionuvscale
+        Group = 02_emission
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 2
+        Name = 04.emissiontexturemap_power
+        Group = 02_emission
+    }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=0.2, B=0.1, A=5 }
+        Name = 11.lightcolor
+        Group = 01_diffuse
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.15, G=0.25, B=0.2, A=1 }
+        Name = 12.environmentcolor
+        Group = 01_diffuse
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=1, A=0.4 }
+        Name = 03.diffusecolor
+        Group = 01_diffuse
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.1, G=4, B=0.1, A=0.4 }
+        Name = 03.emissioncolor
+        Group = 02_emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

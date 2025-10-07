@@ -1,0 +1,39 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_atypical_043' }
+Expressions[80] =
+{
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_ering_01_ad.materialexpressionscalarparameter_3'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_ering_01_ad.materialexpressionscalarparameter_4'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_ering_01_ad.materialexpressionscalarparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 6
+        Name = polar_tiling
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[1] = { Value=0.5, Name=bias, Group=polarcoordinate }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1.7
+        Name = polar_scale
+        Group = polarcoordinate
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

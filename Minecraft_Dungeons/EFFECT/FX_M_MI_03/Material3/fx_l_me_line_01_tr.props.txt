@@ -1,0 +1,33 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_noise_030' }
+Expressions[42] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_l_me_line_01_tr.materialexpressionscalarparameter_3'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_l_me_line_01_tr.materialexpressionscalarparameter_4'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_l_me_line_01_tr.materialexpressionscalarparameter_5'
+    Expressions[17] = MaterialExpressionScalarParameter'fx_m.fx_l_me_line_01_tr.materialexpressionscalarparameter_7'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_l_me_line_01_tr.materialexpressionscalarparameter_9'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=wave count, Group=wave }
+    CollectedScalarParameters[1] = { Value=0.02, Name=wave strength, Group=wave }
+    CollectedScalarParameters[2] = { Value=0.25, Name=wave speed, Group=wave }
+    CollectedScalarParameters[3] = { Value=0.7, Name=wave count2, Group=wave }
+    CollectedScalarParameters[4] = { Value=-0.12, Name=wave speed2, Group=wave }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

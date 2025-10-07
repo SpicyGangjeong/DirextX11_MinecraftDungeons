@@ -1,0 +1,55 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[1] = Texture2D'fx_j_bullettrail_01_1_xcl'
+    ReferencedTextures[2] = Texture2D'fx_c_line_006_cl'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_018'
+}
+Expressions[86] =
+{
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressionscalarparameter_0'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressionscalarparameter_2'
+    Expressions[76] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[80] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressionscalarparameter_3'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressionscalarparameter_5'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_bullettrail_01_ad.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_018'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = noise_texture
+        Group = noise
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=dissolve_x_tile, Group=dissolve }
+    CollectedScalarParameters[1] = { Value=1, Name=dissolve_y_tile, Group=dissolve }
+    CollectedScalarParameters[2] = { Value=1, Name=noise_x_tile, Group=noise }
+    CollectedScalarParameters[3] = { Value=1, Name=noise_y_tile, Group=noise }
+    CollectedScalarParameters[4] = { Value=0.75, Name=smoke_str, Group=smoke }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

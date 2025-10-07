@@ -1,0 +1,52 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_033'
+}
+Expressions[48] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_m_me_noise_01_tr.materialexpressionscalarparameter_3'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_m_me_noise_01_tr.materialexpressionscalarparameter_2'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_me_noise_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_m_me_noise_01_tr.materialexpressionscalarparameter_0'
+    Expressions[19] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_me_noise_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_m_me_noise_01_tr.materialexpressionscalarparameter_1'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_me_noise_01_tr.materialexpressionstaticswitchparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_033'
+        Name = alphatex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_033'
+        Name = alphatex
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=30, Name=base_alpha_strength, Group=None }
+    CollectedScalarParameters[1] = { Value=0.8, Name=base_alpha_power, Group=None }
+    CollectedScalarParameters[2] = { Value=2, Name=time, Group=None }
+    CollectedScalarParameters[3] = { Value=1.1, Name=fresnel_alpha_power, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

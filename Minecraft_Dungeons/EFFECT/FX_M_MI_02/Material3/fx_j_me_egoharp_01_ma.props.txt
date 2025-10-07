@@ -1,0 +1,33 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.sk_mbd_ech_00_n'
+    ReferencedTextures[1] = Texture2D'tex.sk_mbd_ech_00_s'
+    ReferencedTextures[2] = Texture2D'fx_i_noise_04'
+    ReferencedTextures[3] = Texture2D'tex.sk_mbd_ech_00_d'
+}
+Expressions[73] =
+{
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_j_me_egoharp_01_ma.materialexpressionscalarparameter_1'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_j_me_egoharp_01_ma.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=-0.75, Name=dead, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=fire, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

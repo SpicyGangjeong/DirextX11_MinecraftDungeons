@@ -1,0 +1,86 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_c_flow_003'
+}
+Expressions[124] =
+{
+    Expressions[5] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_25'
+    Expressions[15] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionstaticswitchparameter_16'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_26'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_27'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_28'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionstaticswitchparameter_17'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_29'
+    Expressions[57] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionstaticswitchparameter_18'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_30'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_31'
+    Expressions[87] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionstaticswitchparameter_19'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_32'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_33'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_35'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_37'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_46'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressionscalarparameter_47'
+    Expressions[113] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_screwflowaxisswitch_01_tr.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = center texture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = screw texture
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_flow_003'
+        Name = flow texture
+        Group = None
+    }
+}
+CollectedScalarParameters[13] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.1
+        Name = center emissive intencity
+        Group = None
+    }
+    CollectedScalarParameters[1] = { Value=2, Name=screw tiling, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=screw x tiling, Group=None }
+    CollectedScalarParameters[3] = { Value=-0.5, Name=screw x speed, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=screw y tiling, Group=None }
+    CollectedScalarParameters[5] = { Value=-0.3, Name=screw y speed, Group=None }
+    CollectedScalarParameters[6] = { Value=60, Name=center edge thickness, Group=None }
+    CollectedScalarParameters[7] = { Value=6.5, Name=center thickness, Group=None }
+    CollectedScalarParameters[8] = { Value=2, Name=tail opacity range, Group=None }
+    CollectedScalarParameters[9] = { Value=-0.3, Name=center y speed, Group=None }
+    CollectedScalarParameters[10] = { Value=-0.5, Name=center x speed, Group=None }
+    CollectedScalarParameters[11] = { Value=1, Name=center y tiling, Group=None }
+    CollectedScalarParameters[12] = { Value=0.5, Name=center x tiling, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

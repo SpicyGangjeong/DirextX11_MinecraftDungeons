@@ -1,0 +1,385 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_spherenormal_01'
+    ReferencedTextures[1] = Texture2D'fx_m_normal_compressnormal_04'
+    ReferencedTextures[2] = Texture2D'fx_m_coloraura_01'
+    ReferencedTextures[3] = Texture2D'fx_c_cloud_002_cl'
+    ReferencedTextures[4] = Texture2D'fx_m_smoketile_02'
+    ReferencedTextures[5] = Texture2D'fx_m_smoketile_01'
+}
+Expressions[194] =
+{
+    Expressions[2] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_9'
+    Expressions[3] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_11'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_7'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_8'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_10'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_12'
+    Expressions[17] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_14'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_13'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_14'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_16'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_20'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_23'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_22'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_17'
+    Expressions[47] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_26'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_27'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_26'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_27'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_29'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_30'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_32'
+    Expressions[63] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_29'
+    Expressions[64] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_30'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_33'
+    Expressions[75] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_24'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_34'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_35'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_36'
+    Expressions[90] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_31'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_37'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_39'
+    Expressions[96] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_33'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_40'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_41'
+    Expressions[106] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_43'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_44'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_45'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_47'
+    Expressions[119] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_26'
+    Expressions[124] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_28'
+    Expressions[128] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_30'
+    Expressions[134] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_33'
+    Expressions[139] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_48'
+    Expressions[140] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_50'
+    Expressions[143] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_51'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_52'
+    Expressions[146] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_53'
+    Expressions[151] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_54'
+    Expressions[153] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_55'
+    Expressions[155] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_57'
+    Expressions[157] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_58'
+    Expressions[163] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionstaticswitchparameter_38'
+    Expressions[174] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_59'
+    Expressions[175] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_60'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_0'
+    Expressions[184] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_4'
+    Expressions[187] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_5'
+    Expressions[189] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressiontexturesampleparameter2d_1'
+    Expressions[190] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_9'
+    Expressions[192] = MaterialExpressionScalarParameter'fx_m.fx_m_chaosbrawl_vertexcolorasbasesmoke_01.materialexpressionscalarparameter_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[13] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_normal_compressnormal_04'
+        Name = 01_fakelighttex_tile
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_normal_compressnormal_04'
+        Name = 01_fakelighttex_tile
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_m_spherenormal_01'
+        Name = 01_fakelighttex_axis
+        Group = 01_fakelight
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = 03_smoke_base
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = 03_smoke_base
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_m_smoketile_01'
+        Name = 01_smoketex_base
+        Group = 03_smoke_base
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = None
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = None
+    }
+    CollectedTextureParameters[8] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = None
+    }
+    CollectedTextureParameters[9] =
+    {
+        Texture = Texture2D'fx_m_smoketile_02'
+        Name = 01_smoketex_detail
+        Group = None
+    }
+    CollectedTextureParameters[10] =
+    {
+        Texture = Texture2D'fx_c_cloud_002_cl'
+        Name = 00_alphatex_mask
+        Group = 00_alphamask
+    }
+    CollectedTextureParameters[11] =
+    {
+        Texture = Texture2D'fx_c_cloud_002_cl'
+        Name = 00_alphatex_mask
+        Group = None
+    }
+    CollectedTextureParameters[12] =
+    {
+        Texture = Texture2D'fx_m_coloraura_01'
+        Name = 31_color_tex
+        Group = 04_emisnoise
+    }
+}
+CollectedScalarParameters[39] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.5
+        Name = 02_tile01with02lerp
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.5
+        Name = 03_tile01_uvtile
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 23_tile02_uvtile
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.1
+        Name = 04_tile01_rotatortime
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.2
+        Name = 24_tile02_rotatortime
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[5] = { Value=-50, Name=99_depthscale, Group=99_funtion }
+    CollectedScalarParameters[6] = { Value=1, Name=02_baseuvtile, Group=03_smoke_base }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.5
+        Name = 01_emisnoise01_uvscale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = 21_emisnoise02_uvscale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.2
+        Name = 02_emisnoise01_distortscale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0.2
+        Name = 22_emisnoise02_distortscale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 1
+        Name = 91_emisnoise_speed
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 1
+        Name = 92_emisnoise_scale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 0.3
+        Name = 95_emisnoise_secondarythickness
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 1.25
+        Name = 93_emisnoise_corethickness
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[15] = { Value=0.8, Name=02_maskpower, Group=00_alphamask }
+    CollectedScalarParameters[16] =
+    {
+        Value = 5
+        Name = 03_maskmultiply
+        Group = 00_alphamask
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 2
+        Name = 99_emisnoise_alphamaskpower
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 1
+        Name = 94_emisnoise_coremultiply
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 1
+        Name = 96_emisnoise_secondarymultiply
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 20
+        Name = 97_emisnoise_backgroundthickness
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 0.5
+        Name = 98_emisnoise_backgroundmultiply
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 1
+        Name = 99_emisnoise_alphamaskmultiply
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[23] =
+    {
+        Value = 1
+        Name = 05_tile01_speed
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[24] =
+    {
+        Value = 1
+        Name = 25_tile02_speed
+        Group = 02_fakelight_tiletexture
+    }
+    CollectedScalarParameters[25] =
+    {
+        Value = 0.15
+        Name = 02_baseuvdistort
+        Group = 03_smoke_base
+    }
+    CollectedScalarParameters[26] =
+    {
+        Value = 0
+        Name = 99_emisnoise_dissolvetest//default=0
+        Group = 99_funtion
+    }
+    CollectedScalarParameters[27] =
+    {
+        Value = 0
+        Name = 99_alpha_dissolvetest//default=0
+        Group = 99_funtion
+    }
+    CollectedScalarParameters[28] =
+    {
+        Value = 0
+        Name = 09_base_desaturation
+        Group = 03_smoke_base
+    }
+    CollectedScalarParameters[29] =
+    {
+        Value = 0
+        Name = 99_emisnoise_desaturation
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[30] = { Value=1, Name=10_base_power, Group=03_smoke_base }
+    CollectedScalarParameters[31] =
+    {
+        Value = 0.1
+        Name = 04_alphatex_distortscale
+        Group = 00_alphamask
+    }
+    CollectedScalarParameters[32] =
+    {
+        Value = 1
+        Name = 10_alpha_dissolve01_tile
+        Group = 00_alphamask
+    }
+    CollectedScalarParameters[33] =
+    {
+        Value = 1
+        Name = 10_alpha_dissolve02_tile
+        Group = 00_alphamask
+    }
+    CollectedScalarParameters[34] =
+    {
+        Value = 0.05
+        Name = 10_alphadistortscale
+        Group = 00_alphamask
+    }
+    CollectedScalarParameters[35] =
+    {
+        Value = 1
+        Name = 32_color_distorttile
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[36] =
+    {
+        Value = 0.2
+        Name = 31_color_distortscale
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[37] =
+    {
+        Value = 0
+        Name = 34_color_desaturation
+        Group = 04_emisnoise
+    }
+    CollectedScalarParameters[38] =
+    {
+        Value = 0.5
+        Name = 33_color_power
+        Group = 04_emisnoise
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

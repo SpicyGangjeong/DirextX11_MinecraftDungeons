@@ -1,0 +1,41 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[2] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[4] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[5] = Texture2D'fx_j_risingcolor_01'
+}
+Expressions[106] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_s_riper_base_01.materialexpressionscalarparameter_6'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_s_riper_base_01.materialexpressionscalarparameter_36'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_s_riper_base_01.materialexpressionscalarparameter_37'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_s_riper_base_01.materialexpressionscalarparameter_38'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_m.fx_s_riper_base_01.materialexpressionscalarparameter_46'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.001, Name=blur distance, Group=blur }
+    CollectedScalarParameters[1] = { Value=0.55, Name=zoom_coord, Group=None }
+    CollectedScalarParameters[2] = { Value=2, Name=radial_coord, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[4] = { Value=0.8, Name=desaturation, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

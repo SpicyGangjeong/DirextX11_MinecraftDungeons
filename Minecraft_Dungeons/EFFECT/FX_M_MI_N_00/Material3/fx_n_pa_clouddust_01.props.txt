@@ -1,0 +1,53 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_cloud_012'
+    ReferencedTextures[1] = Texture2D'fx_e_noise_003'
+    ReferencedTextures[2] = Texture2D'fx_e_cloud_004_cl'
+}
+Expressions[48] =
+{
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_clouddust_01.materialexpressiontexturesampleparameter2d_0'
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_clouddust_01.materialexpressiontexturesampleparameter2d_1'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_clouddust_01.materialexpressionscalarparameter_0'
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_clouddust_01.materialexpressiontexturesampleparameter2d_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_cloud_004_cl'
+        Name = dissolve_tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_e_noise_003'
+        Name = noise_tex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_cloud_012'
+        Name = emissive_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=22, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

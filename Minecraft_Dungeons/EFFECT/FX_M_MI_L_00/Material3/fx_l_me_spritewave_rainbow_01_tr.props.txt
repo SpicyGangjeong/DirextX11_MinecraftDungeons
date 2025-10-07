@@ -1,0 +1,338 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_noise_008'
+    ReferencedTextures[1] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[3] = Texture2D'fx_k_auraline_08'
+    ReferencedTextures[4] = Texture2D'fx_c_noise_009'
+}
+Expressions[179] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_72'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_80'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_79'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_78'
+    Expressions[23] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_26'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_81'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_86'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_87'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_85'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_84'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_83'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_77'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_76'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_75'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_73'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_65'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_64'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_63'
+    Expressions[52] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_18'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_61'
+    Expressions[58] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_62'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_59'
+    Expressions[65] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_8'
+    Expressions[69] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[70] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_7'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_6'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_5'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_4'
+    Expressions[77] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[78] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_60'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_58'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_57'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_55'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_50'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_56'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_53'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_49'
+    Expressions[114] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_48'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_47'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_46'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_2'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_1'
+    Expressions[124] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_0'
+    Expressions[131] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[134] = MaterialExpressionVectorParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionvectorparameter_1'
+    Expressions[140] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_82'
+    Expressions[146] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_54'
+    Expressions[147] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[149] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[152] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_21'
+    Expressions[153] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_19'
+    Expressions[154] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_17'
+    Expressions[155] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_15'
+    Expressions[157] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_51'
+    Expressions[159] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_52'
+    Expressions[173] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_3'
+    Expressions[175] = MaterialExpressionScalarParameter'fx_m.fx_l_me_spritewave_rainbow_01_tr.materialexpressionscalarparameter_9'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_auraline_08'
+        Name = dissolve_tex_01
+        Group = dissolve
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_030'
+        Name = noisedissolve_tex
+        Group = dissolve
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_m_noise_008'
+        Name = uv_noise_tex
+        Group = uv_noise
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_m_noise_008'
+        Name = uv_noise_tex
+        Group = uv_noise
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_m_noise_001'
+        Name = uv_noise_tex_02
+        Group = uv_noise
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_m_noise_008'
+        Name = emissivetex02
+        Group = emissive
+    }
+}
+CollectedScalarParameters[49] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 15
+        Name = maintex_alpha_strength
+        Group = maintex
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 100
+        Name = dissolve_hardness
+        Group = dissolve
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = -0.1
+        Name = dissolvetex_move_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[3] = { Value=0, Name=dissolvetex_move_x, Group=dissolve }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = dissolvetex_rotator
+        Group = dissolve
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.1
+        Name = noisedissolvetex_strength
+        Group = dissolve
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = noisetodisslovetex_01_tile_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 6
+        Name = noisetodisslovetex_01_tile_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.5
+        Name = noisetodisslovetex_01_panspeed_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0
+        Name = noisetodisslovetex_01_panspeed_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = disslovetex_01_tile_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 3
+        Name = disslovetex_01_tile_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0
+        Name = disslovetex_01_panspeed_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = -1.5
+        Name = disslovetex_01_panspeed_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[14] = { Value=4, Name=maintex_rotator, Group=maintex }
+    CollectedScalarParameters[15] = { Value=0, Name=maintex_move_y, Group=maintex }
+    CollectedScalarParameters[16] = { Value=0.2, Name=maintex_move_x, Group=maintex }
+    CollectedScalarParameters[17] = { Value=-1.1, Name=uv_noise_velue, Group=uv_noise }
+    CollectedScalarParameters[18] = { Value=0.36, Name=uvnoise_move_y, Group=uv_noise }
+    CollectedScalarParameters[19] = { Value=0.959, Name=uvnoise_move_x, Group=uv_noise }
+    CollectedScalarParameters[20] =
+    {
+        Value = 0.1
+        Name = uv_noise_02_strength
+        Group = uv_noise
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = uv_noisetex_tile_02_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 3
+        Name = uv_noisetex_tile_02_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[23] =
+    {
+        Value = 0
+        Name = uv_noisetex_pan_02_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[24] =
+    {
+        Value = -0.2
+        Name = uv_noisetex_pan_02_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[25] = { Value=1, Name=uv_noisetex_tile_y, Group=uv_noise }
+    CollectedScalarParameters[26] = { Value=3, Name=uv_noisetex_tile_x, Group=uv_noise }
+    CollectedScalarParameters[27] = { Value=0, Name=uv_noisetex_pan_y, Group=uv_noise }
+    CollectedScalarParameters[28] = { Value=0, Name=uv_noisetex_pan_x, Group=uv_noise }
+    CollectedScalarParameters[29] = { Value=4, Name=maintex_rotator, Group=maintex }
+    CollectedScalarParameters[30] =
+    {
+        Value = 0
+        Name = maintex_dynamicpan_y_velue
+        Group = maintex
+    }
+    CollectedScalarParameters[31] =
+    {
+        Value = 0.2
+        Name = maintex_dynamicpan_x_velue
+        Group = maintex
+    }
+    CollectedScalarParameters[32] = { Value=1, Name=maintex_tile_y, Group=maintex }
+    CollectedScalarParameters[33] = { Value=4, Name=maintex_tile_x, Group=maintex }
+    CollectedScalarParameters[34] = { Value=0, Name=maintex_panspeed_y, Group=maintex }
+    CollectedScalarParameters[35] =
+    {
+        Value = 0.7
+        Name = maintex_panspeed_x
+        Group = maintex
+    }
+    CollectedScalarParameters[36] =
+    {
+        Value = 1
+        Name = spheremask_strength_max
+        Group = None
+    }
+    CollectedScalarParameters[37] =
+    {
+        Value = 0
+        Name = spheremask_strength_min
+        Group = None
+    }
+    CollectedScalarParameters[38] = { Value=15, Name=spheremask_strength, Group=None }
+    CollectedScalarParameters[39] = { Value=1.1, Name=edge_thin, Group=dissolve }
+    CollectedScalarParameters[40] = { Value=1, Name=emissive_base, Group=emissive }
+    CollectedScalarParameters[41] =
+    {
+        Value = 0.5
+        Name = emissivetex02_tile_y
+        Group = emissive
+    }
+    CollectedScalarParameters[42] =
+    {
+        Value = 2
+        Name = emissivetex02_tile_x
+        Group = emissive
+    }
+    CollectedScalarParameters[43] =
+    {
+        Value = 0.1
+        Name = emissivetex02_panspeed_y
+        Group = emissive
+    }
+    CollectedScalarParameters[44] =
+    {
+        Value = -0.2
+        Name = emissivetex02_panspeed_x
+        Group = emissive
+    }
+    CollectedScalarParameters[45] =
+    {
+        Value = 20
+        Name = emissive_core_strength
+        Group = emissive
+    }
+    CollectedScalarParameters[46] =
+    {
+        Value = 1.5
+        Name = emissive_core_power
+        Group = emissive
+    }
+    CollectedScalarParameters[47] =
+    {
+        Value = 6
+        Name = 11.gradient_hardness
+        Group = 03_dissolve
+    }
+    CollectedScalarParameters[48] = { Value=7, Name=00.rotateuv, Group=03_dissolve }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=55, G=55, B=55, A=1 }
+        Name = edge_color
+        Group = dissolve
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -16,6 +16,7 @@
 #include "VIBuffer_ChunkTerrain.h"
 #include "VIBuffer_CellDot.h"
 #include "Collider.h"
+#include "VIBuffer_Trail.h"
 
 NS_BEGIN(Engine)
 class CGameInstance;

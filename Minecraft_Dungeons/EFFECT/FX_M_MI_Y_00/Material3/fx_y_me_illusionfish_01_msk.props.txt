@@ -1,0 +1,141 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_009'
+    ReferencedTextures[1] = Texture2D'tex.pr_dpcr_00_d'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+}
+Expressions[166] =
+{
+    Expressions[3] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_8'
+    Expressions[7] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_7'
+    Expressions[11] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_6'
+    Expressions[16] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_4'
+    Expressions[46] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_5'
+    Expressions[50] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_3'
+    Expressions[54] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_1'
+    Expressions[59] = MaterialExpressionVectorParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionvectorparameter_2'
+    Expressions[116] = MaterialExpressionStaticSwitchParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionstaticswitchparameter_3'
+    Expressions[130] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_y_me_illusionfish_01_msk.materialexpressiontexturesampleparameter2d_0'
+    Expressions[132] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_y_me_illusionfish_01_msk.materialexpressiontexturesampleparameter2d_1'
+    Expressions[139] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_0'
+    Expressions[140] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_1'
+    Expressions[141] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_2'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_5'
+    Expressions[146] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_6'
+    Expressions[147] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_8'
+    Expressions[148] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_9'
+    Expressions[149] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_11'
+    Expressions[150] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_14'
+    Expressions[151] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_16'
+    Expressions[152] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_21'
+    Expressions[153] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_22'
+    Expressions[154] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_23'
+    Expressions[156] = MaterialExpressionScalarParameter'fx_m.fx_y_me_illusionfish_01_msk.materialexpressionscalarparameter_24'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.pr_dpcr_00_d'
+        Name = 01.diffusemap
+        Group = 01_diffuse
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = 01.emissivemap
+        Group = 02_emission
+    }
+}
+CollectedScalarParameters[14] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=02.emissive_str, Group=02_emission }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.5
+        Name = 03.emissive_pow
+        Group = 02_emission
+    }
+    CollectedScalarParameters[2] = { Value=0, Name=04.emmisve_des, Group=02_emission }
+    CollectedScalarParameters[3] = { Value=1, Name=02.diffuse_str, Group=01_diffuse }
+    CollectedScalarParameters[4] = { Value=1, Name=03.diffuse_pow, Group=01_diffuse }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.01
+        Name = 04.diffuse_des
+        Group = 01_diffuse
+    }
+    CollectedScalarParameters[6] = { Value=0.5, Name=05.map_xtile, Group=02_emission }
+    CollectedScalarParameters[7] = { Value=0.5, Name=06.map_ytile, Group=02_emission }
+    CollectedScalarParameters[8] = { Value=0, Name=07.map_xpan, Group=02_emission }
+    CollectedScalarParameters[9] = { Value=0.1, Name=07.map_ypan, Group=02_emission }
+    CollectedScalarParameters[10] = { Value=0, Name=07.map_xpan, Group=01_diffuse }
+    CollectedScalarParameters[11] = { Value=0.1, Name=07.map_ypan, Group=01_diffuse }
+    CollectedScalarParameters[12] = { Value=0.5, Name=05.map_xtile, Group=01_diffuse }
+    CollectedScalarParameters[13] = { Value=0.5, Name=06.map_ytile, Group=01_diffuse }
+}
+CollectedVectorParameters[8] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=5, B=5, A=0 }
+        Name = 14.xyz.str
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=0 }
+        Name = 13.xyz.timescale
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.001, G=0.001, B=0.001, A=0 }
+        Name = 11.xyz.uvscale
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = 12.xyz.uvoffset
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=5, G=5, B=5, A=0 }
+        Name = 04.vertexcolor.xyz.str
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=1, G=1, B=1, A=0 }
+        Name = 03.vertexcolor.xyz.timescale
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=0.001, G=0.001, B=0.001, A=0 }
+        Name = 01.vertexcolor.xyz.uvscale
+        Group = 10_worldposition
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = 02.vertexcolor.xyz.uvoffset
+        Group = 10_worldposition
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

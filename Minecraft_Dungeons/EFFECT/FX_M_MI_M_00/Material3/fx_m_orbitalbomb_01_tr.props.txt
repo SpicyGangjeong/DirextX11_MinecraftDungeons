@@ -1,0 +1,46 @@
+TwoSided = true
+bDisableDepthTest = true
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_symbol_029_cl'
+    ReferencedTextures[1] = Texture2D'fx_d_line_001_1'
+    ReferencedTextures[2] = Texture2D'fx_d_typical_004'
+}
+Expressions[96] =
+{
+    Expressions[40] = MaterialExpressionVectorParameter'fx_m.fx_m_orbitalbomb_01_tr.materialexpressionvectorparameter_5'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_m_orbitalbomb_01_tr.materialexpressionscalarparameter_0'
+    Expressions[88] = MaterialExpressionVectorParameter'fx_m.fx_m_orbitalbomb_01_tr.materialexpressionvectorparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=-1, Name=01.timescale, Group=03_time }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1.5, B=3, A=1 }
+        Name = 03.ringcolor
+        Group = 02_color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=0.5, B=0.5, A=1 }
+        Name = 03.ringcolor_core
+        Group = 02_color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

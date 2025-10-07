@@ -1,0 +1,91 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_atypical_020'
+    ReferencedTextures[1] = Texture2D'fx_c_line_001'
+}
+Expressions[115] =
+{
+    Expressions[62] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_21'
+    Expressions[63] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_22'
+    Expressions[64] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_24'
+    Expressions[66] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_26'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_11'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_12'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_13'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_14'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_15'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_16'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_17'
+    Expressions[77] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_28'
+    Expressions[78] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_30'
+    Expressions[79] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_32'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_18'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_19'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_20'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_22'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionscalarparameter_0'
+    Expressions[91] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_1'
+    Expressions[100] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_3'
+    Expressions[110] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_po_filmnoise_01.materialexpressionstaticswitchparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=1.5, Name=circleedge hardness, Group=alpha }
+    CollectedScalarParameters[1] = { Value=20, Name=circle radius, Group=alpha }
+    CollectedScalarParameters[2] = { Value=1, Name=noise speed, Group=all }
+    CollectedScalarParameters[3] = { Value=0, Name=channel spread range, Group=all }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.7
+        Name = r channel strength
+        Group = r_channel
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.9
+        Name = g channel strength
+        Group = g_channel
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = b channel strength
+        Group = b_channel
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.003
+        Name = r noise strength
+        Group = r_channel
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.01
+        Name = g noise strength
+        Group = g_channel
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.01
+        Name = b noise strength
+        Group = b_channel
+    }
+    CollectedScalarParameters[10] = { Value=1, Name=desaturation value, Group=all }
+    CollectedScalarParameters[11] = { Value=1, Name=opacity, Group=alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -4,8 +4,10 @@
 matrix g_matWorld, g_matView, g_matProj;
 
 float g_fFar;
+float g_fTime;
 
 texture2D g_DiffuseTexture;
+texture2D g_MaskingTexture;
 
 struct VS_IN
 {
@@ -73,9 +75,60 @@ PS_OUT PS_MAIN(PS_IN In)
     return Out;
 }
 
+struct VS_OUT_EFFECT
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_IN_EFFECT
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_OUT_EFFECT
+{
+    float4 vColor : SV_TARGET0;
+};
+
+VS_OUT_EFFECT VS_EFFECT(VS_IN In)
+{
+    VS_OUT_EFFECT Out;
+  
+    matrix matWV, matWVP;
+    
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vTexcoord = In.vTexcoord;
+
+    return Out;
+}
+
+PS_OUT_EFFECT PS_EFFECT(PS_IN_EFFECT In)
+{
+    PS_OUT_EFFECT Out;
+    
+    float2 uv = In.vTexcoord;
+    //uv.x += g_fTime;
+    //float fAngle = g_fTime; // 회전 속도
+    //float s = sin(fAngle);
+    //float c = cos(fAngle);
+    //float2x2 rotMat = float2x2(c, -s, s, c);
+    //uv = mul(uv - 0.5f, rotMat) + 0.5f;
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, uv);
+    clip(vMasking.r - 0.01f);
+
+    vDiffuse.a = vDiffuse.a * vMasking.r;
+    Out.vColor = vDiffuse;
+    
+    return Out;
+}
+
 technique11 MeshTechnique11
 {
-    pass MeshPass
+    pass MeshPass // 0
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_Default, 0);
@@ -85,7 +138,7 @@ technique11 MeshTechnique11
         PixelShader = compile ps_5_0 PS_MAIN();
     }
 
-    pass RS_NocullPass
+    pass RS_NocullPass // 1
     {
         SetRasterizerState(RS_Nocull);
         SetDepthStencilState(DSS_Default, 0);
@@ -95,7 +148,7 @@ technique11 MeshTechnique11
         PixelShader = compile ps_5_0 PS_MAIN();
     }
  
-    pass CubePass
+    pass CubePass // 2
     {
         SetRasterizerState(RS_Nocull_Wireframe);
         SetDepthStencilState(DSS_Default, 0);
@@ -105,7 +158,7 @@ technique11 MeshTechnique11
         PixelShader = compile ps_5_0 PS_MAIN();
     }
 
-    pass ALPHABlendPass
+    pass ALPHABlendPass // 3
     {
         SetRasterizerState(RS_Nocull_Wireframe);
         SetDepthStencilState(DSS_Default, 0);
@@ -113,5 +166,16 @@ technique11 MeshTechnique11
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
+    }
+
+
+    pass EffectPass // 4
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_EFFECT();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_EFFECT();
     }
 }

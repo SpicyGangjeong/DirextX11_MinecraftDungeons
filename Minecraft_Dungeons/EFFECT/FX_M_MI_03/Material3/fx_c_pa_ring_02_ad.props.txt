@@ -1,0 +1,40 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_ring_004'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_006'
+}
+Expressions[28] =
+{
+    Expressions[16] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_ring_02_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[20] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_1'
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_9'
+    Expressions[24] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_10'
+    Expressions[25] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_12'
+    Expressions[27] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_ring_02_ad.materialexpressionstaticswitchparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_b_ring_004'
+        Name = circletexture
+        Group = None
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

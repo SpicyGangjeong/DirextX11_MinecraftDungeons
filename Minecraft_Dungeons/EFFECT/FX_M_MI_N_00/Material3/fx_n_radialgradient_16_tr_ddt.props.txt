@@ -1,0 +1,115 @@
+TwoSided = false
+bDisableDepthTest = true
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_fire_013' }
+Expressions[157] =
+{
+    Expressions[45] = MaterialExpressionVectorParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionvectorparameter_4'
+    Expressions[48] = MaterialExpressionVectorParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionvectorparameter_0'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_4'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_3'
+    Expressions[69] = MaterialExpressionStaticSwitchParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionstaticswitchparameter_12'
+    Expressions[72] = MaterialExpressionTextureSampleParameter2D'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressiontexturesampleparameter2d_4'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_2'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_1'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_0'
+    Expressions[84] = MaterialExpressionTextureSampleParameter2D'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressiontexturesampleparameter2d_3'
+    Expressions[89] = MaterialExpressionTextureSampleParameter2D'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressiontexturesampleparameter2d_2'
+    Expressions[93] = MaterialExpressionTextureSampleParameter2D'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressiontexturesampleparameter2d_0'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_27'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_28'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_30'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_29'
+    Expressions[112] = MaterialExpressionStaticSwitchParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionstaticswitchparameter_7'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_31'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_32'
+    Expressions[119] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_33'
+    Expressions[131] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_34'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_35'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_36'
+    Expressions[146] = MaterialExpressionStaticSwitchParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionstaticswitchparameter_8'
+    Expressions[147] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_37'
+    Expressions[153] = MaterialExpressionVectorParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionvectorparameter_7'
+    Expressions[154] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_50'
+    Expressions[156] = MaterialExpressionScalarParameter'fx_ddt.fx_n_radialgradient_16_tr_ddt.materialexpressionscalarparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fire_013'
+        Name = tex01
+        Group = tex01
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_fire_013'
+        Name = tex01
+        Group = tex01
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_fire_013'
+        Name = tex01
+        Group = tex01
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_fire_013'
+        Name = tex01
+        Group = tex01
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] = { Value=70, Name=line1_stroke, Group=None }
+    CollectedScalarParameters[1] = { Value=0.5, Name=str, Group=None }
+    CollectedScalarParameters[2] = { Value=0.4, Name=speed, Group=None }
+    CollectedScalarParameters[3] = { Value=0.2, Name=tex_v, Group=None }
+    CollectedScalarParameters[4] = { Value=0.2, Name=tex_u, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=main_power, Group=main_tex }
+    CollectedScalarParameters[6] = { Value=7, Name=main_str, Group=main_tex }
+    CollectedScalarParameters[7] = { Value=0.12, Name=main_tex_vpos, Group=main_tex }
+    CollectedScalarParameters[8] = { Value=0, Name=main_tex_upos, Group=main_tex }
+    CollectedScalarParameters[9] = { Value=2, Name=main_v_panner, Group=main_tex }
+    CollectedScalarParameters[10] = { Value=0.5, Name=main_v_coord, Group=main_tex }
+    CollectedScalarParameters[11] = { Value=1, Name=curve_power, Group=main_tex }
+    CollectedScalarParameters[12] = { Value=0, Name=2nd x position, Group=None }
+    CollectedScalarParameters[13] = { Value=0, Name=twist_str, Group=main_tex }
+    CollectedScalarParameters[14] = { Value=1.5, Name=main_ucoord, Group=main_tex }
+    CollectedScalarParameters[15] = { Value=0.2, Name=main_tex_upanner, Group=main_tex }
+    CollectedScalarParameters[16] = { Value=3, Name=ring_pow, Group=None }
+    CollectedScalarParameters[17] = { Value=0, Name=rot, Group=None }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=13, G=3, B=1, A=1 }
+        Name = line2_color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=150, G=10, B=1, A=1 }
+        Name = line_color
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=15, G=3, B=1, A=1 }
+        Name = main_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

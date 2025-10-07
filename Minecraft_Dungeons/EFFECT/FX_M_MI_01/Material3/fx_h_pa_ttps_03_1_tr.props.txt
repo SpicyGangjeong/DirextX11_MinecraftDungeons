@@ -1,0 +1,56 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_002'
+    ReferencedTextures[2] = Texture2D'fx_h_hit_01_1'
+}
+Expressions[45] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_ttps_03_1_tr.materialexpressionscalarparameter_4'
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_ttps_03_1_tr.materialexpressionscalarparameter_5'
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_ttps_03_1_tr.materialexpressionscalarparameter_6'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_ttps_03_1_tr.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 2
+        Name = tex_alpha_01_r_tile
+        Group = tex_alpha_01
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = tex_alpha_01_g_tile
+        Group = tex_flow
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 3
+        Name = tex_alpha_02_r_tile
+        Group = tex_alpha_01
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 2
+        Name = tex_alpha_02_g_tile
+        Group = tex_flow
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

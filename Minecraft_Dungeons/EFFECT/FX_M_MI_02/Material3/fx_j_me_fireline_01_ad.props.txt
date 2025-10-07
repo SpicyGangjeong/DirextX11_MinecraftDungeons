@@ -1,0 +1,55 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_electric_009'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[2] = Texture2D'fx_d_hit_004_cl'
+}
+Expressions[43] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_j_me_fireline_01_ad.materialexpressionscalarparameter_1'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_j_me_fireline_01_ad.materialexpressionscalarparameter_2'
+    Expressions[18] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_fireline_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[19] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_fireline_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_fireline_01_ad.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_hit_004_cl'
+        Name = emissive_tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_hit_004_cl'
+        Name = emissive_tex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_electric_009'
+        Name = emissiveflow_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=tilingx, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=tilingy, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -46,6 +46,7 @@ private:
 	HRESULT Loading_For_MapViewer();
 	HRESULT Loading_For_ObjectViewer();
 	HRESULT Loading_For_CombinedViewer();
+	HRESULT Loading_For_Effect();
 
 
 

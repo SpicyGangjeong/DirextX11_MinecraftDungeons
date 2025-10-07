@@ -1,0 +1,185 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_03_n'
+    ReferencedTextures[1] = Texture2D'fx_k_auraline_08'
+    ReferencedTextures[2] = Texture2D'fx_i_atypical_03_ycl'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_042_1_cl'
+}
+Expressions[186] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_13'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_12'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_11'
+    Expressions[54] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_17'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_4'
+    Expressions[68] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_37'
+    Expressions[97] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_39'
+    Expressions[103] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[106] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_10'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_41'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_40'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_42'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_43'
+    Expressions[125] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_44'
+    Expressions[127] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_8'
+    Expressions[131] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_1'
+    Expressions[134] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[137] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[139] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[145] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionvectorparameter_1'
+    Expressions[158] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[161] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[164] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_22'
+    Expressions[166] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_21'
+    Expressions[169] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionvectorparameter_3'
+    Expressions[171] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_20'
+    Expressions[173] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_19'
+    Expressions[174] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[179] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_7'
+    Expressions[182] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_5'
+    Expressions[183] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bloodfog_trail_01_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_ycl'
+        Name = 01.alphamap
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_flow_03_n'
+        Name = 01.uvdistortionmap
+        Group = 08_uv
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_k_auraline_08'
+        Name = 02.alphamap2
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_d_atypical_010'
+        Name = 01.specmap
+        Group = 06_specullar
+    }
+}
+CollectedScalarParameters[21] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = 13.wn.amplitute
+        Group = 07_worldposition
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.5
+        Name = 12.wn.timescale
+        Group = 07_worldposition
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 11.wn.frequency
+        Group = 07_worldposition
+    }
+    CollectedScalarParameters[3] = { Value=0, Name=29.cmap.direct, Group=01_alpha }
+    CollectedScalarParameters[4] = { Value=0, Name=11.bias, Group=01_alpha }
+    CollectedScalarParameters[5] = { Value=0.1, Name=00.uvdistortionstr, Group=08_uv }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1.5
+        Name = 04.uvdistortion.xscale
+        Group = 08_uv
+    }
+    CollectedScalarParameters[7] = { Value=0, Name=03.uvdistortion.ypan, Group=08_uv }
+    CollectedScalarParameters[8] =
+    {
+        Value = -0.1
+        Name = 02.uvdistortion.xpan
+        Group = 08_uv
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = -0.2
+        Name = 05.alphamap.xpanning
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[10] = { Value=0.03, Name=12.waveampli, Group=08_uv }
+    CollectedScalarParameters[11] = { Value=0.5, Name=11.wavetimescale, Group=08_uv }
+    CollectedScalarParameters[12] = { Value=1, Name=10.wavexscale, Group=08_uv }
+    CollectedScalarParameters[13] = { Value=1, Name=04.alphamap.xscale, Group=01_alpha }
+    CollectedScalarParameters[14] = { Value=1, Name=22.fresnal_str, Group=06_specullar }
+    CollectedScalarParameters[15] =
+    {
+        Value = 1
+        Name = 21.fresnal_power
+        Group = 06_specullar
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 1
+        Name = 08.specmap_power
+        Group = 06_specullar
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0
+        Name = 07.desaturation
+        Group = 06_specullar
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 0.25
+        Name = 02.specmap_str
+        Group = 06_specullar
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 1
+        Name = 06_specmap_uvscale.y
+        Group = 06_specullar
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 1
+        Name = 05_specmap_uvscale.x
+        Group = 06_specullar
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.230664, G=0.25, B=0.243555, A=1 }
+        Name = 01.smokecolor
+        Group = 02_emissive
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 09.specmap_color
+        Group = 06_specullar
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,14 @@
+BodySetup = None
+UseSimpleLineCollision = false
+UseSimpleBoxCollision = false
+UseSimpleRigidBodyCollision = false
+UseFullPrecisionUVs = false
+Bounds =
+{
+    Origin = { X=7.62939e-06, Y=0, Z=149.933 }
+    BoxExtent = { X=73.9242, Y=79.7579, Z=160.318 }
+    SphereRadius = 178.96
+}
+CanCompressPositions = false
+CanStripNormalsAndTangents = false
+InternalVersion = 18

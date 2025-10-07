@@ -47,6 +47,8 @@ void CWeapon_Steve::Update(_float fTimeDelta)
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
+
+	m_pTrailCom->Update_Trail(socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CWeapon_Steve::Late_Update(_float fTimeDelta)
@@ -83,7 +85,20 @@ HRESULT CWeapon_Steve::Render()
 			return E_FAIL;
 		}
 	}
-
+	_float4x4 matIden = {};
+	XMStoreFloat4x4(&matIden, XMMatrixIdentity());
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &matIden))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Begin(1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTrailCom->Bind_Resources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTrailCom->Render())) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -99,17 +114,20 @@ HRESULT CWeapon_Steve::Ready_Components(void* pArg)
 	}
 	/* Com_Model */
 	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
-		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Dagger"))))) {
+		&m_pModelCom, m_pGameInstance->Find_Model_Desc(TEXT("Desc_Dagger"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
-		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Effects(FX_MESH)))) {
+		&m_pShaderCom, m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 
+	if (FAILED(Add_Component<CVIBuffer_Trail>(g_iStaticLevel, &m_pTrailCom))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -159,6 +177,7 @@ void CWeapon_Steve::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pTrailCom);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

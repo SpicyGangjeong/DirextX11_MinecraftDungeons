@@ -1,0 +1,26 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_n_fluid_014_1' }
+Expressions[7] =
+{
+    Expressions[1] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_aura_test.materialexpressionstaticswitchparameter_0'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_aura_test.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=100, Name=depth_bias, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

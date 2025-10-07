@@ -1,0 +1,47 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_liquid_02'
+    ReferencedTextures[1] = Texture2D'fx_d_environ_035'
+}
+Expressions[155] =
+{
+    Expressions[79] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_7'
+    Expressions[110] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_5'
+    Expressions[111] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_6'
+    Expressions[112] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_8'
+    Expressions[113] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_9'
+    Expressions[115] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_10'
+    Expressions[126] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_15'
+    Expressions[127] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_16'
+    Expressions[128] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_17'
+    Expressions[129] = MaterialExpressionScalarParameter'displace_test_03.materialexpressionscalarparameter_18'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.2
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[1] = { Value=1.5, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[2] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[3] = { Value=2, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[4] = { Value=0.2, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[5] = { Value=-0.3, Name=flow_pan_v, Group=flow }
+    CollectedScalarParameters[6] = { Value=0.5, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[7] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[8] = { Value=0.5, Name=opacity_scale, Group=opacity }
+    CollectedScalarParameters[9] = { Value=1, Name=opacity_bias, Group=opacity }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

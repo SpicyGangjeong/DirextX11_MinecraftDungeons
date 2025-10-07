@@ -1,0 +1,47 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'tex.hexar03' }
+Expressions[20] =
+{
+    Expressions[6] = MaterialExpressionVectorParameter'test.fx_scan02.materialexpressionvectorparameter_0'
+    Expressions[7] = MaterialExpressionScalarParameter'test.fx_scan02.materialexpressionscalarparameter_0'
+    Expressions[11] = MaterialExpressionScalarParameter'test.fx_scan02.materialexpressionscalarparameter_1'
+    Expressions[18] = MaterialExpressionScalarParameter'test.fx_scan02.materialexpressionscalarparameter_2'
+    Expressions[19] = MaterialExpressionTextureSampleParameter2D'test.fx_scan02.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.hexar03'
+        Name = tex
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=10, Name=intensity, Group=None }
+    CollectedScalarParameters[1] = { Value=0.01, Name=tile, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=bias, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=1, A=1 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

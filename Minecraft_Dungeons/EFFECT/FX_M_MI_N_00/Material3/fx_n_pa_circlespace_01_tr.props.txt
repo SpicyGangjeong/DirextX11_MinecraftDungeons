@@ -1,0 +1,81 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_055'
+    ReferencedTextures[1] = Texture2D'fx_m_watertile_001'
+}
+Expressions[139] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_2'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_3'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_9'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_8'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_7'
+    Expressions[59] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circlespace_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_4'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_0'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_6'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circlespace_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_10'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_11'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_30'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_32'
+    Expressions[99] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_31'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circlespace_01_tr.materialexpressionscalarparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_watertile_001'
+        Name = maintexture
+        Group = main
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_watertile_001'
+        Name = subtexture
+        Group = sub
+    }
+}
+CollectedScalarParameters[14] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = 02.nearbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 800
+        Name = 01.farbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[2] = { Value=-30, Name=01.depth, Group=05_uv }
+    CollectedScalarParameters[3] = { Value=-0.1, Name=22.uv_offset.y, Group=05_uv }
+    CollectedScalarParameters[4] = { Value=0, Name=21.uv_offset.x, Group=05_uv }
+    CollectedScalarParameters[5] = { Value=0.05, Name=v_coord, Group=main }
+    CollectedScalarParameters[6] = { Value=4, Name=v_power, Group=main }
+    CollectedScalarParameters[7] = { Value=8, Name=u_coord, Group=main }
+    CollectedScalarParameters[8] = { Value=0.05, Name=v_coord, Group=sub }
+    CollectedScalarParameters[9] = { Value=4, Name=v_power, Group=sub }
+    CollectedScalarParameters[10] = { Value=-30, Name=01.depth, Group=05_uv }
+    CollectedScalarParameters[11] = { Value=-0.1, Name=22.uv_offset.y, Group=05_uv }
+    CollectedScalarParameters[12] = { Value=0, Name=21.uv_offset.x, Group=05_uv }
+    CollectedScalarParameters[13] = { Value=8, Name=u_coord, Group=sub }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

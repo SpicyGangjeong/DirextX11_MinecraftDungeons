@@ -1,0 +1,337 @@
+LODInfo[3] =
+{
+    LODInfo[0] =
+    {
+        DisplayFactor = 1
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[8] =
+        {
+            bEnableShadowCasting[0] = true
+            bEnableShadowCasting[1] = true
+            bEnableShadowCasting[2] = true
+            bEnableShadowCasting[3] = true
+            bEnableShadowCasting[4] = true
+            bEnableShadowCasting[5] = true
+            bEnableShadowCasting[6] = true
+            bEnableShadowCasting[7] = true
+        }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+    LODInfo[1] =
+    {
+        DisplayFactor = 0.333333
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[8] =
+        {
+            bEnableShadowCasting[0] = true
+            bEnableShadowCasting[1] = true
+            bEnableShadowCasting[2] = true
+            bEnableShadowCasting[3] = true
+            bEnableShadowCasting[4] = true
+            bEnableShadowCasting[5] = true
+            bEnableShadowCasting[6] = true
+            bEnableShadowCasting[7] = true
+        }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+    LODInfo[2] =
+    {
+        DisplayFactor = 0.166667
+        LODHysteresis = 0.02
+        LODMaterialMap[0] = {}
+        bEnableShadowCasting[8] =
+        {
+            bEnableShadowCasting[0] = true
+            bEnableShadowCasting[1] = true
+            bEnableShadowCasting[2] = true
+            bEnableShadowCasting[3] = true
+            bEnableShadowCasting[4] = true
+            bEnableShadowCasting[5] = true
+            bEnableShadowCasting[6] = true
+            bEnableShadowCasting[7] = true
+        }
+        BonesToRemove[0] = {}
+        BonesToPrioritize[0] = {}
+        SourceImportFilename = ""
+    }
+}
+Sockets[32] =
+{
+    Sockets[0] =
+    {
+        SocketName = fx_l_foot
+        BoneName = bip001-l-foot
+        RelativeLocation = { X=12, Y=0, Z=0 }
+        RelativeRotation = { Yaw=-16384, Pitch=0, Roll=-16384 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[1] =
+    {
+        SocketName = fx_r_foot
+        BoneName = bip001-r-foot
+        RelativeLocation = { X=12, Y=0, Z=0 }
+        RelativeRotation = { Yaw=-16384, Pitch=0, Roll=-16384 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[2] =
+    {
+        SocketName = effectroot
+        BoneName = b_effectroot
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=16384, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[3] =
+    {
+        SocketName = fx_l_hand
+        BoneName = bip001-l-hand
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[4] =
+    {
+        SocketName = fx_r_hand
+        BoneName = bip001-r-hand
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[5] =
+    {
+        SocketName = fx_down_01
+        BoneName = b_effectroot
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[6] =
+    {
+        SocketName = fx_hit_01
+        BoneName = bip001-spine2
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[7] =
+    {
+        SocketName = fx-head
+        BoneName = bip001-head
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[8] =
+    {
+        SocketName = fx_state_01
+        BoneName = bip001-spine2
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[9] =
+    {
+        SocketName = fx_state_02
+        BoneName = bip001-head
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[10] =
+    {
+        SocketName = startcontrol
+        BoneName = bip001-l-hand
+        RelativeLocation = { X=14.9862, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[11] =
+    {
+        SocketName = weapon_r
+        BoneName = b_weapon_rhand
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[12] =
+    {
+        SocketName = weapon_l
+        BoneName = b_weapon_lhand
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[13] =
+    {
+        SocketName = sc_prop3_01
+        BoneName = bip001-prop3
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[14] =
+    {
+        SocketName = fx_buff_01
+        BoneName = b_root
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[15] =
+    {
+        SocketName = sp_shoulder_wing
+        BoneName = b_shoulder_r_01
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[16] =
+    {
+        SocketName = interactionkey
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[17] =
+    {
+        SocketName = fx_mark_03
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=0, Z=25 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[18] =
+    {
+        SocketName = fx_mark_02
+        BoneName = b_effectname
+        RelativeLocation = { X=0, Y=0, Z=-5 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[19] =
+    {
+        SocketName = fx_mark_01
+        BoneName = b_effectname
+        RelativeLocation = { X=-25, Y=35, Z=-20 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[20] =
+    {
+        SocketName = midcontrol
+        BoneName = b_weapon_rhand
+        RelativeLocation = { X=40, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[21] =
+    {
+        SocketName = wp_ffm_1_battle
+        BoneName = b_weapon_ffm_03
+        RelativeLocation = { X=20, Y=0, Z=-5 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[22] =
+    {
+        SocketName = fx_prj_01
+        BoneName = b_effectworldzero
+        RelativeLocation = { X=-15, Y=70, Z=70 }
+        RelativeRotation = { Yaw=16384, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[23] =
+    {
+        SocketName = fx_prj_02
+        BoneName = b_effectworldzero
+        RelativeLocation = { X=15, Y=70, Z=70 }
+        RelativeRotation = { Yaw=16384, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[24] =
+    {
+        SocketName = grabbed_socket_body
+        BoneName = bip001-pelvis
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=32768, Pitch=16384, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[25] =
+    {
+        SocketName = wp_flm_1_battle
+        BoneName = b_weapon_rhand
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[26] =
+    {
+        SocketName = wp_flm_1_normal
+        BoneName = bip001-spine2
+        RelativeLocation = { X=-13.2308, Y=14.1976, Z=-4.38855 }
+        RelativeRotation = { Yaw=-1749, Pitch=3987, Roll=-555 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[27] =
+    {
+        SocketName = grabbed_socket_head
+        BoneName = bip001-head
+        RelativeLocation = { X=5.74999, Y=-1.21669, Z=-5.0268e-07 }
+        RelativeRotation = { Yaw=32768, Pitch=16384, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[28] =
+    {
+        SocketName = fx_death_01
+        BoneName = bip001-spine2
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[29] =
+    {
+        SocketName = weapon_r_forearm
+        BoneName = bip001-r-forearm
+        RelativeLocation = { X=13.3143, Y=3.02035e-08, Z=0.345488 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=20024 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[30] =
+    {
+        SocketName = weapon_l_forearm
+        BoneName = bip001-l-forearm
+        RelativeLocation = { X=13.3143, Y=0, Z=-0.345488 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=12458 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+    Sockets[31] =
+    {
+        SocketName = testsoket
+        BoneName = bip001-spine1
+        RelativeLocation = { X=0, Y=0, Z=0 }
+        RelativeRotation = { Yaw=0, Pitch=0, Roll=0 }
+        RelativeScale = { X=1, Y=1, Z=1 }
+    }
+}
+bHasVertexColors = true
+EnableTwistBoneFixers = true
+EnableClavicleFixer = true
+Skeleton = None
+Materials[8] =
+{
+    Materials[0] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[1] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[2] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[3] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[4] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[5] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[6] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+    Materials[7] = MaterialInstanceConstant'fx_mi.fx_u_me_ddmarm_01_13_tr'
+}

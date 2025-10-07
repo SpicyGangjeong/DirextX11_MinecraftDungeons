@@ -1,0 +1,39 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_ice_003' }
+Expressions[32] =
+{
+    Expressions[3] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_icecrack_01_tr.materialexpressionstaticswitchparameter_18'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_d_me_icecrack_01_tr.materialexpressionscalarparameter_70'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_icecrack_01_tr.materialexpressiontexturesampleparameter2d_21'
+    Expressions[17] = MaterialExpressionScalarParameter'fx_m.fx_d_me_icecrack_01_tr.materialexpressionscalarparameter_73'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_d_me_icecrack_01_tr.materialexpressionscalarparameter_71'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_ice_003'
+        Name = 01.map
+        Group = 02_alpha
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=31.fresnal_power, Group=02_alpha }
+    CollectedScalarParameters[1] = { Value=1, Name=03.uvscale.y, Group=02_alpha }
+    CollectedScalarParameters[2] = { Value=1, Name=02.uvscale.x, Group=02_alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

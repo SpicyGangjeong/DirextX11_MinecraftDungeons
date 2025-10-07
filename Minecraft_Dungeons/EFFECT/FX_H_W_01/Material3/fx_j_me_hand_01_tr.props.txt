@@ -1,0 +1,31 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_risingcolor_01'
+    ReferencedTextures[1] = Texture2D'fx_k_turtlenorm_01'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_055'
+    ReferencedTextures[3] = Texture2D'fx_e_noise_002'
+}
+Expressions[64] =
+{
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_j_me_hand_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=None, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

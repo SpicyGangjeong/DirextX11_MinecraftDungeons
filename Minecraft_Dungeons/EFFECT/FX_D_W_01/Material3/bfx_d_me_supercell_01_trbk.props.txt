@@ -1,0 +1,193 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_03_n'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_019'
+    ReferencedTextures[2] = Texture2D'fx_d_environ_022'
+    ReferencedTextures[3] = Texture2D'fx_a_cloud_017'
+}
+Expressions[215] =
+{
+    Expressions[9] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_174'
+    Expressions[19] = MaterialExpressionStaticSwitchParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionstaticswitchparameter_121'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_175'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_176'
+    Expressions[36] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_3'
+    Expressions[49] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_7'
+    Expressions[62] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_4'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_160'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_161'
+    Expressions[87] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_6'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_163'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_164'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_179'
+    Expressions[102] = MaterialExpressionStaticSwitchParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionstaticswitchparameter_124'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_181'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_180'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_183'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_182'
+    Expressions[126] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_9'
+    Expressions[142] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_2'
+    Expressions[151] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_1'
+    Expressions[164] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_7'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_5'
+    Expressions[175] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_14'
+    Expressions[176] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_16'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_1'
+    Expressions[180] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_3'
+    Expressions[189] = MaterialExpressionVectorParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionvectorparameter_0'
+    Expressions[195] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_12'
+    Expressions[202] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_10'
+    Expressions[206] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_8'
+    Expressions[208] = MaterialExpressionScalarParameter'fx_mi.bfx_d_me_supercell_01_trbk.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[22] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[1] = { Value=0.5, Name=22.twistamp, Group=05_uv }
+    CollectedScalarParameters[2] = { Value=3, Name=21.twistcurvature, Group=05_uv }
+    CollectedScalarParameters[3] =
+    {
+        Value = 6
+        Name = 33.fresnal_str
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 3
+        Name = 32.fresnal_power
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[5] = { Value=3, Name=96.power, Group=01_alpha }
+    CollectedScalarParameters[6] = { Value=2.5, Name=95.str, Group=01_alpha }
+    CollectedScalarParameters[7] = { Value=1, Name=09.spheremaskpower, Group=01_alpha }
+    CollectedScalarParameters[8] = { Value=0, Name=03.hardness, Group=01_alpha }
+    CollectedScalarParameters[9] = { Value=0.5, Name=02.radius, Group=01_alpha }
+    CollectedScalarParameters[10] = { Value=0, Name=07.hardness, Group=01_alpha }
+    CollectedScalarParameters[11] = { Value=0.3, Name=06.radius, Group=01_alpha }
+    CollectedScalarParameters[12] =
+    {
+        Value = 1.3
+        Name = 09.volumetexamp
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 2
+        Name = 01.normal.z.power(lerp)
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 1
+        Name = 02.normal.positive.amp
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0
+        Name = 03.normal.negative.amp
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0.3
+        Name = 12.fresnelamp
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 3
+        Name = 11.fresnelpower
+        Group = 04_volume_mesh
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 1.5
+        Name = 53.timescale.frac
+        Group = 03_emissive
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 0.37
+        Name = 52.timescale.cos
+        Group = 03_emissive
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 0.37
+        Name = 51.timescale.sin
+        Group = 03_emissive
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 2
+        Name = 03.emissionpower
+        Group = 03_emissive
+    }
+}
+CollectedVectorParameters[8] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0.07, B=6, A=1 }
+        Name = 32.volumetex.panuvscale
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0.0225, B=3, A=1 }
+        Name = 23.normaltex.panuvscale_b
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0, G=0.0275, B=4, A=1 }
+        Name = 22.normaltex.panuvscale_a
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0, G=0.03, B=2, A=1 }
+        Name = 23.alphatex.panuvscale
+        Group = 01_alpha
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=0, G=0.07, B=9, A=3 }
+        Name = 12.cloudphasetex.panuvscale
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=0, G=0.07, B=9, A=3 }
+        Name = 03.cloudtex.panuvscale_b
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=0, G=0.055, B=7, A=2 }
+        Name = 02.cloudtex.panuvscale_a
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=1, G=1.5, B=5, A=1.2 }
+        Name = 02.emissioncolor
+        Group = 03_emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

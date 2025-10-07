@@ -1,0 +1,70 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_atypical_n_001'
+    ReferencedTextures[1] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[2] = Texture2D'fx_bg_lightbeam_falloff_02_cl'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_033'
+}
+Expressions[115] =
+{
+    Expressions[17] = MaterialExpressionVectorParameter'fx_m.fx_j_me_bobble_01_tr.materialexpressionvectorparameter_0'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_bobble_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_bobble_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_j_me_bobble_01_tr.materialexpressionscalarparameter_1'
+    Expressions[47] = MaterialExpressionVectorParameter'fx_m.fx_j_me_bobble_01_tr.materialexpressionvectorparameter_1'
+    Expressions[52] = MaterialExpressionVectorParameter'fx_m.fx_j_me_bobble_01_tr.materialexpressionvectorparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_atypical_n_001'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_atypical_n_001'
+        Name = normal_tex
+        Group = normal
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=normal_intensity, Group=normal }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.3, G=0.5, B=1, A=1 }
+        Name = rimcolor_1
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.02, G=0.04, B=0.07, A=1 }
+        Name = basecolor
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1.5, G=2, B=2.5, A=1 }
+        Name = speccolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

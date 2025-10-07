@@ -1,0 +1,14 @@
+Diffuse=mn_vogc_00_parts1_d
+Normal=mn_vogc_00_parts1_n
+Specular=mn_vogc_00_parts1_s
+SpecPower=brdf_beckmann_spec
+Emissive=mn_vogc_00_parts1_e
+Other[0]=ta_atypical_2
+Other[1]=null
+Other[2]=spec
+Other[3]=hdr07_1
+Other[4]=normal
+Other[5]=diffuse
+Other[6]=flat_red
+Other[7]=flat_black
+Other[8]=statefx_default

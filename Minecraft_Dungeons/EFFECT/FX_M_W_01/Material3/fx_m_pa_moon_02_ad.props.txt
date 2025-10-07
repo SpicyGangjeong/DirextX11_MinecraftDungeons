@@ -1,0 +1,48 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'notuse.drp.fx_m_moon_02_n'
+    ReferencedTextures[1] = Texture2D'fx_m_trail_004'
+}
+Expressions[25] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_0'
+    Expressions[1] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_4'
+    Expressions[2] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_5'
+    Expressions[3] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_6'
+    Expressions[4] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_7'
+    Expressions[5] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_8'
+    Expressions[6] = MaterialExpressionStaticSwitchParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[7] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_1'
+    Expressions[8] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_3'
+    Expressions[9] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_10'
+    Expressions[10] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pa_moon_02_ad.materialexpressionscalarparameter_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=uv_scale_x, Group=uv }
+    CollectedScalarParameters[1] = { Value=1, Name=uv_scale_y, Group=uv }
+    CollectedScalarParameters[2] = { Value=0, Name=mask_hardness, Group=mask_control }
+    CollectedScalarParameters[3] = { Value=0, Name=uv_position_x, Group=uv }
+    CollectedScalarParameters[4] = { Value=0, Name=uv_position_y, Group=uv }
+    CollectedScalarParameters[5] = { Value=1, Name=mask_intensity, Group=mask_control }
+    CollectedScalarParameters[6] = { Value=1, Name=mask_power, Group=mask_control }
+    CollectedScalarParameters[7] = { Value=0, Name=mask_hardness, Group=mask_control }
+    CollectedScalarParameters[8] = { Value=0, Name=uv_position_y, Group=uv }
+    CollectedScalarParameters[9] = { Value=0, Name=uv_position_x, Group=uv }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

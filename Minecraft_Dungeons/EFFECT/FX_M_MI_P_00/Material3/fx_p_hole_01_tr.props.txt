@@ -1,0 +1,82 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_005'
+    ReferencedTextures[1] = Texture2D'fx_a_environ_008'
+    ReferencedTextures[2] = Texture2D'fx_d_normal_084_1'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[4] = Texture2D'fx_d_atypical_095'
+    ReferencedTextures[5] = Texture2D'tex.lv_anh_horizon_floor_a_d_ksr'
+}
+Expressions[166] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_10'
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_23'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_24'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_0'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_19'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_p_hole_01_tr.materialexpressionscalarparameter_15'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_hole_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[118] = MaterialExpressionVectorParameter'fx_m.fx_p_hole_01_tr.materialexpressionvectorparameter_3'
+    Expressions[122] = MaterialExpressionVectorParameter'fx_m.fx_p_hole_01_tr.materialexpressionvectorparameter_4'
+    Expressions[129] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_hole_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[150] = MaterialExpressionVectorParameter'fx_m.fx_p_hole_01_tr.materialexpressionvectorparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = 05.map_a
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = 05.map_b
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=hole_str, Group=hole }
+    CollectedScalarParameters[1] = { Value=3, Name=hole_pow, Group=hole }
+    CollectedScalarParameters[2] = { Value=1, Name=hole_des, Group=hole }
+    CollectedScalarParameters[3] = { Value=-20, Name=01.depth, Group=05_uv }
+    CollectedScalarParameters[4] = { Value=0, Name=22.uv_offset.y, Group=05_uv }
+    CollectedScalarParameters[5] = { Value=0, Name=21.uv_offset.x, Group=05_uv }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.4, G=0.2, B=1, A=2 }
+        Name = out_color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.7, G=0.3, B=1, A=1 }
+        Name = inner_color
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=3, G=1.5, B=3, A=5 }
+        Name = high_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

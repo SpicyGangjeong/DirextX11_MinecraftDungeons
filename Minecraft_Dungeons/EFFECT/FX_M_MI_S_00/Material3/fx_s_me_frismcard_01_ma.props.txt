@@ -1,0 +1,159 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[12] =
+{
+    ReferencedTextures[0] = Texture2D'test.fx_s_mar_death_test'
+    ReferencedTextures[1] = Texture2D'fx_e_noise_002'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[3] = Texture2D'fx_k_mar_cardbd_01'
+    ReferencedTextures[4] = Texture2D'fx_n_mar_suncard_normal'
+    ReferencedTextures[5] = Texture2D'fx_l_environment_001'
+    ReferencedTextures[6] = Texture2D'fx_m_wave_001'
+    ReferencedTextures[7] = Texture2D'fx_f_rectangle_001'
+    ReferencedTextures[8] = Texture2D'fx_i_shockwave_02'
+    ReferencedTextures[9] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[10] = Texture2D'fx_k_mar_cardfe_01'
+    ReferencedTextures[11] = Texture2D'fx_n_mar_suncard_01'
+}
+Expressions[134] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_41'
+    Expressions[7] = MaterialExpressionVectorParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionvectorparameter_8'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_39'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_38'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_44'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_7'
+    Expressions[54] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_10'
+    Expressions[64] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_2'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_5'
+    Expressions[70] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_21'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_166'
+    Expressions[80] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionstaticswitchparameter_53'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_167'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_163'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_160'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_158'
+    Expressions[99] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_159'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_161'
+    Expressions[107] = MaterialExpressionVectorParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionvectorparameter_6'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_157'
+    Expressions[110] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_20'
+    Expressions[114] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_154'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionscalarparameter_150'
+    Expressions[119] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[125] = MaterialExpressionVectorParameter'fx_m.fx_s_me_frismcard_01_ma.materialexpressionvectorparameter_0'
+    Expressions[129] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_3'
+    Expressions[130] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_4'
+    Expressions[131] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_5'
+    Expressions[132] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_6'
+    Expressions[133] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_me_frismcard_01_ma.materialexpressiontexturesampleparameter2d_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[9] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_shockwave_02'
+        Name = tex4
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = tex3
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_f_rectangle_001'
+        Name = tex_maskmap
+        Group = maskmap
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_l_environment_001'
+        Name = tex_colormap
+        Group = colormap
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'test.fx_s_mar_death_test'
+        Name = alpha_tex
+        Group = alpha
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_k_mar_cardfe_01'
+        Name = main_tex
+        Group = main
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_k_mar_cardbd_01'
+        Name = main_tex_normal
+        Group = main
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_n_mar_suncard_normal'
+        Name = main2_tex_normal
+        Group = main
+    }
+    CollectedTextureParameters[8] =
+    {
+        Texture = Texture2D'fx_n_mar_suncard_01'
+        Name = main2_tex
+        Group = main
+    }
+}
+CollectedScalarParameters[16] =
+{
+    CollectedScalarParameters[0] = { Value=15, Name=reflection_power, Group=None }
+    CollectedScalarParameters[1] = { Value=0.3, Name=nonev, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=noneu, Group=None }
+    CollectedScalarParameters[3] = { Value=0.1, Name=None, Group=None }
+    CollectedScalarParameters[4] = { Value=0.5, Name=fresnel_power, Group=None }
+    CollectedScalarParameters[5] = { Value=1.5, Name=tex3_str, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=diff_vcoord, Group=diffmap }
+    CollectedScalarParameters[7] = { Value=0, Name=mainuv_v_panner, Group=mainuv }
+    CollectedScalarParameters[8] = { Value=0.5, Name=mainuv_v_coord, Group=bump }
+    CollectedScalarParameters[9] = { Value=1, Name=mainuv_curve_power, Group=bump }
+    CollectedScalarParameters[10] = { Value=0.5, Name=mainuv_ucoord, Group=mainuv }
+    CollectedScalarParameters[11] = { Value=2, Name=diff_ucoord, Group=diffmap }
+    CollectedScalarParameters[12] = { Value=200, Name=main_str, Group=main }
+    CollectedScalarParameters[13] = { Value=0.8, Name=colormap_des, Group=colormap }
+    CollectedScalarParameters[14] = { Value=0.5, Name=colormap_vcoord, Group=colormap }
+    CollectedScalarParameters[15] = { Value=3, Name=colormap_ucoord, Group=colormap }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=1.5, B=1, A=1 }
+        Name = reflection_color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=0.05, B=0.1, A=1 }
+        Name = colormap_color
+        Group = colormap
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=2, G=0.1, B=0.2, A=1 }
+        Name = emissive_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}
