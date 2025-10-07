@@ -20,7 +20,7 @@ void CSkillPannelCover::UI_Update(_float fTimeDelta)
 	static_cast<CPannel*>(m_pOwner)->ReorderPannel_Back(this);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CSkillPannelCover::UI_Late_Update(_float fTimeDelta)
 {

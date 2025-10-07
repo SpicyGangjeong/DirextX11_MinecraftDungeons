@@ -77,7 +77,7 @@ BlendState BS_AlphaBlend
     DestBlendAlpha = Zero;
     BlendOpAlpha   = Add;
 
-    RenderTargetWriteMask[0] = 0x0F;   // RGBA ¸ğµÎ Ãâ·Â
+    RenderTargetWriteMask[0] = 0x0F;   // RGBA ëª¨ë‘ ì¶œë ¥
 };
 
 BlendState BS_Blend

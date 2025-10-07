@@ -103,7 +103,6 @@ public:
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
-	//HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
 #endif // EDITOR_PROJECT

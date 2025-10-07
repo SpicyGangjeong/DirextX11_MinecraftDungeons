@@ -39,8 +39,6 @@ public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level(LEVEL eNextLevel);
 	void Push_Cells(vector<CCell*>* Cells);
-	void Push_PlayerForce(CGameObject* pObject);
-	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 	_float4* Get_BeforeMousePickedCellPos();
 	void PickCells(_fmatrix matWorldInv);
 
@@ -66,6 +64,11 @@ public: // INFO_PLAYER
 	void				Push_Item(class CItem* pItem);
 	void				Swap_ItemSlots(_int iSrcIndex, _int iDestIndex);
 	void				ReduceRageSkillCoolTime();
+
+public: // INFO_MONSTER
+	void Push_PlayerForce(CGameObject* pObject);
+	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
+
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };

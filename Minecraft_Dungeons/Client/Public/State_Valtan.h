@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Client_Define.h"
 #include "State.h"
@@ -9,7 +9,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CState_Valtan abstract : public Engine::CState
+class CState_Valtan abstract : public CState
 {
 public:
 	enum VALTAN_STATE : unsigned long long {
@@ -76,7 +76,7 @@ protected:
 public:
 	virtual void Free() override;
 
-	// CStateÀ»(¸¦) ÅëÇØ »ó¼ÓµÊ
+	// CStateì„(ë¥¼) í†µí•´ ìƒì†ë¨
 	void Describe_Entity() override;
 };
 

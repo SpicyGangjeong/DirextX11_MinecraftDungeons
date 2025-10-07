@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "State_Monster_Basic.h"
@@ -20,7 +20,7 @@ public:
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
-	void HurtBehavior(Engine::_float fDeltaTime);
+	void HurtBehavior(_float fDeltaTime);
 	HRESULT Exit() override;
 
 private:

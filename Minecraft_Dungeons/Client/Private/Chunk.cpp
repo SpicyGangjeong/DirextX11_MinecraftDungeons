@@ -1,4 +1,4 @@
-#include "pch.h"
+Ôªø#include "pch.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "VIBuffer_Cube.h"
@@ -68,7 +68,7 @@ HRESULT CChunk::LoadPartObjectsAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	SetFilePointer(hFile, (LONG)dwEstimatedByte, nullptr, FILE_CURRENT); // skip ≈Õ∑π¿Œ
+	SetFilePointer(hFile, (LONG)dwEstimatedByte, nullptr, FILE_CURRENT); // skip ÌÑ∞Î†àÏù∏
 	
 	_float4x4 matDumpt = {};
 	if (!ReadFile(hFile, &matDumpt, sizeof(_float4x4), &dwByte, nullptr)) {

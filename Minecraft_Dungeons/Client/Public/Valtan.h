@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "Hostile.h"
@@ -30,6 +30,7 @@ private:
 	class CWeapon_Valtan*					m_pWeaponPart = { nullptr };
 	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };
 	class CCamPosition_Valtan*				m_pCamPosition_TopDown_LookPart = { nullptr };
+	class CValtanHPPannel*					m_pHPPannel = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 	CCollider* m_pColliderCom = { nullptr };

@@ -125,11 +125,11 @@ HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 
 HRESULT CMainApp::Ready_Prototypes()
 {
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.dds"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.dds"), TEXT("loader"), 59))) {
 		return E_FAIL;
 	}

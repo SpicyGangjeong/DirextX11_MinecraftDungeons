@@ -22,7 +22,7 @@ void CSteveSkillPannel::UI_Update(_float fTimeDelta)
 	//GUI::DragFloat3("SteveSkillScale", reinterpret_cast<_float*>(&m_vScale.x), 0.05f);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CSteveSkillPannel::UI_Late_Update(_float fTimeDelta)
 {

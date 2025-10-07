@@ -171,7 +171,7 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& 
 
 				if (false == strcmp(".tga", szEXT)) {
 					hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-					assert(false); // t7rying to Load TGA
+					assert(false); // trying to Load TGA
 					hr = S_OK;
 				}
 				else {

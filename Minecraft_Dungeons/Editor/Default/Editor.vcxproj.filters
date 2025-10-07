@@ -97,6 +97,9 @@
     <Filter Include="01.Level\05.EffectViewer">
       <UniqueIdentifier>{149ffc9f-270a-41e7-8975-4bd03aa0cf9c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Level\06.SkillStudio">
+      <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -207,6 +210,9 @@
     <ClInclude Include="..\Public\EffectObject.h">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Level_SkillStudio.h">
+      <Filter>01.Level\06.SkillStudio</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -297,6 +303,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectObject.cpp">
       <Filter>01.Level\05.EffectViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_SkillStudio.cpp">
+      <Filter>01.Level\06.SkillStudio</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

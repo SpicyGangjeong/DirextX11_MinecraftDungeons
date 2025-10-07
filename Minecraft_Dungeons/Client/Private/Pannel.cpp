@@ -21,6 +21,9 @@ void CPannel::UI_Priority_Update(_float fTimeDelta)
 
 void CPannel::UI_Update(_float fTimeDelta)
 {
+    if (false == m_bVisible) {
+        return;
+    }
     list<CPannel*> TempPannelList = m_SubUIList;
     for (auto& iter : TempPannelList) {
         iter->UI_Update(fTimeDelta);

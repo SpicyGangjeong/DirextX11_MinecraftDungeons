@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "MonsterInfo.h"
-#include "GameObject.h"
+#include "Hostile.h"
 #include "InfoInstance.h"
 
 CMonsterInfo::CMonsterInfo(ID3D11Device* pDevice, ID3D11DeviceContext* pContext) 

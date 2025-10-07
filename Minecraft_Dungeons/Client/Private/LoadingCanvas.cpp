@@ -29,7 +29,7 @@ void CLoadingCanvas::UI_Update(_float fTimeDelta)
 	for (auto& iter : TempPannelList) {
 		iter->UI_Update(fTimeDelta);
 	}
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 
 void CLoadingCanvas::UI_Late_Update(_float fTimeDelta)

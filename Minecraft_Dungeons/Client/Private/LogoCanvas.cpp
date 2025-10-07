@@ -29,7 +29,7 @@ void CLogoCanvas::UI_Update(_float fTimeDelta)
 	for (auto& iter : TempPannelList) {
 		iter->UI_Update(fTimeDelta);
 	}
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 
 void CLogoCanvas::UI_Late_Update(_float fTimeDelta)

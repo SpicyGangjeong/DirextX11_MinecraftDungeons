@@ -15,7 +15,9 @@
 #include "CamPosition_Valtan.h"
 #include "CamPosition_Cinematic.h"
 #include "Camera_Gaze.h"
-
+#include "InfoInstance.h"
+#include "ValtanHPPannel.h"
+#include "GamePlayCanvas.h"
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -109,6 +111,25 @@ HRESULT CValtan::Initialize(void* pArg)
 		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
 	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 
+
+	{ // BossHPBar
+		CGamePlayCanvas* pCanvas = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_UI)->Get_Object<CGamePlayCanvas>();
+
+		_vector vParentUIPos = pCanvas->Get_UIPos();
+		CValtanHPPannel::VALTANHPBOARD_DESC UIDesc = {};
+		UIDesc.fSizeX = 815.f;
+		UIDesc.fSizeY = 36.f;
+		UIDesc.fX = 0.f;
+		UIDesc.fY = 0.f - (XMVectorGetY(vParentUIPos) * 0.6f);
+		UIDesc.strBossName = "Valtan";
+		UIDesc.pHpCurrent = &m_iHp;
+		UIDesc.pHpMax = &m_iMaxHp;
+		UIDesc.fSpeedPerSec = 5.f;
+		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtanHPPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, pCanvas, (CGameObject**)&m_pHPPannel))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -830,7 +851,9 @@ void CValtan::Free()
 {
 	__super::Free();
 
-
+	if (nullptr != m_pHPPannel) {
+		m_pHPPannel->m_bVisible = false;
+	}
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pColliderCom);

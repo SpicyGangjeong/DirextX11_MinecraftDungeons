@@ -77,7 +77,7 @@ void CUIObject::Update_Transform(class CTransform* pTransform)
 	m_pTransformCom->Set_WorldMatrix(matResult);
 }
 
-void CUIObject::Apply_RenderTexture()
+void CUIObject::Apply_RenderTextureScale()
 {
 	_float3 vNewPos = {};
 	XMStoreFloat3(&vNewPos, m_pTransformCom->Get_State(STATE::POSITION));

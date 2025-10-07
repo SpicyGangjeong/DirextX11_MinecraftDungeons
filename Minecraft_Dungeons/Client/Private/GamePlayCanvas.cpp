@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "GamePlayCanvas.h"
-
 #include "GameInstance.h"
 #include "HotBarPannel.h"
 #include "InfoInstance.h"
@@ -32,7 +31,7 @@ void CGamePlayCanvas::UI_Update(_float fTimeDelta)
 	for (auto& iter : TempPannelList) {
 		iter->UI_Update(fTimeDelta);
 	}
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 
 void CGamePlayCanvas::UI_Late_Update(_float fTimeDelta)

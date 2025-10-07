@@ -24,7 +24,7 @@ void CInventorySlot::UI_Update(_float fTimeDelta)
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 	
 }
 void CInventorySlot::UI_Late_Update(_float fTimeDelta)

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "Editor_Define.h"
 #include "GameObject.h"
 
@@ -42,7 +42,7 @@ public:
 	CEffectObject* Clone(void* pArg, CGameObject* pOwner);
 	virtual void Free();
 
-	// CGameObjectÀ»(¸¦) ÅëÇØ »ó¼ÓµÊ
+	// CGameObjectì„(ë¥¼) í†µí•´ ìƒì†ë¨
 	void Describe_Entity() override;
 };
 

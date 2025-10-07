@@ -188,23 +188,23 @@ HRESULT CPlayer::Render()
 }
 void CPlayer::OnCollision(CGameObject* pOther) 
 {
-	_uint iCollisionID = pOther->GetCollisionID();
-	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		_u64Flag damageType = pHitBox->Get_DamageType();
+	//_uint iCollisionID = pOther->GetCollisionID();
+	//if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
+	//	CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+	//	_u64Flag damageType = pHitBox->Get_DamageType();
 
-		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
-		{
-			// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
-			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-		}
-		_float fDamage = pHitBox->Get_Damage();
-		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		Get_Dammage(fDamage, bCritical);
-	}
-	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+	//	if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
+	//	{
+	//		// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
+	//		m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+	//	}
+	//	_float fDamage = pHitBox->Get_Damage();
+	//	_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+	//	Get_Dammage(fDamage, bCritical);
+	//}
+	//else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 
-	}
+	//}
 }
 void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {

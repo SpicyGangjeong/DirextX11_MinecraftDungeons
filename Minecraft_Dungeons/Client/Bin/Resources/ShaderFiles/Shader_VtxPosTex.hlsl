@@ -90,5 +90,4 @@ technique11 PosTexTechnique11
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
     }
- 
 }

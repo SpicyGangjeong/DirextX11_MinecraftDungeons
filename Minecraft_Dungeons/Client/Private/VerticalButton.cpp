@@ -25,7 +25,7 @@ void CVerticalButton::UI_Update(_float fTimeDelta)
 	GUI::Text("%d, %f, %d, %f", m_iButtonMinPos, m_fY, m_iButtonMaxPos, m_fRatio);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CVerticalButton::UI_Late_Update(_float fTimeDelta)
 {

@@ -484,6 +484,12 @@
     <Filter Include="02.GameObjects\CamPosition\CamPosition_Valtan">
       <UniqueIdentifier>{3c5b5fad-4f17-4ba5-85a4-162f45f07e13}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar">
+      <UniqueIdentifier>{ddd4aa49-12ef-402d-b4fe-49ac0bd70c2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag">
+      <UniqueIdentifier>{5019b767-0e72-400e-81fd-bfa848430808}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -546,7 +552,7 @@
     <ClInclude Include="..\Public\HotBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\HpBarPannel.h">
+    <ClInclude Include="..\Public\PlayerHpBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\IdentityPannel.h">
@@ -924,6 +930,12 @@
     <ClInclude Include="..\Public\CamPosition_Valtan.h">
       <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\ValtanHPPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ValtanNamePannel.h">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -987,7 +999,7 @@
     <ClCompile Include="..\Private\HotBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\HpBarPannel.cpp">
+    <ClCompile Include="..\Private\PlayerHpBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\IdentityPannel.cpp">
@@ -1361,6 +1373,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\CamPosition_Valtan.cpp">
       <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ValtanHPPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ValtanNamePannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

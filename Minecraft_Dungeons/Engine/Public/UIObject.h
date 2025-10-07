@@ -41,11 +41,11 @@ public:
 	void Set_UIScale(_float fX, _float fY) { m_vScale = { fX, fY, 1.f }; }
 	_float3 Get_UIScale() { return m_vScale; }
 	virtual void Update_Transform(class CTransform* pTransform);
-	virtual void Apply_RenderTexture();
+	virtual void Apply_RenderTextureScale();
 
 	// m_pTransform의 41, 42는
-	// Update_Transform이후 ~ Apply_RenderTexture까지는 로컬 위치에 있음, 
-	// 그 외에는 모두 뷰포트좌표에 있음
+	// Update_Transform이후 ~ Apply_RenderTexture까지는 로컬 위치에 있음, // 정 반대인듯
+	// 그 외에는 모두 뷰포트좌표에 있음 
 	RECT Get_UIRect();
 
 

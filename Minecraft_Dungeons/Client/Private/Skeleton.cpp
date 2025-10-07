@@ -215,7 +215,7 @@ HRESULT CSkeleton::Ready_SubParts()
 		CHPBoard::HPBoard_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("Head");
-		Desc.iHpMax = &m_MaxHp;
+		Desc.iHpMax = &m_iMaxHp;
 		Desc.iHpCurrent = &m_iHp;
 		Desc.fRatioX = (100.f / 110.f);
 		Desc.fRatioY = (13.f / 23.f);

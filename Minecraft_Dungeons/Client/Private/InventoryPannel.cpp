@@ -27,7 +27,7 @@ void CInventoryPannel::UI_Update(_float fTimeDelta)
 	m_pSlotContainer->Calc_RenderStartingPos(m_pSliderBar->Get_Ratio());
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CInventoryPannel::UI_Late_Update(_float fTimeDelta)
 {

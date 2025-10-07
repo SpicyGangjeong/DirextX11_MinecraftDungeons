@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Base.h"
 #include "Client_Define.h"
 NS_BEGIN(Engine)
@@ -16,10 +16,10 @@ private:
 
 public:
 	void	Change_Level();
-	void	Push_PlayerForce(CGameObject* pObject);
-	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 	HRESULT Update(_float fTimeDelta);
 
+	void	Push_PlayerForce(CGameObject* pObject);
+	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 	// void Push_EventMonster();
 
 private:

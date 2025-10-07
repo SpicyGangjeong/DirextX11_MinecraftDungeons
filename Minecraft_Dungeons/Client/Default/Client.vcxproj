@@ -201,6 +201,13 @@
     <ClInclude Include="..\Public\DropItem.h" />
     <ClInclude Include="..\Public\Level_Final.h" />
     <ClInclude Include="..\Public\MonsterInfo.h" />
+    <ClInclude Include="..\Public\ValtanHPPannel.h" />
+    <ClInclude Include="..\Public\ValtanNamePannel.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="..\Public\VerticalCamera_Container.h" />
     <ClInclude Include="..\Public\FixedCamera_Container.h" />
     <ClInclude Include="..\Public\HPBoard.h" />
@@ -271,7 +278,7 @@
     <ClInclude Include="..\Public\Fiona.h" />
     <ClInclude Include="..\Public\GamePlayCanvas.h" />
     <ClInclude Include="..\Public\HotBarPannel.h" />
-    <ClInclude Include="..\Public\HpBarPannel.h" />
+    <ClInclude Include="..\Public\PlayerHpBarPannel.h" />
     <ClInclude Include="..\Public\HPProgressBar.h" />
     <ClInclude Include="..\Public\IdentityProgressBar.h" />
     <ClInclude Include="..\Public\InfoInstance.h" />
@@ -399,6 +406,13 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Valtan_Intro.cpp" />
     <ClCompile Include="..\Private\TNT.cpp" />
+    <ClCompile Include="..\Private\ValtanHPPannel.cpp" />
+    <ClCompile Include="..\Private\ValtanNamePannel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />
     <ClCompile Include="..\Private\HPBoard.cpp" />
@@ -469,7 +483,7 @@
     <ClCompile Include="..\Private\Fiona.cpp" />
     <ClCompile Include="..\Private\GamePlayCanvas.cpp" />
     <ClCompile Include="..\Private\HotBarPannel.cpp" />
-    <ClCompile Include="..\Private\HpBarPannel.cpp" />
+    <ClCompile Include="..\Private\PlayerHpBarPannel.cpp" />
     <ClCompile Include="..\Private\HPProgressBar.cpp" />
     <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\InventoryHeader.cpp" />

@@ -24,7 +24,7 @@ void CHPProgressBar::UI_Update(_float fTimeDelta)
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CHPProgressBar::UI_Late_Update(_float fTimeDelta)
 {
