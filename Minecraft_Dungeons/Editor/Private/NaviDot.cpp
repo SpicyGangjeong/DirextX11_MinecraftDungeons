@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "NaviDot.h"
 
 #include "GameInstance.h"
@@ -144,16 +144,16 @@ HRESULT CNaviDot::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_CellDot>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_CellDot>("Main_CVIBuffer_CellDot", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture",g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Dot"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;

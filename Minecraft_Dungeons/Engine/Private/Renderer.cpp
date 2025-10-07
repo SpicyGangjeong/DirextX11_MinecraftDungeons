@@ -233,8 +233,8 @@ void CRenderer::Render_UI()
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].sort([](CGameObject* pDest, CGameObject* pSrc)->_bool {
 		_float3 vDstPos = {};
 		_float3 vSrcPos = {};
-		XMStoreFloat3(&vDstPos, pDest->Get_Component<CTransform>()->Get_State(STATE::POSITION));
-		XMStoreFloat3(&vSrcPos, pSrc->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+		XMStoreFloat3(&vDstPos, pDest->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
+		XMStoreFloat3(&vSrcPos, pSrc->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
 
 		return vDstPos.z > vSrcPos.z;
 	}); // z 소팅

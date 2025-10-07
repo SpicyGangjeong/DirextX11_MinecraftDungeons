@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "State_ShadowClone.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
@@ -86,7 +86,7 @@ HRESULT CState_ShadowClone::Initialize(void* pArg)
 	State_ShadowClone_DESC* pDesc = static_cast<State_ShadowClone_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
-	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
 	m_fAnimLerpDuration = pDesc->fAnimLerpDuration;
 	m_iAnimStartIndex = pDesc->iAnimStartIndex;

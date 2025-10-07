@@ -92,7 +92,7 @@
 #define NO_COPY(CLASSNAME)								\
 		private:										\
 		CLASSNAME(const CLASSNAME&) = delete;			\
-		CLASSNAME& operator = (const CLASSNAME&)= delete;		
+		CLASSNAME& operator = (const CLASSNAME&)= delete;
 
 #define DECLARE_SINGLETON(CLASSNAME)					\
 		NO_COPY(CLASSNAME)								\

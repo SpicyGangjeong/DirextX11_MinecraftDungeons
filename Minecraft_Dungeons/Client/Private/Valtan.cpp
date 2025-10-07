@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Valtan.h"
 #include "Body_Valtan.h"
 #include "Weapon_Valtan.h"
@@ -133,7 +133,7 @@ HRESULT CValtan::Ready_Components(void* pArg)
 	{
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -144,7 +144,7 @@ HRESULT CValtan::Ready_Components(void* pArg)
 		SphereDesc.vCenter = { 0.f, SphereDesc.fRadius * 0.5f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &SphereDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &SphereDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -189,7 +189,7 @@ HRESULT CValtan::Ready_SubParts()
 	{
 		CWeapon_Valtan::Weapon_Valtan_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_wp_r_01");
+		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_r_01");
 
 		if (FAILED(Add_PartObject<CWeapon_Valtan>("Weapon_Valtan", g_iStaticLevel, &m_pWeaponPart, &Desc))) {
 			return E_FAIL;
@@ -198,7 +198,7 @@ HRESULT CValtan::Ready_SubParts()
 	{
 		CCamPosition_Valtan::CAMERAPOSITION_VALTAN_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget");
+		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_cameratarget");
 		if (FAILED(Add_PartObject<CCamPosition_Valtan>("Cam_TopDown_Look", g_iStaticLevel, &m_pCamPosition_TopDown_LookPart, &Desc))) {
 			return E_FAIL;
 		}
@@ -244,7 +244,7 @@ void CValtan::GazeTarget()
 
 void CValtan::Ready_States()
 {
-	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pModel = m_pBodyPart->Find_Component<CModel>("Main_CModel");
 	//m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Valtan_Idle::State_Valtan_Idle_DESC Desc = {};
@@ -597,13 +597,13 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
-		case 8: // »ç¹æÄ¡±â
+		case 8: // ì‚¬ë°©ì¹˜ê¸°
 			iAnimIndex++;
 			return true;
-		case 9: // µÎµÕ ½ÃÀÛ
+		case 9: // ë‘ë‘¥ ì‹œìž‘
 			iAnimIndex++;
 			return true;
-		case 10: // µÎµÕ µÎµÕ µÎµÕ µÎµÕ
+		case 10: // ë‘ë‘¥ ë‘ë‘¥ ë‘ë‘¥ ë‘ë‘¥
 			if (iCurrentStack == 0) {
 				iAnimIndex++;
 				return true;
@@ -612,11 +612,11 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				iCurrentStack--;
 			}
 			break;
-		case 11: // Äç
+		case 11: // ì¾…
 			iAnimIndex++;
 			return true;
 			break;
-		case 12: // ³¡
+		case 12: // ë
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
 			break;
 		default:
@@ -627,29 +627,29 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
 		switch (iAnimIndex)
 		{
-		case 8: // »ç¹æÄ¡±â
+		case 8: // ì‚¬ë°©ì¹˜ê¸°
 		{
 			switch (iPosition)
 			{
-			case 36: case 37: // Àü¹æ
+			case 36: case 37: // ì „ë°©
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 3.f);
 				}
 				break;
-			case 68: case 69: // ÈÄ¹æ
+			case 68: case 69: // í›„ë°©
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::LOOK), 3.f);
 				}
 				break;
-			case 97: case 98: // ÁÂ¹æ
+			case 97: case 98: // ì¢Œë°©
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
 				}
 				break;
-			case 128: case 129: // ¿ì¹æ
+			case 128: case 129: // ìš°ë°©
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
@@ -661,12 +661,12 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			}
 		}
 			break;
-		case 10: //µÎµÕ µÎµÕ µÎµÕ µÎµÕ
+		case 10: //ë‘ë‘¥ ë‘ë‘¥ ë‘ë‘¥ ë‘ë‘¥
 		{
 			switch (iPosition)
 			{
-			case 7: case 8: case 9: //µÎ
-			case 14: case 15: case 16: // µÕ
+			case 7: case 8: case 9: //ë‘
+			case 14: case 15: case 16: // ë‘¥
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_FinalStartHitBox();
@@ -678,11 +678,11 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			}
 		}
 			break;
-		case 11: // Äç
+		case 11: // ì¾…
 		{
 			switch (iPosition)
 			{
-			case 31: case 32: case 33: // Äâ¾Ó
+			case 31: case 32: case 33: // ì½°ì•™
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_FinalStartHitBox();
@@ -705,7 +705,7 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 
 void CValtan::Create_FinalStartHitBox()
 {
-	{ // ¹ßÅº ¼Õ¹Ù´Ú
+	{ // ë°œíƒ„ ì†ë°”ë‹¥
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
@@ -727,7 +727,7 @@ void CValtan::Create_FinalStartHitBox()
 		Safe_Delete(pBoundingDesc);
 		HitBoxDesc.pBoundingDesc = nullptr;
 	}
-	{ // ÇÃ·¹ÀÌ¾î ¹ß¹Ø
+	{ // í”Œë ˆì´ì–´ ë°œë°‘
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
@@ -741,7 +741,7 @@ void CValtan::Create_FinalStartHitBox()
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
 		pBoundingDesc->fRadius = 1.5f;
-		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 10.f, m_vTargetPos.z }; // ¹ß¹Ø¿¡¼­ »ý°Ü¼­ y½ºÄÉÀÏ¸µÇÏ¸é µÎµÕÀÌ¶û °°ÀÌ µîÀåÇÔ
+		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 10.f, m_vTargetPos.z }; // ë°œë°‘ì—ì„œ ìƒê²¨ì„œ yìŠ¤ì¼€ì¼ë§í•˜ë©´ ë‘ë‘¥ì´ëž‘ ê°™ì´ ë“±ìž¥í•¨
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
 			assert(false);
@@ -770,25 +770,25 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 		pBoundingDesc->eType = COLLIDER::OBB;
 		pBoundingDesc->vSize = { 10.f * fScale, 1.f, 10.f * fScale};
 		{
-			// HitBox Å©±â
-			float fHalfDepth = pBoundingDesc->vSize.z * 0.67f; // ¾Õ ¹æÇâ Àý¹Ý¸¸Å­ ÀÌµ¿
+			// HitBox í¬ê¸°
+			float fHalfDepth = pBoundingDesc->vSize.z * 0.67f; // ì•ž ë°©í–¥ ì ˆë°˜ë§Œí¼ ì´ë™
 
-			// Look ¹æÇâ (XZ Æò¸é¿¡¼­ Á¤±ÔÈ­)
+			// Look ë°©í–¥ (XZ í‰ë©´ì—ì„œ ì •ê·œí™”)
 			_vector vDirNoY = XMVector3Normalize(XMVectorSetY(vDir, 0.f));
 			
-			// Áß½É À§Ä¡ = Ä³¸¯ÅÍ À§Ä¡ + (È¸ÀüµÈ Look * Àý¹Ý ±æÀÌ)
+			// ì¤‘ì‹¬ ìœ„ì¹˜ = ìºë¦­í„° ìœ„ì¹˜ + (íšŒì „ëœ Look * ì ˆë°˜ ê¸¸ì´)
 			_vector vPos = m_pTransformCom->Get_State(STATE::POSITION)+ vDirNoY * fHalfDepth;
 			XMStoreFloat3(&pBoundingDesc->vCenter, vPos);
 		}
 		{
-			// ÇöÀç Look º¤ÅÍ (º¸Åë Transform¿¡¼­ »ÌÀ½)
+			// í˜„ìž¬ Look ë²¡í„° (ë³´í†µ Transformì—ì„œ ë½‘ìŒ)
 			_vector vLook = m_pTransformCom->Get_State(STATE::LOOK);
 
-			// XZ Æò¸é¿¡ Åõ¿µ + Á¤±ÔÈ­
+			// XZ í‰ë©´ì— íˆ¬ì˜ + ì •ê·œí™”
 			_float3 vLook3;
 			XMStoreFloat3(&vLook3, XMVector3Normalize(XMVectorSetY(vLook, 0.f)));
 
-			// atan2(x, z) = Yaw °¢µµ (¶óµð¾È)
+			// atan2(x, z) = Yaw ê°ë„ (ë¼ë””ì•ˆ)
 			float fYawRadian = atan2f(vLook3.x, vLook3.z);
 			pBoundingDesc->vAngles = { 0.f, fYawRadian + XMConvertToRadians(45), 0.f};
 		}
@@ -831,6 +831,8 @@ void CValtan::Free()
 	__super::Free();
 
 
+	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
+	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMPart);
 	SAFE_RELEASE(m_pWeaponPart);

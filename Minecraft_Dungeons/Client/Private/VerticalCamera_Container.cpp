@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "VerticalCamera_Container.h"
 #include "CamPosition_Hangger.h"
 #include "Camera_Gaze.h"
@@ -52,8 +52,8 @@ void CVerticalCamera_Container::OnCollision(CGameObject* pOther)
             m_bActive = true;
             m_pGameInstance->Bind_Camera(CURRENT_LEVEL, m_wstrCameraKey, true);
         }
-        CTransform* pTransform = pOther->Get_Component<CTransform>();
-        m_pCamPosition_Hangger_FollowPart->Get_Component<CTransform>()->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 10.f, 0.f, 0.f));
+        CTransform* pTransform = pOther->Find_Component<CTransform>("Main_CTransform");
+        m_pCamPosition_Hangger_FollowPart->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 10.f, 0.f, 0.f));
     }
 }
 
@@ -98,7 +98,7 @@ HRESULT CVerticalCamera_Container::Ready_Components(FIXEDCAMERACONTAINER_DESC* p
         AABBDesc.vCenter = { 0.f, 0.f, 0.f };
 
         /* Com_AABB */
-        if (FAILED(Add_Component<CCollider>(g_iStaticLevel, &m_pColliderCom, &AABBDesc))) {
+        if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, &m_pColliderCom, &AABBDesc))) {
             return E_FAIL;
         }
         m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());

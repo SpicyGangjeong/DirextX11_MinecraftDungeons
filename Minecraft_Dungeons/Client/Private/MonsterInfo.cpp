@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "MonsterInfo.h"
 #include "GameObject.h"
 #include "InfoInstance.h"
@@ -33,7 +33,7 @@ pair<CGameObject*, _float> CMonsterInfo::Get_NearestPlayerForce(_fvector vPositi
 
 	for (vector<CGameObject*>::iterator iter = m_pPlayerForces.begin(); iter != m_pPlayerForces.end();++iter) {
 
-		CTransform* pTransform = (*iter)->Get_Component<CTransform>();
+		CTransform* pTransform = (*iter)->Find_Component<CTransform>("Main_CTransform");
 		_float fNewLength = XMVectorGetX(XMVector3LengthSq(pTransform->Get_State(STATE::POSITION) - vPosition));
 
 		if (nullptr == pNearest) {

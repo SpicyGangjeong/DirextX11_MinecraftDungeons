@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "ShadowClone.h"
 #include "Body_Reaper.h"
 #include "Weapon_Reaper.h"
@@ -69,7 +69,7 @@ HRESULT CShadowClone::Ready_Components(void* pArg)
 		CNavigation::NAVIGATION_DESC		NavigationDesc{};
 		NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
 		NavigationDesc.pCells = pDesc->pCells;
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -81,7 +81,7 @@ HRESULT CShadowClone::Ready_Components(void* pArg)
 		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -131,14 +131,14 @@ void CShadowClone::OnCollision(CGameObject* pOther)
 		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		//_u64Flag damageType = pHitBox->Get_DamageType();
 
-		//// ³Ë¹é È¤Àº ±×·¦ °ø°ÝÀÌ¶ó¸é
+		//// ë„‰ë°± í˜¹ì€ ê·¸ëž© ê³µê²©ì´ë¼ë©´
 		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
 
 		//}
 		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
 
 		//}
-		//// ´ÙÄ£ »óÅÂ°¡ ¾Æ´Ï¶ó¸é
+		//// ë‹¤ì¹œ ìƒíƒœê°€ ì•„ë‹ˆë¼ë©´
 		//if (NOT(m_pFSMPart->IsEnable(CState_ShadowClone::ShadowClone_STATE::HURT))) {
 		//	m_pFSMPart->ChangeState(CState_ShadowClone::ShadowClone_STATE::HURT);
 		//}
@@ -190,7 +190,7 @@ HRESULT CShadowClone::Ready_Subparts()
 	{
 		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_wp_1");
+		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
 		Desc.pStance = &m_eStance;
 
 		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
@@ -202,7 +202,7 @@ HRESULT CShadowClone::Ready_Subparts()
 
 void CShadowClone::Ready_States()
 {
-	m_pModel = m_pBodyReaperPart->Get_Component<CModel>();
+	m_pModel = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel");
 	{
 		CState_ShadowClone_Idle::State_ShadowClone_Idle_DESC Desc = {};
 		Desc.pOwner = this;

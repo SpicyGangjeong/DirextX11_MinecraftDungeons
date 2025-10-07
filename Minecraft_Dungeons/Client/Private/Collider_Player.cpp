@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Collider_Player.h"
 #include "GameInstance.h"
 #include "Player.h"
@@ -88,13 +88,13 @@ HRESULT CCollider_Player::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Box"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}

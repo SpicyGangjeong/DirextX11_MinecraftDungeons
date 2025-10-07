@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "TNT.h"
 #include "HitBox.h"
 
@@ -65,7 +65,7 @@ void CTNT::Update(_float fTimeDelta)
 		}
 	}
 	else {
-		CTransform* pTransform = m_pOwner->Get_Component<CTransform>();
+		CTransform* pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 		m_pTransformCom->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 2.f, 0.f, 0.f));
 	}
 }
@@ -116,7 +116,7 @@ void CTNT::Throw(_float3 vDeltaDirection, _uint iCurrentCell, vector<CCell*>* pC
 	CNavigation::NAVIGATION_DESC Desc{};
 	Desc.iCurrentCellIndex = iCurrentCell;
 	Desc.pCells = new vector<CCell*>(*pCells);
-	Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &Desc);
+	Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, &m_pNavigationCom, &Desc);
 }
 
 HRESULT CTNT::Ready_Components(void* pArg)
@@ -130,14 +130,14 @@ HRESULT CTNT::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_TNTBox"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;

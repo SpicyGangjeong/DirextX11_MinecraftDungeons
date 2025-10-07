@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 
 #include "HitBox.h"
 
@@ -88,7 +88,7 @@ HRESULT CHitBox::Initialize(void* pArg)
 HRESULT CHitBox::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransform = {};
-	DescTransform.fRadius = FLT_MAX; // µð¹ö±×¸ðµå¿¡¼­ ½ÇÁ¦ Á¸ÀçÇÏÁö¸¸ ÄÝ¶óÀÌ´õ°¡ ·»´õ¸µ¾ÈµÇ´Â °æ¿ìµµ ÀÖÀ½
+	DescTransform.fRadius = FLT_MAX; // ë””ë²„ê·¸ëª¨ë“œì—ì„œ ì‹¤ì œ ì¡´ìž¬í•˜ì§€ë§Œ ì½œë¼ì´ë”ê°€ ë Œë”ë§ì•ˆë˜ëŠ” ê²½ìš°ë„ ìžˆìŒ
 	DescTransform.fRotationPerSec = 0.f;
 	DescTransform.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransform))) {
@@ -98,7 +98,7 @@ HRESULT CHitBox::Ready_Components(void* pArg)
 	m_Info = pDesc->pInfo;
 	SAFE_ADDREF(m_Info.pCaster);
 	m_iCollisionID = pDesc->pInfo.iColliderGroup;
-	if (FAILED(Add_Component<CCollider>(ENUM_CLASS(LEVEL::STATIC), reinterpret_cast<CCollider**>(&m_pColliderCom), pDesc->pBoundingDesc))) {
+	if (FAILED(Add_Component<CCollider>("Main_CCollider", ENUM_CLASS(LEVEL::STATIC), reinterpret_cast<CCollider**>(&m_pColliderCom), pDesc->pBoundingDesc))) {
 		return E_FAIL;
 	}
 	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Info.worldMatrix));

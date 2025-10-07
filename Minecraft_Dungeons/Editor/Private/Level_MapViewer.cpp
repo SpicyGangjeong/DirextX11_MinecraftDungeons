@@ -125,7 +125,7 @@ void CLevel_MapViewer::Ready_Maps()
 				(_uint)(*iter).second.Size[0], (_uint)(*iter).second.Size[1], (_uint)(*iter).second.Size[2]
 			};
 
-			if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
+			if (FAILED(pPartObject->Add_Component<CVIBuffer_ChunkTerrain>("CVIBuffer_ChunkTerrain", g_iStaticLevel,
 				&pPartObject->m_pVIBufferCom, &VIDesc))) {
 				assert(false);
 				return;

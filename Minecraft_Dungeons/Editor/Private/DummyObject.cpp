@@ -47,7 +47,7 @@ void CDummyObject::Update(_float fTimeDelta)
 	}
 	m_pModelCom->Play_Animation(fTimeDelta);
 
-	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pShadowPos->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
@@ -123,7 +123,7 @@ HRESULT CDummyObject::Ready_Shadow()
 		return E_FAIL;
 	}
 	_float3 temp = { 0.5f, 0.5f, 0.5f };
-	m_pShadowPos->Get_Component<CTransform>()->Set_Scale(temp);
+	m_pShadowPos->Find_Component<CTransform>("Main_CTransform")->Set_Scale(temp);
 	return S_OK;
 }
 

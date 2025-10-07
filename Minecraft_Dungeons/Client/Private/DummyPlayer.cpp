@@ -84,14 +84,14 @@ HRESULT CDummyPlayer::Ready_Components(void* pArg)
 	}
 
 	///* Com_Model */
-	//if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	//if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 	//	&m_pModelCom,
 	//	m_pGameInstance->Find_Model_Desc(TEXT("Desc_AssassinArmor"))))) {
 	//	return E_FAIL;
 	//}
 
 	///* Com_Shader */
-	//if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	//if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 	//	&m_pShaderCom,
 	//	m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
 	//	return E_FAIL;

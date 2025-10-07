@@ -1,4 +1,4 @@
-#include "TriggerBox.h"
+﻿#include "TriggerBox.h"
 #include "pch.h"
 #include "TriggerBox.h"
 
@@ -108,7 +108,7 @@ HRESULT CTriggerBox::Ready_Components(void* pArg)
 		AABBDesc.vCenter = { 0.f, AABBDesc.vSize.y * 0.5f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &AABBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &AABBDesc))) {
 			return E_FAIL;
 		}
 	}

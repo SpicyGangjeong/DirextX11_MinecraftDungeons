@@ -27,9 +27,9 @@ public:
 
 public:
 	template<typename T>
-	HRESULT Add_Component(_uint iPrototypeLevelIndex, T** ppOut, void* pArg = nullptr) {
+	HRESULT Add_Component(const _string& strPartKey, _uint iPrototypeLevelIndex, T** ppOut, void* pArg = nullptr) {
 
-		if (nullptr != Get_Component<T>()) {
+		if (nullptr != Find_Component<T>(strPartKey)) {
 			return E_FAIL;
 		}
 
@@ -39,7 +39,12 @@ public:
 			return E_FAIL;
 		}
 		
-		m_Components.emplace(typeid(T).hash_code(), pComponent);
+		pair<unordered_map<_string, class CComponent*>::iterator, _bool> pairResult = m_Components.emplace(strPartKey, pComponent);
+		if (true != pairResult.second) { // 삽입 실패
+			assert(false); // 해당 string은 이미 차지되어 있습니다.
+			SAFE_RELEASE(pComponent);
+			return E_FAIL;
+		}
 
 		*ppOut = pComponent;
 		SAFE_ADDREF(pComponent);
@@ -47,12 +52,11 @@ public:
 		return S_OK;
 	}
 	template<typename T>
-	T* Get_Component() {
+	T* Find_Component(const _string& strPartKey) {
+		unordered_map<_string, class CComponent*>::iterator iter = m_Components.find(strPartKey);
 
-		size_t ihash = typeid(T).hash_code();
-		auto iter = m_Components.find(ihash);
-
-		if (iter != m_Components.end()) {
+		if (iter != m_Components.end() && typeid(*(*iter).second) == typeid(T))
+		{
 			return dynamic_cast<T*>((*iter).second);
 		}
 		return nullptr;
@@ -69,7 +73,7 @@ protected:
 	class CGameObject*			m_pOwner = { nullptr };
 	class CTransform*			m_pTransformCom = { nullptr };
 
-	map<size_t, class CComponent*>		m_Components;
+	unordered_map<_string, class CComponent*>		m_Components;
 	_uint	m_iCollisionID = {};
 	_uint	m_iObjectTag = {};
 	_bool	m_bDead = { false };

@@ -1,4 +1,4 @@
-#include "pch.h"
+Ôªø#include "pch.h"
 #include "Chunk_Block.h"
 
 #include "GameInstance.h"
@@ -68,7 +68,7 @@ HRESULT CChunk_Block::Render()
 		return E_FAIL;
 	}
 
-	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); // ∫πªÁ«ÿº≠ count∏∏≈≠ Gpu∞° Ω««‡«ÿ¡‹
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); // Î≥µÏÇ¨Ìï¥ÏÑú countÎßåÌÅº GpuÍ∞Ä Ïã§ÌñâÌï¥Ï§å
 
 	return S_OK;
 }
@@ -107,20 +107,20 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Texture */
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Cube"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_VIBuffer_Cube */
-	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Cube>("Main_CVIBuffer_Cube", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_CUBEMESH)))) {
 		return E_FAIL;

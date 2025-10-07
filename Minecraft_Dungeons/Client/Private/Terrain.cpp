@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Terrain.h"
 #include "GameInstance.h"
 
@@ -79,7 +79,7 @@ HRESULT CTerrain::Ready_Components(void* pArg)
 	CNavigation::NAVIGATION_DESC pDescNavigation = {};
 	pDescNavigation.iCurrentCellIndex = -1;
 	pDescNavigation.pCells = new vector<CCell*>(*pDesc->pCells);
-	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
+	if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
 		return E_FAIL;
 	}
 

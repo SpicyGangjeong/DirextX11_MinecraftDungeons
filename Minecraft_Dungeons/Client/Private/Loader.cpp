@@ -65,6 +65,7 @@
 #include "DropItem.h"
 #include "CamPosition_Cinematic.h"
 #include "ShadowClone.h"
+#include "CamPosition_Valtan.h"
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
@@ -237,6 +238,9 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CPortal>(g_iStaticLevel, CPortal::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CCamPosition_Valtan>(g_iStaticLevel, CCamPosition_Valtan::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 

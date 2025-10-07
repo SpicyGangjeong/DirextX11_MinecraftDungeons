@@ -364,7 +364,7 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 		// 못지우는 노드라면
 	}
 	_uint iIndex = 0;
-	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Get_Component<CTransform>()->Get_State(STATE::POSITION)));
+	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION)));
 	m_Dots.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
 	m_SelecetedDots.clear();
 	m_pSelectedMainDot = nullptr;
@@ -431,7 +431,7 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		if (GUI::Button("CreateCell") || (m_pGameInstance->Key_Pressing(DIK_LCONTROL) && m_pGameInstance->Key_Up(DIK_Q))) {
 			_float3 vPos[3] = {};
 			for (int i = 0; i < 3; ++i) {
-				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
 			}
 			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
 			m_PlacedCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, (_uint)m_Dots.size()));

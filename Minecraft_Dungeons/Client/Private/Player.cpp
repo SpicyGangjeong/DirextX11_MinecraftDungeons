@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Camera_Gaze.h"
 #include "Player.h"
 #include "Body_Reaper.h"
@@ -93,7 +93,7 @@ HRESULT CPlayer::Ready_Components(void* pArg)
 		CNavigation::NAVIGATION_DESC		NavigationDesc{};
 		NavigationDesc.iCurrentCellIndex = pDesc->iCurrentCellIndex;
 		NavigationDesc.pCells = pDesc->pCells;
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), &NavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -105,7 +105,7 @@ HRESULT CPlayer::Ready_Components(void* pArg)
 		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -122,7 +122,7 @@ void CPlayer::Priority_Update(_float fTimeDelta)
 
 void CPlayer::Update(_float fTimeDelta)
 {
-	{ // Æ¯¼ö½ºÅ³ Ã³¸®
+	{ // íŠ¹ìˆ˜ìŠ¤í‚¬ ì²˜ë¦¬
 		if (nullptr != m_pTNT) {
 			if (m_pTNT->isDead()) {
 				SAFE_RELEASE(m_pTNT);
@@ -136,7 +136,7 @@ void CPlayer::Update(_float fTimeDelta)
 		}
 	}
 
-	{ // µð¹ö±× ÀÔ·Â
+	{ // ë””ë²„ê·¸ ìž…ë ¥
 		if (m_pGameInstance->Key_Up(DIK_1)) {
 			m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
 		}
@@ -152,7 +152,7 @@ void CPlayer::Update(_float fTimeDelta)
 	__super::Update(fTimeDelta);
 
 
-	{ // ÀÌµ¿ Ã³¸®
+	{ // ì´ë™ ì²˜ë¦¬
 		_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 		_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
 
@@ -163,7 +163,7 @@ void CPlayer::Update(_float fTimeDelta)
 		m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 	}
 
-	{ // ¿ë¾Ï ¼¿ Ã¼Å©
+	{ // ìš©ì•” ì…€ ì²´í¬
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
 			Get_Dammage(1.f, false);
@@ -195,7 +195,7 @@ void CPlayer::OnCollision(CGameObject* pOther)
 
 		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
 		{
-			// °æÁ÷¸é¿ª»óÅÂ(½ºÅ³»ç¿ëÁßÀÌ¾Æ´Ô)°¡ ¾Æ´Ï°í ´ÙÄ£ »óÅÂ°¡ ¾Æ´Ï¶ó¸é
+			// ê²½ì§ë©´ì—­ìƒíƒœ(ìŠ¤í‚¬ì‚¬ìš©ì¤‘ì´ì•„ë‹˜)ê°€ ì•„ë‹ˆê³  ë‹¤ì¹œ ìƒíƒœê°€ ì•„ë‹ˆë¼ë©´
 			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
 		}
 		_float fDamage = pHitBox->Get_Damage();
@@ -220,24 +220,24 @@ void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 		}
 
 
-		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // ³ªÀÌÆ®¸Þ¾î ½ºÅ³ÀÌ¾úÀ¸¸é
+		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // ë‚˜ì´íŠ¸ë©”ì–´ ìŠ¤í‚¬ì´ì—ˆìœ¼ë©´
 			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
 			Desc.pTarget = pOther;
 			m_pInfoInstance->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
 			m_pInfoInstance->Skill_Initialize(29, &Desc);
 
 			m_pNightmareTarget = pOther;
-			// ½ºÅ³ ÀÎÆ÷°¡ ·¹ÆÛ·±½º Ä«¿îÅÍ¸¦ °ü¸®ÇØÁÖ¹Ç·Î ¿©±â¼­ µé°íÀÖÀ¸¸é ¾ÈµÊ.
-			// ¿Ö³ÄÇÏ¸é ·¹º§ ÀÌµ¿ÇÒ ¶§ ¾ê°¡ Áã°í ÀÖÀ¸¸é »óÈ£ÂüÁ¶ ¶§¹®¿¡ °ü¸®°¡ ¾ÈµÊ
-			// ½ÉÁö¾î ½ºÅ³ ÀÎÆ÷°¡ ÀÌ º¯¼ö(m_pNightmareTarget) »ç¿ëÀ» Á¦¾îÇÏ±â ¶§¹®¿¡ ´ó±Û¸µÀÌ ³¯ ÀÌÀ¯µµ ¾øÀ½
+			// ìŠ¤í‚¬ ì¸í¬ê°€ ë ˆí¼ëŸ°ìŠ¤ ì¹´ìš´í„°ë¥¼ ê´€ë¦¬í•´ì£¼ë¯€ë¡œ ì—¬ê¸°ì„œ ë“¤ê³ ìžˆìœ¼ë©´ ì•ˆë¨.
+			// ì™œëƒí•˜ë©´ ë ˆë²¨ ì´ë™í•  ë•Œ ì–˜ê°€ ì¥ê³  ìžˆìœ¼ë©´ ìƒí˜¸ì°¸ì¡° ë•Œë¬¸ì— ê´€ë¦¬ê°€ ì•ˆë¨
+			// ì‹¬ì§€ì–´ ìŠ¤í‚¬ ì¸í¬ê°€ ì´ ë³€ìˆ˜(m_pNightmareTarget) ì‚¬ìš©ì„ ì œì–´í•˜ê¸° ë•Œë¬¸ì— ëŒ•ê¸€ë§ì´ ë‚  ì´ìœ ë„ ì—†ìŒ
 		}
 	}
 }
 
 void CPlayer::BackStep()
 {
-	CTransform* pTargetTransform = m_pNightmareTarget->Get_Component<CTransform>();
-	CNavigation* pTargetNavigation = m_pNightmareTarget->Get_Component<CNavigation>();
+	CTransform* pTargetTransform = m_pNightmareTarget->Find_Component<CTransform>("Main_CTransform");
+	CNavigation* pTargetNavigation = m_pNightmareTarget->Find_Component<CNavigation>("Main_CNavigation");
 
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
 	_vector vTargetPos = pTargetTransform->Get_State(STATE::POSITION);
@@ -336,7 +336,7 @@ HRESULT CPlayer::Ready_Subparts()
 	{
 		CWeapon_Steve::Weapon_Steve_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_L_Weapon");
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
 		Desc.pStance = m_pStance;
 
 		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_L", g_iStaticLevel, &m_pWeaponStevePart_L, &Desc))) {
@@ -346,7 +346,7 @@ HRESULT CPlayer::Ready_Subparts()
 	{
 		CWeapon_Steve::Weapon_Steve_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_R_Weapon");
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_R_Weapon");
 		Desc.pStance = m_pStance;
 
 		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_R", g_iStaticLevel, &m_pWeaponStevePart_R, &Desc))) {
@@ -356,7 +356,7 @@ HRESULT CPlayer::Ready_Subparts()
 	{
 		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_wp_1");
+		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
 		Desc.pStance = m_pStance;
 
 		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
@@ -367,8 +367,8 @@ HRESULT CPlayer::Ready_Subparts()
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget"),
-			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratarget") 
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_cameratarget"),
+			m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_cameratarget") 
 		};
 
 		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_TopDown_Look", g_iStaticLevel, &m_pCamPosition_TopDown_LookPart, &Desc))) {
@@ -392,8 +392,8 @@ HRESULT CPlayer::Ready_Subparts()
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratHead"),
-			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_cameratHead") 
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_cameratHead"),
+			m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_cameratHead") 
 		};
 
 		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_Head_Follow", g_iStaticLevel, &m_pCamPosition_Head_FollowPart, &Desc))) {
@@ -413,8 +413,8 @@ HRESULT CPlayer::Ready_Subparts()
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrices = { m_pBodyReaperPart->Get_Component<CModel>()->Get_BoneMatrixPtr("b_fc_root"),
-			m_pBodyStevePart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_Head") 
+		Desc.pSocketMatrices = { m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_fc_root"),
+			m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_Head") 
 		};
 
 		if (FAILED(Add_PartObject<CCamPosition_Player>("Cam_Head_Look", g_iStaticLevel, &m_pCamPosition_Head_LookPart, &Desc))) {

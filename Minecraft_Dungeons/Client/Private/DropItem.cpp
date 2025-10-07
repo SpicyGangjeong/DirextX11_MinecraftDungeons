@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "DropItem.h"
 #include "Item.h"
 #include "InfoInstance.h"
@@ -115,14 +115,14 @@ HRESULT CDropItem::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Emerald"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
@@ -132,7 +132,7 @@ HRESULT CDropItem::Ready_Components(void* pArg)
 	m_vDeltaDirection = pDesc->vDeltaDirection;
 	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(XMLoadFloat3(&(*pDesc).vInitialPos), 1.f));
 	{
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDesc->Desc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, &m_pNavigationCom, &pDesc->Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -141,7 +141,7 @@ HRESULT CDropItem::Ready_Components(void* pArg)
 		Desc.eType = COLLIDER::SPHERE;
 		Desc.fRadius = 0.8f;
 		Desc.vCenter = { 0.f, 0.f, 0.f };
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, &m_pColliderCom, &Desc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, &m_pColliderCom, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -168,7 +168,7 @@ HRESULT CDropItem::Bind_ShaderResources()
 
 void CDropItem::Get_Momentum()
 {
-	_vector vDest = m_pTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION);
+	_vector vDest = m_pTarget->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION);
 	_vector vCurrent = m_pTransformCom->Get_State(STATE::POSITION);
 	m_pTransformCom->AccumulateMomentum(XMVectorLerp(vCurrent, vDest, min(m_fAccumultatedDuration / m_fMaxDuration, 1.f)) - vCurrent);
 }

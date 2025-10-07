@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Weapon_Steve.h"
 #include "GameInstance.h"
 #include "Player.h"
@@ -113,19 +113,19 @@ HRESULT CWeapon_Steve::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		&m_pModelCom, m_pGameInstance->Find_Model_Desc(TEXT("Desc_Dagger"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom, m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 
-	if (FAILED(Add_Component<CVIBuffer_Trail>(g_iStaticLevel, &m_pTrailCom))) {
+	if (FAILED(Add_Component<CVIBuffer_Trail>("Main_CVIBuffer_Trail", g_iStaticLevel, &m_pTrailCom))) {
 		return E_FAIL;
 	}
 	return S_OK;

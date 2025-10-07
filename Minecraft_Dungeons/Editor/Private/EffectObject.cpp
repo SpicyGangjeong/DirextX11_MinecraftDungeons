@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "EffectObject.h"
 #include "GameInstance.h"
 
@@ -97,20 +97,20 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 	}
 	{
 		/* Com_Shader */
-		if (FAILED(Add_Component<CShader>(g_iStaticLevel, &m_pShaderCom,
+		if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel, &m_pShaderCom,
 			m_pGameInstance->Find_Effects(FX_MESH)))) {
 			return E_FAIL;
 		}
 	}
 	{
-		if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+		if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 			&m_pDiffuseTextureCom,
 			m_pGameInstance->Find_Textures(TEXT("ShadowDot"))))) {
 			return E_FAIL;
 		}
 	}
 	//{
-	//	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	//	if (FAILED(Add_Component<CTexture>("Main_CTexture",g_iStaticLevel,
 	//		&m_pMaskingTextureCom,
 	//		m_pGameInstance->Find_Textures(TEXT("Trail_tex_03"))))) {
 	//		return E_FAIL;

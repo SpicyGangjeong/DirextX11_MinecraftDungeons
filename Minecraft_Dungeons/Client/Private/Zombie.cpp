@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Zombie.h"
 #include "State_Monster_Basic.h"
 #include "Body_Zombie.h"
@@ -72,7 +72,7 @@ HRESULT CZombie::Ready_Components(void* pArg)
 	{
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -84,7 +84,7 @@ HRESULT CZombie::Ready_Components(void* pArg)
 		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -142,7 +142,7 @@ void CZombie::OnCollision(CGameObject* pOther)
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
 
-		// ³Ë¹é È¤Àº ±×·¦ °ø°ÝÀÌ¶ó¸é
+		// ë„‰ë°± í˜¹ì€ ê·¸ëž© ê³µê²©ì´ë¼ë©´
 		if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
 			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
 			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
@@ -151,7 +151,7 @@ void CZombie::OnCollision(CGameObject* pOther)
 			m_pFSMPart->Enable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER | CState_Monster_Basic::MONSTER_BASIC_STATE::GRAPPLE);
 			m_pFSMPart->Disable_State(CState_Monster_Basic::MONSTER_BASIC_STATE::KNOCKBACK);
 		}
-		// ½ºÅÏ»óÅÂ°¡ ¾Æ´Ï°í ´ÙÄ£ »óÅÂ°¡ ¾Æ´Ï¶ó¸é
+		// ìŠ¤í„´ìƒíƒœê°€ ì•„ë‹ˆê³  ë‹¤ì¹œ ìƒíƒœê°€ ì•„ë‹ˆë¼ë©´
 		if (NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::STUN)) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT))) {
 			m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::HURT);
 		}
@@ -208,7 +208,7 @@ HRESULT CZombie::Ready_SubParts()
 	{
 		CHPBoard::HPBoard_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("Head");
+		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("Head");
 		Desc.iHpMax = &m_MaxHp;
 		Desc.iHpCurrent = &m_iHp;
 		Desc.fRatioX = (100.f / 110.f);
@@ -223,7 +223,7 @@ HRESULT CZombie::Ready_SubParts()
 
 void CZombie::Ready_States()
 {
-	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pModel = m_pBodyPart->Find_Component<CModel>("Main_CModel");
 	m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};
@@ -341,7 +341,7 @@ void CZombie::AttackBehavior()
 
 void CZombie::CreateBiteHitBox()
 {
-	{// ¶§¸®±â
+	{// ë•Œë¦¬ê¸°
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
