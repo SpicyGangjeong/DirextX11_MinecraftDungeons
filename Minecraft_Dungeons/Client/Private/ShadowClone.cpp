@@ -34,7 +34,7 @@ HRESULT CShadowClone::Initialize_Prototype()
 HRESULT CShadowClone::Initialize(void* pArg)
 {
 	m_iStateMask = CState_Player::PLAYER_STATE::RUN;
-	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::PLAYER);
+	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::NPC);
 	m_pInfoInstance->Push_PlayerForce(this);
 
 	CTransform::TRANSFORM_DESC Desc{};

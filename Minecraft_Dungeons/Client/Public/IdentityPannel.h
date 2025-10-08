@@ -26,14 +26,33 @@ public:
 	virtual _string GetType() const override { return "IdentityPannel"; }
 
 private:
-	CTexture* m_pTextureCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
-	CVIBuffer_Rect* m_pVIBufferCom = { nullptr };
-	_uint					m_iLoadingNum = 0;
-	_uint					m_iLoadingMax = 27;
-
+	CTexture*				m_pTextureCom_Fog = { nullptr };
+	CTexture*				m_pTextureCom_Head = { nullptr };
+	CTexture*				m_pTextureCom_Extra = { nullptr };
+	CShader*				m_pShaderCom = { nullptr };
+	CVIBuffer_Rect*			m_pVIBufferCom = { nullptr };
+private:
+	_int					m_iLoadingMax_Fog = { 39 };
+	_float					m_fDeltaU_Fog = { };
+	_float					m_fDeltaV_Fog = { };
+	_float					m_fAspect_Fog = { };
+	_int					m_iIndexU_Fog = { };
+	_int					m_iIndexV_Fog = { };
+private:
+	_int					m_iLoadingMax_Head = { 22 };
+	_float					m_fDeltaU_Head = { };
+	_float					m_fDeltaV_Head = { };
+	_float					m_fAspect_Head = { };
+	_int					m_iIndexU_Head = { };
+	_int					m_iIndexV_Head = { };
+private:
+	_float4x4				m_matHead = {};
+	_float4x4				m_matMask = {};
+	_float4x4				m_matBarBackground = {};
+	
 private:
 	virtual HRESULT			Bind_ShaderResources() override;
+	HRESULT					Bind_ShaderResources_Head();
 	virtual HRESULT			Ready_Components(void* pArg) override;
 	virtual HRESULT			Initialize_Prototype() override;
 	virtual HRESULT			Initialize(void* pArg) override;

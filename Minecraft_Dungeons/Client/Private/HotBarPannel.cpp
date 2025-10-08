@@ -167,8 +167,8 @@ HRESULT			CHotBarPannel::Organize_UI()
 	}
 	{ // CIdentityPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 81.f;
-		UIDesc.fSizeY = 98.f;
+		UIDesc.fSizeX = 150.f;
+		UIDesc.fSizeY = 150.f;
 		UIDesc.fX = 0.f + (m_vTexSize.x * 0.5f) - 150.f;
 		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
 		UIDesc.fSpeedPerSec = 5.f;

@@ -26,10 +26,10 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 			aiString	strTexturePath;
 
 
-			char		szDrive[MAX_PATH] = {};
-			char		szDir[MAX_PATH] = {};
-			char		szFileName[MAX_PATH] = {};
-			char		szEXT[MAX_PATH] = {};
+			_char		szDrive[MAX_PATH] = {};
+			_char		szDir[MAX_PATH] = {};
+			_char		szFileName[MAX_PATH] = {};
+			_char		szEXT[MAX_PATH] = {};
 
 			if (FAILED(pAIMaterial->GetTexture(static_cast<aiTextureType>(i), (_uint)j, &strTexturePath)))
 				continue;
