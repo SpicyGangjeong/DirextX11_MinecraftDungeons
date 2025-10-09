@@ -1,0 +1,46 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_noise_002' }
+Expressions[87] =
+{
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_10'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_11'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_12'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_8'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_9'
+    Expressions[83] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_disortzoomeffect_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_13'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_j_disortzoomeffect_01.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_002'
+        Name = shafttexture
+        Group = None
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=0.3, Name=wvblur_strength, Group=None }
+    CollectedScalarParameters[2] = { Value=0.2, Name=disort_strenght, Group=None }
+    CollectedScalarParameters[3] = { Value=8, Name=x_coordinate, Group=None }
+    CollectedScalarParameters[4] = { Value=0.45, Name=y_coordinate, Group=None }
+    CollectedScalarParameters[5] = { Value=0.02, Name=zoomvectorpower, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

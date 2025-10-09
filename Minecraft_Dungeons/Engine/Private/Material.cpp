@@ -26,10 +26,10 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 			aiString	strTexturePath;
 
 
-			char		szDrive[MAX_PATH] = {};
-			char		szDir[MAX_PATH] = {};
-			char		szFileName[MAX_PATH] = {};
-			char		szEXT[MAX_PATH] = {};
+			_char		szDrive[MAX_PATH] = {};
+			_char		szDir[MAX_PATH] = {};
+			_char		szFileName[MAX_PATH] = {};
+			_char		szEXT[MAX_PATH] = {};
 
 			if (FAILED(pAIMaterial->GetTexture(static_cast<aiTextureType>(i), (_uint)j, &strTexturePath)))
 				continue;
@@ -127,7 +127,7 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& 
 		m_SRVs[i].reserve(iNumSrv);
 
 		for (_uint j = 0; j < iNumSrv; ++j) {
-			_uint strLength = { };
+			_uint strLength = { 0 };
 			if (!ReadFile(hFile, &strLength, sizeof(_uint), &dwByte, nullptr)) {
 				return E_FAIL;
 			}
@@ -136,31 +136,48 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& 
 				return E_FAIL;
 			}
 
+			_char		szTextureFileName[MAX_PATH] = {};
 			_char		szTextureFilePath[MAX_PATH] = {};
 			_char		szDrive[MAX_PATH] = {};
 			_char		szDir[MAX_PATH] = {};
 			_char		szFileName[MAX_PATH] = {};
 			_char		szEXT[MAX_PATH] = {};
 			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
-			strcpy_s(szTextureFilePath, szDrive);
-			strcat_s(szTextureFilePath, szDir);
-			strcat_s(szTextureFilePath, szTextureName);
+			strcpy_s(szTextureFileName, szDrive);
+			strcat_s(szTextureFileName, szDir);
 			_splitpath_s(szTextureName, nullptr, 0, nullptr, 0, szFileName, MAX_PATH, szEXT, MAX_PATH);
-			
+			strcat_s(szTextureFileName, szFileName);
+
+			strcat_s(szTextureFilePath, szTextureFileName);
+			strcat_s(szTextureFilePath, ".dds");
+
 			_tchar		szPerfectPath[MAX_PATH] = {};
 			MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
 				szPerfectPath, MAX_PATH);
+
 
 			ID3D11ShaderResourceView* pSRV = { nullptr };
 
 			HRESULT			hr = {};
 
-			if (false == strcmp(".dds", szEXT))
-				hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-			else if (false == strcmp(".tga", szEXT))
-				hr = S_OK;
-			else
-				hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
+			hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV); // 일단 dds로 시도하고
+			if (FAILED(hr)){
+				memset(szTextureFilePath, 0, sizeof(_char) * MAX_PATH); // 실패하면 원래 확장자로 다시 시도
+				memset(szPerfectPath, 0, sizeof(_tchar) * MAX_PATH);
+				strcat_s(szTextureFilePath, szTextureFileName);
+				strcat_s(szTextureFilePath, szEXT);
+				MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
+					szPerfectPath, MAX_PATH);
+
+				if (false == strcmp(".tga", szEXT)) {
+					hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
+					assert(false); // trying to Load TGA
+					hr = S_OK;
+				}
+				else {
+					hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
+				}
+			}
 
 			if (FAILED(hr))
 				return E_FAIL;

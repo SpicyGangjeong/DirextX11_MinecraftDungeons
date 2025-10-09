@@ -1,0 +1,35 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_018'
+    ReferencedTextures[2] = Texture2D'fx_l_atypical_03_cl'
+}
+Expressions[81] =
+{
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_sprit_001_ad.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_atypical_03_cl'
+        Name = maintex
+        Group = maintex
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

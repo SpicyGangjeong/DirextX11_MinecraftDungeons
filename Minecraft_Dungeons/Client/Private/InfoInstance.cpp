@@ -49,9 +49,14 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 	return S_OK;
 }
 
-_float CInfoInstance::Modify_Status(_uint iType, _float fVariation)
+_float CInfoInstance::Modify_Stat(_uint iType, _float fVariation)
 {
-	return m_pPlayerInfo->Modify_Status(iType, fVariation);
+	return m_pPlayerInfo->Modify_Stat(iType, fVariation);
+}
+
+void	CInfoInstance::Set_Stat(_uint iType, _float fVariation) 
+{
+	return m_pPlayerInfo->Set_Stat(iType, fVariation);
 }
 _uint CInfoInstance::Get_SkillSerialCode(_uint iDestSlot)
 {
@@ -86,10 +91,11 @@ HRESULT CInfoInstance::Designate_Slot(_uint iKey, CInventorySlot* pSlot)
 	return S_OK;
 }
 
-void CInfoInstance::Change_Level()
+void CInfoInstance::Change_Level(LEVEL eNextLevel)
 {
 	m_pPlayerInfo->Change_Level();
 	m_pMonsterInfo->Change_Level();
+
 }
 
 void CInfoInstance::Push_Cells(vector<CCell*>* Cells)
@@ -131,6 +137,29 @@ void CInfoInstance::PickCells(_fmatrix matWorldInv)
 	}
 }
 
+_bool CInfoInstance::IsRestartable()
+{
+	return m_bRestartable;
+}
+
+void CInfoInstance::Set_RestartPosition(const _char* szRestartTriggerBoxName, LEVEL eLevelRestart)
+{
+	m_bRestartable = true;
+	m_eLevelRestart = eLevelRestart;
+	memset(m_szRestartTriggerBoxName, 0, sizeof(_char) * MAX_PATH);
+	memcpy_s(m_szRestartTriggerBoxName, sizeof(_char) * MAX_PATH, szRestartTriggerBoxName, sizeof(_char) * MAX_PATH);
+}
+
+const _char* CInfoInstance::Get_RestartPosition()
+{
+	return m_szRestartTriggerBoxName;
+}
+
+LEVEL CInfoInstance::Get_RestartLevel()
+{
+	return m_eLevelRestart;
+}
+
 void CInfoInstance::Change_Stance()
 {
 	return m_pPlayerInfo->Change_Stance();
@@ -155,6 +184,10 @@ void CInfoInstance::Push_Item(CItem* pSrcItem)
 void CInfoInstance::Swap_ItemSlots(_int iSrcIndex, _int iDestIndex)
 {
 	return m_pPlayerInfo->Swap_ItemSlots(iSrcIndex, iDestIndex);
+}
+void CInfoInstance::ReduceRageSkillCoolTime()
+{
+	return m_pPlayerInfo->ReduceRageSkillCoolTime();
 }
 
 

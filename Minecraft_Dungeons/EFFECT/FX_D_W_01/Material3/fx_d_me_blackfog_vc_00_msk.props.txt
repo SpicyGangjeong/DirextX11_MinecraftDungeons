@@ -1,0 +1,67 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_009'
+    ReferencedTextures[1] = Texture2D'fx_c_water_001'
+}
+Expressions[108] =
+{
+    Expressions[52] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionstaticswitchparameter_6'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionscalarparameter_10'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionscalarparameter_26'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionscalarparameter_25'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionscalarparameter_24'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionscalarparameter_23'
+    Expressions[77] = MaterialExpressionVectorParameter'fx_m.fx_d_me_blackfog_vc_00_msk.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.05
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.4
+        Name = 14.map_e_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 5
+        Name = 13.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = -0.2
+        Name = 16.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = 15.map_e_panning_x
+        Group = 02_emission
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.230664, G=0.25, B=0.243555, A=1 }
+        Name = 01.smokecolor
+        Group = 02_emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

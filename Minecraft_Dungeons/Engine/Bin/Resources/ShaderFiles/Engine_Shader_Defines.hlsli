@@ -1,4 +1,8 @@
 
+vector g_vMtrlDiffuse = 1.f;
+vector g_vMtrlAmbient = 1.f;
+vector g_vMtrlSpecular = 1.f;
+
 sampler DefaultSampler = sampler_state
 {
     Filter = MIN_MAG_MIP_LINEAR;
@@ -73,6 +77,16 @@ BlendState BS_AlphaBlend
     DestBlendAlpha = Zero;
     BlendOpAlpha   = Add;
 
-    RenderTargetWriteMask[0] = 0x0F;   // RGBA ¸ğµÎ Ãâ·Â
+    RenderTargetWriteMask[0] = 0x0F;   // RGBA ëª¨ë‘ ì¶œë ¥
 };
 
+BlendState BS_Blend
+{
+
+    BlendEnable[0] = true;
+    BlendEnable[1] = true;
+
+    SrcBlend = one;
+    DestBlend = one;
+    BlendOp = Add;
+};

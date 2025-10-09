@@ -1,0 +1,146 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_f_note_001'
+}
+Expressions[104] =
+{
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_3'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_4'
+    Expressions[34] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[38] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[49] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_0'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_1'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_2'
+    Expressions[57] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_5'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_6'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_7'
+    Expressions[61] = MaterialExpressionVectorParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionvectorparameter_0'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_8'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_9'
+    Expressions[70] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[73] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_10'
+    Expressions[77] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_11'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_12'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[82] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[83] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_14'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_13'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_15'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_16'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_17'
+    Expressions[94] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionscalarparameter_18'
+    Expressions[97] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_simplesphere_01_tr.materialexpressionstaticswitchparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_f_note_001'
+        Name = frontmap
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_f_note_001'
+        Name = backwardmap
+        Group = tex
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = flowmap_tex
+        Group = flow_map
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_f_note_001'
+        Name = frontmap
+        Group = tex
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_glow_004'
+        Name = addmap_tex
+        Group = additional_map
+    }
+}
+CollectedScalarParameters[19] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = -0.5
+        Name = flowmap_desaturation
+        Group = flow_map
+    }
+    CollectedScalarParameters[1] = { Value=2.5, Name=flowmap_bright, Group=flow_map }
+    CollectedScalarParameters[2] = { Value=1, Name=uvnoise_texcoord, Group=uvnoise }
+    CollectedScalarParameters[3] = { Value=0.22, Name=uvnoise_str, Group=uvnoise }
+    CollectedScalarParameters[4] = { Value=1.6, Name=backwardmap_str, Group=tex }
+    CollectedScalarParameters[5] = { Value=1, Name=addmap_scale, Group=additional_map }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = addmap_uvcoord
+        Group = additional_map
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0
+        Name = addmap_desaturation
+        Group = additional_map
+    }
+    CollectedScalarParameters[8] = { Value=1, Name=outring_str, Group=tex }
+    CollectedScalarParameters[9] = { Value=1, Name=outring_power, Group=tex }
+    CollectedScalarParameters[10] = { Value=-0.15, Name=flowmap_pann_y, Group=flow_map }
+    CollectedScalarParameters[11] = { Value=-0.15, Name=flowmap_pann_x, Group=flow_map }
+    CollectedScalarParameters[12] = { Value=1, Name=rotation_speed, Group=tex }
+    CollectedScalarParameters[13] = { Value=1, Name=frontmap_str, Group=tex }
+    CollectedScalarParameters[14] = { Value=1, Name=flowmap_tiling, Group=flow_map }
+    CollectedScalarParameters[15] = { Value=1, Name=front&back_uvcoord, Group=tex }
+    CollectedScalarParameters[16] = { Value=2, Name=sphere_rounding, Group=uv_sphere }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0.9
+        Name = sphere_size(0~1)
+        Group = uv_sphere
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 1
+        Name = addmap_bright
+        Group = additional_map
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = addmap_customcolor
+        Group = additional_map
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

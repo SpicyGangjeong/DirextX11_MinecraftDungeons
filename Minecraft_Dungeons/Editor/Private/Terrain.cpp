@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Terrain.h"
 #include "Cell.h"
 #include "GameInstance.h"
@@ -45,7 +45,7 @@ void CTerrain::Update(_float fTimeDelta)
 void CTerrain::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_RenderGroup(RENDER::NONLIGHT, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CTerrain::Render()
@@ -89,7 +89,8 @@ HRESULT CTerrain::Ready_Components(void* pArg)
 	CNavigation::NAVIGATION_DESC pDescNavigation = {};
 	pDescNavigation.iCurrentCellIndex = -1;
 	pDescNavigation.pCells = pDesc->pCells;
-	if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
+	pDescNavigation.bReleaseVectorSelf = false;
+	if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, &m_pNavigationCom, &pDescNavigation))) {
 		return E_FAIL;
 	}
 

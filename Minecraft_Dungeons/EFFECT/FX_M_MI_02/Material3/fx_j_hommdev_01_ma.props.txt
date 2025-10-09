@@ -1,0 +1,82 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_sk_gbs_gus_00_n'
+    ReferencedTextures[1] = Texture2D'fx_j_sk_gbs_gus_00_e'
+    ReferencedTextures[2] = Texture2D'fx_j_sk_gbs_gus_00_d'
+}
+Expressions[63] =
+{
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_0'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_1'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_2'
+    Expressions[17] = MaterialExpressionVectorParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionvectorparameter_0'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_3'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_8'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_9'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_10'
+    Expressions[23] = MaterialExpressionVectorParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionvectorparameter_2'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_13'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_18'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_19'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_20'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionvectorparameter_4'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionscalarparameter_22'
+    Expressions[48] = MaterialExpressionVectorParameter'fx_m.fx_j_hommdev_01_ma.materialexpressionvectorparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=1_x, Group=None }
+    CollectedScalarParameters[1] = { Value=-1, Name=1_y, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=1_z, Group=None }
+    CollectedScalarParameters[3] = { Value=0, Name=move_str, Group=None }
+    CollectedScalarParameters[4] = { Value=0, Name=2_x, Group=2 }
+    CollectedScalarParameters[5] = { Value=0, Name=2_y, Group=2 }
+    CollectedScalarParameters[6] = { Value=1, Name=2_z, Group=2 }
+    CollectedScalarParameters[7] = { Value=0, Name=rotate_value, Group=None }
+    CollectedScalarParameters[8] = { Value=0, Name=3_x, Group=2 }
+    CollectedScalarParameters[9] = { Value=0, Name=3_y, Group=2 }
+    CollectedScalarParameters[10] = { Value=1, Name=3_z, Group=2 }
+    CollectedScalarParameters[11] = { Value=0.5, Name=time_speed, Group=None }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=8, G=0, B=0, A=1 }
+        Name = 1_positiononaxis
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=-2, G=-16, B=0, A=1 }
+        Name = 2_positiononaxis
+        Group = 2
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=-2, G=16, B=0, A=1 }
+        Name = 3_positiononaxis
+        Group = 3
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0, G=-0.32, B=0, A=1 }
+        Name = test
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

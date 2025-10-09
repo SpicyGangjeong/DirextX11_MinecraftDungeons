@@ -1,0 +1,53 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_e_symbol_064' }
+Expressions[42] =
+{
+    Expressions[1] = MaterialExpressionStaticSwitchParameter'fx_o_pa_line_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[4] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_1'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_0'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_2'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_7'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_8'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_6'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_124'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_o_pa_line_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_73'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_72'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_o_pa_line_01_tr.materialexpressionscalarparameter_12'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_symbol_064'
+        Name = tex_01
+        Group = tex_01
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=50, Name=mask_u_start_bias, Group=mask }
+    CollectedScalarParameters[1] = { Value=0.9, Name=mask_u_start_power, Group=mask }
+    CollectedScalarParameters[2] = { Value=1, Name=mask_u_start_coord, Group=None }
+    CollectedScalarParameters[3] = { Value=50, Name=mask_u_end_bias, Group=mask }
+    CollectedScalarParameters[4] = { Value=-0.9, Name=mask_u_end_power, Group=mask }
+    CollectedScalarParameters[5] = { Value=1, Name=mask_u_end_coord, Group=None }
+    CollectedScalarParameters[6] = { Value=1.4, Name=total_power, Group=total }
+    CollectedScalarParameters[7] = { Value=2.5, Name=tex_01_y_tiling, Group=tex_01 }
+    CollectedScalarParameters[8] = { Value=0.75, Name=tex_01_x_tiling, Group=tex_01 }
+    CollectedScalarParameters[9] = { Value=1, Name=tex_01_intensity, Group=tex_01 }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

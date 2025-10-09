@@ -30,6 +30,7 @@ HRESULT CRenderTarget::Initialize(_uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixel
     TextureDesc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
     TextureDesc.CPUAccessFlags = 0;
     TextureDesc.MiscFlags = 0;
+    m_vClearColor = vClearColor;
 
     if (FAILED(m_pDevice->CreateTexture2D(&TextureDesc, nullptr, &m_pTexture2D))){
         return E_FAIL;
@@ -42,6 +43,14 @@ HRESULT CRenderTarget::Initialize(_uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixel
     if (FAILED(m_pDevice->CreateShaderResourceView(m_pTexture2D, nullptr, &m_pSRV))){
         return E_FAIL;
     }
+
+    return S_OK;
+}
+
+HRESULT CRenderTarget::Bind_ShaderResource(CShader* pShader, const _char* pConstantName)
+{
+    if (FAILED(pShader->Bind_SRV(pConstantName, m_pSRV)))
+        return E_FAIL;
 
     return S_OK;
 }

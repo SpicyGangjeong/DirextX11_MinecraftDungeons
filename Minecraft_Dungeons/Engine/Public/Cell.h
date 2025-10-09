@@ -16,6 +16,7 @@ public:
 	const _float3* Get_Normarl(NAVI_LINE eLine);
 	void Set_Neighbor(NAVI_LINE eLine, CCell* pNeighbor);
 	_int Get_Neighbor(NAVI_LINE eLine);
+	_ubyte Get_CellAttribute();
 
 public:
 	HRESULT isIn(_fvector vLocalPos, _float* fOuts, _uint& iCrossCnt);

@@ -20,7 +20,9 @@ public:
 		COUNTER		= 1ULL << 5,
 
 		SPECIAL		= 1ULL << 30,
-		NIGHTMARE	= 1ULL << 31,
+		ABSORB		= 1ULL << 31,
+		NIGHTMARE	= 1ULL << 32,
+
 
 		END			= 1ULL << 63
 	};

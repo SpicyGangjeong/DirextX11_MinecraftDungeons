@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Arrow.h"
 
 
@@ -90,8 +90,8 @@ void CArrow::OnHit(CGameObject* pOther, CGameObject* pCaller)
 
 HRESULT CArrow::Ready_Components(void* pArg)
 {
-	// (Áß·Â Àû¿ë ¾È¹ŞÀ½.³ªÁß¿¡ Ãß°¡ÇÒ°Å ´Ù Ãß°¡ÇÏ°í³ª¼­ Áß·Â ÇÒÁö ¸»Áö °áÁ¤ÇÒ °Í)
-	// ( °èÈ¹»ó Áö±İÀº Åõ»çÃ¼°¡ È­»ì¹Û¿¡ ¾ø¾î¼­ ±»ÀÌ Ãß»óÈ­ ÇØ¼­ °Çµé ÇÊ¿ä x )
+	// (ì¤‘ë ¥ ì ìš© ì•ˆë°›ìŒ.ë‚˜ì¤‘ì— ì¶”ê°€í• ê±° ë‹¤ ì¶”ê°€í•˜ê³ ë‚˜ì„œ ì¤‘ë ¥ í• ì§€ ë§ì§€ ê²°ì •í•  ê²ƒ)
+	// ( ê³„íšìƒ ì§€ê¸ˆì€ íˆ¬ì‚¬ì²´ê°€ í™”ì‚´ë°–ì— ì—†ì–´ì„œ êµ³ì´ ì¶”ìƒí™” í•´ì„œ ê±´ë“¤ í•„ìš” x )
 
 	CArrow::ARROW_DESC* pDesc = static_cast<CArrow::ARROW_DESC*>(pArg);
 	pDesc->pInfo.pCaster = this;
@@ -114,14 +114,14 @@ HRESULT CArrow::Ready_Components(void* pArg)
 
 
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Arrow"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
@@ -145,6 +145,11 @@ HRESULT CArrow::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
+	;
+
 	return S_OK;
 }
 

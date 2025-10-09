@@ -1,0 +1,36 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.lifelevelup.fx_d_lifelevelup_01_int'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_043'
+    ReferencedTextures[2] = Texture2D'fx_e_noise_012'
+    ReferencedTextures[3] = Texture2D'fx_c_noise_008'
+}
+Expressions[96] =
+{
+    Expressions[22] = MaterialExpressionTextureSampleParameter2D'fx_m.lifelevelup.fx_j_pa_levelup_life_01_ma.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.lifelevelup.fx_d_lifelevelup_01_int'
+        Name = map_a
+        Group = tex
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

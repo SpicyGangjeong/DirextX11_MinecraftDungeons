@@ -1,0 +1,58 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.lv_matte_d_12a'
+    ReferencedTextures[1] = Texture2D'tex.lv_matte_d_02'
+    ReferencedTextures[2] = Texture2D'fx_d_line_004_1_ycl'
+    ReferencedTextures[3] = Texture2D'fx_i_atypical_01_ycl'
+}
+Expressions[27] =
+{
+    Expressions[3] = MaterialExpressionVectorParameter'test_lv.fx_transition_04_op.materialexpressionvectorparameter_0'
+    Expressions[8] = MaterialExpressionScalarParameter'test_lv.fx_transition_04_op.materialexpressionscalarparameter_4'
+    Expressions[13] = MaterialExpressionScalarParameter'test_lv.fx_transition_04_op.materialexpressionscalarparameter_3'
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'test_lv.fx_transition_04_op.materialexpressiontexturesampleparameter2d_0'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'test_lv.fx_transition_04_op.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.lv_matte_d_12a'
+        Name = mat_1
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.lv_matte_d_02'
+        Name = mat_2
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=transition, Group=None }
+    CollectedScalarParameters[1] = { Value=3, Name=transitionrotation, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.1, B=0.1, A=2 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

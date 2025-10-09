@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "FixedCamera_Container.h"
 #include "CamPosition_Hangger.h"
 #include "Camera_Gaze.h"
@@ -102,7 +102,7 @@ HRESULT CFixedCamera_Container::Ready_Components(FIXEDCAMERACONTAINER_DESC* pArg
         AABBDesc.vCenter = { 0.f, 0.f, 0.f };
 
         /* Com_AABB */
-        if (FAILED(Add_Component<CCollider>(g_iStaticLevel, &m_pColliderCom, &AABBDesc))) {
+        if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, &m_pColliderCom, &AABBDesc))) {
             return E_FAIL;
         }
         m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());

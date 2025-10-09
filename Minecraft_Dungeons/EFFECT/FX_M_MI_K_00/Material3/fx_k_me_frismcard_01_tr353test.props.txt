@@ -1,0 +1,88 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_broken_01'
+    ReferencedTextures[1] = Texture2D'fx_k_windowcarck_n_01'
+    ReferencedTextures[2] = Texture2D'fx_h_atypical_01_1'
+    ReferencedTextures[3] = Texture2D'fx_k_windowcrack_01'
+}
+Expressions[86] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_k_me_frismcard_01_tr353test.materialexpressiontexturesampleparameter2d_21'
+    Expressions[2] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_44'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_166'
+    Expressions[7] = MaterialExpressionStaticSwitchParameter'fx_k_me_frismcard_01_tr353test.materialexpressionstaticswitchparameter_53'
+    Expressions[8] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_167'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_163'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_160'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_158'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_159'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_161'
+    Expressions[15] = MaterialExpressionVectorParameter'fx_k_me_frismcard_01_tr353test.materialexpressionvectorparameter_6'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_157'
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'fx_k_me_frismcard_01_tr353test.materialexpressiontexturesampleparameter2d_20'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_154'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_150'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_41'
+    Expressions[35] = MaterialExpressionVectorParameter'fx_k_me_frismcard_01_tr353test.materialexpressionvectorparameter_8'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_39'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_38'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_7'
+    Expressions[54] = MaterialExpressionTextureSampleParameter2D'fx_k_me_frismcard_01_tr353test.materialexpressiontexturesampleparameter2d_10'
+    Expressions[55] = MaterialExpressionTextureSampleParameter2D'fx_k_me_frismcard_01_tr353test.materialexpressiontexturesampleparameter2d_2'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_k_me_frismcard_01_tr353test.materialexpressionscalarparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=tex_maskmap, Group=maskmap }
+    CollectedTextureParameters[1] = { Texture=None, Name=tex_colormap, Group=colormap }
+    CollectedTextureParameters[2] = { Texture=None, Name=tex4, Group=None }
+    CollectedTextureParameters[3] = { Texture=None, Name=tex3, Group=None }
+}
+CollectedScalarParameters[16] =
+{
+    CollectedScalarParameters[0] = { Value=0.1, Name=None, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=diff_vcoord, Group=diffmap }
+    CollectedScalarParameters[2] = { Value=0, Name=mainuv_v_panner, Group=mainuv }
+    CollectedScalarParameters[3] = { Value=0.5, Name=mainuv_v_coord, Group=bump }
+    CollectedScalarParameters[4] = { Value=1, Name=mainuv_curve_power, Group=bump }
+    CollectedScalarParameters[5] = { Value=0.5, Name=mainuv_ucoord, Group=mainuv }
+    CollectedScalarParameters[6] = { Value=2, Name=diff_ucoord, Group=diffmap }
+    CollectedScalarParameters[7] = { Value=200, Name=main_str, Group=main }
+    CollectedScalarParameters[8] = { Value=0.8, Name=colormap_des, Group=colormap }
+    CollectedScalarParameters[9] = { Value=0.5, Name=colormap_vcoord, Group=colormap }
+    CollectedScalarParameters[10] = { Value=3, Name=colormap_ucoord, Group=colormap }
+    CollectedScalarParameters[11] = { Value=1.5, Name=reflection_power, Group=None }
+    CollectedScalarParameters[12] = { Value=0.2, Name=nonev, Group=None }
+    CollectedScalarParameters[13] = { Value=0, Name=noneu, Group=None }
+    CollectedScalarParameters[14] = { Value=0.5, Name=fresnel_power, Group=None }
+    CollectedScalarParameters[15] = { Value=3, Name=tex3_str, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=2, G=2, B=3, A=1 }
+        Name = colormap_color
+        Group = colormap
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3.5, G=4, B=5, A=1 }
+        Name = reflection_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

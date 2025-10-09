@@ -1,0 +1,70 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_fire_018'
+    ReferencedTextures[1] = Texture2D'fx_d_fire_018_1'
+}
+Expressions[41] =
+{
+    Expressions[3] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionscalarparameter_2'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionscalarparameter_1'
+    Expressions[22] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionvectorparameter_3'
+    Expressions[25] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionvectorparameter_0'
+    Expressions[29] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionvectorparameter_1'
+    Expressions[32] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionvectorparameter_2'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionscalarparameter_0'
+    Expressions[40] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_fire_18_tr.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = 01.bias_alpha
+        Group = 07_depthbiasalpha
+    }
+    CollectedScalarParameters[1] = { Value=6, Name=01.bump, Group=03_etc }
+    CollectedScalarParameters[2] = { Value=0, Name=readme, Group=00_introduction }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = 04.optioncolor
+        Group = 02_color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.5, G=0.45, B=0.4, A=1 }
+        Name = 03.smokecolor
+        Group = 02_color
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=3, G=1.5, B=1, A=1 }
+        Name = 02.illuminationcolor
+        Group = 02_color
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=9, G=6, B=2, A=1 }
+        Name = 01.firecolor
+        Group = 02_color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -37,10 +37,15 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
     return S_OK;
 }
 
-_float CPlayerInfo::Modify_Status(_uint iType, _float fVariation)
+_float CPlayerInfo::Modify_Stat(_uint iType, _float fVariation)
 {
     m_fStats[iType] = max(0.f, m_fStats[iType] + fVariation);
     return m_fStats[iType];
+}
+
+void CPlayerInfo::Set_Stat(_uint iType, _float fVariation)
+{
+    m_fStats[iType] = fVariation;
 }
 
 _uint CPlayerInfo::Get_SkillSerialCode(_uint iDestSlot)
@@ -86,6 +91,13 @@ HRESULT CPlayerInfo::Skill_Initialize(_uint iSkillSerialCode, void* pArg)
     return S_OK;
 }
 
+void CPlayerInfo::ReduceRageSkillCoolTime()
+{
+    for (int i = ENUM_CLASS(SKILLSLOT::REAPER4); i < ENUM_CLASS(SKILLSLOT::END); ++i) {
+        m_pEquippedSkills[i]->Reduce_CoolTime(1.5f);
+    }
+}
+
 HRESULT CPlayerInfo::Use_SuperCadenza()
 {
     _uint iRage = ENUM_CLASS(STAT::RAGE);
@@ -129,11 +141,17 @@ HRESULT CPlayerInfo::Designate_Slot(_uint iIndex, CInventorySlot* pSlot)
 void CPlayerInfo::Change_Level()
 {
     for (CSkillIndicator* pSlot : m_pSkillSlots) {
+        if (nullptr == pSlot) {
+            continue;
+        }
         pSlot->DeSubscribe_Skill();
         SAFE_RELEASE(pSlot);
     }
     memset(m_pSkillSlots, 0, sizeof(m_pSkillSlots));
     for (CSkill* pSkill : m_pSkills) {
+        if (nullptr == pSkill) {
+            continue;
+        }
         if (nullptr != pSkill) {
             pSkill->Change_Level();
         }

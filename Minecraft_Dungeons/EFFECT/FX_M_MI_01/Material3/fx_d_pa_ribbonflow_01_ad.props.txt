@@ -1,0 +1,97 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_006'
+    ReferencedTextures[1] = Texture2D'fx_a_fluid_022_1'
+}
+Expressions[59] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_3'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_2'
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[17] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_9'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_7'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_6'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_1'
+    Expressions[35] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionvectorparameter_0'
+    Expressions[36] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionvectorparameter_1'
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionstaticswitchparameter_5'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_4'
+    Expressions[49] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionstaticswitchparameter_1'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_0'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionscalarparameter_5'
+    Expressions[58] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_ribbonflow_01_ad.materialexpressionstaticswitchparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fluid_022_1'
+        Name = 01.maskmap
+        Group = 01_maskmap
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_atypical_006'
+        Name = 01.emitmap
+        Group = 02_emitmap
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=03.maskmap_power, Group=01_maskmap }
+    CollectedScalarParameters[1] = { Value=5, Name=02.maskmap_str, Group=01_maskmap }
+    CollectedScalarParameters[2] =
+    {
+        Value = -0.3
+        Name = 01.masktimescale
+        Group = 06_timescale
+    }
+    CollectedScalarParameters[3] = { Value=2, Name=03.emitmap_power, Group=02_emitmap }
+    CollectedScalarParameters[4] = { Value=5, Name=02.emitmap_str, Group=02_emitmap }
+    CollectedScalarParameters[5] =
+    {
+        Value = -0.6
+        Name = 02.emittimescale
+        Group = 06_timescale
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0
+        Name = 01.distortion_str
+        Group = 08_distortion
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=x_coord, Group=01_map }
+    CollectedScalarParameters[8] = { Value=1, Name=y_coord, Group=01_map }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.5, B=0.33, A=1 }
+        Name = 04.color.a
+        Group = 02_emitmap
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.33, G=0.5, B=1, A=1 }
+        Name = 05.color.b
+        Group = 02_emitmap
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

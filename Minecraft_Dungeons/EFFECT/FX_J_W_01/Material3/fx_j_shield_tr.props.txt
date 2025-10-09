@@ -1,0 +1,30 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_normal_03'
+    ReferencedTextures[1] = Texture2D'fx_j_gradient_01_cl'
+    ReferencedTextures[2] = Texture2D'fx_j_caustic_tile_04'
+}
+Expressions[53] =
+{
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_j_shield_tr.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

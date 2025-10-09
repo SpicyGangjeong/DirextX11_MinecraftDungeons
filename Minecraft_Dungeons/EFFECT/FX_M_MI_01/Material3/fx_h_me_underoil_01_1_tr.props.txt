@@ -1,0 +1,63 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_noise_001'
+    ReferencedTextures[1] = Texture2D'fx_e_fluid_022_n'
+    ReferencedTextures[2] = Texture2D'fx_bg_softriver_02_n'
+    ReferencedTextures[3] = Texture2D'fx_e_fluid_022_cl'
+}
+Expressions[69] =
+{
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_me_underoil_01_1_tr.materialexpressiontexturesampleparameter2d_13'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_me_underoil_01_1_tr.materialexpressiontexturesampleparameter2d_14'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_h_me_underoil_01_1_tr.materialexpressionscalarparameter_13'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_h_me_underoil_01_1_tr.materialexpressionscalarparameter_0'
+    Expressions[66] = MaterialExpressionVectorParameter'fx_m.fx_h_me_underoil_01_1_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_noise_001'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_e_noise_001'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.4
+        Name = dissolve_noise_texture_intensity
+        Group = None
+    }
+    CollectedScalarParameters[1] = { Value=0.8, Name=camera_vector_power, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = background_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

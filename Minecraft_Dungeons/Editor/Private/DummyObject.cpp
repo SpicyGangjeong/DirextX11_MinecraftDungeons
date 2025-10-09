@@ -47,7 +47,7 @@ void CDummyObject::Update(_float fTimeDelta)
 	}
 	m_pModelCom->Play_Animation(fTimeDelta);
 
-	m_pShadowPos->Get_Component<CTransform>()->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
+	m_pShadowPos->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 }
 
 void CDummyObject::Late_Update(_float fTimeDelta)
@@ -111,6 +111,9 @@ HRESULT CDummyObject::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -120,7 +123,7 @@ HRESULT CDummyObject::Ready_Shadow()
 		return E_FAIL;
 	}
 	_float3 temp = { 0.5f, 0.5f, 0.5f };
-	m_pShadowPos->Get_Component<CTransform>()->Set_Scale(temp);
+	m_pShadowPos->Find_Component<CTransform>("Main_CTransform")->Set_Scale(temp);
 	return S_OK;
 }
 
@@ -153,6 +156,7 @@ CGameObject* CDummyObject::Clone(void* pArg, class CGameObject* pOwner)
 void CDummyObject::Free()
 {
 	__super::Free();
+
 
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);

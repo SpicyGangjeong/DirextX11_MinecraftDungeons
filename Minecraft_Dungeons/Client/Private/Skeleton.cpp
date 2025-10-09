@@ -71,7 +71,7 @@ HRESULT CSkeleton::Ready_Components(void* pArg)
 	{
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -83,7 +83,7 @@ HRESULT CSkeleton::Ready_Components(void* pArg)
 		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -205,7 +205,7 @@ HRESULT CSkeleton::Ready_SubParts()
 	{
 		CWeapon_Bow::Weapon_Bow_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("J_L_Weapon");
+		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
 
 		if (FAILED(Add_PartObject<CWeapon_Bow>("Weapon_Bow", g_iStaticLevel, &m_pWeaponBowPart, &Desc))) {
 			return E_FAIL;
@@ -214,8 +214,8 @@ HRESULT CSkeleton::Ready_SubParts()
 	{
 		CHPBoard::HPBoard_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyPart->Get_Component<CModel>()->Get_BoneMatrixPtr("Head");
-		Desc.iHpMax = &m_MaxHp;
+		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("Head");
+		Desc.iHpMax = &m_iMaxHp;
 		Desc.iHpCurrent = &m_iHp;
 		Desc.fRatioX = (100.f / 110.f);
 		Desc.fRatioY = (13.f / 23.f);
@@ -228,7 +228,7 @@ HRESULT CSkeleton::Ready_SubParts()
 
 void CSkeleton::Ready_States()
 {
-	m_pModel = m_pBodyPart->Get_Component<CModel>();
+	m_pModel = m_pBodyPart->Find_Component<CModel>("Main_CModel");
 	m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};

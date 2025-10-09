@@ -66,7 +66,7 @@ void CUIObject::Update_Transform(class CTransform* pTransform)
 	_vector vPos = Get_UIPos();
 	_matrix matInheritted = XMMatrixIdentity();
 	if (nullptr != m_pOwner) {
-		matInheritted = XMMatrixMultiply(matInheritted, XMLoadFloat4x4(m_pOwner->Get_Component<CTransform>()->Get_WorldMatrixPtr()));
+		matInheritted = XMMatrixMultiply(matInheritted, XMLoadFloat4x4(m_pOwner->Find_Component<CTransform>("Main_CTransform")->Get_WorldMatrixPtr()));
 	}
 	_matrix matScale = XMMatrixScalingFromVector(vScale);
 	_matrix matPos = XMMatrixTranslationFromVector(vPos);
@@ -77,7 +77,7 @@ void CUIObject::Update_Transform(class CTransform* pTransform)
 	m_pTransformCom->Set_WorldMatrix(matResult);
 }
 
-void CUIObject::Apply_RenderTexture()
+void CUIObject::Apply_RenderTextureScale()
 {
 	_float3 vNewPos = {};
 	XMStoreFloat3(&vNewPos, m_pTransformCom->Get_State(STATE::POSITION));

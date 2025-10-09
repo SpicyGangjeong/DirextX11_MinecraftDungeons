@@ -1,0 +1,39 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_002'
+    ReferencedTextures[1] = Texture2D'fx_a_line_005'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_008_ycl'
+    ReferencedTextures[3] = Texture2D'fx_i_noise_01'
+    ReferencedTextures[4] = Texture2D'fx_e_noise_002'
+    ReferencedTextures[5] = Texture2D'fx_e_noise_006'
+    ReferencedTextures[6] = Texture2D'fx_a_noise_013'
+    ReferencedTextures[7] = Texture2D'fx_a_cloud_022'
+}
+Expressions[106] =
+{
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_h_shield_01_tr.materialexpressionscalarparameter_0'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_h_shield_01_tr.materialexpressionscalarparameter_1'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_h_shield_01_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=paning_speed, Group=None }
+    CollectedScalarParameters[1] = { Value=0.35, Name=sine_intensity, Group=None }
+    CollectedScalarParameters[2] = { Value=0.75, Name=sine_bias, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

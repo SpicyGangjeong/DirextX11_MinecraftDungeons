@@ -1,0 +1,65 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[1] = Texture2D'fx_i_atypical_02'
+    ReferencedTextures[2] = Texture2D'fx_j_levelupsymbol_01_cl'
+}
+Expressions[96] =
+{
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressionscalarparameter_5'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressionscalarparameter_6'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressionscalarparameter_9'
+    Expressions[89] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[90] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[91] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[92] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[93] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_pa_levelsymbol_01_ad.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_j_levelupsymbol_01_cl'
+        Name = tex_alpha
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_j_levelupsymbol_01_cl'
+        Name = tex_main
+        Group = tex
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_j_levelupsymbol_01_cl'
+        Name = tex_main
+        Group = tex
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_j_levelupsymbol_01_cl'
+        Name = tex_main
+        Group = tex
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=colormap_utile, Group=colormap }
+    CollectedScalarParameters[1] = { Value=0, Name=colormap_vtile, Group=colormap }
+    CollectedScalarParameters[2] = { Value=0.2, Name=colormap_panner, Group=colormap }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

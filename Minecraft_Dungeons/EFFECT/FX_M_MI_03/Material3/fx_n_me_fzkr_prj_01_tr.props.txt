@@ -1,0 +1,100 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fluid_019_n'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[2] = Texture2D'fx_a_tweb_001'
+}
+Expressions[114] =
+{
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_11'
+    Expressions[20] = MaterialExpressionVectorParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionvectorparameter_1'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_0'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_10'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_4'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_3'
+    Expressions[80] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_9'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_8'
+    Expressions[87] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_7'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_6'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_12'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.fx_n_me_fzkr_prj_01_tr.materialexpressionscalarparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fluid_019_n'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_fluid_019_n'
+        Name = normal_tex
+        Group = normal
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 150
+        Name = 01.depthbiasdalpha_bias
+        Group = 07_depthbiasalpha
+    }
+    CollectedScalarParameters[1] = { Value=30, Name=frepower, Group=infresnel }
+    CollectedScalarParameters[2] = { Value=2000, Name=frestr, Group=infresnel }
+    CollectedScalarParameters[3] = { Value=1.3, Name=freaverage, Group=infresnel }
+    CollectedScalarParameters[4] = { Value=2, Name=tex_str, Group=None }
+    CollectedScalarParameters[5] =
+    {
+        Value = -0.01
+        Name = water_wave_speed_y_2
+        Group = water
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = -0.01
+        Name = water_wave_speed_x_2
+        Group = water
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = -0.03
+        Name = water_wave_speed_y_1
+        Group = water
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = -0.03
+        Name = water_wave_speed_x_1
+        Group = water
+    }
+    CollectedScalarParameters[9] = { Value=0, Name=highlightsrt, Group=highlight }
+    CollectedScalarParameters[10] = { Value=80, Name=highlightpower, Group=highlight }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0.01, B=0.015, A=1 }
+        Name = maincolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

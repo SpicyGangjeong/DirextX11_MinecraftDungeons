@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Client_Define.h"
 #include "State.h"
@@ -9,7 +9,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CState_Valtan abstract : public Engine::CState
+class CState_Valtan abstract : public CState
 {
 public:
 	enum VALTAN_STATE : unsigned long long {
@@ -28,6 +28,7 @@ public:
 		TACKLE				= 1ULL << 12,
 		TURN				= 1ULL << 13,
 		HURT				= 1ULL << 14,
+		INTRO				= 1ULL << 31,
 	};
 public:
 	typedef struct tagState_Valtan_Desc : public CState::STATEDESC {
@@ -75,7 +76,7 @@ protected:
 public:
 	virtual void Free() override;
 
-	// CStateÀ»(¸¦) ÅëÇØ »ó¼ÓµÊ
+	// CStateì„(ë¥¼) í†µí•´ ìƒì†ë¨
 	void Describe_Entity() override;
 };
 

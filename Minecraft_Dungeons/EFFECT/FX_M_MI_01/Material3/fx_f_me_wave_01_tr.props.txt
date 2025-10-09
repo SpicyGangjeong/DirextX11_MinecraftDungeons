@@ -1,0 +1,71 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[1] = Texture2D'fx_c_atypical_016'
+    ReferencedTextures[2] = Texture2D'fx_bg_dustpanner_01'
+    ReferencedTextures[3] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[4] = Texture2D'fx_f_line_004'
+}
+Expressions[91] =
+{
+    Expressions[23] = MaterialExpressionVectorParameter'fx_m.fx_f_me_wave_01_tr.materialexpressionvectorparameter_11'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_wave_01_tr.materialexpressiontexturesampleparameter2d_20'
+    Expressions[66] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_wave_01_tr.materialexpressiontexturesampleparameter2d_13'
+    Expressions[77] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_wave_01_tr.materialexpressiontexturesampleparameter2d_12'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_f_me_wave_01_tr.materialexpressionscalarparameter_4'
+    Expressions[85] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_wave_01_tr.materialexpressiontexturesampleparameter2d_18'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.1
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = emissive_tex_3
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = cube_tex
+        Group = cube
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=cube_intensity, Group=cube }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.5, B=2, A=1 }
+        Name = color2
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

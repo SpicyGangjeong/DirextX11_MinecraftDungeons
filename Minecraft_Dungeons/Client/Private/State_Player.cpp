@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "State_Player.h"
 #include "InfoInstance.h"
 #include "Body_Reaper.h"
@@ -90,7 +90,7 @@ HRESULT CState_Player::InputRun()
 void CState_Player::ProcessSkill()
 {
 
-	if (*m_pStance == STANCE::REAPER) { // ÀÌ°Å ¸Â¾Æ¿ä? ÀÏ´Ü ¸¸µé¾î ºÙ¿© ±×¸®°í ºÎ½¤ // 1. ½ºÅ³½½·Ô ±³Ã¼ Ãß°¡ÇÒ ¶§¸¦ °í·ÁÇØ¾ßÇÔ
+	if (*m_pStance == STANCE::REAPER) { // ì´ê±° ë§žì•„ìš”? ì¼ë‹¨ ë§Œë“¤ì–´ ë¶™ì—¬ ê·¸ë¦¬ê³  ë¶€ìˆ´ // 1. ìŠ¤í‚¬ìŠ¬ë¡¯ êµì²´ ì¶”ê°€í•  ë•Œë¥¼ ê³ ë ¤í•´ì•¼í•¨
 		if (m_pGameInstance->Key_Down(DIK_SPACE)) {
 			m_pFSM->ChangeState(PLAYER_STATE::ROLL);
 		}
@@ -144,7 +144,7 @@ void CState_Player::ProcessSkill()
 		}
 		else if (m_pGameInstance->Key_Down(DIK_B)) {
 			CShadowClone::ShadowClone_DESC Desc{};
-			CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+			CNavigation* pNavigationCom = m_pOwner->Find_Component<CNavigation>("Main_CNavigation");
 			Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
 			Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
 			Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
@@ -209,7 +209,7 @@ void CState_Player::ProcessSkill()
 		}
 		else if (m_pGameInstance->Key_Down(DIK_B)) {
 			CShadowClone::ShadowClone_DESC Desc{};
-			CNavigation* pNavigationCom = m_pOwner->Get_Component<CNavigation>();
+			CNavigation* pNavigationCom = m_pOwner->Find_Component<CNavigation>("Main_CNavigation");
 			Desc.iCurrentCellIndex = pNavigationCom->Get_CurrentCellIndex();
 			Desc.pCells = new vector<CCell*>(*pNavigationCom->Get_CellPtr());
 			Desc.matWorld = *m_pTransform->Get_WorldMatrixPtr();
@@ -254,13 +254,13 @@ HRESULT CState_Player::Initialize(void* pArg)
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
 	{
 		CBody_Reaper* m_pBodyReaper = m_pOwner->Find_PartObject<CBody_Reaper>("Body_Reaper");
-		m_pModels[ENUM_CLASS(STANCE::REAPER)] = m_pBodyReaper->Get_Component<CModel>();
+		m_pModels[ENUM_CLASS(STANCE::REAPER)] = m_pBodyReaper->Find_Component<CModel>("Main_CModel");
 	}
 	{
 		CBody_Steve* m_pBodySteve = m_pOwner->Find_PartObject<CBody_Steve>("Body_Steve");
-		m_pModels[ENUM_CLASS(STANCE::STEVE)] = m_pBodySteve->Get_Component<CModel>();
+		m_pModels[ENUM_CLASS(STANCE::STEVE)] = m_pBodySteve->Find_Component<CModel>("Main_CModel");
 	}
-	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 	return S_OK;
 }
 

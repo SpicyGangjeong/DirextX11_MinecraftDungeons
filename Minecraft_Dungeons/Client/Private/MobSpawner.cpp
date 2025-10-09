@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "MobSpawner.h"
 #include "State_Monster_Basic.h"
 #include "Body_Spawner.h"
@@ -69,7 +69,7 @@ HRESULT CMobSpawner::Ready_Components(void* pArg)
 	{
 		/* Com_Navigation */
 		CNavigation::NAVIGATION_DESC* pNavigationDesc = static_cast<CNavigation::NAVIGATION_DESC*>(pArg);
-		if (FAILED(Add_Component<CNavigation>(g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
+		if (FAILED(Add_Component<CNavigation>("Main_CNavigation", g_iStaticLevel, reinterpret_cast<CNavigation**>(&m_pNavigationCom), pNavigationDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -81,7 +81,7 @@ HRESULT CMobSpawner::Ready_Components(void* pArg)
 		OBBDesc.vAngles = { 0.f, 0.f, 0.f };
 
 		/* Com_OBB */
-		if (FAILED(Add_Component<CCollider>(g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
+		if (FAILED(Add_Component<CCollider>("Main_CCollider", g_iStaticLevel, reinterpret_cast<CCollider**>(&m_pColliderCom), &OBBDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -163,7 +163,7 @@ HRESULT CMobSpawner::Ready_PartObjects()
 }
 void CMobSpawner::Ready_States()
 {
-	m_pModel = m_pBody_Spawner->Get_Component<CModel>();
+	m_pModel = m_pBody_Spawner->Find_Component<CModel>("Main_CModel");
 	{
 		CState_Monster_Attack::STATE_MONSTER_ATTACK_DESC Desc = {};
 		Desc.pModel = m_pModel;

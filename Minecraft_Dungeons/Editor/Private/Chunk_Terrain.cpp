@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Chunk_Terrain.h"
 
 #include "GameInstance.h"
@@ -110,7 +110,7 @@ HRESULT CChunk_Terrain::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		return E_FAIL;
 	}
 	CVIBuffer_ChunkTerrain::VIBuffer_ChunkTerrain_Desc Desc = { target, iSizeX, iSizeY, iSizeZ  };
-	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_ChunkTerrain>("CVIBuffer_ChunkTerrain", g_iStaticLevel,
 		&m_pVIBufferCom, &Desc))) { 
 		return E_FAIL;
 	}
@@ -161,12 +161,12 @@ HRESULT CChunk_Terrain::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Terrain"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;
@@ -188,7 +188,9 @@ HRESULT CChunk_Terrain::Bind_ShaderResources()
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
-
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

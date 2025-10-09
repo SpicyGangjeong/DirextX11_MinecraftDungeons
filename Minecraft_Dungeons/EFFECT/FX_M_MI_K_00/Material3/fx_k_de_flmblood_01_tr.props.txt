@@ -1,0 +1,65 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_blood_03'
+    ReferencedTextures[1] = Texture2D'fx_d_decal_009'
+}
+Expressions[72] =
+{
+    Expressions[43] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_de_flmblood_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_0'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_1'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_2'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_3'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_4'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_5'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_6'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_7'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_8'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_9'
+    Expressions[56] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[57] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_10'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_11'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionscalarparameter_12'
+    Expressions[71] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_de_flmblood_01_tr.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_blood_03'
+        Name = diff_tex
+        Group = diff
+    }
+}
+CollectedScalarParameters[13] =
+{
+    CollectedScalarParameters[0] = { Value=0.05, Name=diff_str, Group=diff }
+    CollectedScalarParameters[1] = { Value=0, Name=diff_rot, Group=diff }
+    CollectedScalarParameters[2] = { Value=3, Name=diff_v_tile, Group=diff }
+    CollectedScalarParameters[3] = { Value=-1, Name=diff_v_offset, Group=diff }
+    CollectedScalarParameters[4] = { Value=0.8, Name=diff_u_tile, Group=diff }
+    CollectedScalarParameters[5] = { Value=0, Name=diff_u_offset, Group=diff }
+    CollectedScalarParameters[6] = { Value=1, Name=twirl_str, Group=diff }
+    CollectedScalarParameters[7] = { Value=1, Name=fade_pow, Group=diff }
+    CollectedScalarParameters[8] = { Value=2, Name=fade_str, Group=diff }
+    CollectedScalarParameters[9] = { Value=2, Name=dissolve_str, Group=opacity }
+    CollectedScalarParameters[10] = { Value=-7.5, Name=mask_rotation, Group=opacity }
+    CollectedScalarParameters[11] = { Value=-0.2, Name=mask_move_u, Group=opacity }
+    CollectedScalarParameters[12] = { Value=0, Name=mask_move_v, Group=opacity }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

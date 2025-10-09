@@ -118,43 +118,114 @@ HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePa
     if (nullptr != Find_Textures(wstrTextureKey)) {
         return E_FAIL;
     }
+    vector<ID3D11ShaderResourceView*>* pViews = new vector<ID3D11ShaderResourceView*>();
 
-    m_iNumTextures = iNumTextures;
+    if (eType == TEXTURE::STREAM) {
+        if (FAILED(ParseTextureStreamToSRVs(iNumTextures, pTextureFilePath, *pViews))){
+            return E_FAIL;
+        }
+    }
+    else if (eType == TEXTURE::PATH) {
+        if (FAILED(ParseTexturePathToSRVs(pTextureFilePath, *pViews))) {
+            return E_FAIL;
+        }
+    }
 
-    vector<ID3D11ShaderResourceView*>* m_pViews = new vector<ID3D11ShaderResourceView*>();
-    m_pViews->reserve(iNumTextures);
+    m_mapSRVs.emplace(wstrTextureKey, pViews);
 
-    _tchar			szEXT[MAX_PATH] = {};
+    return S_OK;
+}
 
-    _wsplitpath_s(pTextureFilePath, nullptr, 0, nullptr, 0, nullptr, 0, szEXT, MAX_PATH);
+HRESULT CAsset_Manager::ParseTextureStreamToSRVs(_uint iNumTextures, const _tchar* pTextureFilePath, vector<ID3D11ShaderResourceView*>& Views)
+{
+    Views.reserve(iNumTextures);
 
     _tchar			szFullPath[MAX_PATH] = {};
 
+    ID3D11ShaderResourceView* pSRV = { nullptr };
+
+    HRESULT			hr = {};
+
     for (size_t i = 0; i < iNumTextures; i++)
     {
-        ID3D11ShaderResourceView*		pSRV = { nullptr };
-
-        HRESULT			hr = { };
-
         wsprintf(szFullPath, pTextureFilePath, i);
 
-        if (false == lstrcmp(szEXT, TEXT(".dds"))) {
-            hr = CreateDDSTextureFromFile(m_pDevice, szFullPath, nullptr, &pSRV);
-        }
-        else if (false == lstrcmp(szEXT, TEXT(".tga"))){
-            hr = E_FAIL;
+        _char		szDrive[MAX_PATH] = {};
+        _char		szDir[MAX_PATH] = {};
+        _char		szFileName[MAX_PATH] = {};
+        _char		szEXT[MAX_PATH] = {};
+
+        _string strFilePath = CMyTools::ToString(szFullPath);
+        _char		szTextureFilePath[MAX_PATH] = {};
+        _splitpath_s(strFilePath.c_str(), szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, szEXT, MAX_PATH);
+
+        strcpy_s(szTextureFilePath, szDrive);
+        strcat_s(szTextureFilePath, szDir);
+        strcat_s(szTextureFilePath, szFileName);
+        strcat_s(szTextureFilePath, szEXT);
+
+        _tchar		szPerfectPath[MAX_PATH] = {};
+        MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
+            szPerfectPath, MAX_PATH);
+        if (false == strcmp(szEXT, ".dds")) {
+            hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
         }
         else {
-            hr = CreateWICTextureFromFile(m_pDevice, szFullPath, nullptr, &pSRV);
+            hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
         }
-
         if (FAILED(hr)) {
             return E_FAIL;
         }
 
-        m_pViews->push_back(pSRV);
+        Views.push_back(pSRV);
     }
-    m_mapSRVs.emplace(wstrTextureKey, m_pViews);
+    return S_OK;
+}
+
+HRESULT CAsset_Manager::ParseTexturePathToSRVs(const _tchar* pTextureFolderPath, vector<ID3D11ShaderResourceView*>& Views)
+{
+    _wstring wstrFolder = pTextureFolderPath;
+    _wstring wstrSearch = wstrFolder + L"\\*";
+    vector<_wstring> files;
+    {
+        WIN32_FIND_DATAW fileData{};
+        HANDLE hFindResult = FindFirstFileW(wstrSearch.c_str(), &fileData);
+        if (hFindResult == INVALID_HANDLE_VALUE) {
+            return E_FAIL;
+        }
+        files.reserve(128);
+        do {
+            if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+                continue; // 서브폴더 무시
+            }
+            _wstring wstrName = fileData.cFileName;
+            _wstring wstrFull = wstrFolder + L"\\" + wstrName;
+
+            files.push_back(wstrFull);
+        } while (FindNextFileW(hFindResult, &fileData));
+        FindClose(hFindResult);
+        sort(files.begin(), files.end());
+        if (files.empty()) {
+            return E_FAIL;
+        }
+    }
+
+    Views.reserve(files.size());
+    ID3D11ShaderResourceView* pSRV = { nullptr };
+    HRESULT hr;
+    for (const auto& filePath : files)
+    {
+        hr = CreateDDSTextureFromFile(m_pDevice, filePath.c_str(), nullptr, &pSRV);
+        if (FAILED(hr)) {
+            hr = CreateWICTextureFromFile(m_pDevice, filePath.c_str(), nullptr, &pSRV);
+        }
+
+        if (FAILED(hr)) {
+            return hr;
+        }
+
+        Views.push_back(pSRV);
+    }
 
     return S_OK;
 }

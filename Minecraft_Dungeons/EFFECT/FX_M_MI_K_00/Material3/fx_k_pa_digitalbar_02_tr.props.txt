@@ -1,0 +1,23 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_k_gst_digitasymbol_08' }
+Expressions[31] =
+{
+    Expressions[7] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_digitalbar_02_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_digitalbar_02_tr.materialexpressionstaticswitchparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

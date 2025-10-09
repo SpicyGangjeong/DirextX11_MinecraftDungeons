@@ -1,0 +1,30 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_noise_005'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_051'
+}
+Expressions[80] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_s_drp_reaper_pp_03.materialexpressionscalarparameter_3'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_drp_reaper_pp_03.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

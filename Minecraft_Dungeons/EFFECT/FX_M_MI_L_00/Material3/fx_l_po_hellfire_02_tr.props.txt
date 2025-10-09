@@ -1,0 +1,48 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[9] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_decal_020_n'
+    ReferencedTextures[1] = Texture2D'fx_g_sy_rune_02'
+    ReferencedTextures[2] = Texture2D'fx_i_magiccirle_005'
+    ReferencedTextures[3] = Texture2D'fx_i_noise_04'
+    ReferencedTextures[4] = Texture2D'fx_i_noise_03'
+    ReferencedTextures[5] = Texture2D'fx_k_noisetile_01'
+    ReferencedTextures[6] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[7] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[8] = Texture2D'fx_l_environment_001'
+}
+Expressions[238] =
+{
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_hellfire_02_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_hellfire_02_tr.materialexpressiontexturesampleparameter2d_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

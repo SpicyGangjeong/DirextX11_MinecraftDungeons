@@ -40,19 +40,6 @@ HRESULT CLevel_Logo::Render()
 
 HRESULT CLevel_Logo::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
-	/*CCamera::CAMERA_DESC			CameraDesc{};
-	CameraDesc.fFov = D3DXToRadian(60.0f);
-	CameraDesc.fNear = 0.1f;
-	CameraDesc.fFar = 300.f;
-	CameraDesc.vEye = _float3(0.f, 1.f, -1.f);
-	CameraDesc.vAt = _float3(0.f, 0.f, 0.f);
-	CameraDesc.fSpeedPerSec = 5.f;
-	CameraDesc.fRotationPerSec = D3DXToRadian(90.0f);
-
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(g_iStaticLevel, TEXT("Prototype_GameObject_Camera"),
-		ENUM_CLASS(LEVEL::LOGO), strLayerTag, &CameraDesc)))
-		return E_FAIL;*/
-
 	return S_OK;
 }
 
@@ -63,9 +50,7 @@ HRESULT CLevel_Logo::Ready_Layer_UI(const _wstring& strLayerTag)
 	UIDesc.fSizeY = (_float)g_iWinSizeY;
 	UIDesc.fX = _float(g_iWinSizeX >> 1);
 	UIDesc.fY = _float(g_iWinSizeY >> 1);
-	UIDesc.fSpeedPerSec = 5.f;
-	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoCanvas>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), strLayerTag, &UIDesc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoCanvas>(g_iStaticLevel, NEXT_LEVEL, strLayerTag, &UIDesc))) {
 		return E_FAIL;
 	}
 

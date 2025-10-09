@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.pr_gstsa_04_n'
+    ReferencedTextures[1] = Texture2D'tex.pr_gstsa_04_d'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_009'
+}
+Expressions[27] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_p_me_fresnel01_ad.materialexpressionscalarparameter_0'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_p_me_fresnel01_ad.materialexpressionscalarparameter_7'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_p_me_fresnel01_ad.materialexpressionscalarparameter_8'
+    Expressions[19] = MaterialExpressionVectorParameter'fx_m.fx_p_me_fresnel01_ad.materialexpressionvectorparameter_0'
+    Expressions[22] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_me_fresnel01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_p_me_fresnel01_ad.materialexpressionscalarparameter_1'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_me_fresnel01_ad.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.pr_gstsa_04_d'
+        Name = maintex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.pr_gstsa_04_n'
+        Name = normal_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=fresnel_falloff, Group=None }
+    CollectedScalarParameters[1] =
+    {
+        Value = 6
+        Name = 11.gradient_hardness
+        Group = 03_dissolve
+    }
+    CollectedScalarParameters[2] = { Value=7, Name=00.rotateuv, Group=03_dissolve }
+    CollectedScalarParameters[3] = { Value=1, Name=desaturation, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=4, G=8, B=12, A=1 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

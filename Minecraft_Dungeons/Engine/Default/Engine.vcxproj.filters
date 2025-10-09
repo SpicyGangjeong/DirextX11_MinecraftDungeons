@@ -106,9 +106,6 @@
     <Filter Include="02.Element\02.GameObject\Camera">
       <UniqueIdentifier>{e529d5e7-e39c-42dd-a5d7-5dcf5cedb8bb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\03.Component\02.VIBuffer\Terrain">
-      <UniqueIdentifier>{535e7399-1e18-4cf7-b9da-8294e195a0f5}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\04.UIComponents">
       <UniqueIdentifier>{fc218235-c2a6-49e7-b72a-97e462deefc2}</UniqueIdentifier>
     </Filter>
@@ -165,12 +162,6 @@
     </Filter>
     <Filter Include="02.Element\04.State\00.Manager">
       <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\05.Light">
-      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.Element\05.Light\Manager">
-      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.Element\03.Component\06.Navigation">
       <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
@@ -234,6 +225,18 @@
     </Filter>
     <Filter Include="02.Element\02.GameObject\FontObject\UI">
       <UniqueIdentifier>{2134cd24-a7ad-451c-82ec-7bf8f2118d95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\05.Light">
+      <UniqueIdentifier>{7b714877-84aa-4f00-9e9e-a36643349d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\05.Light\Manager">
+      <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectObject">
+      <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Trail">
+      <UniqueIdentifier>{e37e7276-32a8-4dcf-b786-f9d14cbdc4a7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -452,9 +455,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\PipeLine.h">
       <Filter>01.Utility\03.PipeLine</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\VIBuffer_Terrain.h">
-      <Filter>02.Element\03.Component\02.VIBuffer\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Camera.h">
       <Filter>02.Element\02.GameObject\Camera</Filter>
@@ -757,10 +757,10 @@
       <Filter>02.Element\04.State\00.Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light_Manager.h">
-      <Filter>02.Element\05.Light\Manager</Filter>
+      <Filter>01.Utility\05.Light\Manager</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light.h">
-      <Filter>02.Element\05.Light</Filter>
+      <Filter>01.Utility\05.Light</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Navigation.h">
       <Filter>02.Element\03.Component\06.Navigation</Filter>
@@ -818,6 +818,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\FontObject_UI.h">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Trail.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -920,9 +923,6 @@
     <ClCompile Include="..\Private\PipeLine.cpp">
       <Filter>01.Utility\03.PipeLine</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\VIBuffer_Terrain.cpp">
-      <Filter>02.Element\03.Component\02.VIBuffer\Terrain</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Camera.cpp">
       <Filter>02.Element\02.GameObject\Camera</Filter>
     </ClCompile>
@@ -972,10 +972,10 @@
       <Filter>02.Element\04.State\00.Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light_Manager.cpp">
-      <Filter>02.Element\05.Light\Manager</Filter>
+      <Filter>01.Utility\05.Light\Manager</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light.cpp">
-      <Filter>02.Element\05.Light</Filter>
+      <Filter>01.Utility\05.Light</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Navigation.cpp">
       <Filter>02.Element\03.Component\06.Navigation</Filter>
@@ -1033,6 +1033,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\FontObject_UI.cpp">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Trail.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

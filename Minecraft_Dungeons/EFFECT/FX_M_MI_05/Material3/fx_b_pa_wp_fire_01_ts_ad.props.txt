@@ -1,0 +1,64 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_005'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_013'
+    ReferencedTextures[2] = Texture2D'fx_a_atypical_005_cl'
+}
+Expressions[22] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressionscalarparameter_1'
+    Expressions[12] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[17] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressionscalarparameter_2'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_wp_fire_01_ts_ad.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_005'
+        Name = tex02
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_005'
+        Name = tex01
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_fire_013'
+        Name = emissivetex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_atypical_005_cl'
+        Name = opacitytex
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=0.7, Name=alpha parameter, Group=None }
+    CollectedScalarParameters[1] = { Value=0.1, Name=distort intensity, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=rotate, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

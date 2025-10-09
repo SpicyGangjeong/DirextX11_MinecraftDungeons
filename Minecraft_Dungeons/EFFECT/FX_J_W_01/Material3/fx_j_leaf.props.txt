@@ -1,0 +1,48 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_normal_06'
+    ReferencedTextures[1] = Texture2D'fx_j_noise_tile_03'
+}
+Expressions[17] =
+{
+    Expressions[0] = MaterialExpressionVectorParameter'fx_m.fx_j_leaf.materialexpressionvectorparameter_12'
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_leaf.materialexpressiontexturesampleparameter2d_16'
+    Expressions[7] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_leaf.materialexpressionstaticswitchparameter_1'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_j_leaf.materialexpressionscalarparameter_91'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_j_noise_tile_03'
+        Name = texture
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=shading_str, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=0.025, B=0.025, A=1 }
+        Name = hue
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

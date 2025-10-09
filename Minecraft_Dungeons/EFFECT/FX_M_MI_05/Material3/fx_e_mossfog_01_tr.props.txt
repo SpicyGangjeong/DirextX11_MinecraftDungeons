@@ -1,0 +1,87 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_006'
+}
+Expressions[90] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_16'
+    Expressions[15] = MaterialExpressionVectorParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionvectorparameter_1'
+    Expressions[45] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_mossfog_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_mossfog_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[47] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_mossfog_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_0'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_1'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_3'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_4'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_5'
+    Expressions[58] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_mossfog_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_6'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_e_mossfog_01_tr.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_cloud_022'
+        Name = texture01
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_006'
+        Name = texture02
+        Group = emissive
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_noise_006'
+        Name = texture02
+        Group = emissive
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_cloud_022'
+        Name = texture01
+        Group = emissive
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=-50, Name=depthbiasalpha, Group=alpha }
+    CollectedScalarParameters[1] = { Value=0.2, Name=desaturation, Group=emissive }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.7
+        Name = alpha_total_intensity
+        Group = alpha
+    }
+    CollectedScalarParameters[3] = { Value=0.8, Name=mix bias, Group=emissive }
+    CollectedScalarParameters[4] = { Value=2, Name=x tiling, Group=emissive }
+    CollectedScalarParameters[5] = { Value=1, Name=y tiling, Group=emissive }
+    CollectedScalarParameters[6] = { Value=2, Name=x tiling, Group=emissive }
+    CollectedScalarParameters[7] = { Value=1, Name=y tiling, Group=emissive }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=1, B=0.5, A=1 }
+        Name = main color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

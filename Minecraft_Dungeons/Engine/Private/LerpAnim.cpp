@@ -5,7 +5,6 @@
 
 CLerpAnim::CLerpAnim()
 {
-	/*XMMatrixDecompose();*/
 }
 
 _bool CLerpAnim::Update_TransformationMatrices(const vector<CBone*>& Bones, _float fTimeDelta)

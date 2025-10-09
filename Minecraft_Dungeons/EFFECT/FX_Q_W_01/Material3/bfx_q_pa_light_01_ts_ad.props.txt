@@ -1,0 +1,89 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fluid_017_n'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[2] = Texture2D'fx_c_atypical_020'
+}
+Expressions[56] =
+{
+    Expressions[9] = MaterialExpressionTextureSampleParameter2D'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[10] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_9'
+    Expressions[11] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_10'
+    Expressions[12] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_11'
+    Expressions[13] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_12'
+    Expressions[15] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_27'
+    Expressions[16] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_28'
+    Expressions[23] = MaterialExpressionVectorParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionvectorparameter_4'
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[40] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_3'
+    Expressions[54] = MaterialExpressionScalarParameter'bfx_m.bfx_q_pa_light_01_ts_ad.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_atypical_020'
+        Name = light texture
+        Group = light
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_003'
+        Name = blinetex
+        Group = line
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1.5
+        Name = light texture u tiling
+        Group = light
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0
+        Name = light texture v tiling
+        Group = light
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.01
+        Name = light texture u panning
+        Group = light
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.01
+        Name = light texture v panning
+        Group = light
+    }
+    CollectedScalarParameters[4] = { Value=1.75, Name=light intencity, Group=light }
+    CollectedScalarParameters[5] = { Value=-50, Name=depthbiasalpha, Group=None }
+    CollectedScalarParameters[6] = { Value=3, Name=aura intencity, Group=None }
+    CollectedScalarParameters[7] = { Value=0.8, Name=time bias, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=2, B=4, A=1 }
+        Name = blinetexuv
+        Group = line
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

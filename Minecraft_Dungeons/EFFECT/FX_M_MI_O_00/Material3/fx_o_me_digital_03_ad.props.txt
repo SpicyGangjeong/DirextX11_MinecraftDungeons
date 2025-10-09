@@ -1,0 +1,46 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_008'
+    ReferencedTextures[1] = Texture2D'fx_c_noise_002'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[3] = Texture2D'fx_o_hawkshot_01'
+}
+Expressions[36] =
+{
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_3'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_4'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_5'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_6'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_7'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_o_me_digital_03_ad.materialexpressionscalarparameter_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = polar_tiling
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[1] = { Value=0.3, Name=bias, Group=polarcoordinate }
+    CollectedScalarParameters[2] = { Value=1, Name=polar_scale, Group=polarcoordinate }
+    CollectedScalarParameters[3] = { Value=0.5, Name=x position, Group=alpha }
+    CollectedScalarParameters[4] = { Value=0.5, Name=y position, Group=alpha }
+    CollectedScalarParameters[5] = { Value=0, Name=radius, Group=alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,40 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_009'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_001_n'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_033'
+    ReferencedTextures[3] = Texture2D'fx_d_grid_002'
+}
+Expressions[15] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_b_darkthorn_01_op.materialexpressionscalarparameter_1'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_darkthorn_01_op.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_grid_002'
+        Name = monster_boss_cubemap_parameter
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=50, Name=glossiness, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

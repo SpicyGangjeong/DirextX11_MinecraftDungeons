@@ -1,0 +1,87 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_043'
+    ReferencedTextures[1] = Texture2D'fx_j_missiletrail_01_n'
+    ReferencedTextures[2] = Texture2D'fx_a_line_010'
+}
+Expressions[50] =
+{
+    Expressions[1] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_missiletile_001_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[6] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_0'
+    Expressions[9] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_missiletile_001_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_3'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_4'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_9'
+    Expressions[19] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_missiletile_001_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_14'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_16'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_17'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_18'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionscalarparameter_6'
+    Expressions[39] = MaterialExpressionVectorParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionvectorparameter_0'
+    Expressions[40] = MaterialExpressionVectorParameter'fx_m.fx_j_missiletile_001_tr.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_line_010'
+        Name = ground texture
+        Group = main
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = None
+        Name = weaponeffect texture
+        Group = weaponfx
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_atypical_043'
+        Name = tex_colormap
+        Group = colormap
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=main_uv_tile, Group=main }
+    CollectedScalarParameters[1] = { Value=1, Name=main_str, Group=main }
+    CollectedScalarParameters[2] = { Value=1, Name=main_pow, Group=main }
+    CollectedScalarParameters[3] = { Value=1, Name=colormap_uv_tile, Group=colormap }
+    CollectedScalarParameters[4] = { Value=1, Name=colormap_str, Group=colormap }
+    CollectedScalarParameters[5] = { Value=0.3, Name=colormap_des, Group=colormap }
+    CollectedScalarParameters[6] = { Value=-0.3, Name=colormap_speed, Group=colormap }
+    CollectedScalarParameters[7] = { Value=-0.6, Name=main_speed, Group=None }
+    CollectedScalarParameters[8] = { Value=1, Name=colormap_ycoord, Group=colormap }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = lightvector
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.5, G=0.5, B=1, A=1 }
+        Name = normaladjust
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

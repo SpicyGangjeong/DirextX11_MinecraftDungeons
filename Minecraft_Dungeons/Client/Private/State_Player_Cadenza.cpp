@@ -186,7 +186,7 @@ void CState_Player_Cadenza::Key_Input()
 
 void CState_Player_Cadenza::Create_Cadenza_SpreadingHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -196,7 +196,7 @@ void CState_Player_Cadenza::Create_Cadenza_SpreadingHitBox(_uint iKeyFrame)
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
 
-		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::CRITICAL | CHitBox::DAMAGE_TYPE::GRAPPLE };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::CRITICAL | CHitBox::DAMAGE_TYPE::GRAPPLE | CHitBox::DAMAGE_TYPE::ABSORB };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();

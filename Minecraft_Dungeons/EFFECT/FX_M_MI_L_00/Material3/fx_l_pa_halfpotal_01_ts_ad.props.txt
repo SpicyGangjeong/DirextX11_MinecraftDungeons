@@ -1,0 +1,39 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[11] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_007'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_009'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_094_ycl'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_043'
+    ReferencedTextures[4] = Texture2D'fx_f_aura_004_1'
+    ReferencedTextures[5] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[6] = Texture2D'fx_bg_waterspray_01'
+    ReferencedTextures[7] = Texture2D'fx_e_noise_001'
+    ReferencedTextures[8] = Texture2D'fx_e_ring_040'
+    ReferencedTextures[9] = Texture2D'fx_a_fire_006'
+    ReferencedTextures[10] = Texture2D'fx_a_fluid_007_n'
+}
+Expressions[170] =
+{
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_halfpotal_01_ts_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_halfpotal_01_ts_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[49] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_halfpotal_01_ts_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_halfpotal_01_ts_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[159] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_halfpotal_01_ts_ad.materialexpressionstaticswitchparameter_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

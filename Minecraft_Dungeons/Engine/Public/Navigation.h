@@ -14,7 +14,8 @@ public:
 		_int					iCurrentCellIndex = { -1 };
 		vector<class CCell*>*	pCells = { nullptr }; 
 		// 클라이언트에서 셀은 무조건 에셋매니저에서 관리가 되므로 pCells에 담길 친구는 무조건 new vector 해서 가져와야함
-		// 에디터에서 셀은 
+		// 에디터에서 셀은 bool 트리거로 제어
+		_bool					bReleaseVectorSelf = { true };
 	}NAVIGATION_DESC;
 private:
 	CNavigation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -25,6 +26,7 @@ public:
 	void Update(_fmatrix WorldMatrix);
 	HRESULT isMove(_fvector vCurrentPos, _vector vCurrentDir, _vector& vCorrectOut);
 	HRESULT Get_NearCell(_fvector vCurrentPos, _int& iDestCell);
+	_ubyte Get_CellAttribute();
 	_int Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth);
 	_bool Compute_Height(class CTransform* pTransform, _float fTimeDelta, _bool bIsHover = false);
 	_int Get_CurrentCellIndex() { return m_iCurrentCellIndex; }
@@ -40,7 +42,7 @@ public:
 
 private:
 	_int							m_iCurrentCellIndex = { -1 };
-
+	_bool							m_bReleaseVectorSelf = { true };
 	vector<class CCell*>*			m_pCells = { nullptr };
 
 

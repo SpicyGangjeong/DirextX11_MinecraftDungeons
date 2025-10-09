@@ -1,0 +1,40 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.bg_trision_reflection02_d_ljd'
+    ReferencedTextures[1] = Texture2D'fx_k_bubblentile_01'
+    ReferencedTextures[2] = Texture2D'fx_k_auraline_02'
+}
+Expressions[92] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_2'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_0'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_1'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_3'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_4'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_k_pp_cuas_fantasybuff_01_tr.materialexpressionscalarparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=0.2, Name=noise_str, Group=noise }
+    CollectedScalarParameters[2] = { Value=0.02, Name=postnoise_str, Group=noise }
+    CollectedScalarParameters[3] = { Value=0.05, Name=backcolor_str, Group=color }
+    CollectedScalarParameters[4] = { Value=0.2, Name=color_str, Group=color }
+    CollectedScalarParameters[5] = { Value=0.15, Name=blur_str, Group=noise }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

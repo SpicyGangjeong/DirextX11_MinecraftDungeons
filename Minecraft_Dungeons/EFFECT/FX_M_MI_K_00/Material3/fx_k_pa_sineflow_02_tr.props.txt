@@ -1,0 +1,120 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_dustpanner_01'
+    ReferencedTextures[1] = Texture2D'fx_k_auraline_02'
+    ReferencedTextures[2] = Texture2D'fx_l_environment_001'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[4] = Texture2D'fx_d_atypical_031'
+}
+Expressions[102] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_159'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_155'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_181'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_180'
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_sineflow_02_tr.materialexpressiontexturesampleparameter2d_42'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_148'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_149'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_144'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_160'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_162'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_161'
+    Expressions[53] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_sineflow_02_tr.materialexpressiontexturesampleparameter2d_43'
+    Expressions[58] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionvectorparameter_4'
+    Expressions[59] = MaterialExpressionVectorParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionvectorparameter_5'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_145'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_146'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_147'
+    Expressions[71] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_sineflow_02_tr.materialexpressiontexturesampleparameter2d_41'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_158'
+    Expressions[77] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_153'
+    Expressions[78] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_sineflow_02_tr.materialexpressiontexturesampleparameter2d_40'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_142'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_138'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_143'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_140'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_182'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionscalarparameter_183'
+    Expressions[100] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[101] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_sineflow_02_tr.materialexpressionstaticswitchparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_002'
+        Name = opacity_tex
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_atypical_031'
+        Name = mask_tex
+        Group = opacity
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_l_environment_001'
+        Name = diff_tex2
+        Group = diff
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_k_auraline_02'
+        Name = diff_tex1
+        Group = diff
+    }
+}
+CollectedScalarParameters[21] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[1] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[2] = { Value=0.5, Name=opacity_scale, Group=opacity }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity_bias, Group=opacity }
+    CollectedScalarParameters[4] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[5] = { Value=2, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[6] = { Value=4, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[7] = { Value=0, Name=opacity_rot, Group=opacity }
+    CollectedScalarParameters[8] = { Value=1, Name=opacity_tile_v, Group=opacity }
+    CollectedScalarParameters[9] = { Value=5, Name=opacity_tile_u, Group=opacity }
+    CollectedScalarParameters[10] = { Value=50, Name=diff_str, Group=diff }
+    CollectedScalarParameters[11] = { Value=0.8, Name=diff_pow, Group=diff }
+    CollectedScalarParameters[12] = { Value=0, Name=diff_des, Group=diff }
+    CollectedScalarParameters[13] = { Value=2, Name=diff2_tile_v, Group=diff }
+    CollectedScalarParameters[14] = { Value=3, Name=diff2_tile_u, Group=diff }
+    CollectedScalarParameters[15] = { Value=0, Name=diff1_pan_v, Group=diff }
+    CollectedScalarParameters[16] = { Value=0.1, Name=diff1_pan_u, Group=diff }
+    CollectedScalarParameters[17] = { Value=1, Name=diff1_tile_v, Group=diff }
+    CollectedScalarParameters[18] = { Value=3, Name=diff1_tile_u, Group=diff }
+    CollectedScalarParameters[19] = { Value=1, Name=backcolor_pow, Group=diff }
+    CollectedScalarParameters[20] = { Value=1, Name=backcolor_str, Group=diff }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.05, G=0.03, B=0.1, A=1 }
+        Name = back_precolor
+        Group = diff
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = back_postcolor
+        Group = diff
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

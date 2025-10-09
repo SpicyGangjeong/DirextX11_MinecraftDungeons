@@ -1,0 +1,54 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_line_002'
+    ReferencedTextures[1] = Texture2D'fx_l_monster_symbol_01_cl'
+}
+Expressions[45] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_80'
+    Expressions[6] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_29'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbol_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[8] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_78'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_75'
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_76'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[15] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_79'
+    Expressions[16] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_77'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionscalarparameter_6'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionscalarparameter_7'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionscalarparameter_8'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[42] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_symbol_01_tr.materialexpressionstaticswitchparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_monster_symbol_01_cl'
+        Name = emissive_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=rotate, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=line strength, Group=None }
+    CollectedScalarParameters[2] = { Value=0.5, Name=line speed, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 
 #include "Chunk_Boundary.h"
 #include "GameInstance.h"
@@ -52,7 +52,7 @@ void CChunk_Boundary::Late_Update(_float fTimeDelta)
 HRESULT CChunk_Boundary::IsPicked()
 {
 	_matrix WorldMatrix = XMLoadFloat4x4(&m_CombinedWorldMatrix);
-	pair<_float3*, _uint*> VTXIDXPair = m_pVIBufferCom->Get_VBPosition();
+	pair<_float3*, _uint*> VTXIDXPair = m_pVIBufferCom->Get_VIPair();
 	_float3 vA = {};
 	_float3 vB = {};
 	_float3 vC = {};
@@ -107,11 +107,11 @@ HRESULT CChunk_Boundary::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Cube>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Cube>("Main_CVIBuffer_Cube", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
 		return E_FAIL;
@@ -131,7 +131,9 @@ HRESULT CChunk_Boundary::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
-
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

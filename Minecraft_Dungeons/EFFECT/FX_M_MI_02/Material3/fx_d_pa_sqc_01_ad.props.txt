@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_cloud_006' }
+Expressions[48] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_9'
+    Expressions[3] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_7'
+    Expressions[4] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_1'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_0'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_6'
+    Expressions[13] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_8'
+    Expressions[20] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_13'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_9'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_8'
+    Expressions[30] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_5'
+    Expressions[38] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_10'
+    Expressions[40] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_12'
+    Expressions[45] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionstaticswitchparameter_11'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_sqc_01_ad.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=-1, Name=02.lod, Group=01_alpha }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = 05.distortion_str
+        Group = 09_distortion
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 33.fresnal_str
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = 32.fresnal_power
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 50
+        Name = 01.depthbiasdalpha_bias
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[5] = { Value=0, Name=desaturation, Group=emissive }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

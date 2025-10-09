@@ -1,0 +1,54 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[1] = Texture2D'fx_c_circuit_001'
+}
+Expressions[37] =
+{
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_circuit_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionscalarparameter_0'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionscalarparameter_1'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionscalarparameter_2'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionscalarparameter_3'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_circuit_01_ad.materialexpressionscalarparameter_4'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_circuit_01_ad.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_circuit_001'
+        Name = emissive_tex
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = color_tex
+        Group = texa
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.25, Name=texture_rotate, Group=emissive }
+    CollectedScalarParameters[1] = { Value=-0.5, Name=y_panning, Group=texa }
+    CollectedScalarParameters[2] = { Value=0, Name=x_panning, Group=texa }
+    CollectedScalarParameters[3] = { Value=2, Name=x_tiling, Group=texa }
+    CollectedScalarParameters[4] = { Value=2, Name=y_tiling, Group=texa }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -107,13 +107,13 @@ public:
 	};
 
 	const char* const m_szObjectGroupPaths[1] = {
-		"../Bin/Resources/Decode/lovika/objectgroups/"
+		"../Bin/Decode/lovika/objectgroups/"
 	};
 	const char* const m_szResourcePackPaths[1] = {
-		"../Bin/Resources/Decode/resourcepacks/"
+		"../Bin/Decode/resourcepacks/"
 	};
 	const char* const m_szLevelPaths[1] = {
-		"../Bin/Resources/Decode/lovika/levels/"
+		"../Bin/Decode/lovika/levels/"
 	};
 	const char* const m_szMapSavePath[1] = {
 		"../Bin/Resources/Maps/"
@@ -161,6 +161,8 @@ public:
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
+
+
 
 
 public:

@@ -47,12 +47,18 @@ HRESULT CCamera_Manager::Bind_Camera(_uint iLevel, const _wstring& strCameraKey,
 
     {
         m_pCurrentMainCamera = pNextCamera;
+        m_fFar = *m_pCurrentMainCamera->Get_CurrentFar();
     }
     {
         m_pCurrentMainCamera->Active_Camera(pairTransitionInfo);
         SAFE_ADDREF(m_pCurrentMainCamera);
     }
     return S_OK;
+}
+
+const _float* CCamera_Manager::Get_CurrentCameraFar()
+{
+    return &m_fFar;
 }
 
 HRESULT CCamera_Manager::Initialize(_uint iLevelNumber)

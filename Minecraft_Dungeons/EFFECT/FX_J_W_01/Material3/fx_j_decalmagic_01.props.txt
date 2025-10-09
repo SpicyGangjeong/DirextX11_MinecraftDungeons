@@ -1,0 +1,96 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_normal_06'
+    ReferencedTextures[1] = Texture2D'fx_m_magicsymbol_012'
+    ReferencedTextures[2] = Texture2D'fx_j_noise_tile_07'
+}
+Expressions[89] =
+{
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_0'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_j_decalmagic_01.materialexpressionvectorparameter_0'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_1'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_2'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_decalmagic_01.materialexpressiontexturesampleparameter2d_0'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_3'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_5'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_6'
+    Expressions[53] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_decalmagic_01.materialexpressiontexturesampleparameter2d_1'
+    Expressions[54] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_decalmagic_01.materialexpressiontexturesampleparameter2d_3'
+    Expressions[55] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_decalmagic_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_7'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_10'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_11'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_12'
+    Expressions[82] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_decalmagic_01.materialexpressionstaticswitchparameter_0'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_13'
+    Expressions[84] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_15'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_17'
+    Expressions[88] = MaterialExpressionScalarParameter'fx_m.fx_j_decalmagic_01.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_j_normal_06'
+        Name = flow_texture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_magicsymbol_012'
+        Name = magic_texture
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_m_magicsymbol_012'
+        Name = magic_texture
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_j_noise_tile_07'
+        Name = aura_texture
+        Group = None
+    }
+}
+CollectedScalarParameters[14] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=pan, Group=None }
+    CollectedScalarParameters[1] = { Value=8, Name=opacity, Group=None }
+    CollectedScalarParameters[2] = { Value=0.03, Name=magic_flow_str, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=flow_tile_x, Group=None }
+    CollectedScalarParameters[4] = { Value=0.35, Name=flow_tile_y, Group=None }
+    CollectedScalarParameters[5] = { Value=2, Name=core_str, Group=None }
+    CollectedScalarParameters[6] = { Value=0.075, Name=aura_flow_str, Group=None }
+    CollectedScalarParameters[7] = { Value=3, Name=aura_tile_x, Group=None }
+    CollectedScalarParameters[8] = { Value=0.42, Name=aura_tile_y, Group=None }
+    CollectedScalarParameters[9] = { Value=1.5, Name=aura_str, Group=None }
+    CollectedScalarParameters[10] = { Value=3, Name=magica_str, Group=None }
+    CollectedScalarParameters[11] = { Value=1.5, Name=magicb_str, Group=None }
+    CollectedScalarParameters[12] = { Value=1, Name=magica_pow, Group=None }
+    CollectedScalarParameters[13] = { Value=1, Name=magicb_pow, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=0.6, B=0.3, A=1 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

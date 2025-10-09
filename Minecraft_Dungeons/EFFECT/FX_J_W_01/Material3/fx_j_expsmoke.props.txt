@@ -1,0 +1,97 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_cloud_tile_03'
+    ReferencedTextures[1] = Texture2D'tex.flame_01'
+    ReferencedTextures[2] = Texture2D'tex.smokemask'
+}
+Expressions[61] =
+{
+    Expressions[31] = MaterialExpressionVectorParameter'fx_m.fx_j_expsmoke.materialexpressionvectorparameter_0'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_j_expsmoke.materialexpressionvectorparameter_2'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_0'
+    Expressions[45] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_expsmoke.materialexpressiontexturesampleparameter2d_0'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_expsmoke.materialexpressiontexturesampleparameter2d_1'
+    Expressions[47] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_expsmoke.materialexpressiontexturesampleparameter2d_3'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_expsmoke.materialexpressiontexturesampleparameter2d_5'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_expsmoke.materialexpressiontexturesampleparameter2d_6'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_1'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_2'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_3'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_4'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_5'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_7'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_j_expsmoke.materialexpressionscalarparameter_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.smokemask'
+        Name = mask_texture
+        Group = 00_mask
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.flame_01'
+        Name = fire_texture
+        Group = 01_fire
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.flame_01'
+        Name = fire_texture
+        Group = 01_fire
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.flame_01'
+        Name = fire_texture
+        Group = 01_fire
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_j_cloud_tile_03'
+        Name = cloud_texture
+        Group = 02_cloud
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=0.3, Name=depth, Group=None }
+    CollectedScalarParameters[1] = { Value=10, Name=cloud_str, Group=02_cloud }
+    CollectedScalarParameters[2] = { Value=1.25, Name=fire_str, Group=01_fire }
+    CollectedScalarParameters[3] = { Value=0.2, Name=lerp_alpha, Group=None }
+    CollectedScalarParameters[4] = { Value=2, Name=opacity_pow, Group=00_mask }
+    CollectedScalarParameters[5] = { Value=2, Name=opacity_str, Group=00_mask }
+    CollectedScalarParameters[6] = { Value=0.1, Name=fire_uvnoise_str, Group=01_fire }
+    CollectedScalarParameters[7] = { Value=0.5, Name=mask_emissive_add, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.35, G=0.25, B=0.25, A=0 }
+        Name = cloud_color
+        Group = 02_cloud
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=500, G=150, B=50, A=0 }
+        Name = firecolor
+        Group = 01_fire
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

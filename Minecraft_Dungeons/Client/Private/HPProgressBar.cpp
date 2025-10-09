@@ -19,12 +19,12 @@ void CHPProgressBar::UI_Priority_Update(_float fTimeDelta)
 }
 void CHPProgressBar::UI_Update(_float fTimeDelta)
 {
-	m_fValue = CInfoInstance::GetInstance()->Modify_Status(ENUM_CLASS(CPlayerInfo::STAT::HP));
+	m_fValue = CInfoInstance::GetInstance()->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP));
 	_float fRatio = m_pUIProgressBar->Get_Ratio(m_fValue);
 	m_fRealSize = fRatio * m_vTexSize.y;
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CHPProgressBar::UI_Late_Update(_float fTimeDelta)
 {
@@ -79,6 +79,9 @@ HRESULT			CHPProgressBar::Bind_ShaderResources()
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT			CHPProgressBar::Ready_Components(void* pArg)
@@ -86,16 +89,16 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Rect>("Main_CVIBuffer_Rect", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("filled_heart"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -107,7 +110,7 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	UIDesc.fValue = m_vTexSize.y;
 	m_fRealSize = m_vTexSize.y;
 	m_fValue = m_vTexSize.y;
-	if (FAILED(Add_Component<CUIProgressBar>(g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {
+	if (FAILED(Add_Component<CUIProgressBar>("Main_CUIProgressBar", g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {
 		return E_FAIL;
 	}
 	return S_OK;

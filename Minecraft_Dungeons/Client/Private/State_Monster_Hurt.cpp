@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "State_Monster_Hurt.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
@@ -43,7 +43,7 @@ HRESULT CState_Monster_Hurt::Update(_float fDeltaTime)
 	return S_OK;
 }
 
-void CState_Monster_Hurt::HurtBehavior(Engine::_float fDeltaTime)
+void CState_Monster_Hurt::HurtBehavior(_float fDeltaTime)
 {
 	_bool isHover = m_pFSM->IsEnable(MONSTER_BASIC_STATE::HOVER);
 	if (true == m_pModel->IsFinishedAnim() && false == (isHover)) {

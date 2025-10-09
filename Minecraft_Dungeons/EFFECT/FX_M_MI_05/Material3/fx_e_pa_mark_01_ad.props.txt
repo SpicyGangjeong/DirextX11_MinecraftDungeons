@@ -1,0 +1,96 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_e_atypical_034' }
+Expressions[55] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_10'
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_11'
+    Expressions[2] = MaterialExpressionVectorParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionvectorparameter_1'
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_12'
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_13'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_mark_01_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_14'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_mark_01_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_15'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_16'
+    Expressions[29] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionstaticswitchparameter_5'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_17'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_18'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_mark_01_ad.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_atypical_034'
+        Name = emissive_tex
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_fluid_036'
+        Name = noise_tex
+        Group = noise
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=noise_tex_tiling, Group=noise }
+    CollectedScalarParameters[1] = { Value=4, Name=emissive_intensity, Group=emissive }
+    CollectedScalarParameters[2] = { Value=1, Name=noise_tex_power, Group=noise }
+    CollectedScalarParameters[3] = { Value=1.5, Name=emissive_power, Group=emissive }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.25
+        Name = mid_mask_size
+        Group = circle_wave
+    }
+    CollectedScalarParameters[5] = { Value=4, Name=noise_tex_intensity, Group=noise }
+    CollectedScalarParameters[6] =
+    {
+        Value = 10
+        Name = mid_mask_hardness
+        Group = circle_wave
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.25
+        Name = base_emissive_intensity
+        Group = emissive
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = emissive_alpha_intensity
+        Group = emissive
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 15
+        Name = circle_wave_thickness
+        Group = circle_wave
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=4, G=4, B=4, A=1 }
+        Name = emissive_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

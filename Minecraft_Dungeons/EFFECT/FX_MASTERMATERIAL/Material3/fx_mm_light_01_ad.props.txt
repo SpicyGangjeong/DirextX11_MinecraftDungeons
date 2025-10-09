@@ -1,0 +1,39 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_tex.fx_e_adli' }
+Expressions[18] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_80'
+    Expressions[6] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_29'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_mm.fx_mm_light_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[8] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_78'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_75'
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_76'
+    Expressions[14] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[15] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_79'
+    Expressions[16] = MaterialExpressionStaticSwitchParameter'fx_mm.fx_mm_light_01_ad.materialexpressionstaticswitchparameter_77'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_tex.fx_e_adli'
+        Name = emissive_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

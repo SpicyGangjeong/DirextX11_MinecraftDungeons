@@ -1,0 +1,68 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_f_prison_003'
+    ReferencedTextures[1] = Texture2D'fx_b_atypical_009'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_002'
+    ReferencedTextures[3] = Texture2D'fx_f_prison_004'
+}
+Expressions[50] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_prison_01_ma.materialexpressiontexturesampleparameter2d_1'
+    Expressions[18] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionstaticswitchparameter_4'
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionstaticswitchparameter_2'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_prison_01_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[29] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionscalarparameter_0'
+    Expressions[44] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_prison_01_ma.materialexpressiontexturesampleparameter2d_2'
+    Expressions[46] = MaterialExpressionVectorParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionvectorparameter_0'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_u_pa_prison_01_ma.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_f_prison_003'
+        Name = nomaltex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_f_prison_004'
+        Name = tex(alpha)
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_b_atypical_009'
+        Name = emisive_texture
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=4, Name=g_str, Group=None }
+    CollectedScalarParameters[1] = { Value=4, Name=e_str, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

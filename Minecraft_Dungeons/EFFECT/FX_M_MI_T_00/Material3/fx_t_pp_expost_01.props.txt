@@ -1,0 +1,172 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_decal_020_n'
+    ReferencedTextures[1] = Texture2D'fx_b_noise_001'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[4] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[5] = Texture2D'fx_a_fire_004'
+}
+Expressions[198] =
+{
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_0'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_12'
+    Expressions[97] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_pp_expost_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[105] = MaterialExpressionVectorParameter'fx_m.fx_t_pp_expost_01.materialexpressionvectorparameter_2'
+    Expressions[108] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_pp_expost_01.materialexpressiontexturesampleparameter2d_3'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_13'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_14'
+    Expressions[126] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_15'
+    Expressions[131] = MaterialExpressionVectorParameter'fx_m.fx_t_pp_expost_01.materialexpressionvectorparameter_3'
+    Expressions[138] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_16'
+    Expressions[149] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_17'
+    Expressions[159] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_18'
+    Expressions[160] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_19'
+    Expressions[171] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_20'
+    Expressions[173] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_21'
+    Expressions[174] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_22'
+    Expressions[175] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_23'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_1'
+    Expressions[179] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_3'
+    Expressions[181] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_6'
+    Expressions[182] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_7'
+    Expressions[183] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_2'
+    Expressions[184] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_4'
+    Expressions[185] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_5'
+    Expressions[187] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_8'
+    Expressions[189] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_9'
+    Expressions[190] = MaterialExpressionVectorParameter'fx_m.fx_t_pp_expost_01.materialexpressionvectorparameter_0'
+    Expressions[191] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_10'
+    Expressions[192] = MaterialExpressionVectorParameter'fx_m.fx_t_pp_expost_01.materialexpressionvectorparameter_4'
+    Expressions[194] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_11'
+    Expressions[196] = MaterialExpressionScalarParameter'fx_m.fx_t_pp_expost_01.materialexpressionscalarparameter_24'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+}
+CollectedScalarParameters[25] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=3, Name=texture x tiling, Group=distortion }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.5
+        Name = texture y tiling
+        Group = distortion
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.6
+        Name = wave dist strength
+        Group = distortion
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.5
+        Name = dist color strength
+        Group = distortion
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = distortion radius
+        Group = distortion
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0
+        Name = distortion hardness
+        Group = distortion
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.5
+        Name = screen fov strength
+        Group = distortion
+    }
+    CollectedScalarParameters[8] = { Value=0.2, Name=blur distance, Group=None }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.55
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0.15
+        Name = vignetting strength
+        Group = vignetting
+    }
+    CollectedScalarParameters[11] = { Value=1, Name=dist_opacity, Group=None }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0.6
+        Name = vignetting hardness
+        Group = vignetting
+    }
+    CollectedScalarParameters[13] = { Value=5, Name=maintx_01_tile_x, Group=None }
+    CollectedScalarParameters[14] = { Value=1, Name=maintx_01_tile_y, Group=None }
+    CollectedScalarParameters[15] = { Value=6, Name=maintx_02_tile_x, Group=None }
+    CollectedScalarParameters[16] = { Value=2, Name=maintx_02_tile_y, Group=None }
+    CollectedScalarParameters[17] = { Value=0, Name=desaturation, Group=None }
+    CollectedScalarParameters[18] = { Value=8, Name=center_mask_pow, Group=None }
+    CollectedScalarParameters[19] = { Value=2.5, Name=maintx_01_pow, Group=None }
+    CollectedScalarParameters[20] = { Value=1, Name=speed, Group=None }
+    CollectedScalarParameters[21] = { Value=3, Name=maintx_02_pow, Group=None }
+    CollectedScalarParameters[22] = { Value=5, Name=maintx_01_str, Group=None }
+    CollectedScalarParameters[23] = { Value=0.5, Name=maintx_01_des, Group=None }
+    CollectedScalarParameters[24] = { Value=1, Name=center_mask_str, Group=None }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=1, B=0.5, A=1 }
+        Name = dist color
+        Group = distortion
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = screencolor
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=2, B=3, A=1 }
+        Name = maintx_02_color
+        Group = None
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = maintx_01_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

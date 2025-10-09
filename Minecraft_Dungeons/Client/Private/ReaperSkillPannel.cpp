@@ -21,7 +21,7 @@ void CReaperSkillPannel::UI_Update(_float fTimeDelta)
 {
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 void CReaperSkillPannel::UI_Late_Update(_float fTimeDelta)
 {
@@ -57,6 +57,9 @@ HRESULT			CReaperSkillPannel::Bind_ShaderResources()
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT			CReaperSkillPannel::Ready_Components(void* pArg)
@@ -64,16 +67,16 @@ HRESULT			CReaperSkillPannel::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Rect>("Main_CVIBuffer_Rect", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("SkillSide"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;

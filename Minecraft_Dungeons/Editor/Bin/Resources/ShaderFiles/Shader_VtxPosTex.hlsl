@@ -3,6 +3,13 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
+float   g_fFar;
+float   g_fDeltaU;
+float   g_fDeltaV;
+float   g_fAspect;
+uint    g_iIndexU;
+uint    g_iIndexV;
+
 texture2D g_Texture;
 
 
@@ -50,12 +57,29 @@ PS_OUT PS_MAIN(PS_IN In)
     
     Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
     
-    if (Out.vColor.a < 0.3f)
+    if (Out.vColor.a < 0.4f)
     {
         discard;
     }
 
     
+    return Out;
+}
+PS_OUT PS_UVMove(PS_IN In)
+{
+    PS_OUT Out;
+    float2 UV = In.vTexCoord;
+    UV.x /= g_fAspect;
+    float fMinimumU = g_fDeltaU * g_iIndexU;
+    float fMinimumV = g_fDeltaV * g_iIndexV;
+    UV.x += fMinimumU;
+    UV.y += fMinimumV;
+    Out.vColor = g_Texture.Sample(DefaultSampler, UV);
+    
+    if (Out.vColor.a == 0.f)
+    {
+        discard;
+    }
     return Out;
 }
 
@@ -82,11 +106,20 @@ technique11 PosTexTechnique11
     pass UIPass
     {
         SetRasterizerState(RS_Nocull);
-        SetDepthStencilState(DSS_Default, 0);
+        SetDepthStencilState(DSS_None, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
+    }
+    pass UVRotationPass
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_UVMove();
     }
  
 }

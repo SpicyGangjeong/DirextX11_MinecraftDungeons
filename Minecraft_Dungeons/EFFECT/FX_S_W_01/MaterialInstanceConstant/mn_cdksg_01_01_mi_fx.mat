@@ -1,0 +1,13 @@
+Diffuse=mn_cdksg_00_01_d_fx_2
+Normal=mn_cdksg_00_01_n_loc_int
+Specular=mn_cdksg_00_01_s_loc_int
+SpecPower=brdf_beckmann_spec
+Emissive=mn_cdksg_00_01_e_loc_int
+Other[0]=mn_cdksg_00_01_cm
+Other[1]=spec
+Other[2]=hdr07_1
+Other[3]=normal
+Other[4]=diffuse
+Other[5]=flat_red
+Other[6]=flat_black
+Other[7]=statefx_default

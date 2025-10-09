@@ -1,0 +1,37 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_011'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_030'
+    ReferencedTextures[3] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[4] = Texture2D'fx_m_cardalpha_01'
+}
+Expressions[48] =
+{
+    Expressions[47] = MaterialExpressionVectorParameter'fx_m.fx_m_pa_carddissolve_01.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=600, G=200, B=100, A=1 }
+        Name = dissolve_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

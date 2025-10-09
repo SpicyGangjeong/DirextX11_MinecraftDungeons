@@ -1,0 +1,12 @@
+Diffuse=mn_cdksg_00_02_d_fx
+Normal=mn_cdksg_00_02_n
+Specular=mn_cdksg_00_02_s
+SpecPower=brdf_beckmann_spec
+Other[0]=mn_cdksg_00_02_cm
+Other[1]=spec
+Other[2]=hdr07_1
+Other[3]=normal
+Other[4]=diffuse
+Other[5]=flat_red
+Other[6]=flat_black
+Other[7]=statefx_default

@@ -20,12 +20,14 @@ public:
 public:
 	HRESULT Update(_float fTimeDelta);
 
-	_float	Modify_Status(_uint iType, _float fVariation);
+	_float	Modify_Stat(_uint iType, _float fVariation);
+	void	Set_Stat(_uint iType, _float fVariation);
 
 	_uint	Get_SkillSerialCode(_uint iDestSlot);
 	HRESULT Skill_Equip(_uint iSkillSerialCode, _uint iDestSlot);
 	HRESULT Skill_UnEquip(_uint iDestSlot);
 	HRESULT Skill_Initialize(_uint iSkillSerialCode, void* pArg);
+	void	ReduceRageSkillCoolTime();
 	HRESULT Use_SuperCadenza();
 
 	// UI랑  실제 정보랑 링크

@@ -24,7 +24,7 @@ void CInventorySlot::UI_Update(_float fTimeDelta)
 	m_pUIButtonCom->Update(fTimeDelta);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 	
 }
 void CInventorySlot::UI_Late_Update(_float fTimeDelta)
@@ -80,6 +80,9 @@ HRESULT			CInventorySlot::Bind_ShaderResources()
 	if (FAILED((*m_pItem)->Bind_ShaderResource(m_pShaderCom, "g_Texture"))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -88,11 +91,11 @@ HRESULT			CInventorySlot::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Rect>("Main_CVIBuffer_Rect", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -115,7 +118,7 @@ HRESULT			CInventorySlot::Ready_Components(void* pArg)
 	UIDesc.m_func[ENUM_CLASS(CUIButton::BUTTONFUNC::UP)] = [this]() {
 		DropItemSlot();
 		};
-	if (FAILED(Add_Component<CUIButton>(g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
+	if (FAILED(Add_Component<CUIButton>("Main_CUIButton", g_iStaticLevel, &m_pUIButtonCom, &UIDesc))) {
 		return E_FAIL;
 	}
 

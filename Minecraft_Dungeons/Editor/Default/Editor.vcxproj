@@ -157,13 +157,16 @@
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
+    <ClInclude Include="..\Public\EffectObject.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\Information.h" />
+    <ClInclude Include="..\Public\Level_EffectViewer.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
     <ClInclude Include="..\Public\Level_Loading.h" />
     <ClInclude Include="..\Public\Level_Logo.h" />
     <ClInclude Include="..\Public\Level_ObjectViewer.h" />
+    <ClInclude Include="..\Public\Level_SkillStudio.h" />
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
@@ -190,13 +193,16 @@
     <ClCompile Include="..\Private\DummyCamera.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
+    <ClCompile Include="..\Private\EffectObject.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
+    <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />
     <ClCompile Include="..\Private\Level_Loading.cpp" />
     <ClCompile Include="..\Private\Level_Logo.cpp" />
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp" />
+    <ClCompile Include="..\Private\Level_SkillStudio.cpp" />
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
@@ -222,6 +228,7 @@
     <Text Include="ObjectParse.csv" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="BlockBitMapHEADER.py" />
     <None Include="BlockMap.json" />
   </ItemGroup>
   <ItemGroup>

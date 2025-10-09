@@ -1,0 +1,27 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_noise_014' }
+Expressions[42] =
+{
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_i_pa_trail_tr.materialexpressionscalarparameter_2'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_i_pa_trail_tr.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=15, Name=power, Group=shape }
+    CollectedScalarParameters[1] = { Value=1, Name=str, Group=shape }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

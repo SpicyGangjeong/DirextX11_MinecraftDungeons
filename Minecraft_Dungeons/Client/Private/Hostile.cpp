@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Hostile.h"
 #include "FSM.h"
 #include "FontObject_Damage.h"
@@ -32,13 +32,20 @@ void CHostile::Update(_float fTimeDelta)
 	}
 	else {
 		Set_Target(pairTarget.first);
-		XMStoreFloat4(&m_vTargetPos, pairTarget.first->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+		XMStoreFloat4(&m_vTargetPos, pairTarget.first->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
 		m_fTargetDistance = pairTarget.second;
 		if (m_pTarget->isDead()) {
 			SAFE_RELEASE(m_pTarget);
 		}
 	}
 	__super::Update(fTimeDelta);
+
+	{ // 용암 셀 체크
+		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
+		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
+			Get_Dammage(1.f, false);
+		}
+	}
 }
 void CHostile::Late_Update(_float fTimeDelta)
 {

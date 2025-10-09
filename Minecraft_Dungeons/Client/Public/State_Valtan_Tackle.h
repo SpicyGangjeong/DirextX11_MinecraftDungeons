@@ -20,11 +20,11 @@ public:
 	HRESULT Await() override;
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
-	void AttackBehavior();
 	HRESULT Exit() override;
 
 private:
 	function<void()>	m_funcAttackBehavior = { nullptr };
+	_float				m_fAccumulatedTime = { 0.f };
 private:
 	HRESULT Initialize(void* pArg) override;
 

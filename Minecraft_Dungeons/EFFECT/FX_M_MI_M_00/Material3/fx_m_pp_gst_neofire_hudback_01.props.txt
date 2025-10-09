@@ -1,0 +1,52 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_066'
+    ReferencedTextures[1] = Texture2D'fx_k_checktile_01'
+    ReferencedTextures[2] = Texture2D'fx_h_atypical_01_1'
+}
+Expressions[104] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionscalarparameter_0'
+    Expressions[99] = MaterialExpressionVectorParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionvectorparameter_0'
+    Expressions[100] = MaterialExpressionVectorParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionvectorparameter_1'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionscalarparameter_1'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionscalarparameter_2'
+    Expressions[103] = MaterialExpressionScalarParameter'fx_m.fx_m_pp_gst_neofire_hudback_01.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=1.6, Name=maskradius, Group=None }
+    CollectedScalarParameters[2] = { Value=0.25, Name=maskhardness, Group=None }
+    CollectedScalarParameters[3] = { Value=5, Name=edgelinecolor, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=2, G=3, B=10, A=1 }
+        Name = backcolor
+        Group = color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=2, G=3, B=10, A=1 }
+        Name = edgecolor
+        Group = color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

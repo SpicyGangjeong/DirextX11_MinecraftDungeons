@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "MainApp.h"
-
+#include "DebugCamera.h"
 #include "GameInstance.h"
 #include "InfoInstance.h"
 #include "Level_Loading.h"
@@ -102,28 +102,35 @@ HRESULT CMainApp::Ready_Default_Setting()
 		return E_FAIL;
 	}
 
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	m_pGameInstance->Add_Light(LightDesc);
 	return S_OK;
 }
 
 HRESULT CMainApp::Start_Level(LEVEL eLevelID)
 {
-	if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, eLevelID))))
+	if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, eLevelID)))){
 		return E_FAIL;
+	}
 
 	return S_OK;
 }
 
 HRESULT CMainApp::Ready_Prototypes()
 {
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/Loading/LoadingScreen%d.dds"), TEXT("LoadingScreen"), 40))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PLANE,
-		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.png"), TEXT("loader"), 59))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CVIBuffer_Terrain>(g_iStaticLevel, CVIBuffer_Terrain::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/MyHeight.bmp"))))) {
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
+		TEXT("../Bin/Resources/Textures/Loading/Misc/Loader/loader%d.dds"), TEXT("loader"), 59))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CLoadingPannel>(g_iStaticLevel, CLoadingPannel::Create(m_pDevice, m_pContext)))) {

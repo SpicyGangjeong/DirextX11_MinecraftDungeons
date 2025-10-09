@@ -52,7 +52,7 @@ private:
 	HRESULT Loading_For_Logo();
 	HRESULT Loading_For_GamePlay();
 	HRESULT Loading_For_Woods();
-	HRESULT Loading_For_SPIRAL();
+	HRESULT Loading_For_Restart();
 	HRESULT Loading_For_FINAL();
 
 

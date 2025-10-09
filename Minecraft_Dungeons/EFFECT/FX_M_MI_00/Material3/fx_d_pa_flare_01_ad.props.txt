@@ -1,0 +1,64 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_b_atypical_004' }
+Expressions[50] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_6'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_63'
+    Expressions[11] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_flare_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_33'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_flare_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_81'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_79'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_80'
+    Expressions[40] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_flare_01_ad.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=01.map, Group=02_phase }
+    CollectedTextureParameters[1] = { Texture=None, Name=01.map, Group=02_phase }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=02.circlepower, Group=02_phase }
+    CollectedScalarParameters[1] = { Value=2, Name=03.circlestr, Group=02_phase }
+    CollectedScalarParameters[2] = { Value=0.13, Name=10.timescale, Group=02_phase }
+    CollectedScalarParameters[3] =
+    {
+        Value = 2
+        Name = 15.emissiion_power
+        Group = 02_emission
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = 13.emissiion_str
+        Group = 02_emission
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.75
+        Name = 12.desaturation
+        Group = 02_emission
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 50
+        Name = 01.depthbiasdalpha_bias
+        Group = 07_alphaadditiveoption
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

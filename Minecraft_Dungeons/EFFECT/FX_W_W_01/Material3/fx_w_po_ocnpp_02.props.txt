@@ -1,0 +1,104 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_049'
+}
+Expressions[68] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_0'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_62'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_63'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_59'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_71'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_65'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_85'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_w_po_ocnpp_02.materialexpressiontexturesampleparameter2d_0'
+    Expressions[32] = MaterialExpressionVectorParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionvectorparameter_14'
+    Expressions[37] = MaterialExpressionVectorParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionvectorparameter_0'
+    Expressions[46] = MaterialExpressionVectorParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionvectorparameter_2'
+    Expressions[56] = MaterialExpressionVectorParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionvectorparameter_10'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_58'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_57'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_69'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_w_po_ocnpp_02.materialexpressionscalarparameter_68'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = 02.map_d
+        Group = 08_uvdistort
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=07.power, Group=01_alpha }
+    CollectedScalarParameters[2] = { Value=0, Name=04.hardness, Group=01_alpha }
+    CollectedScalarParameters[3] = { Value=0.5, Name=03.radius, Group=01_alpha }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = 43.rgbaverage*spherepower
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[5] = { Value=1, Name=42.rgbaveragestr, Group=01_alpha }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.12
+        Name = 01.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = 92.emissiion_power
+        Group = 02_emission
+    }
+    CollectedScalarParameters[8] = { Value=0, Name=91.desaturation, Group=02_emission }
+    CollectedScalarParameters[9] = { Value=0, Name=14.hardness, Group=03_vignetting }
+    CollectedScalarParameters[10] = { Value=1.5, Name=13.radius, Group=03_vignetting }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=2, B=0, A=-0.2 }
+        Name = 03.map_d_uvscale__pan
+        Group = 08_uvdistort
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1.9, G=3.7, B=-0.1, A=-0.05 }
+        Name = 13.map_e_uvscale__pan
+        Group = 02_emission
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1.7, G=2.9, B=0.2, A=0.05 }
+        Name = 03.map_e_uvscale__pan
+        Group = 02_emission
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.64, G=0.46, B=0.3, A=1 }
+        Name = 93.emissiion_color
+        Group = 02_emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

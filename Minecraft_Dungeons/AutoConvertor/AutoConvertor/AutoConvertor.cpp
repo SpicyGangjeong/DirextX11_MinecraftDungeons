@@ -119,7 +119,7 @@ int MakeMipMapTex(const std::string& inputDir, const std::string& outputDir) {
 int main()
 {
     //MakePillar(imageFiles, emptyFile);
-    MakeBlock("blocks/*.png");
-    //MakeMipMapTex("TargetTexture", "DDSOutput");
+    //MakeBlock("blocks/*.png");
+    MakeMipMapTex("TargetTexture", "DDSOutput");
     return 0;
 }

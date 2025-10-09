@@ -1,0 +1,12 @@
+Diffuse=white
+Normal=normal
+Specular=mn_pmsbb_00_s
+SpecPower=brdf_beckmann_spec
+Emissive=mn_pmsbb_00-c-1_d
+Other[0]=lightbox_cube5
+Other[1]=spec
+Other[2]=hdr07_1
+Other[3]=diffuse
+Other[4]=flat_red
+Other[5]=flat_black
+Other[6]=statefx_default

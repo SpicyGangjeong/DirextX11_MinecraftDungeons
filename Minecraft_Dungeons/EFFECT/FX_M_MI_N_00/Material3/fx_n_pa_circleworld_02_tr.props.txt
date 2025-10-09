@@ -1,0 +1,110 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_e_ring_023_1' }
+Expressions[71] =
+{
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_0'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_21'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_22'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circleworld_02_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_17'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_19'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_18'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_20'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circleworld_02_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_30'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circleworld_02_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_26'
+    Expressions[50] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_circleworld_02_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_24'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_circleworld_02_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = None
+        Name = emissivee_wave_texture
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = None
+        Name = uv_noise_tex_02
+        Group = uv_noise
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = None
+        Name = uv_noise_tex_02
+        Group = uv_noise
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = None
+        Name = worldoffset_emissive_tex_01
+        Group = emissive
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=4, Name=ring_pow, Group=None }
+    CollectedScalarParameters[1] =
+    {
+        Value = 80
+        Name = emissive_wave_tex_stragth
+        Group = emissive
+    }
+    CollectedScalarParameters[2] = { Value=1, Name=emissive_power, Group=emissive }
+    CollectedScalarParameters[3] = { Value=1, Name=emissive_panspeed, Group=emissive }
+    CollectedScalarParameters[4] =
+    {
+        Value = 3
+        Name = emissive_texcoord_u
+        Group = emissive
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = emissive_texcoord_v
+        Group = emissive
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.6
+        Name = uv_noise_velue_emissive_tex_01
+        Group = emissive
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 4
+        Name = worldoffset_uv_noise_texcoord(x,y)_02
+        Group = uv_noise
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 2
+        Name = worldoffset_uv_noise_texcoord(x,y)_01
+        Group = uv_noise
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 4
+        Name = worldoffset_emissive_texcoord(x,y)
+        Group = emissive
+    }
+    CollectedScalarParameters[10] = { Value=15, Name=ring_pow2, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

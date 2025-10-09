@@ -1,0 +1,92 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fluid_019_n'
+    ReferencedTextures[1] = Texture2D'fx_h_noise_001'
+    ReferencedTextures[2] = Texture2D'fx_c_atypical_016'
+}
+Expressions[97] =
+{
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_6'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressiontexturesampleparameter2d_4'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_7'
+    Expressions[40] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressiontexturesampleparameter2d_5'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_8'
+    Expressions[45] = MaterialExpressionVectorParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionvectorparameter_1'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_9'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_10'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressionscalarparameter_14'
+    Expressions[88] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_me_mrtt_hand_01_ms.materialexpressiontexturesampleparameter2d_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fluid_019_n'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_fluid_019_n'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = -0.03
+        Name = water_wave_speed_x_1
+        Group = water
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = -0.03
+        Name = water_wave_speed_y_1
+        Group = water
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = -0.01
+        Name = water_wave_speed_x_2
+        Group = water
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = -0.01
+        Name = water_wave_speed_y_2
+        Group = water
+    }
+    CollectedScalarParameters[4] = { Value=1, Name=end, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=end, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0.01, B=0.015, A=1 }
+        Name = maincolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

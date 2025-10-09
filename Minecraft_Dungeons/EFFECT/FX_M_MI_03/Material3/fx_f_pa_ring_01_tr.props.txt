@@ -1,0 +1,74 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_005'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_016'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_014'
+}
+Expressions[76] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_1'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_8'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_6'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_0'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_ring_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[23] = MaterialExpressionStaticSwitchParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_5'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_4'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_3'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_7'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_ring_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_ring_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_9'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionscalarparameter_10'
+    Expressions[74] = MaterialExpressionStaticSwitchParameter'fx_m.fx_f_pa_ring_01_tr.materialexpressionstaticswitchparameter_26'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_014'
+        Name = map_c
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = map_b
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_atypical_016'
+        Name = map_a
+        Group = None
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=power, Group=None }
+    CollectedScalarParameters[1] = { Value=5, Name=ringpower, Group=None }
+    CollectedScalarParameters[2] = { Value=0.85, Name=inhardness, Group=None }
+    CollectedScalarParameters[3] = { Value=0.45, Name=radiusgab[0-0.45], Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=pc_ripplecount, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=pc_circlecount, Group=None }
+    CollectedScalarParameters[6] = { Value=0.1, Name=distortstr, Group=None }
+    CollectedScalarParameters[7] = { Value=2, Name=distortuvscale, Group=None }
+    CollectedScalarParameters[8] = { Value=10, Name=02.fan_hardness, Group=fanshape }
+    CollectedScalarParameters[9] = { Value=0.85, Name=01.angle, Group=fanshape }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

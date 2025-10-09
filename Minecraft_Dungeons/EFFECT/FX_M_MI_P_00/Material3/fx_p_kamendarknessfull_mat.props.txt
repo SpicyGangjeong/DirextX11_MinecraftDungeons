@@ -1,0 +1,49 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_011'
+}
+Expressions[83] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_4'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_21'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_20'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_19'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_18'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_13'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_12'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_9'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_7'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_3'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_p_kamendarknessfull_mat.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=radius, Group=None }
+    CollectedScalarParameters[1] = { Value=-0.17, Name=zoomout_pos_y, Group=None }
+    CollectedScalarParameters[2] = { Value=0.5, Name=zoomout_pos_x, Group=None }
+    CollectedScalarParameters[3] = { Value=1.36, Name=zoomin_pos_y, Group=None }
+    CollectedScalarParameters[4] = { Value=0.5, Name=zoomin_pos_x, Group=None }
+    CollectedScalarParameters[5] = { Value=0.09, Name=zoomout_size_y, Group=None }
+    CollectedScalarParameters[6] = { Value=0.07, Name=zoomout_size_x, Group=None }
+    CollectedScalarParameters[7] = { Value=0.175, Name=zoomin_size_y, Group=None }
+    CollectedScalarParameters[8] = { Value=0.2, Name=zoomin_size_x, Group=None }
+    CollectedScalarParameters[9] = { Value=1, Name=opacity_power, Group=None }
+    CollectedScalarParameters[10] = { Value=0.5, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

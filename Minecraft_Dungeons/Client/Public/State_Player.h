@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "State.h"
@@ -9,7 +9,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CState_Player abstract : public Engine::CState
+class CState_Player abstract : public CState
 {
 public:
 	enum PLAYER_STATE : _u64Flag {

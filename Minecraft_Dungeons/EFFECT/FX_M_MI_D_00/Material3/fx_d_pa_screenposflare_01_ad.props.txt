@@ -1,0 +1,48 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_m_flare_001' }
+Expressions[49] =
+{
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_screenposflare_01_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_screenposflare_01_ad.materialexpressionscalarparameter_5'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_screenposflare_01_ad.materialexpressionscalarparameter_1'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_d_pa_screenposflare_01_ad.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_flare_001'
+        Name = 00.lensflaretexture
+        Group = 01_texyuremap
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=01.uvscale, Group=01_texyuremap }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0
+        Name = 91.desaturation
+        Group = 01_texyuremap
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 2
+        Name = 02.uvrotbyscrpos
+        Group = 01_texyuremap
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

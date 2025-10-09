@@ -1,0 +1,41 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_006'
+    ReferencedTextures[1] = Texture2D'fx_i_thunder_01_cl'
+    ReferencedTextures[2] = Texture2D'fx_m_noise_001'
+}
+Expressions[44] =
+{
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_p_me_crackl_01_1_tr.materialexpressionscalarparameter_2'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_p_me_crackl_01_1_tr.materialexpressionscalarparameter_4'
+    Expressions[25] = MaterialExpressionVectorParameter'fx_m.fx_p_me_crackl_01_1_tr.materialexpressionvectorparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=crack_power, Group=None }
+    CollectedScalarParameters[1] = { Value=4, Name=crack_degree, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.24, G=1, B=0, A=1 }
+        Name = crack_coord
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

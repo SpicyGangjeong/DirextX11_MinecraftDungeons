@@ -1,0 +1,51 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_028'
+    ReferencedTextures[1] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[2] = Texture2D'fx_e_noise_012'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_008_n'
+}
+Expressions[79] =
+{
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_floortrans_01_ad.materialexpressionscalarparameter_15'
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_y_pa_floortrans_01_ad.materialexpressiontexturesampleparameter2d_5'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_floortrans_01_ad.materialexpressionscalarparameter_14'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_y_pa_floortrans_01_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_floortrans_01_ad.materialexpressionscalarparameter_13'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_noise_012'
+        Name = sparkle_tex
+        Group = sparkle
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_e_noise_012'
+        Name = sparkle_tex
+        Group = sparkle
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=150, Name=sparkle_intensity, Group=sparkle }
+    CollectedScalarParameters[1] = { Value=4, Name=sparkle_tiling, Group=sparkle }
+    CollectedScalarParameters[2] = { Value=0.01, Name=sparkle_paning, Group=sparkle }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

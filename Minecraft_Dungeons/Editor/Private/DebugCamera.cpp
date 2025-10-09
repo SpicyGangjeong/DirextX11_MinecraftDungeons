@@ -29,7 +29,7 @@ void CDebugCamera::Update(_float fTimeDelta)
 	}
 	if (m_bMovable) {
 #pragma region Position
-		_float fSpeed = 10.f;
+		_float fSpeed = 5.f;
 		if (m_pGameInstance->Key_Pressing(DIK_W)) {
 			m_pTransformCom->Go_Straight(fTimeDelta * fSpeed);
 		}

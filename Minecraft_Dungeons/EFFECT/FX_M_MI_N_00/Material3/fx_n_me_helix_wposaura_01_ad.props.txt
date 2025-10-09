@@ -1,0 +1,50 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[1] = Texture2D'fx_b_atypical_009'
+    ReferencedTextures[2] = Texture2D'fx_i_noise_03'
+}
+Expressions[44] =
+{
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_helix_wposaura_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_helix_wposaura_01_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_helix_wposaura_01_ad.materialexpressiontexturesampleparameter2d_5'
+    Expressions[43] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_helix_wposaura_01_ad.materialexpressiontexturesampleparameter2d_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_noise_03'
+        Name = texmap2
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_atypical_009'
+        Name = texmap1
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_i_environment_001'
+        Name = colortex
+        Group = None
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

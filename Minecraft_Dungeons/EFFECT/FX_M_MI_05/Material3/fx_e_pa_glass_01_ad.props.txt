@@ -1,0 +1,36 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_cloud_018'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_002'
+}
+Expressions[49] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionscalarparameter_8'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionscalarparameter_19'
+    Expressions[21] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionstaticswitchparameter_5'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionscalarparameter_20'
+    Expressions[46] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_glass_01_ad.materialexpressionstaticswitchparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=outer_mask_size, Group=mask }
+    CollectedScalarParameters[1] = { Value=1, Name=channel spread range, Group=blur }
+    CollectedScalarParameters[2] = { Value=0.0015, Name=blur distance, Group=blur }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,38 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_m_trail_004' }
+Expressions[14] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_02_ad.materialexpressionscalarparameter_4'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_02_ad.materialexpressionscalarparameter_3'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_mi.fx_m_me_depthbiasline_02_ad.materialexpressionscalarparameter_5'
+    Expressions[12] = MaterialExpressionTextureSampleParameter2D'fx_mi.fx_m_me_depthbiasline_02_ad.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_trail_004'
+        Name = alpha
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=line02_strength, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=line02_power, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=bias02, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

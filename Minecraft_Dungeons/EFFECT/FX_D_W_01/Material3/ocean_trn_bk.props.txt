@@ -1,0 +1,282 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.base_normal_01'
+    ReferencedTextures[1] = Texture2D'fx_c_water_001'
+    ReferencedTextures[2] = Texture2D'tex.ambientreflection_10'
+    ReferencedTextures[3] = Texture2D'tex.voyage_mask_texture'
+}
+Expressions[211] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.ocean_trn_bk.materialexpressionstaticswitchparameter_0'
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_18'
+    Expressions[5] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_10'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_11'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_10'
+    Expressions[31] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_6'
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.ocean_trn_bk.materialexpressionstaticswitchparameter_3'
+    Expressions[40] = MaterialExpressionStaticSwitchParameter'fx_m.ocean_trn_bk.materialexpressionstaticswitchparameter_1'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_14'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_10'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_9'
+    Expressions[53] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_9'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_6'
+    Expressions[61] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_3'
+    Expressions[66] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_0'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_17'
+    Expressions[74] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_4'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_15'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_0'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.ocean_trn_bk.materialexpressionstaticswitchparameter_2'
+    Expressions[87] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_8'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_14'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_3'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_1'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_30'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_22'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_12'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_13'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_23'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_21'
+    Expressions[119] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_13'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_2'
+    Expressions[125] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_4'
+    Expressions[129] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_7'
+    Expressions[134] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_5'
+    Expressions[140] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_2'
+    Expressions[145] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_1'
+    Expressions[148] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_1'
+    Expressions[153] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_8'
+    Expressions[155] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_2'
+    Expressions[162] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_16'
+    Expressions[163] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_5'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_29'
+    Expressions[169] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_7'
+    Expressions[171] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_0'
+    Expressions[174] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_8'
+    Expressions[182] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_4'
+    Expressions[184] = MaterialExpressionVectorParameter'fx_m.ocean_trn_bk.materialexpressionvectorparameter_9'
+    Expressions[185] = MaterialExpressionTextureSampleParameter2D'fx_m.ocean_trn_bk.materialexpressiontexturesampleparameter2d_6'
+    Expressions[186] = MaterialExpressionStaticSwitchParameter'fx_m.ocean_trn_bk.materialexpressionstaticswitchparameter_4'
+    Expressions[189] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_5'
+    Expressions[194] = MaterialExpressionScalarParameter'fx_m.ocean_trn_bk.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[12] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.base_normal_01'
+        Name = texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.base_normal_01'
+        Name = texture_base_distortion
+        Group = distortion
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.base_normal_01'
+        Name = texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.base_normal_01'
+        Name = detail_texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'tex.base_normal_01'
+        Name = detail_texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'tex.voyage_mask_texture'
+        Name = texture_diffuse_mask
+        Group = diffuse
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_c_water_001'
+        Name = texture_sky
+        Group = sky
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_c_water_001'
+        Name = texture_diffuse
+        Group = diffuse
+    }
+    CollectedTextureParameters[8] =
+    {
+        Texture = Texture2D'fx_c_water_001'
+        Name = texture_diffuse
+        Group = diffuse
+    }
+    CollectedTextureParameters[9] =
+    {
+        Texture = Texture2D'fx_c_water_001'
+        Name = texture_fresnel
+        Group = fresnel
+    }
+    CollectedTextureParameters[10] =
+    {
+        Texture = Texture2D'tex.ambientreflection_10'
+        Name = texture_reflection
+        Group = reflection
+    }
+    CollectedTextureParameters[11] =
+    {
+        Texture = Texture2D'tex.voyage_mask_texture'
+        Name = texture_opacity
+        Group = opacity
+    }
+}
+CollectedScalarParameters[25] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=wave_intensity, Group=world_offset }
+    CollectedScalarParameters[1] = { Value=1, Name=fresnel_power, Group=fresnel }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = base_distortion_uv
+        Group = distortion
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.1
+        Name = base_distortion_intensity
+        Group = distortion
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1
+        Name = detail_normal_intensity
+        Group = normal
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.1
+        Name = normal_distortion_intensity
+        Group = normal
+    }
+    CollectedScalarParameters[6] = { Value=1, Name=normal_intensity, Group=normal }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.1
+        Name = screen_distortion_intensity
+        Group = normal
+    }
+    CollectedScalarParameters[8] = { Value=1, Name=opacity_power, Group=opacity }
+    CollectedScalarParameters[9] = { Value=-5, Name=depth_bias, Group=opacity }
+    CollectedScalarParameters[10] = { Value=1, Name=opacity, Group=opacity }
+    CollectedScalarParameters[11] = { Value=0, Name=diffuse_intensity, Group=diffuse }
+    CollectedScalarParameters[12] = { Value=1, Name=diffuse_power, Group=diffuse }
+    CollectedScalarParameters[13] = { Value=60, Name=specular_power, Group=specular }
+    CollectedScalarParameters[14] = { Value=1, Name=specular_intensity, Group=specular }
+    CollectedScalarParameters[15] = { Value=1, Name=sky_power, Group=sky }
+    CollectedScalarParameters[16] = { Value=1, Name=sky_intensity, Group=sky }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0.1
+        Name = distortion_intensity
+        Group = normal
+    }
+    CollectedScalarParameters[18] = { Value=1, Name=fresnel_intensity, Group=fresnel }
+    CollectedScalarParameters[19] = { Value=1, Name=fresnel_tiling, Group=fresnel }
+    CollectedScalarParameters[20] = { Value=1, Name=reflection_power, Group=reflection }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = reflection_intensity
+        Group = reflection
+    }
+    CollectedScalarParameters[22] = { Value=0.5, Name=reflection_uv, Group=reflection }
+    CollectedScalarParameters[23] = { Value=1, Name=diffuse_saturation, Group=diffuse }
+    CollectedScalarParameters[24] =
+    {
+        Value = -0.007
+        Name = mask_distortion_intensity
+        Group = normal
+    }
+}
+CollectedVectorParameters[10] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=3 }
+        Name = wave_frequency_speed
+        Group = world_offset
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=0.1, A=0.1 }
+        Name = normal_tiling_panning
+        Group = normal
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=0.1, A=0.1 }
+        Name = detail_normal_tiling_panning
+        Group = normal
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=0.1, A=0.1 }
+        Name = sky_tiling_panning
+        Group = sky
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = sky_color
+        Group = sky
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=1, G=1, B=0.1, A=0.1 }
+        Name = diffuse_tiling_panning
+        Group = diffuse
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = diffuse_color
+        Group = diffuse
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = fresnel_color
+        Group = fresnel
+    }
+    CollectedVectorParameters[8] =
+    {
+        Value = { R=1, G=1, B=0.1, A=0.1 }
+        Name = reflection_tiling_panning
+        Group = reflection
+    }
+    CollectedVectorParameters[9] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = reflection_color
+        Group = reflection
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

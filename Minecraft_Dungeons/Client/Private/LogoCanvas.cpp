@@ -29,7 +29,7 @@ void CLogoCanvas::UI_Update(_float fTimeDelta)
 	for (auto& iter : TempPannelList) {
 		iter->UI_Update(fTimeDelta);
 	}
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 
 void CLogoCanvas::UI_Late_Update(_float fTimeDelta)
@@ -69,16 +69,16 @@ HRESULT CLogoCanvas::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Rect>("Main_CVIBuffer_Rect", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("LoadingScreen"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -99,6 +99,9 @@ HRESULT CLogoCanvas::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -139,7 +142,7 @@ HRESULT CLogoCanvas::Organize_UI()
 		UIDesc.fY = 0.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(ENUM_CLASS(LEVEL::LOGO), ENUM_CLASS(LEVEL::LOGO), LAYER_UI, &UIDesc, this))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
 			return E_FAIL;
 		}
 	}

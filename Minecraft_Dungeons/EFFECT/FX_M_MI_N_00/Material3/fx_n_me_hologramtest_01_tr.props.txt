@@ -1,0 +1,117 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_029'
+    ReferencedTextures[1] = Texture2D'fx_m_elecircuit_001'
+    ReferencedTextures[2] = Texture2D'fx_e_atypical_034'
+}
+Expressions[58] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_39'
+    Expressions[1] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_38'
+    Expressions[3] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_21'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_20'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_19'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_18'
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_13'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_12'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_11'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_n_me_hologramtest_01_tr.materialexpressionscalarparameter_10'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[43] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[55] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[56] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_me_hologramtest_01_tr.materialexpressiontexturesampleparameter2d_13'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=dissolve_tex, Group=dissolve }
+    CollectedTextureParameters[1] = { Texture=None, Name=uvnoise_tex, Group=uv_noise }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_atypical_029'
+        Name = tex01
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_m_elecircuit_001'
+        Name = tex02
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_m_elecircuit_001'
+        Name = materialexpressiontexturesampleparameter2d_11
+        Group = tex02
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = None
+        Name = materialexpressiontexturesampleparameter2d_11
+        Group = tex02
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 10
+        Name = dissolve_outline_hardness
+        Group = emissive
+    }
+    CollectedScalarParameters[1] = { Value=0.2, Name=uvnoise_velue, Group=uv_noise }
+    CollectedScalarParameters[2] = { Value=1, Name=uvnoise_texcoord_y, Group=uv_noise }
+    CollectedScalarParameters[3] = { Value=1, Name=uvnoise_texcoord_x, Group=uv_noise }
+    CollectedScalarParameters[4] =
+    {
+        Value = -1
+        Name = uvnoise_panspeed_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = -1
+        Name = uvnoise_panspeed_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 2
+        Name = dissolve_texcoord_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 2
+        Name = dissolve_texcoord_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = -1
+        Name = dissolve_panspeed_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = -1
+        Name = dissolve_panspeed_x
+        Group = dissolve
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

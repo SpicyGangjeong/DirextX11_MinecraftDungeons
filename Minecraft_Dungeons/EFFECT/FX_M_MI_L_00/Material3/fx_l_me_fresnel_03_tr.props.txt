@@ -1,0 +1,34 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_noise_009' }
+Expressions[48] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_l_me_fresnel_03_tr.materialexpressionscalarparameter_0'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_l_me_fresnel_03_tr.materialexpressionscalarparameter_7'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_l_me_fresnel_03_tr.materialexpressionscalarparameter_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=2.5, Name=fresnel_falloff, Group=None }
+    CollectedScalarParameters[1] =
+    {
+        Value = 6
+        Name = 11.gradient_hardness
+        Group = 03_dissolve
+    }
+    CollectedScalarParameters[2] = { Value=7, Name=00.rotateuv, Group=03_dissolve }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

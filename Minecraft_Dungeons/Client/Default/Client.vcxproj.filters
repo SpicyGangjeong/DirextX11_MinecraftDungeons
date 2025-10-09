@@ -442,12 +442,6 @@
     <Filter Include="01.Levels\10.Field\00.Woods">
       <UniqueIdentifier>{30bfd73c-aa84-4fff-8ff9-13a5ba92396a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Levels\10.Field\01.Spiral">
-      <UniqueIdentifier>{25a5428a-582b-4047-8ccc-ac718bcb253a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Levels\10.Field\02.Final">
-      <UniqueIdentifier>{fe0a83c1-fcc9-4eac-a3e9-37d153809a26}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\DropItem">
       <UniqueIdentifier>{858be9cb-1411-406c-b07b-53766e3b2314}</UniqueIdentifier>
     </Filter>
@@ -477,6 +471,24 @@
     </Filter>
     <Filter Include="04.Mechanic\State\NPC\ShadowClone\02.IDLE">
       <UniqueIdentifier>{b54cc7f4-d17a-4ce4-951b-d0b0cf298537}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\01.Final">
+      <UniqueIdentifier>{fe0a83c1-fcc9-4eac-a3e9-37d153809a26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Levels\10.Field\02.ReStart">
+      <UniqueIdentifier>{2c68ef55-a98f-4b9e-b6e6-e0d3e307b4f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\NPC\Valtan\00.INTRO">
+      <UniqueIdentifier>{ea264775-2d06-44c2-959d-990a3f661be3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\CamPosition\CamPosition_Valtan">
+      <UniqueIdentifier>{3c5b5fad-4f17-4ba5-85a4-162f45f07e13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar">
+      <UniqueIdentifier>{ddd4aa49-12ef-402d-b4fe-49ac0bd70c2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag">
+      <UniqueIdentifier>{5019b767-0e72-400e-81fd-bfa848430808}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -540,7 +552,7 @@
     <ClInclude Include="..\Public\HotBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\HpBarPannel.h">
+    <ClInclude Include="..\Public\PlayerHpBarPannel.h">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\IdentityPannel.h">
@@ -876,11 +888,8 @@
     <ClInclude Include="..\Public\Level_Woods.h">
       <Filter>01.Levels\10.Field\00.Woods</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Level_Spiral.h">
-      <Filter>01.Levels\10.Field\01.Spiral</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Level_Final.h">
-      <Filter>01.Levels\10.Field\02.Final</Filter>
+      <Filter>01.Levels\10.Field\01.Final</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DropItem.h">
       <Filter>02.GameObjects\DropItem</Filter>
@@ -911,6 +920,21 @@
     </ClInclude>
     <ClInclude Include="..\Public\State_ShadowClone_Run.h">
       <Filter>04.Mechanic\State\NPC\ShadowClone\01.RUN</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_Restart.h">
+      <Filter>01.Levels\10.Field\02.ReStart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Valtan_Intro.h">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.INTRO</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\CamPosition_Valtan.h">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ValtanHPPannel.h">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ValtanNamePannel.h">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -975,7 +999,7 @@
     <ClCompile Include="..\Private\HotBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\00.HotBarPannel</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\HpBarPannel.cpp">
+    <ClCompile Include="..\Private\PlayerHpBarPannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\10.HotBar\01.HPBarPannel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\IdentityPannel.cpp">
@@ -1305,11 +1329,8 @@
     <ClCompile Include="..\Private\Level_Woods.cpp">
       <Filter>01.Levels\10.Field\00.Woods</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Level_Spiral.cpp">
-      <Filter>01.Levels\10.Field\01.Spiral</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Level_Final.cpp">
-      <Filter>01.Levels\10.Field\02.Final</Filter>
+      <Filter>01.Levels\10.Field\01.Final</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DropItem.cpp">
       <Filter>02.GameObjects\DropItem</Filter>
@@ -1343,6 +1364,21 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player.cpp">
       <Filter>04.Mechanic\State\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_Restart.cpp">
+      <Filter>01.Levels\10.Field\02.ReStart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Valtan_Intro.cpp">
+      <Filter>04.Mechanic\State\NPC\Valtan\00.INTRO</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\CamPosition_Valtan.cpp">
+      <Filter>02.GameObjects\CamPosition\CamPosition_Valtan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ValtanHPPannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ValtanNamePannel.cpp">
+      <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

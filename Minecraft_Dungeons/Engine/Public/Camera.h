@@ -34,6 +34,7 @@ public:
 	virtual HRESULT	Ready_Components(void* pArg)override;
 	_bool IsActive() { return m_bActive; }
 	_bool IsImportantThan(CCamera* pOther);
+	const _float* Get_CurrentFar();
 
 protected:
 	_float			m_fFovy = {};

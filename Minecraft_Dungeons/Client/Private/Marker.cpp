@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Marker.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
 #include "Player.h"
 #include "Skeleton.h"
 #include "Zombie.h"
@@ -173,22 +174,43 @@ HRESULT  CMarker::GeneratePlayer()
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPlayer>(g_iStaticLevel, NEXT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)(&pPlayer)))) {
 		return E_FAIL;
 	}
+	CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
 	return S_OK;
 }
 HRESULT CMarker::GeneratePortal()
 {
-	CPortal* pPortal = { nullptr };
-	CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-	MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-	MarkerDesc.vScale = m_Desc.vScale;
-	MarkerDesc.vTranslation = m_Desc.vTranslation;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
-		return E_FAIL;
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
+	{
+		CPortal* pPortal = { nullptr };
+		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vScale = m_Desc.vScale;
+		MarkerDesc.vTranslation = m_Desc.vTranslation;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
+			return E_FAIL;
+		}
+	}
+		break;
+	case 1:
+	{
+		if (CInfoInstance::GetInstance()->IsRestartable()) {
+			GeneratePlayer();
+		}
+		CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
+	}
+		break;
+	default:
+		break;
 	}
 	return S_OK;
 }
 HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 {
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
 	{
 		CFixedCamera_Container::FIXEDCAMERACONTAINER_DESC Desc = {};
 		Desc.pColliderRegion = pTriggerredWorldMatrix;
@@ -202,6 +224,12 @@ HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFixedCamera_Container>(g_iStaticLevel, NEXT_LEVEL, LAYER_REGION, &Desc, nullptr))) {
 			return E_FAIL;
 		}
+	}
+		break;
+	case 1:
+		break;
+	default:
+		break;
 	}
 
 	return S_OK;

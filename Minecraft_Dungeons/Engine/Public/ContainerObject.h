@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "GameObject.h"
 
 NS_BEGIN(Engine)
@@ -17,7 +17,7 @@ public:
 
 	template<typename T>
 	T* Find_PartObject(const _string& strPartKey) {
-		unordered_map<const _string, class CPartObject*>::iterator iter = m_PartObjects.find(strPartKey);
+		unordered_map<_string, class CPartObject*>::iterator iter = m_PartObjects.find(strPartKey);
 
 		if (iter != m_PartObjects.end() && typeid(*(*iter).second) == typeid(T)) 
 		{
@@ -41,9 +41,12 @@ protected:
 		if (nullptr == pPartObject){
 			return E_FAIL;
 		}
-
-		m_PartObjects.emplace(strPartKey, pPartObject);
-
+		pair<unordered_map<_string, class CPartObject*>::iterator, _bool> pairResult = m_PartObjects.emplace(strPartKey, pPartObject);
+		if (true != pairResult.second) { // 삽입 실패
+			assert(false); // 해당 string은 이미 차지되어 있습니다.
+			SAFE_RELEASE(pPartObject);
+			return E_FAIL;
+		}
 		*ppOut = pPartObject;
 		SAFE_ADDREF(pPartObject);
 

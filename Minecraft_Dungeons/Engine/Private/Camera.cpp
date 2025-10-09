@@ -65,8 +65,8 @@ void CCamera::Transition(_float fTimeDelta)
         m_bIsCurrentTransition = false;
     }
 
-    CTransform* pLookTransform = m_pLookTarget->Get_Component<CTransform>();
-    _vector vFollowTarget = m_pFollowTarget->Get_Component<CTransform>()->Get_State(STATE::POSITION);
+    CTransform* pLookTransform = m_pLookTarget->Find_Component<CTransform>("Main_CTransform");
+    _vector vFollowTarget = m_pFollowTarget->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION);
     _vector vLookTarget = pLookTransform->Get_State(STATE::POSITION);
     _matrix matTarget = XMMatrixInverse(nullptr, XMMatrixLookAtLH(vFollowTarget, vLookTarget, XMVectorSet(0.f, 1.f, 0.f, 0.f)));
 
@@ -132,6 +132,11 @@ HRESULT CCamera::Ready_Components(void* pArg)
 _bool CCamera::IsImportantThan(CCamera* pOther)
 {
     return m_iPriority > pOther->m_iPriority;
+}
+
+const _float* CCamera::Get_CurrentFar()
+{
+    return &m_fFar;
 }
 
 void CCamera::Free()

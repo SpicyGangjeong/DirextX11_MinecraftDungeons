@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "Hostile.h"
@@ -25,15 +25,20 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr)override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
 private:
-	class CFSM* m_pFSMPart = { nullptr };
-	class CBody_Valtan* m_pBodyPart = { nullptr };
-	class CWeapon_Valtan* m_pWeaponPart = { nullptr };
+	class CFSM*								m_pFSMPart = { nullptr };
+	class CBody_Valtan*						m_pBodyPart = { nullptr };
+	class CWeapon_Valtan*					m_pWeaponPart = { nullptr };
+	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };
+	class CCamPosition_Valtan*				m_pCamPosition_TopDown_LookPart = { nullptr };
+	class CValtanHPPannel*					m_pHPPannel = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 	CCollider* m_pColliderCom = { nullptr };
 
 	CModel* m_pModel = { nullptr };
 	_bool m_bSkillConductor = { false };
+	_uint m_fTackleTime = { 0 };
+
 
 private:
 	HRESULT Bind_ShaderResources() override;

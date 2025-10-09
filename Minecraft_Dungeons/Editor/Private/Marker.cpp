@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Marker.h"
 
 CMarker::CMarker(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -107,6 +107,9 @@ HRESULT CMarker::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -117,14 +120,14 @@ HRESULT CMarker::Ready_Components(void* pArg)
 	}
 
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		&m_pModelCom,
 		m_pGameInstance->Find_Model_Desc(TEXT("Desc_Chess_Rook_Statue"))))) {
 		return E_FAIL;
 	}
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;

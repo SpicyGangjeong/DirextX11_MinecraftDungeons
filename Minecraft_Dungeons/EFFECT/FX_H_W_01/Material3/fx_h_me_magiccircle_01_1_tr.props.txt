@@ -1,0 +1,200 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_mirnoise_01'
+    ReferencedTextures[1] = Texture2D'fx_a_line_005'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[3] = Texture2D'fx_m_magicsymbol_001'
+}
+Expressions[104] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_2'
+    Expressions[18] = MaterialExpressionStaticSwitchParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[23] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_29'
+    Expressions[24] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_28'
+    Expressions[25] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_27'
+    Expressions[26] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_26'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'msm.fx_h_me_magiccircle_01_1_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[32] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_3'
+    Expressions[37] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_19'
+    Expressions[38] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_17'
+    Expressions[39] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_16'
+    Expressions[40] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_15'
+    Expressions[48] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_22'
+    Expressions[50] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_4'
+    Expressions[55] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_1'
+    Expressions[69] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_8'
+    Expressions[70] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_7'
+    Expressions[71] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_6'
+    Expressions[72] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_5'
+    Expressions[76] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_21'
+    Expressions[78] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_20'
+    Expressions[91] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_14'
+    Expressions[92] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_12'
+    Expressions[93] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_11'
+    Expressions[94] = MaterialExpressionScalarParameter'msm.fx_h_me_magiccircle_01_1_tr.materialexpressionscalarparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_magicsymbol_001'
+        Name = maintex
+        Group = alpha
+    }
+}
+CollectedScalarParameters[23] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 2
+        Name = dissolve_tex_hardness
+        Group = dissolve
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 2
+        Name = emissive_tex_02_texcoord_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 3
+        Name = emissive_tex_02_texcoord_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = emissive_tex_02_panning_y
+        Group = dissolve
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = emissive_tex_02_panning_x
+        Group = dissolve
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.05
+        Name = maintex_uvnoise_velue
+        Group = uv_noise
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 2
+        Name = maintex_uvnoisetex_01_texcoord_g
+        Group = uv_noise
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 3
+        Name = maintex_uvnoisetex_01_texcoord_r
+        Group = uv_noise
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = maintex_uvnoisetex_01_panning_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0
+        Name = maintex_uvnoisetex_01_panning_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 10
+        Name = emissive_tex_01_intensity
+        Group = emissive
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0.1
+        Name = emissive_tex_01_power
+        Group = emissive
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0
+        Name = emissive_uv_noise_velue
+        Group = uv_noise
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = -0.4
+        Name = emissivetex_01_texcoord_g
+        Group = emissive
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 1
+        Name = emissivetex_01_texcoord_r
+        Group = emissive
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0
+        Name = emissivetex_01_panning_y
+        Group = emissive
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0
+        Name = emissivetex_01_panning_x
+        Group = emissive
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 4
+        Name = emissive_tex_02_intensity
+        Group = emissive
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 0.8
+        Name = emissive_tex_02_power
+        Group = emissive
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 1
+        Name = emissivetex_02_texcoord_g
+        Group = emissive
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 2
+        Name = emissivetex_02_texcoord_r
+        Group = emissive
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 0
+        Name = emissivetex_02_panning_y
+        Group = emissive
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 0
+        Name = emissivetex_02_panning_x
+        Group = emissive
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

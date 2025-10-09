@@ -38,20 +38,18 @@ HRESULT CCamPosition_Arm::Initialize(void* pArg)
 
 void CCamPosition_Arm::Priority_Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Mouse_Down(DIM_MBUTTON)) {
-		m_pGameInstance->Toggle_MouseCenter();
-	}
 	if (m_pGameInstance->Mouse_Pressing(DIM_RBUTTON)) {
 		CInfoInstance::GetInstance()->PickCells(m_pTransformCom->Get_WorldMatrixInv());
 	}
 	_float3	fMove = m_pGameInstance->Get_MouseMove();
 	if (m_pGameInstance->Mouse_Moving()) {
-
-		if (fabsf(fMove.x) > 0) {
-			m_fAccDegreeY += (fTimeDelta * fMove.x * m_fMouseSensor);
+		if (m_pGameInstance->Mouse_Pressing(DIM_MBUTTON)) {
+			if (fabsf(fMove.x) > 0) {
+				m_fAccDegreeY += (fMove.x * m_fMouseSensor);
+			}
 		}
 		if (fabsf(fMove.z) > 0) {
-			m_pTransformCom->Go_Straight(fTimeDelta * fMove.z * m_fMouseSensor);
+			m_fDistance += (fTimeDelta * fMove.z * m_fMouseSensor);
 		}
 	}
 	m_pTransformCom->Set_State(STATE::LOOK, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));

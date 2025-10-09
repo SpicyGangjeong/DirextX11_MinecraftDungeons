@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "State_Monster_Basic.h"
 #include "ContainerObject.h"
 #include "FSM.h"
@@ -61,7 +61,7 @@ HRESULT CState_Monster_Basic::Initialize(void* pArg)
 		assert(false);
 		return E_FAIL;
 	}
-	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 	m_LerpDuration = pDesc->fLerpDuration;
 	m_iCurrentAnimIndex = pDesc->iCurrentAnimIndex;
 	m_bLoopAnim = pDesc->bLoopAnim;

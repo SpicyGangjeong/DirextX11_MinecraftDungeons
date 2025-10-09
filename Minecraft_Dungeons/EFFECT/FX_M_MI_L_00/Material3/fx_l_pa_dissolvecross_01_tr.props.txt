@@ -1,0 +1,51 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_011'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_030'
+    ReferencedTextures[3] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[4] = Texture2D'fx_l_abyssdoor_01'
+}
+Expressions[66] =
+{
+    Expressions[40] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_dissolvecross_01_tr.materialexpressionvectorparameter_0'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_dissolvecross_01_tr.materialexpressionscalarparameter_2'
+    Expressions[64] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_dissolvecross_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[65] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_dissolvecross_01_tr.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_abyssdoor_01'
+        Name = main_tex
+        Group = tex
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=00.rotateuv, Group=11_dissolve }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=600, G=200, B=100, A=1 }
+        Name = dissolve_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

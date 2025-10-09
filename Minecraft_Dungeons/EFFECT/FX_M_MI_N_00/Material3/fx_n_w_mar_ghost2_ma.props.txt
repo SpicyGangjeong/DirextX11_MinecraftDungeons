@@ -1,0 +1,241 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[10] =
+{
+    ReferencedTextures[0] = Texture2D'tex.sk_mar_jok_00_n'
+    ReferencedTextures[1] = Texture2D'fx_c_noise_001_n'
+    ReferencedTextures[2] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_006'
+    ReferencedTextures[4] = Texture2D'fx_d_noise_014'
+    ReferencedTextures[5] = Texture2D'tex.normal'
+    ReferencedTextures[6] = Texture2D'tex.diffuse'
+    ReferencedTextures[7] = Texture2D'tex.cloud'
+    ReferencedTextures[8] = Texture2D'tex.fx_a_noise_018'
+    ReferencedTextures[9] = Texture2D'fx_j_mirnoise_02'
+}
+Expressions[217] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_8'
+    Expressions[12] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_3'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_10'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_4'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_9'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_4'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_43'
+    Expressions[57] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_3'
+    Expressions[61] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_2'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_44'
+    Expressions[69] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_13'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_42'
+    Expressions[83] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_8'
+    Expressions[85] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_15'
+    Expressions[87] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_12'
+    Expressions[88] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_7'
+    Expressions[90] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_38'
+    Expressions[91] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_36'
+    Expressions[92] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_35'
+    Expressions[93] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_34'
+    Expressions[94] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_19'
+    Expressions[98] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[103] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_2'
+    Expressions[106] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_1'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_0'
+    Expressions[110] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_1'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_2'
+    Expressions[115] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_41'
+    Expressions[121] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_28'
+    Expressions[125] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_9'
+    Expressions[132] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionstaticswitchparameter_10'
+    Expressions[133] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_29'
+    Expressions[134] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_14'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_30'
+    Expressions[146] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_16'
+    Expressions[149] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_33'
+    Expressions[153] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_17'
+    Expressions[157] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_34'
+    Expressions[163] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_35'
+    Expressions[164] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_5'
+    Expressions[168] = MaterialExpressionVectorParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionvectorparameter_6'
+    Expressions[170] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_36'
+    Expressions[172] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_37'
+    Expressions[180] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_22'
+    Expressions[187] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_21'
+    Expressions[191] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_w_mar_ghost2_ma.materialexpressiontexturesampleparameter2d_18'
+    Expressions[212] = MaterialExpressionScalarParameter'fx_m.fx_n_w_mar_ghost2_ma.materialexpressionscalarparameter_38'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.1
+CollectedTextureParameters[10] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.fx_a_noise_018'
+        Name = texture_dead
+        Group = you_do_not_touch_this
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.flat_black'
+        Name = texture_color_fx_skin
+        Group = diffuse
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.diffuse'
+        Name = texture_diffuse
+        Group = diffuse
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.normal'
+        Name = texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_d_noise_014'
+        Name = dissolvetexture
+        Group = dissolve
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_c_noise_001_n'
+        Name = texture_distortion
+        Group = distortion
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'tex.sk_mar_jok_00_n'
+        Name = normaltexture
+        Group = None
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_d_noise_006'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[8] =
+    {
+        Texture = Texture2D'fx_d_noise_006'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[9] =
+    {
+        Texture = Texture2D'fx_a_fire_007'
+        Name = emissive_tex_02
+        Group = emissive
+    }
+}
+CollectedScalarParameters[17] =
+{
+    CollectedScalarParameters[0] = { Value=0.2, Name=wave_intensity, Group=wave }
+    CollectedScalarParameters[1] = { Value=2.5, Name=worldpooffset, Group=None }
+    CollectedScalarParameters[2] = { Value=-2, Name=dead, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=emi, Group=None }
+    CollectedScalarParameters[5] = { Value=-1, Name=emiworldpooffset, Group=None }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.5
+        Name = rimlight_intensity
+        Group = rimlight
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=rimlight_power, Group=rimlight }
+    CollectedScalarParameters[8] = { Value=1, Name=opacity, Group=dissolve }
+    CollectedScalarParameters[9] = { Value=0, Name=fixareadissolve, Group=dissolve }
+    CollectedScalarParameters[10] = { Value=1, Name=dissolvetexsize, Group=dissolve }
+    CollectedScalarParameters[11] = { Value=1, Name=distortiontex_size, Group=None }
+    CollectedScalarParameters[12] = { Value=5, Name=fresnel_opacity, Group=opacity }
+    CollectedScalarParameters[13] = { Value=0.05, Name=outlinethickness, Group=None }
+    CollectedScalarParameters[14] = { Value=2, Name=fresnel_intensity, Group=emissive }
+    CollectedScalarParameters[15] = { Value=5, Name=fresnel_power, Group=emissive }
+    CollectedScalarParameters[16] = { Value=5, Name=fire, Group=opacity }
+}
+CollectedVectorParameters[12] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.13521, G=0.620197, B=0.707865, A=1 }
+        Name = specular_color
+        Group = specular
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.9, G=0.05, B=0.03, A=1 }
+        Name = dissolvecolor
+        Group = dissolve
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = object_color
+        Group = diffuse
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = diffusecolor_c
+        Group = diffuse
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = diffusecolor_b
+        Group = diffuse
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = diffusecolor_a
+        Group = diffuse
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = diffusecolor
+        Group = diffuse
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=0.105327, G=0.337079, B=0.145642, A=1 }
+        Name = diffuse_color
+        Group = diffuse
+    }
+    CollectedVectorParameters[8] =
+    {
+        Value = { R=0.102544, G=0.545826, B=0.960674, A=1 }
+        Name = rimlight_color
+        Group = rimlight
+    }
+    CollectedVectorParameters[9] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = state
+        Group = you_do_not_touch_this
+    }
+    CollectedVectorParameters[10] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = dissolveoutlinecolor
+        Group = None
+    }
+    CollectedVectorParameters[11] =
+    {
+        Value = { R=4, G=0.1, B=0, A=10 }
+        Name = emissive_color&intensity
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

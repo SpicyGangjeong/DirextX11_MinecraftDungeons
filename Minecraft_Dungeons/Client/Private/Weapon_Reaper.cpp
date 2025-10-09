@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Weapon_Reaper.h"
 #include "GameInstance.h"
 #include "Player.h"
@@ -29,7 +29,7 @@ HRESULT CWeapon_Reaper::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-
+	m_pTransformCom->Rotation(0.f, 0.f, XMConvertToRadians(90));
 	return S_OK;
 }
 
@@ -47,6 +47,8 @@ void CWeapon_Reaper::Update(_float fTimeDelta)
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
+
+	m_pTrailCom->Update_Trail(XMLoadFloat4x4(&m_CombinedWorldMatrix));
 }
 
 void CWeapon_Reaper::Late_Update(_float fTimeDelta)
@@ -83,6 +85,20 @@ HRESULT CWeapon_Reaper::Render()
 			return E_FAIL;
 		}
 	}
+	_float4x4 matIden = {};
+	XMStoreFloat4x4(&matIden, XMMatrixIdentity());
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &matIden))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Begin(1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTrailCom->Bind_Resources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pTrailCom->Render())) {
+		return E_FAIL;
+	}
 
 
 	return S_OK;
@@ -98,18 +114,21 @@ HRESULT CWeapon_Reaper::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Model */
-	if (FAILED(Add_Component<CModel>(g_iStaticLevel,
+	if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel,
 		static_cast<CModel**>(&m_pModelCom), m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper_Dagger"))))) {
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
 
 	/* Com_Shader */
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 
+	if (FAILED(Add_Component<CVIBuffer_Trail>("Main_CVIBuffer_Trail", g_iStaticLevel, &m_pTrailCom))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -122,6 +141,9 @@ HRESULT CWeapon_Reaper::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -156,6 +178,7 @@ void CWeapon_Reaper::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pTrailCom);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

@@ -1,0 +1,164 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_k_gst_button_01' }
+Expressions[53] =
+{
+    Expressions[0] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_12'
+    Expressions[1] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_28'
+    Expressions[2] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_29'
+    Expressions[3] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_30'
+    Expressions[4] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_13'
+    Expressions[5] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_14'
+    Expressions[6] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_31'
+    Expressions[7] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_15'
+    Expressions[8] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_16'
+    Expressions[9] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_17'
+    Expressions[10] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_32'
+    Expressions[11] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_33'
+    Expressions[12] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_34'
+    Expressions[13] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_35'
+    Expressions[14] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_36'
+    Expressions[15] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_37'
+    Expressions[16] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_38'
+    Expressions[17] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_39'
+    Expressions[18] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_40'
+    Expressions[19] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_41'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[45] = MaterialExpressionStaticSwitchParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[49] = MaterialExpressionVectorParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionvectorparameter_3'
+    Expressions[50] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_2'
+    Expressions[51] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_3'
+    Expressions[52] = MaterialExpressionScalarParameter'gst_test.fx_s_pa_gstholorgam_02_tr.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_gst_button_01'
+        Name = tex
+        Group = None
+    }
+}
+CollectedScalarParameters[17] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = start
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = range
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[4] = { Value=2, Name=blurstr, Group=zoom }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0
+        Name = zoomposition_x
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = zoomposition_y
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[9] = { Value=2, Name=zoomsize_y, Group=zoom }
+    CollectedScalarParameters[10] = { Value=2, Name=zoomsize_x, Group=zoom }
+    CollectedScalarParameters[11] = { Value=1, Name=scopesize, Group=zoom }
+    CollectedScalarParameters[12] = { Value=0.9, Name=alphastr, Group=zoom }
+    CollectedScalarParameters[13] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[14] = { Value=5, Name=btime, Group=None }
+    CollectedScalarParameters[15] = { Value=1, Name=gtime, Group=None }
+    CollectedScalarParameters[16] = { Value=3, Name=rtime, Group=None }
+}
+CollectedVectorParameters[7] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.6, G=0.4, B=1, A=1 }
+        Name = shockcolor
+        Group = zoom
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=0, B=0, A=1 }
+        Name = outrangecolor
+        Group = donttouchthisparameter
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=9, G=8, B=10, A=1 }
+        Name = crosshaircolor
+        Group = zoom
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.5, G=0.5, B=3, A=1 }
+        Name = subcolor
+        Group = zoom
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=5, G=4, B=10, A=1 }
+        Name = basecolor
+        Group = zoom
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=2, G=1, B=5, A=1 }
+        Name = backcolor
+        Group = zoom
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=0.5, G=3, B=5, A=1 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

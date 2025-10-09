@@ -1,0 +1,51 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_environ_019'
+    ReferencedTextures[1] = Texture2D'fx_h_brokenglass_01_1'
+    ReferencedTextures[2] = Texture2D'fx_m_flow_01_n'
+    ReferencedTextures[3] = Texture2D'screenwaterdropnormal_02'
+    ReferencedTextures[4] = Texture2D'fx_d_environ_035'
+    ReferencedTextures[5] = Texture2D'fx_c_noise_003'
+}
+Expressions[73] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_g_pp_crack_02.materialexpressionscalarparameter_2'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_g_pp_crack_02.materialexpressiontexturesampleparameter2d_1'
+    Expressions[57] = MaterialExpressionVectorParameter'fx_m.fx_g_pp_crack_02.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_flow_01_n'
+        Name = screennormal
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=1.5, B=4, A=1 }
+        Name = edgecolor
+        Group = color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

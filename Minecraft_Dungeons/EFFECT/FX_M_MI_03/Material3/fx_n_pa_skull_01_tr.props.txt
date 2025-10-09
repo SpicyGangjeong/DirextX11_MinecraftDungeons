@@ -1,0 +1,75 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_030'
+    ReferencedTextures[1] = Texture2D'fx_n_dpwi_head'
+    ReferencedTextures[2] = Texture2D'fx_j_risingforce_01'
+}
+Expressions[129] =
+{
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_skull_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionscalarparameter_13'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionscalarparameter_12'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionscalarparameter_9'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionscalarparameter_8'
+    Expressions[70] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_skull_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[110] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_skull_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[120] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[121] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_skull_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[122] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[125] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[127] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_skull_01_tr.materialexpressionstaticswitchparameter_14'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=tex_01, Group=None }
+    CollectedTextureParameters[1] = { Texture=None, Name=tex_01, Group=None }
+    CollectedTextureParameters[2] = { Texture=None, Name=texturesample, Group=None }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_c_glow_001'
+        Name = opacity_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 3
+        Name = tex_alpha_02_g_tile
+        Group = tex_flow
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 3
+        Name = tex_alpha_02_r_tile
+        Group = tex_alpha_01
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = tex_alpha_01_g_tile
+        Group = tex_flow
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 2
+        Name = tex_alpha_01_r_tile
+        Group = tex_alpha_01
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

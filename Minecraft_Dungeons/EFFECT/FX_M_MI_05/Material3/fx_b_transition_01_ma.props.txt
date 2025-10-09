@@ -1,0 +1,105 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'tex.wp_wgdh_01s_n'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_014'
+    ReferencedTextures[2] = Texture2D'fx_c_atypical_016'
+    ReferencedTextures[3] = Texture2D'tex.wp_wgdh_01s_d'
+    ReferencedTextures[4] = Texture2D'tex.wp_wgdh_01s_s'
+}
+Expressions[82] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_transition_01_ma.materialexpressiontexturesampleparameter2d_16'
+    Expressions[10] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_transition_01_ma.materialexpressiontexturesampleparameter2d_9'
+    Expressions[16] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_transition_01_ma.materialexpressiontexturesampleparameter2d_12'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_9'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_transition_01_ma.materialexpressiontexturesampleparameter2d_10'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_10'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_2'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_transition_01_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_0'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_11'
+    Expressions[36] = MaterialExpressionVectorParameter'fx_m.fx_b_transition_01_ma.materialexpressionvectorparameter_3'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_12'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_b_transition_01_ma.materialexpressionscalarparameter_13'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.wp_wgdh_01s_n'
+        Name = normal_tex
+        Group = texture
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.wp_wgdh_01s_d'
+        Name = diffuse_tex
+        Group = texture
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'tex.wp_wgdh_01s_s'
+        Name = spec_tex
+        Group = texture
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.2
+        Name = emissive_texture_noise_intensity
+        Group = None
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.4
+        Name = dissolve_noise_texture_intensity
+        Group = None
+    }
+    CollectedScalarParameters[2] = { Value=40, Name=specural_power, Group=specular }
+    CollectedScalarParameters[3] = { Value=5, Name=specural_intensity, Group=specular }
+    CollectedScalarParameters[4] =
+    {
+        Value = 1.1
+        Name = dissolve_line_thickness
+        Group = dissolve
+    }
+    CollectedScalarParameters[5] = { Value=1, Name=transition_area, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=emissive_intensity, Group=emissive }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.85, G=2, B=1.5, A=1 }
+        Name = dissolve_line_color&intensity
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

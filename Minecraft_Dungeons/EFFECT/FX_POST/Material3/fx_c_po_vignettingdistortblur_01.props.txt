@@ -1,0 +1,124 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_decal_020_n' }
+Expressions[85] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_14'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_2'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_0'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_1'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_3'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_4'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_5'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_6'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_7'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_8'
+    Expressions[69] = MaterialExpressionVectorParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionvectorparameter_0'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_9'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionscalarparameter_10'
+    Expressions[84] = MaterialExpressionVectorParameter'fx_m.fx_c_po_vignettingdistortblur_01.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = distortion hardness
+        Group = distortion
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = distortion radius
+        Group = distortion
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.6
+        Name = wave dist strength
+        Group = distortion
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.5
+        Name = screen fov strength
+        Group = distortion
+    }
+    CollectedScalarParameters[4] = { Value=3, Name=texture x tiling, Group=distortion }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.5
+        Name = texture y tiling
+        Group = distortion
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.15
+        Name = vignetting strength
+        Group = vignetting
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.55
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.6
+        Name = vignetting hardness
+        Group = vignetting
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.5
+        Name = dist color strength
+        Group = distortion
+    }
+    CollectedScalarParameters[10] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[11] = { Value=0.2, Name=blur distance, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=1, B=0.5, A=1 }
+        Name = dist color
+        Group = distortion
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = screencolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

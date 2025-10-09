@@ -1,0 +1,56 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_006'
+    ReferencedTextures[1] = Texture2D'fx_a_atypical_048_cl'
+}
+Expressions[49] =
+{
+    Expressions[15] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[18] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_dustfog_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[19] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_dustfog_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[26] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[27] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionscalarparameter_0'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionscalarparameter_1'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionscalarparameter_2'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionscalarparameter_3'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_c_pa_dustfog_01_ad.materialexpressionstaticswitchparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_atypical_048_cl'
+        Name = height texture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_atypical_048_cl'
+        Name = length texture
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=tex01_x_tile, Group=None }
+    CollectedScalarParameters[1] = { Value=4, Name=tex01_y_tile, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=tex02_x_tile, Group=None }
+    CollectedScalarParameters[3] = { Value=3, Name=tex02_y_tile, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

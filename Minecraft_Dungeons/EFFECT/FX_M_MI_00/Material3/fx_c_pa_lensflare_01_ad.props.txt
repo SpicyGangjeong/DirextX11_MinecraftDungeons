@@ -1,0 +1,43 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_c_glow_006' }
+Expressions[46] =
+{
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_lensflare_01_ad.materialexpressionscalarparameter_0'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_lensflare_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_lensflare_01_ad.materialexpressionscalarparameter_1'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_lensflare_01_ad.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_glow_006'
+        Name = lensflaretexture
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = select texture(0 or 0.5)
+        Group = None
+    }
+    CollectedScalarParameters[1] = { Value=0, Name=desaturation, Group=None }
+    CollectedScalarParameters[2] = { Value=-50, Name=depthbaisalpha, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

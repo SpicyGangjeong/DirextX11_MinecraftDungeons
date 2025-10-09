@@ -1,0 +1,73 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_i_noise_01'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_084_1'
+    ReferencedTextures[2] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_013'
+    ReferencedTextures[4] = Texture2D'fx_d_normal_084'
+}
+Expressions[103] =
+{
+    Expressions[1] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_12'
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_11'
+    Expressions[80] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[81] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_0'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_1'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_22'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_23'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_24'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_25'
+    Expressions[97] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_26'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_crackboundary_01_tr.materialexpressionscalarparameter_27'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_noise_01'
+        Name = tile_texture
+        Group = None
+    }
+}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 10
+        Name = 02.nearbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 100
+        Name = 01.farbias
+        Group = 07_additionalalpha
+    }
+    CollectedScalarParameters[2] = { Value=0.2, Name=11.radius, Group=01_alpha }
+    CollectedScalarParameters[3] = { Value=10, Name=crack_str, Group=None }
+    CollectedScalarParameters[4] = { Value=0, Name=04.map_a_panning_x, Group=noise }
+    CollectedScalarParameters[5] = { Value=0, Name=05.map_a_panning_y, Group=noise }
+    CollectedScalarParameters[6] = { Value=1, Name=02.map_a_uvscale_r, Group=noise }
+    CollectedScalarParameters[7] = { Value=1, Name=03.map_a_uvscale_g, Group=noise }
+    CollectedScalarParameters[8] = { Value=1, Name=tile_str, Group=noise }
+    CollectedScalarParameters[9] = { Value=1, Name=tile_power, Group=noise }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

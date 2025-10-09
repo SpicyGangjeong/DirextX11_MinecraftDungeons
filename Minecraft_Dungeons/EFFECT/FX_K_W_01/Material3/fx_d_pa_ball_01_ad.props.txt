@@ -1,0 +1,61 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_atypical_019' }
+Expressions[94] =
+{
+    Expressions[1] = MaterialExpressionTextureSampleParameter2D'junk.fx_d_pa_ball_01_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[12] = MaterialExpressionStaticSwitchParameter'junk.fx_d_pa_ball_01_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[24] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_6'
+    Expressions[26] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_5'
+    Expressions[28] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_4'
+    Expressions[39] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_1'
+    Expressions[73] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_7'
+    Expressions[90] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_15'
+    Expressions[91] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_14'
+    Expressions[92] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_12'
+    Expressions[93] = MaterialExpressionScalarParameter'junk.fx_d_pa_ball_01_ad.materialexpressionscalarparameter_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_019'
+        Name = 01.map_a
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=0.1, Name=01.swayuv_timescale, Group=03_uv }
+    CollectedScalarParameters[1] = { Value=1, Name=03.swayuv_sinewave, Group=03_uv }
+    CollectedScalarParameters[2] = { Value=0.01, Name=02.swayuv_str, Group=03_uv }
+    CollectedScalarParameters[3] = { Value=2, Name=01.bumpheight, Group=04_bump }
+    CollectedScalarParameters[4] = { Value=0.6, Name=31.circledistortion, Group=03_uv }
+    CollectedScalarParameters[5] = { Value=1, Name=03.map_c_uvscale_g, Group=01_alpha }
+    CollectedScalarParameters[6] = { Value=1, Name=02.map_c_uvscale_r, Group=01_alpha }
+    CollectedScalarParameters[7] =
+    {
+        Value = -1
+        Name = 05.map_c_panning_y
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.1
+        Name = 04.map_c_panning_x
+        Group = 01_alpha
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

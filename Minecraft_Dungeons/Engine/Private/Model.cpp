@@ -259,7 +259,7 @@ HRESULT CModel::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 	SAFE_ADDREF(m_pTransform);
 
 	return S_OK;

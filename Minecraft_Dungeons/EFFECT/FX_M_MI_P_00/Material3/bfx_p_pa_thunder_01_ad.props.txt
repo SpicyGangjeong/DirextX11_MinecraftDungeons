@@ -1,0 +1,41 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.fx_a_noise_018'
+    ReferencedTextures[1] = Texture2D'fx_i_thunder_01_cl'
+    ReferencedTextures[2] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_017'
+}
+Expressions[74] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionstaticswitchparameter_1'
+    Expressions[1] = MaterialExpressionStaticSwitchParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionscalarparameter_0'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionscalarparameter_1'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionscalarparameter_3'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionscalarparameter_2'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.bfx_p_pa_thunder_01_ad.materialexpressionscalarparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=10, Name=opa_gradation, Group=None }
+    CollectedScalarParameters[1] = { Value=0.5, Name=colormap_power, Group=None }
+    CollectedScalarParameters[2] = { Value=0.5, Name=colormap_vcoord, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=colormap_ucoord, Group=None }
+    CollectedScalarParameters[4] = { Value=0, Name=desaturation, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

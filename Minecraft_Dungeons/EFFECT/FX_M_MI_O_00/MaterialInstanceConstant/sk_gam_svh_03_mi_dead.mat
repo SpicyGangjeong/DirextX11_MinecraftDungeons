@@ -1,0 +1,14 @@
+Diffuse=sk_gam_svh_00_d
+Normal=sk_gam_svh_00_n
+Specular=sk_gam_svh_00_s
+SpecPower=brdf_beckmann_spec
+Other[0]=sk_gam_svh_00_cm
+Other[1]=sk_gam_svh_00_m
+Other[2]=diffuse
+Other[3]=normal
+Other[4]=spec
+Other[5]=fx_a_ice_003
+Other[6]=hdr07_1
+Other[7]=flat_red
+Other[8]=flat_black
+Other[9]=statefx_default

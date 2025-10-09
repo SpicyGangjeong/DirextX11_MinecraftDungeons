@@ -1,0 +1,74 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_ring_016_cl'
+    ReferencedTextures[1] = Texture2D'fx_e_atypical_019_cl'
+    ReferencedTextures[2] = Texture2D'fx_e_noise_001'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_003'
+}
+Expressions[65] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionscalarparameter_39'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_twinkle_02_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionscalarparameter_41'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_twinkle_02_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionscalarparameter_40'
+    Expressions[22] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[25] = MaterialExpressionStaticSwitchParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_e_pa_twinkle_02_tr.materialexpressionscalarparameter_24'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_twinkle_02_tr.materialexpressiontexturesampleparameter2d_12'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_e_pa_twinkle_02_tr.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_003'
+        Name = twinkle_tex
+        Group = twinkle
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_003'
+        Name = twinkle_tex
+        Group = twinkle
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_e_ring_016_cl'
+        Name = emissive_tex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_e_ring_016_cl'
+        Name = emissive_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=30, Name=twinkle_intensity, Group=twinkle }
+    CollectedScalarParameters[1] = { Value=1.5, Name=twinkle_tiling, Group=twinkle }
+    CollectedScalarParameters[2] = { Value=0.1, Name=twinkle_paning, Group=twinkle }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.1
+        Name = transition direction
+        Group = transition
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

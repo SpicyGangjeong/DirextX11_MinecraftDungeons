@@ -1,0 +1,181 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_016_n'
+    ReferencedTextures[1] = Texture2D'fx_a_fluid_017_n'
+    ReferencedTextures[2] = Texture2D'fx_g_kayangado_shield_01'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_014_1'
+}
+Expressions[116] =
+{
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_8'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionvectorparameter_0'
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_5'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_19'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_17'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_18'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_16'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_15'
+    Expressions[58] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_14'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_12'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_10'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_11'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_13'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_2'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_1'
+    Expressions[81] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionvectorparameter_3'
+    Expressions[89] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionvectorparameter_4'
+    Expressions[103] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionscalarparameter_9'
+    Expressions[109] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_symbolblur_01_tr.materialexpressionvectorparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_014_1'
+        Name = transition texture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_g_kayangado_shield_01'
+        Name = base texture
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_g_kayangado_shield_01'
+        Name = blur texture
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_fluid_017_n'
+        Name = uv_noise_01_tex
+        Group = uv_noise
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_noise_016_n'
+        Name = uv_noise_02_tex
+        Group = uv_noise
+    }
+}
+CollectedScalarParameters[15] =
+{
+    CollectedScalarParameters[0] = { Value=0.2, Name=transition thickness, Group=None }
+    CollectedScalarParameters[1] = { Value=0.06, Name=distortion strength, Group=None }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = uv_noise_01_tiling_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = uv_noise_01_tiling_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.08
+        Name = uv_noise_01_panning_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = -0.01
+        Name = uv_noise_01_panning_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = uv_noise_01_intensity
+        Group = uv_noise
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = uv_noise_02_tiling_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = uv_noise_02_tiling_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.07
+        Name = uv_noise_02_panning_y
+        Group = uv_noise
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0.03
+        Name = uv_noise_02_panning_x
+        Group = uv_noise
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 1
+        Name = uv_noise_02_intensity
+        Group = uv_noise
+    }
+    CollectedScalarParameters[12] = { Value=2.5, Name=time duration, Group=None }
+    CollectedScalarParameters[13] = { Value=0.7, Name=stretch value, Group=None }
+    CollectedScalarParameters[14] =
+    {
+        Value = 2
+        Name = transition line thickness
+        Group = None
+    }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = blur texture color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=-0.05, G=-0.05, B=0, A=1 }
+        Name = blur texture correction
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=10, G=10, B=10, A=1 }
+        Name = transition line color
+        Group = None
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = base texture color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_k_fluidtile_01'
+    ReferencedTextures[2] = Texture2D'fx_l_environment_001'
+}
+Expressions[94] =
+{
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_6'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_1'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_0'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_5'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_4'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_2'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_3'
+    Expressions[88] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_floordark_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[89] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_floordark_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_7'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_8'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_9'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_k_floordark_01_tr.materialexpressionscalarparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_environment_001'
+        Name = map01
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_fluidtile_01'
+        Name = map02
+        Group = None
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=panningspeed, Group=None }
+    CollectedScalarParameters[1] = { Value=0.5, Name=map_01_ycoord, Group=None }
+    CollectedScalarParameters[2] = { Value=3, Name=map_01_xcoord, Group=None }
+    CollectedScalarParameters[3] = { Value=0.5, Name=map_02_ycoord, Group=None }
+    CollectedScalarParameters[4] = { Value=2, Name=map_02_xcoord, Group=None }
+    CollectedScalarParameters[5] = { Value=2, Name=map_03_xcoord, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=map_03_ycoord, Group=None }
+    CollectedScalarParameters[7] = { Value=150, Name=map02_str, Group=None }
+    CollectedScalarParameters[8] = { Value=0.5, Name=diff_des, Group=None }
+    CollectedScalarParameters[9] = { Value=3, Name=map03_pow, Group=None }
+    CollectedScalarParameters[10] = { Value=5000, Name=map03_str, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "NaviDot.h"
 
 #include "GameInstance.h"
@@ -59,8 +59,10 @@ void CNaviDot::Update(_float fTimeDelta)
 
 void CNaviDot::Late_Update(_float fTimeDelta)
 {
-	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	if (m_bVisible) {
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 
 HRESULT CNaviDot::Render()
@@ -116,6 +118,11 @@ void CNaviDot::ExternKeyInput()
 
 }
 
+void CNaviDot::Toggle_VisibleDot()
+{
+	m_bVisible = !m_bVisible;
+}
+
 HRESULT CNaviDot::Set_Dead()
 {
 	m_bDead = true;
@@ -137,16 +144,16 @@ HRESULT CNaviDot::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CVIBuffer_CellDot>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_CellDot>("Main_CVIBuffer_CellDot", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture",g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("Dot"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -166,6 +173,9 @@ HRESULT CNaviDot::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return E_FAIL;
 	}
 	return S_OK;

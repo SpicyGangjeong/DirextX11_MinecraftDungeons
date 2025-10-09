@@ -29,16 +29,18 @@ public:
 	virtual HRESULT Render() override;
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	void ExternKeyInput();
+	void Toggle_VisibleDot();
 
 	HRESULT Set_Dead();
 	void Highlight(_uint i);
 
 private:
-	CVIBuffer_CellDot* m_pVIBufferCom = { nullptr };
-	CTexture* m_pTextureCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
-	_float m_vNewPos[3] = {};
-	_uint m_iTexIndex = 0;
+	CVIBuffer_CellDot*	m_pVIBufferCom = { nullptr };
+	CTexture*			m_pTextureCom = { nullptr };
+	CShader*			m_pShaderCom = { nullptr };
+	_float				m_vNewPos[3] = {};
+	_uint				m_iTexIndex = 0;
+	_bool				m_bVisible = { true };
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

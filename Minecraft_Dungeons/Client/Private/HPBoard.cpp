@@ -1,4 +1,4 @@
-#include "pch.h"
+Ôªø#include "pch.h"
 #include "HPBoard.h"
 #include "GameInstance.h"
 #include "Player.h"
@@ -53,13 +53,13 @@ void CHPBoard::Update(_float fTimeDelta)
 	_float fRatio = m_pUIProgressBar->Get_Ratio((_float)*m_pHpCurrent);
 	m_matSub = m_CombinedWorldMatrix;
 	for (int i = 0; i < 3; ++i) {
-		m_matSub.m[0][i] *= fRatio * (m_fRatioX); // ø°º¬ ∞°∑Œ∫Ò¿≤
-		m_matSub.m[1][i] *= (m_fRatioY);// ø°º¬ ºº∑Œ∫Ò¿≤
+		m_matSub.m[0][i] *= fRatio * (m_fRatioX); // ÏóêÏÖã Í∞ÄÎ°úÎπÑÏú®
+		m_matSub.m[1][i] *= (m_fRatioY);// ÏóêÏÖã ÏÑ∏Î°úÎπÑÏú®
 	}
 	_vector vTranslation = XMLoadFloat4(reinterpret_cast<const _float4*>(&m_matSub.m[3]));
 	_vector vRight = XMLoadFloat4(reinterpret_cast<const _float4*>(&m_CombinedWorldMatrix.m[0]));
 
-	XMStoreFloat4(reinterpret_cast<_float4*>(m_matSub.m[3]), vTranslation - (0.5f * (1 - fRatio)* (m_fRatioX) * vRight)); // ø°º¬∞°∑Œ∫Ò¿≤ π◊ ¡¬∑Œ¡§∑ƒ ¿˚øÎ
+	XMStoreFloat4(reinterpret_cast<_float4*>(m_matSub.m[3]), vTranslation - (0.5f * (1 - fRatio)* (m_fRatioX) * vRight)); // ÏóêÏÖãÍ∞ÄÎ°úÎπÑÏú® Î∞è Ï¢åÎ°úÏ†ïÎ†¨ Ï†ÅÏö©
 	XMStoreFloat4(reinterpret_cast<_float4*>(m_matSub.m[3]), XMLoadFloat4(reinterpret_cast<const _float4*>(&m_matSub.m[3])) - 0.01f * XMLoadFloat4(reinterpret_cast<const _float4*>(&m_matSub.m[2])));
 }
 
@@ -67,13 +67,13 @@ void CHPBoard::Update(_float fTimeDelta)
 void CHPBoard::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_RenderGroup(RENDER::NONLIGHT, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CHPBoard::Render()
 {
 
-	{ // πÈ±◊∂ÛøÓµÂ
+	{ // Î∞±Í∑∏ÎùºÏö¥Îìú
 		if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 			return E_FAIL;
 		}
@@ -81,6 +81,9 @@ HRESULT CHPBoard::Render()
 			return E_FAIL;
 		}
 		if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 3))) {
@@ -97,11 +100,14 @@ HRESULT CHPBoard::Render()
 		}
 	}
 
-	{ // √º∑¬∞‘¿Ã¡ˆ
+	{ // Ï≤¥Î†•Í≤åÏù¥ÏßÄ
 		if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", 4))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_matSub))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pShaderCom->Begin(0))) {
@@ -127,16 +133,16 @@ HRESULT CHPBoard::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
-	if (FAILED(Add_Component<CVIBuffer_Rect>(g_iStaticLevel,
+	if (FAILED(Add_Component<CVIBuffer_Rect>("Main_CVIBuffer_Rect", g_iStaticLevel,
 		&m_pVIBufferCom))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CTexture>(g_iStaticLevel,
+	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
 		m_pGameInstance->Find_Textures(TEXT("HealthBar"))))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -146,7 +152,7 @@ HRESULT CHPBoard::Ready_Components(void* pArg)
 	UIDesc.fMax = (_float)*m_pHpMax;
 	UIDesc.fMin = 0.f;
 	UIDesc.fValue = (_float)*m_pHpCurrent;
-	if (FAILED(Add_Component<CUIProgressBar>(g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {
+	if (FAILED(Add_Component<CUIProgressBar>("Main_CUIProgressBar", g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {
 		return E_FAIL;
 	}
 

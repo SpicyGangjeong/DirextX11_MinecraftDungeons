@@ -1,0 +1,13 @@
+Diffuse=fx_r_msm_ark_00_d
+Normal=sk_msm_ark_00_a_n
+Specular=sk_msm_ark_00_a_s
+SpecPower=brdf_beckmann_spec
+Emissive=sk_msm_ark_00_a_em
+Other[0]=fx_m_noise_001
+Other[1]=spec
+Other[2]=hdr07_1
+Other[3]=normal
+Other[4]=diffuse
+Other[5]=flat_red
+Other[6]=flat_black
+Other[7]=statefx_default

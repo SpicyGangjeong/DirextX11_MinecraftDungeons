@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "State.h"
@@ -9,7 +9,7 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CState_RedStoneMonstrosity abstract : public Engine::CState
+class CState_RedStoneMonstrosity abstract : public CState
 {
 public:
 	enum REDSTONEMONSTROSITY_STATE : unsigned long long {

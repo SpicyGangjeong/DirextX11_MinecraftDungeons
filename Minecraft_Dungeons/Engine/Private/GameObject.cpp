@@ -58,7 +58,7 @@ HRESULT CGameObject::Render()
 
 HRESULT CGameObject::Ready_Components(void* pArg)
 {
-	if (FAILED(Add_Component<CTransform>(g_iStaticLevel, (&m_pTransformCom), pArg))) {
+	if (FAILED(Add_Component<CTransform>("Main_CTransform", g_iStaticLevel, (&m_pTransformCom), pArg))) {
 		return E_FAIL;
 	}
 	return S_OK;

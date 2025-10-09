@@ -1,0 +1,89 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_ring_016_cl'
+    ReferencedTextures[1] = Texture2D'fx_e_noise_008'
+    ReferencedTextures[2] = Texture2D'fx_e_noise_001'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_003'
+}
+Expressions[68] =
+{
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_ri_01_ad.materialexpressionscalarparameter_80'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_ri_01_ad.materialexpressionscalarparameter_75'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_ri_01_ad.materialexpressiontexturesampleparameter2d_41'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_ri_01_ad.materialexpressionscalarparameter_73'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_b_pa_ri_01_ad.materialexpressionscalarparameter_78'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_ri_01_ad.materialexpressiontexturesampleparameter2d_43'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_ri_01_ad.materialexpressiontexturesampleparameter2d_42'
+    Expressions[43] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_ri_01_ad.materialexpressiontexturesampleparameter2d_44'
+    Expressions[60] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_pa_ri_01_ad.materialexpressiontexturesampleparameter2d_40'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_e_noise_008'
+        Name = transition_tex
+        Group = transition
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_003'
+        Name = sparkle_tex
+        Group = sparkle
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_e_noise_008'
+        Name = sparkle_tex
+        Group = sparkle
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_e_ring_016_cl'
+        Name = emissive_tex
+        Group = emissive
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_e_ring_016_cl'
+        Name = emissive_tex
+        Group = emissive
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 2
+        Name = transition_duration
+        Group = transition
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.5
+        Name = transition_tex_intensity
+        Group = transition
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = transition_tex_tiling
+        Group = transition
+    }
+    CollectedScalarParameters[3] = { Value=30, Name=sparkle_intensity, Group=sparkle }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

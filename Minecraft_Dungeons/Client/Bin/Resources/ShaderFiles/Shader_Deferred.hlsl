@@ -1,7 +1,26 @@
 #include "Engine_Shader_Defines.hlsli"
 
 matrix g_matWorld, g_matView, g_matProj;
+matrix g_invMatView, g_invmatProj;
+
+float g_fFar;
+
 texture2D g_Texture;
+
+vector g_vLightDir;
+vector g_vLightPos;
+float g_fLightRange;
+vector g_vCamPosition;
+
+texture2D g_NormalTexture;
+texture2D g_DiffuseTexture;
+texture2D g_ShadeTexture;
+texture2D g_DepthTexture;
+texture2D g_SpecularTexture;
+
+vector g_vLightDiffuse;
+vector g_vLightAmbient;
+vector g_vLightSpecular;
 
 struct VS_IN
 {
@@ -48,17 +67,147 @@ PS_OUT_BACKBUFFER PS_MAIN_DEBUG(PS_IN In)
     return Out;
 }
 
+struct PS_OUT_LIGHT
+{
+    vector vShade : SV_TARGET0;
+    vector vSpecular : SV_TARGET1;
+};
+
+PS_OUT_LIGHT PS_MAIN_DIRECTIONAL(PS_IN In)
+{
+    PS_OUT_LIGHT Out;
+    
+    vector vNormalDesc = g_NormalTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    float4 vNormal = vector(vNormalDesc.xyz * 2.f - 1.f, 0.f);
+    
+    Out.vShade = g_vLightDiffuse * saturate(max(dot(normalize(g_vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient));
+    
+    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    float fViewZ = vDepthDesc.y * g_fFar;
+    
+    vector vPosition;
+
+{ // vDepthDesc과 vTexcoord.xy로부터 World Position의 추론
+        /* 직육면체의 NDC */
+    /* LocalPos * World * View * Proj * ( 1 / w ) */
+    vPosition.x = In.vTexcoord.x * 2.f - 1.f;
+    vPosition.y = In.vTexcoord.y * -2.f + 1.f;
+    vPosition.z = vDepthDesc.x;
+    vPosition.w = 1.f;
+    
+    /* [* (1 / w)] 소거*/
+    /* z나누기를 되돌림 */
+    vPosition = vPosition * fViewZ;
+// vPosition.x = In.vTexcoord.x * 2.f - 1.f * Far;
+// vPosition.y = In.vTexcoord.y * -2.f + 1.f * Far;
+// vPosition.z = vDepthDesc.x  * Far;
+// vPosition.w = Far;
+    
+    vPosition = mul(vPosition, g_invmatProj);
+    vPosition = mul(vPosition, g_invMatView);
+}
+    vector vLook = vPosition - g_vCamPosition;
+    vector vReflect = reflect(normalize(g_vLightDir), vNormal);
+    
+    Out.vSpecular = (g_vLightSpecular * g_vMtrlSpecular) * pow(max(dot(normalize(vLook) * -1.f, normalize(vReflect)), 0.f), 50.f);
+    
+    return Out;
+}
+
+PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
+{
+    PS_OUT_LIGHT Out;
+    
+    vector vNormalDesc = g_NormalTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    float4 vNormal = vector(vNormalDesc.xyz * 2.f - 1.f, 0.f);
+    
+    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
+    float fViewZ = vDepthDesc.y * g_fFar;
+    
+    vector vPosition;
+    
+    vPosition.x = In.vTexcoord.x * 2.f - 1.f;
+    vPosition.y = In.vTexcoord.y * -2.f + 1.f;
+    vPosition.z = vDepthDesc.x;
+    vPosition.w = 1.f;
+    vPosition = vPosition * fViewZ;
+    vPosition = mul(vPosition, g_invmatProj);
+    vPosition = mul(vPosition, g_invMatView);
+    vector vLightDir = vPosition - g_vLightPos;
+    float fDistance = length(vLightDir);
+    float fAttenuation = saturate((g_fLightRange - fDistance) / g_fLightRange);
+    
+    Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(normalize(vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
+    
+    vector vLook = vPosition - g_vCamPosition;
+    vector vReflect = reflect(normalize(vLightDir), vNormal);
+    
+    Out.vSpecular = fAttenuation * ((g_vLightSpecular * g_vMtrlSpecular) * pow(max(dot(normalize(vLook) * -1.f, normalize(vReflect)), 0.f), 50.f));
+    
+    return Out;
+}
+
+PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
+{
+    PS_OUT_BACKBUFFER Out;
+    
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    if (0.f == vDiffuse.a)
+    {
+        discard;
+    }
+    vector vShade = g_ShadeTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    vector vSpecular = g_SpecularTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    Out.vBackBuffer = vDiffuse * vShade + vSpecular;
+    
+    return Out;
+}
+
+
 technique11 DefaultTechnique
 {
     pass Debug
     {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_DEBUG();
     }
 
+    pass Directional
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_DIRECTIONAL();
+    }
 
- 
-    
+    pass Point
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_POINT();
+    }
 
- 
+    pass Combined
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_COMBINED();
+    }
 }

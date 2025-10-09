@@ -62,10 +62,29 @@ void CLevel_LevelViewer::Ready_Lights()
 	LIGHT_DESC			LightDesc{};
 
 	LightDesc.eType = LIGHT::DIRECTIONAL;
-	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vAmbient = _float4(0.4f, 0.4f, 0.4f, 1.f);
+	LightDesc.vDiffuse = _float4(0.5f, 0.5f, 0.5f, 1.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	m_pGameInstance->Add_Light(LightDesc);
+
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.vDiffuse = _float4(1.f, 0.0f, 0.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.2f, 0.2f, 1.f);
+	LightDesc.vSpecular = LightDesc.vDiffuse;
+	LightDesc.vPosition = _float4(20.f, 5.f, 20.f, 1.f);
+	LightDesc.fRange = 10.f;
+
+	m_pGameInstance->Add_Light(LightDesc);
+
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.vDiffuse = _float4(0.f, 1.f, 0.f, 1.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.4f, 0.2f, 1.f);
+	LightDesc.vSpecular = LightDesc.vDiffuse;
+	LightDesc.vPosition = _float4(30.f, 5.f, 20.f, 1.f);
+	LightDesc.fRange = 10.f;
+
 	m_pGameInstance->Add_Light(LightDesc);
 }
 HRESULT CLevel_LevelViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
@@ -270,6 +289,9 @@ void CLevel_LevelViewer::KeyInput()
 				m_pSelectedMainDot->ExternKeyInput();
 			}
 		}
+		if (m_pGameInstance->Key_Down(DIK_0)) {
+			ToggleVisibleDot();
+		}
 		if (m_pGameInstance->Key_Down(DIK_MINUS)) {
 			m_pTerrain->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
 		}
@@ -342,10 +364,17 @@ void CLevel_LevelViewer::ReplaceDot(CNaviDot* pDot)
 		// 못지우는 노드라면
 	}
 	_uint iIndex = 0;
-	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Get_Component<CTransform>()->Get_State(STATE::POSITION)));
+	_float3 vPos = {}; XMStoreFloat3(&vPos, (pDot->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION)));
 	m_Dots.erase(Find_Dot(iIndex, vPos)); // 사전에서 지우기
 	m_SelecetedDots.clear();
 	m_pSelectedMainDot = nullptr;
+}
+
+void CLevel_LevelViewer::ToggleVisibleDot()
+{
+	for (int i = 0; i < m_Dots.size(); ++i) {
+		m_Dots[i]->Toggle_VisibleDot();
+	}
 }
 
 HRESULT CLevel_LevelViewer::Render_SaveLoadMenu()
@@ -402,7 +431,7 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 		if (GUI::Button("CreateCell") || (m_pGameInstance->Key_Pressing(DIK_LCONTROL) && m_pGameInstance->Key_Up(DIK_Q))) {
 			_float3 vPos[3] = {};
 			for (int i = 0; i < 3; ++i) {
-				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Get_Component<CTransform>()->Get_State(STATE::POSITION));
+				 XMStoreFloat3(&vPos[i], m_SelecetedDots[i]->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
 			}
 			CMyTools::CorrectTriangleToUpHead(vPos[0], vPos[1], vPos[2]);
 			m_PlacedCells.push_back(CCell::Create(m_pDevice, m_pContext, vPos, (_uint)m_Dots.size()));

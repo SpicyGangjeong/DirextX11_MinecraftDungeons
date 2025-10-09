@@ -100,13 +100,8 @@ void CLevel_Woods::Update(_float fTimeDelta)
 	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
 		m_pGameInstance->Set_LevelToChange();
 	}
-	if (m_pGameInstance->Key_Down(DIK_K)) {
-		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
-			return;
-		}
-	}
 	if (true == m_pGameInstance->Check_LevelShouldChange()) {
-		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::SPIRAL)))) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::FINAL)))) {
 			return;
 		}
 	}

@@ -4,7 +4,6 @@
 #include "Texture.h"   
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
-#include "VIBuffer_Terrain.h"
 #include "Navigation.h"
 #include "VIBuffer_Cube.h"
 #include "UIButton.h"
@@ -17,6 +16,7 @@
 #include "VIBuffer_ChunkTerrain.h"
 #include "VIBuffer_CellDot.h"
 #include "Collider.h"
+#include "VIBuffer_Trail.h"
 
 NS_BEGIN(Engine)
 class CGameInstance;

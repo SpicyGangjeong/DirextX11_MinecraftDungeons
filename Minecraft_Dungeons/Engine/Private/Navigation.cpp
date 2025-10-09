@@ -39,7 +39,7 @@ HRESULT CNavigation::Initialize(void* pArg)
 	NAVIGATION_DESC* pDesc = static_cast<NAVIGATION_DESC*>(pArg);
 
 	m_iCurrentCellIndex = pDesc->iCurrentCellIndex;
-
+	m_bReleaseVectorSelf = pDesc->bReleaseVectorSelf;
 	m_pCells = pDesc->pCells;
 	
 	for (auto& pCell : *m_pCells){
@@ -192,6 +192,11 @@ HRESULT CNavigation::Get_NearCell(_fvector vCurrentPos, _int& iDestCell)
 	}
 	return E_FAIL;
 }
+_ubyte CNavigation::Get_CellAttribute()
+{
+	return (*m_pCells)[m_iCurrentCellIndex]->Get_CellAttribute();
+}
+
 _int CNavigation::Find_Cell_ByPosition(_fvector vLocalPos, _uint iStartCell, _uint iMaxDepth)
 {
 	const _uint iCellCount = (_uint)(*m_pCells).size();
@@ -314,7 +319,9 @@ HRESULT CNavigation::Render()
 	if (FAILED(m_pShader->Bind_Matrix("g_matWorld", &WorldMatrix))){
 		return E_FAIL;
 	}
-
+	if (FAILED(m_pShader->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4)))){
 		return E_FAIL;
 	}
@@ -386,7 +393,9 @@ void CNavigation::Free()
 			SAFE_RELEASE(pCell);
 		}
 
-		Safe_Delete(m_pCells);
+		if (true == m_bReleaseVectorSelf){
+			Safe_Delete(m_pCells);
+		}
 	}
 }
 

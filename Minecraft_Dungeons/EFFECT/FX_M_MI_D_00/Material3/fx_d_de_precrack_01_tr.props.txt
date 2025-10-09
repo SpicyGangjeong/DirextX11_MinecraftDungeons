@@ -1,0 +1,52 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_m_noise_003' }
+Expressions[47] =
+{
+    Expressions[22] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_de_precrack_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_d_de_precrack_01_tr.materialexpressionscalarparameter_0'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_de_precrack_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_d_de_precrack_01_tr.materialexpressionscalarparameter_1'
+    Expressions[34] = MaterialExpressionVectorParameter'fx_m.fx_d_de_precrack_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_noise_003'
+        Name = 02.alphatex
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_noise_003'
+        Name = 02.alphatex
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=0.005, Name=03.uvscale, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=0.5, Name=04.bump, Group=01_alpha }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=1, B=0.3, A=1 }
+        Name = 02.color
+        Group = 02_emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

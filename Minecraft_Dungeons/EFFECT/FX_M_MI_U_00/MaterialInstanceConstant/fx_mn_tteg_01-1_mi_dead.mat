@@ -1,0 +1,15 @@
+Diffuse=mn_tteg_01_d
+Normal=mn_tteg_01_n
+Specular=mn_tteg_01_s
+SpecPower=brdf_beckmann_spec
+Emissive=mn_tteg_01_e
+Other[0]=mn_tteg_01_cm
+Other[1]=mn_tteg_01_m
+Other[2]=diffuse
+Other[3]=normal
+Other[4]=spec
+Other[5]=fx_a_ice_003
+Other[6]=hdr07_1
+Other[7]=flat_red
+Other[8]=flat_black
+Other[9]=statefx_default

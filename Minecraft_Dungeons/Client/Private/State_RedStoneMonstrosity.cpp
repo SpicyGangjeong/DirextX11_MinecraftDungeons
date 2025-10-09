@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "State_RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
 #include "RedStoneMonstrosity.h"
@@ -49,9 +49,9 @@ HRESULT CState_RedStoneMonstrosity::Initialize(void* pArg)
 	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
 	{
 		CBody_RedStoneMonstrosity* m_pBody_RedStoneMonstrosity = m_pOwner->Find_PartObject<CBody_RedStoneMonstrosity>("Body_RedStoneMonstrosity");
-		m_pModel = m_pBody_RedStoneMonstrosity->Get_Component<CModel>();
+		m_pModel = m_pBody_RedStoneMonstrosity->Find_Component<CModel>("Main_CModel");
 	}
-	m_pTransform = m_pOwner->Get_Component<CTransform>();
+	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
 	return S_OK;
 }
 

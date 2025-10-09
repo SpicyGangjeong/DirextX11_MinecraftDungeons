@@ -1,0 +1,123 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[14] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_055'
+    ReferencedTextures[1] = Texture2D'fx_k_hawkeyezoom_01'
+    ReferencedTextures[2] = Texture2D'fx_j_hexagone_01'
+    ReferencedTextures[3] = Texture2D'fx_d_symbol_036_cl'
+    ReferencedTextures[4] = Texture2D'fx_b_decal_002_cl'
+    ReferencedTextures[5] = Texture2D'fx_b_decal_003_cl'
+    ReferencedTextures[6] = Texture2D'fx_bg_lightbeam_falloff_02_cl'
+    ReferencedTextures[7] = Texture2D'fx_k_elecircuit_01_cl'
+    ReferencedTextures[8] = Texture2D'fx_f_symbol_002_cl'
+    ReferencedTextures[9] = Texture2D'fx_m_trail_004'
+    ReferencedTextures[10] = Texture2D'fx_l_hellfire_02_cl'
+    ReferencedTextures[11] = Texture2D'fx_j_hexagongradient_01'
+    ReferencedTextures[12] = Texture2D'fx_i_noise_01'
+    ReferencedTextures[13] = Texture2D'fx_l_hellfire_01_cl'
+}
+Expressions[406] =
+{
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_14'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_16'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_17'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_18'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_20'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_21'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_22'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_23'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_31'
+    Expressions[91] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_32'
+    Expressions[95] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_33'
+    Expressions[106] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_34'
+    Expressions[181] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_3'
+    Expressions[189] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_4'
+    Expressions[190] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_5'
+    Expressions[232] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_6'
+    Expressions[233] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_7'
+    Expressions[234] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_8'
+    Expressions[238] = MaterialExpressionScalarParameter'fx_m.fx_l_po_hellfire_01_tr.materialexpressionscalarparameter_9'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[19] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.6
+        Name = wave dist strength
+        Group = distortion
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = distortion radius
+        Group = distortion
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = distortion hardness
+        Group = distortion
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.5
+        Name = screen fov strength
+        Group = distortion
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.55
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.05
+        Name = vignetting strength
+        Group = vignetting
+    }
+    CollectedScalarParameters[6] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.6
+        Name = vignetting hardness
+        Group = vignetting
+    }
+    CollectedScalarParameters[8] = { Value=0, Name=mask, Group=None }
+    CollectedScalarParameters[9] = { Value=5, Name=phase, Group=None }
+    CollectedScalarParameters[10] = { Value=5, Name=phasescale, Group=None }
+    CollectedScalarParameters[11] = { Value=1, Name=heightmask, Group=None }
+    CollectedScalarParameters[12] = { Value=1.2, Name=02.tex.uvscale, Group=texture }
+    CollectedScalarParameters[13] = { Value=0.3, Name=01.timescale, Group=time }
+    CollectedScalarParameters[14] = { Value=0.1, Name=02.sinescale, Group=time }
+    CollectedScalarParameters[15] = { Value=3.5, Name=zoomsize_y, Group=zoom }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0.25
+        Name = zoomposition_y
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[17] = { Value=5.5, Name=zoomsize_x, Group=zoom }
+    CollectedScalarParameters[18] =
+    {
+        Value = 0.7
+        Name = zoomposition_x
+        Group = donttouchthisparameter
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

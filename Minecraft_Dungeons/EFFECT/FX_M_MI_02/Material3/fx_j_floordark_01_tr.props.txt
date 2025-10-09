@@ -1,0 +1,37 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_e_noise_002'
+    ReferencedTextures[1] = Texture2D'fx_j_mirnoise_02'
+}
+Expressions[80] =
+{
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_j_floordark_01_tr.materialexpressionscalarparameter_0'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_j_floordark_01_tr.materialexpressionscalarparameter_1'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_j_floordark_01_tr.materialexpressionscalarparameter_4'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_j_floordark_01_tr.materialexpressionscalarparameter_5'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.fx_j_floordark_01_tr.materialexpressionscalarparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=map_01_xcoord, Group=None }
+    CollectedScalarParameters[1] = { Value=0.5, Name=map_01_ycoord, Group=None }
+    CollectedScalarParameters[2] = { Value=2, Name=map_02_xcoord, Group=None }
+    CollectedScalarParameters[3] = { Value=0.5, Name=map_02_ycoord, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=panningspeed, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

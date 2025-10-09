@@ -1,0 +1,74 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'tex.wp_wwdr_13_n'
+    ReferencedTextures[1] = Texture2D'fx_c_atypical_016'
+    ReferencedTextures[2] = Texture2D'tex.wp_wwdr_13_d'
+    ReferencedTextures[3] = Texture2D'tex.wp_wwdr_13_s'
+}
+Expressions[40] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_hammer_01_1_ma.materialexpressiontexturesampleparameter2d_16'
+    Expressions[10] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_hammer_01_1_ma.materialexpressiontexturesampleparameter2d_9'
+    Expressions[11] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_hammer_01_1_ma.materialexpressiontexturesampleparameter2d_10'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_h_hammer_01_1_ma.materialexpressionscalarparameter_2'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_hammer_01_1_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_h_hammer_01_1_ma.materialexpressionscalarparameter_0'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_h_hammer_01_1_ma.materialexpressionscalarparameter_11'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_h_hammer_01_1_ma.materialexpressionscalarparameter_12'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_h_hammer_01_1_ma.materialexpressionscalarparameter_13'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.wp_wwdr_13_n'
+        Name = normal_tex
+        Group = texture
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.wp_wwdr_13_d'
+        Name = diffuse_tex
+        Group = texture
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_c_atypical_016'
+        Name = dissolve_texture
+        Group = dissolve
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.wp_wwdr_13_s'
+        Name = spec_tex
+        Group = texture
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=40, Name=specural_power, Group=specular }
+    CollectedScalarParameters[1] = { Value=5, Name=specural_intensity, Group=specular }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1.1
+        Name = dissolve_line_thickness
+        Group = dissolve
+    }
+    CollectedScalarParameters[3] = { Value=1, Name=transition_area, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=emissive_intensity, Group=emissive }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

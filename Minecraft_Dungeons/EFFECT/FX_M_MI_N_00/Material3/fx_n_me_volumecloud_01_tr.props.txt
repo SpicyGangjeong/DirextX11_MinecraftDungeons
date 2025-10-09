@@ -1,0 +1,69 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_016'
+    ReferencedTextures[2] = Texture2D'fx_c_glow_001'
+}
+Expressions[179] =
+{
+    Expressions[21] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_0'
+    Expressions[62] = MaterialExpressionStaticSwitchParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_1'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_7'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_3'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_2'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_12'
+    Expressions[106] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_6'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_8'
+    Expressions[124] = MaterialExpressionVectorParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionvectorparameter_3'
+    Expressions[149] = MaterialExpressionStaticSwitchParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[156] = MaterialExpressionScalarParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionscalarparameter_9'
+    Expressions[158] = MaterialExpressionVectorParameter'fx_mi.fx_n_me_volumecloud_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=2.5, Name=uv_scale, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=in_apahradius, Group=None }
+    CollectedScalarParameters[2] = { Value=0.5, Name=sphere_offsety, Group=None }
+    CollectedScalarParameters[3] = { Value=0.5, Name=sphere_offsetx, Group=None }
+    CollectedScalarParameters[4] = { Value=0.1, Name=noisedissolve_srt, Group=None }
+    CollectedScalarParameters[5] = { Value=0.5, Name=out_apahradius, Group=None }
+    CollectedScalarParameters[6] = { Value=5, Name=halfalpha_pow, Group=None }
+    CollectedScalarParameters[7] = { Value=1, Name=alpha_str, Group=None }
+    CollectedScalarParameters[8] =
+    {
+        Value = 3
+        Name = halfalpha_eimissive_pow
+        Group = None
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1.5, B=5, A=1.2 }
+        Name = emissioncolor
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.02, G=0.02, B=0.02, A=1 }
+        Name = edgecolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

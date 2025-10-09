@@ -35,8 +35,6 @@ public: // MODEL_DESC
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 
-	//HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void* pDesc);
-	//HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag);
 #ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
 #endif // EDITOR_PROJECT
@@ -44,8 +42,6 @@ public: // MODEL_DESC
 
 
 private:
-	_uint					m_iNumTextures = { };
-
 	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
 
 	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
@@ -54,16 +50,13 @@ private:
 	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
 
-	//unordered_map<_wstring, ID3D11RasterizerState*>								m_mapRasterizerStates = {};
-	//unordered_map<_wstring, ID3D11BlendState*>									m_mapBlendStates = {};
-	//unordered_map<_wstring, ID3D11DepthStencilState*>							m_mapDepthStencilState = {};
-
-
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };
 
 private:
-	//HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& wstrRenderStateTag, void** ppOut);
+	HRESULT ParseTextureStreamToSRVs(_uint iNumTextures, const _tchar* pTextureFilePath, vector<ID3D11ShaderResourceView*>& Views);
+	HRESULT ParseTexturePathToSRVs(const _tchar* pTextureFolderPath, vector<ID3D11ShaderResourceView*>& Views);
+
 	class CCustomFont* Find_Font(const _wstring& strFontKey);
 	HRESULT Initialize();
 

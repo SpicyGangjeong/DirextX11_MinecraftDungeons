@@ -1,0 +1,97 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[7] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_softriver_01_n'
+    ReferencedTextures[1] = Texture2D'fx_d_moon_002_cl'
+    ReferencedTextures[2] = Texture2D'fx_b_decal_006'
+    ReferencedTextures[3] = Texture2D'fx_d_crackhole_01_cl'
+    ReferencedTextures[4] = Texture2D'fx_d_crackhole_02_cl'
+    ReferencedTextures[5] = Texture2D'fx_a_noise_014'
+    ReferencedTextures[6] = Texture2D'fx_a_fluid_003'
+}
+Expressions[298] =
+{
+    Expressions[102] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressionvectorparameter_1'
+    Expressions[106] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_0'
+    Expressions[155] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_14'
+    Expressions[170] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_12'
+    Expressions[187] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_10'
+    Expressions[205] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_8'
+    Expressions[223] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_6'
+    Expressions[240] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressiontexturesampleparameter2d_4'
+    Expressions[251] = MaterialExpressionVectorParameter'fx_m.fx_d_pa_gateofpetrania_wip_bk1.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.03
+CollectedTextureParameters[7] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_b_decal_006'
+        Name = 01.diffusetexturemap
+        Group = 02_diffuse
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=2.18678, G=2.3277, B=3, A=0.2 }
+        Name = 10.environmentcolor
+        Group = 05_specullar
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=0.3, B=0.3, A=0.2 }
+        Name = 50.mooncolor
+        Group = 02_diffuse
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

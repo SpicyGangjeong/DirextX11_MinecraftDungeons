@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[10] =
+{
+    ReferencedTextures[0] = Texture2D'fx_w_voldaik_rune'
+    ReferencedTextures[1] = Texture2D'fx_j_risingforce_01'
+    ReferencedTextures[2] = Texture2D'fx_d_normal_070_1'
+    ReferencedTextures[3] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[4] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[5] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[6] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[7] = Texture2D'fx_c_noise_009'
+    ReferencedTextures[8] = Texture2D'fx_d_noise_012'
+    ReferencedTextures[9] = Texture2D'fx_d_noise_035'
+}
+Expressions[181] =
+{
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionscalarparameter_0'
+    Expressions[50] = MaterialExpressionVectorParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionvectorparameter_0'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionscalarparameter_1'
+    Expressions[80] = MaterialExpressionVectorParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionvectorparameter_2'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionscalarparameter_2'
+    Expressions[120] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionscalarparameter_3'
+    Expressions[178] = MaterialExpressionVectorParameter'fx_m.fx_l_po_lazalam_phase_01.materialexpressionvectorparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity_add, Group=None }
+    CollectedScalarParameters[1] = { Value=10, Name=opacity, Group=None }
+    CollectedScalarParameters[2] = { Value=7, Name=flame_str, Group=None }
+    CollectedScalarParameters[3] = { Value=0.2, Name=noise_str2, Group=noise }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.1, G=0, B=0, A=1 }
+        Name = color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=0, B=0.1, A=1 }
+        Name = basecolor
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1.5, G=0.05, B=0.01, A=1 }
+        Name = color_a
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

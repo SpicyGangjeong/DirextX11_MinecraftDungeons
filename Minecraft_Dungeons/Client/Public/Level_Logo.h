@@ -16,7 +16,6 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	/* 이 레벨에서 쓰기위한 객체들을 생성한다. */
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_UI(const _wstring& strLayerTag);

@@ -94,6 +94,12 @@
     <Filter Include="02.GameObjects\CameraRail">
       <UniqueIdentifier>{7d5009c2-aa9d-410c-9790-6bf1579f6b22}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01.Level\05.EffectViewer">
+      <UniqueIdentifier>{149ffc9f-270a-41e7-8975-4bd03aa0cf9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\06.SkillStudio">
+      <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -198,6 +204,15 @@
     <ClInclude Include="..\Public\CameraRail.h">
       <Filter>02.GameObjects\CameraRail</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Level_EffectViewer.h">
+      <Filter>01.Level\05.EffectViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectObject.h">
+      <Filter>01.Level\05.EffectViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_SkillStudio.h">
+      <Filter>01.Level\06.SkillStudio</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -283,6 +298,15 @@
     <ClCompile Include="..\Private\CameraRail.cpp">
       <Filter>02.GameObjects\CameraRail</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\Level_EffectViewer.cpp">
+      <Filter>01.Level\05.EffectViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectObject.cpp">
+      <Filter>01.Level\05.EffectViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_SkillStudio.cpp">
+      <Filter>01.Level\06.SkillStudio</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Editor.rc">
@@ -299,6 +323,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="BlockMap.json">
+      <Filter>01.Level\02.MapViewer</Filter>
+    </None>
+    <None Include="BlockBitMapHEADER.py">
       <Filter>01.Level\02.MapViewer</Filter>
     </None>
   </ItemGroup>

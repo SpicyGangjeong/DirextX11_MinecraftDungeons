@@ -1,6 +1,5 @@
 ﻿#include "pch.h"
 #include "GamePlayCanvas.h"
-
 #include "GameInstance.h"
 #include "HotBarPannel.h"
 #include "InfoInstance.h"
@@ -32,7 +31,7 @@ void CGamePlayCanvas::UI_Update(_float fTimeDelta)
 	for (auto& iter : TempPannelList) {
 		iter->UI_Update(fTimeDelta);
 	}
-	Apply_RenderTexture();
+	Apply_RenderTextureScale();
 }
 
 void CGamePlayCanvas::UI_Late_Update(_float fTimeDelta)
@@ -64,7 +63,7 @@ HRESULT CGamePlayCanvas::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(&pArg))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Component<CShader>(g_iStaticLevel,
+	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
 		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
 		return E_FAIL;
@@ -82,6 +81,9 @@ HRESULT CGamePlayCanvas::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", &m_ProjMatrix))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return E_FAIL;
 	}
 	return S_OK;

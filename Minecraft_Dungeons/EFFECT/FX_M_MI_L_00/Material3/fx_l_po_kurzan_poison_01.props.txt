@@ -1,0 +1,131 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[9] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_risingforce_01'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_070_1'
+    ReferencedTextures[2] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[3] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[4] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[5] = Texture2D'fx_k_electric_01_1'
+    ReferencedTextures[6] = Texture2D'fx_d_electric_013_1'
+    ReferencedTextures[7] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[8] = Texture2D'fx_k_auraline_16'
+}
+Expressions[259] =
+{
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_0'
+    Expressions[107] = MaterialExpressionVectorParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionvectorparameter_3'
+    Expressions[112] = MaterialExpressionVectorParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionvectorparameter_0'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_2'
+    Expressions[124] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_3'
+    Expressions[163] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_12'
+    Expressions[164] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_13'
+    Expressions[171] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_14'
+    Expressions[172] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_15'
+    Expressions[173] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_16'
+    Expressions[175] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_kurzan_poison_01.materialexpressiontexturesampleparameter2d_3'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_17'
+    Expressions[184] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_kurzan_poison_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[186] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_18'
+    Expressions[187] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_po_kurzan_poison_01.materialexpressiontexturesampleparameter2d_5'
+    Expressions[191] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_19'
+    Expressions[192] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_20'
+    Expressions[206] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_21'
+    Expressions[210] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_22'
+    Expressions[211] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_23'
+    Expressions[252] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_4'
+    Expressions[254] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_5'
+    Expressions[255] = MaterialExpressionScalarParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionscalarparameter_6'
+    Expressions[258] = MaterialExpressionVectorParameter'fx_m.fx_l_po_kurzan_poison_01.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_auraline_16'
+        Name = mask_tex
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_auraline_16'
+        Name = mask_tex
+        Group = opacity
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_noise_002'
+        Name = opacity_tex
+        Group = opacity
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity_add, Group=None }
+    CollectedScalarParameters[1] = { Value=10, Name=flame_str, Group=None }
+    CollectedScalarParameters[2] = { Value=0.2, Name=noise_str2, Group=noise }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity_bias, Group=opacity }
+    CollectedScalarParameters[4] = { Value=0.5, Name=opacity_scale, Group=opacity }
+    CollectedScalarParameters[5] = { Value=1, Name=opacity_pow, Group=opacity }
+    CollectedScalarParameters[6] = { Value=2, Name=opacity_str, Group=opacity }
+    CollectedScalarParameters[7] = { Value=20, Name=mask_str, Group=opacity }
+    CollectedScalarParameters[8] = { Value=0.85, Name=mask_pow, Group=opacity }
+    CollectedScalarParameters[9] = { Value=0.85, Name=mask_pow, Group=opacity }
+    CollectedScalarParameters[10] = { Value=0.7, Name=opacity_tile_u, Group=opacity }
+    CollectedScalarParameters[11] = { Value=0.7, Name=opacity_tile_v, Group=opacity }
+    CollectedScalarParameters[12] = { Value=0.2, Name=flow_bias, Group=flow }
+    CollectedScalarParameters[13] = { Value=1, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[14] = { Value=0.65, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0.5
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0.15
+        Name = vignetting strength
+        Group = vignetting
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0.5
+        Name = vignetting hardness
+        Group = vignetting
+    }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.05, G=0, B=0, A=1 }
+        Name = color_a
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = color
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.4, G=0, B=0, A=1 }
+        Name = color_vignetting
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

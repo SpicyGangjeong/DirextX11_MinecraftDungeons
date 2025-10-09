@@ -1,0 +1,95 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_006'
+    ReferencedTextures[1] = Texture2D'fx_a_atypical_008'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_004'
+}
+Expressions[36] =
+{
+    Expressions[24] = MaterialExpressionVectorParameter'fx_m.fx_f_me_barrier_03_ad.materialexpressionvectorparameter_0'
+    Expressions[25] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_11'
+    Expressions[26] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_12'
+    Expressions[27] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_13'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_me_barrier_03_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_f_me_barrier_03_ad.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[7] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_004'
+        Name = emistexture1
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_004'
+        Name = emistexture2
+        Group = emissive
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_fire_006'
+        Name = emistexture3
+        Group = emissive
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_atypical_008'
+        Name = maskingtexture
+        Group = emissive
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = None
+        Name = distotionnormal
+        Group = distotion
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = None
+        Name = compdistotion1
+        Group = distotion
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = None
+        Name = compdistotion2
+        Group = distotion
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 100
+        Name = distotiondensity
+        Group = distotion
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=1.6, B=0.1, A=1 }
+        Name = emiscolor
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

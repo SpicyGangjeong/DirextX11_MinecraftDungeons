@@ -21,7 +21,7 @@ namespace Editor
 	const unsigned int			g_iWinSizeX = 1280;
 	const unsigned int			g_iWinSizeY = 720;
 
-	enum class LEVEL { STATIC, LOADING, BACKUP, LOGO, MAP, OBJECT, COMBINED, END };
+	enum class LEVEL { STATIC, LOADING, BACKUP, LOGO, MAP, OBJECT, COMBINED, EFFECT, END };
 
 	//충돌 오브젝트 그룹
 	enum class COLLIDABLEOBJECT { PLAYER, MONSTER, HOSTILE_HITBOX, ALLY_HITBOX, NEUTRAL_HITBOX, ENVIRIONMENT, NPC, ITEM, END };

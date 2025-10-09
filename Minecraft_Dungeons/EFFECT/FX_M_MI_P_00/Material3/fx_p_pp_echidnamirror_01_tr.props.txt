@@ -1,0 +1,101 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_p_mirror_sden_02_cl'
+    ReferencedTextures[1] = Texture2D'fx_a_decal_020_n'
+}
+Expressions[109] =
+{
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_24'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_20'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_19'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_18'
+    Expressions[69] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[74] = MaterialExpressionVectorParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionvectorparameter_4'
+    Expressions[78] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_4'
+    Expressions[88] = MaterialExpressionVectorParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionvectorparameter_1'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_3'
+    Expressions[95] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_29'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionscalarparameter_30'
+    Expressions[106] = MaterialExpressionVectorParameter'fx_m.fx_p_pp_echidnamirror_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_020_n'
+        Name = distortion texture
+        Group = distortion
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_p_mirror_sden_02_cl'
+        Name = main_tex
+        Group = mirror
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_p_mirror_sden_02_cl'
+        Name = main_tex
+        Group = mirror
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=0.2, Name=blur distance, Group=distortion }
+    CollectedScalarParameters[1] = { Value=0.6, Name=noise strength, Group=distortion }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.5
+        Name = texture y tiling
+        Group = distortion
+    }
+    CollectedScalarParameters[3] = { Value=3, Name=texture x tiling, Group=distortion }
+    CollectedScalarParameters[4] = { Value=0, Name=v_move, Group=mirror }
+    CollectedScalarParameters[5] = { Value=0.4, Name=distance, Group=mirror }
+    CollectedScalarParameters[6] = { Value=0.05, Name=v_move, Group=distortion }
+    CollectedScalarParameters[7] = { Value=0.2, Name=noise_distance, Group=distortion }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0, B=0, A=1 }
+        Name = screencolor
+        Group = distortion
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=0, A=1 }
+        Name = uv_scale
+        Group = mirror
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0, G=1, B=0, A=1 }
+        Name = aura_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

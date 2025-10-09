@@ -1,0 +1,109 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'tex.bg_rad_biackiss_tile_wall01_n_ksr'
+    ReferencedTextures[1] = Texture2D'tex.bg_rad_biackiss_tile_wall01_s_ksr'
+    ReferencedTextures[2] = Texture2D'fx_h_atypical_01_1'
+    ReferencedTextures[3] = Texture2D'tex.bg_rad_biackiss_tile_wall01_d_ksr'
+    ReferencedTextures[4] = Texture2D'fx_c_noise_009'
+}
+Expressions[145] =
+{
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_8'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_6'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_4'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_2'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_1'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionscalarparameter_0'
+    Expressions[102] = MaterialExpressionVectorParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionvectorparameter_7'
+    Expressions[119] = MaterialExpressionVectorParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionvectorparameter_0'
+    Expressions[138] = MaterialExpressionVectorParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionvectorparameter_5'
+    Expressions[142] = MaterialExpressionVectorParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionvectorparameter_2'
+    Expressions[143] = MaterialExpressionVectorParameter'fx_m.fx_x_me_viakisvessel_01_msk.materialexpressionvectorparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.1
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 2
+        Name = 13.wn.amplitute
+        Group = 10_worldpositionoffset
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.5
+        Name = 12.wn.timescale
+        Group = 10_worldpositionoffset
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 11.wn.frequency
+        Group = 10_worldpositionoffset
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 5
+        Name = 03.wpo.amplitute
+        Group = 10_worldpositionoffset
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.2
+        Name = 02.wpo.timescale
+        Group = 10_worldpositionoffset
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 2
+        Name = 01.wpo.frequency
+        Group = 10_worldpositionoffset
+    }
+}
+CollectedVectorParameters[5] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.8, G=0.4, B=0.1, A=1 }
+        Name = 22.emissiveveincolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=2, G=0, B=0.1, A=1 }
+        Name = 21.emissivecolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.05, G=0.3, B=0.5, A=2 }
+        Name = 03.rimcolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 01.diffusecolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=0.1, B=0, A=0.03 }
+        Name = 02.ssscolor
+        Group = 03_color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

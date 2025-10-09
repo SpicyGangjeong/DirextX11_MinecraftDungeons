@@ -1,0 +1,53 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_060_cl'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_043'
+    ReferencedTextures[2] = Texture2D'fx_m_flow_04_n'
+    ReferencedTextures[3] = Texture2D'fx_j_mirnoise_02'
+}
+Expressions[87] =
+{
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_0'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_1'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_2'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_3'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_4'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_5'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_6'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_7'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_8'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_9'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_10'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_j_worldchange_pp_01.materialexpressionscalarparameter_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=alpha, Group=None }
+    CollectedScalarParameters[2] = { Value=10, Name=alpha_edge, Group=None }
+    CollectedScalarParameters[3] = { Value=0.15, Name=disort, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=alpha_str, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=alpha_power, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=screen_power, Group=None }
+    CollectedScalarParameters[7] = { Value=1, Name=screen_bright, Group=None }
+    CollectedScalarParameters[8] = { Value=0.2, Name=speed, Group=None }
+    CollectedScalarParameters[9] = { Value=1, Name=phase, Group=None }
+    CollectedScalarParameters[10] = { Value=1, Name=depth_bright, Group=None }
+    CollectedScalarParameters[11] = { Value=1.35, Name=disortmap_size, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,48 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_016'
+    ReferencedTextures[1] = Texture2D'fx_c_cloud_002_cl'
+    ReferencedTextures[2] = Texture2D'fx_c_cloud_002_1_cl'
+    ReferencedTextures[3] = Texture2D'fx_c_cloud_014_n'
+}
+Expressions[61] =
+{
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionscalarparameter_7'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionscalarparameter_4'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionscalarparameter_2'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionscalarparameter_5'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionscalarparameter_1'
+    Expressions[59] = MaterialExpressionVectorParameter'fx_m.fx_n_pa_smoke_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.05, Name=cloudnoise, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=cloudstr, Group=None }
+    CollectedScalarParameters[2] = { Value=0.32, Name=shadowpos, Group=None }
+    CollectedScalarParameters[3] = { Value=-0.1, Name=cloudrange, Group=None }
+    CollectedScalarParameters[4] = { Value=0.05, Name=border_str, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.2, G=0.2, B=0.2, A=1 }
+        Name = shadowcolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

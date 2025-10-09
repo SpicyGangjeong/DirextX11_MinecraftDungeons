@@ -1,0 +1,100 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[1] = Texture2D'fx_a_trail_010'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_006'
+    ReferencedTextures[3] = Texture2D'fx_a_trail_006'
+}
+Expressions[43] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_a_tl_trail_06_mo.materialexpressionscalarparameter_19'
+    Expressions[4] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_8'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_a_tl_trail_06_mo.materialexpressionscalarparameter_16'
+    Expressions[8] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_19'
+    Expressions[12] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_12'
+    Expressions[16] = MaterialExpressionVectorParameter'fx_m.fx_a_tl_trail_06_mo.materialexpressionvectorparameter_3'
+    Expressions[18] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_11'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_1'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_a_tl_trail_06_mo.materialexpressiontexturesampleparameter2d_3'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_a_tl_trail_06_mo.materialexpressionscalarparameter_0'
+    Expressions[42] = MaterialExpressionVectorParameter'fx_m.fx_a_tl_trail_06_mo.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Modulate (4)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[6] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_trail_006'
+        Name = maskingtexture
+        Group = common
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = distotioncombine
+        Group = distotion
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = dissolveanddistotiont2
+        Group = common
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = dissolveanddistotiont1
+        Group = common
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_trail_010'
+        Name = emissive_texture
+        Group = None
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_a_trail_010'
+        Name = emissive_texture
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 100
+        Name = maskingtexturedensity
+        Group = common
+    }
+    CollectedScalarParameters[1] = { Value=1, Name=distotiondensity, Group=distotion }
+    CollectedScalarParameters[2] = { Value=5, Name=emissive_intensity, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.4, G=0.4, B=0, A=0 }
+        Name = dissolveanddistotionuv
+        Group = common
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = emissive_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,63 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[1] = Texture2D'fx_i_environment_001'
+}
+Expressions[60] =
+{
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_d_me_gprotection_01_ad.materialexpressionscalarparameter_0'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_gprotection_01_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[40] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_gprotection_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_gprotection_01_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_d_me_gprotection_01_ad.materialexpressionscalarparameter_1'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_d_me_gprotection_01_ad.materialexpressionscalarparameter_2'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_d_me_gprotection_01_ad.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = 06.uvdistortionmap
+        Group = 08_uvdistort
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_i_environment_001'
+        Name = 01.map
+        Group = 02_emission
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_i_environment_001'
+        Name = 01.map
+        Group = 02_emission
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] = { Value=150, Name=height, Group=07_additionalalpha }
+    CollectedScalarParameters[1] = { Value=1, Name=05.uvscale, Group=02_emission }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.85
+        Name = 07.distortstr
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[3] = { Value=0.1, Name=06.timescale, Group=02_emission }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}
