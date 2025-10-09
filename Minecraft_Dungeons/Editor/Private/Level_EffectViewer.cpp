@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "Level_EffectViewer.h"
 #include "GameInstance.h"
 #include "DebugCamera.h"
@@ -23,16 +23,20 @@ HRESULT CLevel_EffectViewer::Initialize()
 	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
 		return E_FAIL;
 	}
+	m_Meshes.reserve(EFFECT_MESH_CNT);
 	return S_OK;
 }
 
 void CLevel_EffectViewer::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pObject) {
+		DescribeObject();
+	}
 }
 
 HRESULT CLevel_EffectViewer::Render()
 {
-	SetWindowText(g_hWnd, TEXT("ÀÌÆåÆ®¿¡µðÅÍ·¹º§ÀÔ´Ï´Ù"));
+	SetWindowText(g_hWnd, TEXT("ì´íŽ™íŠ¸ì—ë””í„°ë ˆë²¨ìž…ë‹ˆë‹¤"));
 	Render_LoadOption();
 	return S_OK;
 }
@@ -116,12 +120,67 @@ HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath)
 	return S_OK;
 }
 
+HRESULT CLevel_EffectViewer::Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath)
+{
+	{
+		_string strFolder = pDiffuseTextureFolderPath;
+		_string strSearch = strFolder + "\\*";
+		{
+			WIN32_FIND_DATAA fileData{};
+			HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
+			if (hFindResult == INVALID_HANDLE_VALUE) {
+				return E_FAIL;
+			}
+			m_DiffuseTextureNames.reserve(128);
+			do {
+				if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+					continue; // ..í´ë” ë¬´ì‹œ
+				}
+				_string strName = fileData.cFileName;
+				_string strFull = strFolder + "\\" + strName;
+
+				m_DiffuseTextureNames.push_back(strFull);
+			} while (FindNextFileA(hFindResult, &fileData));
+			FindClose(hFindResult);
+			sort(m_DiffuseTextureNames.begin(), m_DiffuseTextureNames.end());
+			if (m_DiffuseTextureNames.empty()) {
+				return E_FAIL;
+			}
+		}
+	}
+	{
+		_string strFolder = pMaskingTextureFolderPath;
+		_string strSearch = strFolder + "\\*";
+		{
+			WIN32_FIND_DATAA fileData{};
+			HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
+			if (hFindResult == INVALID_HANDLE_VALUE) {
+				return E_FAIL;
+			}
+			m_MaskingTextureNames.reserve(128);
+			do {
+				if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+					continue; // ..í´ë” ë¬´ì‹œ
+				}
+				_string strName = fileData.cFileName;
+				_string strFull = strFolder + "\\" + strName;
+
+				m_MaskingTextureNames.push_back(strFull);
+			} while (FindNextFileA(hFindResult, &fileData));
+			FindClose(hFindResult);
+			sort(m_MaskingTextureNames.begin(), m_MaskingTextureNames.end());
+			if (m_MaskingTextureNames.empty()) {
+				return E_FAIL;
+			}
+		}
+	}
+	return S_OK;
+}
+
 HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene)
 {
 	_uint iNumMeshes = pAIScene->mNumMeshes;
 
-	vector<CMesh*>* pMeshes = m_pMeshes = new vector<CMesh*>;
-	pMeshes->reserve(iNumMeshes);
 	vector<CBone*> tempBoneVector = {};
 	_matrix tempMatrix = XMMatrixIdentity();
 	for (size_t i = 0; i < iNumMeshes; ++i)
@@ -132,16 +191,14 @@ HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene)
 			return E_FAIL;
 		}
 
-		pMeshes->push_back(pMesh);
+		m_Meshes.push_back(pMesh);
 	}
-	pMeshes->shrink_to_fit();
-	Create_Object();
 	return S_OK;
 }
 HRESULT CLevel_EffectViewer::Create_Object()
 {
 	CEffectObject::EFFECT_DESC Desc{};
-	Desc.pMeshCom = (*m_pMeshes)[0];
+	Desc.pMeshes = &m_Meshes;
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)&m_pObject))) {
 		return E_FAIL;
 	}
@@ -150,10 +207,49 @@ HRESULT CLevel_EffectViewer::Create_Object()
 void CLevel_EffectViewer::Render_LoadOption()
 {
 	GUI::Begin("LoadOption");
-	if (GUI::Button("Assimp_Load")) {
-		Assimp_Mesh_Load(m_szMeshPaths[2]);
+	if (nullptr != m_pObject) {
+		GUI::PushItemWidth(350.f);
+		{
+			GUI::ListBox("##MESH", m_pObject->Get_MeshIndex(), m_szMeshKeys, EFFECT_MESH_CNT);
+			GUI::ListBox("##PASS", m_pObject->Get_ShaderPassIndex(), m_szShaderPassKeys, ENUM_CLASS(SHADER_PASS_MESH::END));
+			GUI::ListBox("##DIFFUSE", m_pObject->Get_DiffuseTextureIndex(), [](void* data, int idx)->const char* {
+				return static_cast<vector<_string>*>(data)->at(idx).c_str();
+				}, &m_DiffuseTextureNames, (_int)m_DiffuseTextureNames.size());
+			GUI::ListBox("##MASKING", m_pObject->Get_MaskingTextureIndex(), [](void* data, int idx)->const char* {
+				return static_cast<vector<_string>*>(data)->at(idx).c_str();
+				}, &m_MaskingTextureNames, (_int)m_MaskingTextureNames.size());
+		}
+		GUI::PopItemWidth();
+	}
+	else {
+		if (GUI::Button("Assimp_Load")) {
+			Load_TextureNames(m_szTexturePaths[0], m_szTexturePaths[1]);
+			for (int i = 0; i < EFFECT_MESH_CNT; ++i) {
+				Assimp_Mesh_Load(m_szMeshPaths[i]);
+			}
+			Create_Object();
+		}
 	}
 	GUI::End();
+}
+void CLevel_EffectViewer::DescribeObject()
+{
+	GUI::Begin("Effect");
+	GUI::PushID(0);
+	if (GUI::Button("SaveObject")) {
+
+	}
+	m_pObject->Describe_Entity();
+	GUI::PopID();
+	GUI::End();
+}
+HRESULT CLevel_EffectViewer::Save_Object()
+{
+	return E_NOTIMPL;
+}
+HRESULT CLevel_EffectViewer::Load_Object()
+{
+	return E_NOTIMPL;
 }
 CLevel_EffectViewer* CLevel_EffectViewer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
@@ -172,5 +268,7 @@ void CLevel_EffectViewer::Free()
 {
 	__super::Free();
 
-
+	for (int i = 0; i < m_Meshes.size(); ++i) {
+		SAFE_RELEASE(m_Meshes[i]);
+	}
 }

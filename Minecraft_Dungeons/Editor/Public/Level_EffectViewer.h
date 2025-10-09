@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Editor_Define.h"
 #include "Level.h"
@@ -24,32 +24,66 @@ private:
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
 	_bool							m_bSaved = { false };
-	_string item_Log = "LOG\n";
+	_string			item_Log = "LOG\n";
+	const char* const m_szTexturePaths[2] = {
+		"../Bin/Resources/Effect/Diffuse/",
+		"../Bin/Resources/Effect/Masking/",
+	};
+
 	const char* const m_szMeshPaths[EFFECT_MESH_CNT] = {
 		/*00*/	"../Bin/Resources/Effect/Meshes/circle_trail.fbx",
-		/*00*/	"../Bin/Resources/Effect/Meshes/dash_trail.fbx",
-		/*00*/	"../Bin/Resources/Effect/Meshes/shadow_dot_trail.fbx",
+		/*01*/	"../Bin/Resources/Effect/Meshes/dash_trail.fbx",
+		/*02*/	"../Bin/Resources/Effect/Meshes/shadow_dot_trail.fbx",
+		/*03*/	"../Bin/Resources/Effect/Meshes/fm_a_lightning_002.fbx",
+		/*04*/	"../Bin/Resources/Effect/Meshes/fm_j_lightning_01.fbx",
+		/*05*/	"../Bin/Resources/Effect/Meshes/fm_h_circle_01_1.fbx",
+		/*06*/	"../Bin/Resources/Effect/Meshes/sk_drp_dagger_01.fbx",
+		/*07*/	"../Bin/Resources/Effect/Meshes/fm_m_drp_001.fbx",
+		/*08*/	"../Bin/Resources/Effect/Meshes/sk_n_drp_cloneblow_dash_01.fbx",
 	};
 
 	const char* const m_szMeshKeys[EFFECT_MESH_CNT] = {
 		/*00*/		"Mesh_Trail_Circle",
-		/*00*/		"Mesh_Trail_Dash",
-		/*00*/		"Mesh_Trail_ShadowDot",
+		/*01*/		"Mesh_Trail_Dash",
+		/*02*/		"Mesh_Trail_ShadowDot",
+		/*03*/		"Mesh_Lightning_Start",
+		/*04*/		"Mesh_Lightning_Straight",
+		/*05*/		"Mesh_Circle_Plate",
+		/*06*/		"Mesh_DRP_Dagger",
+		/*07*/		"Mesh_DRP_Praise",
+		/*08*/		"Mesh_DRP_Dash",
+	};
+
+	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_MESH::END)] = {
+		"DEFAULT",
+		"NOCULL",
+		"CUBE",
+		"ALPHABLEND",
+		"EFFECT_MASKING",
+		"EFFECT_DIFFUSE"
 	};
 
 private:
-	vector<CMesh*>* m_pMeshes = { nullptr };
-	class CEffectObject* m_pObject = { nullptr };
+	vector<CMesh*>			m_Meshes = {};
+	vector<_string>			m_DiffuseTextureNames = {};
+	vector<_string>			m_MaskingTextureNames = {};
+	class CEffectObject*	m_pObject = { nullptr };
+
 private:
 	virtual HRESULT Initialize() override;
 	void	Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
+
 private:
 	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath);
+	HRESULT Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath);
 	HRESULT Ready_Meshes(const aiScene* pAIScene);
 	HRESULT Create_Object();
 	void Render_LoadOption();
+	void DescribeObject();
+	HRESULT Save_Object();
+	HRESULT Load_Object();
 public:
 	static CLevel_EffectViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual void Free() override;

@@ -158,12 +158,16 @@ public:
 		"DAMMAGABLE",
 	};
 
+	const char* const m_szEffectElementsPath = {
+		"../Bin/Resources/Effect/Elements/"
+	};
+	const char* const m_szEffectPath = {
+		"../Bin/Resources/Effect/FX/"
+	};
+
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
-
-
-
 
 public:
 	void DecodeJson_Level(_string strPath);

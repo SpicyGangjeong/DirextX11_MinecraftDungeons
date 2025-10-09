@@ -112,7 +112,7 @@ technique11 PosTexTechnique11
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
     }
-    pass UVRotationPass
+    pass UVMovePass
     {
         SetRasterizerState(RS_Nocull);
         SetDepthStencilState(DSS_None, 0);

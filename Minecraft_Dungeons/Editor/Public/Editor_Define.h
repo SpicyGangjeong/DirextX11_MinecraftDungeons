@@ -35,21 +35,14 @@ namespace Editor
 		MOBSPAWNER,
 		REDSTONEMONSTROSITY,
 	};
-		//case 0:
-		//	hr = GenerateProps();
-		//	break;
-		//case 1:
-		//	hr = GeneratePlayer();
-		//	break;
-		//case 2:
-		//	hr = GenerateMonsters();
-		//	break;
-		//case 3:
-		//	hr = GeneratePortal();
-		//	break;
-		//case 4:
-		//	hr = GenerateCamera();
-		//	break;
+
+
+	enum class SHADER_PASS_ANIM { DEFAULT, NOCULL, END };
+	enum class SHADER_PASS_CUBE { DEFAULT, END };
+	enum class SHADER_PASS_MESH { DEFAULT, NOCULL, CUBE, ALPHABLEND, EFFECT_MASKING, EFFECT_DIFFUSE, END };
+	enum class SHADER_PASS_NORTEX { DEFAULT, TERRAIN, END };
+	enum class SHADER_PASS_POSPARTICLE { EXPLOSION, END };
+	enum class SHADER_PASS_POSTEX { DEFAULT, SCISSOR, UI, UVMOVE, END };
 }
 
 using namespace Editor;

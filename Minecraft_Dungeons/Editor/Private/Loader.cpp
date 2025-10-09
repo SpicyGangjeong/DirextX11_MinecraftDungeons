@@ -286,12 +286,12 @@ HRESULT CLoader::Loading_For_Effect()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Effect/Diffuse/fire%d.png"), TEXT("Fire"), 5))) {
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Diffuse/"), TEXT("Diffuse"), 1))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Effect/Diffuse/ShadowDot%d.png"), TEXT("ShadowDot"), 6))) {
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Masking/"), TEXT("Masking"), 1))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");

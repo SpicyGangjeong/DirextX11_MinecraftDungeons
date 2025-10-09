@@ -5,6 +5,8 @@ matrix g_matWorld, g_matView, g_matProj;
 
 float g_fFar;
 float g_fTime;
+float g_fDeltaU;
+float g_fDeltaV;
 
 texture2D g_DiffuseTexture;
 texture2D g_MaskingTexture;
@@ -105,19 +107,34 @@ VS_OUT_EFFECT VS_EFFECT(VS_IN In)
     return Out;
 }
 
-PS_OUT_EFFECT PS_EFFECT(PS_IN_EFFECT In)
+PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
 {
     PS_OUT_EFFECT Out;
     
     float2 uv = In.vTexcoord;
-    //uv.x += g_fTime;
-    //float fAngle = g_fTime; // 회전 속도
-    //float s = sin(fAngle);
-    //float c = cos(fAngle);
-    //float2x2 rotMat = float2x2(c, -s, s, c);
-    //uv = mul(uv - 0.5f, rotMat) + 0.5f;
+    uv.x += g_fDeltaU * g_fTime;
+    uv.y += g_fDeltaV * g_fTime;
+
     vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
     vector vMasking = g_MaskingTexture.Sample(DefaultSampler, uv);
+    clip(vMasking.r - 0.01f);
+
+    vDiffuse.a = vDiffuse.a * vMasking.r;
+    Out.vColor = vDiffuse;
+    
+    return Out;
+}
+
+PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
+{
+    PS_OUT_EFFECT Out;
+    
+    float2 uv = In.vTexcoord;
+    uv.x += g_fDeltaU * g_fTime;
+    uv.y += g_fDeltaV * g_fTime;
+
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, uv);
+    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
     clip(vMasking.r - 0.01f);
 
     vDiffuse.a = vDiffuse.a * vMasking.r;
@@ -169,13 +186,22 @@ technique11 MeshTechnique11
     }
 
 
-    pass EffectPass // 4
+    pass EffectPass_MASKING // 4
     {
         SetRasterizerState(RS_Nocull);
         SetDepthStencilState(DSS_None, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_EFFECT();
+        PixelShader = compile ps_5_0 PS_EFFECT_MASKING();
+    }
+    pass EffectPass_DIFFUSE // 5
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_EFFECT();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_EFFECT_DIFFUSE();
     }
 }

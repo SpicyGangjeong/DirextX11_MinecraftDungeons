@@ -196,7 +196,7 @@ HRESULT CAsset_Manager::ParseTexturePathToSRVs(const _tchar* pTextureFolderPath,
         files.reserve(128);
         do {
             if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-                continue; // 서브폴더 무시
+                continue; // ..폴더 무시
             }
             _wstring wstrName = fileData.cFileName;
             _wstring wstrFull = wstrFolder + L"\\" + wstrName;
