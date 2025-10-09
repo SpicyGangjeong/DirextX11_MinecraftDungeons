@@ -20,7 +20,7 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
 HRESULT CAsset_Manager::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
     if (nullptr != Find_Font(wstrFontKey)) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     CCustomFont* pFont = CCustomFont::Create(m_pDevice, m_pContext, pFontFilePath);
     if (nullptr == pFont) {
@@ -35,7 +35,7 @@ HRESULT CAsset_Manager::Render_Font(const _wstring& wstrFontKey, const _tchar* p
 {
     CCustomFont* pFont = Find_Font(wstrFontKey);
     if (nullptr == pFont) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
 
     return pFont->Render_Font(pText, vPosition, vColor);
@@ -154,7 +154,7 @@ HRESULT CAsset_Manager::Load_SRV(const _char* szPath, ID3D11ShaderResourceView**
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     vector<ID3D11ShaderResourceView*>* pViews = new vector<ID3D11ShaderResourceView*>();
 
@@ -256,12 +256,11 @@ vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(const _wstring&
     return (*iter).second;
 }
 
-HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+HRESULT CAsset_Manager::Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
-
-    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Effects(wstrEffectKey);
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Shader_Effects(wstrEffectKey);
     if (nullptr != pShaderInfo) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     ID3DX11Effect* pEffect = { nullptr };
     UINT HLSLFlags = 0;
@@ -318,16 +317,16 @@ HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstri
     }
 
     pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> Result = { pEffect, pLayouts };
-    m_mapEffects.emplace(wstrEffectKey, Result);
+    m_mapShaderEffects.emplace(wstrEffectKey, Result);
 
     return S_OK;
 }
 
 
-pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Effects(const _wstring& wstrEffectKey)
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Shader_Effects(const _wstring& wstrEffectKey)
 {
-    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.find(wstrEffectKey);
-    if (iter == m_mapEffects.end()) {
+    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapShaderEffects.find(wstrEffectKey);
+    if (iter == m_mapShaderEffects.end()) {
         return nullptr;
     }
     return &(*iter).second;
@@ -351,7 +350,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
 {
     MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
     if (pDesc != nullptr) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     pDesc = new MODEL_DESC;
 
@@ -463,10 +462,51 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC
 {
     MODEL_DESC* pSearchDesc = Find_Model_Desc(wstrModelKey);
     if (pSearchDesc != nullptr) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     m_mapModelDescription.emplace(wstrModelKey, pDesc);
     return S_OK;
+}
+HRESULT CAsset_Manager::Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey)
+{
+    EFFECT_DESC* pDesc = Find_GamePlay_Effect(wstrEffectKey);
+    if (nullptr != pDesc) {
+        return E_UNEXPECTED;
+    }
+    pDesc = new EFFECT_DESC;
+    EFFECT_RESOURCES_PATHS Paths = {};
+    { // 파일 읽기
+        HANDLE hFile = CreateFile(CMyTools::ToWstring(pEffectFilePath).c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (0 == hFile) {
+            return E_FAIL;
+        }
+        DWORD	dwByte = { 0 };
+        if (!ReadFile(hFile, &pDesc->Info, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        if (!ReadFile(hFile, &Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        pDesc->Resources.pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
+        if (nullptr == pDesc->Resources.pMesh) {
+            return E_FAIL;
+        }
+        CloseHandle(hFile);
+    }
+    Load_SRV(Paths.szDiffuseTexturePath, &pDesc->Resources.pDiffuseSRV);
+    Load_SRV(Paths.szMaskingTexturePath, &pDesc->Resources.pMaskingSRV);
+
+    m_mapGamePlayEffectDescription.emplace(wstrEffectKey, pDesc);
+
+    return S_OK;
+}
+EFFECT_DESC* CAsset_Manager::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
+{
+    unordered_map<_wstring, EFFECT_DESC*>::iterator iter = m_mapGamePlayEffectDescription.find(wstrEffectKey);
+    if (iter == m_mapGamePlayEffectDescription.end()) {
+        return nullptr;
+    }
+    return (*iter).second;
 }
 #endif
 CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)
@@ -514,9 +554,9 @@ void CAsset_Manager::Free()
             vector<CCell*>::iterator vecIter = pCells->begin();
             for (; vecIter != pCells->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                //if (dwCount != 0) {
-                //    assert(false);
-                //}
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pCells->erase(vecIter);
             }
             pCells->clear();
@@ -532,9 +572,9 @@ void CAsset_Manager::Free()
             vector<ID3D11ShaderResourceView*>::iterator vecIter = pTextures->begin();
             for (; vecIter != pTextures->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                //if (dwCount != 0) {
-                //    assert(false);
-                //}
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pTextures->erase(vecIter);
             }
             pTextures->clear();
@@ -544,29 +584,29 @@ void CAsset_Manager::Free()
         m_mapSRVs.clear();
     }
     { // Release ShaderInfo
-        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.begin();
-        for (; iter != m_mapEffects.end();) {
+        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapShaderEffects.begin();
+        for (; iter != m_mapShaderEffects.end();) {
             pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> pairShaderInfo = (*iter).second;
             vector<ID3D11InputLayout*>::iterator vecIter = pairShaderInfo.second->begin();
             for (; vecIter != pairShaderInfo.second->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                //if (dwCount != 0) {
-                //    assert(false);
-                //}
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pairShaderInfo.second->erase(vecIter);
             }
             pairShaderInfo.second->clear();
             dwCount = SAFE_RELEASE(pairShaderInfo.first);
-            //if (dwCount != 0) {
-            //    assert(false);
-            //}
+            if (dwCount != 0) {
+                assert(false);
+            }
             if (pairShaderInfo.second->size() > 0) {
                 assert(false);
             }
             Safe_Delete(pairShaderInfo.second);
-            iter = m_mapEffects.erase(iter);
+            iter = m_mapShaderEffects.erase(iter);
         }
-        m_mapEffects.clear();
+        m_mapShaderEffects.clear();
     }
     { // Release Models
         unordered_map<_wstring, MODEL_DESC*>::iterator outIter = m_mapModelDescription.begin();
@@ -576,9 +616,9 @@ void CAsset_Manager::Free()
                 vector<CMesh*>::iterator vecIter = pMeshes->begin();
                 for (; vecIter != pMeshes->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMeshes->erase(vecIter);
                 }
                 pMeshes->clear();
@@ -589,9 +629,9 @@ void CAsset_Manager::Free()
                 vector<CMaterial*>::iterator vecIter = pMaterials->begin();
                 for (; vecIter != pMaterials->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMaterials->erase(vecIter);
                 }
                 pMaterials->clear();
@@ -602,9 +642,9 @@ void CAsset_Manager::Free()
                 vector<CBone*>::iterator vecIter= pBones->begin();
                 for (; vecIter != pBones->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pBones->erase(vecIter);
                 }
                 pBones->clear();
@@ -618,7 +658,32 @@ void CAsset_Manager::Free()
         }
         m_mapModelDescription.clear();
     }
-
+    { // EFFECT
+        unordered_map<_wstring, EFFECT_DESC*>::iterator iter = m_mapGamePlayEffectDescription.begin();
+        for (; iter != m_mapGamePlayEffectDescription.end();) {
+            EFFECT_RESOURCES* pRersources = &((*iter).second)->Resources;
+            { // Meshes
+                dwCount = SAFE_RELEASE(pRersources->pMesh);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // DIFFUSE
+                dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // MASKING
+                dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            Safe_Delete((*iter).second);
+        }
+        m_mapGamePlayEffectDescription.clear();
+    }
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);
 }

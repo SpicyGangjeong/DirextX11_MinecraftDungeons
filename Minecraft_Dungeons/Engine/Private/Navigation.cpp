@@ -30,7 +30,7 @@ HRESULT CNavigation::Initialize(void* pArg)
 	}
 
 #ifdef _DEBUG
-	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Effects(TEXT("FX_CELL")));
+	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, m_pGameInstance->Find_Shader_Effects(TEXT("FX_CELL")));
 	if (nullptr == m_pShader){
 		return E_FAIL;
 	}

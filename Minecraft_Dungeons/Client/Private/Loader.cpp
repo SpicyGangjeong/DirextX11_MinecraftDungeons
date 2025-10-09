@@ -157,15 +157,15 @@ HRESULT CLoader::Loading_For_Logo()
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
 		FX_NORTEX, VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
 		FX_MESH, VTXMESH::Elements, VTXMESH::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
 		FX_ANIMMESH, VTXANIMMESH::Elements, VTXANIMMESH::iNumElements))) {
 		return E_FAIL;
 	}
@@ -173,7 +173,7 @@ HRESULT CLoader::Loading_For_Logo()
 	memcpy(CombinedDesc, VTXBLOCK::Elements, sizeof(VTXBLOCK::Elements));
 	memcpy(CombinedDesc + VTXBLOCK::iNumElements, tagCHUNKBLOCK::Elements, sizeof(tagCHUNKBLOCK::Elements));
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
 		FX_CUBEMESH, CombinedDesc, VTXBLOCK::iNumElements + tagCHUNKBLOCK::iNumElements))) {
 		return E_FAIL;
 	}
@@ -394,7 +394,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
 		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
 		return E_FAIL;
 	}

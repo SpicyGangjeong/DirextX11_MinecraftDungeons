@@ -25,9 +25,9 @@ public: // TEXTURE
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(const _wstring& wstrTextureKey);
 
-public: // EFFECTS
-	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
-	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
+public: // SHADER_EFFECTS
+	HRESULT Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Shader_Effects(const _wstring& wstrEffectKey);
 
 public: // SOUNDS
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
@@ -40,7 +40,9 @@ public: // MODEL_DESC
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
 #endif // EDITOR_PROJECT
 
-
+public:
+	HRESULT Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey);
+	EFFECT_DESC* Find_GamePlay_Effect(const _wstring& wstrEffectKey);
 
 private:
 	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
@@ -48,8 +50,9 @@ private:
 	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
 
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
-	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription= {};
-	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapEffects = {};
+	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription = {};
+	unordered_map<_wstring, EFFECT_DESC*>										m_mapGamePlayEffectDescription = {};
+	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapShaderEffects = {};
 
 	ID3D11Device* m_pDevice = { nullptr };
 	ID3D11DeviceContext* m_pContext = { nullptr };

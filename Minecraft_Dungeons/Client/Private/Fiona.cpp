@@ -96,7 +96,7 @@ HRESULT CFiona::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(TEXT("FX_ANIMMESH"))))) {
+		m_pGameInstance->Find_Shader_Effects(TEXT("FX_ANIMMESH"))))) {
 		return E_FAIL;
 	}
 

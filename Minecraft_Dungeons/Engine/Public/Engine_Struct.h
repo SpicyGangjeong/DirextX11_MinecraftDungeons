@@ -190,7 +190,32 @@ struct LERPDESC {
 	tagKeyFrame tagKeyFrame;
 };
 
-
+typedef struct tagEffectInitializeDesc {
+	_int		iCurrentShaderPass = { 4 };
+	_float4x4	matInitialTransform = { };
+	_float		fMaximumTime = { 1.f };
+	_float		fAccumulatedTime = { 0.f };
+	_float		fDeltaU = { 0.f };
+	_float		fDeltaV = { 0.f };
+	_float3		vDeltaScale = { 0.f, 0.f, 0.f };
+	_float3		vDeltaTranslation = { 0.f, 0.f, 0.f };
+	_float3		vDeltaRotation = { 0.f, 0.f, 0.f };
+	_bool		bRepeat = { true };
+}EFFECT_INITIALIZE_DESC;
+typedef struct tagEffectResourcesPaths {
+	_char	szMeshPath[MAX_PATH] = {};
+	_char	szDiffuseTexturePath[MAX_PATH] = {};
+	_char	szMaskingTexturePath[MAX_PATH] = {};
+}EFFECT_RESOURCES_PATHS;
+struct EFFECT_RESOURCES {
+	class CMesh* pMesh = { nullptr };
+	ID3D11ShaderResourceView* pDiffuseSRV = { nullptr };
+	ID3D11ShaderResourceView* pMaskingSRV = { nullptr };
+};
 	
+struct EFFECT_DESC {
+	EFFECT_INITIALIZE_DESC Info{};
+	EFFECT_RESOURCES Resources{};
+};
 
 NS_END

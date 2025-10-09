@@ -99,15 +99,16 @@ public:
 	HRESULT Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
-	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
-	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
+	HRESULT Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Shader_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 #ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
 #endif // EDITOR_PROJECT
-
+	HRESULT Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey);
+	EFFECT_DESC* Find_GamePlay_Effect(const _wstring& wstrEffectKey);
 #pragma endregion
 
 #pragma region KEY_MANAGER

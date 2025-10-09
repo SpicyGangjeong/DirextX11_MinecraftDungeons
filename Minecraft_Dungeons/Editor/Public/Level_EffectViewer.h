@@ -65,7 +65,7 @@ private:
 	vector<ID3D11ShaderResourceView*>* m_pMaskingSRVs = {};
 	vector<_string>			m_DiffuseTextureNames = {};
 	vector<_string>			m_MaskingTextureNames = {};
-	class CEffectObject*	m_pEffect = { nullptr };
+	class CEffectDummyObject*	m_pEffect = { nullptr };
 
 	_int		m_iCurrentMeshIndex = { 0 };
 	_int		m_iMaskingTextureIndex = { 0 };

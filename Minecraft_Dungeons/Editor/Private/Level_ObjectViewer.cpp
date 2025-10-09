@@ -278,7 +278,7 @@ HRESULT CLevel_ObjectViewer::Create_Model()
 		/* Com_Shader */
 		if (FAILED(m_pSelectedObject->Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 			&m_pSelectedObject->m_pShaderCom,
-			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			m_pGameInstance->Find_Shader_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
 			return E_FAIL;
 		}
 		/* Com_Model */

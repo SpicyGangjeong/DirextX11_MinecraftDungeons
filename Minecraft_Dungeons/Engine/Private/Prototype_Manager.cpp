@@ -86,11 +86,11 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 
 HRESULT CPrototype_Manager::Ready_EngineAssets()
 {
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
 		TEXT("FX_DEFERRED"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}

@@ -343,7 +343,7 @@ HRESULT CRenderer::Initialize()
 	}
 
 	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, 
-		m_pGameInstance->Find_Effects(TEXT("FX_DEFERRED")), nullptr);
+		m_pGameInstance->Find_Shader_Effects(TEXT("FX_DEFERRED")), nullptr);
 	if (nullptr == m_pShader){
 		return E_FAIL;
 	}

@@ -346,14 +346,14 @@ vector<ID3D11ShaderResourceView*>* CGameInstance::Find_Textures(_wstring wstrTex
 	return m_pAsset_Manager->Find_Textures(wstrTextureKey);
 }
 
-HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+HRESULT CGameInstance::Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
-	return m_pAsset_Manager->Load_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
+	return m_pAsset_Manager->Load_Shader_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
 }
 
-pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Effects(const _wstring& wstrEffectKey)
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Shader_Effects(const _wstring& wstrEffectKey)
 {
-	return m_pAsset_Manager->Find_Effects(wstrEffectKey);
+	return m_pAsset_Manager->Find_Shader_Effects(wstrEffectKey);
 }
 
 HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
@@ -374,8 +374,16 @@ HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC*
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
-
 #endif
+HRESULT CGameInstance::Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey)
+{
+	return m_pAsset_Manager->Load_GamePlay_Effect(pEffectFilePath, wstrEffectKey);
+}
+EFFECT_DESC* CGameInstance::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
+{
+	return m_pAsset_Manager->Find_GamePlay_Effect(wstrEffectKey);
+}
+
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {

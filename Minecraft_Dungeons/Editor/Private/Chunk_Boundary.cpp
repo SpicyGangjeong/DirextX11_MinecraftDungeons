@@ -113,7 +113,7 @@ HRESULT CChunk_Boundary::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_NORTEX)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_NORTEX)))) {
 		return E_FAIL;
 	}
 

@@ -78,7 +78,7 @@ HRESULT			CPlayerHpBarPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 

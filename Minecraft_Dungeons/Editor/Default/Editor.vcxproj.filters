@@ -207,7 +207,7 @@
     <ClInclude Include="..\Public\Level_EffectViewer.h">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectObject.h">
+    <ClInclude Include="..\Public\EffectDummyObject.h">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_SkillStudio.h">
@@ -301,7 +301,7 @@
     <ClCompile Include="..\Private\Level_EffectViewer.cpp">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectObject.cpp">
+    <ClCompile Include="..\Private\EffectDummyObject.cpp">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_SkillStudio.cpp">

@@ -1,23 +1,23 @@
 ﻿#include "pch.h"
-#include "EffectObject.h"
+#include "EffectDummyObject.h"
 #include "GameInstance.h"
 
-CEffectObject::CEffectObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CEffectDummyObject::CEffectDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
 {
 
 }
-CEffectObject::CEffectObject(const CEffectObject& rhs)
+CEffectDummyObject::CEffectDummyObject(const CEffectDummyObject& rhs)
 	:CGameObject(rhs)
 {
 
 }
 
-void CEffectObject::Priority_Update(_float fTimeDelta)
+void CEffectDummyObject::Priority_Update(_float fTimeDelta)
 {
 
 }
-void CEffectObject::Update(_float fTimeDelta)
+void CEffectDummyObject::Update(_float fTimeDelta)
 {
 	m_Desc.fAccumulatedTime += fTimeDelta;
 	if (m_Desc.fAccumulatedTime >= m_Desc.fMaximumTime) {
@@ -32,14 +32,14 @@ void CEffectObject::Update(_float fTimeDelta)
 	ApplyDelta(fTimeDelta);
 
 }
-void CEffectObject::Late_Update(_float fTimeDelta)
+void CEffectDummyObject::Late_Update(_float fTimeDelta)
 {
 	if (nullptr != m_pDiffuseSRV && nullptr != m_pMaskingSRV && nullptr != m_pMesh) {
 		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
-HRESULT CEffectObject::Render()
+HRESULT CEffectDummyObject::Render()
 {
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
@@ -62,7 +62,7 @@ HRESULT CEffectObject::Render()
 	return S_OK;
 }
 
-HRESULT CEffectObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+HRESULT CEffectDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	WriteFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr);
 	WriteFile(hFile, &m_Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr);
@@ -71,7 +71,7 @@ HRESULT CEffectObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	return m_pMesh->SaveAsBinary(hFile, dwByte);
 }
-HRESULT CEffectObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
+HRESULT CEffectDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
 	if (!ReadFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
@@ -101,7 +101,7 @@ HRESULT CEffectObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	m_pGameInstance->Load_SRV(m_Paths.szMaskingTexturePath, &m_pMaskingSRV);
 	return S_OK;
 }
-void CEffectObject::Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh)
+void CEffectDummyObject::Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh)
 {
 	SAFE_RELEASE(m_pMesh);
 	strcpy_s(m_Paths.szMeshPath, sizeof(_char) * MAX_PATH, szMeshPath);
@@ -109,12 +109,12 @@ void CEffectObject::Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh)
 	SAFE_ADDREF(m_pMesh);
 }
 
-_int* CEffectObject::Get_ShaderPassIndex()
+_int* CEffectDummyObject::Get_ShaderPassIndex()
 {
 	return &m_Desc.iCurrentShaderPass;
 }
 
-void CEffectObject::Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV)
+void CEffectDummyObject::Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV)
 {
 	SAFE_RELEASE(m_pDiffuseSRV);
 	strcpy_s(m_Paths.szDiffuseTexturePath, sizeof(_char) * MAX_PATH, szTexturePath);
@@ -122,7 +122,7 @@ void CEffectObject::Set_DiffuseTexturePath(const _char* const szTexturePath, ID3
 	SAFE_ADDREF(m_pDiffuseSRV);
 }
 
-void CEffectObject::Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV)
+void CEffectDummyObject::Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV)
 {
 	SAFE_RELEASE(m_pMaskingSRV);
 	strcpy_s(m_Paths.szMaskingTexturePath, sizeof(_char) * MAX_PATH, szTexturePath);
@@ -130,11 +130,11 @@ void CEffectObject::Set_MaskingTexturePath(const _char* const szTexturePath, ID3
 	SAFE_ADDREF(m_pMaskingSRV);
 }
 
-HRESULT CEffectObject::Initialize_Prototype()
+HRESULT CEffectDummyObject::Initialize_Prototype()
 {
 	return S_OK;
 }
-HRESULT CEffectObject::Initialize(void* pArg)
+HRESULT CEffectDummyObject::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
@@ -145,7 +145,7 @@ HRESULT CEffectObject::Initialize(void* pArg)
 
 	return S_OK;
 }
-HRESULT CEffectObject::Bind_ShaderResources()
+HRESULT CEffectDummyObject::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
@@ -170,7 +170,7 @@ HRESULT CEffectObject::Bind_ShaderResources()
 	}
 	return S_OK;
 }
-HRESULT CEffectObject::Ready_Components(void* pArg)
+HRESULT CEffectDummyObject::Ready_Components(void* pArg)
 {
 	{
 		CTransform::TRANSFORM_DESC Desc{};
@@ -184,7 +184,7 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 	{
 		/* Com_Shader */
 		if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel, &m_pShaderCom,
-			m_pGameInstance->Find_Effects(FX_MESH)))) {
+			m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
 			return E_FAIL;
 		}
 	}
@@ -194,13 +194,13 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 
 
 
-void CEffectObject::RepeatEffect()
+void CEffectDummyObject::RepeatEffect()
 {
 	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Desc.matInitialTransform));
 	m_Desc.fAccumulatedTime = 0.f;
 }
 
-void CEffectObject::ApplyDelta(_float fDeltaTime)
+void CEffectDummyObject::ApplyDelta(_float fDeltaTime)
 {
 	_matrix matCurrent = m_pTransformCom->Get_XMWorldMatrix();
 	_vector vScale{}, vRotq{}, vTrans{};
@@ -223,33 +223,33 @@ void CEffectObject::ApplyDelta(_float fDeltaTime)
 	m_pTransformCom->Set_WorldMatrix(matCurrent);
 }
 
-CEffectObject* CEffectObject::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CEffectDummyObject* CEffectDummyObject::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CEffectObject* pInstance = new CEffectObject(pDevice, pContext);
+	CEffectDummyObject* pInstance = new CEffectDummyObject(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CEffectObject");
+		MSG_BOX("Failed to Created : CEffectDummyObject");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-CEffectObject* CEffectObject::Clone(void* pArg, CGameObject* pOwner)
+CEffectDummyObject* CEffectDummyObject::Clone(void* pArg, CGameObject* pOwner)
 {
-	CEffectObject* pInstance = new CEffectObject(*this);
+	CEffectDummyObject* pInstance = new CEffectDummyObject(*this);
 	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CEffectObject");
+		MSG_BOX("Failed to Cloned : CEffectDummyObject");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CEffectObject::Free()
+void CEffectDummyObject::Free()
 {
 	__super::Free();
 
@@ -259,7 +259,7 @@ void CEffectObject::Free()
 	SAFE_RELEASE(m_pShaderCom);
 }
 
-void CEffectObject::Describe_Entity()
+void CEffectDummyObject::Describe_Entity()
 {
 	GUI::PushItemWidth(150.f);
 	{

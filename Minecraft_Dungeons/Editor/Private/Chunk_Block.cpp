@@ -193,7 +193,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_CUBEMESH)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_CUBEMESH)))) {
 		return E_FAIL;
 	}
 

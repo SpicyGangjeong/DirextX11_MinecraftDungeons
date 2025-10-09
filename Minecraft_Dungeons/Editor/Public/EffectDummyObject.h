@@ -4,30 +4,12 @@
 
 NS_BEGIN(Editor)
 
-class CEffectObject final : public CGameObject
+class CEffectDummyObject final : public CGameObject
 {
-private:
-	typedef struct tagEffectInitializeDesc {
-		_int		iCurrentShaderPass = { 4 };
-		_float4x4	matInitialTransform = { };
-		_float		fMaximumTime = { 1.f };
-		_float		fAccumulatedTime = { 0.f };
-		_float		fDeltaU = { 0.f };
-		_float		fDeltaV = { 0.f };
-		_float3		vDeltaScale = { 0.f, 0.f, 0.f };
-		_float3		vDeltaTranslation = { 0.f, 0.f, 0.f };
-		_float3		vDeltaRotation = { 0.f, 0.f, 0.f };
-		_bool		bRepeat = { true };
-	}EFFECT_INITIALIZE_DESC;
-	typedef struct tagEffectResourcesPaths {
-		_char	szMeshPath[MAX_PATH] = {};
-		_char	szDiffuseTexturePath[MAX_PATH] = {};
-		_char	szMaskingTexturePath[MAX_PATH] = {};
-	}EFFECT_RESOURCES_PATHS;
 protected:
-	CEffectObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CEffectObject(const CEffectObject& rhs);
-	virtual ~CEffectObject() = default;
+	CEffectDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CEffectDummyObject(const CEffectDummyObject& rhs);
+	virtual ~CEffectDummyObject() = default;
 
 public:
 	virtual void Priority_Update(_float fTimeDelta) override;
@@ -64,8 +46,8 @@ protected:
 	void ApplyDelta(_float fDeltaTime);
 
 public:
-	static CEffectObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CEffectObject* Clone(void* pArg, CGameObject* pOwner);
+	static CEffectDummyObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CEffectDummyObject* Clone(void* pArg, CGameObject* pOwner);
 	virtual void Free();
 
 	// CGameObject을(를) 통해 상속됨

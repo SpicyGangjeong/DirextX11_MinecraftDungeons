@@ -3,7 +3,7 @@
 #include "GameInstance.h"
 #include "Information.h"
 #include "DebugCamera.h"
-#include "EffectObject.h"
+#include "EffectDummyObject.h"
 #include "DummyCube.h"
 
 
@@ -199,7 +199,7 @@ HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene)
 }
 HRESULT CLevel_EffectViewer::Create_Effect()
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectDummyObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -293,7 +293,7 @@ HRESULT CLevel_EffectViewer::Save_Effect(const _char* pFileName)
 }
 HRESULT CLevel_EffectViewer::Load_Effect(const _char* pFileName)
 {
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectDummyObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 		return E_FAIL;
 	}
 
