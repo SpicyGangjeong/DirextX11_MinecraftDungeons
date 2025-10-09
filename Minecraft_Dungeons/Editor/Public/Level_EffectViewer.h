@@ -23,6 +23,7 @@ private:
 	_bool							m_bOpenLoadMenu = { false };
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
+	_bool							m_bReadyToCreate = { false };
 	_bool							m_bSaved = { false };
 	_string			item_Log = "LOG\n";
 	const char* const m_szTexturePaths[2] = {
@@ -42,16 +43,11 @@ private:
 		/*08*/	"../Bin/Resources/Effect/Meshes/sk_n_drp_cloneblow_dash_01.fbx",
 	};
 
-	const char* const m_szMeshKeys[EFFECT_MESH_CNT] = {
-		/*00*/		"Mesh_Trail_Circle",
-		/*01*/		"Mesh_Trail_Dash",
-		/*02*/		"Mesh_Trail_ShadowDot",
-		/*03*/		"Mesh_Lightning_Start",
-		/*04*/		"Mesh_Lightning_Straight",
-		/*05*/		"Mesh_Circle_Plate",
-		/*06*/		"Mesh_DRP_Dagger",
-		/*07*/		"Mesh_DRP_Praise",
-		/*08*/		"Mesh_DRP_Dash",
+	const char* const m_szEffectVariation[EFFECT_VARIATION] = {
+		/*00*/		"SK_ShadowTrap_Circle_0",
+		/*01*/		"SK_ShadowTrap_Circle_1",
+		/*02*/		"SK_ShadowTrap_Dagger",
+		/*03*/		"SK_ShadowTrap_Dash",
 	};
 
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_MESH::END)] = {
@@ -65,9 +61,16 @@ private:
 
 private:
 	vector<CMesh*>			m_Meshes = {};
+	vector<ID3D11ShaderResourceView*>* m_pDiffuseSRVs = {};
+	vector<ID3D11ShaderResourceView*>* m_pMaskingSRVs = {};
 	vector<_string>			m_DiffuseTextureNames = {};
 	vector<_string>			m_MaskingTextureNames = {};
-	class CEffectObject*	m_pObject = { nullptr };
+	class CEffectObject*	m_pEffect = { nullptr };
+
+	_int		m_iCurrentMeshIndex = { 0 };
+	_int		m_iMaskingTextureIndex = { 0 };
+	_int		m_iDiffuseTextureIndex = { 0 };
+	_int		m_iEffectName = { EFFECT_VARIATION - 1};
 
 private:
 	virtual HRESULT Initialize() override;
@@ -79,11 +82,11 @@ private:
 	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath);
 	HRESULT Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath);
 	HRESULT Ready_Meshes(const aiScene* pAIScene);
-	HRESULT Create_Object();
-	void Render_LoadOption();
-	void DescribeObject();
-	HRESULT Save_Object();
-	HRESULT Load_Object();
+	HRESULT Create_Effect();
+	void	Render_LoadOption();
+	void	DescribeEffect();
+	HRESULT Save_Effect(const _char* pFileName);
+	HRESULT Load_Effect(const _char* pFileName);
 public:
 	static CLevel_EffectViewer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual void Free() override;

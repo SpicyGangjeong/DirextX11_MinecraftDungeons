@@ -21,6 +21,7 @@ public: // Cells
 	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
 
 public: // TEXTURE
+	HRESULT Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(const _wstring& wstrTextureKey);
 

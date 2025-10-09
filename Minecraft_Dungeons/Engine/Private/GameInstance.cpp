@@ -332,6 +332,10 @@ vector<CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey)
 {
 	return m_pAsset_Manager->Find_Cells(wstrTextureKey);
 }
+HRESULT CGameInstance::Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV)
+{
+	return m_pAsset_Manager->Load_SRV(szPath, ppSRV);
+}
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
 {
 	return m_pAsset_Manager->Load_Texture(eType, pTextureFilePath, wstrTextureKey, iNumTextures);

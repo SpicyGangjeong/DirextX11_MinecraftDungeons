@@ -113,6 +113,44 @@ vector<CCell*>* CAsset_Manager::Find_Cells(const _wstring& wstrTextureKey)
     return (*iter).second;
 }
 
+
+HRESULT CAsset_Manager::Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV)
+{
+    *ppSRV = nullptr;
+    _char		szTextureFileName[MAX_PATH] = {};
+    _char		szTextureFilePath[MAX_PATH] = {};
+    _char		szDrive[MAX_PATH] = {};
+    _char		szDir[MAX_PATH] = {};
+    _char		szFileName[MAX_PATH] = {};
+    _char		szEXT[MAX_PATH] = {};
+    _splitpath_s(szPath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, szEXT, MAX_PATH);
+    strcpy_s(szTextureFileName, szDrive);
+    strcat_s(szTextureFileName, szDir);
+    strcat_s(szTextureFileName, szFileName);
+
+    strcat_s(szTextureFilePath, szTextureFileName);
+    strcat_s(szTextureFilePath, ".dds");
+
+    HRESULT			hr = {};
+
+    hr = CreateDDSTextureFromFile(m_pDevice, CMyTools::ToWstring(szTextureFilePath).c_str(), nullptr, ppSRV); // 일단 dds로 시도하고
+    if (FAILED(hr)) {
+        memset(szTextureFilePath, 0, sizeof(_char) * MAX_PATH); // 실패하면 원래 확장자로 다시 시도
+        strcat_s(szTextureFilePath, szTextureFileName);
+        strcat_s(szTextureFilePath, szEXT);
+
+        if (false == strcmp(".tga", szEXT)) {
+            assert(false); // trying to Load TGA
+            hr = S_OK;
+        }
+        else {
+            hr = CreateWICTextureFromFile(m_pDevice, CMyTools::ToWstring(szTextureFilePath).c_str(), nullptr, ppSRV);
+        }
+    }
+    return hr;
+}
+
+
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
@@ -150,29 +188,8 @@ HRESULT CAsset_Manager::ParseTextureStreamToSRVs(_uint iNumTextures, const _tcha
     {
         wsprintf(szFullPath, pTextureFilePath, i);
 
-        _char		szDrive[MAX_PATH] = {};
-        _char		szDir[MAX_PATH] = {};
-        _char		szFileName[MAX_PATH] = {};
-        _char		szEXT[MAX_PATH] = {};
+        hr = Load_SRV(CMyTools::ToString(szFullPath).c_str(), &pSRV);
 
-        _string strFilePath = CMyTools::ToString(szFullPath);
-        _char		szTextureFilePath[MAX_PATH] = {};
-        _splitpath_s(strFilePath.c_str(), szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, szEXT, MAX_PATH);
-
-        strcpy_s(szTextureFilePath, szDrive);
-        strcat_s(szTextureFilePath, szDir);
-        strcat_s(szTextureFilePath, szFileName);
-        strcat_s(szTextureFilePath, szEXT);
-
-        _tchar		szPerfectPath[MAX_PATH] = {};
-        MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
-            szPerfectPath, MAX_PATH);
-        if (false == strcmp(szEXT, ".dds")) {
-            hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-        }
-        else {
-            hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-        }
         if (FAILED(hr)) {
             return E_FAIL;
         }

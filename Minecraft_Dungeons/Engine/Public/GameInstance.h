@@ -96,6 +96,7 @@ public:
 	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColorr = XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
 	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
+	HRESULT Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
 	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);

@@ -9,19 +9,7 @@ class CEffectObject final : public CGameObject
 private:
 	typedef struct tagEffectInitializeDesc {
 		_int		iCurrentShaderPass = { 4 };
-
-		_int		iCurrentMeshIndex = { 0 };
-		_int		iMaskingTextureIndex = { 0 };
-		_int		iDiffuseTextureIndex = { 0 };
-
-		_bool		bRepeat = { true };
-
-		_char szDiffuseTexturePath[MAX_PATH] = {};
-		_char szMaskingTexturePath[MAX_PATH] = {};
-		_char szModelPath[MAX_PATH] = {};
-
 		_float4x4	matInitialTransform = { };
-
 		_float		fMaximumTime = { 1.f };
 		_float		fAccumulatedTime = { 0.f };
 		_float		fDeltaU = { 0.f };
@@ -29,11 +17,13 @@ private:
 		_float3		vDeltaScale = { 0.f, 0.f, 0.f };
 		_float3		vDeltaTranslation = { 0.f, 0.f, 0.f };
 		_float3		vDeltaRotation = { 0.f, 0.f, 0.f };
+		_bool		bRepeat = { true };
 	}EFFECT_INITIALIZE_DESC;
-public:
-	typedef struct tagEffectDesc {
-		vector<CMesh*>* pMeshes = {};
-	}EFFECT_DESC;
+	typedef struct tagEffectResourcesPaths {
+		_char	szMeshPath[MAX_PATH] = {};
+		_char	szDiffuseTexturePath[MAX_PATH] = {};
+		_char	szMaskingTexturePath[MAX_PATH] = {};
+	}EFFECT_RESOURCES_PATHS;
 protected:
 	CEffectObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CEffectObject(const CEffectObject& rhs);
@@ -44,22 +34,23 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+
 	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
-	DWORD Get_ByteSize();
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 
-	_int* Get_MeshIndex();
 	_int* Get_ShaderPassIndex();
-	_int* Get_DiffuseTextureIndex();
-	_int* Get_MaskingTextureIndex();
+	void Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh);
+	void Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV);
+	void Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV);
 
 protected:
-	CTexture*		m_pDiffuseTextureCom = { nullptr };
-	CTexture*		m_pMaskingTextureCom = { nullptr };
-	CShader*		m_pShaderCom = { nullptr };
-	vector<CMesh*>	m_pMeshes = { nullptr };
+	ID3D11ShaderResourceView*		m_pDiffuseSRV			= { nullptr };
+	ID3D11ShaderResourceView*		m_pMaskingSRV			= { nullptr };
+	CShader*						m_pShaderCom			= { nullptr };
+	CMesh*							m_pMesh					= { nullptr };
 	
 	EFFECT_INITIALIZE_DESC m_Desc = {};
+	EFFECT_RESOURCES_PATHS m_Paths = {};
 	_float3		m_vScale = { 1.f, 1.f, 1.f };
 	_float3		m_vTranslation = { };
 	_float3		m_vDegrees = { };

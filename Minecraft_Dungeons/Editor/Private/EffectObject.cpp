@@ -22,6 +22,7 @@ void CEffectObject::Update(_float fTimeDelta)
 	m_Desc.fAccumulatedTime += fTimeDelta;
 	if (m_Desc.fAccumulatedTime >= m_Desc.fMaximumTime) {
 		if (false == m_Desc.bRepeat) {
+			m_Desc.fAccumulatedTime = m_Desc.fMaximumTime;
 			return;
 		}
 		else {
@@ -33,27 +34,29 @@ void CEffectObject::Update(_float fTimeDelta)
 }
 void CEffectObject::Late_Update(_float fTimeDelta)
 {
-	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	if (nullptr != m_pDiffuseSRV && nullptr != m_pMaskingSRV && nullptr != m_pMesh) {
+		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 HRESULT CEffectObject::Render()
 {
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pDiffuseTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_Desc.iDiffuseTextureIndex))) {
+	if (FAILED(m_pShaderCom->Bind_SRV("g_DiffuseTexture", m_pDiffuseSRV))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pMaskingTextureCom->Bind_ShaderResource(m_pShaderCom, "g_MaskingTexture", m_Desc.iMaskingTextureIndex))) {
+	if (FAILED(m_pShaderCom->Bind_SRV("g_MaskingTexture", m_pMaskingSRV))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Begin(m_Desc.iCurrentShaderPass))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pMeshes[m_Desc.iCurrentMeshIndex]->Bind_Resources())) {
+	if (FAILED(m_pMesh->Bind_Resources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pMeshes[m_Desc.iCurrentMeshIndex]->Render())) {
+	if (FAILED(m_pMesh->Render())) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -61,45 +64,49 @@ HRESULT CEffectObject::Render()
 
 HRESULT CEffectObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	DWORD dwEstimatedByte = Get_ByteSize();
-	WriteFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr);
-
-	_uint iSize = (_uint)m_Info.size() * (_uint)sizeof(BLOCKINFO);
-	WriteFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr);
-	WriteFile(hFile, m_Info.data(), iSize, &dwByte, nullptr);
-	WriteFile(hFile, m_pTransformCom->Get_WorldMatrixPtr(), sizeof(_float4x4), &dwByte, nullptr);
-	return S_OK;
-}
-
-DWORD CEffectObject::Get_ByteSize()
-{
-	return (DWORD)((DWORD)sizeof(_uint) + (DWORD)(((_uint)m_Info.size()) * (_uint)(sizeof(BLOCKINFO))) + (DWORD)sizeof(_float4x4));
+	WriteFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr);
+	WriteFile(hFile, &m_Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr);
+	if (nullptr == m_pMesh) {
+		return E_FAIL;
+	}
+	return m_pMesh->SaveAsBinary(hFile, dwByte);
 }
 HRESULT CEffectObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	DWORD dwEstimatedByte = {};
-	if (!ReadFile(hFile, &dwEstimatedByte, sizeof(DWORD), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	_uint iSize = {};
-	if (!ReadFile(hFile, &iSize, sizeof(_uint), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &m_Paths, sizeof EFFECT_RESOURCES_PATHS, &dwByte, nullptr)) {
 		return E_FAIL;
 	}
-	m_Info.resize(iSize / sizeof(BLOCKINFO));
-	if (!ReadFile(hFile, m_Info.data(), iSize, &dwByte, nullptr)) {
+	{
+		m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Desc.matInitialTransform));
+		_vector vScale{}, vRotq{}, vTrans{}; _float4 vTempRotq{};
+		XMMatrixDecompose(&vScale, &vRotq, &vTrans, m_pTransformCom->Get_XMWorldMatrix());
+		XMStoreFloat3(&m_vScale, vScale);
+		XMStoreFloat4(&vTempRotq, vRotq);
+		m_vDegrees.x = atan2f(2.0f * (vTempRotq.w * vTempRotq.x + vTempRotq.y * vTempRotq.z), 1.0f - 2.0f * (vTempRotq.x * vTempRotq.x + vTempRotq.y * vTempRotq.y));
+		m_vDegrees.y = asinf(2.0f * (vTempRotq.w * vTempRotq.y - vTempRotq.z * vTempRotq.x));
+		m_vDegrees.z = atan2f(2.0f * (vTempRotq.w * vTempRotq.z + vTempRotq.x * vTempRotq.y), 1.0f - 2.0f * (vTempRotq.y * vTempRotq.y + vTempRotq.z * vTempRotq.z));
+		m_vDegrees.x = XMConvertToDegrees(m_vDegrees.x);
+		m_vDegrees.y = XMConvertToDegrees(m_vDegrees.y);
+		m_vDegrees.z = XMConvertToDegrees(m_vDegrees.z);
+		XMStoreFloat3(&m_vTranslation, vTrans);
+	}
+	m_pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
+	if (nullptr == m_pMesh) {
 		return E_FAIL;
 	}
-	_float4x4 tempWorldMatrix = {};
-	if (!ReadFile(hFile, &tempWorldMatrix, sizeof(_float4x4), &dwByte, nullptr)) {
-		return E_FAIL;
-	}
-	m_pTransformCom->Set_WorldMatrix(tempWorldMatrix);
-	Ready_BlockMap();
+	m_pGameInstance->Load_SRV(m_Paths.szDiffuseTexturePath, &m_pDiffuseSRV);
+	m_pGameInstance->Load_SRV(m_Paths.szMaskingTexturePath, &m_pMaskingSRV);
 	return S_OK;
 }
-_int* CEffectObject::Get_MeshIndex()
+void CEffectObject::Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh)
 {
-	return &m_Desc.iCurrentMeshIndex;
+	SAFE_RELEASE(m_pMesh);
+	strcpy_s(m_Paths.szMeshPath, sizeof(_char) * MAX_PATH, szMeshPath);
+	m_pMesh = pMesh;
+	SAFE_ADDREF(m_pMesh);
 }
 
 _int* CEffectObject::Get_ShaderPassIndex()
@@ -107,14 +114,20 @@ _int* CEffectObject::Get_ShaderPassIndex()
 	return &m_Desc.iCurrentShaderPass;
 }
 
-_int* CEffectObject::Get_DiffuseTextureIndex()
+void CEffectObject::Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV)
 {
-	return &m_Desc.iDiffuseTextureIndex;
+	SAFE_RELEASE(m_pDiffuseSRV);
+	strcpy_s(m_Paths.szDiffuseTexturePath, sizeof(_char) * MAX_PATH, szTexturePath);
+	m_pDiffuseSRV = pDiffuseSRV;
+	SAFE_ADDREF(m_pDiffuseSRV);
 }
 
-_int* CEffectObject::Get_MaskingTextureIndex()
+void CEffectObject::Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV)
 {
-	return &m_Desc.iMaskingTextureIndex;
+	SAFE_RELEASE(m_pMaskingSRV);
+	strcpy_s(m_Paths.szMaskingTexturePath, sizeof(_char) * MAX_PATH, szTexturePath);
+	m_pMaskingSRV = pMaskingSRV;
+	SAFE_ADDREF(m_pMaskingSRV);
 }
 
 HRESULT CEffectObject::Initialize_Prototype()
@@ -175,28 +188,15 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 			return E_FAIL;
 		}
 	}
-	{
-		if (FAILED(Add_Component<CTexture>("Diffuse", g_iStaticLevel,
-			&m_pDiffuseTextureCom,
-			m_pGameInstance->Find_Textures(TEXT("Diffuse"))))) {
-			return E_FAIL;
-		}
-	}
-	{
-		if (FAILED(Add_Component<CTexture>("Masking",g_iStaticLevel,
-			&m_pMaskingTextureCom,
-			m_pGameInstance->Find_Textures(TEXT("Masking"))))) {
-			return E_FAIL;
-		}
-	}
-	EFFECT_DESC* pDesc = static_cast<EFFECT_DESC*>(pArg);
-	m_pMeshes = *pDesc->pMeshes;
+	
 	return S_OK;
 }
 
+
+
 void CEffectObject::RepeatEffect()
 {
-	m_pTransformCom->Set_WorldMatrix(m_Desc.matInitialTransform);
+	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Desc.matInitialTransform));
 	m_Desc.fAccumulatedTime = 0.f;
 }
 
@@ -219,7 +219,7 @@ void CEffectObject::ApplyDelta(_float fDeltaTime)
 	vRotq = XMQuaternionNormalize(vRotq);
 	vTrans += XMLoadFloat3(&m_Desc.vDeltaTranslation) * fDeltaTime;
 
-	matCurrent = XMMatrixScalingFromVector(vScale)* XMMatrixRotationQuaternion(vRotq), XMMatrixTranslationFromVector(vTrans);
+	matCurrent = XMMatrixScalingFromVector(vScale)* XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans);
 	m_pTransformCom->Set_WorldMatrix(matCurrent);
 }
 
@@ -253,8 +253,9 @@ void CEffectObject::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pMaskingTextureCom);
-	SAFE_RELEASE(m_pDiffuseTextureCom);
+	SAFE_RELEASE(m_pMesh);
+	SAFE_RELEASE(m_pDiffuseSRV);
+	SAFE_RELEASE(m_pMaskingSRV);
 	SAFE_RELEASE(m_pShaderCom);
 }
 
@@ -262,8 +263,10 @@ void CEffectObject::Describe_Entity()
 {
 	GUI::PushItemWidth(150.f);
 	{
-		GUI::DragInt("DiffuseTextureIndex", &m_Desc.iDiffuseTextureIndex, 1.f, 0, m_pDiffuseTextureCom->Get_Size() - 1);
-		GUI::DragInt("MaskingTextureIndex", &m_Desc.iMaskingTextureIndex, 1.f, 0, m_pMaskingTextureCom->Get_Size() - 1);
+		GUI::Text(m_Paths.szMeshPath);
+		GUI::Text(m_Paths.szDiffuseTexturePath);
+		GUI::Text(m_Paths.szMaskingTexturePath);
+
 		GUI::Text("bRepeat = %d", m_Desc.bRepeat); GUI::SameLine();
 		if (GUI::Button("Toggle Repeatable")) {
 			m_Desc.bRepeat = NOT(m_Desc.bRepeat);

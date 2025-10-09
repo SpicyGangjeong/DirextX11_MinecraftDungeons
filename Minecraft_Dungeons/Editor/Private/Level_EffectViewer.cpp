@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Level_EffectViewer.h"
 #include "GameInstance.h"
+#include "Information.h"
 #include "DebugCamera.h"
 #include "EffectObject.h"
 #include "DummyCube.h"
@@ -24,20 +25,21 @@ HRESULT CLevel_EffectViewer::Initialize()
 		return E_FAIL;
 	}
 	m_Meshes.reserve(EFFECT_MESH_CNT);
+
 	return S_OK;
 }
 
 void CLevel_EffectViewer::Update(_float fTimeDelta)
 {
-	if (nullptr != m_pObject) {
-		DescribeObject();
+	Render_LoadOption();
+	if (nullptr != m_pEffect) {
+		DescribeEffect();
 	}
 }
 
 HRESULT CLevel_EffectViewer::Render()
 {
 	SetWindowText(g_hWnd, TEXT("이펙트에디터레벨입니다"));
-	Render_LoadOption();
 	return S_OK;
 }
 
@@ -195,61 +197,118 @@ HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene)
 	}
 	return S_OK;
 }
-HRESULT CLevel_EffectViewer::Create_Object()
+HRESULT CLevel_EffectViewer::Create_Effect()
 {
-	CEffectObject::EFFECT_DESC Desc{};
-	Desc.pMeshes = &m_Meshes;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, &Desc, nullptr, (CGameObject**)&m_pObject))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 		return E_FAIL;
 	}
 	return S_OK;
 }
 void CLevel_EffectViewer::Render_LoadOption()
 {
-	GUI::Begin("LoadOption");
-	if (nullptr != m_pObject) {
+	GUI::Begin("EffectOption");
+	if (nullptr != m_pEffect) {
 		GUI::PushItemWidth(350.f);
 		{
-			GUI::ListBox("##MESH", m_pObject->Get_MeshIndex(), m_szMeshKeys, EFFECT_MESH_CNT);
-			GUI::ListBox("##PASS", m_pObject->Get_ShaderPassIndex(), m_szShaderPassKeys, ENUM_CLASS(SHADER_PASS_MESH::END));
-			GUI::ListBox("##DIFFUSE", m_pObject->Get_DiffuseTextureIndex(), [](void* data, int idx)->const char* {
+			if (GUI::ListBox("##MESH", &m_iCurrentMeshIndex, m_szMeshPaths, EFFECT_MESH_CNT)){
+				m_pEffect->Set_MeshPath(m_szMeshPaths[m_iCurrentMeshIndex], m_Meshes[m_iCurrentMeshIndex]);
+			}
+
+			if (GUI::ListBox("##PASS", m_pEffect->Get_ShaderPassIndex(), m_szShaderPassKeys, ENUM_CLASS(SHADER_PASS_MESH::END))){
+				
+			}
+
+			if (GUI::ListBox("##DIFFUSE", &m_iDiffuseTextureIndex, [](void* data, int idx)->const char* {
 				return static_cast<vector<_string>*>(data)->at(idx).c_str();
-				}, &m_DiffuseTextureNames, (_int)m_DiffuseTextureNames.size());
-			GUI::ListBox("##MASKING", m_pObject->Get_MaskingTextureIndex(), [](void* data, int idx)->const char* {
+				}, &m_DiffuseTextureNames, (_int)m_DiffuseTextureNames.size())) {
+				m_pEffect->Set_DiffuseTexturePath(m_DiffuseTextureNames[m_iDiffuseTextureIndex].c_str(), (*m_pDiffuseSRVs)[m_iDiffuseTextureIndex]);
+			}
+			if (GUI::ListBox("##MASKING", &m_iMaskingTextureIndex, [](void* data, int idx)->const char* {
 				return static_cast<vector<_string>*>(data)->at(idx).c_str();
-				}, &m_MaskingTextureNames, (_int)m_MaskingTextureNames.size());
+				}, &m_MaskingTextureNames, (_int)m_MaskingTextureNames.size())) {
+				m_pEffect->Set_MaskingTexturePath(m_MaskingTextureNames[m_iMaskingTextureIndex].c_str(), (*m_pMaskingSRVs)[m_iMaskingTextureIndex]);
+			}
 		}
 		GUI::PopItemWidth();
 	}
 	else {
-		if (GUI::Button("Assimp_Load")) {
-			Load_TextureNames(m_szTexturePaths[0], m_szTexturePaths[1]);
-			for (int i = 0; i < EFFECT_MESH_CNT; ++i) {
-				Assimp_Mesh_Load(m_szMeshPaths[i]);
+		if (false == m_bReadyToCreate) {
+			if (GUI::Button("Assimp_Load")) {
+				m_bReadyToCreate = true;
+				Load_TextureNames(m_szTexturePaths[0], m_szTexturePaths[1]);
+				m_pDiffuseSRVs = m_pGameInstance->Find_Textures(TEXT("Diffuse"));
+				m_pMaskingSRVs = m_pGameInstance->Find_Textures(TEXT("Masking"));
+				for (int i = 0; i < EFFECT_MESH_CNT; ++i) {
+					Assimp_Mesh_Load(m_szMeshPaths[i]);
+				}
 			}
-			Create_Object();
+		}
+		else {
+			if (GUI::Button("Create_NewEffect")) {
+				Create_Effect();
+			}
+			if (GUI::Button("Load_ExistingEffect")) {
+				Load_Effect(m_szEffectVariation[m_iEffectName]);
+			}
+			GUI::ListBox("Name", &m_iEffectName, m_szEffectVariation, EFFECT_VARIATION);
 		}
 	}
 	GUI::End();
 }
-void CLevel_EffectViewer::DescribeObject()
+void CLevel_EffectViewer::DescribeEffect()
 {
 	GUI::Begin("Effect");
 	GUI::PushID(0);
-	if (GUI::Button("SaveObject")) {
-
+	GUI::ListBox("Name", &m_iEffectName, m_szEffectVariation, EFFECT_VARIATION);
+	if (GUI::Button("SaveEffect")) {
+		Save_Effect(m_szEffectVariation[m_iEffectName]);
 	}
-	m_pObject->Describe_Entity();
+	m_pEffect->Describe_Entity();
 	GUI::PopID();
 	GUI::End();
 }
-HRESULT CLevel_EffectViewer::Save_Object()
+HRESULT CLevel_EffectViewer::Save_Effect(const _char* pFileName)
 {
-	return E_NOTIMPL;
+	_wstring wstrFileName = CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	HANDLE	hFile = CreateFile(wstrFileName.c_str(),
+		GENERIC_WRITE, NULL,
+		NULL, CREATE_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL
+	);
+
+	if (hFile == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(g_hWnd, wstrFileName.c_str(), _T(" Save Fail"), MB_OK);
+		return E_FAIL;
+	}
+
+	DWORD	dwByte(0);
+	if (FAILED(m_pEffect->SaveAsBinary(hFile, dwByte))) {
+		CloseHandle(hFile);
+		return E_FAIL;
+	}
+
+	CloseHandle(hFile);
+	return S_OK;
 }
-HRESULT CLevel_EffectViewer::Load_Object()
+HRESULT CLevel_EffectViewer::Load_Effect(const _char* pFileName)
 {
-	return E_NOTIMPL;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		return E_FAIL;
+	}
+
+	_wstring wstrFileName = CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	HANDLE		hFile = CreateFile(wstrFileName.c_str(), GENERIC_READ, 0, nullptr,
+		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+	if (0 == hFile) {
+		return E_FAIL;
+	}
+	DWORD	dwByte = { 0 };
+	if (FAILED(m_pEffect->LoadAsBinary(hFile, dwByte))) {
+		return E_FAIL;
+	}
+	CloseHandle(hFile);
+	return S_OK;
 }
 CLevel_EffectViewer* CLevel_EffectViewer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
