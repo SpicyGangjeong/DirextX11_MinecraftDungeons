@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Client_Define.h"
 #include "PartObject.h"
@@ -45,7 +45,7 @@ private:
 
 public:
 	static CWeapon_Steve* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CWeapon_Steve* Clone(void* pArg, class CGameObject* pOWner) override;
+	virtual CWeapon_Steve* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
 	void Describe_Entity() override;
 };

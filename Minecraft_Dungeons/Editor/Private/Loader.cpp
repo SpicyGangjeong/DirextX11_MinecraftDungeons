@@ -13,7 +13,10 @@
 #include "DummyObject.h"
 #include "Chunk_Boundary.h"
 #include "EffectDummyObject.h"
+#include "EffectGroup.h"
+#include "EffectParts.h"
 #include "NaviDot.h"
+#include <Information.h>
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -77,6 +80,9 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::EFFECT:
 		hr = Loading_For_Effect();
+		break;
+	case LEVEL::SKIllSTUDIO:
+		hr = Loading_For_SkillStudio();
 		break;
 	}
 
@@ -303,6 +309,44 @@ HRESULT CLoader::Loading_For_Effect()
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectDummyObject>(g_iStaticLevel, CEffectDummyObject::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_SkillStudio()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
+	{
+		CInformation* pInstance = CInformation::GetInstance();
+		for (int i = 0; i < EFFECT_VARIATION; ++i) {
+			_string strFileName = pInstance->m_szEffectElementsPath + _string(pInstance->m_szEffectVariation[i]) + ".efx";
+			if (FAILED(m_pGameInstance->Load_GamePlay_Effect(strFileName.c_str(), CMyTools::ToWstring(pInstance->m_szEffectVariation[i])))) {
+				return E_FAIL;
+			}
+		}
+	}
+	
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup>(g_iStaticLevel, CEffectGroup::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {

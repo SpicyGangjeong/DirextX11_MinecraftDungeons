@@ -660,7 +660,7 @@ void CAsset_Manager::Free()
     }
     { // EFFECT
         unordered_map<_wstring, EFFECT_DESC*>::iterator iter = m_mapGamePlayEffectDescription.begin();
-        for (; iter != m_mapGamePlayEffectDescription.end();) {
+        for (; iter != m_mapGamePlayEffectDescription.end(); ++iter) {
             EFFECT_RESOURCES* pRersources = &((*iter).second)->Resources;
             { // Meshes
                 dwCount = SAFE_RELEASE(pRersources->pMesh);

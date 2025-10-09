@@ -1,5 +1,43 @@
 ﻿#pragma once
-class CLevel_SkillStudio
+
+#include "Editor_Define.h"
+#include "Level.h"
+
+NS_BEGIN(Engine)
+NS_END
+
+NS_BEGIN(Editor)
+
+class CLevel_SkillStudio final : public CLevel
 {
+private:
+	CLevel_SkillStudio(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
+	virtual ~CLevel_SkillStudio() = default;
+
+public:
+	virtual void Update(_float fTimeDelta) override;
+	virtual HRESULT Render() override;
+
+private:
+	_bool							m_bOpenLoadMenu = { false };
+	_bool							m_bOpenSaveMenu = { false };
+	_bool							m_bWelcome = { true };
+	_bool							m_bReadyToCreate = { true };
+
+	class CEffectGroup* m_pEffect = { nullptr };
+
+private:
+	virtual HRESULT Initialize() override;
+	void	Ready_Lights();
+	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
+	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
+
+private:
+	HRESULT Create_Effect();
+	void	Render_LoadOption();
+public:
+	static CLevel_SkillStudio* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
+	virtual void Free() override;
 };
 
+NS_END

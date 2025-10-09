@@ -69,20 +69,36 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 		SAFE_ADDREF(m_Desc.Resources.pDiffuseSRV);
 		SAFE_ADDREF(m_Desc.Resources.pMaskingSRV);
 
-		m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Desc.Info.matInitialTransform));
-		m_pTransformCom->Mult_Scale(pInitialDesc->vScale);
-		m_pTransformCom->Rotation(pInitialDesc->vRadian);
-		m_pTransformCom->Translation(pInitialDesc->vTranslation);
+		m_vScale = pInitialDesc->vScale;
+		m_vRadian = pInitialDesc->vRadian;
+		m_vTranslation = pInitialDesc->vTranslation;
+		InitializeEffect();
 	}
 	return S_OK;
 }
 
-void CEffectObject::RepeatEffect()
+void CEffectObject::InitializeEffect()
 {
 	m_pTransformCom->Set_WorldMatrix(XMLoadFloat4x4(&m_Desc.Info.matInitialTransform));
-	m_pTransformCom->Mult_Scale(m_vScale);
-	m_pTransformCom->Rotation(m_vRadian);
-	m_pTransformCom->Translation(m_vTranslation);
+	{
+		_vector vScale{}, vRotq{}, vTrans{};
+		XMMatrixDecompose(&vScale, &vRotq, &vTrans, XMLoadFloat4x4(&m_Desc.Info.matInitialTransform));
+
+		vScale *= XMLoadFloat3(&m_vScale);
+		{
+			_vector vDeltaRot = XMLoadFloat3(&m_vRadian);
+			_vector vDeltaQuat = XMQuaternionRotationRollPitchYaw(
+				XMVectorGetX(vDeltaRot),
+				XMVectorGetY(vDeltaRot),
+				XMVectorGetZ(vDeltaRot)
+			);
+			vRotq = XMQuaternionMultiply(vRotq, vDeltaQuat);
+		}
+		vRotq = XMQuaternionNormalize(vRotq);
+		vTrans += XMLoadFloat3(&m_vTranslation);
+
+		m_pTransformCom->Set_WorldMatrix(XMMatrixScalingFromVector(vScale) * XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans));
+	}
 	m_Desc.Info.fAccumulatedTime = 0.f;
 }
 

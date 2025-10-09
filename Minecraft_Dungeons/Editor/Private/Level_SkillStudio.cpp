@@ -1,1 +1,150 @@
 ﻿#include "pch.h"
+#include "Level_SkillStudio.h"
+#include "GameInstance.h"
+#include "Information.h"
+#include "DebugCamera.h"
+#include "EffectGroup.h"
+#include "DummyCube.h"
+
+
+
+CLevel_SkillStudio::CLevel_SkillStudio(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+	: CLevel{ pDevice, pContext, ENUM_CLASS(eLevelID) }
+{
+
+}
+
+HRESULT CLevel_SkillStudio::Initialize()
+{
+	Ready_Lights();
+	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera")))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround")))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+void CLevel_SkillStudio::Update(_float fTimeDelta)
+{
+	if (nullptr != m_pEffect) {
+		if (true == m_pEffect->isDead()) {
+			SAFE_RELEASE(m_pEffect);
+		}
+	}
+	Render_LoadOption();
+}
+
+HRESULT CLevel_SkillStudio::Render()
+{
+	SetWindowText(g_hWnd, TEXT("이펙트에디터레벨입니다"));
+	return S_OK;
+}
+
+
+void CLevel_SkillStudio::Ready_Lights()
+{
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(0.5f, 0.5f, 0.5f, 1.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	m_pGameInstance->Add_Light(LightDesc);
+
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.vDiffuse = _float4(1.f, 0.0f, 0.f, 1.f);
+	LightDesc.vAmbient = _float4(0.4f, 0.2f, 0.2f, 1.f);
+	LightDesc.vSpecular = LightDesc.vDiffuse;
+	LightDesc.vPosition = _float4(20.f, 5.f, 20.f, 1.f);
+	LightDesc.fRange = 10.f;
+
+	m_pGameInstance->Add_Light(LightDesc);
+
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.vDiffuse = _float4(0.f, 1.f, 0.f, 1.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.4f, 0.2f, 1.f);
+	LightDesc.vSpecular = LightDesc.vDiffuse;
+	LightDesc.vPosition = _float4(30.f, 5.f, 20.f, 1.f);
+	LightDesc.fRange = 10.f;
+
+	m_pGameInstance->Add_Light(LightDesc);
+}
+HRESULT CLevel_SkillStudio::Ready_Layer_BackGround(const _wstring& strLayerTag)
+{
+	return S_OK;
+}
+
+HRESULT CLevel_SkillStudio::Ready_Layer_Camera(const _wstring& strLayerTag)
+{
+	CDebugCamera::CAMERA_DEBUG_DESC			CameraDesc{};
+	CameraDesc.fFovy = XMConvertToRadians(60.0f);
+	CameraDesc.fNear = 0.1f;
+	CameraDesc.fFar = 500.f;
+	CameraDesc.vEye = _float3(0.f, 10.f, -10.f);
+	CameraDesc.vAt = _float3(0.f, 0.f, 0.f);
+	CameraDesc.fSpeedPerSec = 5.f;
+	CameraDesc.fRotationPerSec = XMConvertToRadians(90.f);
+	CameraDesc.fMouseSensor = 0.05f;
+
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDebugCamera>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, &CameraDesc))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CLevel_SkillStudio::Create_Effect()
+{
+	SAFE_RELEASE(m_pEffect);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(m_pEffect);
+	return S_OK;
+}
+
+void CLevel_SkillStudio::Render_LoadOption()
+{
+	GUI::Begin("EffectOption");
+	if (nullptr != m_pEffect) {
+
+	}
+	else {
+		if (false == m_bReadyToCreate) {
+
+		}
+		else {
+			if (GUI::Button("Create_NewEffect")) {
+				Create_Effect();
+			}
+		}
+	}
+	GUI::End();
+}
+CLevel_SkillStudio* CLevel_SkillStudio::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+{
+	CLevel_SkillStudio* pInstance = new CLevel_SkillStudio(pDevice, pContext, eLevelID);
+
+	if (FAILED(pInstance->Initialize()))
+	{
+		MSG_BOX("Failed to Created : CLevel_SkillStudio");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+void CLevel_SkillStudio::Free()
+{
+	__super::Free();
+	SAFE_RELEASE(m_pEffect);
+
+}

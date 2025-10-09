@@ -103,6 +103,12 @@
     <Filter Include="02.GameObjects\EffectDummyObject">
       <UniqueIdentifier>{64acba90-7304-49ad-b7bd-358abd7482cf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroup">
+      <UniqueIdentifier>{8b5d45a5-6ea2-4367-83ec-89ab690d45d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\EffectParts">
+      <UniqueIdentifier>{15f54bce-6450-4ffb-b988-bd95e381d149}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -216,6 +222,10 @@
     <ClInclude Include="..\Public\EffectDummyObject.h">
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectParts.h">
+      <Filter>02.GameObjects\EffectGroup\EffectParts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -310,6 +320,10 @@
     <ClCompile Include="..\Private\EffectDummyObject.cpp">
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\EffectParts.cpp">
+      <Filter>02.GameObjects\EffectGroup\EffectParts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Editor.rc">

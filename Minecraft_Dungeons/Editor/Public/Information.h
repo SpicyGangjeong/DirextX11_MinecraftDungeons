@@ -165,6 +165,13 @@ public:
 		"../Bin/Resources/Effect/FX/"
 	};
 
+	const char* const m_szEffectVariation[EFFECT_VARIATION] = {
+		/*00*/		"SK_ShadowTrap_Circle_0",
+		/*01*/		"SK_ShadowTrap_Circle_1",
+		/*02*/		"SK_ShadowTrap_Dagger",
+		/*03*/		"SK_ShadowTrap_Dash",
+	};
+
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;

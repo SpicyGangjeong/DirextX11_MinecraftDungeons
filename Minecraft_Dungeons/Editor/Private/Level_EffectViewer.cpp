@@ -248,9 +248,9 @@ void CLevel_EffectViewer::Render_LoadOption()
 				Create_Effect();
 			}
 			if (GUI::Button("Load_ExistingEffect")) {
-				Load_Effect(m_szEffectVariation[m_iEffectName]);
+				Load_Effect(CInformation::GetInstance()->m_szEffectVariation[m_iEffectName]);
 			}
-			GUI::ListBox("Name", &m_iEffectName, m_szEffectVariation, EFFECT_VARIATION);
+			GUI::ListBox("Name", &m_iEffectName, CInformation::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
 		}
 	}
 	GUI::End();
@@ -259,9 +259,9 @@ void CLevel_EffectViewer::DescribeEffect()
 {
 	GUI::Begin("Effect");
 	GUI::PushID(0);
-	GUI::ListBox("Name", &m_iEffectName, m_szEffectVariation, EFFECT_VARIATION);
+	GUI::ListBox("Name", &m_iEffectName, CInformation::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
 	if (GUI::Button("SaveEffect")) {
-		Save_Effect(m_szEffectVariation[m_iEffectName]);
+		Save_Effect(CInformation::GetInstance()->m_szEffectVariation[m_iEffectName]);
 	}
 	m_pEffect->Describe_Entity();
 	GUI::PopID();
@@ -329,5 +329,15 @@ void CLevel_EffectViewer::Free()
 
 	for (int i = 0; i < m_Meshes.size(); ++i) {
 		SAFE_RELEASE(m_Meshes[i]);
+	}
+	if (nullptr != m_pDiffuseSRVs) {
+		for (int i = 0; i < m_pDiffuseSRVs->size(); ++i) {
+			SAFE_RELEASE((*m_pDiffuseSRVs)[i]);
+		}
+	}
+	if (nullptr != m_pMaskingSRVs) {
+		for (int i = 0; i < m_pMaskingSRVs->size(); ++i) {
+			SAFE_RELEASE((*m_pMaskingSRVs)[i]);
+		}
 	}
 }

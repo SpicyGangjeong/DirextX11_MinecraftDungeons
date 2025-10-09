@@ -4,6 +4,7 @@
 #include "Level_ObjectViewer.h"
 #include "Level_LevelViewer.h"
 #include "Level_EffectViewer.h"
+#include "Level_SkillStudio.h"
 #include "Loader.h"
 #include "GameInstance.h"
 
@@ -53,6 +54,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::EFFECT:
 			pNewLevel = CLevel_EffectViewer::Create(m_pDevice, m_pContext, m_eNextLevelID);
+			break;
+		case LEVEL::SKIllSTUDIO:
+			pNewLevel = CLevel_SkillStudio::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		}
 

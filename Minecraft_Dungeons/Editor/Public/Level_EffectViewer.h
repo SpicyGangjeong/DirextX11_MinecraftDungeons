@@ -43,12 +43,6 @@ private:
 		/*08*/	"../Bin/Resources/Effect/Meshes/sk_n_drp_cloneblow_dash_01.fbx",
 	};
 
-	const char* const m_szEffectVariation[EFFECT_VARIATION] = {
-		/*00*/		"SK_ShadowTrap_Circle_0",
-		/*01*/		"SK_ShadowTrap_Circle_1",
-		/*02*/		"SK_ShadowTrap_Dagger",
-		/*03*/		"SK_ShadowTrap_Dash",
-	};
 
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_MESH::END)] = {
 		"DEFAULT",

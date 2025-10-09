@@ -32,7 +32,7 @@ protected:
 protected:
 	virtual HRESULT Initialize(void* pArg);
 	virtual HRESULT	Ready_Components(void* pArg) override;
-	virtual void RepeatEffect();
+	virtual void InitializeEffect(); // 초기행렬로 복귀 시키고, 곱스케일, +라디안, +이동으로 행렬세팅
 	virtual void ApplyDelta(_float fDeltaTime);
 public:
 	virtual void Free() override;
