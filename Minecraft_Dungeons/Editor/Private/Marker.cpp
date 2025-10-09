@@ -201,7 +201,7 @@ void CMarker::Describe_Entity()
 {
 	GUI::InputText("ActiveEvent", m_szActiveEventName, _MAX_PATH);
 	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
-	GUI::DragFloat3("m_vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
+	GUI::DragFloat3("m_vRadians", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
 	GUI::InputInt("m_iUnitCode", &m_iUnitCode);
 	GUI::InputInt("m_iUnitDescribe", &m_iUnitDescribe);
 	if (GUI::Button("Modify")) {

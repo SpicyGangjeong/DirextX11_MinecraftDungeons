@@ -822,6 +822,9 @@
     <ClInclude Include="..\Public\VIBuffer_Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectObject.h">
+      <Filter>02.Element\02.GameObject\EffectObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1036,6 +1039,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectObject.cpp">
+      <Filter>02.Element\02.GameObject\EffectObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

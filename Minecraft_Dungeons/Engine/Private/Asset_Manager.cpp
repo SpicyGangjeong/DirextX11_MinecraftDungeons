@@ -481,7 +481,7 @@ HRESULT CAsset_Manager::Load_GamePlay_Effect(const _char* pEffectFilePath, const
             return E_FAIL;
         }
         DWORD	dwByte = { 0 };
-        if (!ReadFile(hFile, &pDesc->Info, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr)) {
+        if (!ReadFile(hFile, &pDesc->Info, sizeof(EFFECT_INFO_DESC), &dwByte, nullptr)) {
             return E_FAIL;
         }
         if (!ReadFile(hFile, &Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr)) {

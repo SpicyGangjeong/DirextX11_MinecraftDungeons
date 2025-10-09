@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Base.h"
 
@@ -18,7 +18,7 @@ public:
 	_int			Get_AnimProgressPostion(const _char* pAnimChannelName);
 	void			Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition);
 	vector<_int>*	Capture_Bones();
-	vector<LERPDESC> Get_StartFrameInfomations() { return m_StartKeyFrames; }
+	vector<LERPDESC> Get_StartFrameInformations() { return m_StartKeyFrames; }
 	const _string& Get_Name() const { return m_strName; }
 
 
@@ -36,18 +36,18 @@ private:
 	_uint Get_BoneIndex(const char* pChannelName);
 
 private:
-	_bool					m_bPause = { FALSE };							// ¾Ö´ÔÆÛÁî ÀÎµ¦½º
-	_string					m_strName = {};									// ¾Ö´Ô ÀÌ¸§
-	_float					m_fCurrentTrackPosition = {};					// ÇöÀç Æ®·¢ À§Ä¡
-	_float					m_fDuration = {};								// Æ®·¢ÀÇ ÀüÃ¼ ±æÀÌ
-	_float					m_TickPerSeconds[2] = { 0.f, 0.f };				// ÃÊ´ç Æ®·¢ ÀÌµ¿ °Å¸®
-	_uint					m_iNumChannels = {};							// ¿µÇâÀ» ¹Ş´Â º»ÀÇ ¼ö
+	_bool					m_bPause = { FALSE };							// ì• ë‹˜í¼ì¦ˆ ì¸ë±ìŠ¤
+	_string					m_strName = {};									// ì• ë‹˜ ì´ë¦„
+	_float					m_fCurrentTrackPosition = {};					// í˜„ì¬ íŠ¸ë™ ìœ„ì¹˜
+	_float					m_fDuration = {};								// íŠ¸ë™ì˜ ì „ì²´ ê¸¸ì´
+	_float					m_TickPerSeconds[2] = { 0.f, 0.f };				// ì´ˆë‹¹ íŠ¸ë™ ì´ë™ ê±°ë¦¬
+	_uint					m_iNumChannels = {};							// ì˜í–¥ì„ ë°›ëŠ” ë³¸ì˜ ìˆ˜
 
-	vector<class CChannel*> m_Channels;						// ÀÌ ¾Ö´Ï¸ŞÀÌ¼ÇÀÌ ¿µÇâÀ» ÁØ »çÀü °è»êµÈ º»ÀÇ ¹è¿­
-	vector<_uint>			m_CurrentKeyFrameIndices;		// °¢ º»ÀÌ ÇöÀç ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ÃëÇØ¾ßÇÒ Å°ÇÁ·¹ÀÓ ¿ŞÂÊ ÀÎµ¦½º
+	vector<class CChannel*> m_Channels;						// ì´ ì• ë‹ˆë©”ì´ì…˜ì´ ì˜í–¥ì„ ì¤€ ì‚¬ì „ ê³„ì‚°ëœ ë³¸ì˜ ë°°ì—´
+	vector<_uint>			m_CurrentKeyFrameIndices;		// ê° ë³¸ì´ í˜„ì¬ ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì·¨í•´ì•¼í•  í‚¤í”„ë ˆì„ ì™¼ìª½ ì¸ë±ìŠ¤
 
-	vector<_int>			m_DestBones;					// ÀÌ ¾Ö´Ï¸ŞÀÌ¼Ç¿¡¼­ ¿µÇâÀ» ¹Ş´Â º»µéÀÇ ÁıÇÕ
-	vector<LERPDESC>		m_StartKeyFrames;	// ÀÌ ¾Ö´Ï¸ŞÀÌ¼ÇÀÇ ¿µÇâÀ» ¹Ş´Â º»µéÀÇ ÃÊ±â°ª
+	vector<_int>			m_DestBones;					// ì´ ì• ë‹ˆë©”ì´ì…˜ì—ì„œ ì˜í–¥ì„ ë°›ëŠ” ë³¸ë“¤ì˜ ì§‘í•©
+	vector<LERPDESC>		m_StartKeyFrames;	// ì´ ì• ë‹ˆë©”ì´ì…˜ì˜ ì˜í–¥ì„ ë°›ëŠ” ë³¸ë“¤ì˜ ì´ˆê¸°ê°’
 
 public:
 	static CAnimation* Create(HANDLE hFile, DWORD& dwByte);

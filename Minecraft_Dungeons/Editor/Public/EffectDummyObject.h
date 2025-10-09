@@ -31,7 +31,7 @@ protected:
 	CShader*						m_pShaderCom			= { nullptr };
 	CMesh*							m_pMesh					= { nullptr };
 	
-	EFFECT_INITIALIZE_DESC m_Desc = {};
+	EFFECT_INFO_DESC m_Desc = {};
 	EFFECT_RESOURCES_PATHS m_Paths = {};
 	_float3		m_vScale = { 1.f, 1.f, 1.f };
 	_float3		m_vTranslation = { };

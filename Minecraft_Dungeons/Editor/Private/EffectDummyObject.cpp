@@ -64,7 +64,7 @@ HRESULT CEffectDummyObject::Render()
 
 HRESULT CEffectDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	WriteFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr);
+	WriteFile(hFile, &m_Desc, sizeof(EFFECT_INFO_DESC), &dwByte, nullptr);
 	WriteFile(hFile, &m_Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr);
 	if (nullptr == m_pMesh) {
 		return E_FAIL;
@@ -73,7 +73,7 @@ HRESULT CEffectDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 }
 HRESULT CEffectDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	if (!ReadFile(hFile, &m_Desc, sizeof(EFFECT_INITIALIZE_DESC), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &m_Desc, sizeof(EFFECT_INFO_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_Paths, sizeof EFFECT_RESOURCES_PATHS, &dwByte, nullptr)) {

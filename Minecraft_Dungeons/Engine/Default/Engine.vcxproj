@@ -276,6 +276,7 @@
     <ClInclude Include="..\Public\DirectXTK\VertexTypes.h" />
     <ClInclude Include="..\Public\DirectXTK\WICTextureLoader.h" />
     <ClInclude Include="..\Public\DirectXTK\XboxDDSTextureLoader.h" />
+    <ClInclude Include="..\Public\EffectObject.h" />
     <ClInclude Include="..\Public\Engine_Define.h" />
     <ClInclude Include="..\Public\Engine_Enum.h" />
     <ClInclude Include="..\Public\Engine_Function.h" />
@@ -367,6 +368,7 @@
     <ClCompile Include="..\Private\ContainerObject.cpp" />
     <ClCompile Include="..\Private\CustomFont.cpp" />
     <ClCompile Include="..\Private\DebugDraw.cpp" />
+    <ClCompile Include="..\Private\EffectObject.cpp" />
     <ClCompile Include="..\Private\FontObject.cpp" />
     <ClCompile Include="..\Private\FontObject_Damage.cpp" />
     <ClCompile Include="..\Private\FontObject_UI.cpp" />

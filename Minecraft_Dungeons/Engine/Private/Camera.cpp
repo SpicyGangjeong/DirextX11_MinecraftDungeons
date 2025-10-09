@@ -129,7 +129,7 @@ HRESULT CCamera::Ready_Components(void* pArg)
     return S_OK;
 }
 
-_bool CCamera::IsImportantThan(CCamera* pOther)
+_bool CCamera::IsImportantThan(CCamera* pOther) const
 {
     return m_iPriority > pOther->m_iPriority;
 }

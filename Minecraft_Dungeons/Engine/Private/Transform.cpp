@@ -15,7 +15,7 @@ CTransform::CTransform(const CTransform& rhs)
 
 }
 
-HRESULT CTransform::Bind_ShaderResource(CShader* pShader, const _char* pConstantName)
+HRESULT CTransform::Bind_ShaderResource(CShader* pShader, const _char* pConstantName) const
 {
 	return pShader->Bind_Matrix(pConstantName, &m_WorldMatrix);
 }
@@ -133,15 +133,25 @@ _vector CTransform::Go_Down(_float fTimeDelta)
 	return -vMomentum;
 }
 
+void CTransform::Translation(_float3& vTrans)
+{
+	Translation(XMLoadFloat3(&vTrans));
+}
+
+void CTransform::Translation(_fvector vTrans)
+{
+	Set_State(STATE::POSITION, Get_State(STATE::POSITION) + XMVectorSetW(vTrans, 0.f));
+}
+
 void CTransform::AccumulateMomentum(_fvector vMomentum)
 {
 	XMStoreFloat3(&m_vMomentum, (XMLoadFloat3(&m_vMomentum) + XMVectorSetW(vMomentum, 0.f)));
 }
-_vector CTransform::Get_CurrentMomentum()
+_vector CTransform::Get_CurrentMomentum() const
 {
 	return XMLoadFloat3(&m_vMomentum);
 }
-_vector CTransform::Get_EstimatedPositionByMomentum()
+_vector CTransform::Get_EstimatedPositionByMomentum() const
 {
 	return XMVectorSetW(Get_State(STATE::POSITION) + XMLoadFloat3(&m_vMomentum), 1.f);
 }
@@ -208,6 +218,11 @@ void CTransform::Rotation(_float fRadianX, _float fRadianY, _float fRadianZ)
 	Set_State(STATE::RIGHT, vRight);
 	Set_State(STATE::UP, vUp);
 	Set_State(STATE::LOOK, vLook);
+}
+
+void CTransform::Rotation(_float3& vRadian)
+{
+	Rotation(vRadian.x, vRadian.y, vRadian.z);
 }
 
 void CTransform::LookAt(_fvector vAt)

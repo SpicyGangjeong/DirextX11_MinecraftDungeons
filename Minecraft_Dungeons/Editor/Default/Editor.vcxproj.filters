@@ -100,6 +100,9 @@
     <Filter Include="01.Level\06.SkillStudio">
       <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectDummyObject">
+      <UniqueIdentifier>{64acba90-7304-49ad-b7bd-358abd7482cf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -207,11 +210,11 @@
     <ClInclude Include="..\Public\Level_EffectViewer.h">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectDummyObject.h">
-      <Filter>01.Level\05.EffectViewer</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Level_SkillStudio.h">
       <Filter>01.Level\06.SkillStudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectDummyObject.h">
+      <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -301,11 +304,11 @@
     <ClCompile Include="..\Private\Level_EffectViewer.cpp">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectDummyObject.cpp">
-      <Filter>01.Level\05.EffectViewer</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Level_SkillStudio.cpp">
       <Filter>01.Level\06.SkillStudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectDummyObject.cpp">
+      <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -32,8 +32,8 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
-	_bool IsActive() { return m_bActive; }
-	_bool IsImportantThan(CCamera* pOther);
+	_bool IsActive() const { return m_bActive; }
+	_bool IsImportantThan(CCamera* pOther) const ;
 	const _float* Get_CurrentFar();
 
 protected:
