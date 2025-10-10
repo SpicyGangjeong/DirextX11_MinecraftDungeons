@@ -41,6 +41,16 @@ private:
 		/*06*/	"../Bin/Resources/Effect/Meshes/sk_drp_dagger_01.fbx",
 		/*07*/	"../Bin/Resources/Effect/Meshes/fm_m_drp_001.fbx",
 		/*08*/	"../Bin/Resources/Effect/Meshes/sk_n_drp_cloneblow_dash_01.fbx",
+		/*09*/	"../Bin/Resources/Effect/Meshes/fm_a_hemisphere_003.fbx",
+		/*10*/	"../Bin/Resources/Effect/Meshes/fm_c_square_001.fbx",
+		/*11*/	"../Bin/Resources/Effect/Meshes/fm_c_square_002.fbx",
+		/*12*/	"../Bin/Resources/Effect/Meshes/fm_c_square_003.fbx",
+		/*13*/	"../Bin/Resources/Effect/Meshes/fm_i_cylinder_01.fbx",
+		/*14*/	"../Bin/Resources/Effect/Meshes/fm_d_cylinder_019.fbx",
+		/*15*/	"../Bin/Resources/Effect/Meshes/fm_d_cylinder_008.fbx",
+		/*16*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_04_vertexcolor.fbx",
+		/*17*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_05_vertexcolor.fbx",
+		/*18*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_06_vertexcolor.fbx",
 	};
 
 
@@ -50,7 +60,9 @@ private:
 		"CUBE",
 		"ALPHABLEND",
 		"EFFECT_MASKING",
-		"EFFECT_DIFFUSE"
+		"EFFECT_DIFFUSE",
+		"EFFECT_MASKING_CULL",
+		"EFFECT_DIFFUSE_CULL",
 	};
 
 private:

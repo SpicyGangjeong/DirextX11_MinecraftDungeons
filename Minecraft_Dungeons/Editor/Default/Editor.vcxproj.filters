@@ -112,6 +112,12 @@
     <Filter Include="02.GameObjects\EffectGroup\10.ShadowTrap">
       <UniqueIdentifier>{d9770aff-5a7a-4100-a070-b6b89d529a03}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\11.GlowingBrand">
+      <UniqueIdentifier>{c986dafc-d78f-4791-a730-c3fdee84fd69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\12.Nightmare">
+      <UniqueIdentifier>{e071bd63-3db5-4771-b588-24592f4aea32}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -234,6 +240,12 @@
     <ClInclude Include="..\Public\EffectGroup.h">
       <Filter>02.GameObjects\EffectGroup</Filter>
     </ClInclude>
+    <ClInclude Include="..\public\EffectGroup_GlowingBrand.h">
+      <Filter>02.GameObjects\EffectGroup\11.GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h">
+      <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -336,6 +348,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup.cpp">
       <Filter>02.GameObjects\EffectGroup</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp">
+      <Filter>02.GameObjects\EffectGroup\11.GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp">
+      <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

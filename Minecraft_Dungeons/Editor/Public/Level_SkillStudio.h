@@ -26,6 +26,7 @@ private:
 	_int m_iSelectedSkill = { 0 };
 	const char* const m_szSkillNames[EFFECT_GROUP_VARIATION] = {
 		"ShadowTrap",
+		"GlowingBrand"
 	};
 
 	class CEffectGroup* m_pEffect = { nullptr };

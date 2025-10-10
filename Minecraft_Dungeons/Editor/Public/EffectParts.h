@@ -26,9 +26,13 @@ public:
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
-
+	virtual void InitializeEffectPart();
+	void Set_Visible(_bool bVisible) { m_bVisible = bVisible; }
+	void Set_AccumulatedTime(_float fTime) { m_Desc.Info.fAccumulatedTime = fTime; }
+	void Set_EndEvent(function<void(CEffectParts*)> funcEndEvent) { m_funcOnEnd = funcEndEvent; }
 
 private:
+	function<void(CEffectParts*)> m_funcOnEnd = {};
 	_bool m_bVisible = { true };
 private:
 	virtual HRESULT Initialize_Prototype() override;

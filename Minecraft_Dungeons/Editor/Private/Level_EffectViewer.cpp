@@ -262,6 +262,66 @@ _matrix CLevel_EffectViewer::Calculate_InitialMatrix(_int iIndex)
 			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
+	case 9:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 10:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 11:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 12:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 13:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 14:
+		matResult =
+			XMMatrixScaling(0.5f, 0.5f, 0.5f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 15:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 16:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 17:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 18:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
 	default:
 		break;
 	}

@@ -23,6 +23,9 @@ void CEffectParts::Update(_float fTimeDelta)
 				if (false == m_Desc.Info.bRepeat) {
 					m_Desc.Info.fAccumulatedTime = m_Desc.Info.fMaximumTime;
 					m_bVisible = false;
+					if (nullptr != m_funcOnEnd) {
+						m_funcOnEnd(this);
+					}
 					return;
 				}
 				else {
@@ -41,6 +44,11 @@ void CEffectParts::Late_Update(_float fTimeDelta)
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
 		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
+}
+void CEffectParts::InitializeEffectPart()
+{
+	InitializeEffect();
+	m_bVisible = true;
 }
 HRESULT CEffectParts::Initialize_Prototype()
 {

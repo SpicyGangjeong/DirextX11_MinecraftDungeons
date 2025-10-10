@@ -170,6 +170,12 @@ public:
 		/*01*/		"SK_ShadowTrap_Circle_1",
 		/*02*/		"SK_ShadowTrap_Dagger",
 		/*03*/		"SK_ShadowTrap_Dash",
+		/*04*/		"SK_GlowingBrand_Stamp",
+		/*05*/		"SK_GlowingBrand_Lightning0",
+		/*06*/		"SK_GlowingBrand_Lightning1",
+		/*07*/		"SK_GlowingBrand_Lightning2",
+		/*08*/		"SK_GlowingBrand_Circle",
+		/*09*/		"SK_GlowingBrand_Smoke",
 	};
 
 	set<_string> m_PathObjectGroupMember;

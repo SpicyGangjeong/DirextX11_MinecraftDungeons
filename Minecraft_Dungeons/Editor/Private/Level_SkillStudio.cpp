@@ -4,6 +4,7 @@
 #include "Information.h"
 #include "DebugCamera.h"
 #include "EffectGroup_ShadowTrap.h"
+#include "EffectGroup_GlowingBrand.h"
 #include "DummyCube.h"
 
 
@@ -111,6 +112,9 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 		}
 		break;
 	case 1:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
 		break;
 	default:
 		break;

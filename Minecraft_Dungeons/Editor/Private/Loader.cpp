@@ -14,6 +14,7 @@
 #include "Chunk_Boundary.h"
 #include "EffectDummyObject.h"
 #include "EffectGroup_ShadowTrap.h"
+#include "EffectGroup_GlowingBrand.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "Information.h"
@@ -344,6 +345,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 	
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowTrap>(g_iStaticLevel, CEffectGroup_ShadowTrap::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_GlowingBrand>(g_iStaticLevel, CEffectGroup_GlowingBrand::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

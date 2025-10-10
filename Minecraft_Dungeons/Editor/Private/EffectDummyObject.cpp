@@ -288,18 +288,10 @@ void CEffectDummyObject::Describe_Entity()
 		GUI::DragFloat("MaximumLifeTime", &m_Desc.fMaximumTime, 0.01f, 0.f, 4.f);
 		GUI::DragFloat("DeltaU", &m_Desc.fDeltaU, 0.01f, -1.f, 1.f);
 		GUI::DragFloat("DeltaV", &m_Desc.fDeltaV, 0.01f, -1.f, 1.f);
-		GUI::DragFloat3("DeltaScale", (_float*)&m_Desc.vDeltaScale, 0.05f, -1.f, 1.f);
+		GUI::DragFloat3("DeltaScale", (_float*)&m_Desc.vDeltaScale, 0.05f, -10.f, 10.f);
 		GUI::DragFloat3("DeltaTranslation", (_float*)&m_Desc.vDeltaTranslation, 0.05f, -10.f, 10.f);
 		GUI::DragFloat3("DeltaRotation", (_float*)&m_Desc.vDeltaRotation, 0.05f, -1.f, 1.f);
 
 	}
 	GUI::PopItemWidth();
 }
-
-/*
-	GUI::DragInt("ShaderPassIndex", &m_iCurrentShaderPass, 1.f, 0, ENUM_CLASS(SHADER_PASS_MESH::END));
-	GUI::DragInt("DiffuseTextureIndex", &m_DiffuseTextureIndex, 1.f, 0, m_pDiffuseTextureCom->Get_Size() -1);
-	GUI::DragInt("MaskingTextureIndex", &m_MaskingTextureIndex, 1.f, 0, m_pMaskingTextureCom->Get_Size() -1);
-	
-
-*/
