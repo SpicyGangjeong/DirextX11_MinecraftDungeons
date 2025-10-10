@@ -118,6 +118,9 @@
     <Filter Include="02.GameObjects\EffectGroup\12.Nightmare">
       <UniqueIdentifier>{e071bd63-3db5-4771-b588-24592f4aea32}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\13.DanceofFury">
+      <UniqueIdentifier>{54aa0240-967b-479d-b658-e30c17824aa1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -246,6 +249,9 @@
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h">
       <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h">
+      <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -354,6 +360,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp">
       <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp">
+      <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -51,6 +51,7 @@ private:
 		/*16*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_04_vertexcolor.fbx",
 		/*17*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_05_vertexcolor.fbx",
 		/*18*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_06_vertexcolor.fbx",
+		/*19*/	"../Bin/Resources/Effect/Meshes/fm_g_sphere_01.fbx",
 	};
 
 

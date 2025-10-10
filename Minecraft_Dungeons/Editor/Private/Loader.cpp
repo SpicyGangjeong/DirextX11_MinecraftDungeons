@@ -15,6 +15,7 @@
 #include "EffectDummyObject.h"
 #include "EffectGroup_ShadowTrap.h"
 #include "EffectGroup_GlowingBrand.h"
+#include "EffectGroup_Nightmare.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "Information.h"
@@ -348,6 +349,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_GlowingBrand>(g_iStaticLevel, CEffectGroup_GlowingBrand::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Nightmare>(g_iStaticLevel, CEffectGroup_Nightmare::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

@@ -21,26 +21,15 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 
 private:
-	_float m_fDistance = 0.f;
-	_float m_fCurrentDistance = 0.f;
-	_float m_fMaxDistance = 4.f;
-	_float m_fIncreaseTime = 0.86f;
-
-	_int m_iCurrentLightning = 0;
 
 private:
-	class CEffectParts* m_pStampPart = { nullptr };
-	class CEffectParts* m_pCirclePart = { nullptr };
-	class CEffectParts* m_pSmokePart = { nullptr };
-	class CEffectParts* m_pLightning0 = { nullptr };
-	class CEffectParts* m_pLightning1 = { nullptr };
-	class CEffectParts* m_pLightning2 = { nullptr };
+	class CEffectParts* m_pDaggerPart = { nullptr };
+
 private:
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
-	void ReappearEvent(class CEffectParts* pEndedPart);
 
 public:
 	static CEffectGroup_Nightmare* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

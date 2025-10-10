@@ -159,6 +159,7 @@
     <ClInclude Include="..\Public\Editor_Struct.h" />
     <ClInclude Include="..\Public\EffectDummyObject.h" />
     <ClInclude Include="..\Public\EffectGroup.h" />
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
@@ -200,6 +201,7 @@
     <ClCompile Include="..\Private\DummyObject.cpp" />
     <ClCompile Include="..\Private\EffectDummyObject.cpp" />
     <ClCompile Include="..\Private\EffectGroup.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />

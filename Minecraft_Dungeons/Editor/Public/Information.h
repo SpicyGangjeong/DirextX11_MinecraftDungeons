@@ -176,6 +176,8 @@ public:
 		/*07*/		"SK_GlowingBrand_Lightning2",
 		/*08*/		"SK_GlowingBrand_Circle",
 		/*09*/		"SK_GlowingBrand_Smoke",
+		/*10*/		"SK_Nightmare_Dagger",
+		/*11*/		"SK_DanceofFury_Trail",
 	};
 
 	set<_string> m_PathObjectGroupMember;
