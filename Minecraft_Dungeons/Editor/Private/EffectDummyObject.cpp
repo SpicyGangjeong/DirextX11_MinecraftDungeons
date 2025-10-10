@@ -203,6 +203,9 @@ void CEffectDummyObject::RepeatEffect()
 void CEffectDummyObject::ApplyDelta(_float fDeltaTime)
 {
 	_matrix matCurrent = m_pTransformCom->Get_XMWorldMatrix();
+	_vector vRight = m_pTransformCom->Get_State(STATE::RIGHT);
+	_vector vUp = m_pTransformCom->Get_State(STATE::UP);
+	_vector vLook = m_pTransformCom->Get_State(STATE::LOOK);
 	_vector vScale{}, vRotq{}, vTrans{};
 	XMMatrixDecompose(&vScale, &vRotq, &vTrans, matCurrent);
 
@@ -217,7 +220,7 @@ void CEffectDummyObject::ApplyDelta(_float fDeltaTime)
 		vRotq = XMQuaternionMultiply(vRotq, vDeltaQuat);
 	}
 	vRotq = XMQuaternionNormalize(vRotq);
-	vTrans += XMLoadFloat3(&m_Desc.vDeltaTranslation) * fDeltaTime;
+	vTrans += (m_Desc.vDeltaTranslation.x * vRight + m_Desc.vDeltaTranslation.y * vUp + m_Desc.vDeltaTranslation.z * vLook) * fDeltaTime;
 
 	matCurrent = XMMatrixScalingFromVector(vScale)* XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans);
 	m_pTransformCom->Set_WorldMatrix(matCurrent);
@@ -286,7 +289,7 @@ void CEffectDummyObject::Describe_Entity()
 		GUI::DragFloat("DeltaU", &m_Desc.fDeltaU, 0.01f, -1.f, 1.f);
 		GUI::DragFloat("DeltaV", &m_Desc.fDeltaV, 0.01f, -1.f, 1.f);
 		GUI::DragFloat3("DeltaScale", (_float*)&m_Desc.vDeltaScale, 0.05f, -1.f, 1.f);
-		GUI::DragFloat3("DeltaTranslation", (_float*)&m_Desc.vDeltaTranslation, 0.05f, -1.f, 1.f);
+		GUI::DragFloat3("DeltaTranslation", (_float*)&m_Desc.vDeltaTranslation, 0.05f, -10.f, 10.f);
 		GUI::DragFloat3("DeltaRotation", (_float*)&m_Desc.vDeltaRotation, 0.05f, -1.f, 1.f);
 
 	}

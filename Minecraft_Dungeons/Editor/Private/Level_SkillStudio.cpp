@@ -3,7 +3,7 @@
 #include "GameInstance.h"
 #include "Information.h"
 #include "DebugCamera.h"
-#include "EffectGroup.h"
+#include "EffectGroup_ShadowTrap.h"
 #include "DummyCube.h"
 
 
@@ -104,8 +104,16 @@ HRESULT CLevel_SkillStudio::Ready_Layer_Camera(const _wstring& strLayerTag)
 HRESULT CLevel_SkillStudio::Create_Effect()
 {
 	SAFE_RELEASE(m_pEffect);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
-		return E_FAIL;
+	switch (m_iSelectedSkill) {
+	case 0:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 1:
+		break;
+	default:
+		break;
 	}
 	SAFE_ADDREF(m_pEffect);
 	return S_OK;
@@ -122,6 +130,7 @@ void CLevel_SkillStudio::Render_LoadOption()
 
 		}
 		else {
+			GUI::ListBox("Skills", &m_iSelectedSkill, m_szSkillNames, EFFECT_GROUP_VARIATION);
 			if (GUI::Button("Create_NewEffect")) {
 				Create_Effect();
 			}

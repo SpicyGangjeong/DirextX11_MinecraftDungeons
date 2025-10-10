@@ -1,0 +1,227 @@
+﻿#include "pch.h"
+#include "EffectGroup_ShadowTrap.h"
+#include "EffectParts.h"
+#include "Information.h"
+
+CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	: CEffectGroup{ pDevice, pContext }
+{
+}
+
+CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(const CEffectGroup_ShadowTrap& rhs)
+	: CEffectGroup(rhs)
+{
+}
+
+HRESULT CEffectGroup_ShadowTrap::Initialize(void* pArg)
+{
+	CTransform::TRANSFORM_DESC Desc{};
+	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+	Desc.fSpeedPerSec = 10.f;
+
+	if (FAILED(__super::Initialize(&Desc))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Subparts())) {
+		return E_FAIL;
+	}
+
+
+	return S_OK;
+}
+
+HRESULT CEffectGroup_ShadowTrap::Ready_Components(void* pArg)
+{
+	return S_OK;
+}
+
+void CEffectGroup_ShadowTrap::Priority_Update(_float fTimeDelta)
+{
+	__super::Priority_Update(fTimeDelta);
+}
+
+void CEffectGroup_ShadowTrap::Update(_float fTimeDelta)
+{
+	__super::Update(fTimeDelta);
+}
+
+void CEffectGroup_ShadowTrap::Late_Update(_float fTimeDelta)
+{
+	__super::Late_Update(fTimeDelta);
+}
+
+HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
+{
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[0]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Circle_Purple", g_iStaticLevel, &m_pCirclePurplePart, &Desc))) {
+			return E_FAIL;
+		}
+		if (Desc.pDesc->Info.fMaximumTime > m_fMaximumLifeTime) {
+			m_fMaximumLifeTime = Desc.pDesc->Info.fMaximumTime;
+		}
+	}
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[1]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Circle_White", g_iStaticLevel, &m_pCircleWhitePart, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[2]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		_float fRadian = XMConvertToRadians(45.f);
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, fRadian, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian)};
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("SHADOW0", g_iStaticLevel, &m_pShadowPart0, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		_float fRadian = XMConvertToRadians(135.f);
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, fRadian, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("SHADOW1", g_iStaticLevel, &m_pShadowPart1, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		_float fRadian = XMConvertToRadians(225.f);
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, fRadian, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian) };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("SHADOW2", g_iStaticLevel, &m_pShadowPart2, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		_float fRadian = XMConvertToRadians(315.f);
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, fRadian, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("SHADOW3", g_iStaticLevel, &m_pShadowPart3, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	return S_OK;
+}
+
+HRESULT CEffectGroup_ShadowTrap::Ready_Subparts()
+{
+	return S_OK;
+}
+
+CEffectGroup_ShadowTrap* CEffectGroup_ShadowTrap::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CEffectGroup_ShadowTrap* pInstance = new CEffectGroup_ShadowTrap(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CEffectGroup_ShadowTrap");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+CGameObject* CEffectGroup_ShadowTrap::Clone(void* pArg, CGameObject* pOwner)
+{
+	CEffectGroup_ShadowTrap* pInstance = new CEffectGroup_ShadowTrap(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CEffectGroup_ShadowTrap");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+void CEffectGroup_ShadowTrap::Free()
+{
+	for (auto& Pair : m_PartObjects) {
+		Pair.second->Set_Dead();
+	}
+
+	__super::Free();
+
+	SAFE_RELEASE(m_pDaggerPart);
+	SAFE_RELEASE(m_pShadowPart0);
+	SAFE_RELEASE(m_pShadowPart1);
+	SAFE_RELEASE(m_pShadowPart2);
+	SAFE_RELEASE(m_pShadowPart3);
+	SAFE_RELEASE(m_pCirclePurplePart);
+	SAFE_RELEASE(m_pCircleWhitePart);
+}
+
+void CEffectGroup_ShadowTrap::Describe_Entity()
+{
+}

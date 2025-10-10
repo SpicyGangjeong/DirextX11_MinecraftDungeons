@@ -8,13 +8,13 @@ NS_END
 
 NS_BEGIN(Editor)
 
-class CEffectGroup final : public CContainerObject
+class CEffectGroup abstract : public CContainerObject
 {
 public:
 	typedef struct tagEffectGroup_Desc {
 
 	}EffectGroup_DESC;
-private:
+protected:
 	CEffectGroup(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CEffectGroup(const CEffectGroup& rhs);
 	virtual ~CEffectGroup() = default;
@@ -27,27 +27,18 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 
-private:
+protected:
 	_float m_fAccumulatedTime = { 0.f };
-	_float m_fMaximumLifeTime = { 4.f };
-	class CEffectParts* m_pCirclePurplePart = { nullptr };
-	class CEffectParts* m_pCircleWhitePart = { nullptr };
-	class CEffectParts* m_pDaggerPart = { nullptr };
-	class CEffectParts* m_pShadowPart = { nullptr };
-private:
-	HRESULT Bind_ShaderResources() override;
+	_float m_fMaximumLifeTime = { 0.f };
+
+protected:
+	virtual HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
-	HRESULT Ready_PartObjects();
-	HRESULT Ready_Subparts();
-
+	void Update_MaximumLifeTime(_float fTime);
 public:
-	static CEffectGroup* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;
 	virtual void Free() override;
-
-	void Describe_Entity() override;
 };
 
 NS_END

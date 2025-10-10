@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectParts.h"
 #include "GameInstance.h"
-#include "EffectGroup.h"
+
 
 CEffectParts::CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectObject(pDevice, pContext)
@@ -16,26 +16,31 @@ void CEffectParts::Priority_Update(_float fTimeDelta)
 }
 void CEffectParts::Update(_float fTimeDelta)
 {
-	{
-		m_Desc.Info.fAccumulatedTime += fTimeDelta;
-		if (m_Desc.Info.fAccumulatedTime >= m_Desc.Info.fMaximumTime) {
-			if (false == m_Desc.Info.bRepeat) {
-				m_Desc.Info.fAccumulatedTime = m_Desc.Info.fMaximumTime;
-				return;
+	if (true == m_bVisible) {
+		{
+			m_Desc.Info.fAccumulatedTime += fTimeDelta;
+			if (m_Desc.Info.fAccumulatedTime >= m_Desc.Info.fMaximumTime) {
+				if (false == m_Desc.Info.bRepeat) {
+					m_Desc.Info.fAccumulatedTime = m_Desc.Info.fMaximumTime;
+					m_bVisible = false;
+					return;
+				}
+				else {
+					InitializeEffect();
+				}
 			}
-			else {
-				InitializeEffect();
-			}
+			ApplyDelta(fTimeDelta);
 		}
-		ApplyDelta(fTimeDelta);
+		XMStoreFloat4x4(&m_CombinedWorldMatrix,
+			XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 	}
-	XMStoreFloat4x4(&m_CombinedWorldMatrix,
-		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 void CEffectParts::Late_Update(_float fTimeDelta)
 {
-	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	if (true == m_bVisible) {
+		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 HRESULT CEffectParts::Initialize_Prototype()
 {

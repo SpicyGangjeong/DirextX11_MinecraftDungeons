@@ -29,7 +29,7 @@ public:
 
 
 private:
-
+	_bool m_bVisible = { true };
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

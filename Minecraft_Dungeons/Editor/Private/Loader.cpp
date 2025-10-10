@@ -13,10 +13,10 @@
 #include "DummyObject.h"
 #include "Chunk_Boundary.h"
 #include "EffectDummyObject.h"
-#include "EffectGroup.h"
+#include "EffectGroup_ShadowTrap.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
-#include <Information.h>
+#include "Information.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -343,7 +343,7 @@ HRESULT CLoader::Loading_For_SkillStudio()
 	}
 	
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup>(g_iStaticLevel, CEffectGroup::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowTrap>(g_iStaticLevel, CEffectGroup_ShadowTrap::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

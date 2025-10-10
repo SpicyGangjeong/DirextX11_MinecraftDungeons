@@ -63,6 +63,7 @@ namespace Editor {
 #define MODEL_CNT			21
 #define EFFECT_MESH_CNT		9
 #define EFFECT_VARIATION	4
+#define EFFECT_GROUP_VARIATION 1
 
 #pragma endregion
 }

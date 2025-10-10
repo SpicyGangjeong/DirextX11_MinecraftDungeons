@@ -105,6 +105,9 @@ void CEffectObject::InitializeEffect()
 void CEffectObject::ApplyDelta(_float fDeltaTime)
 {
 	_matrix matCurrent = m_pTransformCom->Get_XMWorldMatrix();
+	_vector vRight = m_pTransformCom->Get_State(STATE::RIGHT);
+	_vector vUp = m_pTransformCom->Get_State(STATE::UP);
+	_vector vLook = m_pTransformCom->Get_State(STATE::LOOK);
 	_vector vScale{}, vRotq{}, vTrans{};
 	XMMatrixDecompose(&vScale, &vRotq, &vTrans, matCurrent);
 
@@ -119,7 +122,7 @@ void CEffectObject::ApplyDelta(_float fDeltaTime)
 		vRotq = XMQuaternionMultiply(vRotq, vDeltaQuat);
 	}
 	vRotq = XMQuaternionNormalize(vRotq);
-	vTrans += XMLoadFloat3(&m_Desc.Info.vDeltaTranslation) * fDeltaTime;
+	vTrans += (m_Desc.Info.vDeltaTranslation.x * vRight  + m_Desc.Info.vDeltaTranslation.y * vUp + m_Desc.Info.vDeltaTranslation.z * vLook) * fDeltaTime;
 
 	matCurrent = XMMatrixScalingFromVector(vScale) * XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans);
 	m_pTransformCom->Set_WorldMatrix(matCurrent);

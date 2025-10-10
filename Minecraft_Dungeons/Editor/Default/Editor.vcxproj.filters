@@ -106,8 +106,11 @@
     <Filter Include="02.GameObjects\EffectGroup">
       <UniqueIdentifier>{8b5d45a5-6ea2-4367-83ec-89ab690d45d3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\EffectParts">
+    <Filter Include="02.GameObjects\EffectGroup\00.EffectParts">
       <UniqueIdentifier>{15f54bce-6450-4ffb-b988-bd95e381d149}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\10.ShadowTrap">
+      <UniqueIdentifier>{d9770aff-5a7a-4100-a070-b6b89d529a03}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -223,9 +226,14 @@
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectParts.h">
-      <Filter>02.GameObjects\EffectGroup\EffectParts</Filter>
+      <Filter>02.GameObjects\EffectGroup\00.EffectParts</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectGroup.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h">
+      <Filter>02.GameObjects\EffectGroup\10.ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup.h">
+      <Filter>02.GameObjects\EffectGroup</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -321,9 +329,14 @@
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectParts.cpp">
-      <Filter>02.GameObjects\EffectGroup\EffectParts</Filter>
+      <Filter>02.GameObjects\EffectGroup\00.EffectParts</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectGroup.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp">
+      <Filter>02.GameObjects\EffectGroup\10.ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup.cpp">
+      <Filter>02.GameObjects\EffectGroup</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Editor.rc">

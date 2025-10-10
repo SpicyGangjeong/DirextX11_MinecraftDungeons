@@ -23,6 +23,10 @@ private:
 	_bool							m_bOpenSaveMenu = { false };
 	_bool							m_bWelcome = { true };
 	_bool							m_bReadyToCreate = { true };
+	_int m_iSelectedSkill = { 0 };
+	const char* const m_szSkillNames[EFFECT_GROUP_VARIATION] = {
+		"ShadowTrap",
+	};
 
 	class CEffectGroup* m_pEffect = { nullptr };
 

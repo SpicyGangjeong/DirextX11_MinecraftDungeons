@@ -73,10 +73,11 @@ private:
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 
 private:
-	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath);
+	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath, _int iIndex);
 	HRESULT Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath);
-	HRESULT Ready_Meshes(const aiScene* pAIScene);
+	HRESULT Ready_Meshes(const aiScene* pAIScene, _int iIndex);
 	HRESULT Create_Effect();
+	_matrix Calculate_InitialMatrix(_int iIndex);
 	void	Render_LoadOption();
 	void	DescribeEffect();
 	HRESULT Save_Effect(const _char* pFileName);

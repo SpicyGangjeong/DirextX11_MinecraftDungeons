@@ -101,7 +101,7 @@ HRESULT CLevel_EffectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath)
+HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath, _int iIndex)
 {
 	_uint			iFlag = {};
 	iFlag = aiProcess_ConvertToLeftHanded | aiProcessPreset_TargetRealtime_Fast;
@@ -115,7 +115,7 @@ HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath)
 	}
 
 #pragma region Mesh
-	if (FAILED(Ready_Meshes(pAIScene))) {
+	if (FAILED(Ready_Meshes(pAIScene, iIndex))) {
 		return E_FAIL;
 	}
 #pragma endregion
@@ -179,16 +179,16 @@ HRESULT CLevel_EffectViewer::Load_TextureNames(const _char* pDiffuseTextureFolde
 	return S_OK;
 }
 
-HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene)
+HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene, _int iIndex)
 {
 	_uint iNumMeshes = pAIScene->mNumMeshes;
 
 	vector<CBone*> tempBoneVector = {};
-	_matrix tempMatrix = XMMatrixIdentity();
+	_matrix PreMatrix = Calculate_InitialMatrix(iIndex);
 	for (size_t i = 0; i < iNumMeshes; ++i)
 	{
 		CMesh* pMesh = CMesh::Create(m_pDevice, m_pContext, MODEL::NONANIM,
-			tempBoneVector, pAIScene->mMeshes[i], tempMatrix);
+			tempBoneVector, pAIScene->mMeshes[i], PreMatrix);
 		if (nullptr == pMesh) {
 			return E_FAIL;
 		}
@@ -203,6 +203,69 @@ HRESULT CLevel_EffectViewer::Create_Effect()
 		return E_FAIL;
 	}
 	return S_OK;
+}
+_matrix CLevel_EffectViewer::Calculate_InitialMatrix(_int iIndex)
+{
+	_matrix matResult = XMMatrixIdentity();
+	switch (iIndex) {
+	case 0:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 1:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 2:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 3:
+		matResult =
+			XMMatrixScaling(10.f, 10.f, 10.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 4:
+		matResult =
+			XMMatrixScaling(10.f, 10.f, 10.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 5:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 6:
+		matResult =
+			XMMatrixScaling(6.f, 6.f, 6.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(180.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 7:
+		matResult =
+			XMMatrixScaling(2.5f, 2.5f, 2.5f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(-90.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 8:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	default:
+		break;
+	}
+	return matResult;
 }
 void CLevel_EffectViewer::Render_LoadOption()
 {
@@ -239,7 +302,7 @@ void CLevel_EffectViewer::Render_LoadOption()
 				m_pDiffuseSRVs = m_pGameInstance->Find_Textures(TEXT("Diffuse"));
 				m_pMaskingSRVs = m_pGameInstance->Find_Textures(TEXT("Masking"));
 				for (int i = 0; i < EFFECT_MESH_CNT; ++i) {
-					Assimp_Mesh_Load(m_szMeshPaths[i]);
+					Assimp_Mesh_Load(m_szMeshPaths[i], i);
 				}
 			}
 		}
