@@ -5,8 +5,6 @@
 #include "Weapon_Steve.h"
 #include "Body_Steve.h"
 #include "Weapon_Reaper.h"
-#include "Collider_Player.h"
-#include "Layer.h"
 #include "FSM.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
@@ -33,7 +31,6 @@
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
 #include "TNT.h"
-#include "ShadowClone.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -300,16 +297,6 @@ HRESULT CPlayer::Ready_PartObjects()
 
 		/* Part_Body */
 		if (FAILED(Add_PartObject<CBody_Steve>("Body_Steve", g_iStaticLevel, &m_pBodyStevePart, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		CCollider_Player::Collider_Player_DESC Desc{};
-		Desc.pParentState = &m_iStateMask;
-		Desc.pParentTransform = m_pTransformCom;
-
-		/* Part_Body */
-		if (FAILED(Add_PartObject<CCollider_Player>("Collider", g_iStaticLevel, &m_pColliderPart, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -666,7 +653,6 @@ void CPlayer::Free()
 	SAFE_RELEASE(m_pWeaponReaperPart);
 	SAFE_RELEASE(m_pWeaponStevePart_L );
 	SAFE_RELEASE(m_pWeaponStevePart_R );
-	SAFE_RELEASE(m_pColliderPart);
 	SAFE_RELEASE(m_pBodyReaperPart);
 	SAFE_RELEASE(m_pBodyStevePart);
 	SAFE_RELEASE(m_pFSMPart);

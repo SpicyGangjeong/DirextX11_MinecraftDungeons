@@ -10,6 +10,7 @@
 #include "InventorySlot.h"
 #include "VerticalButton.h"
 #include "VerticalSlider.h"
+#include "SkyBox.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "SkillSlot.h"
@@ -37,7 +38,6 @@
 #include "Weapon_Reaper.h"
 #include "Weapon_Bow.h"
 #include "Weapon_Valtan.h"
-#include "Collider_Player.h"
 #include "Camera_Gaze.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
@@ -461,9 +461,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CCollider_Player>(g_iStaticLevel, CCollider_Player::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CHitBox>(g_iStaticLevel, CHitBox::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
@@ -513,6 +510,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CShadowClone>(g_iStaticLevel, CShadowClone::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSkyBox>(g_iStaticLevel, CSkyBox::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

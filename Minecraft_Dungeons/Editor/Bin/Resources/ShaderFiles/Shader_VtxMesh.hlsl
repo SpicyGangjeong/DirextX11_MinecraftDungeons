@@ -179,10 +179,10 @@ technique11 MeshTechnique11
         PixelShader = compile ps_5_0 PS_MAIN();
     }
  
-    pass CubePass // 2
+    pass SkyBoxPass // 2
     {
-        SetRasterizerState(RS_Nocull_Wireframe);
-        SetDepthStencilState(DSS_Default, 0);
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_None, 0);
         SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = NULL;

@@ -47,7 +47,6 @@ private:
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
 	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
-	class CCollider_Player*					m_pColliderPart= { nullptr };
 	class CFSM*								m_pFSMPart = { nullptr };
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };

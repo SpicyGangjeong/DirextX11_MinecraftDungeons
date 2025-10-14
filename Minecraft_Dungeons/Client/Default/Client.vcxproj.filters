@@ -193,9 +193,6 @@
     <Filter Include="04.Mechanic\State\Player\03.Transition">
       <UniqueIdentifier>{13af44c5-00ed-4bfe-a491-17cad1545679}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Player\Collider_Player">
-      <UniqueIdentifier>{67ca89b3-72f9-47cc-b2d5-87c27f94ca76}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\Player\Body_Reaper">
       <UniqueIdentifier>{04ef9fbb-6555-4efe-a19a-1243f9fd45d7}</UniqueIdentifier>
     </Filter>
@@ -490,6 +487,9 @@
     <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag">
       <UniqueIdentifier>{5019b767-0e72-400e-81fd-bfa848430808}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Environment\SkyBox">
+      <UniqueIdentifier>{27536528-3b32-49aa-bba7-fda46cfa7fcf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -665,9 +665,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Transition.h">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Collider_Player.h">
-      <Filter>02.GameObjects\Player\Collider_Player</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Body_Steve.h">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
@@ -936,6 +933,9 @@
     <ClInclude Include="..\Public\ValtanNamePannel.h">
       <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SkyBox.h">
+      <Filter>02.GameObjects\Environment\SkyBox</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1106,9 +1106,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Transition.cpp">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Collider_Player.cpp">
-      <Filter>02.GameObjects\Player\Collider_Player</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Body_Steve.cpp">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
@@ -1379,6 +1376,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\ValtanNamePannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SkyBox.cpp">
+      <Filter>02.GameObjects\Environment\SkyBox</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
