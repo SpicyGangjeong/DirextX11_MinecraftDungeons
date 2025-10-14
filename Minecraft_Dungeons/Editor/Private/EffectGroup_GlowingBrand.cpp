@@ -13,11 +13,20 @@ CEffectGroup_GlowingBrand::CEffectGroup_GlowingBrand(const CEffectGroup_GlowingB
 {
 }
 
+HRESULT CEffectGroup_GlowingBrand::Initialize_Prototype()
+{
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	return S_OK;
+}
 HRESULT CEffectGroup_GlowingBrand::Initialize(void* pArg)
 {
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
+
+	m_fAccumulatedTime = 0.f;
+	m_fMaximumLifeTime = 2.f;
+
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -39,6 +48,9 @@ HRESULT CEffectGroup_GlowingBrand::Initialize(void* pArg)
 
 HRESULT CEffectGroup_GlowingBrand::Ready_Components(void* pArg)
 {
+	if (FAILED(__super::Ready_Components(pArg))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -72,9 +84,7 @@ HRESULT CEffectGroup_GlowingBrand::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Stamp", g_iStaticLevel, &m_pStampPart, &Desc))) {
 			return E_FAIL;
 		}
-		if (Desc.pDesc->Info.fMaximumTime > m_fMaximumLifeTime) {
-			m_fMaximumLifeTime = Desc.pDesc->Info.fMaximumTime;
-		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EffectParts_DESC Desc{};
@@ -98,6 +108,12 @@ HRESULT CEffectGroup_GlowingBrand::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[9]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.20f;
+		Desc.pDesc->Info.vDeltaScale.x = 8.f / Desc.pDesc->Info.fMaximumTime;
+		Desc.pDesc->Info.vDeltaScale.y = -(0.5f / Desc.pDesc->Info.fMaximumTime);
+		Desc.pDesc->Info.vDeltaScale.z = 8.f / Desc.pDesc->Info.fMaximumTime;
+
+
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}
@@ -106,58 +122,23 @@ HRESULT CEffectGroup_GlowingBrand::Ready_PartObjects()
 		}
 		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
-	{
+	for (int i = 0; i < 3; ++i) {
 		CEffectParts::EffectParts_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, 0.f, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[5]));
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[5 + i]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.02f;
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}
-		if (FAILED(Add_PartObject<CEffectParts>("Lightning0", g_iStaticLevel, &m_pLightning0, &Desc))) {
+		if (FAILED(Add_PartObject<CEffectParts>("Lightning" + to_string(i), g_iStaticLevel, &m_pLightnings[i], &Desc))) {
 			return E_FAIL;
 		}
-		m_pLightning0->Set_Visible(true);
-		m_pLightning0->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, 0.086f));
-		m_pLightning0->Set_EndEvent([this](CEffectParts* pPart) {ReappearEvent(pPart); });
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
-	}
-	{
-		CEffectParts::EffectParts_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { 0.f, 0.f, 0.f };
-		Desc.vScale = { 1.f, 1.f, 1.f };
-		Desc.vTranslation = { 0.f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[6]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
-		if (FAILED(Add_PartObject<CEffectParts>("Lightning1", g_iStaticLevel, &m_pLightning1, &Desc))) {
-			return E_FAIL;
-		}
-		m_pLightning1->Set_Visible(true);
-		m_pLightning1->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, 0.086f));
-		m_pLightning1->Set_EndEvent([this](CEffectParts* pPart) {ReappearEvent(pPart); });
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
-	}
-	{
-		CEffectParts::EffectParts_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { 0.f, 0.f, 0.f };
-		Desc.vScale = { 1.f, 1.f, 1.f };
-		Desc.vTranslation = { 0.f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[7]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
-		if (FAILED(Add_PartObject<CEffectParts>("Lightning2", g_iStaticLevel, &m_pLightning2, &Desc))) {
-			return E_FAIL;
-		}
-		m_pLightning2->Set_Visible(true);
-		m_pLightning2->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, 0.086f));
-		m_pLightning2->Set_EndEvent([this](CEffectParts* pPart) {ReappearEvent(pPart); });
+		m_pLightnings[i]->Set_Visible(true);
+		m_pLightnings[i]->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, m_fIncreaseTime));
+		m_pLightnings[i]->Set_EndEvent([this](CEffectParts* pPart) {ReappearEvent(pPart); });
 		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
 	return S_OK;
@@ -216,9 +197,9 @@ void CEffectGroup_GlowingBrand::Free()
 
 	__super::Free();
 
-	SAFE_RELEASE(m_pLightning2);
-	SAFE_RELEASE(m_pLightning1);
-	SAFE_RELEASE(m_pLightning0);
+	for (int i = 0; i < 3; ++i) {
+		SAFE_RELEASE(m_pLightnings[i]);
+	}
 	SAFE_RELEASE(m_pStampPart);
 	SAFE_RELEASE(m_pCirclePart);
 	SAFE_RELEASE(m_pSmokePart);

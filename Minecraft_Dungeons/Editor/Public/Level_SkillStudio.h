@@ -25,9 +25,12 @@ private:
 	_bool							m_bReadyToCreate = { true };
 	_int m_iSelectedSkill = { 0 };
 	const char* const m_szSkillNames[EFFECT_GROUP_VARIATION] = {
-		"ShadowTrap",
-		"GlowingBrand",
-		"Nightmare",
+		/*00*/ "ShadowTrap",
+		/*01*/ "GlowingBrand",
+		/*02*/ "Nightmare",
+		/*03*/ "DanceofFury",
+		/*04*/ "RageSpear",
+		/*05*/ "SilentSmasher",
 	};
 
 	class CEffectGroup* m_pEffect = { nullptr };

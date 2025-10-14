@@ -13,11 +13,19 @@ CEffectGroup_Nightmare::CEffectGroup_Nightmare(const CEffectGroup_Nightmare& rhs
 {
 }
 
+HRESULT CEffectGroup_Nightmare::Initialize_Prototype()
+{
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	return S_OK;
+}
 HRESULT CEffectGroup_Nightmare::Initialize(void* pArg)
 {
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
+
+	m_fAccumulatedTime = 0.f;
+	m_fMaximumLifeTime = 4.f;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -39,6 +47,9 @@ HRESULT CEffectGroup_Nightmare::Initialize(void* pArg)
 
 HRESULT CEffectGroup_Nightmare::Ready_Components(void* pArg)
 {
+	if (FAILED(__super::Ready_Components(pArg))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -72,9 +83,7 @@ HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
 			return E_FAIL;
 		}
-		if (Desc.pDesc->Info.fMaximumTime > m_fMaximumLifeTime) {
-			m_fMaximumLifeTime = Desc.pDesc->Info.fMaximumTime;
-		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
 	return S_OK;
 }

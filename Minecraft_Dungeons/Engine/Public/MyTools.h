@@ -153,6 +153,7 @@ public:
 		return XMVectorGetX(XMVector3Dot(vNormalA, vNormalB));
 	}
 
+
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)
 	{

@@ -1,0 +1,197 @@
+#include "pch.h"
+#include "EffectGroup_RageSpear.h"
+#include "EffectParts.h"
+#include "Information.h"
+
+CEffectGroup_RageSpear::CEffectGroup_RageSpear(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	: CEffectGroup{ pDevice, pContext }
+{
+}
+
+CEffectGroup_RageSpear::CEffectGroup_RageSpear(const CEffectGroup_RageSpear& rhs)
+	: CEffectGroup(rhs)
+{
+}
+
+HRESULT CEffectGroup_RageSpear::Initialize_Prototype()
+{
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_035_1_cl.png");
+	return S_OK;
+}
+HRESULT CEffectGroup_RageSpear::Initialize(void* pArg)
+{
+	CTransform::TRANSFORM_DESC Desc{};
+	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
+	Desc.fSpeedPerSec = 10.f;
+
+	m_fAccumulatedTime = 0.f;
+	m_fMaximumLifeTime = 0.58f;
+
+
+	if (FAILED(__super::Initialize(&Desc))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Subparts())) {
+		return E_FAIL;
+	}
+
+
+	return S_OK;
+}
+
+HRESULT CEffectGroup_RageSpear::Ready_Components(void* pArg)
+{
+	if (FAILED(__super::Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+void CEffectGroup_RageSpear::Priority_Update(_float fTimeDelta)
+{
+	__super::Priority_Update(fTimeDelta);
+}
+
+void CEffectGroup_RageSpear::Update(_float fTimeDelta)
+{
+	static _float fPercent = 0.f;
+	GUI::DragFloat("Speed", &fPercent, 0.01f, 0.f, 1.f);
+	__super::Update(fTimeDelta * fPercent);
+	GUI::InputInt("m_iClippingTextureIndex", &m_iClippingTextureIndex);
+	m_fRatio = m_fAccumulatedTime / m_fMaximumLifeTime;
+	GUI::Text("%f", m_fRatio);
+	if (m_fAccumulatedTime >= m_fMaximumLifeTime) {
+		m_pScrewPart->InitializeEffectPart();
+		m_pWavePart_Left->InitializeEffectPart();
+		m_pWavePart_Right->InitializeEffectPart();
+		m_fAccumulatedTime = 0.f;
+		m_bDead = false;
+	}
+}
+
+void CEffectGroup_RageSpear::Late_Update(_float fTimeDelta)
+{
+	__super::Late_Update(fTimeDelta);
+}
+
+HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
+{
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { 0.18f, 0.f, 0.f };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Wave_Left", g_iStaticLevel, &m_pWavePart_Left, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, 0.f, XMConvertToRadians(180.f) };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { -0.18f, 0.f, 0.f };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Wave_Right", g_iStaticLevel, &m_pWavePart_Right, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, 0.f, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { 0.f, 0.f, 0.f };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Screw", g_iStaticLevel, &m_pScrewPart, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	return S_OK;
+}
+
+HRESULT CEffectGroup_RageSpear::Ready_Subparts()
+{
+	return S_OK;
+}
+
+void CEffectGroup_RageSpear::ReappearEvent(class CEffectParts* pEndedPart)
+{
+
+}
+
+void CEffectGroup_RageSpear::WaveBindingShaderResourcesEvent(CEffectParts* pEndedPart)
+{
+	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
+	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+
+	_float2 vClipBoxInfo = { 0.125f, 0.125f };
+	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
+
+	vClipBoxInfo = { CMyTools::Lerp_f1D(0.875f, 0.5f, m_fRatio), CMyTools::Lerp_f1D(0.f, 0.875f, m_fRatio) };
+	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
+}
+
+CEffectGroup_RageSpear* CEffectGroup_RageSpear::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CEffectGroup_RageSpear* pInstance = new CEffectGroup_RageSpear(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CEffectGroup_RageSpear");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+CGameObject* CEffectGroup_RageSpear::Clone(void* pArg, CGameObject* pOwner)
+{
+	CEffectGroup_RageSpear* pInstance = new CEffectGroup_RageSpear(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CEffectGroup_RageSpear");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+void CEffectGroup_RageSpear::Free()
+{
+	for (auto& Pair : m_PartObjects) {
+		Pair.second->Set_Dead();
+	}
+
+	__super::Free();
+
+	SAFE_RELEASE(m_pScrewPart);
+	SAFE_RELEASE(m_pWavePart_Left);
+	SAFE_RELEASE(m_pWavePart_Right);
+}
+
+void CEffectGroup_RageSpear::Describe_Entity()
+{
+}

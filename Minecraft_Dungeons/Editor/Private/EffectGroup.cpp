@@ -9,19 +9,16 @@ CEffectGroup::CEffectGroup(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CEffectGroup::CEffectGroup(const CEffectGroup& rhs)
-	: CContainerObject(rhs)
+	: CContainerObject(rhs),
+	m_iClippingTextureIndex{ rhs.m_iClippingTextureIndex }
 {
 }
 
-HRESULT CEffectGroup::Initialize_Prototype()
-{
-	return S_OK;
-}
 
 HRESULT CEffectGroup::Initialize(void* pArg)
 {
 	m_iCollisionID = ENUM_CLASS(COLLIDABLEOBJECT::NOCOLLIDE);
-
+	
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -31,6 +28,9 @@ HRESULT CEffectGroup::Initialize(void* pArg)
 
 HRESULT CEffectGroup::Ready_Components(void* pArg)
 {
+	if (FAILED(Add_Component<CTexture>("Sub_ClippingTexture", g_iStaticLevel, &m_pTextureCom, m_pGameInstance->Find_Textures(TEXT("Clipping"))))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -65,6 +65,18 @@ HRESULT CEffectGroup::Render()
 	return S_OK;
 }
 
+void CEffectGroup::WaveBindingShaderResourcesEvent(CEffectParts* pEndedPart)
+{
+	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
+	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+
+	_float2 vClipBoxInfo = { 0.5f, 0.5f };
+	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
+
+	vClipBoxInfo = { 0.f, 0.f };
+	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
+}
+
 void CEffectGroup::OnCollision(CGameObject* pOther)
 {
 }
@@ -79,6 +91,7 @@ void CEffectGroup::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pTextureCom);
 }
 
 HRESULT CEffectGroup::Bind_ShaderResources()

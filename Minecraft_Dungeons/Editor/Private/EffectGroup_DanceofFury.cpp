@@ -13,11 +13,19 @@ CEffectGroup_DanceofFury::CEffectGroup_DanceofFury(const CEffectGroup_DanceofFur
 {
 }
 
+HRESULT CEffectGroup_DanceofFury::Initialize_Prototype()
+{
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	return S_OK;
+}
 HRESULT CEffectGroup_DanceofFury::Initialize(void* pArg)
 {
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
+
+	m_fAccumulatedTime = 0.f;
+	m_fMaximumLifeTime = 0.f;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -33,12 +41,14 @@ HRESULT CEffectGroup_DanceofFury::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-
 	return S_OK;
 }
 
 HRESULT CEffectGroup_DanceofFury::Ready_Components(void* pArg)
 {
+	if (FAILED(__super::Ready_Components(pArg))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -49,6 +59,15 @@ void CEffectGroup_DanceofFury::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup_DanceofFury::Update(_float fTimeDelta)
 {
+	for (int i = 0; i < 4; ++i) {
+		CTransform* pTransform = m_pTrailParts[i]->Find_Component<CTransform>("Main_CTransform");
+		pTransform->Turn(pTransform->Get_State(STATE::UP), fTimeDelta * 15.f);
+	}
+	if ((m_fAccumulatedTime / m_fMaximumLifeTime) >= 0.85f) {
+		for (int i = 0; i < 3; ++i) {
+			m_pTraceParts[i]->Set_Visible(true);
+		}
+	}
 	__super::Update(fTimeDelta);
 }
 
@@ -65,16 +84,55 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[11]));
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[12]));
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}
-		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
+		if (FAILED(Add_PartObject<CEffectParts>("Sphere", g_iStaticLevel, &m_pSphereParts, &Desc))) {
 			return E_FAIL;
 		}
-		if (Desc.pDesc->Info.fMaximumTime > m_fMaximumLifeTime) {
-			m_fMaximumLifeTime = Desc.pDesc->Info.fMaximumTime;
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	for (int i =0; i< 4; ++i)
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { m_pGameInstance->Random_Float(0.f, XM_2PI), m_pGameInstance->Random_Float(0.f, XM_2PI), m_pGameInstance->Random_Float(0.f, XM_2PI) };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[11]));
+		Desc.pDesc->Info.fMaximumTime = (XM_2PI / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
 		}
+		if (FAILED(Add_PartObject<CEffectParts>("Trail" + to_string(i), g_iStaticLevel, &m_pTrailParts[i], &Desc))) {
+			return E_FAIL;
+		}
+		m_pTrailParts[i]->Set_Visible(true);
+		m_pTrailParts[i]->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, Desc.pDesc->Info.fMaximumTime));
+		m_pTrailParts[i]->Set_EndEvent([this](CEffectParts* pPart) { TrailReappearEvent(pPart); });
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+	}
+	for (int i =0; i< 3; ++i)
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		_float fDistance = 0.75f;
+		Desc.vTranslation = { m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance) };
+		Desc.vRadian = { m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI), m_pGameInstance->Random_Float(-XM_PI, XM_PI), m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI) };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[13]));
+		Desc.pDesc->Info.fMaximumTime = (XM_PIDIV4 / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
+		if (nullptr == Desc.pDesc) {
+			return E_FAIL;
+		}
+		if (FAILED(Add_PartObject<CEffectParts>("Trace" + to_string(i), g_iStaticLevel, &m_pTraceParts[i], &Desc))) {
+			return E_FAIL;
+		}
+		m_pTraceParts[i]->Set_Visible(true);
+		m_pTraceParts[i]->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, Desc.pDesc->Info.fMaximumTime));
+		m_pTraceParts[i]->Set_EndEvent([this](CEffectParts* pPart) { TraceReappearEvent(pPart); });
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
 	return S_OK;
 }
@@ -82,6 +140,26 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 HRESULT CEffectGroup_DanceofFury::Ready_Subparts()
 {
 	return S_OK;
+}
+
+void CEffectGroup_DanceofFury::TrailReappearEvent(class CEffectParts* pEndedPart)
+{
+	pEndedPart->InitializeEffectPart();
+	CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
+	pTransform->Rotation(m_pGameInstance->Random_Float(0, XM_2PI), m_pGameInstance->Random_Float(0, XM_2PI), m_pGameInstance->Random_Float(0, XM_2PI));
+}
+
+void CEffectGroup_DanceofFury::TraceReappearEvent(CEffectParts* pEndedPart)
+{
+	_float fRatio = (m_fAccumulatedTime / m_fMaximumLifeTime);
+	if (fRatio < 0.5f || fRatio >= 0.85f) {
+		pEndedPart->InitializeEffectPart();
+		CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
+		_float fDistance = 0.75f;
+		_float3 vPosition = { m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance) };
+		pTransform->Rotation(m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI), m_pGameInstance->Random_Float(-XM_PI, XM_PI), m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI));
+		pTransform->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&vPosition));
+	}
 }
 
 CEffectGroup_DanceofFury* CEffectGroup_DanceofFury::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -117,8 +195,13 @@ void CEffectGroup_DanceofFury::Free()
 	}
 
 	__super::Free();
-
-	SAFE_RELEASE(m_pTrailPart);
+	for (int i = 0; i < 4; ++i) {
+		SAFE_RELEASE(m_pTrailParts[i]);
+	}
+	for (int i = 0; i < 3; ++i) {
+		SAFE_RELEASE(m_pTraceParts[i]);
+	}
+	SAFE_RELEASE(m_pSphereParts);
 }
 
 void CEffectGroup_DanceofFury::Describe_Entity()

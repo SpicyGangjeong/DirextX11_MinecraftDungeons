@@ -15,7 +15,6 @@ class CEffectParts final : public CEffectObject
 public:
 	typedef struct tagEffectParts_Desc : public CEffectObject::EFFECT_INITIALIZE_DESC
 	{
-
 	}EffectParts_DESC;
 private:
 	CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

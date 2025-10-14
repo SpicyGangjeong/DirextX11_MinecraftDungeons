@@ -313,7 +313,18 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-
+HRESULT CGameInstance::Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath)
+{
+	return m_pAsset_Manager->Load_FileNames(wstrFolderKey, pFolderPath);
+}
+vector<_string>* CGameInstance::Find_FileNames(const _wstring& wstrFolderKey)
+{
+	return m_pAsset_Manager->Find_FileNames(wstrFolderKey);
+}
+_int CGameInstance::Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName)
+{
+	return m_pAsset_Manager->Get_FileNamesIndex(wstrFolderKey, pFileName);
+}
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
 	return m_pAsset_Manager->Load_Font(pFontFilePath, wstrFontKey);

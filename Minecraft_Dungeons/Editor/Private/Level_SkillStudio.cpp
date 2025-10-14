@@ -6,6 +6,8 @@
 #include "EffectGroup_ShadowTrap.h"
 #include "EffectGroup_GlowingBrand.h"
 #include "EffectGroup_Nightmare.h"
+#include "EffectGroup_DanceofFury.h"
+#include "EffectGroup_RageSpear.h"
 #include "DummyCube.h"
 
 
@@ -42,6 +44,7 @@ void CLevel_SkillStudio::Update(_float fTimeDelta)
 HRESULT CLevel_SkillStudio::Render()
 {
 	SetWindowText(g_hWnd, TEXT("이펙트에디터레벨입니다"));
+
 	return S_OK;
 }
 
@@ -108,17 +111,27 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 	SAFE_RELEASE(m_pEffect);
 	switch (m_iSelectedSkill) {
 	case 0:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 1:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 2:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Nightmare>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Nightmare>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 3:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 4:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;

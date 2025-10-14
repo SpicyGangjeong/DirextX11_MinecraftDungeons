@@ -26,6 +26,7 @@ private:
 	class CEffectParts* m_pDaggerPart = { nullptr };
 
 private:
+	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();

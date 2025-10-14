@@ -13,11 +13,19 @@ CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(const CEffectGroup_ShadowTrap& 
 {
 }
 
+HRESULT CEffectGroup_ShadowTrap::Initialize_Prototype()
+{
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	return S_OK;
+}
 HRESULT CEffectGroup_ShadowTrap::Initialize(void* pArg)
 {
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
+
+	m_fAccumulatedTime = 0.f;
+	m_fMaximumLifeTime = 2.f;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -39,6 +47,9 @@ HRESULT CEffectGroup_ShadowTrap::Initialize(void* pArg)
 
 HRESULT CEffectGroup_ShadowTrap::Ready_Components(void* pArg)
 {
+	if (FAILED(__super::Ready_Components(pArg))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -72,9 +83,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Circle_Purple", g_iStaticLevel, &m_pCirclePurplePart, &Desc))) {
 			return E_FAIL;
 		}
-		if (Desc.pDesc->Info.fMaximumTime > m_fMaximumLifeTime) {
-			m_fMaximumLifeTime = Desc.pDesc->Info.fMaximumTime;
-		}
+		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EffectParts_DESC Desc{};
@@ -114,6 +123,8 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian)};
 		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
+		Desc.pDesc->Info.vDeltaTranslation.z = 4.f / Desc.pDesc->Info.fMaximumTime;
 		
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
@@ -131,6 +142,9 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
 		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
+		Desc.pDesc->Info.vDeltaTranslation.z = 4.f / Desc.pDesc->Info.fMaximumTime;
+
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}
@@ -147,6 +161,9 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian) };
 		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
+		Desc.pDesc->Info.vDeltaTranslation.z = 4.f / Desc.pDesc->Info.fMaximumTime;
+
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}
@@ -163,6 +180,9 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
 		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		Desc.pDesc->Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
+		Desc.pDesc->Info.vDeltaTranslation.z = 4.f / Desc.pDesc->Info.fMaximumTime;
+
 		if (nullptr == Desc.pDesc) {
 			return E_FAIL;
 		}

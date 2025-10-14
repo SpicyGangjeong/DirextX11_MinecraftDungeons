@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectParts.h"
 #include "GameInstance.h"
+#include "EffectGroup.h"
 
 
 CEffectParts::CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -74,7 +75,9 @@ HRESULT CEffectParts::Ready_Components(void* pArg)
 }
 HRESULT CEffectParts::Bind_ShaderResources()
 {
-
+	if (m_bDead == true) {
+		return S_OK;
+	}
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
@@ -96,6 +99,7 @@ HRESULT CEffectParts::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_Desc.Info.fDeltaV, sizeof(_float)))) {
 		return E_FAIL;
 	}
+	static_cast<CEffectGroup*>(m_pOwner)->WaveBindingShaderResourcesEvent(this);
 	return S_OK;
 }
 CEffectParts* CEffectParts::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

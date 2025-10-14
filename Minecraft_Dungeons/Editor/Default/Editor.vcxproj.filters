@@ -121,6 +121,18 @@
     <Filter Include="02.GameObjects\EffectGroup\13.DanceofFury">
       <UniqueIdentifier>{54aa0240-967b-479d-b658-e30c17824aa1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\14.RageSpear">
+      <UniqueIdentifier>{ea56eee8-a466-4aad-a54e-62f0fcdb1f44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\15.SilentSmasher">
+      <UniqueIdentifier>{ed6eaaad-ad2b-418f-88db-f4262a9ce857}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\16.ShadowDot">
+      <UniqueIdentifier>{d4051df1-6df8-43a3-8d3e-b85cf0bd383f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\30.ValtanSpin">
+      <UniqueIdentifier>{c4f6ff1a-6a6a-4b72-9bea-c8e9bb98bf43}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -252,6 +264,12 @@
     <ClInclude Include="..\Public\EffectGroup_DanceofFury.h">
       <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h">
+      <Filter>02.GameObjects\EffectGroup\14.RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
+      <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -363,6 +381,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp">
       <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp">
+      <Filter>02.GameObjects\EffectGroup\14.RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
+      <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -23,13 +23,19 @@ public:
 private:
 
 private:
-	class CEffectParts* m_pTrailPart = { nullptr };
+	class CEffectParts* m_pTrailParts[4] = {};
+	class CEffectParts* m_pSphereParts = { nullptr };
+	class CEffectParts* m_pTraceParts[3] = {nullptr};
+	_float m_fIncreaseTime = 0.35f;
 
 private:
+	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
+	void TrailReappearEvent(class CEffectParts* pEndedPart);
+	void TraceReappearEvent(class CEffectParts* pEndedPart);
 
 public:
 	static CEffectGroup_DanceofFury* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

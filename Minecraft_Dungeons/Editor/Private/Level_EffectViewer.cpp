@@ -122,63 +122,6 @@ HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath, _int 
 	return S_OK;
 }
 
-HRESULT CLevel_EffectViewer::Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath)
-{
-	{
-		_string strFolder = pDiffuseTextureFolderPath;
-		_string strSearch = strFolder + "\\*";
-		{
-			WIN32_FIND_DATAA fileData{};
-			HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
-			if (hFindResult == INVALID_HANDLE_VALUE) {
-				return E_FAIL;
-			}
-			m_DiffuseTextureNames.reserve(128);
-			do {
-				if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-					continue; // ..폴더 무시
-				}
-				_string strName = fileData.cFileName;
-				_string strFull = strFolder + "\\" + strName;
-
-				m_DiffuseTextureNames.push_back(strFull);
-			} while (FindNextFileA(hFindResult, &fileData));
-			FindClose(hFindResult);
-			sort(m_DiffuseTextureNames.begin(), m_DiffuseTextureNames.end());
-			if (m_DiffuseTextureNames.empty()) {
-				return E_FAIL;
-			}
-		}
-	}
-	{
-		_string strFolder = pMaskingTextureFolderPath;
-		_string strSearch = strFolder + "\\*";
-		{
-			WIN32_FIND_DATAA fileData{};
-			HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
-			if (hFindResult == INVALID_HANDLE_VALUE) {
-				return E_FAIL;
-			}
-			m_MaskingTextureNames.reserve(128);
-			do {
-				if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-					continue; // ..폴더 무시
-				}
-				_string strName = fileData.cFileName;
-				_string strFull = strFolder + "\\" + strName;
-
-				m_MaskingTextureNames.push_back(strFull);
-			} while (FindNextFileA(hFindResult, &fileData));
-			FindClose(hFindResult);
-			sort(m_MaskingTextureNames.begin(), m_MaskingTextureNames.end());
-			if (m_MaskingTextureNames.empty()) {
-				return E_FAIL;
-			}
-		}
-	}
-	return S_OK;
-}
-
 HRESULT CLevel_EffectViewer::Ready_Meshes(const aiScene* pAIScene, _int iIndex)
 {
 	_uint iNumMeshes = pAIScene->mNumMeshes;
@@ -307,25 +250,55 @@ _matrix CLevel_EffectViewer::Calculate_InitialMatrix(_int iIndex)
 	case 16:
 		matResult =
 			XMMatrixScaling(4.f, 4.f, 4.f) *
-			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
 	case 17:
 		matResult =
 			XMMatrixScaling(4.f, 4.f, 4.f) *
-			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
 	case 18:
 		matResult =
 			XMMatrixScaling(4.f, 4.f, 4.f) *
-			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270)) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(270.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
 	case 19:
 		matResult =
 			XMMatrixScaling(6.f, 6.f, 6.f) *
 			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 20:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(-90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 21:
+		matResult =
+			XMMatrixScaling(3.f, 3.f, 3.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 22:
+		matResult =
+			XMMatrixScaling(0.5f, 0.5f, 0.75f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(90.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, -0.625f);
+		break;
+	case 23:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(90.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 24:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(-90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
 	default:
@@ -350,12 +323,12 @@ void CLevel_EffectViewer::Render_LoadOption()
 			if (GUI::ListBox("##DIFFUSE", &m_iDiffuseTextureIndex, [](void* data, int idx)->const char* {
 				return static_cast<vector<_string>*>(data)->at(idx).c_str();
 				}, &m_DiffuseTextureNames, (_int)m_DiffuseTextureNames.size())) {
-				m_pEffect->Set_DiffuseTexturePath(m_DiffuseTextureNames[m_iDiffuseTextureIndex].c_str(), (*m_pDiffuseSRVs)[m_iDiffuseTextureIndex]);
+				m_pEffect->Set_DiffuseTexturePath((m_szTexturePaths[0] + m_DiffuseTextureNames[m_iDiffuseTextureIndex]).c_str(), (*m_pDiffuseSRVs)[m_iDiffuseTextureIndex]);
 			}
 			if (GUI::ListBox("##MASKING", &m_iMaskingTextureIndex, [](void* data, int idx)->const char* {
 				return static_cast<vector<_string>*>(data)->at(idx).c_str();
 				}, &m_MaskingTextureNames, (_int)m_MaskingTextureNames.size())) {
-				m_pEffect->Set_MaskingTexturePath(m_MaskingTextureNames[m_iMaskingTextureIndex].c_str(), (*m_pMaskingSRVs)[m_iMaskingTextureIndex]);
+				m_pEffect->Set_MaskingTexturePath((m_szTexturePaths[1] + m_MaskingTextureNames[m_iMaskingTextureIndex]).c_str(), (*m_pMaskingSRVs)[m_iMaskingTextureIndex]);
 			}
 		}
 		GUI::PopItemWidth();
@@ -364,7 +337,8 @@ void CLevel_EffectViewer::Render_LoadOption()
 		if (false == m_bReadyToCreate) {
 			if (GUI::Button("Assimp_Load")) {
 				m_bReadyToCreate = true;
-				Load_TextureNames(m_szTexturePaths[0], m_szTexturePaths[1]);
+				m_DiffuseTextureNames = *m_pGameInstance->Find_FileNames(TEXT("Diffuse"));
+				m_MaskingTextureNames = *m_pGameInstance->Find_FileNames(TEXT("Masking"));
 				m_pDiffuseSRVs = m_pGameInstance->Find_Textures(TEXT("Diffuse"));
 				m_pMaskingSRVs = m_pGameInstance->Find_Textures(TEXT("Masking"));
 				for (int i = 0; i < EFFECT_MESH_CNT; ++i) {

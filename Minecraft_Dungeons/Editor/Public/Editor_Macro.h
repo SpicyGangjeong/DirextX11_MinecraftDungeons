@@ -61,9 +61,9 @@ namespace Editor {
 
 #define INVEN_SIZE			70
 #define MODEL_CNT			21
-#define EFFECT_MESH_CNT		20
-#define EFFECT_VARIATION	12
-#define EFFECT_GROUP_VARIATION 3
+#define EFFECT_MESH_CNT		25
+#define EFFECT_VARIATION	17
+#define EFFECT_GROUP_VARIATION 6
 
 #pragma endregion
 }

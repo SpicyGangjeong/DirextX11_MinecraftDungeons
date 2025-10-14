@@ -16,9 +16,11 @@
 #include "EffectGroup_ShadowTrap.h"
 #include "EffectGroup_GlowingBrand.h"
 #include "EffectGroup_Nightmare.h"
+#include "EffectGroup_RageSpear.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "Information.h"
+#include "EffectGroup_DanceofFury.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -117,7 +119,6 @@ HRESULT CLoader::Loading_For_Logo()
 		TEXT("../Bin/Resources/Textures/Terrain.dds"), TEXT("Terrain"), 1))) {
 		return E_FAIL;
 	}
-
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
@@ -302,6 +303,19 @@ HRESULT CLoader::Loading_For_Effect()
 		TEXT("../Bin/Resources/Effect/Masking/"), TEXT("Masking"), 1))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Clipping/"), TEXT("Clipping"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Clipping"), "../Bin/Resources/Effect/Clipping/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Diffuse"), "../Bin/Resources/Effect/Diffuse/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Masking"), "../Bin/Resources/Effect/Masking/"))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
@@ -327,6 +341,27 @@ HRESULT CLoader::Loading_For_SkillStudio()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Diffuse/"), TEXT("Diffuse"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Masking/"), TEXT("Masking"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Clipping/"), TEXT("Clipping"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Clipping"), "../Bin/Resources/Effect/Clipping/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Diffuse"), "../Bin/Resources/Effect/Diffuse/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Masking"), "../Bin/Resources/Effect/Masking/"))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
@@ -352,6 +387,12 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Nightmare>(g_iStaticLevel, CEffectGroup_Nightmare::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_DanceofFury>(g_iStaticLevel, CEffectGroup_DanceofFury::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_RageSpear>(g_iStaticLevel, CEffectGroup_RageSpear::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

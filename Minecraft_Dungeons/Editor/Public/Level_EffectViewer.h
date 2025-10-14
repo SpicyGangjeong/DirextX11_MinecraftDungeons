@@ -20,11 +20,11 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	_bool							m_bOpenLoadMenu = { false };
-	_bool							m_bOpenSaveMenu = { false };
-	_bool							m_bWelcome = { true };
-	_bool							m_bReadyToCreate = { false };
-	_bool							m_bSaved = { false };
+	_bool			m_bOpenLoadMenu = { false };
+	_bool			m_bOpenSaveMenu = { false };
+	_bool			m_bWelcome = { true };
+	_bool			m_bReadyToCreate = { false };
+	_bool			m_bSaved = { false };
 	_string			item_Log = "LOG\n";
 	const char* const m_szTexturePaths[2] = {
 		"../Bin/Resources/Effect/Diffuse/",
@@ -52,6 +52,11 @@ private:
 		/*17*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_05_vertexcolor.fbx",
 		/*18*/	"../Bin/Resources/Effect/Meshes/fm_d_electric_06_vertexcolor.fbx",
 		/*19*/	"../Bin/Resources/Effect/Meshes/fm_g_sphere_01.fbx",
+		/*20*/	"../Bin/Resources/Effect/Meshes/sm_n_MyRing_002.fbx",
+		/*21*/	"../Bin/Resources/Effect/Meshes/fm_d_sphere_001.fbx",
+		/*22*/	"../Bin/Resources/Effect/Meshes/fm_d_Myline_033.fbx",
+		/*23*/	"../Bin/Resources/Effect/Meshes/fm_d_line_033.fbx",
+		/*24*/	"../Bin/Resources/Effect/Meshes/fm_c_screwfront_001.fbx",
 	};
 
 
@@ -74,7 +79,7 @@ private:
 	vector<_string>			m_MaskingTextureNames = {};
 	class CEffectDummyObject*	m_pEffect = { nullptr };
 
-	_int		m_iCurrentMeshIndex = { 0 };
+	_int		m_iCurrentMeshIndex = { EFFECT_MESH_CNT - 1 };
 	_int		m_iMaskingTextureIndex = { 0 };
 	_int		m_iDiffuseTextureIndex = { 0 };
 	_int		m_iEffectName = { EFFECT_VARIATION - 1};
@@ -87,7 +92,6 @@ private:
 
 private:
 	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath, _int iIndex);
-	HRESULT Load_TextureNames(const _char* pDiffuseTextureFolderPath, const _char* pMaskingTextureFolderPath);
 	HRESULT Ready_Meshes(const aiScene* pAIScene, _int iIndex);
 	HRESULT Create_Effect();
 	_matrix Calculate_InitialMatrix(_int iIndex);

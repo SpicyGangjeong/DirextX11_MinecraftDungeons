@@ -178,6 +178,11 @@ public:
 		/*09*/		"SK_GlowingBrand_Smoke",
 		/*10*/		"SK_Nightmare_Dagger",
 		/*11*/		"SK_DanceofFury_Trail",
+		/*12*/		"SK_DanceofFury_Sphere",
+		/*13*/		"SK_DanceofFury_Trace",
+		/*14*/		"SK_RageSpear_Spear",
+		/*15*/		"SK_RageSpear_Wave",
+		/*16*/		"SK_RageSpear_Screw",
 	};
 
 	set<_string> m_PathObjectGroupMember;

@@ -28,7 +28,9 @@ private:
 	class CEffectParts* m_pShadowPart1 = { nullptr };
 	class CEffectParts* m_pShadowPart2 = { nullptr };
 	class CEffectParts* m_pShadowPart3 = { nullptr };
+
 private:
+	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();

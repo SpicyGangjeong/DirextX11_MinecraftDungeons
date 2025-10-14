@@ -162,7 +162,9 @@
     <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
     <ClInclude Include="..\Public\EffectParts.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\Information.h" />
@@ -204,7 +206,9 @@
     <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\EffectParts.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />

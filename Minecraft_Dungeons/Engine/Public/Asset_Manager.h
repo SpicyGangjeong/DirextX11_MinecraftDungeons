@@ -11,6 +11,10 @@ private:
 	CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual ~CAsset_Manager() = default;
 
+public: // Extra
+	HRESULT Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath);
+	vector<_string>* Find_FileNames(const _wstring& wstrFolderKey);
+	_int Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName);
 
 public: // Fonts
 	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
@@ -46,6 +50,7 @@ public:
 
 private:
 	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
+	unordered_map<_wstring, vector<_string>>									m_mapFolderContentsNames = {};
 
 	unordered_map<_wstring, vector<class CCell*>*>								m_mapCells = {};
 

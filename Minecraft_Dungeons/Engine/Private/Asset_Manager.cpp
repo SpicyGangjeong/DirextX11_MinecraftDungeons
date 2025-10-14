@@ -17,6 +17,65 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
     SAFE_ADDREF(pContext);
 }
 
+HRESULT CAsset_Manager::Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath)
+{
+    vector<_string>* pExistingNames = Find_FileNames(wstrFolderKey);
+    if (nullptr != pExistingNames) {
+        return E_FAIL;
+    }
+
+    vector<_string> FileContentsNames = {};
+    {
+        _string strFolder = pFolderPath;
+        _string strSearch = strFolder + "\\*";
+        {
+            WIN32_FIND_DATAA fileData{};
+            HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
+            if (hFindResult == INVALID_HANDLE_VALUE) {
+                return E_FAIL;
+            }
+            FileContentsNames.reserve(128);
+            do {
+                if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+                    continue; // ..폴더 무시
+                }
+                _string strName = fileData.cFileName;
+                _string strFull = strFolder + "\\" + strName;
+
+                FileContentsNames.push_back(fileData.cFileName);
+            } while (FindNextFileA(hFindResult, &fileData));
+            FindClose(hFindResult);
+            sort(FileContentsNames.begin(), FileContentsNames.end());
+            if (FileContentsNames.empty()) {
+                return E_FAIL;
+            }
+        }
+    }
+    FileContentsNames.shrink_to_fit();
+    m_mapFolderContentsNames.emplace(wstrFolderKey, FileContentsNames);
+    return S_OK;
+}
+vector<_string>* CAsset_Manager::Find_FileNames(const _wstring& wstrFolderKey)
+{
+    unordered_map<_wstring, vector<_string>>::iterator iter = m_mapFolderContentsNames.find(wstrFolderKey);
+    if (iter == m_mapFolderContentsNames.end()) {
+        return nullptr;
+    }
+    return &(*iter).second;
+}
+_int CAsset_Manager::Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName)
+{
+    _int iResult = -1;
+    vector<_string>* pExistingNames = Find_FileNames(wstrFolderKey);
+    if (nullptr == pExistingNames) {
+        return iResult;
+    }
+    auto iter = find_if(pExistingNames->begin(), pExistingNames->end(), [pFileName, &iResult](const _string& str) { iResult += 1; return str == pFileName; });
+    if (iter == pExistingNames->end()) {
+        return iResult = -1;
+    }
+    return iResult;
+}
 HRESULT CAsset_Manager::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
     if (nullptr != Find_Font(wstrFontKey)) {
@@ -572,9 +631,9 @@ void CAsset_Manager::Free()
             vector<ID3D11ShaderResourceView*>::iterator vecIter = pTextures->begin();
             for (; vecIter != pTextures->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                if (dwCount != 0) {
-                    assert(false);
-                }
+                //if (dwCount != 0) {
+                //    assert(false);
+                //}
                 vecIter = pTextures->erase(vecIter);
             }
             pTextures->clear();

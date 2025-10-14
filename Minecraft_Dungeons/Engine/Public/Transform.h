@@ -26,6 +26,7 @@ public:
 	void		Set_WorldMatrix(_float4x4& dstMatrix) { memcpy_s(&m_WorldMatrix, sizeof(_float4x4), &dstMatrix, sizeof(_float4x4)); }
 	void		Set_WorldMatrix(_fmatrix& dstMatrix) { XMStoreFloat4x4(&m_WorldMatrix, dstMatrix); }
 	_float		Get_Speed() const { return m_fSpeedPerSec; }
+	_float		Get_RotationSpeed() const { return m_fRotationPerSec; }
 	_float		Get_Radius() const { return m_fRadius; }
 	_float3		Get_Scale() const;
 	_vector		Get_QuarternionVector() const { return XMQuaternionRotationMatrix(XMLoadFloat4x4(&m_WorldMatrix)); } // 회전정보를 담고 있는 쿼터니언 벡터를 out 

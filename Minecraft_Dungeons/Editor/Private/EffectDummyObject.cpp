@@ -8,14 +8,15 @@ CEffectDummyObject::CEffectDummyObject(ID3D11Device* pDevice, ID3D11DeviceContex
 
 }
 CEffectDummyObject::CEffectDummyObject(const CEffectDummyObject& rhs)
-	:CGameObject(rhs)
+	:CGameObject(rhs),
+	m_iClippingTextureIndex{ rhs.m_iClippingTextureIndex }
 {
 
 }
 
 void CEffectDummyObject::Priority_Update(_float fTimeDelta)
 {
-
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Masking"), "00Masking.png");
 }
 void CEffectDummyObject::Update(_float fTimeDelta)
 {
@@ -168,6 +169,19 @@ HRESULT CEffectDummyObject::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_Desc.fDeltaV, sizeof(_float)))) {
 		return E_FAIL;
 	}
+
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_ClippingTexture", m_iClippingTextureIndex))) {
+		return E_FAIL;
+	}
+
+	_float2 vClipBoxInfo = { 0.5f, 0.5f };
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2)))) {
+		return E_FAIL;
+	}
+	vClipBoxInfo = { 0.f, 0.f };
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2)))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 HRESULT CEffectDummyObject::Ready_Components(void* pArg)
@@ -188,7 +202,12 @@ HRESULT CEffectDummyObject::Ready_Components(void* pArg)
 			return E_FAIL;
 		}
 	}
-	
+	{
+		if (FAILED(Add_Component<CTexture>("Sub_ClippingTexture", g_iStaticLevel, &m_pTextureCom, 
+			m_pGameInstance->Find_Textures(TEXT("Clipping"))))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -260,6 +279,7 @@ void CEffectDummyObject::Free()
 	SAFE_RELEASE(m_pDiffuseSRV);
 	SAFE_RELEASE(m_pMaskingSRV);
 	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pTextureCom);
 }
 
 void CEffectDummyObject::Describe_Entity()
