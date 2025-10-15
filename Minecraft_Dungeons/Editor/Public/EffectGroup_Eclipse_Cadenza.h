@@ -33,7 +33,7 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
-	void StatusEndEvent(class CEffectParts* pPart);
+	void StatueEndEvent(class CEffectParts* pPart);
 
 public:
 	static CEffectGroup_Eclipse_Cadenza* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

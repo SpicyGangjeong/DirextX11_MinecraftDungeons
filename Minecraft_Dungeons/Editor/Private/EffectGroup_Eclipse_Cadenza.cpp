@@ -77,6 +77,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[22]));
 		if (FAILED(Add_PartObject<CEffectParts>("Circle", g_iStaticLevel, &m_pCirclePart, &Desc))) {
 			return E_FAIL;
@@ -90,6 +91,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.f, 0.01f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[23]));
 		if (FAILED(Add_PartObject<CEffectParts>("Ring", g_iStaticLevel, &m_pRingPart, &Desc))) {
 			return E_FAIL;
@@ -107,6 +109,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 			Desc.vRadian = { 0.f, (fRadian), 0.f };
 			Desc.vScale = { 1.f, 1.f, 1.f };
 			Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+			Desc.funcOnEnd = [this](CEffectParts* pPart) { StatueEndEvent(pPart); };
 			Desc.vTranslation = { -4.f * sinf(fRadian), 0.f, -4.f * cosf(fRadian) };
 
 			Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[24]));
@@ -116,9 +119,9 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 			}
 			Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 			m_pStatueParts[i]->Set_Visible(true);
-			m_pStatueParts[i]->Set_EndEvent([this](CEffectParts* pPart) { StatusEndEvent(pPart); });
 
 			Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[03]));
+			Desc.funcOnEnd = nullptr;
 			if (FAILED(Add_PartObject<CEffectParts>("dash" + to_string(i), g_iStaticLevel, &m_pDashParts[i], &Desc))) {
 				return E_FAIL;
 			}
@@ -134,7 +137,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_Subparts()
 	return S_OK;
 }
 
-void CEffectGroup_Eclipse_Cadenza::StatusEndEvent(CEffectParts* pPart)
+void CEffectGroup_Eclipse_Cadenza::StatueEndEvent(CEffectParts* pPart)
 {
 	m_pDashParts[m_iNextStatue]->InitializeEffectPart();
 	m_iNextStatue++;

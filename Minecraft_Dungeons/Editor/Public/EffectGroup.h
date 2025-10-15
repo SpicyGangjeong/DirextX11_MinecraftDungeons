@@ -28,11 +28,11 @@ public:
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 
 protected:
-	CTexture* m_pTextureCom = { nullptr };
-	_float m_fRatio = 0.f;
-	_float m_fAccumulatedTime = { 0.f };
-	_float m_fMaximumLifeTime = { 0.f };
-	_int m_iClippingTextureIndex = { -1 };
+	CTexture*	m_pClippingTextureCom = { nullptr };
+	_float		m_fRatio = 0.f;
+	_float		m_fAccumulatedTime = { 0.f };
+	_float		m_fMaximumLifeTime = { 0.f };
+	_int		m_iClippingTextureIndex = { -1 };
 
 protected:
 	virtual HRESULT Bind_ShaderResources() override;

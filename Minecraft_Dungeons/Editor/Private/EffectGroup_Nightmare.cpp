@@ -77,6 +77,7 @@ HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[10]));
 		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
 			return E_FAIL;

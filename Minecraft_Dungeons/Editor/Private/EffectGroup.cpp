@@ -28,7 +28,7 @@ HRESULT CEffectGroup::Initialize(void* pArg)
 
 HRESULT CEffectGroup::Ready_Components(void* pArg)
 {
-	if (FAILED(Add_Component<CTexture>("Sub_ClippingTexture", g_iStaticLevel, &m_pTextureCom, m_pGameInstance->Find_Textures(TEXT("Clipping"))))) {
+	if (FAILED(Add_Component<CTexture>("Sub_ClippingTexture", g_iStaticLevel, &m_pClippingTextureCom, m_pGameInstance->Find_Textures(TEXT("Clipping"))))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -71,7 +71,7 @@ HRESULT CEffectGroup::Render()
 void CEffectGroup::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
-	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
 
 	_float2 vClipBoxInfo = { 0.5f, 0.5f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
@@ -94,7 +94,7 @@ void CEffectGroup::Free()
 
 	__super::Free();
 
-	SAFE_RELEASE(m_pTextureCom);
+	SAFE_RELEASE(m_pClippingTextureCom);
 }
 
 HRESULT CEffectGroup::Bind_ShaderResources()

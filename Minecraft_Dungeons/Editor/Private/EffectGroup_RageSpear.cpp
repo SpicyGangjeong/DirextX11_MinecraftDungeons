@@ -82,6 +82,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Left", g_iStaticLevel, &m_pWavePart_Left, &Desc))) {
 			return E_FAIL;
@@ -95,6 +96,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { -0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Right", g_iStaticLevel, &m_pWavePart_Right, &Desc))) {
 			return E_FAIL;
@@ -108,6 +110,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Screw(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
 		if (FAILED(Add_PartObject<CEffectParts>("Screw", g_iStaticLevel, &m_pScrewPart, &Desc))) {
 			return E_FAIL;
@@ -121,6 +124,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Spark(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
 		if (FAILED(Add_PartObject<CEffectParts>("Spark", g_iStaticLevel, &m_pSparkPart, &Desc))) {
 			return E_FAIL;
@@ -143,7 +147,7 @@ void CEffectGroup_RageSpear::ReappearEvent(class CEffectParts* pEndedPart)
 void CEffectGroup_RageSpear::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
-	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
 
 	_float2 vClipBoxInfo = { 0.125f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
@@ -155,7 +159,7 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources(CEffectParts* pE
 void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Screw(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
-	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Screw);
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Screw);
 
 	_float2 vClipBoxInfo = { 1.f, 0.25f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
@@ -167,7 +171,7 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Screw(CEffectPar
 void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Spark(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
-	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Spark);
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Spark);
 
 	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));

@@ -16,6 +16,7 @@ public:
 	typedef struct tagEffectParts_Desc : public CEffectObject::EFFECT_INITIALIZE_DESC
 	{
 		function<void(CEffectParts*)> funcAdditionalBidingResources_AlphaBlend = {};
+		function<void(CEffectParts*)> funcOnEnd = {};
 	}EffectParts_DESC;
 private:
 	CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -29,12 +30,12 @@ public:
 	virtual void InitializeEffectPart();
 	void Set_Visible(_bool bVisible);
 	void Set_AccumulatedTime(_float fTime);
-	void Set_EndEvent(function<void(CEffectParts*)> funcEndEvent);
 
 private:
 	function<void(CEffectParts*)> m_funcAdditionalBidingResources_AlphaBlend = {};
 	function<void(CEffectParts*)> m_funcOnEnd = {};
 	_bool m_bVisible = { true };
+
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

@@ -103,7 +103,7 @@ HRESULT CSkyBox::Ready_Components(void* pArg)
 		}
 	}
 	//{
-	//	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel, &m_pTextureCom,
+	//	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel, &m_pClippingTextureCom,
 	//		m_pGameInstance->Find_Textures(TEXT(""))))) {
 	//		return E_FAIL;
 	//	}

@@ -85,6 +85,7 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[12]));
 		if (FAILED(Add_PartObject<CEffectParts>("Sphere", g_iStaticLevel, &m_pSphereParts, &Desc))) {
 			return E_FAIL;
@@ -99,14 +100,14 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = [this](CEffectParts* pPart) { TrailReappearEvent(pPart); };
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[11]));
 		Desc.Desc.Info.fMaximumTime = (XM_2PI / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
+		Desc.Desc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.Desc.Info.fMaximumTime);
 		if (FAILED(Add_PartObject<CEffectParts>("Trail" + to_string(i), g_iStaticLevel, &m_pTrailParts[i], &Desc))) {
 			return E_FAIL;
 		}
 		m_pTrailParts[i]->Set_Visible(true);
-		m_pTrailParts[i]->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, Desc.Desc.Info.fMaximumTime));
-		m_pTrailParts[i]->Set_EndEvent([this](CEffectParts* pPart) { TrailReappearEvent(pPart); });
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	for (int i =0; i< 3; ++i)
@@ -118,14 +119,14 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vRadian = { m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI), m_pGameInstance->Random_Float(-XM_PI, XM_PI), m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI) };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = [this](CEffectParts* pPart) { TraceReappearEvent(pPart); };
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[13]));
 		Desc.Desc.Info.fMaximumTime = (XM_PIDIV4 / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
+		Desc.Desc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.Desc.Info.fMaximumTime);
 		if (FAILED(Add_PartObject<CEffectParts>("Trace" + to_string(i), g_iStaticLevel, &m_pTraceParts[i], &Desc))) {
 			return E_FAIL;
 		}
 		m_pTraceParts[i]->Set_Visible(true);
-		m_pTraceParts[i]->Set_AccumulatedTime(m_pGameInstance->Random_Float(0.f, Desc.Desc.Info.fMaximumTime));
-		m_pTraceParts[i]->Set_EndEvent([this](CEffectParts* pPart) { TraceReappearEvent(pPart); });
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;

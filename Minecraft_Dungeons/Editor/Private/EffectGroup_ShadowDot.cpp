@@ -76,6 +76,7 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[25]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
 			return E_FAIL;
@@ -89,6 +90,7 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcOnEnd = nullptr;
 		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[26]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail_Inner", g_iStaticLevel, &m_pTrailPart_Inner, &Desc))) {
 			return E_FAIL;
@@ -106,7 +108,7 @@ HRESULT CEffectGroup_ShadowDot::Ready_Subparts()
 void CEffectGroup_ShadowDot::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
-	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
 
 	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));

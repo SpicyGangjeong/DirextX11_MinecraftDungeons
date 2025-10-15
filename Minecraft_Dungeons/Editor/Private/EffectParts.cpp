@@ -59,10 +59,6 @@ void CEffectParts::Set_AccumulatedTime(_float fTime)
 {
 	m_Desc.Info.fAccumulatedTime = fTime;
 }
-void CEffectParts::Set_EndEvent(function<void(CEffectParts*)> funcEndEvent) 
-{
-	m_funcOnEnd = funcEndEvent; 
-}
 HRESULT CEffectParts::Initialize_Prototype()
 {
 	return S_OK;
@@ -77,7 +73,7 @@ HRESULT CEffectParts::Initialize(void* pArg)
 	}
 	EffectParts_DESC* pDesc = static_cast<EffectParts_DESC*>(pArg);
 	m_funcAdditionalBidingResources_AlphaBlend = pDesc->funcAdditionalBidingResources_AlphaBlend;
-		
+	m_funcOnEnd = pDesc->funcOnEnd;
 	return S_OK;
 }
 HRESULT CEffectParts::Ready_Components(void* pArg)

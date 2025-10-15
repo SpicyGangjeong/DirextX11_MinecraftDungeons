@@ -79,12 +79,12 @@ private:
 	};
 
 private:
-	vector<CMesh*>			m_Meshes = {};
-	vector<ID3D11ShaderResourceView*>* m_pDiffuseSRVs = {};
-	vector<ID3D11ShaderResourceView*>* m_pMaskingSRVs = {};
-	vector<_string>			m_DiffuseTextureNames = {};
-	vector<_string>			m_MaskingTextureNames = {};
-	class CEffectDummyObject*	m_pEffect = { nullptr };
+	vector<ID3D11ShaderResourceView*>*	m_pDiffuseSRVs = {};
+	vector<ID3D11ShaderResourceView*>*	m_pMaskingSRVs = {};
+	vector<_string>						m_DiffuseTextureNames = {};
+	vector<_string>						m_MaskingTextureNames = {};
+	vector<CMesh*>						m_Meshes = {};
+	class CEffectDummyObject*			m_pEffect = { nullptr };
 
 	_int		m_iCurrentMeshIndex = { EFFECT_MESH_CNT - 1 };
 	_int		m_iMaskingTextureIndex = { 0 };
