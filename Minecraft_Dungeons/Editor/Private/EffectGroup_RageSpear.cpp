@@ -83,11 +83,10 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Left", g_iStaticLevel, &m_pWavePart_Left, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -97,11 +96,10 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { -0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Right", g_iStaticLevel, &m_pWavePart_Right, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -111,11 +109,10 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Screw(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
 		if (FAILED(Add_PartObject<CEffectParts>("Screw", g_iStaticLevel, &m_pScrewPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -125,11 +122,10 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Spark(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
 		if (FAILED(Add_PartObject<CEffectParts>("Spark", g_iStaticLevel, &m_pSparkPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;
 }

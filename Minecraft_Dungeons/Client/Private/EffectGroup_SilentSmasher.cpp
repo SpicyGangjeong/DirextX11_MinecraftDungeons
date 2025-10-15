@@ -79,11 +79,10 @@ HRESULT CEffectGroup_SilentSmasher::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[17]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[17]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;
 }

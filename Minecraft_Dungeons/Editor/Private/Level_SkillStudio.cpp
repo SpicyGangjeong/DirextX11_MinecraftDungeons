@@ -120,7 +120,7 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 	Desc.vScale = { 1.f, 1.f, 1.f };
 	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
 	Desc.vTranslation = { -10.f, 0.01f, -10.f };
-	Desc.
+	Desc.fMaximumLifeTime = 4.f;
 	switch (m_iSelectedSkill) {
 	case 0:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {

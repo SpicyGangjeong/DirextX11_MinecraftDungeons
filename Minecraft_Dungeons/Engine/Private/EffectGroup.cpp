@@ -36,6 +36,13 @@ HRESULT CEffectGroup::Ready_Components(void* pArg)
 
 void CEffectGroup::Priority_Update(_float fTimeDelta)
 {
+	while (NOT(m_StartQueue.empty()))
+	{
+		if (m_fAccumulatedTime > m_StartQueue.front().first) {
+			m_StartQueue.front().second->Set_Visible(true);
+			m_StartQueue.pop();
+		}
+	}
 	__super::Priority_Update(fTimeDelta);
 }
 

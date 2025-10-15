@@ -77,11 +77,10 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[25]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[25]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -91,11 +90,10 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[26]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[26]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail_Inner", g_iStaticLevel, &m_pTrailPart_Inner, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;
 }

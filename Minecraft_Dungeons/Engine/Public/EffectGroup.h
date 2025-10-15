@@ -28,6 +28,7 @@ public:
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 
 protected:
+	queue<pair<_float, class CEffectParts*>> m_StartQueue = { };
 	CTexture*	m_pClippingTextureCom = { nullptr };
 	_float		m_fRatio = 0.f;
 	_float		m_fAccumulatedTime = { 0.f };

@@ -116,8 +116,8 @@ HRESULT CEffectParts::Ready_Components(void* pArg)
 	}
 	{
 		EFFECT_PARTS_DESC* pInitialDesc = static_cast<EFFECT_PARTS_DESC*>(pArg);
-		m_Desc.Info = pInitialDesc->Desc.Info;
-		m_Desc.Resources = pInitialDesc->Desc.Resources;
+		m_Desc.Info = pInitialDesc->LoadedDesc.Info;
+		m_Desc.Resources = pInitialDesc->LoadedDesc.Resources;
 		m_funcAdditionalBidingResources_AlphaBlend = pInitialDesc->funcAdditionalBidingResources_AlphaBlend;
 		m_funcOnEnd = pInitialDesc->funcOnEnd;
 		SAFE_ADDREF(m_Desc.Resources.pMesh);

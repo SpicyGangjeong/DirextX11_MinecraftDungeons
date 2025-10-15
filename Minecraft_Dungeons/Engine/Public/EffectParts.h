@@ -8,7 +8,7 @@ class ENGINE_DLL CEffectParts final : public CPartObject
 public:
 	typedef struct tagEffectParts_Desc : public PARTOBJECT_DESC
 	{
-		EFFECT_DESC Desc = {  };
+		EFFECT_DESC LoadedDesc = {  };
 		function<void(CEffectParts*)> funcAdditionalBidingResources_AlphaBlend = {};
 		function<void(CEffectParts*)> funcOnEnd = {};
 		_float3		vScale = { 1.f, 1.f, 1.f };
@@ -37,10 +37,16 @@ private:
 	function<void(CEffectParts*)>	m_funcAdditionalBidingResources_AlphaBlend = {};
 	function<void(CEffectParts*)>	m_funcOnEnd = {};
 	CShader*						m_pShaderCom = { nullptr };
+
 	_float3							m_vScale = { 1.f, 1.f, 1.f };
 	_float3							m_vTranslation = { };
 	_float3							m_vRadian = { };
-	_bool							m_bVisible = { true };
+	
+	_bool							m_bVisible = { false };
+
+	asdasd;// m_bVisible을 Group의 priorityUpdate의 startTime에 따라 true 로 변환시켜줘야 하며
+	// 지금은 일단 시작시간을 Group의 m_fMaximumLifeTime에 따라서 일정 비율로 등록 해줘야함
+	// 또한 지속시간(Info.fMaximumlifeTime)도 ratio로 등록 해줘야함
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

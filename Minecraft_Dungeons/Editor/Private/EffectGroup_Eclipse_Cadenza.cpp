@@ -78,11 +78,10 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[22]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[22]));
 		if (FAILED(Add_PartObject<CEffectParts>("Circle", g_iStaticLevel, &m_pCirclePart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -92,17 +91,15 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		Desc.vTranslation = { 0.f, 0.01f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[23]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[23]));
 		if (FAILED(Add_PartObject<CEffectParts>("Ring", g_iStaticLevel, &m_pRingPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	for (int i =0 ;i < 8; ++i)
 	{
 		{
-			_float fUnitRadian = (XM_2PI) / 8.f;
-			_float fRadian = i * fUnitRadian;
+			_float fRadian = i * (XM_2PI) / 8.f;
 
 			CEffectParts::EFFECT_PARTS_DESC Desc{};
 			Desc.pParentTransform = m_pTransformCom;
@@ -112,20 +109,18 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 			Desc.funcOnEnd = [this](CEffectParts* pPart) { StatueEndEvent(pPart); };
 			Desc.vTranslation = { -4.f * sinf(fRadian), 0.f, -4.f * cosf(fRadian) };
 
-			Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[24]));
-			Desc.Desc.Info.fMaximumTime = m_fMaximumLifeTime * 0.2f + m_fMaximumLifeTime * 0.6f * (_float)(i) / 8.f;
+			Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[24]));
+			Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * 0.2f + m_fMaximumLifeTime * 0.6f * (_float)(i) / 8.f;
 			if (FAILED(Add_PartObject<CEffectParts>("statue" + to_string(i), g_iStaticLevel, &m_pStatueParts[i], &Desc))) {
 				return E_FAIL;
 			}
-			Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 			m_pStatueParts[i]->Set_Visible(true);
 
-			Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[03]));
+			Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[03]));
 			Desc.funcOnEnd = nullptr;
 			if (FAILED(Add_PartObject<CEffectParts>("dash" + to_string(i), g_iStaticLevel, &m_pDashParts[i], &Desc))) {
 				return E_FAIL;
 			}
-			Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 			m_pDashParts[i]->Set_Visible(false);
 		}
 	}
