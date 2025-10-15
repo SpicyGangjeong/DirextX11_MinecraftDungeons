@@ -8,6 +8,8 @@
 #include "EffectGroup_Nightmare.h"
 #include "EffectGroup_DanceofFury.h"
 #include "EffectGroup_RageSpear.h"
+#include "EffectGroup_SilentSmasher.h"
+#include "EffectGroup_Eclipse_Cadenza.h"
 #include "DummyCube.h"
 
 
@@ -38,6 +40,7 @@ void CLevel_SkillStudio::Update(_float fTimeDelta)
 			SAFE_RELEASE(m_pEffect);
 		}
 	}
+	GUI::DragInt("dasdas", &CInformation::GetInstance()->m_iDebug, 1.f, 0, 5);
 	Render_LoadOption();
 }
 
@@ -132,6 +135,16 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 		break;
 	case 4:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 5:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_SilentSmasher>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 6:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;

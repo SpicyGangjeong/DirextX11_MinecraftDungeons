@@ -26,7 +26,6 @@ public:
 	virtual HRESULT Render() override;
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
-	virtual void WaveBindingShaderResourcesEvent(class CEffectParts* pEndedPart);
 
 protected:
 	CTexture* m_pTextureCom = { nullptr };
@@ -39,6 +38,7 @@ protected:
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_Components(void* pArg);
 	void Update_MaximumLifeTime(_float fTime);
+	virtual void Additional_BlendingShaderResources(class CEffectParts* pEndedPart);
 public:
 	virtual void Free() override;
 };

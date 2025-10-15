@@ -67,7 +67,7 @@ HRESULT CDummyCube::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(3))) {
 			return E_FAIL;
 		}
 

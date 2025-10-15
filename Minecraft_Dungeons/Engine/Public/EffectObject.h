@@ -9,7 +9,7 @@ class ENGINE_DLL CEffectObject abstract : public CPartObject
 public:
 	typedef struct tagEffectInitialize_Desc: public PARTOBJECT_DESC
 	{
-		EFFECT_DESC* pDesc = { nullptr };
+		EFFECT_DESC Desc = {  };
 		_float3		vScale = { 1.f, 1.f, 1.f };
 		_float3		vTranslation = { };
 		_float3		vRadian = { };

@@ -76,14 +76,12 @@ HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[10]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[10]));
 		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;
 }

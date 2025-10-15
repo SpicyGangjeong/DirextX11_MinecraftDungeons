@@ -57,6 +57,13 @@ private:
 		/*22*/	"../Bin/Resources/Effect/Meshes/fm_d_Myline_033.fbx",
 		/*23*/	"../Bin/Resources/Effect/Meshes/fm_d_line_033.fbx",
 		/*24*/	"../Bin/Resources/Effect/Meshes/fm_c_screwfront_001.fbx",
+		/*25*/	"../Bin/Resources/Effect/Meshes/fm_c_sphere_006.fbx",
+		/*26*/	"../Bin/Resources/Effect/Meshes/fm_e_screwicorn_001.fbx",
+		/*27*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_001.fbx",
+		/*28*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_002.fbx",
+		/*29*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_003.fbx",
+		/*30*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_004.fbx",
+		/*30*/	"../Bin/Resources/Effect/Meshes/fm_c_screwrandom_002.fbx",
 	};
 
 

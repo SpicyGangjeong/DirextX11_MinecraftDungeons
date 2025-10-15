@@ -9,13 +9,16 @@ CEffectGroup_RageSpear::CEffectGroup_RageSpear(ID3D11Device* pDevice, ID3D11Devi
 }
 
 CEffectGroup_RageSpear::CEffectGroup_RageSpear(const CEffectGroup_RageSpear& rhs)
-	: CEffectGroup(rhs)
+	: CEffectGroup(rhs),
+	m_iClippingTextureIndex_Screw(rhs.m_iClippingTextureIndex_Screw)
 {
 }
 
 HRESULT CEffectGroup_RageSpear::Initialize_Prototype()
 {
 	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_035_1_cl.png");
+	m_iClippingTextureIndex_Screw = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_ycl (2).png");
+	m_iClippingTextureIndex_Spark = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "None.png");
 	return S_OK;
 }
 HRESULT CEffectGroup_RageSpear::Initialize(void* pArg)
@@ -67,13 +70,6 @@ void CEffectGroup_RageSpear::Update(_float fTimeDelta)
 	GUI::InputInt("m_iClippingTextureIndex", &m_iClippingTextureIndex);
 	m_fRatio = m_fAccumulatedTime / m_fMaximumLifeTime;
 	GUI::Text("%f", m_fRatio);
-	if (m_fAccumulatedTime >= m_fMaximumLifeTime) {
-		m_pScrewPart->InitializeEffectPart();
-		m_pWavePart_Left->InitializeEffectPart();
-		m_pWavePart_Right->InitializeEffectPart();
-		m_fAccumulatedTime = 0.f;
-		m_bDead = false;
-	}
 }
 
 void CEffectGroup_RageSpear::Late_Update(_float fTimeDelta)
@@ -89,14 +85,12 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.18f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Left", g_iStaticLevel, &m_pWavePart_Left, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EffectParts_DESC Desc{};
@@ -104,14 +98,12 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vRadian = { 0.f, 0.f, XMConvertToRadians(180.f) };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { -0.18f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Right", g_iStaticLevel, &m_pWavePart_Right, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
 		CEffectParts::EffectParts_DESC Desc{};
@@ -119,14 +111,25 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vRadian = { 0.f, 0.f, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
-		Desc.pDesc = m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
-		if (nullptr == Desc.pDesc) {
-			return E_FAIL;
-		}
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Screw(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
 		if (FAILED(Add_PartObject<CEffectParts>("Screw", g_iStaticLevel, &m_pScrewPart, &Desc))) {
 			return E_FAIL;
 		}
-		Update_MaximumLifeTime(Desc.pDesc->Info.fMaximumTime);
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
+	}
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { 0.f, 0.f, 0.f };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { 0.f, 0.f, 0.f };
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Spark(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
+		if (FAILED(Add_PartObject<CEffectParts>("Spark", g_iStaticLevel, &m_pSparkPart, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	return S_OK;
 }
@@ -141,7 +144,7 @@ void CEffectGroup_RageSpear::ReappearEvent(class CEffectParts* pEndedPart)
 
 }
 
-void CEffectGroup_RageSpear::WaveBindingShaderResourcesEvent(CEffectParts* pEndedPart)
+void CEffectGroup_RageSpear::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
 	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
@@ -149,7 +152,31 @@ void CEffectGroup_RageSpear::WaveBindingShaderResourcesEvent(CEffectParts* pEnde
 	_float2 vClipBoxInfo = { 0.125f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
 
-	vClipBoxInfo = { CMyTools::Lerp_f1D(0.875f, 0.5f, m_fRatio), CMyTools::Lerp_f1D(0.f, 0.875f, m_fRatio) };
+	vClipBoxInfo = { 0.5f, CMyTools::Lerp_f1D(0.f, 0.875f, m_fRatio) };
+	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
+}
+
+void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Screw(CEffectParts* pEndedPart)
+{
+	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
+	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Screw);
+
+	_float2 vClipBoxInfo = { 1.f, 0.25f };
+	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
+
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.75f, 0.f, m_fRatio) };
+	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
+}
+
+void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Spark(CEffectParts* pEndedPart)
+{
+	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
+	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Spark);
+
+	_float2 vClipBoxInfo = { 1.f, 0.25f };
+	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
+
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.f, 0.75f, m_fRatio) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 
@@ -187,6 +214,7 @@ void CEffectGroup_RageSpear::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pSparkPart);
 	SAFE_RELEASE(m_pScrewPart);
 	SAFE_RELEASE(m_pWavePart_Left);
 	SAFE_RELEASE(m_pWavePart_Right);

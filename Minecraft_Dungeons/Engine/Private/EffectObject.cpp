@@ -63,8 +63,8 @@ HRESULT CEffectObject::Ready_Components(void* pArg)
 	}
 	{
 		EFFECT_INITIALIZE_DESC* pInitialDesc = static_cast<EFFECT_INITIALIZE_DESC*>(pArg);
-		m_Desc.Info = pInitialDesc->pDesc->Info;
-		m_Desc.Resources = pInitialDesc->pDesc->Resources;
+		m_Desc.Info = pInitialDesc->Desc.Info;
+		m_Desc.Resources = pInitialDesc->Desc.Resources;
 		SAFE_ADDREF(m_Desc.Resources.pMesh);
 		SAFE_ADDREF(m_Desc.Resources.pDiffuseSRV);
 		SAFE_ADDREF(m_Desc.Resources.pMaskingSRV);

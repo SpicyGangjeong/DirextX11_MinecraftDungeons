@@ -166,28 +166,40 @@ public:
 	};
 
 	const char* const m_szEffectVariation[EFFECT_VARIATION] = {
-		/*00*/		"SK_ShadowTrap_Circle_0",
-		/*01*/		"SK_ShadowTrap_Circle_1",
-		/*02*/		"SK_ShadowTrap_Dagger",
-		/*03*/		"SK_ShadowTrap_Dash",
-		/*04*/		"SK_GlowingBrand_Stamp",
-		/*05*/		"SK_GlowingBrand_Lightning0",
-		/*06*/		"SK_GlowingBrand_Lightning1",
-		/*07*/		"SK_GlowingBrand_Lightning2",
-		/*08*/		"SK_GlowingBrand_Circle",
-		/*09*/		"SK_GlowingBrand_Smoke",
-		/*10*/		"SK_Nightmare_Dagger",
-		/*11*/		"SK_DanceofFury_Trail",
-		/*12*/		"SK_DanceofFury_Sphere",
-		/*13*/		"SK_DanceofFury_Trace",
-		/*14*/		"SK_RageSpear_Spear",
-		/*15*/		"SK_RageSpear_Wave",
-		/*16*/		"SK_RageSpear_Screw",
+	/*00*/	/*00*/		"SK_ShadowTrap_Circle_0",
+	/*01*/	/*01*/		"SK_ShadowTrap_Circle_1",
+	/*02*/	/*02*/		"SK_ShadowTrap_Dagger",
+	/*03*/	/*03*/		"SK_ShadowTrap_Dash",
+	/*04*/	/*04*/		"SK_GlowingBrand_Stamp",
+	/*05*/	/*05*/		"SK_GlowingBrand_Lightning0",
+	/*06*/	/*06*/		"SK_GlowingBrand_Lightning1",
+	/*07*/	/*07*/		"SK_GlowingBrand_Lightning2",
+	/*08*/	/*08*/		"SK_GlowingBrand_Circle",
+	/*09*/	/*09*/		"SK_GlowingBrand_Smoke",
+	/*10*/	/*10*/		"SK_Nightmare_Dagger",
+	/*11*/	/*11*/		"SK_DanceofFury_Trail",
+	/*12*/	/*12*/		"SK_DanceofFury_Sphere",
+	/*13*/	/*13*/		"SK_DanceofFury_Trace",
+	/*14*/	/*14*/		"SK_RageSpear_Wave",
+	/*15*/	/*15*/		"SK_RageSpear_Screw0",
+	/*16*/	/*16*/		"SK_RageSpear_Spark",
+	/*17*/	/*17*/		"SK_RageSpear_Screw2",
+	/*18*/	/*18*/		"SK_RageSpear_Screw3",
+	/*19*/	/*19*/		"SK_RageSpear_Screw4",
+	/*20*/	/*20*/		"SK_EclipseCadenza_Curtain",
+	/*21*/	/*21*/		"SK_EclipseCadenza_Moon",
+	/*22*/	/*22*/		"SK_EclipseCadenza_Circle",
+	/*23*/	/*23*/		"SK_EclipseCadenza_Ring",
+	/*24*/	/*24*/		"SK_EclipseCadenza_Statue",
 	};
 
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
+
+#ifdef _DEBUG
+	_int m_iDebug = 0;
+#endif
 
 public:
 	void DecodeJson_Level(_string strPath);

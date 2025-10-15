@@ -133,6 +133,9 @@
     <Filter Include="02.GameObjects\EffectGroup\30.ValtanSpin">
       <UniqueIdentifier>{c4f6ff1a-6a6a-4b72-9bea-c8e9bb98bf43}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroup\20.Eclipse_Cadenza">
+      <UniqueIdentifier>{b63da245-9fc3-4da6-b06d-037b8721d8d7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -270,6 +273,9 @@
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
       <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h">
+      <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -387,6 +393,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
       <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp">
+      <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

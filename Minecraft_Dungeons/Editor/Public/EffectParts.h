@@ -15,6 +15,7 @@ class CEffectParts final : public CEffectObject
 public:
 	typedef struct tagEffectParts_Desc : public CEffectObject::EFFECT_INITIALIZE_DESC
 	{
+		function<void(CEffectParts*)> funcAdditionalBidingResources_AlphaBlend = {};
 	}EffectParts_DESC;
 private:
 	CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -26,11 +27,12 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual void InitializeEffectPart();
-	void Set_Visible(_bool bVisible) { m_bVisible = bVisible; }
-	void Set_AccumulatedTime(_float fTime) { m_Desc.Info.fAccumulatedTime = fTime; }
-	void Set_EndEvent(function<void(CEffectParts*)> funcEndEvent) { m_funcOnEnd = funcEndEvent; }
+	void Set_Visible(_bool bVisible);
+	void Set_AccumulatedTime(_float fTime);
+	void Set_EndEvent(function<void(CEffectParts*)> funcEndEvent);
 
 private:
+	function<void(CEffectParts*)> m_funcAdditionalBidingResources_AlphaBlend = {};
 	function<void(CEffectParts*)> m_funcOnEnd = {};
 	_bool m_bVisible = { true };
 private:

@@ -543,6 +543,7 @@ HRESULT CAsset_Manager::Load_GamePlay_Effect(const _char* pEffectFilePath, const
         if (!ReadFile(hFile, &pDesc->Info, sizeof(EFFECT_INFO_DESC), &dwByte, nullptr)) {
             return E_FAIL;
         }
+        pDesc->Info.fAccumulatedTime = 0.f;
         if (!ReadFile(hFile, &Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr)) {
             return E_FAIL;
         }

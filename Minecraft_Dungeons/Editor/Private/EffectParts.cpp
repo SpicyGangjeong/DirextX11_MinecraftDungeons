@@ -51,6 +51,18 @@ void CEffectParts::InitializeEffectPart()
 	InitializeEffect();
 	m_bVisible = true;
 }
+void CEffectParts::Set_Visible(_bool bVisible)
+{
+	m_bVisible = bVisible;
+}
+void CEffectParts::Set_AccumulatedTime(_float fTime)
+{
+	m_Desc.Info.fAccumulatedTime = fTime;
+}
+void CEffectParts::Set_EndEvent(function<void(CEffectParts*)> funcEndEvent) 
+{
+	m_funcOnEnd = funcEndEvent; 
+}
 HRESULT CEffectParts::Initialize_Prototype()
 {
 	return S_OK;
@@ -63,6 +75,8 @@ HRESULT CEffectParts::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
+	EffectParts_DESC* pDesc = static_cast<EffectParts_DESC*>(pArg);
+	m_funcAdditionalBidingResources_AlphaBlend = pDesc->funcAdditionalBidingResources_AlphaBlend;
 		
 	return S_OK;
 }
@@ -99,7 +113,9 @@ HRESULT CEffectParts::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_Desc.Info.fDeltaV, sizeof(_float)))) {
 		return E_FAIL;
 	}
-	static_cast<CEffectGroup*>(m_pOwner)->WaveBindingShaderResourcesEvent(this);
+	if (nullptr != m_funcAdditionalBidingResources_AlphaBlend) {
+		m_funcAdditionalBidingResources_AlphaBlend(this);
+	}
 	return S_OK;
 }
 CEffectParts* CEffectParts::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

@@ -65,7 +65,7 @@ HRESULT CEffectGroup::Render()
 	return S_OK;
 }
 
-void CEffectGroup::WaveBindingShaderResourcesEvent(CEffectParts* pEndedPart)
+void CEffectGroup::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 {
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
 	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);

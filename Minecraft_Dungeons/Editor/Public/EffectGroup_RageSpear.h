@@ -27,12 +27,17 @@ private:
 	class CEffectParts* m_pWavePart_Left = { nullptr };
 	class CEffectParts* m_pWavePart_Right = { nullptr };
 	class CEffectParts* m_pScrewPart = { nullptr };
+	class CEffectParts* m_pSparkPart = { nullptr };
+	_uint m_iClippingTextureIndex_Screw = 0;
+	_uint m_iClippingTextureIndex_Spark = 0;
 	
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	virtual void WaveBindingShaderResourcesEvent(class CEffectParts* pEndedPart) override;
+	virtual void Additional_BlendingShaderResources(class CEffectParts* pEndedPart) override;
+	void Additional_BlendingShaderResources_Screw(class CEffectParts* pEndedPart);
+	void Additional_BlendingShaderResources_Spark(class CEffectParts* pEndedPart);
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
