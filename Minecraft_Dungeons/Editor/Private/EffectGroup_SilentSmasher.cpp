@@ -71,6 +71,19 @@ void CEffectGroup_SilentSmasher::Late_Update(_float fTimeDelta)
 
 HRESULT CEffectGroup_SilentSmasher::Ready_PartObjects()
 {
+	{
+		CEffectParts::EffectParts_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.vRadian = { };
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vTranslation = { };
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[17]));
+		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
+			return E_FAIL;
+		}
+		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
+	}
 	return S_OK;
 }
 
@@ -79,10 +92,6 @@ HRESULT CEffectGroup_SilentSmasher::Ready_Subparts()
 	return S_OK;
 }
 
-void CEffectGroup_SilentSmasher::ReappearEvent(class CEffectParts* pEndedPart)
-{
-
-}
 
 CEffectGroup_SilentSmasher* CEffectGroup_SilentSmasher::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
@@ -118,6 +127,7 @@ void CEffectGroup_SilentSmasher::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pTrailPart);
 }
 
 void CEffectGroup_SilentSmasher::Describe_Entity()

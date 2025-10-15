@@ -23,7 +23,7 @@ public:
 private:
 
 private:
-
+	class CEffectParts* m_pTrailPart = { nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
@@ -31,7 +31,6 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
-	void ReappearEvent(class CEffectParts* pEndedPart);
 
 public:
 	static CEffectGroup_SilentSmasher* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

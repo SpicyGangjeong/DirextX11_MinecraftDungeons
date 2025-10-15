@@ -61,9 +61,9 @@ namespace Editor {
 
 #define INVEN_SIZE			70
 #define MODEL_CNT			21
-#define EFFECT_MESH_CNT		32
-#define EFFECT_VARIATION	25
-#define EFFECT_GROUP_VARIATION 7
+#define EFFECT_MESH_CNT		32		//EffectViewer.h->m_szMeshPaths, 
+#define EFFECT_VARIATION	27		//Information.h->m_szEffectVariation
+#define EFFECT_GROUP_VARIATION 8	//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
 
 #pragma endregion
 }

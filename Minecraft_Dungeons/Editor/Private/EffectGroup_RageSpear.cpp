@@ -10,7 +10,8 @@ CEffectGroup_RageSpear::CEffectGroup_RageSpear(ID3D11Device* pDevice, ID3D11Devi
 
 CEffectGroup_RageSpear::CEffectGroup_RageSpear(const CEffectGroup_RageSpear& rhs)
 	: CEffectGroup(rhs),
-	m_iClippingTextureIndex_Screw(rhs.m_iClippingTextureIndex_Screw)
+	m_iClippingTextureIndex_Screw(rhs.m_iClippingTextureIndex_Screw),
+	m_iClippingTextureIndex_Spark(rhs.m_iClippingTextureIndex_Spark)
 {
 }
 
@@ -18,7 +19,7 @@ HRESULT CEffectGroup_RageSpear::Initialize_Prototype()
 {
 	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_035_1_cl.png");
 	m_iClippingTextureIndex_Screw = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_ycl (2).png");
-	m_iClippingTextureIndex_Spark = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "None.png");
+	m_iClippingTextureIndex_Spark = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_e_atypical_018_cl.png");
 	return S_OK;
 }
 HRESULT CEffectGroup_RageSpear::Initialize(void* pArg)
@@ -64,12 +65,7 @@ void CEffectGroup_RageSpear::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup_RageSpear::Update(_float fTimeDelta)
 {
-	static _float fPercent = 0.f;
-	GUI::DragFloat("Speed", &fPercent, 0.01f, 0.f, 1.f);
-	__super::Update(fTimeDelta * fPercent);
-	GUI::InputInt("m_iClippingTextureIndex", &m_iClippingTextureIndex);
-	m_fRatio = m_fAccumulatedTime / m_fMaximumLifeTime;
-	GUI::Text("%f", m_fRatio);
+	__super::Update(fTimeDelta);
 }
 
 void CEffectGroup_RageSpear::Late_Update(_float fTimeDelta)
@@ -173,10 +169,13 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Spark(CEffectPar
 	CShader* pShader = pEndedPart->Find_Component<CShader>("Main_CShader");
 	m_pTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Spark);
 
-	_float2 vClipBoxInfo = { 1.f, 0.25f };
+	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
-
-	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.f, 0.75f, m_fRatio) };
+	_float fRatio = m_fRatio * 1.5f;
+	if (fRatio > 0.875f) {
+		fRatio = 0.875f;
+	}
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.5f, 0.875f, fRatio) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 

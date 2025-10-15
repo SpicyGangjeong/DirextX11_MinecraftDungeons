@@ -183,7 +183,7 @@ public:
 	/*14*/	/*14*/		"SK_RageSpear_Wave",
 	/*15*/	/*15*/		"SK_RageSpear_Screw0",
 	/*16*/	/*16*/		"SK_RageSpear_Spark",
-	/*17*/	/*17*/		"SK_RageSpear_Screw2",
+	/*17*/	/*17*/		"SK_SilentSmasher_Trail",
 	/*18*/	/*18*/		"SK_RageSpear_Screw3",
 	/*19*/	/*19*/		"SK_RageSpear_Screw4",
 	/*20*/	/*20*/		"SK_EclipseCadenza_Curtain",
@@ -191,6 +191,8 @@ public:
 	/*22*/	/*22*/		"SK_EclipseCadenza_Circle",
 	/*23*/	/*23*/		"SK_EclipseCadenza_Ring",
 	/*24*/	/*24*/		"SK_EclipseCadenza_Statue",
+	/*25*/	/*25*/		"SK_ShadowDot_Trail",
+	/*26*/	/*26*/		"SK_ShadowDot_Trail_Inner",
 	};
 
 	set<_string> m_PathObjectGroupMember;

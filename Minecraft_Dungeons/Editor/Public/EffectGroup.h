@@ -29,6 +29,7 @@ public:
 
 protected:
 	CTexture* m_pTextureCom = { nullptr };
+	_float m_fRatio = 0.f;
 	_float m_fAccumulatedTime = { 0.f };
 	_float m_fMaximumLifeTime = { 0.f };
 	_int m_iClippingTextureIndex = { -1 };

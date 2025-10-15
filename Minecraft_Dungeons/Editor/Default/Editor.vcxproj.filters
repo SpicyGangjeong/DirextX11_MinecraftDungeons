@@ -276,6 +276,9 @@
     <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h">
       <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h">
+      <Filter>02.GameObjects\EffectGroup\16.ShadowDot</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -396,6 +399,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp">
       <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp">
+      <Filter>02.GameObjects\EffectGroup\16.ShadowDot</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -32,6 +32,7 @@ private:
 		/*04*/ "RageSpear",
 		/*05*/ "SilentSmasher",
 		/*06*/ "Eclipse_Cadenza",
+		/*07*/ "ShadowDot",
 	};
 
 	class CEffectGroup* m_pEffect = { nullptr };

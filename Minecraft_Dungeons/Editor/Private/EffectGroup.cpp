@@ -48,8 +48,11 @@ void CEffectGroup::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup::Update(_float fTimeDelta)
 {
-	m_fAccumulatedTime += fTimeDelta;
-	__super::Update(fTimeDelta);
+	static _float fPercent = 1.f;
+	GUI::DragFloat("Speed", &fPercent, 0.01f, 0.f, 1.f);
+	m_fAccumulatedTime += fTimeDelta * fPercent;
+	m_fRatio = m_fAccumulatedTime / m_fMaximumLifeTime;
+	__super::Update(fTimeDelta * fPercent);
 	if (m_fAccumulatedTime >= m_fMaximumLifeTime) {
 		m_bDead = true;
 	}

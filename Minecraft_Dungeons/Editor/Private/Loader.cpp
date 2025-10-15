@@ -19,6 +19,7 @@
 #include "EffectGroup_RageSpear.h"
 #include "EffectGroup_Eclipse_Cadenza.h"
 #include "EffectGroup_SilentSmasher.h"
+#include "EffectGroup_ShadowDot.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "Information.h"
@@ -401,6 +402,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_SilentSmasher>(g_iStaticLevel, CEffectGroup_SilentSmasher::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowDot>(g_iStaticLevel, CEffectGroup_ShadowDot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

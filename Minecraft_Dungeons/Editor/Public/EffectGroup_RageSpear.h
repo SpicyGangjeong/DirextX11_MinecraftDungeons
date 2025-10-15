@@ -21,7 +21,6 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 
 private:
-	_float m_fRatio = 0.f;
 
 private:
 	class CEffectParts* m_pWavePart_Left = { nullptr };
