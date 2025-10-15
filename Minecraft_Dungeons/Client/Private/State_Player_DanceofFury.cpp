@@ -4,6 +4,7 @@
 #include "ContainerObject.h"
 #include "FSM.h"
 #include "InfoInstance.h"
+#include "EffectGroup_DanceofFury.h"
 #include "PlayerInfo.h"
 #include "HitBox.h"
 
@@ -26,6 +27,7 @@ HRESULT CState_Player_DanceofFury::Enter()
 	Enable_State(PLAYER_STATE::DANCEOFFURY);
 	ChangeAnim();
 	LookAtMousePos();
+	Create_Effect();
 	_bool m_bAttackable = true;
 	return S_OK;
 }
@@ -114,7 +116,16 @@ HRESULT CState_Player_DanceofFury::Exit()
 
 	return S_OK;
 }
-
+void CState_Player_DanceofFury::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + 2 * m_pTransform->Get_State(STATE::LOOK) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 HRESULT CState_Player_DanceofFury::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {

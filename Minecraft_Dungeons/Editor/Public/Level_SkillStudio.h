@@ -4,6 +4,7 @@
 #include "Level.h"
 
 NS_BEGIN(Engine)
+class CEffectGroup;
 NS_END
 
 NS_BEGIN(Editor)
@@ -35,7 +36,7 @@ private:
 		/*07*/ "ShadowDot",
 	};
 
-	class CEffectGroup* m_pEffect = { nullptr };
+	CEffectGroup* m_pEffect = { nullptr };
 
 private:
 	virtual HRESULT Initialize() override;

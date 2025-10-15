@@ -76,7 +76,7 @@ void CEffectGroup_RageSpear::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -90,7 +90,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, 0.f, XMConvertToRadians(180.f) };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -104,7 +104,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, 0.f, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -118,7 +118,7 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, 0.f, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -137,11 +137,6 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 HRESULT CEffectGroup_RageSpear::Ready_Subparts()
 {
 	return S_OK;
-}
-
-void CEffectGroup_RageSpear::ReappearEvent(class CEffectParts* pEndedPart)
-{
-
 }
 
 void CEffectGroup_RageSpear::Additional_BlendingShaderResources(CEffectParts* pEndedPart)

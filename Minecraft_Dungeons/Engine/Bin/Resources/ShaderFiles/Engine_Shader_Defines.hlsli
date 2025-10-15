@@ -59,6 +59,14 @@ DepthStencilState DSS_None
     DepthWriteMask = zero;
 };
 
+DepthStencilState DSS_Effect
+{
+    DepthEnable = true;
+    DepthWriteMask = zero;
+    DepthFunc = less_equal;
+    StencilEnable = false;
+};
+
 BlendState BS_None
 {
     BlendEnable[0] = false;

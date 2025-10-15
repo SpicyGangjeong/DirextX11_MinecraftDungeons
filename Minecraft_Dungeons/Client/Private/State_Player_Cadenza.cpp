@@ -5,6 +5,7 @@
 #include "FSM.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
+#include "EffectGroup_Eclipse_Cadenza.h"
 #include "CamPosition_Cinematic.h"
 #include "HitBox.h"
 
@@ -128,6 +129,7 @@ HRESULT CState_Player_Cadenza::Update(_float fDeltaTime)
 		{
 		case 1:
 			Cadenza_Cinematic_SequenceOne();
+			Create_Effect();
 			break;
 		case 2:
 			Cadenza_Cinematic_SequenceTwo();
@@ -223,6 +225,16 @@ HRESULT CState_Player_Cadenza::Exit()
 	return S_OK;
 }
 
+void CState_Player_Cadenza::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 void CState_Player_Cadenza::Ready_CameraAnim(CCamPosition_Cinematic* pCamFollowCinematic)
 {
 	m_pCamFollowCinematic = pCamFollowCinematic;

@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>EDITOR_PROJECT;_DEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -131,7 +131,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>EDITOR_PROJECT;NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -158,7 +158,6 @@
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
     <ClInclude Include="..\Public\EffectDummyObject.h" />
-    <ClInclude Include="..\Public\EffectGroup.h" />
     <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
     <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
@@ -167,7 +166,6 @@
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
-    <ClInclude Include="..\Public\EffectParts.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\Information.h" />
     <ClInclude Include="..\Public\Level_EffectViewer.h" />
@@ -204,7 +202,6 @@
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
     <ClCompile Include="..\Private\EffectDummyObject.cpp" />
-    <ClCompile Include="..\Private\EffectGroup.cpp" />
     <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
@@ -213,7 +210,6 @@
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
-    <ClCompile Include="..\Private\EffectParts.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\Information.cpp" />
     <ClCompile Include="..\Private\Level_EffectViewer.cpp" />

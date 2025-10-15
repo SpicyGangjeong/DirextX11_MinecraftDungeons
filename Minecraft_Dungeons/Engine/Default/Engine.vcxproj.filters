@@ -232,11 +232,14 @@
     <Filter Include="01.Utility\05.Light\Manager">
       <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\02.GameObject\EffectObject">
-      <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\Trail">
       <UniqueIdentifier>{e37e7276-32a8-4dcf-b786-f9d14cbdc4a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup">
+      <UniqueIdentifier>{f579c5cf-bdbc-437f-9340-3ce316f82e0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup\EffectPart">
+      <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -822,8 +825,11 @@
     <ClInclude Include="..\Public\VIBuffer_Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectObject.h">
-      <Filter>02.Element\02.GameObject\EffectObject</Filter>
+    <ClInclude Include="..\Public\EffectParts.h">
+      <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup.h">
+      <Filter>02.Element\02.GameObject\EffectGroup</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1040,8 +1046,11 @@
     <ClCompile Include="..\Private\VIBuffer_Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectObject.cpp">
-      <Filter>02.Element\02.GameObject\EffectObject</Filter>
+    <ClCompile Include="..\Private\EffectParts.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

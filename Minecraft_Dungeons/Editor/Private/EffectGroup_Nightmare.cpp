@@ -71,7 +71,7 @@ void CEffectGroup_Nightmare::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };

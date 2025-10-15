@@ -79,7 +79,7 @@ void CEffectGroup_DanceofFury::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -94,7 +94,7 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 	}
 	for (int i =0; i< 4; ++i)
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { m_pGameInstance->Random_Float(0.f, XM_2PI), m_pGameInstance->Random_Float(0.f, XM_2PI), m_pGameInstance->Random_Float(0.f, XM_2PI) };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -112,7 +112,7 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 	}
 	for (int i =0; i< 3; ++i)
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		_float fDistance = 0.75f;
 		Desc.vTranslation = { m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance) };
@@ -151,9 +151,9 @@ void CEffectGroup_DanceofFury::TraceReappearEvent(CEffectParts* pEndedPart)
 		pEndedPart->InitializeEffectPart();
 		CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
 		_float fDistance = 0.75f;
-		_float3 vPosition = { m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance) };
+		_float4 vPosition = { m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), m_pGameInstance->Random_Float(-fDistance, fDistance), 1.f };
 		pTransform->Rotation(m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI), m_pGameInstance->Random_Float(-XM_PI, XM_PI), m_pGameInstance->Random_Float(-XM_1DIV2PI, XM_1DIV2PI));
-		pTransform->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&vPosition));
+		pTransform->Set_State(STATE::POSITION, XMLoadFloat4(&vPosition));
 	}
 }
 

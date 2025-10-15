@@ -20,10 +20,10 @@
 #include "EffectGroup_Eclipse_Cadenza.h"
 #include "EffectGroup_SilentSmasher.h"
 #include "EffectGroup_ShadowDot.h"
+#include "EffectGroup_DanceofFury.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "Information.h"
-#include "EffectGroup_DanceofFury.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }

@@ -103,37 +103,34 @@
     <Filter Include="02.GameObjects\EffectDummyObject">
       <UniqueIdentifier>{64acba90-7304-49ad-b7bd-358abd7482cf}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup">
+    <Filter Include="02.GameObjects\EffectGroups">
       <UniqueIdentifier>{8b5d45a5-6ea2-4367-83ec-89ab690d45d3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\00.EffectParts">
-      <UniqueIdentifier>{15f54bce-6450-4ffb-b988-bd95e381d149}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\10.ShadowTrap">
+    <Filter Include="02.GameObjects\EffectGroups\10.ShadowTrap">
       <UniqueIdentifier>{d9770aff-5a7a-4100-a070-b6b89d529a03}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\11.GlowingBrand">
+    <Filter Include="02.GameObjects\EffectGroups\11.GlowingBrand">
       <UniqueIdentifier>{c986dafc-d78f-4791-a730-c3fdee84fd69}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\12.Nightmare">
+    <Filter Include="02.GameObjects\EffectGroups\12.Nightmare">
       <UniqueIdentifier>{e071bd63-3db5-4771-b588-24592f4aea32}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\13.DanceofFury">
+    <Filter Include="02.GameObjects\EffectGroups\13.DanceofFury">
       <UniqueIdentifier>{54aa0240-967b-479d-b658-e30c17824aa1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\14.RageSpear">
+    <Filter Include="02.GameObjects\EffectGroups\14.RageSpear">
       <UniqueIdentifier>{ea56eee8-a466-4aad-a54e-62f0fcdb1f44}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\15.SilentSmasher">
+    <Filter Include="02.GameObjects\EffectGroups\15.SilentSmasher">
       <UniqueIdentifier>{ed6eaaad-ad2b-418f-88db-f4262a9ce857}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\16.ShadowDot">
+    <Filter Include="02.GameObjects\EffectGroups\16.ShadowDot">
       <UniqueIdentifier>{d4051df1-6df8-43a3-8d3e-b85cf0bd383f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\30.ValtanSpin">
+    <Filter Include="02.GameObjects\EffectGroups\30.ValtanSpin">
       <UniqueIdentifier>{c4f6ff1a-6a6a-4b72-9bea-c8e9bb98bf43}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\EffectGroup\20.Eclipse_Cadenza">
+    <Filter Include="02.GameObjects\EffectGroups\20.Eclipse_Cadenza">
       <UniqueIdentifier>{b63da245-9fc3-4da6-b06d-037b8721d8d7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -249,35 +246,29 @@
     <ClInclude Include="..\Public\EffectDummyObject.h">
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectParts.h">
-      <Filter>02.GameObjects\EffectGroup\00.EffectParts</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h">
-      <Filter>02.GameObjects\EffectGroup\10.ShadowTrap</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\EffectGroup.h">
-      <Filter>02.GameObjects\EffectGroup</Filter>
+      <Filter>02.GameObjects\EffectGroups\10.ShadowTrap</Filter>
     </ClInclude>
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h">
-      <Filter>02.GameObjects\EffectGroup\11.GlowingBrand</Filter>
+      <Filter>02.GameObjects\EffectGroups\11.GlowingBrand</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h">
-      <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
+      <Filter>02.GameObjects\EffectGroups\12.Nightmare</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_DanceofFury.h">
-      <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
+      <Filter>02.GameObjects\EffectGroups\13.DanceofFury</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_RageSpear.h">
-      <Filter>02.GameObjects\EffectGroup\14.RageSpear</Filter>
+      <Filter>02.GameObjects\EffectGroups\14.RageSpear</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
-      <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
+      <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h">
-      <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
+      <Filter>02.GameObjects\EffectGroups\20.Eclipse_Cadenza</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h">
-      <Filter>02.GameObjects\EffectGroup\16.ShadowDot</Filter>
+      <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -373,35 +364,29 @@
     <ClCompile Include="..\Private\EffectDummyObject.cpp">
       <Filter>02.GameObjects\EffectDummyObject</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectParts.cpp">
-      <Filter>02.GameObjects\EffectGroup\00.EffectParts</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp">
-      <Filter>02.GameObjects\EffectGroup\10.ShadowTrap</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\EffectGroup.cpp">
-      <Filter>02.GameObjects\EffectGroup</Filter>
+      <Filter>02.GameObjects\EffectGroups\10.ShadowTrap</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp">
-      <Filter>02.GameObjects\EffectGroup\11.GlowingBrand</Filter>
+      <Filter>02.GameObjects\EffectGroups\11.GlowingBrand</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp">
-      <Filter>02.GameObjects\EffectGroup\12.Nightmare</Filter>
+      <Filter>02.GameObjects\EffectGroups\12.Nightmare</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp">
-      <Filter>02.GameObjects\EffectGroup\13.DanceofFury</Filter>
+      <Filter>02.GameObjects\EffectGroups\13.DanceofFury</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp">
-      <Filter>02.GameObjects\EffectGroup\14.RageSpear</Filter>
+      <Filter>02.GameObjects\EffectGroups\14.RageSpear</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
-      <Filter>02.GameObjects\EffectGroup\15.SilentSmasher</Filter>
+      <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp">
-      <Filter>02.GameObjects\EffectGroup\20.Eclipse_Cadenza</Filter>
+      <Filter>02.GameObjects\EffectGroups\20.Eclipse_Cadenza</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp">
-      <Filter>02.GameObjects\EffectGroup\16.ShadowDot</Filter>
+      <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

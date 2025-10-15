@@ -23,8 +23,8 @@ public:
 private:
 	class CEffectParts* m_pCirclePart = { nullptr };
 	class CEffectParts* m_pRingPart = { nullptr };
-	class CEffectParts* m_pStatueParts[5] = {};
-	class CEffectParts* m_pDashParts[5] = {};
+	class CEffectParts* m_pStatueParts[8] = {};
+	class CEffectParts* m_pDashParts[8] = {};
 	_uint m_iNextStatue = 0;
 
 private:

@@ -212,7 +212,7 @@ technique11 MeshTechnique11
     pass EffectPass_MASKING // 4
     {
         SetRasterizerState(RS_Nocull);
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
@@ -221,7 +221,7 @@ technique11 MeshTechnique11
     pass EffectPass_DIFFUSE // 5
     {
         SetRasterizerState(RS_Nocull);
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
@@ -230,7 +230,7 @@ technique11 MeshTechnique11
     pass EffectPass_MASKING_Cull // 6
     {
         SetRasterizerState(RS_Default);
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
@@ -239,7 +239,7 @@ technique11 MeshTechnique11
     pass EffectPass_DIFFUSE_Cull // 7
     {
         SetRasterizerState(RS_Default);
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;

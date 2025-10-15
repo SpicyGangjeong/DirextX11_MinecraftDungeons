@@ -29,7 +29,8 @@ public:
 	_float		Get_RotationSpeed() const { return m_fRotationPerSec; }
 	_float		Get_Radius() const { return m_fRadius; }
 	_float3		Get_Scale() const;
-	_vector		Get_QuarternionVector() const { return XMQuaternionRotationMatrix(XMLoadFloat4x4(&m_WorldMatrix)); } // 회전정보를 담고 있는 쿼터니언 벡터를 out 
+	_vector		Get_QuarternionVector() const; // 회전정보를 담고 있는 쿼터니언 벡터를 out 
+	_vector		Get_RollPitchYawVector() const;
 	_vector		Get_State(STATE eState) const { return XMLoadFloat4(reinterpret_cast<const _float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)])); }
 	const _float4x4* Get_WorldMatrixPtr() const { return &m_WorldMatrix; }
 	const _matrix Get_XMWorldMatrix() const { return XMLoadFloat4x4(&m_WorldMatrix); }

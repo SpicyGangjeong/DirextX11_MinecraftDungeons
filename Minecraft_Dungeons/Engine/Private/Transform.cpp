@@ -28,12 +28,46 @@ _float3 CTransform::Get_Scale() const
 		XMVectorGetX(XMVector3Length(Get_State(STATE::LOOK)))
 	);
 }
+_vector CTransform::Get_QuarternionVector() const
+{
+	_vector s, r, t;
+	XMMatrixDecompose(&s, &r, &t, Get_XMWorldMatrix());
+	return r;
+}
+_vector CTransform::Get_RollPitchYawVector() const
+{
+	_vector vQuaternion = XMQuaternionNormalize(Get_QuarternionVector());
+
+	_float roll, pitch, yaw; 
+	{ // XMMatrixRotationRollPitchYawFromVector로 완벽히 복구됨
+		XMFLOAT4 q;
+		XMStoreFloat4(&q, vQuaternion);
+
+		// Pitch (x-axis)
+		float sinp = 2.f * (q.w * q.x - q.z * q.y);
+		if (fabsf(sinp) >= 1.f)
+			pitch = copysignf(XM_PIDIV2, sinp);
+		else
+			pitch = asinf(sinp);
+
+		// Yaw (y-axis)
+		float siny_cosp = 2.f * (q.w * q.y + q.x * q.z);
+		float cosy_cosp = 1.f - 2.f * (q.y * q.y + q.x * q.x);
+		yaw = atan2f(siny_cosp, cosy_cosp);
+
+		// Roll (z-axis)
+		float sinr_cosp = 2.f * (q.w * q.z - q.x * q.y);
+		float cosr_cosp = 1.f - 2.f * (q.z * q.z + q.x * q.x);
+		roll = atan2f(sinr_cosp, cosr_cosp);
+	}
+	return XMVectorSet(pitch, yaw, roll, 0.f);
+}
 
 void CTransform::Set_Scale(_float3& vScale)
 {
-	_vector vRight = XMVector4Normalize(Get_State(STATE::RIGHT));
-	_vector vUp = XMVector4Normalize(Get_State(STATE::UP));
-	_vector vLook = XMVector4Normalize(Get_State(STATE::LOOK));
+	_vector vRight = XMVector3Normalize(Get_State(STATE::RIGHT));
+	_vector vUp = XMVector3Normalize(Get_State(STATE::UP));
+	_vector vLook = XMVector3Normalize(Get_State(STATE::LOOK));
 
 	Set_State(STATE::RIGHT, vRight * vScale.x);
 	Set_State(STATE::UP, vUp * vScale.y);

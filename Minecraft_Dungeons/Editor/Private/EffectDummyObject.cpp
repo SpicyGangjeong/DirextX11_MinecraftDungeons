@@ -229,16 +229,7 @@ void CEffectDummyObject::ApplyDelta(_float fDeltaTime)
 	XMMatrixDecompose(&vScale, &vRotq, &vTrans, matCurrent);
 
 	vScale += XMLoadFloat3(&m_Desc.vDeltaScale) * fDeltaTime;
-	{
-		_vector vDeltaRot = XMLoadFloat3(&m_Desc.vDeltaRotation);
-		_vector vDeltaQuat = XMQuaternionRotationRollPitchYaw(
-			XMVectorGetX(vDeltaRot) * fDeltaTime,
-			XMVectorGetY(vDeltaRot) * fDeltaTime,
-			XMVectorGetZ(vDeltaRot) * fDeltaTime
-		);
-		vRotq = XMQuaternionMultiply(vRotq, vDeltaQuat);
-	}
-	vRotq = XMQuaternionNormalize(vRotq);
+	vRotq = XMQuaternionNormalize(XMQuaternionMultiply(vRotq, XMQuaternionRotationRollPitchYawFromVector(fDeltaTime * XMLoadFloat3(&m_Desc.vDeltaRotation))));
 	vTrans += (m_Desc.vDeltaTranslation.x * vRight + m_Desc.vDeltaTranslation.y * vUp + m_Desc.vDeltaTranslation.z * vLook) * fDeltaTime;
 
 	matCurrent = XMMatrixScalingFromVector(vScale)* XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans);

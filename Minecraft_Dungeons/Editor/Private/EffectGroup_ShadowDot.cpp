@@ -70,7 +70,7 @@ void CEffectGroup_ShadowDot::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -84,7 +84,7 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -113,7 +113,7 @@ void CEffectGroup_ShadowDot::Additional_BlendingShaderResources(CEffectParts* pE
 	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
 
-	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.f, 0.875f, m_fRatio) };
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.25f, 0.875f, m_fRatio) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 

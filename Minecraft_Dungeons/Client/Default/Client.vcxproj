@@ -159,6 +159,14 @@
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
     <ClInclude Include="..\Public\CamPosition_Valtan.h" />
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h" />
+    <ClInclude Include="..\Public\EffectGroup_GlowingBrand.h" />
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
     <ClInclude Include="..\Public\Level_Restart.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -365,6 +373,14 @@
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
     <ClCompile Include="..\Private\CamPosition_Valtan.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\Level_Final.cpp" />
     <ClCompile Include="..\Private\Level_Restart.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

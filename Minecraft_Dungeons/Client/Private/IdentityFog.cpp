@@ -76,7 +76,7 @@ HRESULT			CIdentityFog::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel,
 		&m_pTextureCom,
-		m_pGameInstance->Find_Textures(TEXT("IdentityReaper"))))) {
+		m_pGameInstance->Find_Textures(TEXT("IdentityReaperFog"))))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,

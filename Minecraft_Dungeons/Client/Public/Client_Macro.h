@@ -68,5 +68,10 @@ namespace Client {
 #define INVEN_SIZE			70
 #define SKILL_SIZE			32
 
+
+//#define EFFECT_MESH_CNT		32		//EffectViewer.h->m_szMeshPaths, 
+#define EFFECT_VARIATION	27		//InfoInstance.h->m_szEffectVariation
+//#define EFFECT_GROUP_VARIATION 8	//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
+
 #pragma endregion
 }

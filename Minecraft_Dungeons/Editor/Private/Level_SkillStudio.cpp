@@ -85,6 +85,11 @@ void CLevel_SkillStudio::Ready_Lights()
 }
 HRESULT CLevel_SkillStudio::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
+	CGameObject* pObject = { nullptr };
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag, nullptr, nullptr, &pObject))) {
+		return E_FAIL;
+	}
+	pObject->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, XMVectorSet(-10.f, 0.f, -10.f, 1.f));
 	return S_OK;
 }
 
@@ -104,53 +109,56 @@ HRESULT CLevel_SkillStudio::Ready_Layer_Camera(const _wstring& strLayerTag)
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CDummyCube>(g_iStaticLevel, ENUM_CLASS(LEVEL::OBJECT), strLayerTag))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
 HRESULT CLevel_SkillStudio::Create_Effect()
 {
 	SAFE_RELEASE(m_pEffect);
+
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	Desc.vTranslation = { -10.f, 0.01f, -10.f };
+	Desc.
 	switch (m_iSelectedSkill) {
 	case 0:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 1:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 2:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Nightmare>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Nightmare>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 3:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 4:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 5:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_SilentSmasher>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_SilentSmasher>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 6:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;
 	case 7:
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowDot>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, nullptr, nullptr, (CGameObject**)&m_pEffect))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowDot>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;

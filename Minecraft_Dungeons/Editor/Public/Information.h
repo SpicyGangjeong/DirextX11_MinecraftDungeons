@@ -200,7 +200,7 @@ public:
 	map<_string , ObjectGroupMember> m_ObjectGroupMember;
 
 #ifdef _DEBUG
-	_int m_iDebug = 0;
+	_int m_iDebug = 8;
 #endif
 
 public:

@@ -71,7 +71,7 @@ void CEffectGroup_ShadowTrap::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -85,7 +85,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -99,7 +99,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -114,7 +114,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 	}
 	{
 		_float fRadian = XMConvertToRadians(45.f);
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, fRadian, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -131,7 +131,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 	}
 	{
 		_float fRadian = XMConvertToRadians(135.f);
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, fRadian, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -148,7 +148,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 	}
 	{
 		_float fRadian = XMConvertToRadians(225.f);
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, fRadian, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -165,7 +165,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 	}
 	{
 		_float fRadian = XMConvertToRadians(315.f);
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, fRadian, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };

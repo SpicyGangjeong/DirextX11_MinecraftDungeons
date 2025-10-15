@@ -71,7 +71,7 @@ void CEffectGroup_Eclipse_Cadenza::Late_Update(_float fTimeDelta)
 HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 {
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -85,7 +85,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
 	{
-		CEffectParts::EffectParts_DESC Desc{};
+		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
@@ -98,13 +98,13 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 		}
 		Update_MaximumLifeTime(Desc.Desc.Info.fMaximumTime);
 	}
-	for (int i =0 ;i < CInformation::GetInstance()->m_iDebug; ++i)
+	for (int i =0 ;i < 8; ++i)
 	{
 		{
-			_float fUnitRadian = (XM_2PI) / 5.f;
+			_float fUnitRadian = (XM_2PI) / 8.f;
 			_float fRadian = i * fUnitRadian;
 
-			CEffectParts::EffectParts_DESC Desc{};
+			CEffectParts::EFFECT_PARTS_DESC Desc{};
 			Desc.pParentTransform = m_pTransformCom;
 			Desc.vRadian = { 0.f, (fRadian), 0.f };
 			Desc.vScale = { 1.f, 1.f, 1.f };
@@ -113,7 +113,7 @@ HRESULT CEffectGroup_Eclipse_Cadenza::Ready_PartObjects()
 			Desc.vTranslation = { -4.f * sinf(fRadian), 0.f, -4.f * cosf(fRadian) };
 
 			Desc.Desc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[24]));
-			Desc.Desc.Info.fMaximumTime = m_fMaximumLifeTime * 0.2f + m_fMaximumLifeTime * 0.6f * (_float)(i) / 5.f;
+			Desc.Desc.Info.fMaximumTime = m_fMaximumLifeTime * 0.2f + m_fMaximumLifeTime * 0.6f * (_float)(i) / 8.f;
 			if (FAILED(Add_PartObject<CEffectParts>("statue" + to_string(i), g_iStaticLevel, &m_pStatueParts[i], &Desc))) {
 				return E_FAIL;
 			}
@@ -179,7 +179,7 @@ void CEffectGroup_Eclipse_Cadenza::Free()
 
 	SAFE_RELEASE(m_pCirclePart);
 	SAFE_RELEASE(m_pRingPart);
-	for (int i = 0; i < 5; ++i) {
+	for (int i = 0; i < 8; ++i) {
 		SAFE_RELEASE(m_pStatueParts[i]);
 		SAFE_RELEASE(m_pDashParts[i]);
 	}

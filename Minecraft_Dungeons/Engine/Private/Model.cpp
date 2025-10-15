@@ -168,6 +168,16 @@ _int CModel::Get_AnimProgressPostion(const char* pAnimChannelName)
 {
 	return m_Animations[m_iCurrentAnimIndex]->Get_AnimProgressPostion(pAnimChannelName);
 }
+_float CModel::Get_AnimEstimatedDuration()
+{
+	if (MODEL::ANIM == m_eType) {
+		return m_Animations[m_iCurrentAnimIndex]->Get_AnimEstimatedDuration();
+	}
+	else {
+		return 0.f;
+	}
+
+}
 void CModel::Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition)
 {
 	return m_Animations[m_iCurrentAnimIndex]->Set_AnimProgressPostion(pChannelName, iPosition);
