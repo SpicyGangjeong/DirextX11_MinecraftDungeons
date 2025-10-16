@@ -33,18 +33,26 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 				continue;
 			}
 			_char szTextureDir[MAX_PATH] = {};
+			_char szSaveDir[MAX_PATH] = {};
 			_char szDrive[MAX_PATH] = {};
 			_char szDir[MAX_PATH] = {};
+			_char szName[MAX_PATH] = {};
+			_char szExt[MAX_PATH] = {};
 			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
+			_splitpath_s(strTexturePath.C_Str(), nullptr, 0, nullptr, 0, szName, MAX_PATH, szExt, MAX_PATH);
 			strcpy_s(szTextureDir, sizeof(_char)* MAX_PATH, szDrive);
 			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szDir);
-			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, strTexturePath.C_Str());
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szName);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szExt);
 			hr = m_pGameInstance->Load_SRV(szTextureDir, &pSRV);
+
+			strcpy_s(szSaveDir, sizeof(_char) * MAX_PATH, szName);
+			strcat_s(szSaveDir, sizeof(_char) * MAX_PATH, szExt);
 
 			if (FAILED(hr)){
 				return E_FAIL;
 			}
-			m_strPath[i].push_back(strTexturePath.C_Str());
+			m_strPath[i].push_back(szSaveDir);
 			m_SRVs[i].push_back(pSRV);
 		}
 	}
