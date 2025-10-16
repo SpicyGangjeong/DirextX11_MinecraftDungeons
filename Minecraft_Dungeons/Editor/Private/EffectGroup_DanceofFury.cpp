@@ -143,7 +143,7 @@ void CEffectGroup_DanceofFury::TrailReappearEvent(class CEffectParts* pEndedPart
 
 void CEffectGroup_DanceofFury::TraceReappearEvent(CEffectParts* pEndedPart)
 {
-	if (m_fRatio < (18.f / 42.f)/* || (m_fRatio >= (26.f / 42.f) && m_fRatio <= (38.f / 42.f))*/) {
+	if (m_fRatio < (18.f / 42.f) || (m_fRatio >= (26.f / 42.f) && m_fRatio <= (38.f / 42.f))) {
 		pEndedPart->InitializeEffectPart();
 		CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
 		_float fDistance = 0.75f;

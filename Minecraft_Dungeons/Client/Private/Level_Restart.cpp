@@ -23,7 +23,7 @@ HRESULT CLevel_Restart::Initialize()
 void CLevel_Restart::Update(_float fTimeDelta)
 {
 	CInfoInstance::GetInstance()->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), 
-		CInfoInstance::GetInstance()->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
+		CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
 
 
 	if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, m_eNextLevel)))) {

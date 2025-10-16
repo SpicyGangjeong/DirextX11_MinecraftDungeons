@@ -59,7 +59,7 @@ HRESULT CState_Player_Distortion::Update(_float fDeltaTime)
 
 void CState_Player_Distortion::Create_DistortionHitBox()
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

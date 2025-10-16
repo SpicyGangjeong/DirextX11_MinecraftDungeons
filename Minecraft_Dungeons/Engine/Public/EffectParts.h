@@ -32,6 +32,7 @@ public:
 	void Set_Visible(_bool bVisible);
 	void Set_AccumulatedTime(_float fTime);
 	void Set_MaximumLifeTime(_float fTime);
+	_float Get_ProgressRatio();
 
 private:
 	EFFECT_DESC						m_Desc = { };

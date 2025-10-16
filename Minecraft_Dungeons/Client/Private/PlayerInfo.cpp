@@ -43,6 +43,11 @@ _float CPlayerInfo::Modify_Stat(_uint iType, _float fVariation)
     return m_fStats[iType];
 }
 
+_float CPlayerInfo::Get_Stat(_uint iType)
+{
+    return m_fStats[iType];
+}
+
 void CPlayerInfo::Set_Stat(_uint iType, _float fVariation)
 {
     m_fStats[iType] = fVariation;
@@ -252,7 +257,7 @@ HRESULT CPlayerInfo::Initialize() {
     m_fStats[ENUM_CLASS(STAT::MAXHP)] = 100;
     m_fStats[ENUM_CLASS(STAT::HP)] = 90;
     m_fStats[ENUM_CLASS(STAT::ARMOR)] = 10;
-    m_fStats[ENUM_CLASS(STAT::SPEED)] = 10;
+    m_fStats[ENUM_CLASS(STAT::SPEED)] = 2;
     m_fStats[ENUM_CLASS(STAT::RAGE)] = 0;
 
     m_eCamPos = CAMERAPOS::TOP;

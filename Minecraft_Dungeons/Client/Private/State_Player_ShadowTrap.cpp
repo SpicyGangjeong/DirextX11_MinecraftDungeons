@@ -79,7 +79,7 @@ void CState_Player_ShadowTrap::Key_Input()
 
 void CState_Player_ShadowTrap::Create_ShadowTrapHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -121,6 +121,7 @@ void CState_Player_ShadowTrap::Create_Effect()
 	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
 	Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
 	Desc.fMaximumLifeTime = 4.f;
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
 		assert(false);
 	}

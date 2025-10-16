@@ -30,12 +30,15 @@ HRESULT CEffectGroup::Ready_Components(void* pArg)
 	EFFECTGROUP_DESC* pDesc = static_cast<EFFECTGROUP_DESC*>(pArg);
 	m_fMaximumLifeTime = pDesc->fMaximumLifeTime;
 	m_fAnimDuration = pDesc->fAnimDuration;
+	m_fPlaySpeed = pDesc->fPlaySpeed;
 	m_pTransformCom->Set_WorldMatrix(XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) * XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vEulerRadian)) * XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
 	return S_OK;
 }
 
 void CEffectGroup::Priority_Update(_float fTimeDelta)
 {
+	fTimeDelta *= m_fPlaySpeed;
+
 	while (NOT(m_StartList.empty()))
 	{
 		if (m_fAccumulatedTime > m_StartList.front().first) {
@@ -51,6 +54,8 @@ void CEffectGroup::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup::Update(_float fTimeDelta)
 {
+	fTimeDelta *= m_fPlaySpeed;
+
 	m_fAccumulatedTime += fTimeDelta;
 	m_fRatio = m_fAccumulatedTime / m_fMaximumLifeTime;
 	__super::Update(fTimeDelta);
@@ -61,6 +66,8 @@ void CEffectGroup::Update(_float fTimeDelta)
 
 void CEffectGroup::Late_Update(_float fTimeDelta)
 {
+	fTimeDelta *= m_fPlaySpeed;
+
 	__super::Late_Update(fTimeDelta);
 }
 

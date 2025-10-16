@@ -148,7 +148,7 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources(CEffectParts* pE
 	_float2 vClipBoxInfo = { 0.125f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
 
-	vClipBoxInfo = { 0.5f, CMyTools::Lerp_f1D(0.f, 0.875f, m_fRatio) };
+	vClipBoxInfo = { 0.5f, CMyTools::Lerp_f1D(0.f, 0.875f, pEndedPart->Get_ProgressRatio()) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 
@@ -160,7 +160,7 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Screw(CEffectPar
 	_float2 vClipBoxInfo = { 1.f, 0.25f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
 
-	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.75f, 0.f, m_fRatio) };
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.75f, 0.f, pEndedPart->Get_ProgressRatio()) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 
@@ -171,7 +171,7 @@ void CEffectGroup_RageSpear::Additional_BlendingShaderResources_Spark(CEffectPar
 
 	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
-	_float fRatio = m_fRatio * 1.5f;
+	_float fRatio = pEndedPart->Get_ProgressRatio() * 1.5f;
 	if (fRatio > 0.875f) {
 		fRatio = 0.875f;
 	}

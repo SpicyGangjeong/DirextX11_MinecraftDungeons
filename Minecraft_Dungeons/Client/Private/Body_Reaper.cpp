@@ -1,6 +1,8 @@
 ﻿#include "pch.h"
 #include "Body_Reaper.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 #include "Player.h"
 
 CBody_Reaper::CBody_Reaper(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -41,7 +43,7 @@ void CBody_Reaper::Priority_Update(_float fTimeDelta)
 
 void CBody_Reaper::Update(_float fTimeDelta)
 {
-	m_pModelCom->Play_Animation(fTimeDelta);
+	m_pModelCom->Play_Animation(fTimeDelta * CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED)));
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));

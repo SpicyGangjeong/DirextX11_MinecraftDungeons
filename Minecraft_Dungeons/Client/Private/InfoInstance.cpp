@@ -54,6 +54,11 @@ _float CInfoInstance::Modify_Stat(_uint iType, _float fVariation)
 	return m_pPlayerInfo->Modify_Stat(iType, fVariation);
 }
 
+_float CInfoInstance::Get_Stat(_uint iType)
+{
+	return m_pPlayerInfo->Get_Stat(iType);
+}
+
 void	CInfoInstance::Set_Stat(_uint iType, _float fVariation) 
 {
 	return m_pPlayerInfo->Set_Stat(iType, fVariation);

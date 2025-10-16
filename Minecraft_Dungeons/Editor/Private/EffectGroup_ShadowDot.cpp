@@ -113,7 +113,7 @@ void CEffectGroup_ShadowDot::Additional_BlendingShaderResources(CEffectParts* pE
 	_float2 vClipBoxInfo = { 1.f, 0.125f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
 
-	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.25f, 0.875f, m_fRatio) };
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.25f, 0.875f, pEndedPart->Get_ProgressRatio()) };
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 

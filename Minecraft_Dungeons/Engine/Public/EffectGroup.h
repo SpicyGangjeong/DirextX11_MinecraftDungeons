@@ -18,6 +18,7 @@ public:
 		_float3		vEulerRadian = { };
 		_float		fAnimDuration = { };
 		_float		fMaximumLifeTime = { };
+		_float		fPlaySpeed = { 1.f };
 	}EFFECTGROUP_DESC;
 protected:
 	CEffectGroup(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -40,6 +41,7 @@ protected:
 	_float		m_fAccumulatedTime = { 0.f };
 	_float		m_fMaximumLifeTime = { 0.f };
 	_float		m_fAnimDuration = { 0.f };
+	_float		m_fPlaySpeed = { 1.f };
 	_int		m_iClippingTextureIndex = { -1 };
 
 protected:

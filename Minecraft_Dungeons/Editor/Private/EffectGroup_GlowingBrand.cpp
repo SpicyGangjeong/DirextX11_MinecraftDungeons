@@ -148,7 +148,7 @@ void CEffectGroup_GlowingBrand::ReappearEvent(class CEffectParts* pEndedPart)
 		_float fDistance = CMyTools::Lerp_f1D(0.f, m_fMaxDistance, ((m_fAccumulatedTime - fStartIncreaseTime) / (m_fIncreaseTime - fStartIncreaseTime)));
 		_float fRadian = XMConvertToRadians(m_pGameInstance->Random_Float(0.f, 360.f));
 		pTransform->Rotation(0.f, fRadian, 0.f);
-		pTransform->Set_State(STATE::POSITION, XMVectorSet(fDistance * sinf(fRadian), 0.f, fDistance * cosf(fRadian), 1.f));
+		pTransform->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) +  XMVectorSet(fDistance * sinf(fRadian), 0.f, fDistance * cosf(fRadian), 0.f));
 	}
 }
 

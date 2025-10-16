@@ -123,6 +123,7 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 	Desc.vTranslation = { -10.f, 0.01f, -10.f };
 	Desc.fMaximumLifeTime = m_fMaximumLifeTime;
 	Desc.fAnimDuration = m_fAnimDuration;
+	Desc.fPlaySpeed = 2.f;
 	switch (m_iSelectedSkill) {
 	case 0:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {

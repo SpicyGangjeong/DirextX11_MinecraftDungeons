@@ -85,6 +85,10 @@ void CEffectParts::Set_MaximumLifeTime(_float fTime)
 {
 	m_Desc.Info.fMaximumTime = fTime;
 }
+_float CEffectParts::Get_ProgressRatio()
+{
+	return m_Desc.Info.fAccumulatedTime / m_Desc.Info.fMaximumTime;
+}
 HRESULT CEffectParts::Initialize_Prototype()
 {
 	return S_OK;
