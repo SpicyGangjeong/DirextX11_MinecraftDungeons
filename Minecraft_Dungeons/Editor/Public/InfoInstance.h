@@ -83,7 +83,7 @@ public:
 		/*20*/		MODEL::NONANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
-		/*00*/		0,
+		/*00*/		2,
 		/*01*/		0,
 		/*02*/		3,
 		/*03*/		0,
@@ -184,8 +184,8 @@ public:
 	/*15*/	/*15*/		"SK_RageSpear_Screw0",
 	/*16*/	/*16*/		"SK_RageSpear_Spark",
 	/*17*/	/*17*/		"SK_SilentSmasher_Trail",
-	/*18*/	/*18*/		"SK_RageSpear_Screw3",
-	/*19*/	/*19*/		"SK_RageSpear_Screw4",
+	/*18*/	/*18*/		"SK_SilentSmasher_Screw",
+	/*19*/	/*19*/		"SK_SilentSmasher_Crack",
 	/*20*/	/*20*/		"SK_EclipseCadenza_Curtain",
 	/*21*/	/*21*/		"SK_EclipseCadenza_Moon",
 	/*22*/	/*22*/		"SK_EclipseCadenza_Circle",

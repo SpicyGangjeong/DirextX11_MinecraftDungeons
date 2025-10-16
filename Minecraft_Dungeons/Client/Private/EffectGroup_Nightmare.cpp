@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectGroup_Nightmare.h"
 #include "EffectParts.h"
+#include "HitBox.h"
 #include "InfoInstance.h"
 
 CEffectGroup_Nightmare::CEffectGroup_Nightmare(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -63,6 +64,21 @@ void CEffectGroup_Nightmare::Update(_float fTimeDelta)
 void CEffectGroup_Nightmare::Late_Update(_float fTimeDelta)
 {
 	__super::Late_Update(fTimeDelta);
+	if (nullptr != m_pHitBox) {
+		if (true == m_pHitBox->isDead()) {
+			m_bDead = true;
+			SAFE_RELEASE(m_pHitBox);
+		}
+		else {
+			m_pTransformCom->Set_State(STATE::POSITION, m_pHitBox->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
+		}
+	}
+}
+
+void CEffectGroup_Nightmare::Designate_HitBox(CHitBox* pHitBox)
+{
+	m_pHitBox = pHitBox;
+	SAFE_ADDREF(m_pHitBox);
 }
 
 HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
@@ -125,6 +141,7 @@ void CEffectGroup_Nightmare::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pHitBox);
 	SAFE_RELEASE(m_pDaggerPart);
 }
 

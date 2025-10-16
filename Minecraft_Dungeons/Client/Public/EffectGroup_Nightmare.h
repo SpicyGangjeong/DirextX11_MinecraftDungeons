@@ -19,9 +19,10 @@ public:
 	virtual void Priority_Update(_float fTimeDelta) override;
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
+	void Designate_HitBox(class CHitBox* pHitBox);
 
 private:
-
+	class CHitBox* m_pHitBox = { nullptr };
 private:
 	class CEffectParts* m_pDaggerPart = { nullptr };
 

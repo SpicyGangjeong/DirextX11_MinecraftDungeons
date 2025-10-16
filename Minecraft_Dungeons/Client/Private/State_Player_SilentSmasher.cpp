@@ -27,6 +27,7 @@ HRESULT CState_Player_SilentSmasher::Enter()
 	Enable_State(PLAYER_STATE::SILENTSMASHER);
 	ChangeAnim();
 	LookAtMousePos();
+	Create_Effect();
 	return S_OK;
 }
 
@@ -36,14 +37,13 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
-	if (iPosition < 54) {
+	if (iPosition < 51) {
 		m_pFSM->Enable_State(HOVER);
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
 		m_pFSM->ChangeState(IDLE);
 	}
 	else {
-		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
 		switch (iPosition)
 		{
 		case 55: case 56:
@@ -53,8 +53,6 @@ HRESULT CState_Player_SilentSmasher::Update(_float fDeltaTime)
 				Create_SilentSmasherHitBox(iPosition);
 			}
 			break;
-		case 45:
-			Create_Effect();
 		default:
 			m_bAttackable = true;
 			break;

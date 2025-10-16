@@ -6,6 +6,7 @@
 #include "Level_Loading.h"
 #include "Marker.h"
 
+_float g_fTimeMult = 1.f;
 CMainApp::CMainApp()
 	: m_pGameInstance{ CGameInstance::GetInstance() }
 {
@@ -24,7 +25,6 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iBackUpLevel = ENUM_CLASS(LEVEL::BACKUP);
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
-
 	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
 		return E_FAIL;
 
@@ -51,6 +51,7 @@ void CMainApp::Update(_float fTimeDelta)
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
 #endif // _DEBUG
+	GUI::DragFloat("fTimeMult", &g_fTimeMult, 0.01f, 0.f, 1.f);
 	m_pGameInstance->Update_Engine(fTimeDelta);
 }
 

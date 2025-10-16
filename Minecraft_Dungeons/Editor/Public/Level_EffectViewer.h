@@ -63,7 +63,8 @@ private:
 		/*28*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_002.fbx",
 		/*29*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_003.fbx",
 		/*30*/	"../Bin/Resources/Effect/Meshes/fm_e_screw_004.fbx",
-		/*30*/	"../Bin/Resources/Effect/Meshes/fm_c_screwrandom_002.fbx",
+		/*31*/	"../Bin/Resources/Effect/Meshes/fm_c_screwrandom_002.fbx",
+		/*32*/	"../Bin/Resources/Effect/Meshes/fm_d_cracklight_010.fbx",
 	};
 
 

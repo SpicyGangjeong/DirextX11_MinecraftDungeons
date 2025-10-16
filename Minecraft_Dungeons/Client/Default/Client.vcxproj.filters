@@ -181,9 +181,6 @@
     <Filter Include="04.Mechanic\State\Player\01.ATTACK">
       <UniqueIdentifier>{77cb7215-6881-4234-941c-d636f31a4203}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\Player\31.Distortion">
-      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\Player\21.SetBlock">
       <UniqueIdentifier>{da55f663-662e-40b9-858d-642b519efb8b}</UniqueIdentifier>
     </Filter>
@@ -231,9 +228,6 @@
     </Filter>
     <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
       <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\Player\32.DanceofFury">
-      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State\Player\33.Nightmare">
       <UniqueIdentifier>{340e5a9f-ce92-4364-a4b9-c8e153f8a586}</UniqueIdentifier>
@@ -519,6 +513,12 @@
     </Filter>
     <Filter Include="02.GameObjects\EffectGroups\30.Valtan_Spin">
       <UniqueIdentifier>{de4f4898-0d77-4ce4-9c45-3d04e113809f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\32.DanceofFury">
+      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\31.Distortion">
+      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

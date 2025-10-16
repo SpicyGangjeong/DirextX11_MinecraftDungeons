@@ -34,7 +34,7 @@ public:
 		"Level_04",
 	};
 
-	const _char* const m_szEffectVariation[EFFECT_VARIATION] = {
+	const char* const m_szEffectVariation[EFFECT_VARIATION] = {
 		/*00*/	/*00*/		"SK_ShadowTrap_Circle_0",
 		/*01*/	/*01*/		"SK_ShadowTrap_Circle_1",
 		/*02*/	/*02*/		"SK_ShadowTrap_Dagger",
@@ -53,8 +53,8 @@ public:
 		/*15*/	/*15*/		"SK_RageSpear_Screw0",
 		/*16*/	/*16*/		"SK_RageSpear_Spark",
 		/*17*/	/*17*/		"SK_SilentSmasher_Trail",
-		/*18*/	/*18*/		"SK_RageSpear_Screw3",
-		/*19*/	/*19*/		"SK_RageSpear_Screw4",
+		/*18*/	/*18*/		"SK_SilentSmasher_Screw",
+		/*19*/	/*19*/		"SK_SilentSmasher_Crack",
 		/*20*/	/*20*/		"SK_EclipseCadenza_Curtain",
 		/*21*/	/*21*/		"SK_EclipseCadenza_Moon",
 		/*22*/	/*22*/		"SK_EclipseCadenza_Circle",

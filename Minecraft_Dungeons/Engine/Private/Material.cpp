@@ -32,12 +32,19 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 			if (FAILED(pAIMaterial->GetTexture(static_cast<aiTextureType>(i), (_uint)j, &strTexturePath))){
 				continue;
 			}
-			hr = m_pGameInstance->Load_SRV(strTexturePath.C_Str(), &pSRV);
+			_char szTextureDir[MAX_PATH] = {};
+			_char szDrive[MAX_PATH] = {};
+			_char szDir[MAX_PATH] = {};
+			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
+			strcpy_s(szTextureDir, sizeof(_char)* MAX_PATH, szDrive);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szDir);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, strTexturePath.C_Str());
+			hr = m_pGameInstance->Load_SRV(szTextureDir, &pSRV);
 
 			if (FAILED(hr)){
 				return E_FAIL;
 			}
-
+			m_strPath[i].push_back(strTexturePath.C_Str());
 			m_SRVs[i].push_back(pSRV);
 		}
 	}

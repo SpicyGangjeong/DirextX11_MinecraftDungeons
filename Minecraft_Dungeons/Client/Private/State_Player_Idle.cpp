@@ -71,7 +71,7 @@ HRESULT CState_Player_Idle::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	m_fAnimLerpDuration = { 0.06f, 0.5f };
+	m_fAnimLerpDuration = { 0.5f, 0.5f };
 	m_bLoopAnim = { true, true };
 	m_iAdditionalAnimIndexMax = { 0, 0 };
 	m_iSteveAnimStartIndex = { 12, m_iAdditionalAnimIndexMax.second };

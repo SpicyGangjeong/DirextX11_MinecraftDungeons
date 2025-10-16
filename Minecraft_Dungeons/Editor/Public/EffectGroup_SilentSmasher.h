@@ -24,6 +24,8 @@ private:
 
 private:
 	class CEffectParts* m_pTrailPart = { nullptr };
+	class CEffectParts* m_pScrewPart = { nullptr };
+	class CEffectParts* m_pCrackParts[2] = { nullptr, nullptr };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

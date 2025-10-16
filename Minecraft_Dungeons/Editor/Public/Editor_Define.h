@@ -47,3 +47,4 @@ using namespace Editor;
 
 extern HINSTANCE g_hInstance;
 extern HWND g_hWnd;
+extern float g_fTimeMult;

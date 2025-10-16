@@ -85,7 +85,7 @@ void CEffectParts::Set_MaximumLifeTime(_float fTime)
 {
 	m_Desc.Info.fMaximumTime = fTime;
 }
-_float CEffectParts::Get_ProgressRatio()
+_float CEffectParts::Get_ProgressRatio() const
 {
 	return m_Desc.Info.fAccumulatedTime / m_Desc.Info.fMaximumTime;
 }
@@ -178,7 +178,8 @@ void CEffectParts::InitializeEffect()
 		XMMatrixDecompose(&vScale, &vRotq, &vTrans, XMLoadFloat4x4(&m_Desc.Info.matInitialTransform));
 
 		vScale *= XMLoadFloat3(&m_vScale);
-		vRotq = XMQuaternionNormalize(XMQuaternionMultiply(vRotq, XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_vRadian))));
+		_vector vRot = XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&m_vRadian));
+		vRotq = XMQuaternionNormalize(XMQuaternionMultiply(vRotq, vRot));
 		vTrans += XMLoadFloat3(&m_vTranslation);
 
 		m_pTransformCom->Set_WorldMatrix(XMMatrixScalingFromVector(vScale) * XMMatrixRotationQuaternion(vRotq) * XMMatrixTranslationFromVector(vTrans));
