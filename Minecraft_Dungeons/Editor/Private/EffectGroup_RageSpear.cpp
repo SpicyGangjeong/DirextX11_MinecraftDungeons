@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "EffectGroup_RageSpear.h"
 #include "EffectParts.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 CEffectGroup_RageSpear::CEffectGroup_RageSpear(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -27,10 +27,6 @@ HRESULT CEffectGroup_RageSpear::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
-
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 0.58f;
-
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -83,10 +79,12 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * ((44.f - 29.f) / 63.f);
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Left", g_iStaticLevel, &m_pWavePart_Left, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((26.f / 63.f), Desc.LoadedDesc.Info.fMaximumTime, m_pWavePart_Left);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -96,10 +94,12 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { -0.18f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[14]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * ((44.f - 29.f) / 63.f);
 		if (FAILED(Add_PartObject<CEffectParts>("Wave_Right", g_iStaticLevel, &m_pWavePart_Right, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((26.f / 63.f), Desc.LoadedDesc.Info.fMaximumTime, m_pWavePart_Right);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -109,10 +109,12 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Screw(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[15]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[15]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * ((39.f - 22.f) / 63.f);
 		if (FAILED(Add_PartObject<CEffectParts>("Screw", g_iStaticLevel, &m_pScrewPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((26.f / 63.f), Desc.LoadedDesc.Info.fMaximumTime, m_pScrewPart);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -122,11 +124,14 @@ HRESULT CEffectGroup_RageSpear::Ready_PartObjects()
 		Desc.vTranslation = { 0.f, 0.f, 0.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Spark(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[16]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[16]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * (22.f / 63.f);
 		if (FAILED(Add_PartObject<CEffectParts>("Spark", g_iStaticLevel, &m_pSparkPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pSparkPart);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 

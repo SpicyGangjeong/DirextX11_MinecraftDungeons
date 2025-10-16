@@ -32,7 +32,7 @@ private:
 	class CEffectParts* m_pStampPart = { nullptr };
 	class CEffectParts* m_pCirclePart = { nullptr };
 	class CEffectParts* m_pSmokePart = { nullptr };
-	class CEffectParts* m_pLightnings[3] = {nullptr};
+	class CEffectParts* m_pLightnings[3] = { nullptr };
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

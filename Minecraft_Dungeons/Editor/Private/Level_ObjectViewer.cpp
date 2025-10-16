@@ -7,7 +7,7 @@
 #include "Mesh.h"
 #include "Bone.h"
 #include "DummyObject.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 
 
@@ -112,8 +112,8 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::Begin("option");
 
 	static int item_current = 1;
-	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, MODEL_CNT);
-	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
+	GUI::ListBox("Object_Path", &item_current, CInfoInstance::GetInstance()->m_szModelPaths, MODEL_CNT);
+	m_strPath = CInfoInstance::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
 		m_bSaved = true;
 		m_bWelcome = false;
@@ -134,7 +134,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, (_uint)item_current);
-		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
+		if (FAILED(Load_Model(m_strPath.c_str(), CInfoInstance::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInfoInstance::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
 			GUI::End();
 			return E_FAIL;
 		}
@@ -203,18 +203,18 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, i);
 		if (FAILED(Assimp_Model_Load(
-			CInformation::GetInstance()->m_szModelPaths[i],
-			CInformation::GetInstance()->m_eModelTypes[i],
+			CInfoInstance::GetInstance()->m_szModelPaths[i],
+			CInfoInstance::GetInstance()->m_eModelTypes[i],
 			matPreTransform,
-			CInformation::GetInstance()->m_iModelRootBoneIndex[i] ))) 
+			CInfoInstance::GetInstance()->m_iModelRootBoneIndex[i] ))) 
 		{
 			item_Log.append("Save Failed\t");
-			item_Log.append(CInformation::GetInstance()->m_szModelPaths[i]);
+			item_Log.append(CInfoInstance::GetInstance()->m_szModelPaths[i]);
 			item_Log.append("\n");
 			//return E_FAIL;
 		}
 		Save_Model(
-			CInformation::GetInstance()->m_szModelPaths[i]
+			CInfoInstance::GetInstance()->m_szModelPaths[i]
 		);
 	}
 	

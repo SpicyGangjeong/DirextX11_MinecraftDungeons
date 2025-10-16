@@ -24,7 +24,7 @@ HRESULT CLevel_Manager::Change_Level(CLevel* pNewLevel)
 	return S_OK;
 }
 
-_bool CLevel_Manager::Check_LevelShouldChange()
+_bool CLevel_Manager::Check_LevelShouldChange() const
 {
 	return m_bIsChangeLevel;
 }

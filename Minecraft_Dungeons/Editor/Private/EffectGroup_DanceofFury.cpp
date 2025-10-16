@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectGroup_DanceofFury.h"
 #include "EffectParts.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 CEffectGroup_DanceofFury::CEffectGroup_DanceofFury(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -23,9 +23,6 @@ HRESULT CEffectGroup_DanceofFury::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
-
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 0.f;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -86,10 +83,12 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[12]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[12]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		if (FAILED(Add_PartObject<CEffectParts>("Sphere", g_iStaticLevel, &m_pSphereParts, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pSphereParts);
 	}
 	for (int i =0; i< 4; ++i)
 	{
@@ -100,13 +99,13 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = [this](CEffectParts* pPart) { TrailReappearEvent(pPart); };
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[11]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[11]));
 		Desc.LoadedDesc.Info.fMaximumTime = (XM_2PI / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
 		Desc.LoadedDesc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.LoadedDesc.Info.fMaximumTime);
 		if (FAILED(Add_PartObject<CEffectParts>("Trail" + to_string(i), g_iStaticLevel, &m_pTrailParts[i], &Desc))) {
 			return E_FAIL;
 		}
-		m_pTrailParts[i]->Set_Visible(true);
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTrailParts[i]);
 	}
 	for (int i =0; i< 3; ++i)
 	{
@@ -118,14 +117,15 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = [this](CEffectParts* pPart) { TraceReappearEvent(pPart); };
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[13]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[13]));
 		Desc.LoadedDesc.Info.fMaximumTime = (XM_PIDIV4 / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
 		Desc.LoadedDesc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.LoadedDesc.Info.fMaximumTime);
 		if (FAILED(Add_PartObject<CEffectParts>("Trace" + to_string(i), g_iStaticLevel, &m_pTraceParts[i], &Desc))) {
 			return E_FAIL;
 		}
-		m_pTraceParts[i]->Set_Visible(true);
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTraceParts[i]);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 
@@ -143,8 +143,7 @@ void CEffectGroup_DanceofFury::TrailReappearEvent(class CEffectParts* pEndedPart
 
 void CEffectGroup_DanceofFury::TraceReappearEvent(CEffectParts* pEndedPart)
 {
-	_float fRatio = (m_fAccumulatedTime / m_fMaximumLifeTime);
-	if (fRatio < 0.5f || fRatio >= 0.85f) {
+	if (m_fRatio < (18.f / 42.f)/* || (m_fRatio >= (26.f / 42.f) && m_fRatio <= (38.f / 42.f))*/) {
 		pEndedPart->InitializeEffectPart();
 		CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
 		_float fDistance = 0.75f;

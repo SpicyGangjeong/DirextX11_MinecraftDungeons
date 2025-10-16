@@ -25,7 +25,7 @@ private:
 private:
 	class CEffectParts* m_pTrailParts[4] = {};
 	class CEffectParts* m_pSphereParts = { nullptr };
-	class CEffectParts* m_pTraceParts[3] = {nullptr};
+	class CEffectParts* m_pTraceParts[3] = { nullptr };
 	_float m_fIncreaseTime = 0.35f;
 
 private:

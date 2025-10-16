@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectGroup_ShadowTrap.h"
 #include "EffectParts.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -23,9 +23,6 @@ HRESULT CEffectGroup_ShadowTrap::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
-
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 2.f;
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -50,6 +47,7 @@ HRESULT CEffectGroup_ShadowTrap::Ready_Components(void* pArg)
 	if (FAILED(__super::Ready_Components(pArg))) {
 		return E_FAIL;
 	}
+	
 	return S_OK;
 }
 
@@ -78,12 +76,11 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[0]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[0]));
 		if (FAILED(Add_PartObject<CEffectParts>("Circle_Purple", g_iStaticLevel, &m_pCirclePurplePart, &Desc))) {
 			return E_FAIL;
 		}
-		m_StartQueue.push(make_pair(m_fMaximumLifeTime * (5 / 16), m_pCirclePurplePart));
-		m_pCirclePurplePart->Set_MaximumLifeTime(4.f);
+		RegisterEffectParts((5.f / 16.f), m_fMaximumLifeTime, m_pCirclePurplePart);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -93,10 +90,11 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[1]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[1]));
 		if (FAILED(Add_PartObject<CEffectParts>("Circle_White", g_iStaticLevel, &m_pCircleWhitePart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((5.f / 16.f), m_fMaximumLifeTime, m_pCircleWhitePart);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -106,75 +104,31 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[2]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[2]));
 		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((5.f / 16.f), m_fMaximumLifeTime, m_pDaggerPart);
 	}
+	for (int i =0; i < 4; ++i)
 	{
-		_float fRadian = XMConvertToRadians(45.f);
+		_float fRadian = XM_PIDIV2 * i;
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.vRadian = { 0.f, fRadian, 0.f };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian)};
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
+		Desc.vTranslation = { -4.f * sinf(fRadian), 0.f, -4.f * cosf(fRadian)};
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[3]));
 		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
 		Desc.LoadedDesc.Info.vDeltaTranslation.z = 4.f / Desc.LoadedDesc.Info.fMaximumTime;
-		if (FAILED(Add_PartObject<CEffectParts>("SHADOW0", g_iStaticLevel, &m_pShadowPart0, &Desc))) {
+		if (FAILED(Add_PartObject<CEffectParts>("SHADOW" + to_string(i), g_iStaticLevel, &m_pShadowParts[i], &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((6.f / 16.f), Desc.LoadedDesc.Info.fMaximumTime, m_pShadowParts[i]);
 	}
-	{
-		_float fRadian = XMConvertToRadians(135.f);
-		CEffectParts::EFFECT_PARTS_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { 0.f, fRadian, 0.f };
-		Desc.vScale = { 1.f, 1.f, 1.f };
-		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
-		Desc.funcOnEnd = nullptr;
-		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
-		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
-		Desc.LoadedDesc.Info.vDeltaTranslation.z = 4.f / Desc.LoadedDesc.Info.fMaximumTime;
-		if (FAILED(Add_PartObject<CEffectParts>("SHADOW1", g_iStaticLevel, &m_pShadowPart1, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		_float fRadian = XMConvertToRadians(225.f);
-		CEffectParts::EFFECT_PARTS_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { 0.f, fRadian, 0.f };
-		Desc.vScale = { 1.f, 1.f, 1.f };
-		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
-		Desc.funcOnEnd = nullptr;
-		Desc.vTranslation = { -4.f * cosf(fRadian), 0.f, -4.f * sinf(fRadian) };
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
-		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
-		Desc.LoadedDesc.Info.vDeltaTranslation.z = 4.f / Desc.LoadedDesc.Info.fMaximumTime;
-		if (FAILED(Add_PartObject<CEffectParts>("SHADOW2", g_iStaticLevel, &m_pShadowPart2, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		_float fRadian = XMConvertToRadians(315.f);
-		CEffectParts::EFFECT_PARTS_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { 0.f, fRadian, 0.f };
-		Desc.vScale = { 1.f, 1.f, 1.f };
-		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
-		Desc.funcOnEnd = nullptr;
-		Desc.vTranslation = { 4.f * cosf(fRadian), 0.f, 4.f * sinf(fRadian) };
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[3]));
-		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime * 0.15f;
-		Desc.LoadedDesc.Info.vDeltaTranslation.z = 4.f / Desc.LoadedDesc.Info.fMaximumTime;
-		if (FAILED(Add_PartObject<CEffectParts>("SHADOW3", g_iStaticLevel, &m_pShadowPart3, &Desc))) {
-			return E_FAIL;
-		}
-	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 
@@ -217,11 +171,11 @@ void CEffectGroup_ShadowTrap::Free()
 
 	__super::Free();
 
+	for (int i = 0; i < 4; ++i) {
+		SAFE_RELEASE(m_pShadowParts[i]);
+	}
+
 	SAFE_RELEASE(m_pDaggerPart);
-	SAFE_RELEASE(m_pShadowPart0);
-	SAFE_RELEASE(m_pShadowPart1);
-	SAFE_RELEASE(m_pShadowPart2);
-	SAFE_RELEASE(m_pShadowPart3);
 	SAFE_RELEASE(m_pCirclePurplePart);
 	SAFE_RELEASE(m_pCircleWhitePart);
 }

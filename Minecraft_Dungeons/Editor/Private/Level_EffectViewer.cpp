@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "Level_EffectViewer.h"
 #include "GameInstance.h"
-#include "Information.h"
+#include "InfoInstance.h"
 #include "DebugCamera.h"
 #include "EffectDummyObject.h"
 #include "DummyCube.h"
@@ -413,9 +413,9 @@ void CLevel_EffectViewer::Render_LoadOption()
 				Create_Effect();
 			}
 			if (GUI::Button("Load_ExistingEffect")) {
-				Load_Effect(CInformation::GetInstance()->m_szEffectVariation[m_iEffectName]);
+				Load_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[m_iEffectName]);
 			}
-			GUI::ListBox("Name", &m_iEffectName, CInformation::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
+			GUI::ListBox("Name", &m_iEffectName, CInfoInstance::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
 		}
 	}
 	GUI::End();
@@ -424,9 +424,9 @@ void CLevel_EffectViewer::DescribeEffect()
 {
 	GUI::Begin("Effect");
 	GUI::PushID(0);
-	GUI::ListBox("Name", &m_iEffectName, CInformation::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
+	GUI::ListBox("Name", &m_iEffectName, CInfoInstance::GetInstance()->m_szEffectVariation, EFFECT_VARIATION);
 	if (GUI::Button("SaveEffect")) {
-		Save_Effect(CInformation::GetInstance()->m_szEffectVariation[m_iEffectName]);
+		Save_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[m_iEffectName]);
 	}
 	m_pEffect->Describe_Entity();
 	GUI::PopID();
@@ -434,7 +434,7 @@ void CLevel_EffectViewer::DescribeEffect()
 }
 HRESULT CLevel_EffectViewer::Save_Effect(const _char* pFileName)
 {
-	_wstring wstrFileName = CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
 	HANDLE	hFile = CreateFile(wstrFileName.c_str(),
 		GENERIC_WRITE, NULL,
 		NULL, CREATE_ALWAYS,
@@ -462,7 +462,7 @@ HRESULT CLevel_EffectViewer::Load_Effect(const _char* pFileName)
 		return E_FAIL;
 	}
 
-	_wstring wstrFileName = CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
 	HANDLE		hFile = CreateFile(wstrFileName.c_str(), GENERIC_READ, 0, nullptr,
 		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 	if (0 == hFile) {

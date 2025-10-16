@@ -24,9 +24,6 @@ HRESULT CEffectGroup_Nightmare::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 4.f;
-
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
 	}
@@ -79,10 +76,13 @@ HRESULT CEffectGroup_Nightmare::Ready_PartObjects()
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[10]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		if (FAILED(Add_PartObject<CEffectParts>("Dagger", g_iStaticLevel, &m_pDaggerPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts((12.f / 23.f), Desc.LoadedDesc.Info.fMaximumTime, m_pDaggerPart);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 

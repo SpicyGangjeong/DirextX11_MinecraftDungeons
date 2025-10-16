@@ -27,6 +27,7 @@ HRESULT CState_Player_ShadowTrap::Enter()
 	Enable_State(PLAYER_STATE::SHADOWTRAP);
 	ChangeAnim();
 	LookAtMousePos();
+	Create_Effect();
 	return S_OK;
 }
 
@@ -47,7 +48,6 @@ HRESULT CState_Player_ShadowTrap::Update(_float fDeltaTime)
 				m_bAttackable = false;
 				LookAtMousePos();
 				Create_ShadowTrapHitBox(iPosition);
-				Create_Effect();
 			}
 			break;
 		default:
@@ -119,7 +119,8 @@ void CState_Player_ShadowTrap::Create_Effect()
 	Desc.vScale = { 1.f, 1.f, 1.f };
 	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
 	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
-	Desc.fMaximumLifeTime = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fMaximumLifeTime = 4.f;
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowTrap>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
 		assert(false);
 	}

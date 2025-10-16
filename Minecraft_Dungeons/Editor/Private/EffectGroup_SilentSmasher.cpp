@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "EffectGroup_SilentSmasher.h"
 #include "EffectParts.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 CEffectGroup_SilentSmasher::CEffectGroup_SilentSmasher(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -23,10 +23,6 @@ HRESULT CEffectGroup_SilentSmasher::Initialize(void* pArg)
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
-
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 0.58f;
-
 
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
@@ -79,11 +75,14 @@ HRESULT CEffectGroup_SilentSmasher::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[17]));
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[17]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTrailPart);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 

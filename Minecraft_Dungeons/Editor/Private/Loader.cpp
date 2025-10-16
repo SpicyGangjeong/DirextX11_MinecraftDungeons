@@ -23,7 +23,7 @@
 #include "EffectGroup_DanceofFury.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -373,7 +373,7 @@ HRESULT CLoader::Loading_For_SkillStudio()
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
 	{
-		CInformation* pInstance = CInformation::GetInstance();
+		CInfoInstance* pInstance = CInfoInstance::GetInstance();
 		for (int i = 0; i < EFFECT_VARIATION; ++i) {
 			_string strFileName = pInstance->m_szEffectElementsPath + _string(pInstance->m_szEffectVariation[i]) + ".efx";
 			if (FAILED(m_pGameInstance->Load_GamePlay_Effect(strFileName.c_str(), CMyTools::ToWstring(pInstance->m_szEffectVariation[i])))) {

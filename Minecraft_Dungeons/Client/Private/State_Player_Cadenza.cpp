@@ -29,6 +29,7 @@ HRESULT CState_Player_Cadenza::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	Cadenza_Cinematic_SequenceZero();
+	Create_Effect();
 	m_iCadenzaSequence = 1;
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
 	return S_OK;
@@ -129,7 +130,6 @@ HRESULT CState_Player_Cadenza::Update(_float fDeltaTime)
 		{
 		case 1:
 			Cadenza_Cinematic_SequenceOne();
-			Create_Effect();
 			break;
 		case 2:
 			Cadenza_Cinematic_SequenceTwo();
@@ -231,7 +231,7 @@ void CState_Player_Cadenza::Create_Effect()
 	Desc.vScale = { 1.f, 1.f, 1.f };
 	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
 	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
-	Desc.fMaximumLifeTime = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
 		assert(false);
 	}

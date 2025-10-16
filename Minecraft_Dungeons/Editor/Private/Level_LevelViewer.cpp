@@ -3,7 +3,7 @@
 #include "GameInstance.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
-#include "Information.h"
+#include "InfoInstance.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
@@ -111,7 +111,7 @@ void CLevel_LevelViewer::Render_Welcome()
 	static _bool bWelcome = true;
 	if (bWelcome) {
 		GUI::Begin("option");
-		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		GUI::InputText("SavePath", CInfoInstance::GetInstance()->m_szMapName, _MAX_PATH);
 		if (GUI::Button("Load Chunk")) {
 			bWelcome = false;
 			LoadAsBinary();
@@ -443,7 +443,7 @@ HRESULT CLevel_LevelViewer::Render_CellInfo()
 			for (int i = 0; i < 3; ++i) {
 				GUI::Text((*m_PlacedCells[m_iSelectedCell]).IsEnable(1 << i) ? "true\t" : "false\t");
 				GUI::SameLine();
-				if (GUI::Button(CInformation::GetInstance()->m_szCellAttributes[i])) {
+				if (GUI::Button(CInfoInstance::GetInstance()->m_szCellAttributes[i])) {
 					(*m_PlacedCells[m_iSelectedCell]).IsEnable(1 << i) ?
 						(*m_PlacedCells[m_iSelectedCell]).Disable_Attribute(1 << i) :
 						(*m_PlacedCells[m_iSelectedCell]).Enable_Attribute(1 << i);
@@ -535,8 +535,8 @@ void CLevel_LevelViewer::Render_MarkerInfo()
 }
 HRESULT CLevel_LevelViewer::LoadAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -601,8 +601,8 @@ HRESULT CLevel_LevelViewer::LoadAsBinary()
 
 HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".cel");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -637,14 +637,14 @@ HRESULT CLevel_LevelViewer::SaveCellsAsBinary()
 HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 {
 
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".cel");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 
-	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
+	m_pGameInstance->Load_Cells(wstrPath.c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName));
 
-	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInformation::GetInstance()->m_szMapName));
+	vector<CCell*>* pCells = m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName));
 	
 	if (nullptr != pCells) {
 		m_PlacedCells = *pCells;
@@ -659,8 +659,8 @@ HRESULT CLevel_LevelViewer::LoadCellsAsBinary()
 
 HRESULT CLevel_LevelViewer::SaveDotsAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".dot");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -690,8 +690,8 @@ HRESULT CLevel_LevelViewer::SaveDotsAsBinary()
 
 HRESULT CLevel_LevelViewer::LoadDotsAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".dot");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -731,8 +731,8 @@ HRESULT CLevel_LevelViewer::LoadDotsAsBinary()
 
 HRESULT CLevel_LevelViewer::SaveMarkersAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".mar");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -761,8 +761,8 @@ HRESULT CLevel_LevelViewer::SaveMarkersAsBinary()
 
 HRESULT CLevel_LevelViewer::LoadMarkersAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".mar");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -800,8 +800,8 @@ HRESULT CLevel_LevelViewer::LoadMarkersAsBinary()
 HRESULT CLevel_LevelViewer::SaveTriggerBoxAsBinary()
 {
 	{
-		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-		temp.append(CInformation::GetInstance()->m_szMapName);
+		_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
 		temp.append(".trg");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -829,8 +829,8 @@ HRESULT CLevel_LevelViewer::SaveTriggerBoxAsBinary()
 	}
 
 	{
-		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-		temp.append(CInformation::GetInstance()->m_szMapName);
+		_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
 		temp.append(".txt");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -865,8 +865,8 @@ HRESULT CLevel_LevelViewer::SaveTriggerBoxAsBinary()
 HRESULT CLevel_LevelViewer::LoadTriggerBoxAsBinary()
 {
 	{
-		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-		temp.append(CInformation::GetInstance()->m_szMapName);
+		_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
 		temp.append(".trg");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -901,8 +901,8 @@ HRESULT CLevel_LevelViewer::LoadTriggerBoxAsBinary()
 		CloseHandle(hFile);
 	}
 	{
-		_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-		temp.append(CInformation::GetInstance()->m_szMapName);
+		_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+		temp.append(CInfoInstance::GetInstance()->m_szMapName);
 		temp.append(".txt");
 		_wstring wstrPath = CMyTools::ToWstring(temp);
 		HANDLE	hFile = CreateFile(wstrPath.c_str(),

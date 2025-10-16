@@ -167,7 +167,7 @@
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
-    <ClInclude Include="..\Public\Information.h" />
+    <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\Level_EffectViewer.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
@@ -211,7 +211,7 @@
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
-    <ClCompile Include="..\Private\Information.cpp" />
+    <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />

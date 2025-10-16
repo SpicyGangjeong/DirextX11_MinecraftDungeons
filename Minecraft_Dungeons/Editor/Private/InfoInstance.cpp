@@ -1,15 +1,15 @@
 ﻿#include "pch.h"
-#include "Information.h"
+#include "InfoInstance.h"
 #include "Chunk_Block.h"
 
-IMPLEMENT_SINGLETON(CInformation);
+IMPLEMENT_SINGLETON(CInfoInstance);
 
 
-CInformation::CInformation()
+CInfoInstance::CInfoInstance()
 {
 }
 
-void CInformation::DecodeJson_Level(_string strPath)
+void CInfoInstance::DecodeJson_Level(_string strPath)
 {
 	JsonLoadResult R = LoadJsonFile(strPath);
 
@@ -51,11 +51,11 @@ void CInformation::DecodeJson_Level(_string strPath)
 	return;
 }
 
-void CInformation::LimitJson_Tiles()
+void CInfoInstance::LimitJson_Tiles()
 {
 }
 
-void CInformation::DecodeJson_ObjectGroups(_string strPath)
+void CInfoInstance::DecodeJson_ObjectGroups(_string strPath)
 {
 	JsonLoadResult R = LoadJsonFile(strPath);
 	nlohmann::basic_json<> objs = R.j["objects"];
@@ -90,7 +90,7 @@ void CInformation::DecodeJson_ObjectGroups(_string strPath)
 	return;
 }
 
-void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
+void CInfoInstance::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 {
 	DWORD dwNumElements = in.Size[0] * in.Size[1] * in.Size[2];
 	vector<BLOCKINFO> vBlockContainer;
@@ -204,7 +204,7 @@ void CInformation::Parse_Blocks(ObjectGroupMember& in, vector<BLOCKINFO>& vOut)
 	return;
 }
 
-JsonLoadResult CInformation::LoadJsonFile(_string strPath)
+JsonLoadResult CInfoInstance::LoadJsonFile(_string strPath)
 {
 	JsonLoadResult R{};
 	ifstream ifs(strPath, ios::binary);
@@ -223,16 +223,16 @@ JsonLoadResult CInformation::LoadJsonFile(_string strPath)
 	return R;
 }
 
-void CInformation::ParseBlocks(_string& value)
+void CInfoInstance::ParseBlocks(_string& value)
 {
 }
 
-vector<_ubyte> CInformation::DecompressZLibString(const string& b64)
+vector<_ubyte> CInfoInstance::DecompressZLibString(const string& b64)
 {
 	return ZlibInflate(Base64Decode_WinCrypt(b64));
 }
 
-vector<_ubyte> CInformation::Base64Decode_WinCrypt(const string& b64)
+vector<_ubyte> CInfoInstance::Base64Decode_WinCrypt(const string& b64)
 {
 	DWORD outLen = 0;
 	// 길이 받고
@@ -253,7 +253,7 @@ vector<_ubyte> CInformation::Base64Decode_WinCrypt(const string& b64)
 	return out;
 }
 
-vector<_ubyte> CInformation::ZlibInflate(const vector<_ubyte>& in)
+vector<_ubyte> CInfoInstance::ZlibInflate(const vector<_ubyte>& in)
 {
 	z_stream zs{};
 	zs.next_in = const_cast<Bytef*>(reinterpret_cast<const Bytef*>(in.data()));

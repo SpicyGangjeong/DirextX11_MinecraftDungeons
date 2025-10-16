@@ -24,9 +24,6 @@ HRESULT CEffectGroup_DanceofFury::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 0.f;
-
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
 	}
@@ -87,11 +84,13 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[12]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		if (FAILED(Add_PartObject<CEffectParts>("Sphere", g_iStaticLevel, &m_pSphereParts, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pSphereParts);
 	}
-	for (int i =0; i< 4; ++i)
+	for (int i = 0; i < 4; ++i)
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
@@ -106,9 +105,9 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Trail" + to_string(i), g_iStaticLevel, &m_pTrailParts[i], &Desc))) {
 			return E_FAIL;
 		}
-		m_pTrailParts[i]->Set_Visible(true);
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTrailParts[i]);
 	}
-	for (int i =0; i< 3; ++i)
+	for (int i = 0; i < 3; ++i)
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
@@ -124,8 +123,9 @@ HRESULT CEffectGroup_DanceofFury::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Trace" + to_string(i), g_iStaticLevel, &m_pTraceParts[i], &Desc))) {
 			return E_FAIL;
 		}
-		m_pTraceParts[i]->Set_Visible(true);
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTraceParts[i]);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 
@@ -143,8 +143,7 @@ void CEffectGroup_DanceofFury::TrailReappearEvent(class CEffectParts* pEndedPart
 
 void CEffectGroup_DanceofFury::TraceReappearEvent(CEffectParts* pEndedPart)
 {
-	_float fRatio = (m_fAccumulatedTime / m_fMaximumLifeTime);
-	if (fRatio < 0.5f || fRatio >= 0.85f) {
+	if (m_fRatio < (18.f / 42.f) || (m_fRatio >= (26.f / 42.f) && m_fRatio <= (38.f / 42.f))) {
 		pEndedPart->InitializeEffectPart();
 		CTransform* pTransform = pEndedPart->Find_Component<CTransform>("Main_CTransform");
 		_float fDistance = 0.75f;

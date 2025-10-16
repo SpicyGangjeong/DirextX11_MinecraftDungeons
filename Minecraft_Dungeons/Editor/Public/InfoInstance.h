@@ -6,12 +6,12 @@
 
 NS_BEGIN(Editor)
 
-class CInformation final :public CBase
+class CInfoInstance final :public CBase
 {
-	DECLARE_SINGLETON(CInformation)
+	DECLARE_SINGLETON(CInfoInstance)
 private:
-	CInformation();
-	virtual ~CInformation() = default;
+	CInfoInstance();
+	virtual ~CInfoInstance() = default;
 public:
 	const char* const	m_szModelPaths[MODEL_CNT] = {
 		/*00*/	"../Bin/Resources/Models/Player/player.fbx",

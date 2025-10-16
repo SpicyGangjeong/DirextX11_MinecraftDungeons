@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "Level_MapViewer.h"
 #include "GameInstance.h"
-#include "Information.h"
+#include "InfoInstance.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
@@ -44,13 +44,13 @@ void CLevel_MapViewer::Render_Welcome()
 	static _bool bWelcome = true;
 	if (bWelcome) {
 		GUI::Begin("option");
-		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		GUI::InputText("SavePath", CInfoInstance::GetInstance()->m_szMapName, _MAX_PATH);
 		if (GUI::Button("Load Json")) {
 			bWelcome = false;
 			_char szPath[MAX_PATH] = {};
-			strcpy_s(szPath, CInformation::GetInstance()->m_szLevelPaths[0]);
+			strcpy_s(szPath, CInfoInstance::GetInstance()->m_szLevelPaths[0]);
 			strcat_s(szPath, m_szLevelName);
-			CInformation::GetInstance()->DecodeJson_Level(szPath);
+			CInfoInstance::GetInstance()->DecodeJson_Level(szPath);
 			Ready_Maps();
 		}
 		if (GUI::Button("Load Chunk")) {
@@ -100,7 +100,7 @@ void CLevel_MapViewer::KeyInput() {
 
 void CLevel_MapViewer::Ready_Maps()
 {
-	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
+	map<_string, ObjectGroupMember>* pMember = &CInfoInstance::GetInstance()->m_ObjectGroupMember;
 	for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 		CChunk::CHUNK_DESC chunkDesc = {};
 		// Terrain
@@ -138,7 +138,7 @@ void CLevel_MapViewer::Ready_Maps()
 		// Block
 		{
 			vector<BLOCKINFO> vBlockContainer = {};
-			CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+			CInfoInstance::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
 			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
 			Desc.pParentTransform = nullptr;
 			Desc.vBlockContainer = vBlockContainer;
@@ -182,8 +182,8 @@ void CLevel_MapViewer::Ready_Maps()
 
 HRESULT CLevel_MapViewer::SaveAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -221,7 +221,7 @@ HRESULT CLevel_MapViewer::Describe_SelectedChunk()
 	GUI::Begin("Selected_Chunk");
 	if (nullptr != m_pSelectedChunk) {
 		m_pSelectedChunk->Describe_Entity();
-		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		GUI::InputText("SavePath", CInfoInstance::GetInstance()->m_szMapName, _MAX_PATH);
 		if (GUI::Button("Add_CombinedGroup")) {
 			m_CombinedChunk.push_back(m_pSelectedChunk);
 		}
@@ -310,8 +310,8 @@ HRESULT CLevel_MapViewer::Ready_Layer_Lights(const _wstring& strLayerTag)
 
 HRESULT CLevel_MapViewer::LoadAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),

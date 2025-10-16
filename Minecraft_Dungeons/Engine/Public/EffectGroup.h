@@ -7,11 +7,16 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CEffectGroup abstract : public CContainerObject
 {
+protected:
+	struct compare_StartList {
+		bool operator()(const pair<_float, class CEffectParts*>& a, const pair<_float, class CEffectParts*>& b) { return a.first < b.first; }
+};
 public:
 	typedef struct tagEffectGroup_Desc {
 		_float3		vScale = { 1.f, 1.f, 1.f };
 		_float3		vTranslation = { };
 		_float3		vEulerRadian = { };
+		_float		fAnimDuration = { };
 		_float		fMaximumLifeTime = { };
 	}EFFECTGROUP_DESC;
 protected:
@@ -29,11 +34,12 @@ public:
 	virtual void RegisterEffectParts(_float fStartTimeRatio, _float fMaximumLifeTime, class CEffectParts* pDestPart);
 
 protected:
-	queue<pair<_float, class CEffectParts*>> m_StartQueue = { };
+	list<pair<_float, class CEffectParts*>> m_StartList = { };
 	CTexture*	m_pClippingTextureCom = { nullptr };
 	_float		m_fRatio = 0.f;
 	_float		m_fAccumulatedTime = { 0.f };
 	_float		m_fMaximumLifeTime = { 0.f };
+	_float		m_fAnimDuration = { 0.f };
 	_int		m_iClippingTextureIndex = { -1 };
 
 protected:
@@ -41,7 +47,6 @@ protected:
 	virtual HRESULT Initialize(void* pArg) ;
 	HRESULT Ready_Components(void* pArg);
 	virtual void Additional_BlendingShaderResources(class CEffectParts* pDestPart);
-	_bool PredicateStartTime(pair<_float, class CEffectParts*> pairA, pair<_float, class CEffectParts*> pairB);
 
 public:
 	virtual void Free() override;

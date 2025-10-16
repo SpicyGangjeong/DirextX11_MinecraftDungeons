@@ -41,7 +41,7 @@ void CBody_Steve::Priority_Update(_float fTimeDelta)
 void CBody_Steve::Update(_float fTimeDelta)
 {
 
-	m_pModelCom->Play_Animation(fTimeDelta * 2.f);
+	m_pModelCom->Play_Animation(fTimeDelta);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));

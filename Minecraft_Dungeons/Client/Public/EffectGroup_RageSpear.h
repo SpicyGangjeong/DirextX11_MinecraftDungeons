@@ -29,7 +29,7 @@ private:
 	class CEffectParts* m_pSparkPart = { nullptr };
 	_uint m_iClippingTextureIndex_Screw = 0;
 	_uint m_iClippingTextureIndex_Spark = 0;
-	
+
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

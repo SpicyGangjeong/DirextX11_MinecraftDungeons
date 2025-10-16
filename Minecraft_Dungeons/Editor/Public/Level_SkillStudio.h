@@ -37,6 +37,8 @@ private:
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };
+	_float m_fMaximumLifeTime = 4.f;
+	_float m_fAnimDuration = 4.f;
 
 private:
 	virtual HRESULT Initialize() override;

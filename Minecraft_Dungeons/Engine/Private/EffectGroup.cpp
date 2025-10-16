@@ -19,8 +19,6 @@ HRESULT CEffectGroup::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
-	
-	sort(m_StartQueue._Get_container().begin(), m_StartQueue._Get_container().end(), PredicateStartTime);
 	return S_OK;
 }
 
@@ -31,17 +29,21 @@ HRESULT CEffectGroup::Ready_Components(void* pArg)
 	}
 	EFFECTGROUP_DESC* pDesc = static_cast<EFFECTGROUP_DESC*>(pArg);
 	m_fMaximumLifeTime = pDesc->fMaximumLifeTime;
+	m_fAnimDuration = pDesc->fAnimDuration;
 	m_pTransformCom->Set_WorldMatrix(XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) * XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vEulerRadian)) * XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
 	return S_OK;
 }
 
 void CEffectGroup::Priority_Update(_float fTimeDelta)
 {
-	while (NOT(m_StartQueue.empty()))
+	while (NOT(m_StartList.empty()))
 	{
-		if (m_fAccumulatedTime > m_StartQueue.front().first) {
-			m_StartQueue.front().second->Set_Visible(true);
-			m_StartQueue.pop();
+		if (m_fAccumulatedTime > m_StartList.front().first) {
+			m_StartList.front().second->Set_Visible(true);
+			m_StartList.pop_front();
+		}
+		else {
+			break;
 		}
 	}
 	__super::Priority_Update(fTimeDelta);
@@ -79,11 +81,6 @@ void CEffectGroup::Additional_BlendingShaderResources(CEffectParts* pEndedPart)
 	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
 }
 
-_bool CEffectGroup::PredicateStartTime(pair<_float, class CEffectParts*> pairA, pair<_float, class CEffectParts*> pairB)
-{
-	return (pairA.first > pairB.first);
-}
-
 void CEffectGroup::OnCollision(CGameObject* pOther)
 {
 }
@@ -92,8 +89,8 @@ void CEffectGroup::OnHit(CGameObject* pOther, CGameObject* pCaller)
 }
 void CEffectGroup::RegisterEffectParts(_float fStartTimeRatio, _float fMaximumLifeTime, CEffectParts* pDestPart)
 {
-	m_StartQueue.push(make_pair(fStartTimeRatio * m_fMaximumLifeTime, pDestPart));
-	pDestPart->Set_MaximumLifeTime(4.f);
+	m_StartList.emplace_back(make_pair(fStartTimeRatio * m_fAnimDuration, pDestPart));
+	pDestPart->Set_MaximumLifeTime(fMaximumLifeTime);
 }
 void CEffectGroup::Free()
 {

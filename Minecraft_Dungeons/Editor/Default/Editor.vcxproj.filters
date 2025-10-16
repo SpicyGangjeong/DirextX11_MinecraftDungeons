@@ -186,7 +186,7 @@
     <ClInclude Include="BlockBitMap.py">
       <Filter>01.Level\02.MapViewer</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Information.h">
+    <ClInclude Include="..\Public\InfoInstance.h">
       <Filter>03.Information</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\ZLib\zlib.h">
@@ -316,7 +316,7 @@
     <ClCompile Include="..\Private\Level_LevelViewer.cpp">
       <Filter>01.Level\04.LevelViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Information.cpp">
+    <ClCompile Include="..\Private\InfoInstance.cpp">
       <Filter>03.Information</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp">

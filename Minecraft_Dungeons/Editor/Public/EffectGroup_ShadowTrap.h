@@ -24,10 +24,7 @@ private:
 	class CEffectParts* m_pCirclePurplePart = { nullptr };
 	class CEffectParts* m_pCircleWhitePart = { nullptr };
 	class CEffectParts* m_pDaggerPart = { nullptr };
-	class CEffectParts* m_pShadowPart0 = { nullptr };
-	class CEffectParts* m_pShadowPart1 = { nullptr };
-	class CEffectParts* m_pShadowPart2 = { nullptr };
-	class CEffectParts* m_pShadowPart3 = { nullptr };
+	class CEffectParts* m_pShadowParts[4] = { nullptr, };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

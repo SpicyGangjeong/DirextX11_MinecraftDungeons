@@ -24,9 +24,6 @@ HRESULT CEffectGroup_ShadowDot::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
 
-	m_fAccumulatedTime = 0.f;
-	m_fMaximumLifeTime = 0.f;
-
 	if (FAILED(__super::Initialize(&Desc))) {
 		return E_FAIL;
 	}
@@ -77,10 +74,12 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[25]));
 		if (FAILED(Add_PartObject<CEffectParts>("Trail", g_iStaticLevel, &m_pTrailPart, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTrailPart);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -91,10 +90,13 @@ HRESULT CEffectGroup_ShadowDot::Ready_PartObjects()
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[26]));
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
 		if (FAILED(Add_PartObject<CEffectParts>("Trail_Inner", g_iStaticLevel, &m_pTrailPart_Inner, &Desc))) {
 			return E_FAIL;
 		}
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pTrailPart_Inner);
 	}
+	m_StartList.sort(compare_StartList());
 	return S_OK;
 }
 
@@ -146,7 +148,7 @@ void CEffectGroup_ShadowDot::Free()
 	for (auto& Pair : m_PartObjects) {
 		Pair.second->Set_Dead();
 	}
-	
+
 	__super::Free();
 	SAFE_RELEASE(m_pTrailPart);
 	SAFE_RELEASE(m_pTrailPart_Inner);
