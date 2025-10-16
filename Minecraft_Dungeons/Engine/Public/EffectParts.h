@@ -31,6 +31,7 @@ public:
 	virtual void InitializeEffectPart();
 	void Set_Visible(_bool bVisible);
 	void Set_AccumulatedTime(_float fTime);
+	void Set_MaximumLifeTime(_float fTime);
 
 private:
 	EFFECT_DESC						m_Desc = { };
@@ -44,7 +45,7 @@ private:
 	
 	_bool							m_bVisible = { false };
 
-	asdasd;// m_bVisible을 Group의 priorityUpdate의 startTime에 따라 true 로 변환시켜줘야 하며
+	//asdasd;// m_bVisible을 Group의 priorityUpdate의 startTime에 따라 true 로 변환시켜줘야 하며
 	// 지금은 일단 시작시간을 Group의 m_fMaximumLifeTime에 따라서 일정 비율로 등록 해줘야함
 	// 또한 지속시간(Info.fMaximumlifeTime)도 ratio로 등록 해줘야함
 

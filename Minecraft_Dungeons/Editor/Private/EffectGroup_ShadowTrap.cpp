@@ -79,10 +79,11 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInformation::GetInstance()->m_szEffectVariation[0]));
-		//Desc.LoadedDesc.Info.
 		if (FAILED(Add_PartObject<CEffectParts>("Circle_Purple", g_iStaticLevel, &m_pCirclePurplePart, &Desc))) {
 			return E_FAIL;
 		}
+		m_StartQueue.push(make_pair(m_fMaximumLifeTime * (5 / 16), m_pCirclePurplePart));
+		m_pCirclePurplePart->Set_MaximumLifeTime(4.f);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};

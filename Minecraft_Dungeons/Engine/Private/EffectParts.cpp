@@ -81,6 +81,10 @@ void CEffectParts::Set_AccumulatedTime(_float fTime)
 {
 	m_Desc.Info.fAccumulatedTime = fTime;
 }
+void CEffectParts::Set_MaximumLifeTime(_float fTime)
+{
+	m_Desc.Info.fMaximumTime = fTime;
+}
 HRESULT CEffectParts::Initialize_Prototype()
 {
 	return S_OK;

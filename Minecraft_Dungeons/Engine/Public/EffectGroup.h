@@ -26,6 +26,7 @@ public:
 	virtual HRESULT Render() override;
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
+	virtual void RegisterEffectParts(_float fStartTimeRatio, _float fMaximumLifeTime, class CEffectParts* pDestPart);
 
 protected:
 	queue<pair<_float, class CEffectParts*>> m_StartQueue = { };
@@ -40,6 +41,8 @@ protected:
 	virtual HRESULT Initialize(void* pArg) ;
 	HRESULT Ready_Components(void* pArg);
 	virtual void Additional_BlendingShaderResources(class CEffectParts* pDestPart);
+	_bool PredicateStartTime(pair<_float, class CEffectParts*> pairA, pair<_float, class CEffectParts*> pairB);
+
 public:
 	virtual void Free() override;
 };
