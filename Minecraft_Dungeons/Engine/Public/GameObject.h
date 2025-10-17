@@ -18,6 +18,7 @@ public:
 	virtual void Update(_float fTimeDelta);
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
+	virtual _float Get_Depth();
 	virtual void OnCollision(CGameObject* pOther = nullptr);
 	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);
 	_bool	isDead() const { return m_bDead; }
@@ -66,6 +67,8 @@ protected:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg);
 
+	void Compute_Depth();
+
 protected:
 	ID3D11Device*				m_pDevice = { nullptr };
 	ID3D11DeviceContext*		m_pContext = { nullptr };
@@ -76,6 +79,7 @@ protected:
 	unordered_map<_string, class CComponent*>		m_Components;
 	_uint	m_iCollisionID = {};
 	_uint	m_iObjectTag = {};
+	_float	m_fCamDepth = { FLT_MAX };
 	_bool	m_bDead = { false };
 protected:
 	virtual HRESULT		Bind_ShaderResources()PURE;

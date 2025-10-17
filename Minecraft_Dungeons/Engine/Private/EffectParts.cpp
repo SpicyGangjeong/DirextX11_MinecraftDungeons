@@ -49,6 +49,7 @@ void CEffectParts::Late_Update(_float fTimeDelta)
 	}
 	if (true == m_bVisible) {
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		Compute_Depth();
 		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }

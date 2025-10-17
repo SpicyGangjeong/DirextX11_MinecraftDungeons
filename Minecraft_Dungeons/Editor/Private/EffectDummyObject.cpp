@@ -37,6 +37,7 @@ void CEffectDummyObject::Late_Update(_float fTimeDelta)
 {
 	if (nullptr != m_pDiffuseSRV && nullptr != m_pMaskingSRV && nullptr != m_pMesh) {
 		_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+		Compute_Depth();
 		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }

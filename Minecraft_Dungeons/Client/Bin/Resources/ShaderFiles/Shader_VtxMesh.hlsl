@@ -128,15 +128,14 @@ PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     clip(vMasking.r - 0.01f);
-
-    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
+    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
+    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
     if (vDiffuse.a < 0.1)
     {
         discard;
     }
-    vDiffuse.a -= vDisolveCell.r * g_fDisolveRatio;
     
     Out.vColor = vDiffuse;
     
@@ -160,16 +159,15 @@ PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     clip(vMasking.r - 0.01f);
-
+    
+    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
     vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
-    
-    
     
     if (vDiffuse.a < 0.1)
     {
         discard;
     }
-    vDiffuse.a -= vDisolveCell.r * g_fDisolveRatio;
+
     Out.vColor = vDiffuse;
     
     return Out;

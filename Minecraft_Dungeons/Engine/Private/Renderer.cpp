@@ -214,6 +214,10 @@ void CRenderer::Render_NonLight()
 
 void CRenderer::Render_Blend()
 {
+	m_RenderObjects[ENUM_CLASS(RENDER::BLEND)].sort([](CGameObject* pSour, CGameObject* pDest)->_bool {
+		return pSour->Get_Depth() > pDest->Get_Depth();
+	});
+
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::BLEND)])
 	{
 		if (nullptr != pRenderObject) {

@@ -80,12 +80,6 @@ BlendState BS_AlphaBlend
     SrcBlend       = One;
     DestBlend      = Inv_Src_Alpha;
     BlendOp        = Add;
-
-    //SrcBlendAlpha  = One;
-    //DestBlendAlpha = Zero;
-    //BlendOpAlpha   = Add;
-
-    //RenderTargetWriteMask[0] = 0x0F;   // RGBA 모두 출력
 };
 
 BlendState BS_Blend
