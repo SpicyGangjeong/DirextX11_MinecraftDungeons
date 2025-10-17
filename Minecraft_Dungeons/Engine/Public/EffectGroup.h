@@ -33,16 +33,19 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 	virtual void RegisterEffectParts(_float fStartTimeRatio, _float fMaximumLifeTime, class CEffectParts* pDestPart);
+	HRESULT Binding_DisolvingResource(CShader* pShader);
 
 protected:
 	list<pair<_float, class CEffectParts*>> m_StartList = { };
 	CTexture*	m_pClippingTextureCom = { nullptr };
+	CTexture*	m_pDisolvingTextureCom = { nullptr };
 	_float		m_fRatio = 0.f;
 	_float		m_fAccumulatedTime = { 0.f };
 	_float		m_fMaximumLifeTime = { 0.f };
 	_float		m_fAnimDuration = { 0.f };
 	_float		m_fPlaySpeed = { 1.f };
 	_int		m_iClippingTextureIndex = { -1 };
+	_int		m_iDisolvingTextureIndex = { -1 };
 
 protected:
 	virtual HRESULT Bind_ShaderResources() override;

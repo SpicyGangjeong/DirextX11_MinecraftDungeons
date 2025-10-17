@@ -18,6 +18,7 @@ CEffectGroup_RageSpear::CEffectGroup_RageSpear(const CEffectGroup_RageSpear& rhs
 HRESULT CEffectGroup_RageSpear::Initialize_Prototype()
 {
 	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_035_1_cl.png");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_d_noise_035.png");
 	m_iClippingTextureIndex_Screw = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_ycl (2).png");
 	m_iClippingTextureIndex_Spark = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_e_atypical_018_cl.png");
 	return S_OK;

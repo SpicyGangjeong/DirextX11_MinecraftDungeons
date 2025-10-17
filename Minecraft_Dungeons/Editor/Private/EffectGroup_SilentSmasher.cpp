@@ -16,6 +16,7 @@ CEffectGroup_SilentSmasher::CEffectGroup_SilentSmasher(const CEffectGroup_Silent
 HRESULT CEffectGroup_SilentSmasher::Initialize_Prototype()
 {
 	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
 	return S_OK;
 }
 HRESULT CEffectGroup_SilentSmasher::Initialize(void* pArg)
@@ -52,12 +53,12 @@ HRESULT CEffectGroup_SilentSmasher::Ready_Components(void* pArg)
 
 void CEffectGroup_SilentSmasher::Priority_Update(_float fTimeDelta)
 {
-	__super::Priority_Update(fTimeDelta * g_fTimeMult);
+	__super::Priority_Update(fTimeDelta);
 }
 
 void CEffectGroup_SilentSmasher::Update(_float fTimeDelta)
 {
-	__super::Update(fTimeDelta * g_fTimeMult);
+	__super::Update(fTimeDelta);
 }
 
 void CEffectGroup_SilentSmasher::Late_Update(_float fTimeDelta)
@@ -121,7 +122,7 @@ HRESULT CEffectGroup_SilentSmasher::Ready_PartObjects()
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[19]));
-		Desc.LoadedDesc.Info.fMaximumTime = m_fAnimDuration * ((75.f - 61.f) / 83.f);
+		Desc.LoadedDesc.Info.fMaximumTime = m_fAnimDuration * ((77.f - 61.f) / 83.f);
 		if (FAILED(Add_PartObject<CEffectParts>("Crack1", g_iStaticLevel, &m_pCrackParts[1], &Desc))) {
 			return E_FAIL;
 		}

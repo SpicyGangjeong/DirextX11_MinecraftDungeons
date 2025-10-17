@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "EffectParts.h"
+#include "EffectGroup.h"
 #include "GameInstance.h"
 
 CEffectParts::CEffectParts(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -17,6 +18,8 @@ void CEffectParts::Priority_Update(_float fTimeDelta)
 }
 void CEffectParts::Update(_float fTimeDelta)
 {
+	GUI::Text("%f", m_fDisolveRatio);
+	m_fDisolveRatio = m_Desc.Info.fAccumulatedTime / m_Desc.Info.fMaximumTime;
 	if (true == m_bVisible) {
 		{
 			m_Desc.Info.fAccumulatedTime += fTimeDelta;
@@ -41,6 +44,9 @@ void CEffectParts::Update(_float fTimeDelta)
 }
 void CEffectParts::Late_Update(_float fTimeDelta)
 {
+	if (true == m_pEffectGroup->isDead()) {
+		return;
+	}
 	if (true == m_bVisible) {
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
 		m_pGameInstance->Add_RenderGroup(RENDER::BLEND, this, *vPos, m_pTransformCom->Get_Radius());
@@ -48,7 +54,13 @@ void CEffectParts::Late_Update(_float fTimeDelta)
 }
 HRESULT CEffectParts::Render()
 {
+	if (true == m_pEffectGroup->isDead()) {
+		return S_OK;
+	}
 	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pEffectGroup->Binding_DisolvingResource(m_pShaderCom))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_SRV("g_DiffuseTexture", m_Desc.Resources.pDiffuseSRV))) {
@@ -57,6 +69,7 @@ HRESULT CEffectParts::Render()
 	if (FAILED(m_pShaderCom->Bind_SRV("g_MaskingTexture", m_Desc.Resources.pMaskingSRV))) {
 		return E_FAIL;
 	}
+
 	if (FAILED(m_pShaderCom->Begin(m_Desc.Info.iCurrentShaderPass))) {
 		return E_FAIL;
 	}
@@ -95,6 +108,7 @@ HRESULT CEffectParts::Initialize_Prototype()
 }
 HRESULT CEffectParts::Initialize(void* pArg)
 {
+	m_pEffectGroup = static_cast<CEffectGroup*>(m_pOwner);
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -157,6 +171,9 @@ HRESULT CEffectParts::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fTime", &m_Desc.Info.fAccumulatedTime, sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDisolveRatio", &m_fDisolveRatio, sizeof(_float)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaU", &m_Desc.Info.fDeltaU, sizeof(_float)))) {

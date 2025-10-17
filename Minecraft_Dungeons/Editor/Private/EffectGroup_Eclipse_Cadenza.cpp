@@ -16,6 +16,7 @@ CEffectGroup_Eclipse_Cadenza::CEffectGroup_Eclipse_Cadenza(const CEffectGroup_Ec
 HRESULT CEffectGroup_Eclipse_Cadenza::Initialize_Prototype()
 {
 	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
 	return S_OK;
 }
 HRESULT CEffectGroup_Eclipse_Cadenza::Initialize(void* pArg)

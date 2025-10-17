@@ -9,7 +9,8 @@ CEffectGroup::CEffectGroup(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 
 CEffectGroup::CEffectGroup(const CEffectGroup& rhs)
 	: CContainerObject(rhs),
-	m_iClippingTextureIndex{ rhs.m_iClippingTextureIndex }
+	m_iClippingTextureIndex{ rhs.m_iClippingTextureIndex },
+	m_iDisolvingTextureIndex{ rhs.m_iDisolvingTextureIndex }
 {
 }
 
@@ -25,6 +26,9 @@ HRESULT CEffectGroup::Initialize(void* pArg)
 HRESULT CEffectGroup::Ready_Components(void* pArg)
 {
 	if (FAILED(Add_Component<CTexture>("Sub_ClippingTexture", g_iStaticLevel, &m_pClippingTextureCom, m_pGameInstance->Find_Textures(TEXT("Clipping"))))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Component<CTexture>("Sub_DisolvingTexture", g_iStaticLevel, &m_pDisolvingTextureCom, m_pGameInstance->Find_Textures(TEXT("Disolving"))))) {
 		return E_FAIL;
 	}
 	EFFECTGROUP_DESC* pDesc = static_cast<EFFECTGROUP_DESC*>(pArg);
@@ -99,6 +103,13 @@ void CEffectGroup::RegisterEffectParts(_float fStartTimeRatio, _float fMaximumLi
 	m_StartList.emplace_back(make_pair(fStartTimeRatio * m_fAnimDuration, pDestPart));
 	pDestPart->Set_MaximumLifeTime(fMaximumLifeTime);
 }
+HRESULT CEffectGroup::Binding_DisolvingResource(CShader* pShader)
+{
+	if (FAILED(m_pDisolvingTextureCom->Bind_ShaderResource(pShader, "g_DisolveTexture", m_iDisolvingTextureIndex))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 void CEffectGroup::Free()
 {
 	for (auto& Pair : m_PartObjects) {
@@ -107,6 +118,7 @@ void CEffectGroup::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pDisolvingTextureCom);
 	SAFE_RELEASE(m_pClippingTextureCom);
 }
 

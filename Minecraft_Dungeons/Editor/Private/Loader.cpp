@@ -21,6 +21,9 @@
 #include "EffectGroup_SilentSmasher.h"
 #include "EffectGroup_ShadowDot.h"
 #include "EffectGroup_DanceofFury.h"
+#include "EffectGroup_Valtan_Spin.h"
+#include "EffectGroup_Valtan_StrikeField.h"
+#include "EffectGroup_Explosion.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "InfoInstance.h"
@@ -356,6 +359,10 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		TEXT("../Bin/Resources/Effect/Clipping/"), TEXT("Clipping"), 1))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Disolving/"), TEXT("Disolving"), 1))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Clipping"), "../Bin/Resources/Effect/Clipping/"))) {
 		return E_FAIL;
 	}
@@ -363,6 +370,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Masking"), "../Bin/Resources/Effect/Masking/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Disolving"), "../Bin/Resources/Effect/Disolving/"))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
@@ -387,6 +397,15 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_GlowingBrand>(g_iStaticLevel, CEffectGroup_GlowingBrand::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_Spin>(g_iStaticLevel, CEffectGroup_Valtan_Spin::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CEffectGroup_Valtan_StrikeField::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Explosion>(g_iStaticLevel, CEffectGroup_Explosion::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Nightmare>(g_iStaticLevel, CEffectGroup_Nightmare::Create(m_pDevice, m_pContext)))) {

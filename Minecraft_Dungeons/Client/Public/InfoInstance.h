@@ -62,6 +62,13 @@ public:
 		/*24*/	/*24*/		"SK_EclipseCadenza_Statue",
 		/*25*/	/*25*/		"SK_ShadowDot_Trail",
 		/*26*/	/*26*/		"SK_ShadowDot_Trail_Inner",
+		/*27*/	/*27*/		"SK_TNT_Cube",
+		/*28*/	/*28*/		"SK_TNT_Sphere",
+		/*29*/	/*29*/		"MN_Valtan_Spin_Trail",
+		/*30*/	/*30*/		"MN_Valtan_StrikeField_Circle_0",
+		/*31*/	/*31*/		"MN_Valtan_StrikeField_Circle_1",
+		/*32*/	/*32*/		"MN_Valtan_StrikeField_Crash",
+		/*33*/	/*33*/		"Debris",
 	};
 
 public:

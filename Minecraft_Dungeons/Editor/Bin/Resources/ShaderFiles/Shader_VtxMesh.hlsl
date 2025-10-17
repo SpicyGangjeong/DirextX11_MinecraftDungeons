@@ -7,6 +7,7 @@ float g_fFar;
 float g_fTime;
 float g_fDeltaU;
 float g_fDeltaV;
+float g_fDisolveRatio;
 
 float2 g_vClipBoxSize;
 float2 g_vClipBoxLTPos;
@@ -14,6 +15,7 @@ float2 g_vClipBoxLTPos;
 texture2D g_DiffuseTexture;
 texture2D g_MaskingTexture;
 texture2D g_ClippingTexture;
+texture2D g_DisolveTexture;
 
 struct VS_IN
 {
@@ -122,16 +124,20 @@ PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
     vector vMasking = g_MaskingTexture.Sample(DefaultSampler, uv);
     float2 vClipBoxUV = g_vClipBoxLTPos + g_vClipBoxSize * In.vTexcoord;
     vector vClipCell = g_ClippingTexture.Sample(DefaultSampler, vClipBoxUV);
+    vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     
     //vMasking *= vClipCell;
     clip(vMasking.r - 0.01f);
-    clip(vClipCell.r - 0.01f);
 
     vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    
+    
     if (vDiffuse.a < 0.1)
     {
         discard;
     }
+    vDiffuse.a -= vDisolveCell.r * g_fDisolveRatio;
+    
     Out.vColor = vDiffuse;
     
     return Out;
@@ -150,17 +156,20 @@ PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
     
     float2 vClipBoxUV = g_vClipBoxLTPos + g_vClipBoxSize * In.vTexcoord;
     vector vClipCell = g_ClippingTexture.Sample(DefaultSampler, vClipBoxUV);
+    vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     
     //vMasking *= vClipCell;
     clip(vMasking.r - 0.01f);
-    clip(vClipCell.r - 0.01f);
 
     vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    
+    
     
     if (vDiffuse.a < 0.1)
     {
         discard;
     }
+    vDiffuse.a -= vDisolveCell.r * g_fDisolveRatio;
     Out.vColor = vDiffuse;
     
     return Out;

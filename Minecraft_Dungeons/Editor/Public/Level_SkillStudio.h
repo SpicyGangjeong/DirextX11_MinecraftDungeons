@@ -34,6 +34,9 @@ private:
 		/*05*/ "SilentSmasher",
 		/*06*/ "Eclipse_Cadenza",
 		/*07*/ "ShadowDot",
+		/*08*/ "TNT",
+		/*09*/ "Valtan_Spin",
+		/*10*/ "Valtan_Strike_Field",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

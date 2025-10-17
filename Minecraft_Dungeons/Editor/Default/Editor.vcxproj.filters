@@ -10,32 +10,11 @@
     <Filter Include="99.Define\Default">
       <UniqueIdentifier>{913bef30-f3b0-45ee-bb0e-e3068f86355d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Level">
-      <UniqueIdentifier>{c48e506e-e775-4577-acda-d62b148bb99b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\01.Logo">
-      <UniqueIdentifier>{928283cf-4e04-4138-babd-c55781d59fe9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\02.MapViewer">
-      <UniqueIdentifier>{de72dcf1-db9e-42da-99c6-6323687c7ff8}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\03.ObjectViewer">
-      <UniqueIdentifier>{e4c7edfd-593f-48d5-a7a3-74d14280315a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\00.Loading">
-      <UniqueIdentifier>{fbe0c266-80a9-4012-8925-896ca3c29231}</UniqueIdentifier>
-    </Filter>
     <Filter Include="WIP">
       <UniqueIdentifier>{94acc014-0172-47f3-b44d-2d5964d0650f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Level\00.Loading\Loader">
-      <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="99.Define\SHADER">
       <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\04.LevelViewer">
-      <UniqueIdentifier>{a3edc2cd-144d-495e-a190-61a5964d26f9}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects">
       <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
@@ -94,12 +73,6 @@
     <Filter Include="02.GameObjects\CameraRail">
       <UniqueIdentifier>{7d5009c2-aa9d-410c-9790-6bf1579f6b22}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01.Level\05.EffectViewer">
-      <UniqueIdentifier>{149ffc9f-270a-41e7-8975-4bd03aa0cf9c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="01.Level\06.SkillStudio">
-      <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\EffectDummyObject">
       <UniqueIdentifier>{64acba90-7304-49ad-b7bd-358abd7482cf}</UniqueIdentifier>
     </Filter>
@@ -132,6 +105,39 @@
     </Filter>
     <Filter Include="02.GameObjects\EffectGroups\20.Eclipse_Cadenza">
       <UniqueIdentifier>{b63da245-9fc3-4da6-b06d-037b8721d8d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\17.Explosion">
+      <UniqueIdentifier>{46e8211d-ff70-4680-bb84-1c2d80caaa20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\31.ValtanStrikeField">
+      <UniqueIdentifier>{4fc5ff9f-5b04-4d0a-8a5e-656784e86b29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level">
+      <UniqueIdentifier>{c48e506e-e775-4577-acda-d62b148bb99b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\01.Logo">
+      <UniqueIdentifier>{928283cf-4e04-4138-babd-c55781d59fe9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\02.MapViewer">
+      <UniqueIdentifier>{de72dcf1-db9e-42da-99c6-6323687c7ff8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\03.ObjectViewer">
+      <UniqueIdentifier>{e4c7edfd-593f-48d5-a7a3-74d14280315a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading">
+      <UniqueIdentifier>{fbe0c266-80a9-4012-8925-896ca3c29231}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\00.Loading\Loader">
+      <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\04.LevelViewer">
+      <UniqueIdentifier>{a3edc2cd-144d-495e-a190-61a5964d26f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\05.EffectViewer">
+      <UniqueIdentifier>{149ffc9f-270a-41e7-8975-4bd03aa0cf9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\06.SkillStudio">
+      <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -270,6 +276,15 @@
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h">
       <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Explosion.h">
+      <Filter>02.GameObjects\EffectGroups\17.Explosion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h">
+      <Filter>02.GameObjects\EffectGroups\30.ValtanSpin</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h">
+      <Filter>02.GameObjects\EffectGroups\31.ValtanStrikeField</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -387,6 +402,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp">
       <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Explosion.cpp">
+      <Filter>02.GameObjects\EffectGroups\17.Explosion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp">
+      <Filter>02.GameObjects\EffectGroups\30.ValtanSpin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp">
+      <Filter>02.GameObjects\EffectGroups\31.ValtanStrikeField</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

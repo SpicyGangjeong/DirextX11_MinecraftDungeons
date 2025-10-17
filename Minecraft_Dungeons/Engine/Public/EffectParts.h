@@ -36,6 +36,7 @@ public:
 
 private:
 	EFFECT_DESC						m_Desc = { };
+	class CEffectGroup*				m_pEffectGroup = { nullptr };
 	function<void(CEffectParts*)>	m_funcAdditionalBidingResources_AlphaBlend = {};
 	function<void(CEffectParts*)>	m_funcOnEnd = {};
 	CShader*						m_pShaderCom = { nullptr };
@@ -43,6 +44,7 @@ private:
 	_float3							m_vScale = { 1.f, 1.f, 1.f };
 	_float3							m_vTranslation = { };
 	_float3							m_vRadian = { };
+	_float							m_fDisolveRatio = { 0.f };
 	
 	_bool							m_bVisible = { false };
 

@@ -520,6 +520,9 @@
     <Filter Include="04.Mechanic\State\Player\31.Distortion">
       <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\31.Valtan_StrikeField">
+      <UniqueIdentifier>{892a5d2b-b869-44e8-ad49-254991a42391}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -990,6 +993,12 @@
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
       <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h">
+      <Filter>02.GameObjects\EffectGroups\30.Valtan_Spin</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h">
+      <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1457,6 +1466,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
       <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp">
+      <Filter>02.GameObjects\EffectGroups\30.Valtan_Spin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp">
+      <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
