@@ -570,6 +570,12 @@ HRESULT CGameInstance::End_MRT()
 {
 	return m_pRenderTarget_Manager->End_MRT();
 }
+
+HRESULT CGameInstance::Copy_RenderTarget(const _wstring& strTargetTag, ID3D11Texture2D* pTexture2D)
+{
+	return m_pRenderTarget_Manager->Copy_RenderTarget(strTargetTag, pTexture2D);
+}
+
 HRESULT CGameInstance::Bind_RenderTarget(const _wstring& strTargetTag, CShader* pShader, const _char* pConstantName)
 {
 	return m_pRenderTarget_Manager->Bind_RenderTarget(strTargetTag, pShader, pConstantName);

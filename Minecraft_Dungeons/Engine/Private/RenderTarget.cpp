@@ -60,6 +60,10 @@ void CRenderTarget::Clear()
     m_pContext->ClearRenderTargetView(m_pRTV, reinterpret_cast<_float*>(&m_vClearColor));
 }
 
+void CRenderTarget::Copy_Resource(ID3D11Texture2D* pTexture2D)
+{
+    m_pContext->CopyResource(pTexture2D, m_pTexture2D);
+}
 #ifdef _DEBUG
 
 HRESULT CRenderTarget::Ready_Debug(_float fX, _float fY, _float fSizeX, _float fSizeY)

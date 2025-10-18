@@ -71,6 +71,18 @@ HRESULT CRenderTarget_Manager::Begin_MRT(const _wstring& strMultiRenderTargetKey
     return S_OK;
 }
 
+HRESULT CRenderTarget_Manager::Copy_RenderTarget(const _wstring& strTargetTag, ID3D11Texture2D* pTexture2D)
+{
+    CRenderTarget* pRenderTarget = Find_RenderTarget(strTargetTag);
+    if (nullptr == pRenderTarget){
+        return E_FAIL;
+    }
+
+    pRenderTarget->Copy_Resource(pTexture2D);
+
+    return S_OK;
+}
+
 HRESULT CRenderTarget_Manager::End_MRT()
 {
     ID3D11RenderTargetView* pRenderTargets[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT] = { m_pBackBufferRTV };
