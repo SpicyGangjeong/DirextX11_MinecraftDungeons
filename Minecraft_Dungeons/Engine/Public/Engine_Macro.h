@@ -58,6 +58,9 @@
 #define			FLT_EPSILON3 1.192092896e-03F
 #define			FLT_EPSILON5 1.192092896e-05F
 
+constexpr unsigned int g_iMaxShadowWidth = 8192 * 2;
+constexpr unsigned int g_iMaxShadowHeight = 4608 * 2;
+
 #define			GRAVITY		9.8f
 
 

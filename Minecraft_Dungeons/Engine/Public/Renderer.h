@@ -52,6 +52,7 @@ private:
 	void Render_Shadow();
 	void Render_NonBlend();
 	void Render_LightAcc();
+	void Render_Blur();
 	void Render_Combined();
 	void Render_NonLight();
 	void Render_Blend();

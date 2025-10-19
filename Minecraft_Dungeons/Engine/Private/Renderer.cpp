@@ -63,7 +63,7 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 		return E_FAIL;
 	}
 	// 프러스텀컬링 예외 추가
-	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup || RENDER::SHADOW == eRenderGroup) {
+	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup || RENDER::SHADOW == eRenderGroup || RENDER::BLUR == eRenderGroup) {
 		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
 		SAFE_ADDREF(pRenderObject);
 		return S_OK;
@@ -94,10 +94,19 @@ HRESULT CRenderer::Add_DebugComponent(CComponent* pDebugCom)
 
 void CRenderer::Render()
 {
+	_uint iNumViewPort = { 1 };
+	D3D11_VIEWPORT vp = {};
+	_float2 vResolution = { vp.Width, vp.Height };
+	m_pContext->RSGetViewports(&iNumViewPort, &vp);
+	if (FAILED(m_pShader->Bind_RawValue("g_vResolution", &vResolution, sizeof(_float2)))) {
+		assert(false);
+	}
+
 	Render_Priority();
 	Render_Shadow();
 	Render_NonBlend();
 	Render_LightAcc();
+	Render_Blur();
 	Render_Combined();
 	Render_NonLight();
 	Render_Blend();
@@ -138,8 +147,8 @@ void CRenderer::Render_Shadow()
 	{
 		ViewPortDesc.TopLeftX = 0;
 		ViewPortDesc.TopLeftY = 0;
-		ViewPortDesc.Width = (_float)g_iMaxWidth;
-		ViewPortDesc.Height = (_float)g_iMaxHeight;
+		ViewPortDesc.Width = (_float)g_iMaxShadowWidth;
+		ViewPortDesc.Height = (_float)g_iMaxShadowHeight;
 		ViewPortDesc.MinDepth = 0.f;
 		ViewPortDesc.MaxDepth = 1.f;
 	}
@@ -261,6 +270,9 @@ void CRenderer::Render_Combined()
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shadow"), m_pShader, "g_ShadowTexture"))) {
 			return;
 		} // 4
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Blur_X"), m_pShader, "g_BlurXTexture"))){
+			return;
+		}
 	}
 
 	m_pShader->Begin(ENUM_CLASS(SHADER_PASS_DEFERRED::COMBINED));
@@ -281,6 +293,54 @@ void CRenderer::Render_NonLight()
 
 	m_RenderObjects[ENUM_CLASS(RENDER::NONLIGHT)].clear();
 }
+
+
+void CRenderer::Render_Blur()
+{
+	if (FAILED(m_pGameInstance->Begin_MRT(TEXT("MRT_Blur")))){
+		return;
+	}
+
+	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::BLUR)])
+	{
+		if (nullptr != pRenderObject)
+			if (FAILED(pRenderObject->Render())) {
+				assert(false);
+			}
+
+		SAFE_RELEASE(pRenderObject);
+	}
+
+	m_RenderObjects[ENUM_CLASS(RENDER::BLUR)].clear();
+
+	if (FAILED(m_pGameInstance->End_MRT())) {
+		return;
+	}
+
+	if (FAILED(m_pGameInstance->Begin_MRT(TEXT("MRT_Blur_X")))) {
+		return;
+	}
+
+	m_pShader->Bind_Matrix("g_matWorld", &m_WorldMatrix);
+	m_pShader->Bind_Matrix("g_matView", &m_ViewMatrix);
+	m_pShader->Bind_Matrix("g_matProj", &m_ProjMatrix);
+
+	if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Blur"), m_pShader, "g_BlurTexture"))) {
+		return;
+	}
+
+	m_pShader->Begin(ENUM_CLASS(SHADER_PASS_DEFERRED::BLUR));
+
+	m_pVIBuffer->Bind_Resources();
+
+	m_pVIBuffer->Render();
+
+	if (FAILED(m_pGameInstance->End_MRT())) {
+		return;
+	}
+
+}
+
 
 void CRenderer::Render_Blend()
 {
@@ -437,12 +497,25 @@ HRESULT CRenderer::Initialize()
 			return E_FAIL;
 		}
 		/* Target_Shadow */
-		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Shadow"), g_iMaxWidth, g_iMaxHeight, 
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Shadow"), (_uint)g_iMaxShadowWidth, (_uint)g_iMaxShadowHeight,
 			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.f, 1.f, 1.f, 1.f)))){
 			return E_FAIL;
 		}
 
-		if (FAILED(Ready_DepthStencilView(g_iMaxWidth, g_iMaxHeight))){
+		/* Target_Blur */
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Blur"), (_uint)Viewport.Width, (_uint)Viewport.Height,
+			DXGI_FORMAT_R8G8B8A8_UNORM, _float4(0.0f, 0.0f, 0.0f, 0.0f)))){
+			return E_FAIL;
+		}
+
+		/* Target_Blur_X */
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Blur_X"), (_uint)Viewport.Width, (_uint)Viewport.Height,
+			DXGI_FORMAT_R8G8B8A8_UNORM, _float4(0.0f, 0.0f, 0.0f, 0.0f)))){
+			return E_FAIL;
+		}
+
+
+		if (FAILED(Ready_DepthStencilView(g_iMaxShadowWidth, g_iMaxShadowHeight))){
 			return E_FAIL;
 		}
 
@@ -467,9 +540,20 @@ HRESULT CRenderer::Initialize()
 			return E_FAIL;
 		}
 		/* MRT_Shadow */
-		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Shadow"), TEXT("Target_Shadow")))){
+		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Shadow"), TEXT("Target_Shadow")))) {
 			return E_FAIL;
 		}
+
+		/* MRT_Blur */
+		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Blur"), TEXT("Target_Blur")))) {
+			return E_FAIL;
+		}
+
+		/* MRT_Blur_X */
+		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Blur_X"), TEXT("Target_Blur_X")))){
+			return E_FAIL;
+		}
+
 	}
 
 	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel, 
@@ -503,6 +587,13 @@ HRESULT CRenderer::Initialize()
 	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Shadow"), Viewport.Width - 150.0f, 150.0f, 300.f, 300.f))){
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Blur"), Viewport.Width * 0.25f, Viewport.Height * 0.75f, Viewport.Width * 0.5f, Viewport.Height * 0.5f))){
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Blur_X"), Viewport.Width * 0.75f, Viewport.Height * 0.75f, Viewport.Width * 0.5f, Viewport.Height * 0.5f))){
+		return E_FAIL;
+	}
+
 
 #endif
 	

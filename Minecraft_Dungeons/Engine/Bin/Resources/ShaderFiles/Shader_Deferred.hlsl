@@ -5,6 +5,7 @@ matrix g_invMatView, g_invmatProj;
 matrix g_LightViewMatrix, g_LightProjMatrix;
 
 float g_fFar;
+float2 g_vResolution;
 
 texture2D g_Texture;
 
@@ -19,6 +20,9 @@ texture2D g_ShadeTexture;
 texture2D g_DepthTexture;
 texture2D g_SpecularTexture;
 texture2D g_ShadowTexture;
+texture2D g_BlurTexture;
+texture2D g_BlurXTexture;
+
 
 vector g_vLightDiffuse;
 vector g_vLightAmbient;
@@ -152,6 +156,15 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
     return Out;
 }
 
+float g_fWeights[13] =
+{
+    0.0022181959f, 0.0087731348f, 0.0270231576f,
+    0.0648251851f, 0.1211093901f, 0.1762131228f,
+    0.1996756275,
+    0.1762131228f, 0.1211093901f, 0.0648251851f,
+    0.0270231576f, 0.0087731348f, 0.0022181959f
+};
+
 PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
 {
     PS_OUT_BACKBUFFER Out;
@@ -200,13 +213,52 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
         Out.vBackBuffer *= 0.5f;
     }
     
+    
+    float4 vColor = 0.f;
+    
+    for (int i = -6; i < 7; ++i)
+    {
+        vTexcoord.x = In.vTexcoord.x;
+        vTexcoord.y = In.vTexcoord.y + i / g_vResolution.y;
+        
+        vColor += g_fWeights[i + 6] * g_BlurXTexture.Sample(ClampSampler, vTexcoord);
+    }
+    
+    Out.vBackBuffer += vColor;
+    
+    return Out;
+}
+
+struct PS_OUT_BLUR_X
+{
+    float4 vBlurX : SV_TARGET0;
+};
+
+
+PS_OUT_BLUR_X PS_MAIN_BLUR_X(PS_IN In)
+{
+    PS_OUT_BLUR_X Out;
+    
+    float2 vTexcoord;
+    float4 vColor = 0.f;
+    
+    for (int i = -6; i < 7; ++i)
+    {
+        vTexcoord.x = In.vTexcoord.x + (float) i / g_vResolution.x;
+        vTexcoord.y = In.vTexcoord.y;
+        
+        vColor += g_fWeights[i + 6] * g_BlurTexture.Sample(ClampSampler, vTexcoord);
+    }
+    
+    Out.vBlurX = vColor / 10.0f;
+    
     return Out;
 }
 
 
 technique11 DefaultTechnique
 {
-    pass Debug
+    pass DebugPass
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_Default, 0);
@@ -216,7 +268,7 @@ technique11 DefaultTechnique
         PixelShader = compile ps_5_0 PS_MAIN_DEBUG();
     }
 
-    pass Directional
+    pass DirectionalPass
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_None, 0);
@@ -226,7 +278,7 @@ technique11 DefaultTechnique
         PixelShader = compile ps_5_0 PS_MAIN_DIRECTIONAL();
     }
 
-    pass Point
+    pass PointPass
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_None, 0);
@@ -236,7 +288,7 @@ technique11 DefaultTechnique
         PixelShader = compile ps_5_0 PS_MAIN_POINT();
     }
 
-    pass Combined
+    pass CombinedPass
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_None, 0);
@@ -244,5 +296,14 @@ technique11 DefaultTechnique
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_COMBINED();
+    }
+    pass BlurPass
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_BLUR_X();
     }
 }

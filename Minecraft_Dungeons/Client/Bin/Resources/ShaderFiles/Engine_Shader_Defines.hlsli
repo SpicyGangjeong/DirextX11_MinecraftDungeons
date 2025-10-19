@@ -10,6 +10,13 @@ sampler DefaultSampler = sampler_state
     AddressV = wrap;
 };
 
+sampler ClampSampler = sampler_state
+{
+    Filter = MIN_MAG_MIP_POINT;
+    AddressU = clamp;
+    AddressV = clamp;
+};
+
 sampler MirrorSampler = sampler_state
 {
     Filter = MIN_MAG_MIP_LINEAR;
