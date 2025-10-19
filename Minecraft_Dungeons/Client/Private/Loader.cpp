@@ -77,6 +77,8 @@
 #include "EffectGroup_SilentSmasher.h"
 #include "EffectGroup_ShadowDot.h"
 #include "EffectGroup_DanceofFury.h"
+#include "EffectGroup_Portal.h"
+#include "EffectGroup_ReviveZone.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -577,6 +579,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowDot>(g_iStaticLevel, CEffectGroup_ShadowDot::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Portal>(g_iStaticLevel, CEffectGroup_Portal::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ReviveZone>(g_iStaticLevel, CEffectGroup_ReviveZone::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

@@ -70,7 +70,7 @@ namespace Client {
 
 
 //#define EFFECT_MESH_CNT		36	
-#define EFFECT_VARIATION	34		//InfoInstance.h->m_szEffectVariation
+#define EFFECT_VARIATION	37		//InfoInstance.h->m_szEffectVariation
 //#define EFFECT_GROUP_VARIATION 11	
 #pragma endregion
 }

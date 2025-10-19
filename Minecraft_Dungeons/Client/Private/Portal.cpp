@@ -2,6 +2,7 @@
 #include "Portal.h"
 #include "HitBox.h"
 #include "Marker.h"
+#include "EffectGroup_Portal.h"
 
 CPortal::CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
@@ -87,11 +88,26 @@ void CPortal::CreatePortalHitBox()
 	AABBDesc->vCenter = { 0.f, AABBDesc->vSize.y * 0.5f, 0.f };
 	HitBoxDesc.pBoundingDesc = AABBDesc;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this))) {
 		assert(false);
 	}
 	Safe_Delete(AABBDesc);
 	HitBoxDesc.pBoundingDesc = nullptr;
+
+	CreateEffect();
+}
+void CPortal::CreateEffect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fAnimDuration = Desc.fMaximumLifeTime = FLT_MAX;
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Portal>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+		assert(false);
+	}
+	SAFE_ADDREF(m_pEffect);
 }
 void CPortal::Warp_To()
 {
@@ -143,6 +159,10 @@ void CPortal::Free()
 {
 	__super::Free();
 
+	if (nullptr != m_pEffect) {
+		m_pEffect->Set_Dead();
+		SAFE_RELEASE(m_pEffect);
+	}
 }
 
 void CPortal::Describe_Entity()

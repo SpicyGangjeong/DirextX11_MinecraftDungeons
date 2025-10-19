@@ -168,7 +168,9 @@
     </ClInclude>
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
@@ -220,7 +222,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />

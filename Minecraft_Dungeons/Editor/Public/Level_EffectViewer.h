@@ -68,6 +68,7 @@ private:
 		/*33*/	"../Bin/Resources/Effect/Meshes/fm_b_circle_002.fbx",
 		/*34*/	"../Bin/Resources/Effect/Meshes/circle_trail_01.fbx",
 		/*35*/	"../Bin/Resources/Effect/Meshes/fm_x_cube_001.fbx",
+		/*36*/	"../Bin/Resources/Effect/Meshes/fm_g_gear_02.fbx",
 	};
 
 

@@ -152,7 +152,7 @@ void CInfoInstance::Set_RestartPosition(const _char* szRestartTriggerBoxName, LE
 	m_bRestartable = true;
 	m_eLevelRestart = eLevelRestart;
 	memset(m_szRestartTriggerBoxName, 0, sizeof(_char) * MAX_PATH);
-	memcpy_s(m_szRestartTriggerBoxName, sizeof(_char) * MAX_PATH, szRestartTriggerBoxName, sizeof(_char) * MAX_PATH);
+	strcpy_s(m_szRestartTriggerBoxName, sizeof(_char) * MAX_PATH, szRestartTriggerBoxName);
 }
 
 const _char* CInfoInstance::Get_RestartPosition()

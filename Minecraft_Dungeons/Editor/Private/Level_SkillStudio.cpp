@@ -13,6 +13,8 @@
 #include "EffectGroup_ShadowDot.h"
 #include "EffectGroup_Explosion.h"
 #include "EffectGroup_Valtan_Spin.h"
+#include "EffectGroup_Portal.h"
+#include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "DummyCube.h"
 
@@ -180,6 +182,16 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 		break;
 	case 10:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 11:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Portal>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+		break;
+	case 12:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ReviveZone>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;

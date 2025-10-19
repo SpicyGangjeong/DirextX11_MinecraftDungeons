@@ -20,11 +20,11 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	_bool							m_bOpenLoadMenu = { false };
-	_bool							m_bOpenSaveMenu = { false };
-	_bool							m_bWelcome = { true };
-	_bool							m_bReadyToCreate = { true };
-	_int m_iSelectedSkill = { 0 };
+	_bool	m_bOpenLoadMenu = { false };
+	_bool	m_bOpenSaveMenu = { false };
+	_bool	m_bWelcome = { true };
+	_bool	m_bReadyToCreate = { true };
+	_int	m_iSelectedSkill = { 0 };
 	const char* const m_szSkillNames[EFFECT_GROUP_VARIATION] = {
 		/*00*/ "ShadowTrap",
 		/*01*/ "GlowingBrand",
@@ -37,6 +37,8 @@ private:
 		/*08*/ "TNT",
 		/*09*/ "Valtan_Spin",
 		/*10*/ "Valtan_Strike_Field",
+		/*11*/ "Portal",
+		/*12*/ "ReviveZone",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

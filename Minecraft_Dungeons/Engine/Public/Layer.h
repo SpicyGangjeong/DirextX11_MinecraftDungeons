@@ -23,6 +23,7 @@ public:
 
 public:
 	HRESULT Initialize();
+	_uint Get_Size();
 	template<typename T>
 	T* Get_Object()
 	{

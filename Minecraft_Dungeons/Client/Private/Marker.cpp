@@ -10,6 +10,7 @@
 #include "Portal.h"
 #include "MobSpawner.h"
 #include "TriggerBox.h"
+#include "EffectGroup_ReviveZone.h"
 #include "FixedCamera_Container.h"
 
 CMarker::CMarker()
@@ -25,6 +26,9 @@ CMarker* CMarker::Create()
 }
 HRESULT CMarker::Ready(vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes)
 {
+	if (3 == m_Desc.iUnitCode && 1 == m_Desc.iUnitDescribe) {
+		Create_Effect();
+	}
 	m_pCells = new vector<CCell*>(*pCells);
 	vector<CTriggerBox*>::const_iterator iter = pTriggerBoxes->begin();
 	_string strKey = m_Desc.szActiveEventName;
@@ -90,6 +94,10 @@ HRESULT CMarker::ParseToObject(const _float4x4* pTriggerredWorldMatrix)
 _bool CMarker::Compare_UnitCode(_int iCode)
 {
 	return m_Desc.iUnitCode == iCode;
+}
+_string CMarker::Get_ActiveEventName()
+{
+	return m_Desc.szActiveEventName;
 }
 HRESULT  CMarker::GenerateMonsters()
 {
@@ -196,7 +204,9 @@ HRESULT CMarker::GeneratePortal()
 	case 1:
 	{
 		if (CInfoInstance::GetInstance()->IsRestartable()) {
-			GeneratePlayer();
+			if (nullptr == m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)) {
+				GeneratePlayer();
+			}
 		}
 		CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
 	}
@@ -234,6 +244,20 @@ HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 
 	return S_OK;
 }
+void CMarker::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vEulerRadian = { XMConvertToRadians(m_Desc.vRotationDegree.x), XMConvertToRadians(m_Desc.vRotationDegree.y), XMConvertToRadians(m_Desc.vRotationDegree.z) };
+	Desc.vTranslation = m_Desc.vTranslation;
+	Desc.vTranslation.y += 0.01f;
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ReviveZone>(g_iStaticLevel, NEXT_LEVEL, LAYER_EFFECT, &Desc, nullptr, &m_pBindedObject))) {
+		assert(false);
+	}
+	SAFE_ADDREF(m_pBindedObject);
+}
 void CMarker::Free()
 {
 	__super::Free();
@@ -241,4 +265,8 @@ void CMarker::Free()
 		Safe_Delete(m_pCells);
 	}
 	SAFE_RELEASE(m_pGameInstance);
+	if (nullptr != m_pBindedObject) {
+		m_pBindedObject->Set_Dead();
+		SAFE_RELEASE(m_pBindedObject);
+	}
 }

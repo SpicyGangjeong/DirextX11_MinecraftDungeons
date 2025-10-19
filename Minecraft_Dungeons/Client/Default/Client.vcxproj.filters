@@ -523,6 +523,12 @@
     <Filter Include="02.GameObjects\EffectGroups\31.Valtan_StrikeField">
       <UniqueIdentifier>{892a5d2b-b869-44e8-ad49-254991a42391}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\50.Portal">
+      <UniqueIdentifier>{4bf7bb8e-0349-4139-9f90-9b5acfb27e54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\51.ReviveZone">
+      <UniqueIdentifier>{5ccc1b99-2e98-4087-9440-34adc624bdba}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -999,6 +1005,12 @@
     <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h">
       <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Portal.h">
+      <Filter>02.GameObjects\EffectGroups\50.Portal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h">
+      <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1472,6 +1484,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp">
       <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp">
+      <Filter>02.GameObjects\EffectGroups\50.Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp">
+      <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

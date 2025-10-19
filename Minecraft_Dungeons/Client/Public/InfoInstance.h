@@ -68,8 +68,13 @@ public:
 		/*30*/	/*30*/		"MN_Valtan_StrikeField_Circle_0",
 		/*31*/	/*31*/		"MN_Valtan_StrikeField_Circle_1",
 		/*32*/	/*32*/		"MN_Valtan_StrikeField_Crash",
-		/*33*/	/*33*/		"Debris",
+		/*33*/	/*33*/		"EN_Portal",
+		/*34*/	/*34*/		"EN_ReviveZone_Circle",
+		/*35*/	/*35*/		"EN_ReviveZone_Ring",
+		/*36*/	/*36*/		"EN_ReviveZone_Head",
+
 	};
+
 
 public:
 	HRESULT Update(_float fTimeDelta);
