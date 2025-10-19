@@ -158,11 +158,7 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
 
 float g_fWeights[13] =
 {
-    0.0022181959f, 0.0087731348f, 0.0270231576f,
-    0.0648251851f, 0.1211093901f, 0.1762131228f,
-    0.1996756275,
-    0.1762131228f, 0.1211093901f, 0.0648251851f,
-    0.0270231576f, 0.0087731348f, 0.0022181959f
+    0.0561, 0.1353, 0.278, 0.4868, 0.7261, 0.9231, 1.f, 0.9231, 0.7261, 0.4868, 0.278, 0.1353, 0.0561
 };
 
 PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
@@ -250,7 +246,7 @@ PS_OUT_BLUR_X PS_MAIN_BLUR_X(PS_IN In)
         vColor += g_fWeights[i + 6] * g_BlurTexture.Sample(ClampSampler, vTexcoord);
     }
     
-    Out.vBlurX = vColor / 10.0f;
+    Out.vBlurX = vColor;
     
     return Out;
 }
