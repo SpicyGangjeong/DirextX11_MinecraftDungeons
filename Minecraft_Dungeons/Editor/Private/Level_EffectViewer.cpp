@@ -32,8 +32,14 @@ HRESULT CLevel_EffectViewer::Initialize()
 void CLevel_EffectViewer::Update(_float fTimeDelta)
 {
 	Render_LoadOption();
+	Render_Log();
 	if (nullptr != m_pEffect) {
 		DescribeEffect();
+	}
+	if (item_Log.size() < 20) {
+		if (GUI::Button("ParseAll")) {
+			ParseAll();
+		}
 	}
 }
 
@@ -100,6 +106,44 @@ HRESULT CLevel_EffectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	}
 	return S_OK;
 }
+
+HRESULT CLevel_EffectViewer::ParseAll()
+{
+	for (int i = 0; i < EFFECT_VARIATION; ++i) {
+		Load_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+		SAFE_ADDREF(m_pEffect);
+		const _char* pPath = m_pEffect->Get_MeshPath();
+		_bool bFound = false;
+		for (int j = 0; j < EFFECT_MESH_CNT; ++j) {
+			if (0 == strcmp(m_szMeshPaths[j], pPath)) {
+				m_pEffect->Set_MeshPath(m_szMeshPaths[j], m_Meshes[j]);
+				Save_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+				bFound = true;
+
+				item_Log.append("Save Success\t");
+				item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+				item_Log.append("\n");
+				break;
+			}
+		}
+		if (false == bFound) {
+			item_Log.append("Save Failed\t");
+			item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+			item_Log.append("\n");
+		}
+		m_pEffect->Set_Dead();
+		SAFE_RELEASE(m_pEffect);
+	}
+	return S_OK;
+}
+HRESULT CLevel_EffectViewer::Render_Log()
+{
+	GUI::Begin("LOG");
+	GUI::Text(item_Log.c_str());
+	GUI::End();
+	return S_OK;
+}
+
 
 HRESULT CLevel_EffectViewer::Assimp_Mesh_Load(const _char* pModelFilePath, _int iIndex)
 {

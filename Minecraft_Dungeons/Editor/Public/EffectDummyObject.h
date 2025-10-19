@@ -24,6 +24,7 @@ public:
 	void Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh);
 	void Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV);
 	void Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV);
+	const _char* Get_MeshPath();
 
 protected:
 	ID3D11ShaderResourceView*		m_pDiffuseSRV			= { nullptr };

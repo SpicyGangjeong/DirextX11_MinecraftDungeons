@@ -132,6 +132,11 @@ void CEffectDummyObject::Set_MaskingTexturePath(const _char* const szTexturePath
 	SAFE_ADDREF(m_pMaskingSRV);
 }
 
+const _char* CEffectDummyObject::Get_MeshPath()
+{
+	return m_Paths.szMeshPath;
+}
+
 HRESULT CEffectDummyObject::Initialize_Prototype()
 {
 	return S_OK;

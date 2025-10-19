@@ -100,6 +100,8 @@ private:
 	void	Ready_Lights();
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
+	HRESULT ParseAll();
+	HRESULT Render_Log();
 
 private:
 	HRESULT Assimp_Mesh_Load(const _char* pModelFilePath, _int iIndex);
