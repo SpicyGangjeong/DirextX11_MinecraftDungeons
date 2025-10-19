@@ -32,7 +32,7 @@ public:
 	virtual HRESULT Render() override;
 	virtual _string GetType() const override { return "InventorySlot_Pannel"; }
 	virtual void Designate_Item(class CItem** ppItem);
-	_bool Compare(const CInventorySlot& rhs);
+	_bool Compare(const CInventorySlot& rhs) const;
 	_bool Get_ItemSlotIndex();
 
 private:

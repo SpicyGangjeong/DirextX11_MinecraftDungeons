@@ -16,19 +16,23 @@ texture2D g_DiffuseTexture;
 texture2D g_MaskingTexture;
 texture2D g_ClippingTexture;
 texture2D g_DisolveTexture;
+texture2D g_NormalTexture;
 
 struct VS_IN
 {
     float3 vPosition : POSITION;
     float3 vNormal : NORMAL;
     float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
 };
 
 struct VS_OUT
 {
     float4 vPosition : SV_POSITION;
-    float4 vNormal : NORMAL;
+    float3 vNormal : NORMAL;
+    float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
     float4 vWorldPos : TEXCOORD1;
     float4 vProjPos : TEXCOORD2;
@@ -64,8 +68,10 @@ VS_OUT VS_MAIN(VS_IN In)
     matWVP = mul(matWV, g_matProj);
     
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vNormal =  normalize(mul(vector(In.vNormal, 0.f), g_matWorld)).xyz;
+    Out.vTangent = normalize(mul(vector(In.vTangent, 0.f), g_matWorld)).xyz;
+    Out.vBinormal = normalize(mul(vector(In.vBinormal, 0.f), g_matWorld)).xyz;
     Out.vTexcoord = In.vTexcoord;
-    Out.vNormal = normalize(mul(vector(In.vNormal, 0.f), g_matWorld));
     Out.vWorldPos = mul(vector(In.vPosition, 1.f), g_matWorld);
     Out.vProjPos = Out.vPosition;
     return Out;
@@ -74,7 +80,9 @@ VS_OUT VS_MAIN(VS_IN In)
 struct PS_IN
 {
     float4 vPosition : SV_POSITION;
-    float4 vNormal : NORMAL;
+    float3 vNormal  : NORMAL;
+    float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
     float4 vWorldPos : TEXCOORD1;
     float4 vProjPos : TEXCOORD2;
@@ -92,14 +100,16 @@ PS_OUT PS_MAIN(PS_IN In)
     PS_OUT Out;
 
     vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
-    if (vMtrlDiffuse.a < 0.4f)
-    {
-        discard;
-    }
+    if (vMtrlDiffuse.a < 0.4f) { discard; }
+    
+    vector vNormalDesc = g_NormalTexture.Sample(MirrorSampler, In.vTexcoord);
+    float3x3 WorldMatrix = float3x3(In.vTangent, In.vBinormal * -1.f, In.vNormal);
+    
+    float3 vNormal = mul(vNormalDesc.xyz * 2.f - 1.f, WorldMatrix);
     
     Out.vDiffuse = vMtrlDiffuse;
     /* -1 ~ 1 을 0 ~ 1로 변환 */
-    Out.vNormal = float4(In.vNormal.xyz * 0.5f + 0.5f, 0.f);
+    Out.vNormal = float4(vNormal * 0.5f + 0.5f, 0.f);
     Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 0.0f);
     return Out;
 }

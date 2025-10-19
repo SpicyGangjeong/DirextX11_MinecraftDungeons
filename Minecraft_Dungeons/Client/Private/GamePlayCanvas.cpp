@@ -52,7 +52,7 @@ HRESULT CGamePlayCanvas::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(2))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 		return E_FAIL;
 	}
 	return S_OK;

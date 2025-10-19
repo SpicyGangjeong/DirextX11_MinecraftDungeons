@@ -42,7 +42,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -63,7 +63,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Fog->Bind_ShaderResource(m_pShaderCom, "g_Texture", iFogTextureIndex))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(3))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UVMOVE)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -81,7 +81,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Head->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(3))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UVMOVE)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -99,7 +99,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", 1))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -135,7 +135,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", iMaskIndex))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {

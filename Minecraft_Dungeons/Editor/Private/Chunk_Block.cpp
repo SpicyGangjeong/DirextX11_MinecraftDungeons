@@ -76,7 +76,7 @@ HRESULT CChunk_Block::Render()
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pShaderCom->Begin(0))){
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::DEFAULT)))){
 		return E_FAIL;
 	}
 

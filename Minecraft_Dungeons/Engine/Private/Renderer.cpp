@@ -63,7 +63,7 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 		return E_FAIL;
 	}
 	// 프러스텀컬링 예외 추가
-	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup) {
+	if (RENDER::UI == eRenderGroup || RENDER::PRIORITY == eRenderGroup || RENDER::SHADOW == eRenderGroup) {
 		m_RenderObjects[ENUM_CLASS(eRenderGroup)].push_back(pRenderObject);
 		SAFE_ADDREF(pRenderObject);
 		return S_OK;
@@ -215,11 +215,13 @@ void CRenderer::Render_LightAcc()
 
 	m_pVIBuffer->Bind_Resources();
 
-	if (FAILED(m_pGameInstance->Render_Lights(m_pShader, m_pVIBuffer)))
+	if (FAILED(m_pGameInstance->Render_Lights(m_pShader, m_pVIBuffer))){
 		return;
+	}
 
-	if (FAILED(m_pGameInstance->End_MRT()))
+	if (FAILED(m_pGameInstance->End_MRT())){
 		return;
+	}
 }
 
 void CRenderer::Render_Combined()
@@ -258,7 +260,7 @@ void CRenderer::Render_Combined()
 		} // 4
 	}
 
-	m_pShader->Begin(3);
+	m_pShader->Begin(ENUM_CLASS(SHADER_PASS_DEFERRED::COMBINED));
 
 	m_pVIBuffer->Bind_Resources();
 	m_pVIBuffer->Render();
@@ -369,8 +371,8 @@ void CRenderer::Render_Debug()
 		}
 
 		SAFE_RELEASE(pDebugCom);
-	}
-	m_DebugComponents.clear();
+	} m_DebugComponents.clear();
+
 	if (FAILED(m_pShader->Bind_Matrix("g_matView", &m_ViewMatrix))){
 		return;
 	}
@@ -380,6 +382,7 @@ void CRenderer::Render_Debug()
 	if (FAILED(m_pShader->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return;
 	}
+
 	/* 렌더타겟을 디버그로 직교투영을 통해 그려라. */
 	if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_GameObjects"), m_pShader, m_pVIBuffer))){
 		return;
@@ -415,7 +418,7 @@ HRESULT CRenderer::Initialize()
 
 		/* Target_Depth */
 		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Depth"), (_uint)Viewport.Width, (_uint)Viewport.Height,
-			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(0.0f, 0.f, 0.f, 0.f)))) {
+			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(0.0f, 1.f, 0.f, 0.f)))) {
 			return E_FAIL;
 		}
 
@@ -431,7 +434,8 @@ HRESULT CRenderer::Initialize()
 			return E_FAIL;
 		}
 		/* Target_Shadow */
-		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Shadow"), g_iMaxWidth, g_iMaxHeight, DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.0f, 1.f, 1.f, 1.f)))){
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Shadow"), g_iMaxWidth, g_iMaxHeight, 
+			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.f, 1.f, 1.f, 1.f)))){
 			return E_FAIL;
 		}
 

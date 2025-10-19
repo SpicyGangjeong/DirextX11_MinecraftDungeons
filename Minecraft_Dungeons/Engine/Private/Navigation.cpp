@@ -302,7 +302,7 @@ HRESULT CNavigation::Render()
 	}
 
 	_float4		vColor = { };
-	_float4 vRed = { 1.f, 0.f, 0.f, 1.f };
+	_float4		vRed = { 1.f, 0.f, 0.f, 1.f };
 	_float4x4	WorldMatrix = s_WorldMatrix;
 	{
 		if (-1 != m_iCurrentCellIndex) {
@@ -326,7 +326,7 @@ HRESULT CNavigation::Render()
 		return E_FAIL;
 	}
 
-	m_pShader->Begin(0);
+	m_pShader->Begin(ENUM_CLASS(SHADER_PASS_CELL::DEBUG));
 
 	if (-1 != m_iCurrentCellIndex)
 	{
@@ -338,12 +338,12 @@ HRESULT CNavigation::Render()
 			if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vRed, sizeof(_float4)))) {
 				return E_FAIL;
 			}
-			m_pShader->Begin(0);
+			m_pShader->Begin(ENUM_CLASS(SHADER_PASS_CELL::DEBUG));
 			pCell->Render();
 			if (FAILED(m_pShader->Bind_RawValue("g_vColor", &vColor, sizeof(_float4)))) {
 				return E_FAIL;
 			}
-			m_pShader->Begin(0);
+			m_pShader->Begin(ENUM_CLASS(SHADER_PASS_CELL::DEBUG));
 			continue;
 		}
 		pCell->Render();

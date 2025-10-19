@@ -49,7 +49,7 @@ HRESULT CInventorySlot::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(2))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -67,7 +67,7 @@ void CInventorySlot::Designate_Item(CItem** ppItem)
 	m_pItem = ppItem;
 }
 
-_bool CInventorySlot::Compare(const CInventorySlot& rhs)
+_bool CInventorySlot::Compare(const CInventorySlot& rhs) const
 {
 	return m_iRow == rhs.m_iRow && m_iCol == rhs.m_iCol;
 }

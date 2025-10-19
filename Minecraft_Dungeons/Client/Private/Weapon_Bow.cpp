@@ -54,6 +54,7 @@ void CWeapon_Bow::Update(_float fTimeDelta)
 void CWeapon_Bow::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
@@ -70,8 +71,11 @@ HRESULT CWeapon_Bow::Render()
 	if (FAILED(m_pModelCom->Bind_Material(m_iMeshIndex, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pModelCom->Bind_Material(m_iMeshIndex, m_pShaderCom, "g_NormalTexture", aiTextureType_NORMALS, 0))) {
+		return E_FAIL;
+	}
 
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 		return E_FAIL;
 	}
 
@@ -80,6 +84,38 @@ HRESULT CWeapon_Bow::Render()
 	}
 
 
+	return S_OK;
+}
+
+HRESULT CWeapon_Bow::Render_Shadow()
+{
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matView", D3DTS::VIEW))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matProj", D3DTS::PROJ))) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::SHADOW)))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

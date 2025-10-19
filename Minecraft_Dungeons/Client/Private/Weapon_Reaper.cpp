@@ -77,8 +77,12 @@ HRESULT CWeapon_Reaper::Render()
 		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
 		}
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_NormalTexture", aiTextureType_NORMALS, 0))) {
+			return E_FAIL;
+		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 			return E_FAIL;
 		}
 
@@ -91,7 +95,7 @@ HRESULT CWeapon_Reaper::Render()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &matIden))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(1))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pTrailCom->Bind_Resources())) {
@@ -123,7 +127,7 @@ HRESULT CWeapon_Reaper::Render_Shadow()
 
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
-		if (FAILED(m_pShaderCom->Begin(1))){
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::SHADOW)))){
 			return E_FAIL;
 		}
 

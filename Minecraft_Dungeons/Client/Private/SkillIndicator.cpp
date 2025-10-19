@@ -39,7 +39,7 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(2))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -48,7 +48,7 @@ HRESULT CSkillIndicator::Render()
 	if (FAILED(m_pVIBufferCom->Render())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, 1, m_pVIBufferCom, "g_Texture"))) {
+	if (FAILED(m_pAllocatedSkill->Render_CoolTime(m_pTransformCom, "g_matWorld", m_pShaderCom, ENUM_CLASS(SHADER_PASS_POSTEX::SCISSOR), m_pVIBufferCom, "g_Texture"))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {

@@ -12,8 +12,8 @@ namespace Engine {
 	static _uint g_iStaticLevel;
 	static _uint g_iBackUpLevel;
 
-	const _uint g_iMaxWidth = 8192;
-	const _uint g_iMaxHeight = 4608;
+	const _uint g_iMaxWidth = 8192 * 2;
+	const _uint g_iMaxHeight = 4608 * 2;
 }
 
 

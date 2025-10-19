@@ -94,6 +94,12 @@ CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
 
 HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
+	if (m_SRVs[iType].empty()) {
+		//assert(false);
+		return S_OK;
+	}
+
+
 	return pShader->Bind_SRV(pConstantName, m_SRVs[iType][iTextureIndex]);
 }
 

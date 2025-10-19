@@ -67,7 +67,7 @@ HRESULT CSkyBox::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::SKYBOX)))) {
 			return E_FAIL;
 		}
 

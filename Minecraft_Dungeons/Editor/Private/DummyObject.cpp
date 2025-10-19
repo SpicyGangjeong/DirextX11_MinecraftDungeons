@@ -65,10 +65,11 @@ HRESULT CDummyObject::Render()
 
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
-
+	_uint iShaderPass = ENUM_CLASS(SHADER_PASS_MESH::DEFAULT);
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
 		if (m_pModelCom->Get_Type() == MODEL::ANIM) {
+			iShaderPass = ENUM_CLASS(SHADER_PASS_ANIM::DEFAULT);
 			if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
 				return E_FAIL;
 			}
@@ -77,8 +78,11 @@ HRESULT CDummyObject::Render()
 		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
 		}
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_NormalTexture", aiTextureType_NORMALS, 0))) {
+			return E_FAIL;
+		}
 
-		if (FAILED(m_pShaderCom->Begin(1))) {
+		if (FAILED(m_pShaderCom->Begin(iShaderPass))) {
 			return E_FAIL;
 		}
 

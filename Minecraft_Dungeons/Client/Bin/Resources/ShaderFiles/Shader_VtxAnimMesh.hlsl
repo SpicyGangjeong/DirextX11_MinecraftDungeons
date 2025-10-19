@@ -6,6 +6,7 @@ matrix g_matWorld, g_matView, g_matProj;
 float g_fFar;
 
 texture2D g_DiffuseTexture;
+texture2D g_NormalTexture;
 
 matrix g_BoneMatrices[512];
 
@@ -15,6 +16,7 @@ struct VS_IN
     float3 vPosition : POSITION;
     float3 vNormal : NORMAL;
     float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
     
     uint4 vBlendIndex : BLENDINDEX;
@@ -24,7 +26,9 @@ struct VS_IN
 struct VS_OUT
 {
     float4 vPosition : SV_Position;
-    float4 vNormal : NORMAL;
+    float3 vNormal : NORMAL;
+    float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
     float4 vWorldPos : TEXCOORD1;
     float4 vProjPos : TEXCOORD2;
@@ -37,20 +41,23 @@ VS_OUT VS_MAIN(VS_IN In)
     float fWeightW = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
     
     matrix BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
-    g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
-    g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
-    g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
+        g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
+        g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
+        g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
     
-    
-    float4 vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
-    vector vNormal = mul(vector(In.vNormal, 0.f), BoneMatrix);
+    vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
+    vector vNormal  = mul(vector(In.vNormal, 0.f),    BoneMatrix);
+    vector vBinormal= mul(vector(In.vBinormal, 0.f),  BoneMatrix);
+    vector vTangent = mul(vector(In.vTangent, 0.f),   BoneMatrix);
     
     matrix matWV, matWVP;
     matWV = mul(g_matWorld, g_matView);
     matWVP = mul(matWV, g_matProj);
     
     Out.vPosition = mul(vPosition, matWVP);
-    Out.vNormal = normalize(mul(vNormal, g_matWorld));
+    Out.vNormal = normalize(mul(vNormal, g_matWorld)).xyz;
+    Out.vBinormal = normalize(mul(vBinormal, g_matWorld)).xyz;
+    Out.vTangent = normalize(mul(vTangent, g_matWorld)).xyz;
     Out.vTexcoord = In.vTexcoord;
     Out.vWorldPos = mul(vPosition, g_matWorld);
     Out.vProjPos = Out.vPosition;
@@ -91,7 +98,9 @@ VS_OUT_SHADOW VS_MAIN_SHADOW(VS_IN In)
 struct PS_IN
 {
     float4 vPosition : SV_Position;
-    float4 vNormal : NORMAL;
+    float3 vNormal : NORMAL;
+    float3 vTangent : TANGENT;
+    float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
     float4 vWorldPos : TEXCOORD1;
     float4 vProjPos : TEXCOORD2;
@@ -109,13 +118,15 @@ PS_OUT PS_MAIN(PS_IN In)
     PS_OUT Out;
     
     vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
-    if (vMtrlDiffuse.a < 0.4f)
-    {
-        discard;
-    }
+    if (vMtrlDiffuse.a < 0.4f) { discard; }
+    
+    vector vNormalDesc = g_NormalTexture.Sample(MirrorSampler, In.vTexcoord);
+    float3x3 WorldMatrix = float3x3(In.vTangent, In.vBinormal * -1.f, In.vNormal);
+    
+    float3 vNormal = mul(vNormalDesc.xyz * 2.f - 1.f, WorldMatrix);
     
     Out.vDiffuse = vMtrlDiffuse;
-    Out.vNormal = float4(In.vNormal.xyz * 0.5f + 0.5f, 0.f);
+    Out.vNormal = float4(vNormal * 0.5f + 0.5f, 0.f);
     Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 0.0f);
     
     
@@ -153,7 +164,6 @@ technique11 DefaultTechnique
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN();
     }
- 
 
     pass ShadowPass
     {

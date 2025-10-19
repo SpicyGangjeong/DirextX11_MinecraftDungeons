@@ -92,7 +92,7 @@ void CRenderTarget::Render_Debug(CShader* pShader, CVIBuffer_Rect* pVIBuffer)
     if (FAILED(pShader->Bind_SRV("g_Texture", m_pSRV)))
         return;
 
-    if (FAILED(pShader->Begin(0)))
+    if (FAILED(pShader->Begin(ENUM_CLASS(SHADER_PASS_DEFERRED::DEBUG))))
         return;
 
     if (FAILED(pVIBuffer->Bind_Resources()))
