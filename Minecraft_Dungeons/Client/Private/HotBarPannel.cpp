@@ -167,10 +167,10 @@ HRESULT			CHotBarPannel::Organize_UI()
 	}
 	{ // CIdentityPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 150.f;
-		UIDesc.fSizeY = 150.f;
-		UIDesc.fX = 0.f + (m_vTexSize.x * 0.5f) - 150.f;
-		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSizeX = 200.f;
+		UIDesc.fSizeY = 200.f;
+		UIDesc.fX = 0.f + (m_vTexSize.x * 0.5f) - UIDesc.fSizeX * 0.5f;
+		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.30f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
