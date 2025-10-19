@@ -6,40 +6,46 @@ typedef struct tagEngineDesc
 {
 	HINSTANCE			hInstance;
 	HWND				hWnd;
-	_uint iNumLevels;
-	_uint iNumCollidableGroup;
-	_uint iStaticLevel;
-	_uint iBackUpLevel;
-	_uint iWinSizeX, iWinSizeY;
+	_uint				iNumLevels;
+	_uint				iNumCollidableGroup;
+	_uint				iStaticLevel;
+	_uint				iBackUpLevel;
+	_uint				iWinSizeX, iWinSizeY;
 	WINMODE				eWindowMode;
 }ENGINE_DESC;
 
 
 typedef struct tagModelDesc {
-	vector<class CMesh*>* pMeshes = { nullptr };
-	vector<class CMaterial*>* pMaterials = { nullptr };
-	vector<class CBone*>* pBones = { nullptr };
-	vector<class CAnimation*>* pAnimations = { nullptr };
-	MODEL eType = {};
-	_float4x4 PreTransformMatrix = {};
-	_uint iRootBoneIndex = {};
+	vector<class CMesh*>*		pMeshes = { nullptr };
+	vector<class CMaterial*>*	pMaterials = { nullptr };
+	vector<class CBone*>*		pBones = { nullptr };
+	vector<class CAnimation*>*	pAnimations = { nullptr };
+	MODEL						eType = {};
+	_float4x4					PreTransformMatrix = {};
+	_uint						iRootBoneIndex = {};
 }MODEL_DESC;
 
 typedef struct tagLightDesc
 {
-	LIGHT			eType;
-	XMFLOAT4		vDiffuse;
-	XMFLOAT4		vAmbient;
-	XMFLOAT4		vSpecular;
+	LIGHT		eType;
+	_float4		vDiffuse;
+	_float4		vAmbient;
+	_float4		vSpecular;
 
-	XMFLOAT4		vDirection;
-	XMFLOAT4		vPosition;
-	float			fRange;
+	_float4		vDirection;
+	_float4		vPosition;
+	_float		fRange;
 }LIGHT_DESC;
+
+typedef struct tagShadowLight
+{
+	_float4		vEye, vAt;
+	_float		fNear, fFar, fFovy, fAspect;
+}SHADOW_LIGHT_DESC;
 
 
 typedef struct tagVertexPosition {
-	XMFLOAT3	vPosition;
+	_float3	vPosition;
 	
 	static constexpr _uint iNumElements = { 1 };
 	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] = {
@@ -49,8 +55,8 @@ typedef struct tagVertexPosition {
 }VTXPOS;
 
 typedef struct tagVertexPositionTexcoord {
-	XMFLOAT3	vPosition;
-	XMFLOAT2	vTexcoord;
+	_float3	vPosition;
+	_float2	vTexcoord;
 	
 	static constexpr _uint iNumElements = { 2 };
 	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] = {
@@ -61,9 +67,9 @@ typedef struct tagVertexPositionTexcoord {
 }VTXPOSTEX;
 
 typedef struct tagVertexPositionNormalTexcoord {
-	XMFLOAT3	vPosition;
-	XMFLOAT3	vNormal;
-	XMFLOAT2	vTexcoord;
+	_float3	vPosition;
+	_float3	vNormal;
+	_float2	vTexcoord;
 	
 	static constexpr _uint iNumElements = { 3 };
 	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] = {
@@ -76,52 +82,55 @@ typedef struct tagVertexPositionNormalTexcoord {
 
 typedef struct tagVertexMesh
 {
-	XMFLOAT3			vPosition;
-	XMFLOAT3			vNormal;
-	XMFLOAT3			vTangent;
-	XMFLOAT2			vTexcoord;
+	_float3			vPosition;
+	_float3			vNormal;
+	_float3			vTangent;
+	_float3			vBinormal;
+	_float2			vTexcoord;
 
-	static constexpr unsigned int					iNumElements = { 4 };
+	static constexpr _uint					iNumElements = { 5 };
 	static constexpr D3D11_INPUT_ELEMENT_DESC		Elements[] = {
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
 		{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
 		{ "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 24, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 36, D3D11_INPUT_PER_VERTEX_DATA, 0}
+		{ "BINORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 36, D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 48, D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 }VTXMESH;
 
 typedef struct tagVertexAnimationMesh
 {
-	XMFLOAT3			vPosition;
-	XMFLOAT3			vNormal;
-	XMFLOAT3			vTangent;
-	XMFLOAT2			vTexcoord;
+	_float3			vPosition;
+	_float3			vNormal;
+	_float3			vTangent;
+	_float3			vBinormal;
+	_float2			vTexcoord;
 
-	XMUINT4				vBlendIndex;
-	XMFLOAT4			vBlendWeight;
+	XMUINT4			vBlendIndex;
+	_float4			vBlendWeight;
 
-	static constexpr unsigned int					iNumElements = { 6 };
+	static constexpr _uint					iNumElements = { 7 };
 	static constexpr D3D11_INPUT_ELEMENT_DESC		Elements[] = {
-		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 24, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 36, D3D11_INPUT_PER_VERTEX_DATA, 0},
-		{ "BLENDINDEX", 0, DXGI_FORMAT_R32G32B32A32_UINT, 0, 44, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-		{ "BLENDWEIGHT", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 60, D3D11_INPUT_PER_VERTEX_DATA, 0 }
+		{ "POSITION",	0,	DXGI_FORMAT_R32G32B32_FLOAT,	0, 0,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "NORMAL",		0,	DXGI_FORMAT_R32G32B32_FLOAT,	0, 12,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TANGENT",	0,	DXGI_FORMAT_R32G32B32_FLOAT,	0, 24,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "BINORMAL",	0,	DXGI_FORMAT_R32G32B32_FLOAT,	0, 36,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "TEXCOORD",	0,	DXGI_FORMAT_R32G32_FLOAT,		0, 48,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "BLENDINDEX", 0,	DXGI_FORMAT_R32G32B32A32_UINT,	0, 56,	D3D11_INPUT_PER_VERTEX_DATA, 0},
+		{ "BLENDWEIGHT",0,	DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 68,	D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 }VTXANIMMESH;
 
 
 typedef struct tagVertexBlock
 {
-	XMFLOAT3 vPosition;
-	XMFLOAT3 vNormal;
-	XMFLOAT3 vTangent;
-	XMFLOAT3 vTexcoord;
+	_float3 vPosition;
+	_float3 vNormal;
+	_float3 vTangent;
+	_float3 vTexcoord;
 
-	static constexpr unsigned int iNumElements = 4;
-	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] =
-	{
+	static constexpr _uint iNumElements = 4;
+	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] = {
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,   D3D11_INPUT_PER_VERTEX_DATA, 0 },
 		{ "NORMAL",   0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12,  D3D11_INPUT_PER_VERTEX_DATA, 0 },
 		{ "TANGENT",  0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 24,  D3D11_INPUT_PER_VERTEX_DATA, 0 },
@@ -132,10 +141,10 @@ typedef struct tagVertexBlock
 
 struct tagCHUNKBLOCK
 {
-	XMFLOAT3 vBlockPosition;
+	_float3 vBlockPosition;
 	_ubyte   fBlockTextureIndex;
 
-	static constexpr unsigned int iNumElements = 2;
+	static constexpr _uint iNumElements = 2;
 	static constexpr D3D11_INPUT_ELEMENT_DESC Elements[] =
 	{
 		{ "BLOCKPOSITION",    0, DXGI_FORMAT_R32G32B32_FLOAT, 1, 0,  D3D11_INPUT_PER_INSTANCE_DATA, 1 },
@@ -144,10 +153,10 @@ struct tagCHUNKBLOCK
 };
 
 typedef struct tagBlockInfo {
-	float				BlockPos[3];
-	unsigned char		BlockID;
-	unsigned char		BlockRenderSpace;
-	unsigned char		BlockMasks[3];
+	_float				BlockPos[3];
+	_ubyte				BlockID;
+	_ubyte				BlockRenderSpace;
+	_ubyte				BlockMasks[3];
 	// CUBE_RIGHT			0
 	// CUBE_LEFT			1
 	// CUBE_TOP				2
@@ -158,10 +167,10 @@ typedef struct tagBlockInfo {
 
 typedef struct tagKeyFrame
 {
-	XMFLOAT3		vScale;
-	XMFLOAT4		vRotation;
-	XMFLOAT3		vTranslation;
-	float			fTrackPosition;
+	_float3		vScale;
+	_float4		vRotation;
+	_float3		vTranslation;
+	_float		fTrackPosition;
 
 }KEYFRAME;
 

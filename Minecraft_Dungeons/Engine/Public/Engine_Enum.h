@@ -7,7 +7,7 @@ enum class PROTOTYPE { GAMEOBJECT, COMPONENT };
 enum class STATE { RIGHT, UP, LOOK, POSITION, END };
 enum class LIGHT { DIRECTIONAL, POINT, SPOT, END };
 enum class COLLIDER { AABB, OBB, SPHERE, END };
-enum class RENDER { PRIORITY, NONBLEND, NONLIGHT, BLEND, UI, END };
+enum class RENDER { PRIORITY, SHADOW, NONBLEND, NONLIGHT, BLEND, UI, END };
 enum class TEXTURE { STREAM, PATH, END };
 enum class RAY { LOCAL, WORLD, END };
 enum class RENDERSTATE{ RASTERIZE, BLEND, DEPTHSTENCIL };
@@ -22,7 +22,8 @@ enum class CELL_ATTRIBUTE : _ubyte {
     WALKABLE = 1 << 0,
     DROPPABLE = 1 << 1,
     DAMMAGABLE = 1 << 2,
-    END };
+    END 
+};
 
 enum class SD_CHANNEL_GROUP {
 	BGM,

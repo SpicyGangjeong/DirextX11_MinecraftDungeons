@@ -241,6 +241,9 @@
     <Filter Include="02.Element\02.GameObject\EffectGroup\EffectPart">
       <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
     </Filter>
+    <Filter Include="03.Management\30.Shadow">
+      <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -831,6 +834,9 @@
     <ClInclude Include="..\Public\EffectGroup.h">
       <Filter>02.Element\02.GameObject\EffectGroup</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Shadow.h">
+      <Filter>03.Management\30.Shadow</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1051,6 +1057,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup.cpp">
       <Filter>02.Element\02.GameObject\EffectGroup</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Shadow.cpp">
+      <Filter>03.Management\30.Shadow</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -2,6 +2,7 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 matrix g_invMatView, g_invmatProj;
+matrix g_LightViewMatrix, g_LightProjMatrix;
 
 float g_fFar;
 
@@ -17,6 +18,7 @@ texture2D g_DiffuseTexture;
 texture2D g_ShadeTexture;
 texture2D g_DepthTexture;
 texture2D g_SpecularTexture;
+texture2D g_ShadowTexture;
 
 vector g_vLightDiffuse;
 vector g_vLightAmbient;
@@ -128,7 +130,7 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
     float fViewZ = vDepthDesc.y * g_fFar;
     
     vector vPosition;
-    
+    /* 0 ~ 1 에서 -1 ~ 1 */
     vPosition.x = In.vTexcoord.x * 2.f - 1.f;
     vPosition.y = In.vTexcoord.y * -2.f + 1.f;
     vPosition.z = vDepthDesc.x;
@@ -164,6 +166,39 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     vector vSpecular = g_SpecularTexture.Sample(DefaultSampler, In.vTexcoord);
     
     Out.vBackBuffer = vDiffuse * vShade + vSpecular;
+    
+    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
+    float fViewZ = vDepthDesc.y * g_fFar;
+    
+    vector vPosition;
+    
+    /* (로컬위치 * 월드 * 뷰 * 투영 / w) -> (로컬위치 * 월드)   */
+    vPosition.x = In.vTexcoord.x * 2.f - 1.f;
+    vPosition.y = In.vTexcoord.y * -2.f + 1.f;
+    vPosition.z = vDepthDesc.x;
+    vPosition.w = 1.f;
+    
+    vPosition = vPosition * fViewZ;
+    
+    vPosition = mul(vPosition, g_invmatProj);
+    vPosition = mul(vPosition, g_invMatView);
+    
+    /* (로컬위치 * 월드) -> (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 ) */
+    vPosition = mul(vPosition, g_LightViewMatrix);
+    vPosition = mul(vPosition, g_LightProjMatrix);
+    
+    /* (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 ) -> (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 * (/w) */
+    float2 vTexcoord;
+    vTexcoord.x = (vPosition.x / vPosition.w) * 0.5f + 0.5f;
+    vTexcoord.y = (vPosition.y / vPosition.w) * -0.5f + 0.5f;
+    
+    /* 광원의 NDC에서 샘플링 */
+    vector vShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord);
+    
+    if (vPosition.w - 0.1f > vShadowDepth.x * g_fFar)
+    {
+        Out.vBackBuffer *= 0.5f;
+    }
     
     return Out;
 }

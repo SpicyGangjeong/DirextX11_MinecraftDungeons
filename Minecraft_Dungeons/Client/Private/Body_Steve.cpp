@@ -52,6 +52,7 @@ void CBody_Steve::Late_Update(_float fTimeDelta)
 {
 	if (*m_pStance == STANCE::STEVE) {
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
@@ -84,6 +85,39 @@ HRESULT CBody_Steve::Render()
 	}
 
 
+	return S_OK;
+}
+
+HRESULT CBody_Steve::Render_Shadow()
+{
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matView", D3DTS::VIEW))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matProj", D3DTS::PROJ))) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(1))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

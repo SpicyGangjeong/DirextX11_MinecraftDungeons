@@ -2,6 +2,7 @@
 #include "Engine_Shader_Defines.hlsli"
 
 matrix g_matWorld, g_matView, g_matProj;
+texture2D g_DepthTexture;
 
 float   g_fFar;
 float   g_fDeltaU;
@@ -56,12 +57,6 @@ PS_OUT PS_MAIN(PS_IN In)
     PS_OUT Out;
     
     Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
-    
-    if (Out.vColor.a < 0.4f)
-    {
-        discard;
-    }
-
     
     return Out;
 }

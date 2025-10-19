@@ -95,6 +95,7 @@ HRESULT CRenderer::Add_DebugComponent(CComponent* pDebugCom)
 void CRenderer::Render()
 {
 	Render_Priority();
+	Render_Shadow();
 	Render_NonBlend();
 	Render_LightAcc();
 	Render_Combined();
@@ -121,6 +122,50 @@ void CRenderer::Render_Priority()
 	}
 
 	m_RenderObjects[ENUM_CLASS(RENDER::PRIORITY)].clear();
+}
+
+void CRenderer::Render_Shadow()
+{
+	if (FAILED(m_pGameInstance->Begin_MRT(TEXT("MRT_Shadow"), m_pShadowDSV))){
+		return;
+	}
+
+	D3D11_VIEWPORT			ViewPortOldDesc;
+	D3D11_VIEWPORT			ViewPortDesc;
+	_uint					iNumViewOldPort = { 1 };
+	ZeroMemory(&ViewPortOldDesc, sizeof(D3D11_VIEWPORT));
+	ZeroMemory(&ViewPortDesc, sizeof(D3D11_VIEWPORT));
+	{
+		ViewPortDesc.TopLeftX = 0;
+		ViewPortDesc.TopLeftY = 0;
+		ViewPortDesc.Width = (_float)g_iMaxWidth;
+		ViewPortDesc.Height = (_float)g_iMaxHeight;
+		ViewPortDesc.MinDepth = 0.f;
+		ViewPortDesc.MaxDepth = 1.f;
+	}
+	m_pContext->RSGetViewports(&iNumViewOldPort, &ViewPortOldDesc);
+	m_pContext->RSSetViewports(1, &ViewPortDesc);
+
+
+	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)])
+	{
+		if (nullptr != pRenderObject){
+			if (FAILED(pRenderObject->Render_Shadow())) {
+				assert(false);
+			}
+		}
+
+		SAFE_RELEASE(pRenderObject);
+	}
+
+	m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)].clear();
+
+	if (FAILED(m_pGameInstance->End_MRT())){
+		return;
+	}
+
+
+	m_pContext->RSSetViewports(iNumViewOldPort, &ViewPortOldDesc);
 }
 
 void CRenderer::Render_NonBlend()
@@ -179,18 +224,38 @@ void CRenderer::Render_LightAcc()
 
 void CRenderer::Render_Combined()
 {
-	m_pShader->Bind_Matrix("g_WorldMatrix", &m_WorldMatrix);
-	m_pShader->Bind_Matrix("g_ViewMatrix", &m_ViewMatrix);
-	m_pShader->Bind_Matrix("g_ProjMatrix", &m_ProjMatrix);
+	{ // Bind_Resorces
+		m_pShader->Bind_Matrix("g_matWorld", &m_WorldMatrix);
+		m_pShader->Bind_Matrix("g_matView", &m_ViewMatrix);
+		m_pShader->Bind_Matrix("g_matProj", &m_ProjMatrix);
+		m_pShader->Bind_Matrix("g_invMatView", m_pGameInstance->Get_Transform_Float4x4_Inverse(D3DTS::VIEW));
+		m_pShader->Bind_Matrix("g_invmatProj", m_pGameInstance->Get_Transform_Float4x4_Inverse(D3DTS::PROJ));
 
-	if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Diffuse"), m_pShader, "g_DiffuseTexture"))) {
-		return;
+
+		if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShader, "g_LightViewMatrix", D3DTS::VIEW))) {
+			return;
+		}
+		if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShader, "g_LightProjMatrix", D3DTS::PROJ))) {
+			return;
+		}
 	}
-	if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shade"), m_pShader, "g_ShadeTexture"))) {
-		return;
-	}
-	if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Specular"), m_pShader, "g_SpecularTexture"))) {
-		return;
+
+	{ // Bind_Targets
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Diffuse"), m_pShader, "g_DiffuseTexture"))) {
+			return;
+		} // 0
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shade"), m_pShader, "g_ShadeTexture"))) {
+			return;
+		} // 1
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Specular"), m_pShader, "g_SpecularTexture"))) {
+			return;
+		} // 2
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Depth"), m_pShader, "g_DepthTexture"))) {
+			return;
+		} // 3
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shadow"), m_pShader, "g_ShadowTexture"))) {
+			return;
+		} // 4
 	}
 
 	m_pShader->Begin(3);
@@ -256,14 +321,52 @@ void CRenderer::Render_UI()
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].clear();
 }
 
+HRESULT CRenderer::Ready_DepthStencilView(_uint iSizeX, _uint iSizeY)
+{
+	ID3D11Texture2D* pDepthStencilTexture = nullptr;
+
+	D3D11_TEXTURE2D_DESC	TextureDesc;
+	ZeroMemory(&TextureDesc, sizeof(D3D11_TEXTURE2D_DESC));
+
+	TextureDesc.Width = iSizeX;
+	TextureDesc.Height = iSizeY;
+	TextureDesc.MipLevels = 1;
+	TextureDesc.ArraySize = 1;
+	TextureDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
+
+	TextureDesc.SampleDesc.Quality = 0;
+	TextureDesc.SampleDesc.Count = 1;
+
+	TextureDesc.Usage = D3D11_USAGE_DEFAULT;
+	TextureDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
+	TextureDesc.CPUAccessFlags = 0;
+	TextureDesc.MiscFlags = 0;
+
+	if (FAILED(m_pDevice->CreateTexture2D(&TextureDesc, nullptr, &pDepthStencilTexture))){
+		return E_FAIL;
+	}
+
+
+	if (FAILED(m_pDevice->CreateDepthStencilView(pDepthStencilTexture, nullptr, &m_pShadowDSV))){
+		return E_FAIL;
+	}
+
+	SAFE_RELEASE(pDepthStencilTexture);
+
+	return S_OK;
+}
+
 #ifdef _DEBUG
 
 void CRenderer::Render_Debug()
 {
 	for (auto& pDebugCom : m_DebugComponents)
 	{
-		if (nullptr != pDebugCom)
-			pDebugCom->Render();
+		if (nullptr != pDebugCom) {
+			if (FAILED(pDebugCom->Render())) {
+				assert(false);
+			}
+		}
 
 		SAFE_RELEASE(pDebugCom);
 	}
@@ -282,6 +385,9 @@ void CRenderer::Render_Debug()
 		return;
 	}
 	if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_LightAcc"), m_pShader, m_pVIBuffer))){
+		return;
+	}
+	if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_Shadow"), m_pShader, m_pVIBuffer))){
 		return;
 	}
 }
@@ -324,6 +430,15 @@ HRESULT CRenderer::Initialize()
 			DXGI_FORMAT_R16G16B16A16_UNORM, _float4(0.0f, 0.f, 0.f, 0.f)))) {
 			return E_FAIL;
 		}
+		/* Target_Shadow */
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Shadow"), g_iMaxWidth, g_iMaxHeight, DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.0f, 1.f, 1.f, 1.f)))){
+			return E_FAIL;
+		}
+
+		if (FAILED(Ready_DepthStencilView(g_iMaxWidth, g_iMaxHeight))){
+			return E_FAIL;
+		}
+
 	}
 	{
 		/* MRT_GameObjects */
@@ -342,6 +457,10 @@ HRESULT CRenderer::Initialize()
 			return E_FAIL;
 		}
 		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_LightAcc"), TEXT("Target_Specular")))) {
+			return E_FAIL;
+		}
+		/* MRT_Shadow */
+		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Shadow"), TEXT("Target_Shadow")))){
 			return E_FAIL;
 		}
 	}
@@ -374,6 +493,10 @@ HRESULT CRenderer::Initialize()
 	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Specular"), 225.f, 225.f, 150.0f, 150.0f))){
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Shadow"), Viewport.Width - 150.0f, 150.0f, 300.f, 300.f))){
+		return E_FAIL;
+	}
+
 #endif
 
 	return S_OK;
@@ -395,13 +518,21 @@ void CRenderer::Free()
 {
 	__super::Free();
 
+
+	for (auto& pDebugCom : m_DebugComponents){
+		SAFE_RELEASE(pDebugCom);
+	} m_DebugComponents.clear();
+
+
 	for (auto& RenderObjects : m_RenderObjects)
 	{
-		for (auto& pRenderObject : RenderObjects)
+		for (auto& pRenderObject : RenderObjects){
 			SAFE_RELEASE(pRenderObject);
+		}
 		RenderObjects.clear();
 	}
 
+	SAFE_RELEASE(m_pShadowDSV);
 	SAFE_RELEASE(m_pShader);
 	SAFE_RELEASE(m_pVIBuffer);
 	SAFE_RELEASE(m_pDevice);

@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "GameInstance.h"
-
+#include "Shadow.h"
 #include "Prototype_Manager.h"
 #include "GameObject_Manager.h"
 #include "Graphic_Device.h"
@@ -98,6 +98,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	}
 	m_pCamera_Manager = CCamera_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumLevels);
 	if (nullptr == m_pCamera_Manager) {
+		return E_FAIL;
+	}
+	m_pShadow = CShadow::Create();
+	if (nullptr == m_pShadow) {
 		return E_FAIL;
 	}
 
@@ -562,9 +566,9 @@ HRESULT CGameInstance::Add_MRT(const _wstring& strMultiRenderTargetKey, const _w
 {
 	return m_pRenderTarget_Manager->Add_MRT(strMultiRenderTargetKey, strRenderTargetKey);
 }
-HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey)
+HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey, ID3D11DepthStencilView* pDSV)
 {
-	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey);
+	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey, pDSV);
 }
 HRESULT CGameInstance::End_MRT()
 {
@@ -591,6 +595,17 @@ HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, clas
 }
 #endif // _DEBUG
 
+HRESULT CGameInstance::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
+{
+	return m_pShadow->Ready_Shadow_Light(Desc);
+}
+
+HRESULT CGameInstance::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType)
+{
+	return m_pShadow->Bind_Shader_Resource(pShader, pConstantName, eType);
+}
+
+
 HRESULT CGameInstance::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey)
 {
 	return m_pCamera_Manager->Add_Camera(iLevel, pCamera, strCameraKey);
@@ -612,6 +627,7 @@ void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pShadow);
 	SAFE_RELEASE(m_pCamera_Manager);
 	SAFE_RELEASE(m_pRenderTarget_Manager);
 	SAFE_RELEASE(m_pObstacle_Manager);

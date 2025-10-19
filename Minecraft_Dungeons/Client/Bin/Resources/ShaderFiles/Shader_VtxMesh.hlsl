@@ -34,6 +34,27 @@ struct VS_OUT
     float4 vProjPos : TEXCOORD2;
 };
 
+struct VS_OUT_SHADOW
+{
+    float4 vPosition : SV_POSITION;
+    float4 vProjPos : TEXCOORD0;
+};
+
+
+VS_OUT_SHADOW VS_MAIN_SHADOW(VS_IN In)
+{
+    VS_OUT_SHADOW Out;
+
+    matrix matWV, matWVP;
+    
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vProjPos = Out.vPosition;
+
+    return Out;
+}
 VS_OUT VS_MAIN(VS_IN In)
 {
     VS_OUT Out;
@@ -77,8 +98,29 @@ PS_OUT PS_MAIN(PS_IN In)
     }
     
     Out.vDiffuse = vMtrlDiffuse;
+    /* -1 ~ 1 을 0 ~ 1로 변환 */
     Out.vNormal = float4(In.vNormal.xyz * 0.5f + 0.5f, 0.f);
     Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 0.0f);
+    return Out;
+}
+
+struct PS_IN_SHADOW
+{
+    float4 vPosition : SV_POSITION;
+    float4 vProjPos : TEXCOORD0;
+};
+
+struct PS_OUT_SHADOW
+{
+    float4 vShadowLightDepth : SV_TARGET0;
+};
+
+PS_OUT_SHADOW PS_MAIN_SHADOW(PS_IN_SHADOW In)
+{
+    PS_OUT_SHADOW Out = (PS_OUT_SHADOW) 0;
+    
+    Out.vShadowLightDepth.x = In.vProjPos.w / g_fFar;
+    
     return Out;
 }
 
@@ -185,14 +227,14 @@ technique11 MeshTechnique11
         PixelShader = compile ps_5_0 PS_MAIN();
     }
 
-    pass RS_NocullPass // 1
+    pass ShadowPass
     {
-        SetRasterizerState(RS_Nocull);
+        SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_Default, 0);
         SetBlendState(BS_None, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
-        VertexShader = compile vs_5_0 VS_MAIN();
+        VertexShader = compile vs_5_0 VS_MAIN_SHADOW();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_MAIN();
+        PixelShader = compile ps_5_0 PS_MAIN_SHADOW();
     }
  
     pass SkyBoxPass // 2

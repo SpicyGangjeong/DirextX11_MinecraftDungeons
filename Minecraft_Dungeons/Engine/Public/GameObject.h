@@ -18,6 +18,7 @@ public:
 	virtual void Update(_float fTimeDelta);
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
+	virtual HRESULT Render_Shadow() { return S_OK; }
 	virtual _float Get_Depth();
 	virtual void OnCollision(CGameObject* pOther = nullptr);
 	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);

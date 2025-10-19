@@ -46,7 +46,7 @@ HRESULT CRenderTarget_Manager::Add_MRT(const _wstring& strMultiRenderTargetKey, 
     return S_OK;
 }
 
-HRESULT CRenderTarget_Manager::Begin_MRT(const _wstring& strMultiRenderTargetKey)
+HRESULT CRenderTarget_Manager::Begin_MRT(const _wstring& strMultiRenderTargetKey, ID3D11DepthStencilView* pDSV)
 {
     m_pContext->OMGetRenderTargets(1, &m_pBackBufferRTV, &m_pOriginalDSV);
 
@@ -66,7 +66,11 @@ HRESULT CRenderTarget_Manager::Begin_MRT(const _wstring& strMultiRenderTargetKey
     if (0 == iNumRenderTargets) {
         return E_FAIL;
     }
-    m_pContext->OMSetRenderTargets(iNumRenderTargets, pRenderTargets, m_pOriginalDSV);
+    if (nullptr != pDSV){
+        m_pContext->ClearDepthStencilView(pDSV, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+    }
+
+    m_pContext->OMSetRenderTargets(iNumRenderTargets, pRenderTargets, (nullptr == pDSV) ? m_pOriginalDSV : pDSV);
 
     return S_OK;
 }

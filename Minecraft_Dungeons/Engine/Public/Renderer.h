@@ -44,9 +44,12 @@ private:
 		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
 	};
 
+	ID3D11DepthStencilView* m_pShadowDSV = { nullptr };
+
 
 private:
 	void Render_Priority();
+	void Render_Shadow();
 	void Render_NonBlend();
 	void Render_LightAcc();
 	void Render_Combined();
@@ -58,6 +61,11 @@ private:
 private:
 	void Render_Debug();
 #endif
+
+private:
+	HRESULT Ready_DepthStencilView(_uint iSizeX, _uint iSizeY);
+
+
 
 private:
 	HRESULT Initialize();
