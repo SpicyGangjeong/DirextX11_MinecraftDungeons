@@ -178,12 +178,11 @@ PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
     vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     
     //vMasking *= vClipCell;
-    clip(vMasking.r - 0.01f);
     
     //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
     vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
-    if (vDiffuse.a < 0.1)
+    if (vDiffuse.a < 0.01f)
     {
         discard;
     }
@@ -209,15 +208,15 @@ PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
     vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     
     //vMasking *= vClipCell;
-    clip(vMasking.r - 0.01f);
     
     //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
     vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
-    if (vDiffuse.a < 0.1)
+    if (vDiffuse.a < 0.01f)
     {
         discard;
     }
+    
 
     Out.vColor = vDiffuse;
     

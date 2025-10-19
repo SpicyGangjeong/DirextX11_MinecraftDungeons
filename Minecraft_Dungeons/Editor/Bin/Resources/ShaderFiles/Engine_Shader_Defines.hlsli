@@ -84,7 +84,7 @@ BlendState BS_AlphaBlend
     BlendEnable[0] = true;
     BlendEnable[1] = true;
 
-    SrcBlend       = One;
+    SrcBlend       = Src_Alpha;
     DestBlend      = Inv_Src_Alpha;
     BlendOp        = Add;
 };
@@ -98,4 +98,20 @@ BlendState BS_Blend
     SrcBlend = one;
     DestBlend = one;
     BlendOp = Add;
+};
+
+BlendState BS_UIBlend
+{
+    BlendEnable[0] = true;
+    BlendEnable[1] = true;
+
+    SrcBlend = Src_Alpha;
+    DestBlend = Inv_Src_Alpha;
+    BlendOp = Add;
+
+    SrcBlendAlpha = One;
+    DestBlendAlpha = Zero;
+    BlendOpAlpha = Add;
+
+    RenderTargetWriteMask[0] = 0x0F; // RGBA 모두 출력
 };
