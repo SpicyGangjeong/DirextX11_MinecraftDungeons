@@ -17,8 +17,9 @@ HRESULT CRenderTarget_Manager::Add_RenderTarget(const _wstring& strRenderTargetK
         return E_FAIL;
     }
     CRenderTarget* pRenderTarget = CRenderTarget::Create(m_pDevice, m_pContext, iSizeX, iSizeY, ePixelFormat, vClearColor);
-    if (nullptr == pRenderTarget)
+    if (nullptr == pRenderTarget){
         return E_FAIL;
+    }
 
     m_RenderTargets.emplace(strRenderTargetKey, pRenderTarget);
 
@@ -28,8 +29,9 @@ HRESULT CRenderTarget_Manager::Add_RenderTarget(const _wstring& strRenderTargetK
 HRESULT CRenderTarget_Manager::Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey)
 {
     CRenderTarget* pRenderTarget = Find_RenderTarget(strRenderTargetKey);
-    if (nullptr == pRenderTarget)
+    if (nullptr == pRenderTarget){
         return E_FAIL;
+    }
 
     list<CRenderTarget*>* pMRTList = Find_MRT(strMultiRenderTargetKey);
     if (nullptr == pMRTList)
@@ -38,10 +40,11 @@ HRESULT CRenderTarget_Manager::Add_MRT(const _wstring& strMultiRenderTargetKey, 
         MRTList.push_back(pRenderTarget);
         m_MRTs.emplace(strMultiRenderTargetKey, MRTList);
     }
-    else
+    else {
         pMRTList->push_back(pRenderTarget);
+    }
 
-    Safe_AddRef(pRenderTarget);
+    SAFE_ADDREF(pRenderTarget);
 
     return S_OK;
 }
@@ -56,21 +59,23 @@ HRESULT CRenderTarget_Manager::Begin_MRT(const _wstring& strMultiRenderTargetKey
         return E_FAIL;
 
     _uint iNumRenderTargets = { 0 };
-    ID3D11RenderTargetView* pRenderTargets[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT] = {};
+    ID3D11RenderTargetView* pRenderTargetViews[D3D11_SIMULTANEOUS_RENDER_TARGET_COUNT] = {};
+
+    m_pContext->OMSetRenderTargets(0, nullptr, nullptr);
+    if (nullptr != pDSV) {
+        m_pContext->ClearDepthStencilView(pDSV, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+    }
 
     for (auto& pRenderTarget : *pMRTList)
     {
         pRenderTarget->Clear();
-        pRenderTargets[iNumRenderTargets++] = pRenderTarget->Get_RTV();
+        pRenderTargetViews[iNumRenderTargets++] = pRenderTarget->Get_RTV();
     }
     if (0 == iNumRenderTargets) {
         return E_FAIL;
     }
-    if (nullptr != pDSV){
-        m_pContext->ClearDepthStencilView(pDSV, D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
-    }
 
-    m_pContext->OMSetRenderTargets(iNumRenderTargets, pRenderTargets, (nullptr == pDSV) ? m_pOriginalDSV : pDSV);
+    m_pContext->OMSetRenderTargets(iNumRenderTargets, pRenderTargetViews, (nullptr == pDSV) ? m_pOriginalDSV : pDSV);
 
     return S_OK;
 }
@@ -102,8 +107,9 @@ HRESULT CRenderTarget_Manager::End_MRT()
 HRESULT CRenderTarget_Manager::Bind_RenderTarget(const _wstring& strTargetTag, CShader* pShader, const _char* pConstantName)
 {
     CRenderTarget* pRenderTarget = Find_RenderTarget(strTargetTag);
-    if (nullptr == pRenderTarget)
+    if (nullptr == pRenderTarget){
         return E_FAIL;
+    }
 
     return pRenderTarget->Bind_ShaderResource(pShader, pConstantName);
 }

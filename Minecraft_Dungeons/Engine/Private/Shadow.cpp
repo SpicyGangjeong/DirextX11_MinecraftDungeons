@@ -18,7 +18,7 @@ HRESULT CShadow::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
 	return S_OK;
 }
 
-HRESULT CShadow::Bind_Shader_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType) const
+HRESULT CShadow::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType) const
 {
 	return pShader->Bind_Matrix(pConstantName, &m_TransformationMatrices[ENUM_CLASS(eType)]);
 }

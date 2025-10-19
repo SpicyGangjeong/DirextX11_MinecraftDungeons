@@ -80,7 +80,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 	XMStoreFloat3(&pVertices[3].vTexcoord, XMVector3Normalize(XMLoadFloat3(&pVertices[3].vTexcoord)));
 	for (int i = 0; i < 4; ++i) {
 		pVertices[i].vNormal = { 0,1,0 };
-		pVertices[i].vTangent = { 1,0,0 };
 	}
 
 
@@ -95,7 +94,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	for (int i = 4; i < 8; ++i) {
 		pVertices[i].vNormal = { 0,0,1 };
-		pVertices[i].vTangent = { 1,0,0 };
 	}
 
 
@@ -110,7 +108,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	for (int i = 8; i < 12; ++i) {
 		pVertices[i].vNormal = { 1,0,0 };
-		pVertices[i].vTangent = { 0,0,-1 };
 	}
 
 
@@ -125,7 +122,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	for (int i = 12; i < 16; ++i) {
 		pVertices[i].vNormal = { 0,-1,0 };
-		pVertices[i].vTangent = { 1,0,0 };
 	}
 
 
@@ -140,7 +136,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	for (int i = 16; i < 20; ++i) {
 		pVertices[i].vNormal = { -1,0,0 };
-		pVertices[i].vTangent = { 0,0,1 };
 	}
 
 	m_pVertexPositions[20] = pVertices[20].vTexcoord = pVertices[20].vPosition = { 0.5f, -0.5f, -0.5f };
@@ -154,7 +149,6 @@ HRESULT CVIBuffer_Cube::Initialize_Prototype()
 
 	for (int i = 20; i < 24; ++i) {
 		pVertices[i].vNormal = { 0,0,-1 };
-		pVertices[i].vTangent = { -1,0,0 };
 	}
 
 	D3D11_SUBRESOURCE_DATA VBRes{};

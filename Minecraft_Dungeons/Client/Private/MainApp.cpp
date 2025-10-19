@@ -31,20 +31,25 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
-	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
+	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Default_Setting()))
+	if (FAILED(Ready_Default_Setting())){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Prototypes()))
+	if (FAILED(Ready_Prototypes())) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Start_Level(LEVEL::LOGO)))
+	if (FAILED(Start_Level(LEVEL::LOGO))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_IMGUI()))
+	if (FAILED(Ready_IMGUI())) {
 		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -105,7 +110,7 @@ HRESULT CMainApp::Ready_Default_Setting()
 	LIGHT_DESC			LightDesc{};
 
 	LightDesc.eType = LIGHT::DIRECTIONAL;
-	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDiffuse = _float4(0.5f, 0.5f, 0.5f, 1.f);
 	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
@@ -116,8 +121,8 @@ HRESULT CMainApp::Ready_Default_Setting()
 
 
 	SHADOW_LIGHT_DESC		ShadowDesc{};
-	ShadowDesc.vEye = _float4(15.f, 15.f, -15.f, 1.f);
-	ShadowDesc.vAt = _float4(10.f, 3.f, -10.f, 1.f);
+	ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
+	ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
 	ShadowDesc.fFovy = XMConvertToRadians(120.0f);
 	ShadowDesc.fAspect = static_cast<_float>(g_iWinSizeX) / g_iWinSizeY;
 	ShadowDesc.fNear = 0.1f;

@@ -81,7 +81,7 @@ PS_OUT_LIGHT PS_MAIN_DIRECTIONAL(PS_IN In)
     
     vector vNormalDesc = g_NormalTexture.Sample(DefaultSampler, In.vTexcoord);
     
-    float4 vNormal = vector(vNormalDesc.xyz * 2.f - 1.f, 0.f);
+    float4 vNormal = vector(vNormalDesc.xyz * 2.f - 1.f, 0.0f);
     
     Out.vShade = g_vLightDiffuse * saturate(max(dot(normalize(g_vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient));
     

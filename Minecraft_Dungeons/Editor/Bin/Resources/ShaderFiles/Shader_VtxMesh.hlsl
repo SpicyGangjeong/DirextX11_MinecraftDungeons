@@ -108,9 +108,8 @@ PS_OUT PS_MAIN(PS_IN In)
     float3 vNormal = mul(vNormalDesc.xyz * 2.f - 1.f, WorldMatrix);
     
     Out.vDiffuse = vMtrlDiffuse;
-    /* -1 ~ 1 을 0 ~ 1로 변환 */
     Out.vNormal = float4(vNormal * 0.5f + 0.5f, 0.f);
-    Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 0.0f);
+    Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 1.f);
     return Out;
 }
 

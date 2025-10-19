@@ -602,7 +602,7 @@ HRESULT CGameInstance::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
 
 HRESULT CGameInstance::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType)
 {
-	return m_pShadow->Bind_Shader_Resource(pShader, pConstantName, eType);
+	return m_pShadow->Bind_Shadow_Resource(pShader, pConstantName, eType);
 }
 
 

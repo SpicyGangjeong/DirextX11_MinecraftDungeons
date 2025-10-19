@@ -20,7 +20,7 @@ HRESULT CLight::Render(CShader* pShader, CVIBuffer* pVIBuffer)
 		if (FAILED(pShader->Bind_RawValue("g_vLightDir", &m_LightDesc.vDirection, sizeof(_float4)))) {
 			return E_FAIL;
 		}
-		iPassIndex = ENUM_CLASS(LIGHT::DIRECTIONAL);
+		iPassIndex = ENUM_CLASS(SHADER_PASS_DEFERRED::DIRECTIONAL);
 	}
 	else {
 		if (FAILED(pShader->Bind_RawValue("g_vLightPos", &m_LightDesc.vPosition, sizeof(_float4)))) {
@@ -29,7 +29,7 @@ HRESULT CLight::Render(CShader* pShader, CVIBuffer* pVIBuffer)
 		if (FAILED(pShader->Bind_RawValue("g_vLightRange", &m_LightDesc.fRange, sizeof(_float)))) {
 			return E_FAIL;
 		}
-		iPassIndex = ENUM_CLASS(LIGHT::POINT);
+		iPassIndex = ENUM_CLASS(SHADER_PASS_DEFERRED::POINT);
 	}
 
 	if (FAILED(pShader->Bind_RawValue("g_vLightDiffuse", &m_LightDesc.vDiffuse, sizeof(_float4)))) {
