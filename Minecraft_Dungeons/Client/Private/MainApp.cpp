@@ -8,6 +8,10 @@
 #include "LoadingCanvas.h"
 
 
+#ifdef _DEBUG
+_float g_fTimeMult = 1.f;
+#endif // _DEBUG
+
 CInfoInstance* CMainApp::s_pInfoInstance = { nullptr };
 
 CMainApp::CMainApp()
@@ -61,8 +65,12 @@ void CMainApp::Update(_float fTimeDelta)
 	GUI::NewFrame();
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
+	GUI::DragFloat("fTimeMult", &g_fTimeMult, 0.01f, 0.f, 4.f);
+	m_pGameInstance->Update_Engine(fTimeDelta * g_fTimeMult);
 #endif // _DEBUG
+#ifndef _DEBUG
 	m_pGameInstance->Update_Engine(fTimeDelta);
+#endif // !_DEBUG
 }
 
 HRESULT CMainApp::Render()

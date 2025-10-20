@@ -208,6 +208,10 @@ public:
 		/*34*/	/*34*/		"EN_ReviveZone_Circle",
 		/*35*/	/*35*/		"EN_ReviveZone_Ring",
 		/*36*/	/*36*/		"EN_ReviveZone_Head",
+		/*37*/	/*37*/		"MN_Valtan_HammerFall_Circle",
+		/*38*/	/*38*/		"MN_Valtan_HammerFall_Crash",
+		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
+		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
 
 	};
 

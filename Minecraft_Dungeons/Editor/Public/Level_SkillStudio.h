@@ -39,6 +39,7 @@ private:
 		/*10*/ "Valtan_Strike_Field",
 		/*11*/ "Portal",
 		/*12*/ "ReviveZone",
+		/*13*/ "Valtan_HammerFall",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

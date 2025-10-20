@@ -91,7 +91,7 @@ HRESULT CValtan::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 5.f;
 	m_fObstacleRadius = { 3.f };
-	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
+	m_iStateMask = CState_Valtan::VALTAN_STATE::INTRO;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -244,7 +244,7 @@ HRESULT CValtan::Ready_SubParts()
 		Desc.bTransitionLerp = false;
 		Desc.pFollowTarget = m_pCamPosition_Cinematic_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
-		Desc.iPriority = 88;
+		Desc.iPriority = 89;
 
 		CCamera_Gaze* pCamera = { nullptr };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
@@ -370,7 +370,7 @@ void CValtan::Ready_States()
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::INTRO;
-		Desc.iCurrentAnimIndex = { 3 };
+		Desc.iCurrentAnimIndex = { 5 };
 		Desc.bLoopAnim = { true };
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::INTRO, (CState*)CState_Valtan_Intro::Create(m_pDevice, m_pContext, &Desc));
 	}

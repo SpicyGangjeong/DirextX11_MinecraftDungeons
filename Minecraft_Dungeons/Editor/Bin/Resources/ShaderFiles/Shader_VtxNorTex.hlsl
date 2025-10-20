@@ -5,7 +5,7 @@ matrix g_matWorld, g_matView, g_matProj;
 
 float g_fFar;
 
-texture2D g_DiffuseTexture;
+Texture2D g_DiffuseTexture;
 
 struct VS_IN
 {

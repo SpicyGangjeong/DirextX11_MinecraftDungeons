@@ -142,6 +142,9 @@
     <Filter Include="02.GameObjects\EffectGroups\51.ReviveZone">
       <UniqueIdentifier>{9812ada3-b9eb-4ff5-97cc-098c182d033b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\32.ValtanHammerFall">
+      <UniqueIdentifier>{6ba5a73d-1cad-44cc-b7d9-c12f62d3ea02}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -294,6 +297,9 @@
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h">
       <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h">
+      <Filter>02.GameObjects\EffectGroups\32.ValtanHammerFall</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -426,6 +432,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp">
       <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp">
+      <Filter>02.GameObjects\EffectGroups\32.ValtanHammerFall</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

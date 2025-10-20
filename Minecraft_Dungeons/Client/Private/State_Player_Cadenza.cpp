@@ -30,7 +30,6 @@ HRESULT CState_Player_Cadenza::Enter()
 	LookAtMousePos();
 	Cadenza_Cinematic_SequenceZero();
 	Create_Effect();
-	m_iCadenzaSequence = 1;
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
 	return S_OK;
 }

@@ -417,6 +417,24 @@ _matrix CLevel_EffectViewer::Calculate_InitialMatrix(_int iIndex)
 			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
+	case 37:
+		matResult =
+			XMMatrixScaling(10.f, 10.f, 10.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
+	case 38:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(0.f), XMConvertToRadians(0.f), XMConvertToRadians(90.f)) *
+			XMMatrixTranslation(0.f, 2.f, 0.f);
+		break;
+	case 39:
+		matResult =
+			XMMatrixScaling(24.f, 24.f, 24.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
 	default:
 		matResult =
 			XMMatrixScaling(4.f, 4.f, 4.f) *

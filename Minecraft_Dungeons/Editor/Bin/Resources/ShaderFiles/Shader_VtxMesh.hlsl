@@ -12,11 +12,11 @@ float g_fDisolveRatio;
 float2 g_vClipBoxSize;
 float2 g_vClipBoxLTPos;
 
-texture2D g_DiffuseTexture;
-texture2D g_MaskingTexture;
-texture2D g_ClippingTexture;
-texture2D g_DisolveTexture;
-texture2D g_NormalTexture;
+Texture2D g_DiffuseTexture;
+Texture2D g_MaskingTexture;
+Texture2D g_ClippingTexture;
+Texture2D g_DisolveTexture;
+Texture2D g_NormalTexture;
 
 struct VS_IN
 {
@@ -179,8 +179,8 @@ PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     
-    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
-    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
+    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
     if (vDiffuse.a < 0.01f)
     {
@@ -209,8 +209,8 @@ PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     
-    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
-    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
+    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
     if (vDiffuse.a < 0.01f)
     {

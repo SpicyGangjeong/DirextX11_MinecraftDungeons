@@ -153,6 +153,15 @@ public:
 		return XMVectorGetX(XMVector3Dot(vNormalA, vNormalB));
 	}
 
+	static _float Saturate(_float fValue) {
+		if (fValue > 1.f) {
+			fValue = 1.f;
+		}
+		else if (fValue < 0.f) {
+			fValue = 0.f;
+		}
+		return fValue;
+	}
 
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)

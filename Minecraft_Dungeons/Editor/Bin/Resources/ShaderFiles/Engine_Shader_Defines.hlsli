@@ -86,22 +86,24 @@ BlendState BS_None
     BlendEnable[0] = false;
 };
 
-BlendState BS_AlphaBlend
+BlendState BS_AlphaBlend // ALPHA_BLEND
 {
     BlendEnable[0] = true;
     BlendEnable[1] = true;
 
+    // Ac * Aa + Bc * (1 - Aa);
     SrcBlend       = Src_Alpha;
     DestBlend      = Inv_Src_Alpha;
     BlendOp        = Add;
 };
 
-BlendState BS_Blend
+BlendState BS_Blend // ADDITIVE_BLEND
 {
 
     BlendEnable[0] = true;
     BlendEnable[1] = true;
 
+    // Ac * (1) + Bc * (1);
     SrcBlend = one;
     DestBlend = one;
     BlendOp = Add;

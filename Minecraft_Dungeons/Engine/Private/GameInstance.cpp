@@ -522,7 +522,10 @@ const _float4* CGameInstance::Get_CamPosition()
 {
 	return m_pPipeLine->Get_CamPosition();
 }
-
+const _vector CGameInstance::Get_CamXMPosition() 
+{
+	return m_pPipeLine->Get_CamXMPosition();
+}
 const LIGHT_DESC* CGameInstance::Get_LightDesc(_uint iIndex) const
 {
 	return m_pLight_Manager->Get_LightDesc(iIndex);

@@ -143,6 +143,7 @@ public:
 	const _float4x4* Get_Transform_Float4x4_Inverse(D3DTS eState);
 	_matrix Get_Transform_Matrix_Inverse(D3DTS eState);
 	const _float4* Get_CamPosition();
+	const _vector Get_CamXMPosition();
 #pragma endregion
 #pragma region LIGHT_MANAGER
 	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;

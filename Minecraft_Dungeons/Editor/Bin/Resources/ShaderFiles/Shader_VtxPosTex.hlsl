@@ -2,7 +2,7 @@
 #include "Engine_Shader_Defines.hlsli"
 
 matrix g_matWorld, g_matView, g_matProj;
-texture2D g_DepthTexture;
+Texture2D g_DepthTexture;
 
 float   g_fFar;
 float   g_fDeltaU;
@@ -11,7 +11,7 @@ float   g_fAspect;
 uint    g_iIndexU;
 uint    g_iIndexV;
 
-texture2D g_Texture;
+Texture2D g_Texture;
 
 
 struct VS_IN

@@ -7,21 +7,21 @@ matrix g_LightViewMatrix, g_LightProjMatrix;
 float g_fFar;
 float2 g_vResolution;
 
-texture2D g_Texture;
+Texture2D g_Texture;
 
 vector g_vLightDir;
 vector g_vLightPos;
 float g_fLightRange;
 vector g_vCamPosition;
 
-texture2D g_NormalTexture;
-texture2D g_DiffuseTexture;
-texture2D g_ShadeTexture;
-texture2D g_DepthTexture;
-texture2D g_SpecularTexture;
-texture2D g_ShadowTexture;
-texture2D g_BlurTexture;
-texture2D g_BlurXTexture;
+Texture2D g_NormalTexture;
+Texture2D g_DiffuseTexture;
+Texture2D g_ShadeTexture;
+Texture2D g_DepthTexture;
+Texture2D g_SpecularTexture;
+Texture2D g_ShadowTexture;
+Texture2D g_BlurTexture;
+Texture2D g_BlurXTexture;
 
 
 vector g_vLightDiffuse;
