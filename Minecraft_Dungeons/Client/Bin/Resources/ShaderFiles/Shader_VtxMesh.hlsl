@@ -179,8 +179,8 @@ PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     
-    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
-    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
+    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
     if (vDiffuse.a < 0.01f)
     {
@@ -209,8 +209,8 @@ PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
     
     //vMasking *= vClipCell;
     
-    //vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
-    vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
+    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
     
     if (vDiffuse.a < 0.01f)
     {

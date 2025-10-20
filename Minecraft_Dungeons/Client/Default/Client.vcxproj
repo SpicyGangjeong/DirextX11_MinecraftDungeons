@@ -153,6 +153,7 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\BuffInfo.h" />
     <ClInclude Include="..\Public\CamPosition_Arm.h" />
     <ClInclude Include="..\Public\CamPosition.h" />
     <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
@@ -185,6 +186,7 @@
     </ClInclude>
     <ClInclude Include="..\Public\SkyBox.h" />
     <ClInclude Include="..\Public\State_Player_Cadenza.h" />
+    <ClInclude Include="..\Public\State_Player_Drink.h" />
     <ClInclude Include="..\Public\State_ShadowClone.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -370,6 +372,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\BuffInfo.cpp" />
     <ClCompile Include="..\Private\CamPosition_Arm.cpp" />
     <ClCompile Include="..\Private\CamPosition.cpp" />
     <ClCompile Include="..\Private\CamPosition_Cinematic.cpp" />
@@ -405,6 +408,7 @@
     </ClCompile>
     <ClCompile Include="..\Private\SkyBox.cpp" />
     <ClCompile Include="..\Private\State_Player_Cadenza.cpp" />
+    <ClCompile Include="..\Private\State_Player_Drink.cpp" />
     <ClCompile Include="..\Private\State_ShadowClone.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>

@@ -181,7 +181,9 @@ void CState_Player::ProcessSkill()
 			}
 		}
 		else if (m_pGameInstance->Key_Down(DIK_R)) {
-
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::DRINK);
+			}
 		}
 		else if (m_pGameInstance->Key_Down(DIK_F)) {
 

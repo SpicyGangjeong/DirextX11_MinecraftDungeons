@@ -212,7 +212,6 @@ public:
 		/*38*/	/*38*/		"MN_Valtan_HammerFall_Crash",
 		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
 		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
-
 	};
 
 #pragma endregion

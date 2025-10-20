@@ -72,7 +72,10 @@ public:
 		/*34*/	/*34*/		"EN_ReviveZone_Circle",
 		/*35*/	/*35*/		"EN_ReviveZone_Ring",
 		/*36*/	/*36*/		"EN_ReviveZone_Head",
-
+		/*37*/	/*37*/		"MN_Valtan_HammerFall_Circle",
+		/*38*/	/*38*/		"MN_Valtan_HammerFall_Crash",
+		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
+		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
 	};
 
 
@@ -111,12 +114,16 @@ public: // INFO_MONSTER
 	void Push_PlayerForce(CGameObject* pObject);
 	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 
+public:
+	void	Push_Buff(CGameObject* pObject, _int iDamage, _float fDuration);
+
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 
 	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
 	class CMonsterInfo*		m_pMonsterInfo = { nullptr };
+	class CBuffInfo*		m_pBuffInfo = { nullptr };
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	
