@@ -250,6 +250,21 @@
     <Filter Include="02.Element\02.GameObject\Parts\FSMPart">
       <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup\ParticlePart">
+      <UniqueIdentifier>{57340090-a935-422a-b57c-fa6d55ec1416}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance">
+      <UniqueIdentifier>{20247872-d59f-472f-b858-24f84213dc81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Mesh">
+      <UniqueIdentifier>{b54e272d-4934-4097-a22e-cd87d589dbc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Rect">
+      <UniqueIdentifier>{0b2674f9-f261-4b54-9e71-7a62961031f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Point">
+      <UniqueIdentifier>{95b14741-0494-429e-82c8-7f6dc04adb0c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -846,6 +861,15 @@
     <ClInclude Include="..\Public\BuffPart.h">
       <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\ParticlePart.h">
+      <Filter>02.Element\02.GameObject\EffectGroup\ParticlePart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance_Point.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1072,6 +1096,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\BuffPart.cpp">
       <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ParticlePart.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup\ParticlePart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance_Point.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

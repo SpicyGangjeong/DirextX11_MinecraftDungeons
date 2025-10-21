@@ -72,6 +72,9 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CVIBuffer_CellDot>(g_iStaticLevel, CVIBuffer_CellDot::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(Add_Prototype<CVIBuffer_Instance_Point>(g_iStaticLevel, CVIBuffer_Instance_Point::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CNavigation>(g_iStaticLevel, CNavigation::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

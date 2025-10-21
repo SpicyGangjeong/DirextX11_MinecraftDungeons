@@ -14,6 +14,7 @@
 #include "Animation.h"
 #include "Channel.h"
 #include "VIBuffer_ChunkTerrain.h"
+#include "VIBuffer_Instance_Point.h"
 #include "VIBuffer_CellDot.h"
 #include "Collider.h"
 #include "Trail.h"

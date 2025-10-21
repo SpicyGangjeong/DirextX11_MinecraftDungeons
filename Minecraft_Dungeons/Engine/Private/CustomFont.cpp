@@ -5,8 +5,8 @@ CCustomFont::CCustomFont(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
 {
-	Safe_AddRef(m_pDevice);
-	Safe_AddRef(m_pContext);
+	SAFE_ADDREF(m_pDevice);
+	SAFE_ADDREF(m_pContext);
 }
 
 HRESULT CCustomFont::Initialize(const _tchar* pFontFilePath)
@@ -53,7 +53,7 @@ CCustomFont* CCustomFont::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 	if (FAILED(pInstance->Initialize(pFontFilePath)))
 	{
 		MSG_BOX("Failed to Created : CCustomFont");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
@@ -63,8 +63,8 @@ void CCustomFont::Free()
 {
 	__super::Free();
 
-	Safe_Release(m_pContext);
-	Safe_Release(m_pDevice);
+	SAFE_RELEASE(m_pContext);
+	SAFE_RELEASE(m_pDevice);
 
 	Safe_Delete(m_pBatch);
 	Safe_Delete(m_pFont);

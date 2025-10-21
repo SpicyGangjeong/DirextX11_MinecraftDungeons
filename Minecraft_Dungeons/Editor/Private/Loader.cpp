@@ -28,6 +28,7 @@
 #include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_HammerFall.h"
 #include "EffectGroup_Razer.h"
+#include "ParticleDummyObject.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "InfoInstance.h"
@@ -97,6 +98,9 @@ HRESULT CLoader::Loading()
 		break;
 	case LEVEL::SKIllSTUDIO:
 		hr = Loading_For_SkillStudio();
+		break;
+	case LEVEL::PARTICLE:
+		hr = Loading_For_Particle();
 		break;
 	}
 
@@ -446,6 +450,26 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Particle()
+{
+
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CParticleDummyObject>(g_iStaticLevel, CParticleDummyObject::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("로딩이 완료되었습니다..");

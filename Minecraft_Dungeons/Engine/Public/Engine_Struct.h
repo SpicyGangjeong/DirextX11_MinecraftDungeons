@@ -43,6 +43,25 @@ typedef struct tagShadowLight
 	_float		fNear, fFar, fFovy, fAspect;
 }SHADOW_LIGHT_DESC;
 
+typedef struct tagVertexInstance_Model
+{
+	_float4			vRight;
+	_float4			vUp;
+	_float4			vLook;
+	_float4			vTranslation;
+
+}VTX_INSTANCE_MODEL;
+
+typedef struct tagVertexInstance_Particle
+{
+	_float4			vRight;
+	_float4			vUp;
+	_float4			vLook;
+	_float4			vTranslation;
+
+	_float2			vLifeTime;
+}VTX_INSTANCE_PARTICLE;
+
 
 typedef struct tagVertexPosition {
 	_float3	vPosition;
@@ -225,6 +244,35 @@ struct EFFECT_RESOURCES {
 struct EFFECT_DESC {
 	EFFECT_INFO_DESC Info{};
 	EFFECT_RESOURCES Resources{};
+};
+
+typedef struct tagParticleInformationDesc {
+	/* VIBuffer */
+	ID3D11Buffer*				m_pVB = {};
+	_float3*					m_pVertexPositions = {};
+	_uint						m_iNumVertexBuffers = {};
+	_uint						m_iNumVertices = {};
+	_uint						m_iVertexStride = {};
+	D3D11_PRIMITIVE_TOPOLOGY	m_ePrimitive = {};
+
+	/* VIBuffer_Instance */
+	ID3D11Buffer*				m_pVBInstance = { nullptr };
+	D3D11_BUFFER_DESC			m_InstanceBufferDesc = {};
+	D3D11_SUBRESOURCE_DATA		m_InstanceInitialDesc = {};
+	_uint						m_iInstanceStride = {};
+	_uint						m_iNumInstance = {};
+	_uint						m_iNumIndexPerInstance = {};
+
+	/* VIBuffer_Instance_Point */
+	VTX_INSTANCE_PARTICLE*		m_pInstanceVertices = { nullptr };
+
+	_float3						m_vPivot = {};
+	_float*						m_pSpeeds = { nullptr };
+	_bool						m_isLoop = { false };
+}PARTICLE_INFO_DESC;
+
+struct PARTICLE_DESC {
+	PARTICLE_INFO_DESC Info{};
 };
 
 NS_END

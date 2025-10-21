@@ -568,6 +568,21 @@ EFFECT_DESC* CAsset_Manager::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
     }
     return (*iter).second;
 }
+HRESULT CAsset_Manager::Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey)
+{
+    //PARTICLE_DESC* pDesc = Find_Particle(wstrParticleKey);
+    //if (nullptr != pDesc) {
+    //    return E_UNEXPECTED;
+    //}
+    //pDesc = new PARTICLE_DESC();
+
+    
+    return S_OK;
+}
+PARTICLE_DESC* CAsset_Manager::Find_Particle(const _wstring& wstrParticleKey)
+{
+    return nullptr;
+}
 #endif
 CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)
 {
@@ -743,6 +758,30 @@ void CAsset_Manager::Free()
             Safe_Delete((*iter).second);
         }
         m_mapGamePlayEffectDescription.clear();
+    }
+    { // PARTICLE
+        unordered_map<_wstring, PARTICLE_DESC*>::iterator iter = m_mapParticleDescription.begin();
+        for (; iter != m_mapParticleDescription.end(); ++iter) {
+            //{ // Meshes
+            //    dwCount = SAFE_RELEASE(pRersources->pMesh);
+            //    if (dwCount != 0) {
+            //        assert(false);
+            //    }
+            //}
+            //{ // DIFFUSE
+            //    dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
+            //    if (dwCount != 0) {
+            //        assert(false);
+            //    }
+            //}
+            //{ // MASKING
+            //    dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
+            //    if (dwCount != 0) {
+            //        assert(false);
+            //    }
+            //}
+        }
+        m_mapParticleDescription.clear();
     }
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);

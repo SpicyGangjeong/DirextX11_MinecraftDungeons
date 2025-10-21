@@ -288,7 +288,7 @@ void CRenderer::Render_NonLight()
 		if (nullptr != pRenderObject)
 			pRenderObject->Render();
 
-		Safe_Release(pRenderObject);
+		SAFE_RELEASE(pRenderObject);
 	}
 
 	m_RenderObjects[ENUM_CLASS(RENDER::NONLIGHT)].clear();

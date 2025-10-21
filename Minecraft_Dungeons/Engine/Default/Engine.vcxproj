@@ -325,6 +325,7 @@
     <ClInclude Include="..\Public\MyTools.h" />
     <ClInclude Include="..\Public\Navigation.h" />
     <ClInclude Include="..\Public\Obstacle_Manager.h" />
+    <ClInclude Include="..\Public\ParticlePart.h" />
     <ClInclude Include="..\Public\PartObject.h" />
     <ClInclude Include="..\Public\pch.h" />
     <ClInclude Include="..\Public\PipeLine.h" />
@@ -348,6 +349,8 @@
     <ClInclude Include="..\Public\VIBuffer_CellDot.h" />
     <ClInclude Include="..\Public\VIBuffer_ChunkTerrain.h" />
     <ClInclude Include="..\Public\VIBuffer_Cube.h" />
+    <ClInclude Include="..\Public\VIBuffer_Instance.h" />
+    <ClInclude Include="..\Public\VIBuffer_Instance_Point.h" />
     <ClInclude Include="..\Public\VIBuffer_Rect.h" />
     <ClInclude Include="..\Public\Trail.h" />
     <ClInclude Include="resource.h" />
@@ -438,6 +441,7 @@
     <ClCompile Include="..\Private\MyTools.cpp" />
     <ClCompile Include="..\Private\Navigation.cpp" />
     <ClCompile Include="..\Private\Obstacle_Manager.cpp" />
+    <ClCompile Include="..\Private\ParticlePart.cpp" />
     <ClCompile Include="..\Private\PartObject.cpp" />
     <ClCompile Include="..\Private\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -464,6 +468,8 @@
     <ClCompile Include="..\Private\VIBuffer_CellDot.cpp" />
     <ClCompile Include="..\Private\VIBuffer_ChunkTerrain.cpp" />
     <ClCompile Include="..\Private\VIBuffer_Cube.cpp" />
+    <ClCompile Include="..\Private\VIBuffer_Instance.cpp" />
+    <ClCompile Include="..\Private\VIBuffer_Instance_Point.cpp" />
     <ClCompile Include="..\Private\VIBuffer_Rect.cpp" />
     <ClCompile Include="..\Private\Trail.cpp" />
   </ItemGroup>

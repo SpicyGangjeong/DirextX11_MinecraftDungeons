@@ -48,6 +48,7 @@ private:
 	HRESULT Loading_For_CombinedViewer();
 	HRESULT Loading_For_Effect();
 	HRESULT Loading_For_SkillStudio();
+	HRESULT Loading_For_Particle();
 
 
 

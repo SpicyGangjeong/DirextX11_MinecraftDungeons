@@ -44,9 +44,13 @@ public: // MODEL_DESC
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc); // 강제삽입
 #endif // EDITOR_PROJECT
 
-public:
+public: //EFFECTS
 	HRESULT Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey);
 	EFFECT_DESC* Find_GamePlay_Effect(const _wstring& wstrEffectKey);
+
+public: // PARTICLES
+	HRESULT Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey);
+	PARTICLE_DESC* Find_Particle(const _wstring& wstrParticleKey);
 
 private:
 	unordered_map<_wstring, class CCustomFont*>									m_mapFonts = {};
@@ -57,6 +61,7 @@ private:
 	unordered_map<_wstring, vector<ID3D11ShaderResourceView*>*>					m_mapSRVs = {};
 	unordered_map<_wstring, MODEL_DESC*>										m_mapModelDescription = {};
 	unordered_map<_wstring, EFFECT_DESC*>										m_mapGamePlayEffectDescription = {};
+	unordered_map<_wstring, PARTICLE_DESC*>										m_mapParticleDescription = {};
 	unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>	m_mapShaderEffects = {};
 
 	ID3D11Device* m_pDevice = { nullptr };
