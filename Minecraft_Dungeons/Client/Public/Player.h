@@ -22,7 +22,7 @@ public:
 		_float3					vScale = { };
 		_float3					vTranslation = { };
 		_float3					vRotationDegree = { }; //RPY
-		vector<CCell*>*	pCells = { nullptr };
+		vector<CCell*>*			pCells = { nullptr };
 	}PLAYER_DESC;
 private:
 	CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

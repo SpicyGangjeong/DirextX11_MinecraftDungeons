@@ -10,6 +10,7 @@ NS_BEGIN(Client)
 
 class CEffectGroup_Valtan_Spin final : public CEffectGroup
 {
+
 private:
 	CEffectGroup_Valtan_Spin(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CEffectGroup_Valtan_Spin(const CEffectGroup_Valtan_Spin& rhs);

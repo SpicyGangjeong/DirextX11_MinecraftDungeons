@@ -64,19 +64,8 @@ void CState_Player_Attack::Key_Input()
 					Create_AttackHitBox();
 				}
 				break;
-			case 24: case 25:
-			case 26: case 27:
-			case 28: case 29:
-			case 30: case 31:
-			case 32: case 33:
-			case 34: case 35:
-			case 36: case 37:
-			case 49: case 50:
-			case 51: case 52:
-			case 53: case 54:
-			case 55: case 56:
-			case 57: case 58:
-			case 59:
+			case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33: case 34: case 35: case 36: case 37:
+			case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 59:
 				ReleaseEffect(0);
 				ReleaseEffect(1);
 				break;

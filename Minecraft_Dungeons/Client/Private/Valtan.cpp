@@ -18,6 +18,10 @@
 #include "InfoInstance.h"
 #include "ValtanHPPannel.h"
 #include "GamePlayCanvas.h"
+#include "EffectGroup_Valtan_Spin.h"
+#include "EffectGroup_Valtan_StrikeField.h"
+#include "EffectGroup_Valtan_HammerFall.h"
+
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -91,7 +95,7 @@ HRESULT CValtan::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 5.f;
 	m_fObstacleRadius = { 3.f };
-	m_iStateMask = CState_Valtan::VALTAN_STATE::INTRO;
+	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -378,7 +382,9 @@ void CValtan::Ready_States()
 
 void CValtan::IdleBehavior()
 {
+	GUI::Text("%f", m_fTargetDistance);
 	if (m_pModel->IsFinishedAnim()) {
+		Create_EffectHammerFall();
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 		if (m_fTargetDistance < 10.f) {
 			if (2 > iRandomBehavior) {
@@ -529,6 +535,7 @@ void CValtan::Create_TackleHitBox()
 		Safe_Delete(pBoundingDesc);
 		HitBoxDesc.pBoundingDesc = nullptr;
 	}
+
 }
 
 _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
@@ -540,6 +547,7 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 		case 5: case 6:
 		case 11: case 12:
 			if (true == m_bSkillConductor) {
+				Create_EffectSpin();
 				m_bSkillConductor = false;
 				Create_SpinHitBox();
 			}
@@ -800,6 +808,8 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 			// 중심 위치 = 캐릭터 위치 + (회전된 Look * 절반 길이)
 			_vector vPos = m_pTransformCom->Get_State(STATE::POSITION)+ vDirNoY * fHalfDepth;
 			XMStoreFloat3(&pBoundingDesc->vCenter, vPos);
+
+			Create_EffectStrike(vPos, fScale);
 		}
 		{
 			// 현재 Look 벡터 (보통 Transform에서 뽑음)
@@ -819,6 +829,45 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 		}
 		Safe_Delete(pBoundingDesc);
 		HitBoxDesc.pBoundingDesc = nullptr;
+	}
+}
+
+void CValtan::Create_EffectSpin()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 2.5f, 1.f, 2.5f };
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 3.f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_Spin>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
+		assert(false);
+	}
+}
+
+void CValtan::Create_EffectStrike(_fvector vPos, _float fScale)
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { fScale, fScale, fScale };
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	XMStoreFloat3(&Desc.vTranslation, vPos);
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = 2.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
+
+void CValtan::Create_EffectHammerFall()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
 	}
 }
 

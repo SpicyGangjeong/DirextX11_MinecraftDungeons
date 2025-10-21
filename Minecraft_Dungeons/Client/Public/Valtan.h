@@ -47,9 +47,10 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
+
+	void	IdleBehavior();
 	void	GazeTarget();
 	void	Ready_States();
-	void	IdleBehavior();
 	void	TackleBehavior();
 	_bool	GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
 	void	Create_TackleHitBox();
@@ -59,6 +60,9 @@ private:
 	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
 	void	Create_FinalStartHitBox();
 	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
+	void	Create_EffectSpin();
+	void	Create_EffectStrike(_fvector vPos, _float fScale);
+	void	Create_EffectHammerFall();
 
 public:
 	static CValtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

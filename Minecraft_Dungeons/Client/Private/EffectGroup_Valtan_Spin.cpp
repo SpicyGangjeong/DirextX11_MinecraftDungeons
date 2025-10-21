@@ -57,6 +57,7 @@ void CEffectGroup_Valtan_Spin::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup_Valtan_Spin::Update(_float fTimeDelta)
 {
+	m_pTransformCom->Set_State(STATE::POSITION, m_pOwner->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION) + XMVectorSet(0.f, 3.f, 0.f, 0.f));
 	__super::Update(fTimeDelta);
 }
 
