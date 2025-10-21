@@ -17,6 +17,7 @@
 #include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Razer.h"
 #include "DummyCube.h"
 
 
@@ -198,6 +199,10 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 		break;
 	case 13:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		}
+	case 14:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Razer>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		}
 		break;

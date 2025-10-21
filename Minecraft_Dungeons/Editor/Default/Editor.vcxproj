@@ -170,6 +170,7 @@
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_Razer.h" />
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
@@ -225,6 +226,7 @@
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Razer.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />

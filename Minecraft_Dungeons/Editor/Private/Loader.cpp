@@ -27,6 +27,7 @@
 #include "EffectGroup_Portal.h"
 #include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Razer.h"
 #include "EffectParts.h"
 #include "NaviDot.h"
 #include "InfoInstance.h"
@@ -436,6 +437,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CEffectGroup_Valtan_HammerFall::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Razer>(g_iStaticLevel, CEffectGroup_Razer::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

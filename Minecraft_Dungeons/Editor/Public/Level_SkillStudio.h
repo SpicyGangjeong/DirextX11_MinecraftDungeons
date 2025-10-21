@@ -40,6 +40,7 @@ private:
 		/*11*/ "Portal",
 		/*12*/ "ReviveZone",
 		/*13*/ "Valtan_HammerFall",
+		/*14*/ "Razer",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

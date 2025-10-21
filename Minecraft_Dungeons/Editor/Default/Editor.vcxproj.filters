@@ -145,6 +145,9 @@
     <Filter Include="02.GameObjects\EffectGroups\32.ValtanHammerFall">
       <UniqueIdentifier>{6ba5a73d-1cad-44cc-b7d9-c12f62d3ea02}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\18.Razer">
+      <UniqueIdentifier>{ef41d99d-87c6-4363-b3d6-ae514f0b2264}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -300,6 +303,9 @@
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h">
       <Filter>02.GameObjects\EffectGroups\32.ValtanHammerFall</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Razer.h">
+      <Filter>02.GameObjects\EffectGroups\18.Razer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -435,6 +441,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp">
       <Filter>02.GameObjects\EffectGroups\32.ValtanHammerFall</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Razer.cpp">
+      <Filter>02.GameObjects\EffectGroups\18.Razer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

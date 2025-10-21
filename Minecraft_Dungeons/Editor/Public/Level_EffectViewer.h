@@ -72,6 +72,7 @@ private:
 		/*37*/	"../Bin/Resources/Effect/Meshes/fm_k_gst_debris_03.fbx",
 		/*38*/	"../Bin/Resources/Effect/Meshes/fm_h_hammer_02_1.fbx",
 		/*39*/	"../Bin/Resources/Effect/Meshes/fm_r_cylinder_01_01_sm.fbx",
+		/*40*/	"../Bin/Resources/Effect/Meshes/fm_g_pillar_01.fbx",
 	};
 
 
