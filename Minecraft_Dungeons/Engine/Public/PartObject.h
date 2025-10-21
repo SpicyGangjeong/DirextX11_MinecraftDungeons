@@ -22,6 +22,7 @@ public:
 	virtual void Update(_float fTimeDelta);
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
+	const _float4x4* Get_CombinedWorldMatrix() const { return &m_CombinedWorldMatrix; }
 
 protected:
 	class CTransform*	m_pParentTransformCom = { nullptr };

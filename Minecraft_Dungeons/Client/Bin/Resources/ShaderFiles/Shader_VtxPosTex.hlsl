@@ -12,6 +12,8 @@ uint    g_iIndexU;
 uint    g_iIndexV;
 
 Texture2D g_Texture;
+Texture2D g_DiffuseTexture;
+Texture2D g_MaskingTexture;
 
 
 struct VS_IN
@@ -72,6 +74,19 @@ PS_OUT PS_UVMove(PS_IN In)
 
     return Out;
 }
+PS_OUT PS_Trail(PS_IN In)
+{
+    PS_OUT Out;
+    
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
+    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexCoord);
+    
+    vDiffuse.a = vDiffuse.a * vMasking.r;
+    Out.vColor = vDiffuse;
+    Out.vColor.a *= In.vTexCoord.x;
+    clip(Out.vColor.a - 0.01f);
+    return Out;
+}
 
 
 technique11 PosTexTechnique11
@@ -112,5 +127,13 @@ technique11 PosTexTechnique11
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_UVMove();
     }
- 
+    pass TrailPass
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_Trail();
+    }
 }

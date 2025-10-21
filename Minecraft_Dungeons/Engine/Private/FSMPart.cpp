@@ -33,7 +33,6 @@ void CFSMPart::Priority_Update(_float fTimeDelta)
 }
 void CFSMPart::Update(_float fDeltaTime)
 {
-	GUI::Text("%llu", *m_pStateMask);
 	if (nullptr != m_pCurrentState)
 	{
 		m_pCurrentState->Update(fDeltaTime);

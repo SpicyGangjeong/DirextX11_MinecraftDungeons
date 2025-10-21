@@ -532,6 +532,9 @@
     <Filter Include="04.Mechanic\State\Player\23.Drink">
       <UniqueIdentifier>{73abfcb9-915a-4f0f-9a19-2ea136447b31}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Player\Attack_Trail">
+      <UniqueIdentifier>{27038ee8-9b46-455e-ac51-46c34b12af11}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1017,6 +1020,9 @@
     <ClInclude Include="..\Public\State_Player_Drink.h">
       <Filter>04.Mechanic\State\Player\23.Drink</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Attack_TrailObject.h">
+      <Filter>02.GameObjects\Player\Attack_Trail</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1499,6 +1505,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Drink.cpp">
       <Filter>04.Mechanic\State\Player\23.Drink</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Attack_TrailObject.cpp">
+      <Filter>02.GameObjects\Player\Attack_Trail</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

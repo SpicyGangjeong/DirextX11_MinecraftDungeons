@@ -322,6 +322,36 @@ HRESULT CPlayer::Ready_PartObjects()
 			return E_FAIL;
 		}
 	}
+	{/* CWeapon_Steve */
+		CWeapon_Steve::Weapon_Steve_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_L", g_iStaticLevel, &m_pWeaponStevePart_L, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{/* CWeapon_Steve */
+		CWeapon_Steve::Weapon_Steve_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_R_Weapon");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_R", g_iStaticLevel, &m_pWeaponStevePart_R, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{/* CWeapon_Reaper */
+		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
 	/* STates */
 	{
 		Ready_States();
@@ -332,36 +362,6 @@ HRESULT CPlayer::Ready_PartObjects()
 
 HRESULT CPlayer::Ready_Subparts()
 {
-	{
-		CWeapon_Steve::Weapon_Steve_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_L", g_iStaticLevel, &m_pWeaponStevePart_L, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		CWeapon_Steve::Weapon_Steve_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_R_Weapon");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_R", g_iStaticLevel, &m_pWeaponStevePart_R, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
-			return E_FAIL;
-		}
-	}
 	{
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
@@ -502,6 +502,9 @@ void CPlayer::Ready_States()
 		CState_Player_Attack::STATE_PLAYER_ATTACK_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
+		Desc.pWeaponPart[0] = { m_pWeaponStevePart_L };
+		Desc.pWeaponPart[1] = { m_pWeaponStevePart_R };
+		Desc.pWeaponPart[2] = { m_pWeaponReaperPart };
 		m_pStates.emplace(CState_Player::PLAYER_STATE::ATTACK, (CState*)CState_Player_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{

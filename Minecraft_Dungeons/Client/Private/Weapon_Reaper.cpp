@@ -47,8 +47,6 @@ void CWeapon_Reaper::Update(_float fTimeDelta)
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
-
-	m_pTrailCom->Update_Trail(XMLoadFloat4x4(&m_CombinedWorldMatrix));
 }
 
 void CWeapon_Reaper::Late_Update(_float fTimeDelta)
@@ -90,22 +88,6 @@ HRESULT CWeapon_Reaper::Render()
 			return E_FAIL;
 		}
 	}
-	_float4x4 matIden = {};
-	XMStoreFloat4x4(&matIden, XMMatrixIdentity());
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &matIden))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTrailCom->Bind_Resources())) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTrailCom->Render())) {
-		return E_FAIL;
-	}
-
-
 	return S_OK;
 }
 
@@ -160,10 +142,6 @@ HRESULT CWeapon_Reaper::Ready_Components(void* pArg)
 		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
-
-	if (FAILED(Add_Component<CVIBuffer_Trail>("Main_CVIBuffer_Trail", g_iStaticLevel, &m_pTrailCom))) {
-		return E_FAIL;
-	}
 	return S_OK;
 }
 
@@ -213,7 +191,6 @@ void CWeapon_Reaper::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pTrailCom);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

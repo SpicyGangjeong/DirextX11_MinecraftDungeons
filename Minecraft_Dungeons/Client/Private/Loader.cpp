@@ -81,6 +81,7 @@
 #include "EffectGroup_Portal.h"
 #include "EffectGroup_ReviveZone.h"
 #include "BuffPart.h"
+#include "Attack_TrailObject.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -319,6 +320,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
+		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.png"), TEXT("Trail"), 3))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperHead.png"), TEXT("IdentityReaperHead"), 1))) {
 		return E_FAIL;
 	}
@@ -449,6 +454,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBuffPart>(g_iStaticLevel, CBuffPart::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CAttack_TrailObject>(g_iStaticLevel, CAttack_TrailObject::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Gaze>(g_iStaticLevel, CCamera_Gaze::Create(m_pDevice, m_pContext)))) {

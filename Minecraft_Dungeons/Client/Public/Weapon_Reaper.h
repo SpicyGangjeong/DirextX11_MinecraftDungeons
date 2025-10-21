@@ -35,7 +35,6 @@ public:
 private:
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
-	CVIBuffer_Trail* m_pTrailCom = { nullptr };
 
 private:
 	const STANCE* m_pStance = { nullptr };

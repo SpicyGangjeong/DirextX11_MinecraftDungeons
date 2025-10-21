@@ -831,7 +831,7 @@
     <ClInclude Include="..\Public\FontObject_UI.h">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\VIBuffer_Trail.h">
+    <ClInclude Include="..\Public\Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\EffectParts.h">
@@ -1058,7 +1058,7 @@
     <ClCompile Include="..\Private\FontObject_UI.cpp">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\VIBuffer_Trail.cpp">
+    <ClCompile Include="..\Private\Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\EffectParts.cpp">

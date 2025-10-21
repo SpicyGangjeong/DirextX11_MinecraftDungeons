@@ -24,6 +24,14 @@ sampler MirrorSampler = sampler_state
     AddressV = mirror;
 };
 
+sampler BorderZeroSampler = sampler_state
+{
+    Filter = MIN_MAG_MIP_POINT;
+    AddressU = Border;
+    AddressV = Border;
+    BorderColor = float4(0, 0, 0, 0);
+};
+
 RasterizerState RS_Default
 {
     FillMode = Solid;
