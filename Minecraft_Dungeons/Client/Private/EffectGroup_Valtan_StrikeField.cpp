@@ -9,14 +9,16 @@ CEffectGroup_Valtan_StrikeField::CEffectGroup_Valtan_StrikeField(ID3D11Device* p
 }
 
 CEffectGroup_Valtan_StrikeField::CEffectGroup_Valtan_StrikeField(const CEffectGroup_Valtan_StrikeField& rhs)
-	: CEffectGroup(rhs)
+	: CEffectGroup(rhs),
+	m_iClippingTextureIndex_Crash(rhs.m_iClippingTextureIndex_Crash)
 {
 }
 
 HRESULT CEffectGroup_Valtan_StrikeField::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_1_ycl.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_a_atypical_das_ycl.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
+	m_iClippingTextureIndex_Crash = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_b_atypical_010_ycl.png");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
 	return S_OK;
 }
 HRESULT CEffectGroup_Valtan_StrikeField::Initialize(void* pArg)
@@ -89,7 +91,7 @@ HRESULT CEffectGroup_Valtan_StrikeField::Ready_PartObjects()
 		Desc.vRadian = { };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
-		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
+		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources_Crash(pPart); };
 		Desc.funcOnEnd = nullptr;
 		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[32]));
 		if (FAILED(Add_PartObject<CEffectParts>("Crash", g_iStaticLevel, &m_pCrashPart, &Desc))) {
@@ -110,6 +112,18 @@ void CEffectGroup_Valtan_StrikeField::Additional_BlendingShaderResources(CEffect
 {
 	CShader* pShader = pPart->Find_Component<CShader>("Main_CShader");
 	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex);
+
+	_float2 vClipBoxInfo = { 1.f, 0.25f };
+	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));
+
+	vClipBoxInfo = { 0.f, CMyTools::Lerp_f1D(0.f, 0.75f, pPart->Get_ProgressRatio()) };
+	pShader->Bind_RawValue("g_vClipBoxLTPos", &vClipBoxInfo, sizeof(_float2));
+}
+
+void CEffectGroup_Valtan_StrikeField::Additional_BlendingShaderResources_Crash(CEffectParts* pPart)
+{
+	CShader* pShader = pPart->Find_Component<CShader>("Main_CShader");
+	m_pClippingTextureCom->Bind_ShaderResource(pShader, "g_ClippingTexture", m_iClippingTextureIndex_Crash);
 
 	_float2 vClipBoxInfo = { 1.f, 0.25f };
 	pShader->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2));

@@ -117,7 +117,7 @@ HRESULT CEffectGroup_Valtan_HammerFall::Ready_PartObjects()
 		if (FAILED(Add_PartObject<CEffectParts>("Crash", g_iStaticLevel, &m_pCrashPart, &Desc))) {
 			return E_FAIL;
 		}
-		RegisterEffectParts(0.25f, Desc.LoadedDesc.Info.fMaximumTime, m_pCrashPart);
+		RegisterEffectParts(0.30f, Desc.LoadedDesc.Info.fMaximumTime, m_pCrashPart);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};

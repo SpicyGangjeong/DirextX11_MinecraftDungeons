@@ -51,7 +51,6 @@ HRESULT CState_Player_RageSpear::Update(_float fDeltaTime)
 		case 26:case 27:
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
-				LookAtMousePos();
 				Create_RageSpearHitBox(iPosition);
 			}
 			break;

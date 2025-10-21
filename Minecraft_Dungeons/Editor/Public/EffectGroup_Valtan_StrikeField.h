@@ -24,6 +24,7 @@ private:
 	class CEffectParts* m_pCirclePurplePart = { nullptr };
 	class CEffectParts* m_pCrashPart = { nullptr };
 	class CEffectParts* m_pDebrisPart[4] = { nullptr, };
+	_uint m_iClippingTextureIndex_Crash = { 0 };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
@@ -33,6 +34,7 @@ private:
 	HRESULT Ready_Subparts();
 
 	virtual void Additional_BlendingShaderResources(CEffectParts* pPart) override;
+	void Additional_BlendingShaderResources_Crash(CEffectParts* pPart) ;
 
 public:
 	static CEffectGroup_Valtan_StrikeField* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
