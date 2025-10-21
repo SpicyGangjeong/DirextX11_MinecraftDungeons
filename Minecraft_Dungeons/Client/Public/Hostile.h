@@ -4,7 +4,7 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 NS_END
 
 NS_BEGIN(Client)
@@ -39,7 +39,7 @@ protected:
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	void			ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta);
+	void			ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta);
 	void			DropItem();
 public:
 	virtual void Free() override;

@@ -245,6 +245,7 @@
     <ClInclude Include="..\Public\Bounding_AABB.h" />
     <ClInclude Include="..\Public\Bounding_OBB.h" />
     <ClInclude Include="..\Public\Bounding_Sphere.h" />
+    <ClInclude Include="..\Public\BuffPart.h" />
     <ClInclude Include="..\Public\Camera.h" />
     <ClInclude Include="..\Public\Camera_Manager.h" />
     <ClInclude Include="..\Public\Cell.h" />
@@ -295,7 +296,7 @@
     <ClInclude Include="..\Public\FontObject.h" />
     <ClInclude Include="..\Public\FontObject_Damage.h" />
     <ClInclude Include="..\Public\FontObject_UI.h" />
-    <ClInclude Include="..\Public\FSM.h" />
+    <ClInclude Include="..\Public\FSMPart.h" />
     <ClInclude Include="..\Public\FX11\d3dx11effect.h" />
     <ClInclude Include="..\Public\FX11\d3dxGlobal.h" />
     <ClInclude Include="..\Public\GameInstance.h" />
@@ -360,6 +361,7 @@
     <ClCompile Include="..\Private\Bounding_AABB.cpp" />
     <ClCompile Include="..\Private\Bounding_OBB.cpp" />
     <ClCompile Include="..\Private\Bounding_Sphere.cpp" />
+    <ClCompile Include="..\Private\BuffPart.cpp" />
     <ClCompile Include="..\Private\Camera.cpp" />
     <ClCompile Include="..\Private\Camera_Manager.cpp" />
     <ClCompile Include="..\Private\Cell.cpp" />
@@ -375,7 +377,7 @@
     <ClCompile Include="..\Private\FontObject.cpp" />
     <ClCompile Include="..\Private\FontObject_Damage.cpp" />
     <ClCompile Include="..\Private\FontObject_UI.cpp" />
-    <ClCompile Include="..\Private\FSM.cpp" />
+    <ClCompile Include="..\Private\FSMPart.cpp" />
     <ClCompile Include="..\Private\GameInstance.cpp" />
     <ClCompile Include="..\Private\GameObject.cpp" />
     <ClCompile Include="..\Private\GameObject_Manager.cpp" />

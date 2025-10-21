@@ -153,7 +153,6 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\Public\BuffInfo.h" />
     <ClInclude Include="..\Public\CamPosition_Arm.h" />
     <ClInclude Include="..\Public\CamPosition.h" />
     <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
@@ -372,7 +371,6 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\Private\BuffInfo.cpp" />
     <ClCompile Include="..\Private\CamPosition_Arm.cpp" />
     <ClCompile Include="..\Private\CamPosition.cpp" />
     <ClCompile Include="..\Private\CamPosition_Cinematic.cpp" />

@@ -2,7 +2,7 @@
 #include "State_Monster_Stun.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Monster_Stun::CState_Monster_Stun(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Monster_Basic(pDevice, pContext)

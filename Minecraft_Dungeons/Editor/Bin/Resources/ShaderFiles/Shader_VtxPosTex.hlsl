@@ -63,20 +63,16 @@ PS_OUT PS_MAIN(PS_IN In)
 PS_OUT PS_UVMove(PS_IN In)
 {
     PS_OUT Out;
-    float2 UV = In.vTexCoord;
-    UV.x /= g_fAspect;
-    float fMinimumU = g_fDeltaU * g_iIndexU;
-    float fMinimumV = g_fDeltaV * g_iIndexV;
-    UV.x += fMinimumU;
-    UV.y += fMinimumV;
+    float2 vDelta = float2(g_fDeltaU, g_fDeltaV);
+    float2 vOffset = float2(g_iIndexU * g_fDeltaU, g_iIndexV * g_fDeltaV);
+
+    float2 UV = In.vTexCoord * vDelta + vOffset;
     Out.vColor = g_Texture.Sample(DefaultSampler, UV);
-    
-    if (Out.vColor.a == 0.f)
-    {
-        discard;
-    }
+    clip(Out.vColor.a - 0.01f);
+
     return Out;
 }
+
 
 technique11 PosTexTechnique11
 {

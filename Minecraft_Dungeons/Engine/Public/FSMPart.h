@@ -5,7 +5,7 @@
 
 NS_BEGIN(Engine)
 
-class ENGINE_DLL CFSM final : public CPartObject
+class ENGINE_DLL CFSMPart final : public CPartObject
 {
 public:
 	typedef struct tagFSMDesc : public PARTOBJECT_DESC
@@ -14,9 +14,9 @@ public:
 		size_t* stateMask = { nullptr };
 	}FSM_DESC;
 private:
-	CFSM(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CFSM(const CFSM& rhs);
-	virtual ~CFSM() = default;
+	CFSMPart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CFSMPart(const CFSMPart& rhs);
+	virtual ~CFSMPart() = default;
 
 public:
 	void ChangeState(size_t iHashState);
@@ -39,8 +39,8 @@ private:
 	class CState*				m_pCurrentState = nullptr;
 	unordered_map<size_t, class CState*>* m_pStates = {};
 public:
-	static CFSM* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CFSM* Clone(void* pArg, CGameObject* pOwner) override;
+	static CFSMPart* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CFSMPart* Clone(void* pArg, CGameObject* pOwner) override;
 	virtual void Free() override;
 
 	void Describe_Entity() override;

@@ -114,16 +114,12 @@ public: // INFO_MONSTER
 	void Push_PlayerForce(CGameObject* pObject);
 	pair<CGameObject*, _float> Get_NearestPlayerForce(_fvector vPosition);
 
-public:
-	void	Push_Buff(CGameObject* pObject, _int iDamage, _float fDuration);
-
 private:
 	ID3D11Device*			m_pDevice = { nullptr };
 	ID3D11DeviceContext*	m_pContext = { nullptr };
 
 	class CPlayerInfo*		m_pPlayerInfo = { nullptr };
 	class CMonsterInfo*		m_pMonsterInfo = { nullptr };
-	class CBuffInfo*		m_pBuffInfo = { nullptr };
 	CGameInstance*			m_pGameInstance = { nullptr };
 	_float4					m_vPrevPickedCellPos = { };
 	

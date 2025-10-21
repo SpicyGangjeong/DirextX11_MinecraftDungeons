@@ -2,7 +2,7 @@
 #include "State_Monster_Hurt.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "Hostile.h"
 #include "Layer.h"
 #include "Player.h"

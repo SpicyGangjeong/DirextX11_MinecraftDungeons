@@ -3,7 +3,7 @@
 #include "Hostile.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CState;
 NS_END
 
@@ -36,7 +36,7 @@ private:
 	
 private:
 	CCollider*						m_pColliderCom = { nullptr };
-	CFSM*							m_pFSMCom = { nullptr };
+	CFSMPart*							m_pFSMCom = { nullptr };
 	class CBody_Spawner*			m_pBody_Spawner = { nullptr };
 	unordered_map<size_t, CState*>	m_pStates = {};
 	CModel*							m_pModel = { nullptr };

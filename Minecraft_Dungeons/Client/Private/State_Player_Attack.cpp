@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "State_Player_Attack.h"
 #include "Body_Reaper.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"

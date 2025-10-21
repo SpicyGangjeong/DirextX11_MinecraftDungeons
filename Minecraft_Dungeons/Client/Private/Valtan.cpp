@@ -7,7 +7,7 @@
 #include "State_Valtan_Tackle.h"
 #include "State_Valtan_Stackable.h"
 #include "State_Valtan_Intro.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "HitBox.h"
 #include "Marker.h"
 #include "Layer.h"
@@ -186,11 +186,11 @@ HRESULT CValtan::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}

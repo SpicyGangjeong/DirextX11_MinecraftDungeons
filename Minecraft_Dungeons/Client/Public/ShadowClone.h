@@ -4,7 +4,7 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CNavigation;
 class CCell;
 class CState;
@@ -36,7 +36,7 @@ public:
 private:
 	class CBody_Reaper*				m_pBodyReaperPart = { nullptr };
 	class CWeapon_Reaper*			m_pWeaponReaperPart = { nullptr };
-	class CFSM*						m_pFSMPart = { nullptr };
+	class CFSMPart*						m_pFSMPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 private:

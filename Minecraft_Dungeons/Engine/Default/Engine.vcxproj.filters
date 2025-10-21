@@ -160,9 +160,6 @@
     <Filter Include="00.System\99.Base">
       <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\04.State\00.Manager">
-      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\06.Navigation">
       <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
     </Filter>
@@ -243,6 +240,15 @@
     </Filter>
     <Filter Include="03.Management\30.Shadow">
       <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts">
+      <UniqueIdentifier>{ad8b0138-ad5f-432c-a7b7-c6fa4dfcd3b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts\BuffPart">
+      <UniqueIdentifier>{09fed0dc-2d8d-42fc-bdf1-af178494ebea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts\FSMPart">
+      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -759,8 +765,8 @@
     <ClInclude Include="..\Public\State.h">
       <Filter>02.Element\04.State</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\FSM.h">
-      <Filter>02.Element\04.State\00.Manager</Filter>
+    <ClInclude Include="..\Public\FSMPart.h">
+      <Filter>02.Element\02.GameObject\Parts\FSMPart</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light_Manager.h">
       <Filter>01.Utility\05.Light\Manager</Filter>
@@ -836,6 +842,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\Shadow.h">
       <Filter>03.Management\30.Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\BuffPart.h">
+      <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -983,8 +992,8 @@
     <ClCompile Include="..\Private\State.cpp">
       <Filter>02.Element\04.State</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\FSM.cpp">
-      <Filter>02.Element\04.State\00.Manager</Filter>
+    <ClCompile Include="..\Private\FSMPart.cpp">
+      <Filter>02.Element\02.GameObject\Parts\FSMPart</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light_Manager.cpp">
       <Filter>01.Utility\05.Light\Manager</Filter>
@@ -1060,6 +1069,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Shadow.cpp">
       <Filter>03.Management\30.Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\BuffPart.cpp">
+      <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

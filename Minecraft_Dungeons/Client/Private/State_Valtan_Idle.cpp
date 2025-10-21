@@ -2,7 +2,7 @@
 #include "State_Valtan_Idle.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Valtan_Idle::CState_Valtan_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Valtan(pDevice, pContext)

@@ -532,9 +532,6 @@
     <Filter Include="04.Mechanic\State\Player\23.Drink">
       <UniqueIdentifier>{73abfcb9-915a-4f0f-9a19-2ea136447b31}</UniqueIdentifier>
     </Filter>
-    <Filter Include="03.Information\02.BuffInfo">
-      <UniqueIdentifier>{549b086f-1dab-4ea8-89fc-ca93133f350e}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1020,9 +1017,6 @@
     <ClInclude Include="..\Public\State_Player_Drink.h">
       <Filter>04.Mechanic\State\Player\23.Drink</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\BuffInfo.h">
-      <Filter>03.Information\02.BuffInfo</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1505,9 +1499,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Drink.cpp">
       <Filter>04.Mechanic\State\Player\23.Drink</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\BuffInfo.cpp">
-      <Filter>03.Information\02.BuffInfo</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,20 +1,20 @@
 #include "pch.h"
 
-#include "FSM.h"
+#include "FSMPart.h"
 #include "State.h"
 
 
-CFSM::CFSM(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CFSMPart::CFSMPart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CPartObject(pDevice, pContext)
 {
 }
 
-CFSM::CFSM(const CFSM& rhs)
+CFSMPart::CFSMPart(const CFSMPart& rhs)
 	:CPartObject(rhs)
 {
 }
 
-void CFSM::ChangeState(size_t iHashState)
+void CFSMPart::ChangeState(size_t iHashState)
 {
 	if (nullptr != m_pCurrentState){
 		if (IsEnable(iHashState)){
@@ -28,10 +28,10 @@ void CFSM::ChangeState(size_t iHashState)
 	SAFE_ADDREF(m_pCurrentState);
 	m_pCurrentState->Enter();
 }
-void CFSM::Priority_Update(_float fTimeDelta)
+void CFSMPart::Priority_Update(_float fTimeDelta)
 {
 }
-void CFSM::Update(_float fDeltaTime)
+void CFSMPart::Update(_float fDeltaTime)
 {
 	GUI::Text("%llu", *m_pStateMask);
 	if (nullptr != m_pCurrentState)
@@ -40,21 +40,21 @@ void CFSM::Update(_float fDeltaTime)
 	}
 }
 
-void CFSM::Late_Update(_float fTimeDelta)
+void CFSMPart::Late_Update(_float fTimeDelta)
 {
 }
 
-HRESULT CFSM::Render()
-{
-	return S_OK;
-}
-
-HRESULT CFSM::Initialize_Prototype()
+HRESULT CFSMPart::Render()
 {
 	return S_OK;
 }
 
-HRESULT CFSM::Initialize(void* pArg)
+HRESULT CFSMPart::Initialize_Prototype()
+{
+	return S_OK;
+}
+
+HRESULT CFSMPart::Initialize(void* pArg)
 {
 
 	if (FAILED(__super::Initialize(pArg))) {
@@ -68,38 +68,38 @@ HRESULT CFSM::Initialize(void* pArg)
 	return S_OK;
 }
 
-HRESULT CFSM::Bind_ShaderResources()
+HRESULT CFSMPart::Bind_ShaderResources()
 {
 	return S_OK;
 }
 
-CFSM* CFSM::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CFSMPart* CFSMPart::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CFSM* pInstance = new CFSM(pDevice, pContext);
+	CFSMPart* pInstance = new CFSMPart(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Create : CFSM");
+		MSG_BOX("Failed to Create : CFSMPart");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-CFSM* CFSM::Clone(void* pArg, CGameObject* pOwner)
+CFSMPart* CFSMPart::Clone(void* pArg, CGameObject* pOwner)
 {
-	CFSM* pInstance = new CFSM(*this);
+	CFSMPart* pInstance = new CFSMPart(*this);
 	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CFSM");
+		MSG_BOX("Failed to Cloned : CFSMPart");
 		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CFSM::Free()
+void CFSMPart::Free()
 {
 	__super::Free();
 
@@ -113,6 +113,6 @@ void CFSM::Free()
 	}
 }
 
-void CFSM::Describe_Entity()
+void CFSMPart::Describe_Entity()
 {
 }

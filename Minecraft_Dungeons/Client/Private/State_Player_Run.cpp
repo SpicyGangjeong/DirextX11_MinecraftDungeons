@@ -5,7 +5,7 @@
 #include "InfoInstance.h"
 #include "Camera_Gaze.h"
 #include "Layer.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "Player.h"
 
 CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

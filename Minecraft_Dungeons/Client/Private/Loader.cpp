@@ -29,7 +29,7 @@
 #include "InfoInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "Chunk_Block.h"
 #include "Player.h"
 #include "Body_Reaper.h"
@@ -443,7 +443,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Add_Prototype<CFSM>(g_iStaticLevel, CFSM::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CFSMPart>(g_iStaticLevel, CFSMPart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Gaze>(g_iStaticLevel, CCamera_Gaze::Create(m_pDevice, m_pContext)))) {

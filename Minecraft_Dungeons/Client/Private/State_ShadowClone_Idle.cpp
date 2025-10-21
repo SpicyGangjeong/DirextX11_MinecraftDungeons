@@ -2,7 +2,7 @@
 #include "State_ShadowClone_Idle.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_ShadowClone_Idle::CState_ShadowClone_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_ShadowClone(pDevice, pContext)

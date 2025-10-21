@@ -4,7 +4,7 @@
 #include "Hostile.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CState;
 NS_END
 
@@ -25,7 +25,7 @@ public:
 	virtual void OnCollision(CGameObject* pOther = nullptr)override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
 private:
-	class CFSM*								m_pFSMPart = { nullptr };
+	class CFSMPart*								m_pFSMPart = { nullptr };
 	class CBody_Valtan*						m_pBodyPart = { nullptr };
 	class CWeapon_Valtan*					m_pWeaponPart = { nullptr };
 	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };

@@ -4,7 +4,7 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CNavigation;
 class CCollider;
 class CCell;
@@ -38,6 +38,7 @@ public:
 	virtual void BackStep();
 	HRESULT ThrowTNT();
 	void	EquipTNT();
+	void	Get_Dammage(_float fDammage, _bool bCritical);
 
 private:
 	size_t									m_iStateMask = {};
@@ -47,7 +48,9 @@ private:
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
 	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
-	class CFSM*								m_pFSMPart = { nullptr };
+	class CFSMPart*							m_pFSMPart = { nullptr };
+	class CBuffPart*						m_pBuffPart = { nullptr };
+
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };
 	class CCamPosition_Arm*					m_pCamPosition_TopDown_FollowPart = { nullptr };
@@ -71,7 +74,6 @@ private:
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
 	void	Ready_States();
-	void Get_Dammage(_float fDammage, _bool bCritical);
 
 public:
 	static CPlayer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

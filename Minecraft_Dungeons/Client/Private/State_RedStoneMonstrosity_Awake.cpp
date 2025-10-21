@@ -3,7 +3,7 @@
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "RedStoneMonstrosity.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_RedStoneMonstrosity_Awake::CState_RedStoneMonstrosity_Awake(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_RedStoneMonstrosity(pDevice, pContext)

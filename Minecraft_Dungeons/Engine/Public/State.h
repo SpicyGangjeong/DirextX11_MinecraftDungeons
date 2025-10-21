@@ -33,7 +33,7 @@ protected:
 	class CGameInstance*	m_pGameInstance = { nullptr };
 	class CContainerObject*	m_pOwner = { nullptr };
 	class CTransform*		m_pTransform = { nullptr };
-	class CFSM*				m_pFSM = { nullptr };
+	class CFSMPart*				m_pFSM = { nullptr };
 	size_t*					m_pStateMask = { nullptr };
 
 public:

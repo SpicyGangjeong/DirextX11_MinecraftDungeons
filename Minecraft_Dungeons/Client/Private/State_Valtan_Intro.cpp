@@ -3,7 +3,7 @@
 #include "ContainerObject.h"
 #include "InfoInstance.h"
 #include "CamPosition_Cinematic.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Valtan_Intro::CState_Valtan_Intro(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Valtan(pDevice, pContext)

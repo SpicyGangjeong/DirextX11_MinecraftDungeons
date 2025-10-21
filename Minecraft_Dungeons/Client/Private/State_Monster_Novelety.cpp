@@ -2,7 +2,7 @@
 #include "State_Monster_Novelety.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Monster_Novelety::CState_Monster_Novelety(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Monster_Basic(pDevice, pContext)

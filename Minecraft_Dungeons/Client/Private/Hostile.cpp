@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Hostile.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "FontObject_Damage.h"
 #include "State_Monster_Basic.h"
 #include "DropItem.h"
@@ -118,7 +118,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
-void CHostile::ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta)
+void CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);

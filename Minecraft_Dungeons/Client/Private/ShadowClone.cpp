@@ -2,7 +2,7 @@
 #include "ShadowClone.h"
 #include "Body_Reaper.h"
 #include "Weapon_Reaper.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "State_Player.h"
 #include "FontObject_Damage.h"
@@ -169,11 +169,11 @@ HRESULT CShadowClone::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}

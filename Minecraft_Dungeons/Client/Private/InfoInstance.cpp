@@ -4,7 +4,6 @@
 #include "GameObject.h"
 #include "PlayerInfo.h"
 #include "MonsterInfo.h"
-#include "BuffInfo.h"
 #include "Cell.h"
 
 IMPLEMENT_SINGLETON(CInfoInstance)
@@ -29,10 +28,6 @@ HRESULT CInfoInstance::Initialize_Informations(ID3D11Device* pDevice, ID3D11Devi
 	if (nullptr == m_pMonsterInfo) {
 		return E_FAIL;
 	}
-	m_pBuffInfo = CBuffInfo::Create(pDevice, pContext);
-	if (nullptr == m_pBuffInfo) {
-		return E_FAIL;
-	}
 
 	return S_OK;
 }
@@ -51,7 +46,6 @@ HRESULT CInfoInstance::Update(_float fTimeDelta)
 {
 	m_pPlayerInfo->Update(fTimeDelta);
 	m_pMonsterInfo->Update(fTimeDelta);
-	m_pBuffInfo->Update(fTimeDelta);
 	return S_OK;
 }
 
@@ -127,11 +121,6 @@ void CInfoInstance::Push_PlayerForce(CGameObject* pObject)
 pair<CGameObject*, _float> CInfoInstance::Get_NearestPlayerForce(_fvector vPosition)
 {
 	return m_pMonsterInfo->Get_NearestPlayerForce(vPosition);
-}
-
-void CInfoInstance::Push_Buff(CGameObject* pObject, _int iDamage, _float fDuration)
-{
-	m_pBuffInfo->Push_Buff(pObject, iDamage, fDuration);
 }
 _float4* CInfoInstance::Get_BeforeMousePickedCellPos()
 {
@@ -218,7 +207,6 @@ void CInfoInstance::Free()
 	for (CCell* pCell : m_pCurrentCells) {
 		SAFE_RELEASE(pCell);
 	}
-	SAFE_RELEASE(m_pBuffInfo);
 	SAFE_RELEASE(m_pMonsterInfo);
 	SAFE_RELEASE(m_pGameInstance);
 	SAFE_RELEASE(m_pDevice);

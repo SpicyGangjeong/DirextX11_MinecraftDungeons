@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "State_Valtan.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 
 CState_Valtan::CState_Valtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -55,7 +55,7 @@ HRESULT CState_Valtan::Initialize(void* pArg)
 	m_pTargetDistance = pDesc->pTargetDistance;
 	m_pTargetPos = pDesc->pTargetPos;
 	m_pOwnerHp = pDesc->iOwnerHp;
-	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
+	m_pFSM = m_pOwner->Find_PartObject<CFSMPart>("FSM");
 	if (nullptr == m_pFSM) {
 		assert(false);
 		return E_FAIL;

@@ -2,7 +2,7 @@
 #include "State_Player_Drink.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Player_Drink::CState_Player_Drink(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)

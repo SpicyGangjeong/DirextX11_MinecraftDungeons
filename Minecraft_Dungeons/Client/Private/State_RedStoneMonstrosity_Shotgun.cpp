@@ -2,7 +2,7 @@
 #include "State_RedStoneMonstrosity_Shotgun.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_RedStoneMonstrosity_Shotgun::CState_RedStoneMonstrosity_Shotgun(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_RedStoneMonstrosity(pDevice, pContext)

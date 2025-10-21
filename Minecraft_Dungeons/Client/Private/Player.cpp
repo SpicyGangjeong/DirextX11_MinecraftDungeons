@@ -5,7 +5,7 @@
 #include "Weapon_Steve.h"
 #include "Body_Steve.h"
 #include "Weapon_Reaper.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
 #include "State_Player_Attack.h"
@@ -31,6 +31,7 @@
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
 #include "TNT.h"
+#include "BuffPart.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -163,7 +164,7 @@ void CPlayer::Update(_float fTimeDelta)
 	{ // 용암 셀 체크
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
-			Get_Dammage(1.f, false);
+			//m_pInfoInstance->Push_Buff(this, 1, 3.f);
 		}
 	}
 }
@@ -302,11 +303,11 @@ HRESULT CPlayer::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -643,6 +644,7 @@ void CPlayer::Free()
 	__super::Free();
 
 	SAFE_RELEASE(m_pTNT);
+	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
