@@ -461,14 +461,22 @@ HRESULT CLoader::Loading_For_SkillStudio()
 
 HRESULT CLoader::Loading_For_Particle()
 {
-
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
+		return E_FAIL;
+	}
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CParticleDummyObject>(g_iStaticLevel, CParticleDummyObject::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

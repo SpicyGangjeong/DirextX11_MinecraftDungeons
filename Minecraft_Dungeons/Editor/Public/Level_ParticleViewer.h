@@ -22,6 +22,7 @@ public:
 private:
 	_bool			m_bOpenLoadMenu = { false };
 	_bool			m_bOpenSaveMenu = { false };
+	_bool			m_bReadyToCreate = { false };
 	_bool			m_bWelcome = { true };
 	_string			item_Log = "LOG\n";
 
@@ -30,6 +31,7 @@ private:
 	};
 	class CParticleDummyObject* m_pParticle = { nullptr };
 private:
+	_int		m_iParticleName = { EFFECT_VARIATION - 1 };
 
 private:
 	virtual HRESULT Initialize() override;
@@ -38,7 +40,10 @@ private:
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 
 private:
-	void	DescribeEffect();
+	void Render_LoadOption();
+	void Render_Log();
+	void	DescribeParticle();
+	HRESULT Create_Particle();
 	HRESULT Save_Particle(const _char* pFileName);
 	HRESULT Load_Particle(const _char* pFileName);
 public:

@@ -29,7 +29,11 @@ HRESULT CLevel_ParticleViewer::Initialize()
 
 void CLevel_ParticleViewer::Update(_float fTimeDelta)
 {
-
+	Render_LoadOption();
+	Render_Log();
+	if (nullptr != m_pParticle) {
+		DescribeParticle();
+	}
 }
 
 HRESULT CLevel_ParticleViewer::Render()
@@ -74,6 +78,56 @@ HRESULT CLevel_ParticleViewer::Ready_Layer_BackGround(const _wstring& strLayerTa
 	return S_OK;
 }
 
+void CLevel_ParticleViewer::Render_LoadOption()
+{
+	GUI::Begin("ParticleOption");
+	if (nullptr != m_pParticle) {
+
+	}
+	else {
+		if (false == m_bReadyToCreate) {
+			if (GUI::Button("Assimp_Load")) {
+				m_bReadyToCreate = true;
+			}
+		}
+		else {
+			if (GUI::Button("Create_NewParticle")) {
+				Create_Particle();
+			}
+			if (GUI::Button("Load_ExistingParticle")) {
+				Load_Particle(CInfoInstance::GetInstance()->m_szParticleVariation[m_iParticleName]);
+			}
+			GUI::ListBox("Name", &m_iParticleName, CInfoInstance::GetInstance()->m_szParticleVariation, PARTICLE_VARIATION);
+		}
+	}
+	GUI::End();
+}
+void CLevel_ParticleViewer::Render_Log()
+{
+	GUI::Begin("LOG");
+	GUI::Text(item_Log.c_str());
+	GUI::End();
+}
+
+void CLevel_ParticleViewer::DescribeParticle()
+{
+	GUI::Begin("Particle");
+	GUI::PushID(0);
+	GUI::ListBox("Name", &m_iParticleName, CInfoInstance::GetInstance()->m_szParticleVariation, PARTICLE_VARIATION);
+	if (GUI::Button("SaveParticle")) {
+		Save_Particle(CInfoInstance::GetInstance()->m_szParticleVariation[m_iParticleName]);
+	}
+	m_pParticle->Describe_Entity();
+	GUI::PopID();
+	GUI::End();
+}
+HRESULT CLevel_ParticleViewer::Create_Particle()
+{
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CParticleDummyObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_PLAYER, nullptr, nullptr, (CGameObject**)&m_pParticle))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 HRESULT CLevel_ParticleViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 {
 	CDebugCamera::CAMERA_DEBUG_DESC			CameraDesc{};
@@ -96,17 +150,9 @@ HRESULT CLevel_ParticleViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-void CLevel_ParticleViewer::DescribeEffect()
-{
-	GUI::Begin("Effect");
-	GUI::PushID(0);
-
-	GUI::PopID();
-	GUI::End();
-}
 HRESULT CLevel_ParticleViewer::Save_Particle(const _char* pFileName)
 {
-	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleElementsPath + _string(pFileName) + ".ptc");
 	HANDLE	hFile = CreateFile(wstrFileName.c_str(),
 		GENERIC_WRITE, NULL,
 		NULL, CREATE_ALWAYS,
@@ -134,7 +180,7 @@ HRESULT CLevel_ParticleViewer::Load_Particle(const _char* pFileName)
 		return E_FAIL;
 	}
 
-	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectElementsPath + _string(pFileName) + ".efx");
+	_wstring wstrFileName = CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleElementsPath + _string(pFileName) + ".ptc");
 	HANDLE		hFile = CreateFile(wstrFileName.c_str(), GENERIC_READ, 0, nullptr,
 		OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 	if (0 == hFile) {

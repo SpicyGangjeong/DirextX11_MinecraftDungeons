@@ -215,6 +215,16 @@ public:
 		/*41*/	/*41*/		"SK_Razer",
 	};
 
+	const char* const m_szParticleElementsPath = {
+		"../Bin/Resources/Effect/Particle/Elements/"
+	};
+	const char* const m_szParticlePath = {
+		"../Bin/Resources/Effect/Particle/FX/"
+	};
+
+	const char* const m_szParticleVariation[PARTICLE_VARIATION] = {
+		/*00*/	/*00*/		"BUFF_Fire",
+	};
 #pragma endregion
 	set<_string> m_PathObjectGroupMember;
 	set<_string> m_TilesMember;
