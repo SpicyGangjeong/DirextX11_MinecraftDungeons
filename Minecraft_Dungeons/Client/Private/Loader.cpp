@@ -70,6 +70,7 @@
 #include "ValtanNamePannel.h"
 #include "EffectParts.h"
 #include "EffectGroup_ShadowTrap.h"
+#include "State_Player_Drink.h"
 #include "EffectGroup_GlowingBrand.h"
 #include "EffectGroup_Nightmare.h"
 #include "EffectGroup_RageSpear.h"
@@ -79,6 +80,7 @@
 #include "EffectGroup_DanceofFury.h"
 #include "EffectGroup_Portal.h"
 #include "EffectGroup_ReviveZone.h"
+#include "BuffPart.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -444,6 +446,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Add_Prototype<CFSMPart>(g_iStaticLevel, CFSMPart::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBuffPart>(g_iStaticLevel, CBuffPart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Gaze>(g_iStaticLevel, CCamera_Gaze::Create(m_pDevice, m_pContext)))) {

@@ -18,7 +18,7 @@ private:
 	}BUFFDESC;
 public:
 	enum class BUFFID { FIRE, REGENERATION, END };
-	typedef struct tagBuffEffects {
+	typedef struct tagBuffEffects : public PARTOBJECT_DESC {
 		function<void(_float)> funcEffects[ENUM_CLASS(BUFFID::END)];
 	}BUFFEFFECTS;
 private:

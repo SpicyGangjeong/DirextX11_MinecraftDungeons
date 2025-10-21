@@ -14,6 +14,7 @@
 #include "State_Player_Roll.h"
 #include "State_Player_Hurt.h"
 #include "State_Player_SetBlock.h"
+#include "State_Player_Drink.h"
 #include "State_Player_Transition.h"
 #include "State_Player_Distortion.h"
 #include "State_Player_DanceofFury.h"
@@ -164,7 +165,7 @@ void CPlayer::Update(_float fTimeDelta)
 	{ // 용암 셀 체크
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
-			//m_pInfoInstance->Push_Buff(this, 1, 3.f);
+			m_pBuffPart->Push_Buff(CBuffPart::BUFFID::FIRE);
 		}
 	}
 }
@@ -308,6 +309,16 @@ HRESULT CPlayer::Ready_PartObjects()
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
 		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+			return E_FAIL;
+		}
+	}
+	/* BuffPart */
+	{
+		CBuffPart::BUFFEFFECTS BuffEffects = {};
+		BuffEffects.pParentTransform = m_pTransformCom;
+		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) { Get_Dammage(fStrength, false); };
+		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this](_float fStrength) { m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), fStrength); };
+		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
 			return E_FAIL;
 		}
 	}
@@ -570,6 +581,12 @@ void CPlayer::Ready_States()
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::CADENZA, (CState*)CState_Player_Cadenza::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
+		CState_Player_Drink::State_Player_Drink_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::DRINK, (CState*)CState_Player_Drink::Create(m_pDevice, m_pContext, &Desc));
 	}
 }
 

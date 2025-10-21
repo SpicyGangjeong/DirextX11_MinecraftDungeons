@@ -5,6 +5,7 @@
 #include "State_Monster_Basic.h"
 #include "DropItem.h"
 #include "InfoInstance.h"
+#include "BuffPart.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -43,7 +44,7 @@ void CHostile::Update(_float fTimeDelta)
 	{ // 용암 셀 체크
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
-			Get_Dammage(1.f, false);
+			m_pBuffPart->Push_Buff(CBuffPart::BUFFID::FIRE);
 		}
 	}
 }
@@ -63,7 +64,24 @@ HRESULT CHostile::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 
+HRESULT CHostile::Ready_PartObjects() 
+{
+	/* BuffPart */
+	{
+		CBuffPart::BUFFEFFECTS BuffEffects = {};
+		BuffEffects.pParentTransform = m_pTransformCom;
+		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) { Get_Dammage(fStrength, false); };
+		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = nullptr;
+		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -155,6 +173,7 @@ void CHostile::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pTarget);
 	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pInfoInstance);

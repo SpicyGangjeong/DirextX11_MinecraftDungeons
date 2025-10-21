@@ -3,6 +3,10 @@
 #include "Client_Define.h"
 #include "State_Player.h"
 
+NS_BEGIN(Engine)
+class CBuffPart;
+NS_END
+
 NS_BEGIN(Client)
 
 class CState_Player_Drink final : public CState_Player
@@ -23,7 +27,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-
+	CBuffPart* m_pBuffPart = { nullptr };
 private:
 	virtual void Key_Input()override;
 	HRESULT Initialize(void* pArg) override;

@@ -5,6 +5,7 @@
 
 NS_BEGIN(Engine)
 class CFSMPart;
+class CBuffPart;
 class CNavigation;
 class CCollider;
 class CCell;
@@ -48,8 +49,8 @@ private:
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
 	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
-	class CFSMPart*							m_pFSMPart = { nullptr };
-	class CBuffPart*						m_pBuffPart = { nullptr };
+	CFSMPart*								m_pFSMPart = { nullptr };
+	CBuffPart*								m_pBuffPart = { nullptr };
 
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };

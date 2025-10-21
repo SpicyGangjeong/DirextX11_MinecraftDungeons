@@ -26,6 +26,11 @@ HRESULT CBuffPart::Initialize_Prototype()
 
 HRESULT CBuffPart::Initialize(void* pArg)
 {
+	BUFFEFFECTS* pEffects = static_cast<BUFFEFFECTS*>(pArg);
+	for (_int i = 0; i < ENUM_CLASS(BUFFID::END); ++i) {
+		m_funcEffects[i] = pEffects->funcEffects[i];
+	}
+
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -60,7 +65,11 @@ HRESULT CBuffPart::Render_Shadow()
 
 HRESULT CBuffPart::Push_Buff(BUFFID eID)
 {
+	if (nullptr == m_funcEffects[ENUM_CLASS(eID)]) {
+		return E_FAIL;
+	}
 	m_Buffs[ENUM_CLASS(eID)].iRemainingTick = CBuffPart::s_BuffInfo[ENUM_CLASS(eID)].iMaximumTick + 1;
+
 	return S_OK;
 }
 
@@ -76,7 +85,7 @@ HRESULT CBuffPart::Bind_ShaderResources()
 
 HRESULT CBuffPart::Apply_Buff(_float fTimeDelta)
 {
-	for (_int iIndex = 0; iIndex < ENUM_CLASS(CBuffPart::BUFFID::END); ++iIndex) {
+	for (_uint iIndex = 0; iIndex < ENUM_CLASS(CBuffPart::BUFFID::END); ++iIndex) {
 		if (m_Buffs[iIndex].iRemainingTick == 0) {
 			continue;
 		}

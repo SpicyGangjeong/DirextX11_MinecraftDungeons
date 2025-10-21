@@ -3,6 +3,7 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSMPart.h"
+#include "BuffPart.h"
 
 CState_Player_Drink::CState_Player_Drink(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -32,6 +33,7 @@ HRESULT CState_Player_Drink::Update(_float fDeltaTime)
 		return E_FAIL;
 	}
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
+		m_pBuffPart->Push_Buff(CBuffPart::BUFFID::REGENERATION);
 		m_pFSM->ChangeState(IDLE);
 	}
 	return S_OK;
@@ -76,6 +78,7 @@ HRESULT CState_Player_Drink::Initialize(void* pArg)
 	m_iSteveAnimStartIndex = { 4, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 36, m_iAdditionalAnimIndexMax.first };
 	State_Player_Drink_DESC* pDesc = static_cast<State_Player_Drink_DESC*>(pArg);
+	m_pBuffPart = m_pOwner->Find_PartObject<CBuffPart>("BUFF");
 
 	return S_OK;
 }
