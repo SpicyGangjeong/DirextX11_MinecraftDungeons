@@ -453,6 +453,12 @@ _matrix CLevel_EffectViewer::Calculate_InitialMatrix(_int iIndex)
 			XMMatrixRotationRollPitchYaw(XMConvertToRadians(180.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
 			XMMatrixTranslation(0.f, 0.f, 0.f);
 		break;
+	case 41:
+		matResult =
+			XMMatrixScaling(4.f, 4.f, 4.f) *
+			XMMatrixRotationRollPitchYaw(XMConvertToRadians(90.f), XMConvertToRadians(0.f), XMConvertToRadians(0.f)) *
+			XMMatrixTranslation(0.f, 0.f, 0.f);
+		break;
 	default:
 		matResult =
 			XMMatrixScaling(4.f, 4.f, 4.f) *
@@ -520,7 +526,11 @@ void CLevel_EffectViewer::Render_LoadOption()
 				m_pDiffuseSRVs = m_pGameInstance->Find_Textures(TEXT("Diffuse"));
 				m_pMaskingSRVs = m_pGameInstance->Find_Textures(TEXT("Masking"));
 				for (int i = 0; i < EFFECT_MESH_CNT; ++i) {
-					Assimp_Mesh_Load(m_szMeshPaths[i], i);
+					if (FAILED(Assimp_Mesh_Load(m_szMeshPaths[i], i))) {
+						assert(false);
+						GUI::End();
+						return ;
+					}
 				}
 			}
 		}

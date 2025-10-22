@@ -160,6 +160,7 @@
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
     <ClInclude Include="..\Public\CamPosition_Valtan.h" />
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
@@ -381,6 +382,7 @@
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
     <ClCompile Include="..\Private\CamPosition_Valtan.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />

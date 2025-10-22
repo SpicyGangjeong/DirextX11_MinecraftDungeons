@@ -83,6 +83,8 @@
 #include "EffectGroup_Valtan_Spin.h"
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Flamed.h"
+#include "ParticlePart.h"
 #include "BuffPart.h"
 #include "Attack_TrailObject.h"
 
@@ -184,6 +186,10 @@ HRESULT CLoader::Loading_For_Logo()
 	}
 	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
 		FX_ANIMMESH, VTXANIMMESH::Elements, VTXANIMMESH::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPointParticle.hlsl"),
+		FX_PARTICLE, VTX_POS_INSTANCE_PARTICLE::Elements, VTX_POS_INSTANCE_PARTICLE::iNumElements))) {
 		return E_FAIL;
 	}
 	D3D11_INPUT_ELEMENT_DESC CombinedDesc[VTXBLOCK::iNumElements + tagCHUNKBLOCK::iNumElements];
@@ -451,6 +457,12 @@ HRESULT CLoader::Loading_For_GamePlay()
 			return E_FAIL;
 		}
 	}
+	for (int i = 0; i < PARTICLE_VARIATION; ++i) {
+		_string strFileName = "../Bin/Resources/Effect/Particle/Elements/" + _string(CInfoInstance::GetInstance()->m_szParticleVariation[i]) + ".ptc";
+		if (FAILED(m_pGameInstance->Load_Particle(strFileName.c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[i])))) {
+			return E_FAIL;
+		}
+	}
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Add_Prototype<CFSMPart>(g_iStaticLevel, CFSMPart::Create(m_pDevice, m_pContext)))) {
@@ -612,7 +624,13 @@ HRESULT CLoader::Loading_For_GamePlay()
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CEffectGroup_Valtan_StrikeField::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Flamed>(g_iStaticLevel, CEffectGroup_Flamed::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CParticlePart>(g_iStaticLevel, CParticlePart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

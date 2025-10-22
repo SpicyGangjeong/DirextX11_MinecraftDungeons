@@ -238,9 +238,6 @@
     <Filter Include="02.Element\02.GameObject\EffectGroup\EffectPart">
       <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
     </Filter>
-    <Filter Include="03.Management\30.Shadow">
-      <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\02.GameObject\Parts">
       <UniqueIdentifier>{ad8b0138-ad5f-432c-a7b7-c6fa4dfcd3b4}</UniqueIdentifier>
     </Filter>
@@ -264,6 +261,9 @@
     </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Point">
       <UniqueIdentifier>{95b14741-0494-429e-82c8-7f6dc04adb0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\06.Shadow">
+      <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -856,7 +856,7 @@
       <Filter>02.Element\02.GameObject\EffectGroup</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Shadow.h">
-      <Filter>03.Management\30.Shadow</Filter>
+      <Filter>01.Utility\06.Shadow</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\BuffPart.h">
       <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
@@ -1092,7 +1092,7 @@
       <Filter>02.Element\02.GameObject\EffectGroup</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Shadow.cpp">
-      <Filter>03.Management\30.Shadow</Filter>
+      <Filter>01.Utility\06.Shadow</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\BuffPart.cpp">
       <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>

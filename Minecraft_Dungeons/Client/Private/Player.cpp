@@ -31,6 +31,7 @@
 #include "CamPosition_Player.h"
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
+#include "EffectGroup_Flamed.h"
 #include "TNT.h"
 #include "BuffPart.h"
 
@@ -316,7 +317,21 @@ HRESULT CPlayer::Ready_PartObjects()
 	{
 		CBuffPart::BUFFEFFECTS BuffEffects = {};
 		BuffEffects.pParentTransform = m_pTransformCom;
-		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) { Get_Dammage(fStrength, false); };
+		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) { 
+			Get_Dammage(fStrength, false);
+
+			{
+				CEffectGroup::EFFECTGROUP_DESC Desc = {};
+				Desc.vScale = { 1.f, 1.f, 1.f };
+				Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+				XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+				Desc.fMaximumLifeTime = Desc.fAnimDuration = 1.f;
+				Desc.fPlaySpeed = 1.f;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+					assert(false);
+				}
+			}
+		};
 		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this](_float fStrength) { m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), fStrength); };
 		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
 			return E_FAIL;

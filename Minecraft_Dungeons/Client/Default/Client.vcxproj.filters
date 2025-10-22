@@ -538,6 +538,9 @@
     <Filter Include="02.GameObjects\EffectGroups\32.Valtan_HammerFall">
       <UniqueIdentifier>{c018dc83-16cf-4af1-963a-988668fafab5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\52.Flamed">
+      <UniqueIdentifier>{84592e68-6581-4045-948b-b43b0b4094a8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1029,6 +1032,9 @@
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h">
       <Filter>02.GameObjects\EffectGroups\32.Valtan_HammerFall</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1517,6 +1523,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp">
       <Filter>02.GameObjects\EffectGroups\32.Valtan_HammerFall</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -73,6 +73,7 @@ private:
 		/*38*/	"../Bin/Resources/Effect/Meshes/fm_h_hammer_02_1.fbx",
 		/*39*/	"../Bin/Resources/Effect/Meshes/fm_r_cylinder_01_01_sm.fbx",
 		/*40*/	"../Bin/Resources/Effect/Meshes/fm_g_pillar_01.fbx",
+		/*41*/	"../Bin/Resources/Effect/Meshes/sm_n_decal_03.fbx",
 	};
 
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_MESH::END)] = {

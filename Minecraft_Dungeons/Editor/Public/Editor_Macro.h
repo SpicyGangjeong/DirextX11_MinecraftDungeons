@@ -64,7 +64,7 @@ namespace Editor {
 #define MODEL_CNT			21
 
 	// 바뀌면 Client도 수정해줘야함
-#define EFFECT_MESH_CNT		41		//EffectViewer.h->m_szMeshPaths, CalcPreTransform
+#define EFFECT_MESH_CNT		42		//EffectViewer.h->m_szMeshPaths, CalcPreTransform
 #define EFFECT_VARIATION	42		//Information.h->m_szEffectVariation
 #define EFFECT_GROUP_VARIATION 16	//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
 #define PARTICLE_VARIATION 1 // ParticleViewer.h

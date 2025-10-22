@@ -76,8 +76,12 @@ public:
 		/*38*/	/*38*/		"MN_Valtan_HammerFall_Crash",
 		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
 		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
+		/*41*/	/*41*/		"SK_Razer",
 	};
 
+	const char* const m_szParticleVariation[PARTICLE_VARIATION] = {
+		/*00*/	/*00*/		"BUFF_Fire",
+	};
 
 public:
 	HRESULT Update(_float fTimeDelta);
