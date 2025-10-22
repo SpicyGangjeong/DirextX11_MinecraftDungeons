@@ -215,6 +215,8 @@ public:
 		/*41*/	/*41*/		"SK_Razer",
 	};
 
+#pragma endregion
+#pragma region PARTICLEs
 	const char* const m_szParticleElementsPath = {
 		"../Bin/Resources/Effect/Particle/Elements/"
 	};

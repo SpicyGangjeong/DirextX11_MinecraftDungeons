@@ -18,6 +18,20 @@ void CParticlePart::Priority_Update(_float fTimeDelta)
 }
 void CParticlePart::Update(_float fTimeDelta)
 {
+	switch (m_iFuncIndex)
+	{
+	case 0:
+		m_pVIBuffer->Drop(fTimeDelta);
+		break;
+	case 1:
+		m_pVIBuffer->Spread(fTimeDelta);
+		break;
+	case 2:
+		m_pVIBuffer->Throw(fTimeDelta);
+		break;
+	default:
+		break;
+	}
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
@@ -41,7 +55,10 @@ HRESULT CParticlePart::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(m_iShaderPass))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pVIBuffer->Bind_Resources())) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBuffer->Render())) {
@@ -56,8 +73,6 @@ HRESULT CParticlePart::Initialize_Prototype()
 HRESULT CParticlePart::Initialize(void* pArg)
 {
 	m_pEffectGroup = static_cast<CEffectGroup*>(m_pOwner);
-	PARTICLEPART_DESC* pDesc = static_cast<PARTICLEPART_DESC*>(pArg);
-	m_iFuncIndex = pDesc->iFunc;
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -69,6 +84,9 @@ HRESULT CParticlePart::Initialize(void* pArg)
 
 HRESULT CParticlePart::Ready_Components(void* pArg)
 {
+	PARTICLEPART_DESC* pDesc = static_cast<PARTICLEPART_DESC*>(pArg);
+	m_iFuncIndex = pDesc->pParticleDesc->Info.iSelectedFunc;
+	m_iShaderPass = pDesc->pParticleDesc->Info.iSelectedShaderPassIndex;
 	{
 		CTransform::TRANSFORM_DESC Desc = {};
 		Desc.fRadius = 10.f;
@@ -81,14 +99,13 @@ HRESULT CParticlePart::Ready_Components(void* pArg)
 	{
 		/* Com_Shader */
 		if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel, &m_pShaderCom,
-			m_pGameInstance->Find_Shader_Effects(TEXT("FX_MESH"))))) {
+			m_pGameInstance->Find_Shader_Effects(TEXT("FX_PARTICLE"))))) {
 			return E_FAIL;
 		}
 	}
 	{
 		/* m_pVIBuffer */
-		if (FAILED(Add_Component<CVIBuffer_Instance_Point>("Main_CVIBuffer_Instance_Point", g_iStaticLevel, &m_pVIBuffer,
-			m_pGameInstance->Find_Shader_Effects(TEXT("FX_PARTICLE"))))) {
+		if (FAILED(Add_Component<CVIBuffer_Instance_Point>("Main_CVIBuffer_Instance_Point", g_iStaticLevel, &m_pVIBuffer, pDesc->pParticleDesc))) {
 			return E_FAIL;
 		}
 	}
@@ -111,13 +128,13 @@ HRESULT CParticlePart::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_vCamPosition", m_pGameInstance->Get_CamPosition(), sizeof(_float4)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_DiffuseTexture", 0))) {
+	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_DiffuseTexture", 0))) { // Diffuse
 		return E_FAIL;
 	}
-	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_MaskingTexture", 1))) {
+	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_MaskingTexture", 1))) { // Masking
 		return E_FAIL;
 	}
-	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_DisolveTexture", 2))) {
+	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_DisolveTexture", 2))) { // Disolve
 		return E_FAIL;
 	}
 	return S_OK;

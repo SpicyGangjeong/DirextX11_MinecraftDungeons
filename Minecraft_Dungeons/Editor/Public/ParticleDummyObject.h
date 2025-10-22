@@ -44,9 +44,6 @@ protected:
 	ID3D11ShaderResourceView* m_pMaskingSRV = { nullptr };
 	ID3D11ShaderResourceView* m_pDisolvingSRV = { nullptr };
 
-	_int m_iSelectedFunc = { PARTICLE_FUNC_VARIATION - 1};
-	_int m_iSelectedShaderPassIndex = { 0 };
-
 	_int m_iSelectedDiffuseTextureIndex = { 0 };
 	_int m_iSelectedMaskingTextureIndex = { 0 };
 	_int m_iSelectedDisolveTextureIndex = { 0 };

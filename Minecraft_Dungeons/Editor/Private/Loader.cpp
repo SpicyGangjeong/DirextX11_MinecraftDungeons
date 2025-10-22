@@ -30,8 +30,10 @@
 #include "EffectGroup_Razer.h"
 #include "ParticleDummyObject.h"
 #include "EffectParts.h"
+#include "ParticlePart.h"
 #include "NaviDot.h"
 #include "InfoInstance.h"
+#include "EffectGroup_Flamed.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -403,6 +405,15 @@ HRESULT CLoader::Loading_For_SkillStudio()
 			}
 		}
 	}
+	{
+		CInfoInstance* pInstance = CInfoInstance::GetInstance();
+		for (int i = 0; i < PARTICLE_VARIATION; ++i) {
+			_string strFileName = pInstance->m_szParticleElementsPath + _string(pInstance->m_szParticleVariation[i]) + ".ptc";
+			if (FAILED(m_pGameInstance->Load_Particle(strFileName.c_str(), CMyTools::ToWstring(pInstance->m_szParticleVariation[i])))) {
+				return E_FAIL;
+			}
+		}
+	}
 	
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowTrap>(g_iStaticLevel, CEffectGroup_ShadowTrap::Create(m_pDevice, m_pContext)))) {
@@ -450,7 +461,13 @@ HRESULT CLoader::Loading_For_SkillStudio()
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Razer>(g_iStaticLevel, CEffectGroup_Razer::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Flamed>(g_iStaticLevel, CEffectGroup_Flamed::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CParticlePart>(g_iStaticLevel, CParticlePart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CDummyCube>(g_iStaticLevel, CDummyCube::Create(m_pDevice, m_pContext)))) {

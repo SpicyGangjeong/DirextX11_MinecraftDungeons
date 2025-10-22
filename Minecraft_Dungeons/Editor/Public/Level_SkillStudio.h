@@ -26,21 +26,22 @@ private:
 	_bool	m_bReadyToCreate = { true };
 	_int	m_iSelectedSkill = { 0 };
 	const char* const m_szSkillNames[EFFECT_GROUP_VARIATION] = {
-		/*00*/ "ShadowTrap",
-		/*01*/ "GlowingBrand",
-		/*02*/ "Nightmare",
-		/*03*/ "DanceofFury",
-		/*04*/ "RageSpear",
-		/*05*/ "SilentSmasher",
-		/*06*/ "Eclipse_Cadenza",
-		/*07*/ "ShadowDot",
-		/*08*/ "TNT",
-		/*09*/ "Valtan_Spin",
-		/*10*/ "Valtan_Strike_Field",
-		/*11*/ "Portal",
-		/*12*/ "ReviveZone",
-		/*13*/ "Valtan_HammerFall",
-		/*14*/ "Razer",
+		/* 00 */ "ShadowTrap",
+		/* 01 */ "GlowingBrand",
+		/* 02 */ "Nightmare",
+		/* 03 */ "DanceofFury",
+		/* 04 */ "RageSpear",
+		/* 05 */ "SilentSmasher",
+		/* 06 */ "Eclipse_Cadenza",
+		/* 07 */ "ShadowDot",
+		/* 08 */ "TNT",
+		/* 09 */ "Valtan_Spin",
+		/* 10 */ "Valtan_Strike_Field",
+		/* 11 */ "Portal",
+		/* 12 */ "ReviveZone",
+		/* 13 */ "Valtan_HammerFall",
+		/* 14 */ "Razer",
+		/* 15 */ "Flamed",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

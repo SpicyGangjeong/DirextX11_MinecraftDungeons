@@ -166,6 +166,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
@@ -224,6 +225,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />

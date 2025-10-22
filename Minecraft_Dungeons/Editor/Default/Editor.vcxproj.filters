@@ -160,6 +160,9 @@
     <Filter Include="02.GameObjects\Dummy\ParticleDummyObject">
       <UniqueIdentifier>{a92962a1-2171-4d0b-becb-797a812b544c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\52.Flamed">
+      <UniqueIdentifier>{d4bca02f-6cc5-49ba-aba5-6dc10d2158c0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -324,6 +327,9 @@
     <ClInclude Include="..\Public\ParticleDummyObject.h">
       <Filter>02.GameObjects\Dummy\ParticleDummyObject</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -468,6 +474,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\ParticleDummyObject.cpp">
       <Filter>02.GameObjects\Dummy\ParticleDummyObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -6,8 +6,8 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CParticlePart final : public CPartObject
 {
 public:
-	typedef struct tagParticlePart_Desc{
-		_uint iFunc;
+	typedef struct tagParticlePart_Desc : public PARTOBJECT_DESC {
+		PARTICLE_DESC* pParticleDesc = { nullptr };
 	}PARTICLEPART_DESC;
 private:
 	CParticlePart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -25,7 +25,9 @@ private:
 	CVIBuffer_Instance_Point* m_pVIBuffer = { nullptr };
 	class CEffectGroup* m_pEffectGroup = { nullptr };
 	_uint m_iFuncIndex = { };
-	_bool m_bVisible = { false };
+	_uint m_iShaderPass = { };
+
+	_bool m_bVisible = { true };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

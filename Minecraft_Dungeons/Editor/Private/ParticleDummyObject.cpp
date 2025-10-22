@@ -20,7 +20,7 @@ void CParticleDummyObject::Priority_Update(_float fTimeDelta)
 void CParticleDummyObject::Update(_float fTimeDelta)
 {
 	if (nullptr != m_Info.pVB && nullptr != m_Info.pVBInstance) {
-		switch (m_iSelectedFunc)
+		switch (m_Info.iSelectedFunc)
 		{
 		case 0:
 			Drop(fTimeDelta);
@@ -94,9 +94,6 @@ HRESULT CParticleDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 		m_vLifeTime = m_Info.vLifeTime;
 		m_vSpeed = m_Info.vSpeed;
 		m_bIsLoop = m_Info.isLoop;
-
-		m_iSelectedFunc = m_Info.iSelectedFunc;
-		m_iSelectedShaderPassIndex = m_Info.iSelectedShaderPassIndex;
 	}
 	Initialize_VIBuffer();
 
@@ -419,7 +416,7 @@ void CParticleDummyObject::Throw(_float fTimeDelta)
 
 _int* CParticleDummyObject::Get_ShaderPassIndex()
 {
-	return &m_iSelectedShaderPassIndex;
+	return &m_Info.iSelectedShaderPassIndex;
 }
 
 void CParticleDummyObject::Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV)
@@ -496,7 +493,7 @@ void CParticleDummyObject::Describe_Entity()
 		if (GUI::Button("Regenerate")) {
 			Initialize_VIBuffer();
 		}
-		GUI::ListBox("SelectedFunc", &m_iSelectedFunc, m_szFuncs, PARTICLE_FUNC_VARIATION);
+		GUI::ListBox("SelectedFunc", &m_Info.iSelectedFunc, m_szFuncs, PARTICLE_FUNC_VARIATION);
 		GUI::SliderInt("iNumInstance", &m_iNumInstance, 0, 50);
 		GUI::DragFloat("Min<<vSize>>MAX", &m_vSize.x, 0.2f, 1.f, m_vSize.y); GUI::SameLine(); 
 		GUI::DragFloat("##MAXSize", &m_vSize.y, 0.2f, m_vSize.x, 10.f);
