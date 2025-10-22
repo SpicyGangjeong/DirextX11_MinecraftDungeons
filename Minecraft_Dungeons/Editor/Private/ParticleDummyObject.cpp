@@ -353,7 +353,7 @@ void CParticleDummyObject::Drop(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
@@ -380,7 +380,7 @@ void CParticleDummyObject::Spread(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
@@ -407,7 +407,7 @@ void CParticleDummyObject::Throw(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
@@ -494,10 +494,14 @@ void CParticleDummyObject::Describe_Entity()
 			Initialize_VIBuffer();
 		}
 		GUI::ListBox("SelectedFunc", &m_Info.iSelectedFunc, m_szFuncs, PARTICLE_FUNC_VARIATION);
-		GUI::SliderInt("iNumInstance", &m_iNumInstance, 0, 50);
-		GUI::DragFloat("Min<<vSize>>MAX", &m_vSize.x, 0.2f, 1.f, m_vSize.y); GUI::SameLine(); 
-		GUI::DragFloat("##MAXSize", &m_vSize.y, 0.2f, m_vSize.x, 10.f);
-		GUI::DragFloat3("vCenter", (_float*)&m_vCenter, 0.01f, -0.5f, 0.5f);
+		if (GUI::SliderInt("iNumInstance", &m_iNumInstance, 0, 50))
+		{
+			m_Info.iNumInstance = m_iNumInstance;
+			Initialize_VIBuffer();
+		}
+		GUI::DragFloat("Min<<vSize>>MAX", &m_vSize.x, 0.02f, 0.2f, m_vSize.y); GUI::SameLine(); 
+		GUI::DragFloat("##MAXSize", &m_vSize.y, 0.02f, m_vSize.x, 10.f);
+		GUI::DragFloat3("vCenter", (_float*)&m_vCenter, 0.01f, -3.5f, 3.5f);
 		GUI::DragFloat3("vRange", (_float*)&m_vRange, 0.02f, 1.f, 10.f);
 		GUI::DragFloat3("vPivot", (_float*)&m_vPivot, 0.01f, -1.5f, 1.5f);
 		GUI::DragFloat("Min<<vLifeTime>>MAX", &m_vLifeTime.x, 0.2f, 0.5f, m_vLifeTime.y); GUI::SameLine();

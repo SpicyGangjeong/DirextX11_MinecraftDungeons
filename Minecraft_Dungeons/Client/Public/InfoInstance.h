@@ -77,10 +77,12 @@ public:
 		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
 		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
 		/*41*/	/*41*/		"SK_Razer",
+		/*42*/	/*42*/		"EN_HealedCircle",
 	};
 
 	const char* const m_szParticleVariation[PARTICLE_VARIATION] = {
 		/*00*/	/*00*/		"BUFF_Fire",
+		/*01*/	/*01*/		"BUFF_Heal",
 	};
 
 public:

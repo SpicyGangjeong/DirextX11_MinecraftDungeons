@@ -42,6 +42,7 @@ private:
 		/* 13 */ "Valtan_HammerFall",
 		/* 14 */ "Razer",
 		/* 15 */ "Flamed",
+		/* 16 */ "Healed",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

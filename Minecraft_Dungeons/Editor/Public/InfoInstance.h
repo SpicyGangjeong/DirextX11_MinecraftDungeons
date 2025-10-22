@@ -202,7 +202,7 @@ public:
 		/*28*/	/*28*/		"SK_TNT_Sphere",
 		/*29*/	/*29*/		"MN_Valtan_Spin_Trail",
 		/*30*/	/*30*/		"MN_Valtan_StrikeField_Circle_0",
-		/*31*/	/*31*/		"MN_Valtan_StrikeField_Circle_1",
+		/*31*/	/*31*/		"MN_Valtan_StrikeField_Circle_1", // Flamed
 		/*32*/	/*32*/		"MN_Valtan_StrikeField_Crash",
 		/*33*/	/*33*/		"EN_Portal",
 		/*34*/	/*34*/		"EN_ReviveZone_Circle",
@@ -213,6 +213,7 @@ public:
 		/*39*/	/*39*/		"MN_Valtan_HammerFall_Hammer",
 		/*40*/	/*40*/		"MN_Valtan_HammerFall_Ring",
 		/*41*/	/*41*/		"SK_Razer",
+		/*42*/	/*42*/		"EN_HealedCircle",
 	};
 
 #pragma endregion
@@ -226,6 +227,7 @@ public:
 
 	const char* const m_szParticleVariation[PARTICLE_VARIATION] = {
 		/*00*/	/*00*/		"BUFF_Fire",
+		/*01*/	/*01*/		"BUFF_Heal",
 	};
 #pragma endregion
 	set<_string> m_PathObjectGroupMember;

@@ -32,6 +32,7 @@
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
 #include "EffectGroup_Flamed.h"
+#include "EffectGroup_Healed.h"
 #include "TNT.h"
 #include "BuffPart.h"
 
@@ -317,22 +318,48 @@ HRESULT CPlayer::Ready_PartObjects()
 	{
 		CBuffPart::BUFFEFFECTS BuffEffects = {};
 		BuffEffects.pParentTransform = m_pTransformCom;
-		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) { 
-			Get_Dammage(fStrength, false);
-
-			{
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() {
+				if (nullptr != m_pFlameEffect) {
+					m_pFlameEffect->Set_Dead();
+					SAFE_RELEASE(m_pFlameEffect);
+					assert(false);
+				}
 				CEffectGroup::EFFECTGROUP_DESC Desc = {};
 				Desc.vScale = { 1.f, 1.f, 1.f };
 				Desc.vEulerRadian = { 0.f, 0.f, 0.f };
 				XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
-				Desc.fMaximumLifeTime = Desc.fAnimDuration = 1.f;
+				Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
 				Desc.fPlaySpeed = 1.f;
-				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pFlameEffect))) {
 					assert(false);
 				}
-			}
-		};
-		BuffEffects.funcEffects[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this](_float fStrength) { m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), fStrength); };
+				SAFE_ADDREF(m_pFlameEffect);
+			};
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) {  Get_Dammage(fStrength, false); };
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Set_Dead(); SAFE_RELEASE(m_pFlameEffect); };
+
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() {
+				if (nullptr != m_pHealEffect) {
+					m_pHealEffect->Set_Dead();
+					SAFE_RELEASE(m_pHealEffect);
+					assert(false);
+				}
+				CEffectGroup::EFFECTGROUP_DESC Desc = {};
+				Desc.vScale = { 1.f, 1.f, 1.f };
+				Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+				XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+				Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+				Desc.fPlaySpeed = 1.f;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Healed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pHealEffect))) {
+					assert(false);
+				}
+				SAFE_ADDREF(m_pHealEffect);
+			};
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this](_float fStrength) {  m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), fStrength); };
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() { m_pHealEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() { m_pHealEffect->Set_Dead(); SAFE_RELEASE(m_pHealEffect); };
+
 		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
 			return E_FAIL;
 		}
@@ -678,6 +705,8 @@ void CPlayer::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pHealEffect);
+	SAFE_RELEASE(m_pFlameEffect);
 	SAFE_RELEASE(m_pTNT);
 	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);

@@ -19,7 +19,10 @@ private:
 public:
 	enum class BUFFID { FIRE, REGENERATION, END };
 	typedef struct tagBuffEffects : public PARTOBJECT_DESC {
-		function<void(_float)> funcEffects[ENUM_CLASS(BUFFID::END)];
+		function<void()>		funcEnterEvent[ENUM_CLASS(BUFFID::END)] = {};
+		function<void(_float)>	funcActiveEvent[ENUM_CLASS(BUFFID::END)] = {};
+		function<void()>		funcPassiveEvent[ENUM_CLASS(BUFFID::END)] = {};
+		function<void()>		funcEndEvent[ENUM_CLASS(BUFFID::END)] = {};
 	}BUFFEFFECTS;
 private:
 	static const BUFFINFO s_BuffInfo[ENUM_CLASS(BUFFID::END)];
@@ -42,7 +45,11 @@ public:
 
 private:
 	BUFFDESC m_Buffs[ENUM_CLASS(BUFFID::END)] = {};
-	function<void(_float)> m_funcEffects[ENUM_CLASS(BUFFID::END)];
+
+	function<void()>		m_funcEnterEvent[ENUM_CLASS(BUFFID::END)]		= {};
+	function<void(_float)>	m_funcActiveEvent[ENUM_CLASS(BUFFID::END)]		= {};
+	function<void()>		m_funcPassiveEvent[ENUM_CLASS(BUFFID::END)]		= {};
+	function<void()>		m_funcEndEvent[ENUM_CLASS(BUFFID::END)]			= {};
 
 private:
 	HRESULT Ready_Components(void* pArg);

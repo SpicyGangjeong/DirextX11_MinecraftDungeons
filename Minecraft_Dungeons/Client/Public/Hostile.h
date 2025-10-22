@@ -38,10 +38,13 @@ protected:
 	CNavigation*			m_pNavigationCom = { nullptr };
 	CBuffPart*				m_pBuffPart = { nullptr };
 	class CInfoInstance*	m_pInfoInstance = { nullptr };
+
+
+	class CEffectGroup_Flamed* m_pFlameEffect = { nullptr };
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	HRESULT Ready_PartObjects();
+	HRESULT			Ready_PartObjects();
 	void			ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta);
 	void			DropItem();
 public:

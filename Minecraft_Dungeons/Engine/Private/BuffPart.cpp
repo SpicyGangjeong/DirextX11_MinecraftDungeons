@@ -28,7 +28,10 @@ HRESULT CBuffPart::Initialize(void* pArg)
 {
 	BUFFEFFECTS* pEffects = static_cast<BUFFEFFECTS*>(pArg);
 	for (_int i = 0; i < ENUM_CLASS(BUFFID::END); ++i) {
-		m_funcEffects[i] = pEffects->funcEffects[i];
+		m_funcEnterEvent[i] = pEffects->funcEnterEvent[i];
+		m_funcActiveEvent[i] = pEffects->funcActiveEvent[i];
+		m_funcPassiveEvent[i] = pEffects->funcPassiveEvent[i];
+		m_funcEndEvent[i] = pEffects->funcEndEvent[i];
 	}
 
 	if (FAILED(__super::Initialize(pArg))) {
@@ -65,10 +68,16 @@ HRESULT CBuffPart::Render_Shadow()
 
 HRESULT CBuffPart::Push_Buff(BUFFID eID)
 {
-	if (nullptr == m_funcEffects[ENUM_CLASS(eID)]) {
+	_uint iBuffIndex = ENUM_CLASS(eID);
+	if (nullptr == m_funcActiveEvent[iBuffIndex]) {
 		return E_FAIL;
 	}
-	m_Buffs[ENUM_CLASS(eID)].iRemainingTick = CBuffPart::s_BuffInfo[ENUM_CLASS(eID)].iMaximumTick + 1;
+	if (0 == m_Buffs[iBuffIndex].iRemainingTick) {
+		if (nullptr != m_funcEnterEvent[iBuffIndex]) {
+			m_funcEnterEvent[iBuffIndex]();
+		}
+	}
+	m_Buffs[iBuffIndex].iRemainingTick = CBuffPart::s_BuffInfo[iBuffIndex].iMaximumTick + 1;
 
 	return S_OK;
 }
@@ -86,14 +95,23 @@ HRESULT CBuffPart::Bind_ShaderResources()
 HRESULT CBuffPart::Apply_Buff(_float fTimeDelta)
 {
 	for (_uint iIndex = 0; iIndex < ENUM_CLASS(CBuffPart::BUFFID::END); ++iIndex) {
-		if (m_Buffs[iIndex].iRemainingTick == 0) {
+		if (0 == m_Buffs[iIndex].iRemainingTick) {
 			continue;
 		}
+		if (nullptr != m_funcPassiveEvent[iIndex]) {
+			m_funcPassiveEvent[iIndex]();
+		}
 		m_Buffs[iIndex].fRemainingTime -= fTimeDelta;
-		if (m_Buffs[iIndex].fRemainingTime <= 0.f) {
+		if (0.f >= m_Buffs[iIndex].fRemainingTime) {
 			m_Buffs[iIndex].fRemainingTime = CBuffPart::s_BuffInfo[iIndex].fTickInterval;
+			m_funcActiveEvent[iIndex](CBuffPart::s_BuffInfo[iIndex].fBuffStrength);
+
 			m_Buffs[iIndex].iRemainingTick--;
-			m_funcEffects[iIndex](CBuffPart::s_BuffInfo[iIndex].fBuffStrength);
+			if (0 == m_Buffs[iIndex].iRemainingTick) {
+				if (nullptr != m_funcEndEvent[iIndex]) {
+					m_funcEndEvent[iIndex]();
+				}
+			}
 		}
 	}
 	return S_OK;

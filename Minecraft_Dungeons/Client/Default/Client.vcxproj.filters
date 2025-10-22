@@ -541,6 +541,9 @@
     <Filter Include="02.GameObjects\EffectGroups\52.Flamed">
       <UniqueIdentifier>{84592e68-6581-4045-948b-b43b0b4094a8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\53.Healed">
+      <UniqueIdentifier>{8b95ebd8-c110-4b42-8b8b-1c9e92e0dc0c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1035,6 +1038,9 @@
     <ClInclude Include="..\Public\EffectGroup_Flamed.h">
       <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Healed.h">
+      <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1526,6 +1532,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Flamed.cpp">
       <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp">
+      <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

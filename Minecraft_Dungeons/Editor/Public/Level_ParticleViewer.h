@@ -34,7 +34,7 @@ private:
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_PARTICLE::END)] = {
 		"EXPLOSION",
 	};
-	class CParticleDummyObject* m_pParticle = { nullptr };
+	class CParticleDummyObject*			m_pParticle = { nullptr };
 	vector<ID3D11ShaderResourceView*>*	m_pDiffuseSRVs = {};
 	vector<ID3D11ShaderResourceView*>*	m_pMaskingSRVs = {};
 	vector<ID3D11ShaderResourceView*>*	m_pDisolvingSRVs = {};
@@ -45,7 +45,7 @@ private:
 	_int								m_iMaskingTextureIndex = { 0 };
 	_int								m_iDisolveTextureIndex = { 0 };
 private:
-	_int		m_iParticleName = { EFFECT_VARIATION - 1 };
+	_int		m_iParticleName = { PARTICLE_VARIATION - 1 };
 
 private:
 	virtual HRESULT Initialize() override;

@@ -70,9 +70,9 @@ namespace Client {
 #define SKILL_SIZE			32
 
 //#define EFFECT_MESH_CNT		40	
-#define EFFECT_VARIATION	42		//InfoInstance.h->m_szEffectVariation
+#define EFFECT_VARIATION	43			//InfoInstance.h->m_szEffectVariation
 //#define EFFECT_GROUP_VARIATION 14	
-#define PARTICLE_VARIATION 1 // ParticleViewer.h
+#define PARTICLE_VARIATION 2			// InfoInstance.h->m_szParticleVariation
 #define PARTICLE_FUNC_VARIATION  3
 #pragma endregion
 }

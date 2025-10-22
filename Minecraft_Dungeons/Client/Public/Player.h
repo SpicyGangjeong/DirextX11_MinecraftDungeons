@@ -67,6 +67,9 @@ private:
 	class CTNT*								m_pTNT = { nullptr };
 	class CInfoInstance*					m_pInfoInstance = { nullptr };
 
+	class CEffectGroup_Flamed*				m_pFlameEffect = { nullptr };
+	class CEffectGroup_Healed*				m_pHealEffect = { nullptr };
+
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;

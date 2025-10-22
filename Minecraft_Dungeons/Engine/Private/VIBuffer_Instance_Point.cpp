@@ -275,7 +275,7 @@ void CVIBuffer_Instance_Point::Drop(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
@@ -302,7 +302,7 @@ void CVIBuffer_Instance_Point::Spread(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
@@ -329,7 +329,7 @@ void CVIBuffer_Instance_Point::Throw(_float fTimeDelta)
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_pInstanceVertices[m_pGameInstance->Random_Int(0, m_iNumInstance)].vTranslation;
 		}
 	}
 
