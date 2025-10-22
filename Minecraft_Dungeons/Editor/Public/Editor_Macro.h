@@ -18,6 +18,7 @@ namespace Editor {
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 #define FX_CELL				TEXT("FX_CELL")
 #define FX_DEFERRED			TEXT("FX_DEFFERED")
+#define FX_PARTICLE			TEXT("FX_PARTICLE")
 
 #pragma endregion
 #pragma region MACRO_PROTOTYPE
@@ -67,6 +68,7 @@ namespace Editor {
 #define EFFECT_VARIATION	42		//Information.h->m_szEffectVariation
 #define EFFECT_GROUP_VARIATION 15	//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
 #define PARTICLE_VARIATION 1 // ParticleViewer.h
+#define PARTICLE_FUNC_VARIATION  3
 
 #pragma endregion
 }

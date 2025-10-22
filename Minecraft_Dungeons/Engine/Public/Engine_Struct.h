@@ -140,6 +140,19 @@ typedef struct tagVertexAnimationMesh
 	};
 }VTXANIMMESH;
 
+typedef struct tagVertexPosInstanceParticleDesc
+{
+	static constexpr unsigned int					iNumElements = { 6 };
+	static constexpr D3D11_INPUT_ELEMENT_DESC		Elements[] = {
+		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
+
+		{ "WORLD", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, 0, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+		{ "WORLD", 1, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, 16, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+		{ "WORLD", 2, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, 32, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+		{ "WORLD", 3, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, 48, D3D11_INPUT_PER_INSTANCE_DATA, 1 },
+		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 1, 64, D3D11_INPUT_PER_INSTANCE_DATA, 1 }
+	};
+}VTX_POS_INSTANCE_PARTICLE;
 
 typedef struct tagVertexBlock
 {
@@ -234,6 +247,11 @@ typedef struct tagEffectResourcesPaths {
 	_char	szDiffuseTexturePath[MAX_PATH] = {};
 	_char	szMaskingTexturePath[MAX_PATH] = {};
 }EFFECT_RESOURCES_PATHS;
+typedef struct tagParticleResourcesPaths {
+	_char	szDiffuseTexturePath[MAX_PATH] = {};
+	_char	szMaskingTexturePath[MAX_PATH] = {};
+	_char	szDisolvingTexturePath[MAX_PATH] = {};
+}PARTICLE_RESOURCES_PATHS;
 
 struct EFFECT_RESOURCES {
 	class CMesh* pMesh = { nullptr };
@@ -248,27 +266,33 @@ struct EFFECT_DESC {
 
 typedef struct tagParticleInformationDesc {
 	/* VIBuffer */
-	ID3D11Buffer*				m_pVB = {};
-	_float3*					m_pVertexPositions = {};
-	_uint						m_iNumVertexBuffers = {};
-	_uint						m_iNumVertices = {};
-	_uint						m_iVertexStride = {};
-	D3D11_PRIMITIVE_TOPOLOGY	m_ePrimitive = {};
+	ID3D11Buffer*				pVB = {};
+	_float3*					pVertexPositions = {};
+	_uint						iNumVertexBuffers = {};
+	_uint						iNumVertices = {};
+	_uint						iVertexStride = {};
+	D3D11_PRIMITIVE_TOPOLOGY	ePrimitive = {};
 
 	/* VIBuffer_Instance */
-	ID3D11Buffer*				m_pVBInstance = { nullptr };
-	D3D11_BUFFER_DESC			m_InstanceBufferDesc = {};
-	D3D11_SUBRESOURCE_DATA		m_InstanceInitialDesc = {};
-	_uint						m_iInstanceStride = {};
-	_uint						m_iNumInstance = {};
-	_uint						m_iNumIndexPerInstance = {};
+	ID3D11Buffer*				pVBInstance = { nullptr };
+	D3D11_BUFFER_DESC			InstanceBufferDesc = {};
+	D3D11_SUBRESOURCE_DATA		InstanceInitialDesc = {};
+	_uint						iInstanceStride = {};
+	_uint						iNumInstance = {};
+	_uint						iNumIndexPerInstance = {};
 
 	/* VIBuffer_Instance_Point */
-	VTX_INSTANCE_PARTICLE*		m_pInstanceVertices = { nullptr };
+	VTX_INSTANCE_PARTICLE*		pInstanceVertices = { nullptr };
 
-	_float3						m_vPivot = {};
-	_float*						m_pSpeeds = { nullptr };
-	_bool						m_isLoop = { false };
+	_float3						vPivot = {};
+	_float*						pSpeeds = { nullptr };
+	_bool						isLoop = { false };
+
+	_float2						vSize = {};
+	_float3						vCenter = {};
+	_float3						vRange = {};
+	_float2						vLifeTime;
+	_float2						vSpeed;
 }PARTICLE_INFO_DESC;
 
 struct PARTICLE_DESC {

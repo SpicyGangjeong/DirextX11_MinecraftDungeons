@@ -25,11 +25,25 @@ private:
 	_bool			m_bReadyToCreate = { false };
 	_bool			m_bWelcome = { true };
 	_string			item_Log = "LOG\n";
+	const char* const m_szTexturePaths[3] = {
+		"../Bin/Resources/Effect/Particle/Sprite/Diffuse/",
+		"../Bin/Resources/Effect/Particle/Sprite/Mask/",
+		"../Bin/Resources/Effect/Particle/Sprite/Disolve/",
+	};
 
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_PARTICLE::END)] = {
 		"EXPLOSION",
 	};
 	class CParticleDummyObject* m_pParticle = { nullptr };
+	vector<ID3D11ShaderResourceView*>*	m_pDiffuseSRVs = {};
+	vector<ID3D11ShaderResourceView*>*	m_pMaskingSRVs = {};
+	vector<ID3D11ShaderResourceView*>*	m_pDisolvingSRVs = {};
+	vector<_string>						m_DiffuseTextureNames = {};
+	vector<_string>						m_MaskingTextureNames = {};
+	vector<_string>						m_DisolvingTextureNames = {};
+	_int								m_iDiffuseTextureIndex = { 0 };
+	_int								m_iMaskingTextureIndex = { 0 };
+	_int								m_iDisolveTextureIndex = { 0 };
 private:
 	_int		m_iParticleName = { EFFECT_VARIATION - 1 };
 

@@ -22,6 +22,7 @@ namespace Client {
 #define FX_CUBEMESH			TEXT("FX_CUBEMESH")
 #define FX_CELL				TEXT("FX_CELL")
 #define FX_DEFERRED			TEXT("FX_DEFFERED")
+#define FX_PARTICLE			TEXT("FX_PARTICLE")
 
 #pragma endregion
 

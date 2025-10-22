@@ -154,6 +154,10 @@ HRESULT CLoader::Loading_For_Logo()
 		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPointParticle.hlsl"), 
+		FX_PARTICLE, VTX_POS_INSTANCE_PARTICLE::Elements, VTX_POS_INSTANCE_PARTICLE::iNumElements))) {
+		return E_FAIL;
+	}
 
 	D3D11_INPUT_ELEMENT_DESC CombinedDesc[VTXBLOCK::iNumElements + tagCHUNKBLOCK::iNumElements];
 	memcpy(CombinedDesc, VTXBLOCK::Elements, sizeof(VTXBLOCK::Elements));
@@ -463,6 +467,27 @@ HRESULT CLoader::Loading_For_Particle()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Particle/Sprite/Diffuse/"), TEXT("Paricle_Sprites_Diffuses"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Particle/Sprite/Mask/"), TEXT("Paricle_Sprites_Maskings"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Particle/Sprite/Disolve/"), TEXT("Paricle_Sprites_Disolving"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Paricle_Sprites_Diffuses"), "../Bin/Resources/Effect/Particle/Sprite/Diffuse/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Paricle_Sprites_Maskings"), "../Bin/Resources/Effect/Particle/Sprite/Mask/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Paricle_Sprites_Disolving"), "../Bin/Resources/Effect/Particle/Sprite/Disolve/"))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {

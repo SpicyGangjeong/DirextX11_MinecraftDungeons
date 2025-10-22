@@ -82,12 +82,64 @@ void CLevel_ParticleViewer::Render_LoadOption()
 {
 	GUI::Begin("ParticleOption");
 	if (nullptr != m_pParticle) {
+		GUI::PushItemWidth(350.f);
+		{
+			if (GUI::ListBox("##PASS", m_pParticle->Get_ShaderPassIndex(), m_szShaderPassKeys, ENUM_CLASS(SHADER_PASS_PARTICLE::END))) {
 
+			}
+
+			GUI::BeginChild("##DIFFUSE", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+			{
+				_uint iCurrentCol = 0;
+				for (_uint i = 0; i < m_pDiffuseSRVs->size(); ++i) {
+					if (GUI::ImageButton(m_DiffuseTextureNames[i].c_str(), (*m_pDiffuseSRVs)[i], { 64, 64 })) {
+						m_iDiffuseTextureIndex = i;
+						m_pParticle->Set_DiffuseTexturePath((m_szTexturePaths[0] + m_DiffuseTextureNames[m_iDiffuseTextureIndex]).c_str(), (*m_pDiffuseSRVs)[m_iDiffuseTextureIndex]);
+					}
+					if (iCurrentCol < 3) { GUI::SameLine(); ++iCurrentCol; }
+					else { iCurrentCol = 0; }
+				}
+			}
+			GUI::EndChild();
+			GUI::BeginChild("##MASK", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+			{
+				_uint iCurrentCol = 0;
+				for (_uint i = 0; i < m_pMaskingSRVs->size(); ++i) {
+					if (GUI::ImageButton(m_MaskingTextureNames[i].c_str(), (*m_pMaskingSRVs)[i], { 64, 64 })) {
+						m_iMaskingTextureIndex = i;
+						m_pParticle->Set_MaskingTexturePath((m_szTexturePaths[1] + m_MaskingTextureNames[m_iMaskingTextureIndex]).c_str(), (*m_pMaskingSRVs)[m_iMaskingTextureIndex]);
+					}
+					if (iCurrentCol < 3) { GUI::SameLine(); ++iCurrentCol; }
+					else { iCurrentCol = 0; }
+				}
+			}
+			GUI::EndChild();
+			GUI::BeginChild("##DISOLVE", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+			{
+				_uint iCurrentCol = 0;
+				for (_uint i = 0; i < m_pDisolvingSRVs->size(); ++i) {
+					if (GUI::ImageButton(m_DisolvingTextureNames[i].c_str(), (*m_pDisolvingSRVs)[i], { 64, 64 })) {
+						m_iDisolveTextureIndex = i;
+						m_pParticle->Set_DisolvingTexturePath((m_szTexturePaths[2] + m_DisolvingTextureNames[m_iDisolveTextureIndex]).c_str(), (*m_pDisolvingSRVs)[m_iDisolveTextureIndex]);
+					}
+					if (iCurrentCol < 3) { GUI::SameLine(); ++iCurrentCol; }
+					else { iCurrentCol = 0; }
+				}
+			}
+			GUI::EndChild();
+		}
+		GUI::PopItemWidth();
 	}
 	else {
 		if (false == m_bReadyToCreate) {
-			if (GUI::Button("Assimp_Load")) {
+			if (GUI::Button("Load")) {
 				m_bReadyToCreate = true;
+				m_DiffuseTextureNames = *m_pGameInstance->Find_FileNames(TEXT("Paricle_Sprites_Diffuses"));
+				m_MaskingTextureNames = *m_pGameInstance->Find_FileNames(TEXT("Paricle_Sprites_Maskings"));
+				m_DisolvingTextureNames = *m_pGameInstance->Find_FileNames(TEXT("Paricle_Sprites_Disolving"));
+				m_pDiffuseSRVs = m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Diffuses"));
+				m_pMaskingSRVs = m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Maskings"));
+				m_pDisolvingSRVs = m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Disolving"));
 			}
 		}
 		else {

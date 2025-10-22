@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "EffectDummyObject.h"
 #include "GameInstance.h"
+#include "ParticleDummyObject.h"
 
 CEffectDummyObject::CEffectDummyObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
