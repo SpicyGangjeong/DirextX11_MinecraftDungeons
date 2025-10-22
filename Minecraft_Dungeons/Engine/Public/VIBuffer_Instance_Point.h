@@ -12,6 +12,7 @@ private:
 	virtual ~CVIBuffer_Instance_Point() = default;
 
 public:
+	virtual HRESULT Bind_SRV(class CShader* pShader, const _char* pConstantName, _uint iIndex);
 	virtual HRESULT Bind_Resources() override;
 	virtual HRESULT Render() override;
 public:
@@ -22,7 +23,7 @@ public:
 
 private:
 	VTX_INSTANCE_PARTICLE*	m_pInstanceVertices = { nullptr };
-
+	PARTICLE_RESOURCES		m_Resources = { };
 	_float3					m_vPivot = {};
 	_float*					m_pSpeeds = { nullptr };
 	_bool					m_isLoop = { false };
@@ -30,6 +31,7 @@ private:
 private:
 	virtual HRESULT			Initialize_Prototype() override;
 	virtual HRESULT			Initialize(void* pArg) override;
+	ID3D11ShaderResourceView* Get_SRV(_uint iIndex);
 
 public:
 	static CVIBuffer_Instance_Point* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

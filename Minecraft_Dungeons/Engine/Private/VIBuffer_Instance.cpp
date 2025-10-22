@@ -9,14 +9,7 @@ CVIBuffer_Instance::CVIBuffer_Instance(ID3D11Device* pDevice, ID3D11DeviceContex
 
 CVIBuffer_Instance::CVIBuffer_Instance(const CVIBuffer_Instance& rhs)
 	: CVIBuffer(rhs)
-	, m_pVBInstance{ rhs.m_pVBInstance }
-	, m_InstanceBufferDesc{ rhs.m_InstanceBufferDesc }
-	, m_InstanceInitialDesc{ rhs.m_InstanceInitialDesc }
-	, m_iInstanceStride{ rhs.m_iInstanceStride }
-	, m_iNumInstance{ rhs.m_iNumInstance }
-	, m_iNumIndexPerInstance{ rhs.m_iNumIndexPerInstance }
 {
-	SAFE_ADDREF(m_pVBInstance);
 }
 
 HRESULT CVIBuffer_Instance::Bind_Resources()
@@ -56,5 +49,4 @@ void CVIBuffer_Instance::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pVBInstance);
 }

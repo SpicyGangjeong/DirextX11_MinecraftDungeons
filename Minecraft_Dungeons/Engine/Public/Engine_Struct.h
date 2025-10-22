@@ -291,12 +291,21 @@ typedef struct tagParticleInformationDesc {
 	_float2						vSize = {};
 	_float3						vCenter = {};
 	_float3						vRange = {};
-	_float2						vLifeTime;
-	_float2						vSpeed;
+	_float2						vLifeTime = {  };
+	_float2						vSpeed = {  };
+	_int						iSelectedFunc = {  };
+	_int						iSelectedShaderPassIndex = {  };
 }PARTICLE_INFO_DESC;
+
+struct PARTICLE_RESOURCES {
+	ID3D11ShaderResourceView* pDiffuseSRV = { nullptr };
+	ID3D11ShaderResourceView* pMaskingSRV = { nullptr };
+	ID3D11ShaderResourceView* pDisolveSRV = { nullptr };
+};
 
 struct PARTICLE_DESC {
 	PARTICLE_INFO_DESC Info{};
+	PARTICLE_RESOURCES Resources{};
 };
 
 NS_END

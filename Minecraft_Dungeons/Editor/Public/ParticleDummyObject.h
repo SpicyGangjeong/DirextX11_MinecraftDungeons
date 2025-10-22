@@ -37,7 +37,7 @@ public:
 
 protected:
 	CShader* m_pShaderCom = { nullptr };
-	PARTICLE_DESC m_Desc = {};
+	PARTICLE_INFO_DESC m_Info = {};
 	PARTICLE_RESOURCES_PATHS m_Paths = {};
 
 	ID3D11ShaderResourceView* m_pDiffuseSRV = { nullptr };
@@ -57,10 +57,10 @@ protected:
 	_float2		m_vSize = {};
 	_float3		m_vCenter = {};
 	_float3		m_vRange = {};
-	_float3		m_vPivot;
-	_float2		m_vLifeTime;
-	_float2		m_vSpeed;
-	_bool		m_bIsLoop;
+	_float3		m_vPivot = {};
+	_float2		m_vLifeTime = {};
+	_float2		m_vSpeed = {};
+	_bool		m_bIsLoop = {};
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

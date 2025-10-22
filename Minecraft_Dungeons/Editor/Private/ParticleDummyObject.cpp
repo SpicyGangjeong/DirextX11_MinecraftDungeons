@@ -19,7 +19,7 @@ void CParticleDummyObject::Priority_Update(_float fTimeDelta)
 }
 void CParticleDummyObject::Update(_float fTimeDelta)
 {
-	if (nullptr != m_Desc.Info.pVB && nullptr != m_Desc.Info.pVBInstance) {
+	if (nullptr != m_Info.pVB && nullptr != m_Info.pVBInstance) {
 		switch (m_iSelectedFunc)
 		{
 		case 0:
@@ -60,22 +60,22 @@ HRESULT CParticleDummyObject::Render()
 
 HRESULT CParticleDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	PARTICLE_DESC Desc = m_Desc;
+	PARTICLE_INFO_DESC Info = m_Info;
 	PARTICLE_RESOURCES_PATHS Paths = m_Paths;
 	{
-		Desc.Info.pVertexPositions = nullptr;
-		Desc.Info.pInstanceVertices = nullptr;
-		Desc.Info.pSpeeds = nullptr;
-		Desc.Info.pVB = nullptr;
-		Desc.Info.pVBInstance = nullptr;
+		Info.pVertexPositions = nullptr;
+		Info.pInstanceVertices = nullptr;
+		Info.pSpeeds = nullptr;
+		Info.pVB = nullptr;
+		Info.pVBInstance = nullptr;
 	}
-	WriteFile(hFile, &Desc, sizeof(PARTICLE_DESC), &dwByte, nullptr);
+	WriteFile(hFile, &Info, sizeof(PARTICLE_INFO_DESC), &dwByte, nullptr);
 	WriteFile(hFile, &Paths, sizeof(PARTICLE_RESOURCES_PATHS), &dwByte, nullptr);
 	return S_OK;
 }
 HRESULT CParticleDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
-	if (!ReadFile(hFile, &m_Desc, sizeof(PARTICLE_DESC), &dwByte, nullptr)) {
+	if (!ReadFile(hFile, &m_Info, sizeof(PARTICLE_INFO_DESC), &dwByte, nullptr)) {
 		return E_FAIL;
 	}
 	if (!ReadFile(hFile, &m_Paths, sizeof PARTICLE_RESOURCES_PATHS, &dwByte, nullptr)) {
@@ -86,14 +86,17 @@ HRESULT CParticleDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	m_pGameInstance->Load_SRV(m_Paths.szMaskingTexturePath, &m_pMaskingSRV);
 	m_pGameInstance->Load_SRV(m_Paths.szDisolvingTexturePath, &m_pDisolvingSRV);
 	{
-		m_iNumInstance = m_Desc.Info.iNumInstance;
-		m_vSize = m_Desc.Info.vSize;
-		m_vCenter = m_Desc.Info.vCenter;
-		m_vRange = m_Desc.Info.vRange;
-		m_vPivot = m_Desc.Info.vPivot;
-		m_vLifeTime = m_Desc.Info.vLifeTime;
-		m_vSpeed = m_Desc.Info.vSpeed;
-		m_bIsLoop = m_Desc.Info.isLoop;
+		m_iNumInstance = m_Info.iNumInstance;
+		m_vSize = m_Info.vSize;
+		m_vCenter = m_Info.vCenter;
+		m_vRange = m_Info.vRange;
+		m_vPivot = m_Info.vPivot;
+		m_vLifeTime = m_Info.vLifeTime;
+		m_vSpeed = m_Info.vSpeed;
+		m_bIsLoop = m_Info.isLoop;
+
+		m_iSelectedFunc = m_Info.iSelectedFunc;
+		m_iSelectedShaderPassIndex = m_Info.iSelectedShaderPassIndex;
 	}
 	Initialize_VIBuffer();
 
@@ -118,40 +121,40 @@ HRESULT CParticleDummyObject::Initialize(void* pArg)
 void CParticleDummyObject::Initialize_VIBuffer()
 {
 	{
-		Safe_Delete_Array(m_Desc.Info.pVertexPositions);
-		Safe_Delete_Array(m_Desc.Info.pInstanceVertices);
-		Safe_Delete_Array(m_Desc.Info.pSpeeds);
-		SAFE_RELEASE(m_Desc.Info.pVB);
-		SAFE_RELEASE(m_Desc.Info.pVBInstance);
+		Safe_Delete_Array(m_Info.pVertexPositions);
+		Safe_Delete_Array(m_Info.pInstanceVertices);
+		Safe_Delete_Array(m_Info.pSpeeds);
+		SAFE_RELEASE(m_Info.pVB);
+		SAFE_RELEASE(m_Info.pVBInstance);
 	}
 
-	m_Desc.Info.iNumVertexBuffers = 2;
-	m_Desc.Info.iNumVertices = 1;
-	m_Desc.Info.iVertexStride = sizeof(VTXPOS);
+	m_Info.iNumVertexBuffers = 2;
+	m_Info.iNumVertices = 1;
+	m_Info.iVertexStride = sizeof(VTXPOS);
 
-	m_Desc.Info.ePrimitive = D3D_PRIMITIVE_TOPOLOGY_POINTLIST;
+	m_Info.ePrimitive = D3D_PRIMITIVE_TOPOLOGY_POINTLIST;
 
 #pragma region VERTEX_BUFFER
 	D3D11_BUFFER_DESC		VBDesc{};
-	VBDesc.ByteWidth = m_Desc.Info.iVertexStride * m_Desc.Info.iNumVertices;
+	VBDesc.ByteWidth = m_Info.iVertexStride * m_Info.iNumVertices;
 	VBDesc.Usage = D3D11_USAGE_DEFAULT;
 	VBDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	VBDesc.StructureByteStride = m_Desc.Info.iVertexStride;
+	VBDesc.StructureByteStride = m_Info.iVertexStride;
 	VBDesc.CPUAccessFlags = 0;
 	VBDesc.MiscFlags = 0;
 
-	VTXPOS* pVertices = new VTXPOS[m_Desc.Info.iNumVertices];
-	ZeroMemory(pVertices, sizeof(VTXPOS) * m_Desc.Info.iNumVertices);
+	VTXPOS* pVertices = new VTXPOS[m_Info.iNumVertices];
+	ZeroMemory(pVertices, sizeof(VTXPOS) * m_Info.iNumVertices);
 
-	m_Desc.Info.pVertexPositions = new _float3[m_Desc.Info.iNumVertices];
-	ZeroMemory(m_Desc.Info.pVertexPositions, sizeof(_float3) * m_Desc.Info.iNumVertices);
+	m_Info.pVertexPositions = new _float3[m_Info.iNumVertices];
+	ZeroMemory(m_Info.pVertexPositions, sizeof(_float3) * m_Info.iNumVertices);
 
-	m_Desc.Info.pVertexPositions[0] = pVertices[0].vPosition = _float3(0.0f, 0.0f, 0.f);
+	m_Info.pVertexPositions[0] = pVertices[0].vPosition = _float3(0.0f, 0.0f, 0.f);
 
 	D3D11_SUBRESOURCE_DATA	InitialVBData{};
 	InitialVBData.pSysMem = pVertices;
 
-	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_Desc.Info.pVB))) {
+	if (FAILED(m_pDevice->CreateBuffer(&VBDesc, &InitialVBData, &m_Info.pVB))) {
 		assert(false);
 	}
 
@@ -160,57 +163,57 @@ void CParticleDummyObject::Initialize_VIBuffer()
 #pragma endregion
 
 #pragma region INSTANCE_BUFFER
-	m_Desc.Info.vPivot = m_vPivot;
-	m_Desc.Info.isLoop = m_bIsLoop;
-	m_Desc.Info.iNumInstance = m_iNumInstance;
-	m_Desc.Info.iInstanceStride = sizeof(VTX_INSTANCE_PARTICLE);
-	m_Desc.Info.iNumIndexPerInstance = 6;
+	m_Info.vPivot = m_vPivot;
+	m_Info.isLoop = m_bIsLoop;
+	m_Info.iNumInstance = m_iNumInstance;
+	m_Info.iInstanceStride = sizeof(VTX_INSTANCE_PARTICLE);
+	m_Info.iNumIndexPerInstance = 6;
 
-	m_Desc.Info.InstanceBufferDesc.ByteWidth = m_Desc.Info.iInstanceStride * m_iNumInstance;
-	m_Desc.Info.InstanceBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
-	m_Desc.Info.InstanceBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-	m_Desc.Info.InstanceBufferDesc.StructureByteStride = m_Desc.Info.iInstanceStride;
-	m_Desc.Info.InstanceBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-	m_Desc.Info.InstanceBufferDesc.MiscFlags = 0;
+	m_Info.InstanceBufferDesc.ByteWidth = m_Info.iInstanceStride * m_iNumInstance;
+	m_Info.InstanceBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+	m_Info.InstanceBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+	m_Info.InstanceBufferDesc.StructureByteStride = m_Info.iInstanceStride;
+	m_Info.InstanceBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	m_Info.InstanceBufferDesc.MiscFlags = 0;
 
-	m_Desc.Info.pInstanceVertices = new VTX_INSTANCE_PARTICLE[m_Desc.Info.iNumInstance];
-	ZeroMemory(m_Desc.Info.pInstanceVertices, sizeof(VTX_INSTANCE_PARTICLE) * m_Desc.Info.iNumInstance);
+	m_Info.pInstanceVertices = new VTX_INSTANCE_PARTICLE[m_Info.iNumInstance];
+	ZeroMemory(m_Info.pInstanceVertices, sizeof(VTX_INSTANCE_PARTICLE) * m_Info.iNumInstance);
 
-	m_Desc.Info.pSpeeds = new _float[m_Desc.Info.iNumInstance];
-	ZeroMemory(m_Desc.Info.pSpeeds, sizeof(_float) * m_Desc.Info.iNumInstance);
+	m_Info.pSpeeds = new _float[m_Info.iNumInstance];
+	ZeroMemory(m_Info.pSpeeds, sizeof(_float) * m_Info.iNumInstance);
 
-	m_Desc.Info.vSize = m_vSize;
-	m_Desc.Info.vCenter = m_vCenter;
-	m_Desc.Info.vRange = m_vRange;
-	m_Desc.Info.vLifeTime = m_vLifeTime;
-	m_Desc.Info.vSpeed = m_vSpeed;
+	m_Info.vSize = m_vSize;
+	m_Info.vCenter = m_vCenter;
+	m_Info.vRange = m_vRange;
+	m_Info.vLifeTime = m_vLifeTime;
+	m_Info.vSpeed = m_vSpeed;
 
-	for (size_t i = 0; i < m_Desc.Info.iNumInstance; i++)
+	for (size_t i = 0; i < m_Info.iNumInstance; i++)
 	{
-		_float			fScale = m_pGameInstance->Random_Float(m_Desc.Info.vSize.x, m_Desc.Info.vSize.y);
+		_float			fScale = m_pGameInstance->Random_Float(m_Info.vSize.x, m_Info.vSize.y);
 
-		m_Desc.Info.pInstanceVertices[i].vRight = _float4(fScale, 0.f, 0.f, 0.f);
-		m_Desc.Info.pInstanceVertices[i].vUp = _float4(0.f, fScale, 0.f, 0.f);
-		m_Desc.Info.pInstanceVertices[i].vLook = _float4(0.f, 0.f, fScale, 0.f);
-		m_Desc.Info.pInstanceVertices[i].vTranslation = _float4(
-			m_pGameInstance->Random_Float(m_Desc.Info.vCenter.x - m_Desc.Info.vRange.x * 0.5f, m_Desc.Info.vCenter.x + m_Desc.Info.vRange.x * 0.5f),
-			m_pGameInstance->Random_Float(m_Desc.Info.vCenter.y - m_Desc.Info.vRange.y * 0.5f, m_Desc.Info.vCenter.y + m_Desc.Info.vRange.y * 0.5f),
-			m_pGameInstance->Random_Float(m_Desc.Info.vCenter.z - m_Desc.Info.vRange.z * 0.5f, m_Desc.Info.vCenter.z + m_Desc.Info.vRange.z * 0.5f),
+		m_Info.pInstanceVertices[i].vRight = _float4(fScale, 0.f, 0.f, 0.f);
+		m_Info.pInstanceVertices[i].vUp = _float4(0.f, fScale, 0.f, 0.f);
+		m_Info.pInstanceVertices[i].vLook = _float4(0.f, 0.f, fScale, 0.f);
+		m_Info.pInstanceVertices[i].vTranslation = _float4(
+			m_pGameInstance->Random_Float(m_Info.vCenter.x - m_Info.vRange.x * 0.5f, m_Info.vCenter.x + m_Info.vRange.x * 0.5f),
+			m_pGameInstance->Random_Float(m_Info.vCenter.y - m_Info.vRange.y * 0.5f, m_Info.vCenter.y + m_Info.vRange.y * 0.5f),
+			m_pGameInstance->Random_Float(m_Info.vCenter.z - m_Info.vRange.z * 0.5f, m_Info.vCenter.z + m_Info.vRange.z * 0.5f),
 			1.f);
 
-		m_Desc.Info.pInstanceVertices[i].vLifeTime = _float2(0.0f, m_pGameInstance->Random_Float(m_Desc.Info.vLifeTime.x, m_Desc.Info.vLifeTime.y));
+		m_Info.pInstanceVertices[i].vLifeTime = _float2(0.0f, m_pGameInstance->Random_Float(m_Info.vLifeTime.x, m_Info.vLifeTime.y));
 
 
 
-		m_Desc.Info.pSpeeds[i] = m_pGameInstance->Random_Float(m_Desc.Info.vSpeed.x, m_Desc.Info.vSpeed.y);
+		m_Info.pSpeeds[i] = m_pGameInstance->Random_Float(m_Info.vSpeed.x, m_Info.vSpeed.y);
 	}
 
-	m_Desc.Info.InstanceInitialDesc.pSysMem = m_Desc.Info.pInstanceVertices;
+	m_Info.InstanceInitialDesc.pSysMem = m_Info.pInstanceVertices;
 
 #pragma endregion
 
 	{
-		if (FAILED(m_pDevice->CreateBuffer(&m_Desc.Info.InstanceBufferDesc, &m_Desc.Info.InstanceInitialDesc, &m_Desc.Info.pVBInstance))) {
+		if (FAILED(m_pDevice->CreateBuffer(&m_Info.InstanceBufferDesc, &m_Info.InstanceInitialDesc, &m_Info.pVBInstance))) {
 			assert(false);
 		}
 	}
@@ -218,14 +221,14 @@ void CParticleDummyObject::Initialize_VIBuffer()
 }
 void CParticleDummyObject::Initialize_DummyInfo()
 {
-	m_iNumInstance = m_Desc.Info.iNumInstance = 50;
-	m_vSize = m_Desc.Info.vSize = { 1.f, 2.f };
-	m_vCenter = m_Desc.Info.vCenter = { 0.f, 0.f, 0.f };
-	m_vRange = m_Desc.Info.vRange = { 1.f, 1.f, 1.f };
-	m_vPivot = m_Desc.Info.vPivot = { 0.f, 1.f, 0.f };
-	m_vLifeTime = m_Desc.Info.vLifeTime = { 0.5f, 2.f };
-	m_vSpeed = m_Desc.Info.vSpeed = { 0.5f, 2.f };
-	m_bIsLoop = m_Desc.Info.isLoop = { true };
+	m_iNumInstance = m_Info.iNumInstance = 50;
+	m_vSize = m_Info.vSize = { 1.f, 2.f };
+	m_vCenter = m_Info.vCenter = { 0.f, 0.f, 0.f };
+	m_vRange = m_Info.vRange = { 1.f, 1.f, 1.f };
+	m_vPivot = m_Info.vPivot = { 0.f, 1.f, 0.f };
+	m_vLifeTime = m_Info.vLifeTime = { 0.5f, 2.f };
+	m_vSpeed = m_Info.vSpeed = { 0.5f, 2.f };
+	m_bIsLoop = m_Info.isLoop = { true };
 }
 HRESULT CParticleDummyObject::Bind_ShaderResources()
 {
@@ -308,13 +311,13 @@ HRESULT CParticleDummyObject::Ready_Components(void* pArg)
 HRESULT CParticleDummyObject::Bind_Resources()
 {
 	ID3D11Buffer* VertexBuffers[] = {
-		   m_Desc.Info.pVB,
-		   m_Desc.Info.pVBInstance,
+		   m_Info.pVB,
+		   m_Info.pVBInstance,
 	};
 
 	_uint		VertexStrides[] = {
-		m_Desc.Info.iVertexStride,
-		m_Desc.Info.iInstanceStride,
+		m_Info.iVertexStride,
+		m_Info.iInstanceStride,
 	};
 
 	_uint		Offsets[] = {
@@ -322,9 +325,9 @@ HRESULT CParticleDummyObject::Bind_Resources()
 		0
 	};
 
-	m_pContext->IASetVertexBuffers(0, m_Desc.Info.iNumVertexBuffers, VertexBuffers, VertexStrides, Offsets);
+	m_pContext->IASetVertexBuffers(0, m_Info.iNumVertexBuffers, VertexBuffers, VertexStrides, Offsets);
 
-	m_pContext->IASetPrimitiveTopology(m_Desc.Info.ePrimitive);
+	m_pContext->IASetPrimitiveTopology(m_Info.ePrimitive);
 
 	return S_OK;
 }
@@ -340,31 +343,31 @@ void CParticleDummyObject::Drop(_float fTimeDelta)
 {
 	D3D11_MAPPED_SUBRESOURCE		SubResource{};
 
-	m_pContext->Map(m_Desc.Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
+	m_pContext->Map(m_Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
 
 	VTX_INSTANCE_PARTICLE* pVertices = static_cast<VTX_INSTANCE_PARTICLE*>(SubResource.pData);
 
 	for (size_t i = 0; i < m_iNumInstance; i++)
 	{
-		pVertices[i].vTranslation.y -= m_Desc.Info.pSpeeds[i] * fTimeDelta;
+		pVertices[i].vTranslation.y -= m_Info.pSpeeds[i] * fTimeDelta;
 		pVertices[i].vLifeTime.x += fTimeDelta;
 
-		if (true == m_Desc.Info.isLoop &&
+		if (true == m_Info.isLoop &&
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Desc.Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
 		}
 	}
 
-	m_pContext->Unmap(m_Desc.Info.pVBInstance, 0);
+	m_pContext->Unmap(m_Info.pVBInstance, 0);
 }
 
 void CParticleDummyObject::Spread(_float fTimeDelta)
 {
 	D3D11_MAPPED_SUBRESOURCE		SubResource{};
 
-	m_pContext->Map(m_Desc.Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
+	m_pContext->Map(m_Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
 
 	VTX_INSTANCE_PARTICLE* pVertices = static_cast<VTX_INSTANCE_PARTICLE*>(SubResource.pData);
 
@@ -372,46 +375,46 @@ void CParticleDummyObject::Spread(_float fTimeDelta)
 	{
 		_vector		vDir = XMVectorSetW(XMLoadFloat4(&pVertices[i].vTranslation) - XMLoadFloat3(&m_vPivot), 0.f);
 
-		XMStoreFloat4(&pVertices[i].vTranslation, XMLoadFloat4(&pVertices[i].vTranslation) + XMVector3Normalize(vDir) * m_Desc.Info.pSpeeds[i] * fTimeDelta);
+		XMStoreFloat4(&pVertices[i].vTranslation, XMLoadFloat4(&pVertices[i].vTranslation) + XMVector3Normalize(vDir) * m_Info.pSpeeds[i] * fTimeDelta);
 
 		pVertices[i].vLifeTime.x += fTimeDelta;
 
-		if (true == m_Desc.Info.isLoop &&
+		if (true == m_Info.isLoop &&
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Desc.Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
 		}
 	}
 
-	m_pContext->Unmap(m_Desc.Info.pVBInstance, 0);
+	m_pContext->Unmap(m_Info.pVBInstance, 0);
 }
 
 void CParticleDummyObject::Throw(_float fTimeDelta)
 {
 	D3D11_MAPPED_SUBRESOURCE		SubResource{};
 
-	m_pContext->Map(m_Desc.Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
+	m_pContext->Map(m_Info.pVBInstance, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &SubResource);
 
 	VTX_INSTANCE_PARTICLE* pVertices = static_cast<VTX_INSTANCE_PARTICLE*>(SubResource.pData);
 
 	for (size_t i = 0; i < m_iNumInstance; i++)
 	{
-		_vector		vDir = XMVectorSetW(XMLoadFloat4(&m_Desc.Info.pInstanceVertices[i].vTranslation) - XMLoadFloat3(&m_vPivot), 0.f);
+		_vector		vDir = XMVectorSetW(XMLoadFloat4(&m_Info.pInstanceVertices[i].vTranslation) - XMLoadFloat3(&m_vPivot), 0.f);
 
-		XMStoreFloat4(&pVertices[i].vTranslation, XMLoadFloat4(&pVertices[i].vTranslation) + XMVector3Normalize(vDir) * m_Desc.Info.pSpeeds[i] * fTimeDelta + XMVectorSet(0.f, -(pVertices[i].vLifeTime.x * GRAVITY * 0.01f), 0.f, 0.f));
+		XMStoreFloat4(&pVertices[i].vTranslation, XMLoadFloat4(&pVertices[i].vTranslation) + XMVector3Normalize(vDir) * m_Info.pSpeeds[i] * fTimeDelta + XMVectorSet(0.f, -(pVertices[i].vLifeTime.x * GRAVITY * 0.01f), 0.f, 0.f));
 
 		pVertices[i].vLifeTime.x += fTimeDelta;
 
-		if (true == m_Desc.Info.isLoop &&
+		if (true == m_Info.isLoop &&
 			pVertices[i].vLifeTime.x >= pVertices[i].vLifeTime.y)
 		{
 			pVertices[i].vLifeTime.x = 0.f;
-			pVertices[i].vTranslation = m_Desc.Info.pInstanceVertices[i].vTranslation;
+			pVertices[i].vTranslation = m_Info.pInstanceVertices[i].vTranslation;
 		}
 	}
 
-	m_pContext->Unmap(m_Desc.Info.pVBInstance, 0);
+	m_pContext->Unmap(m_Info.pVBInstance, 0);
 }
 
 _int* CParticleDummyObject::Get_ShaderPassIndex()
@@ -478,11 +481,11 @@ void CParticleDummyObject::Free()
 	SAFE_RELEASE(m_pMaskingSRV);
 	SAFE_RELEASE(m_pDisolvingSRV);
 	{
-		Safe_Delete_Array(m_Desc.Info.pVertexPositions);
-		Safe_Delete_Array(m_Desc.Info.pInstanceVertices);
-		Safe_Delete_Array(m_Desc.Info.pSpeeds);
-		SAFE_RELEASE(m_Desc.Info.pVB);
-		SAFE_RELEASE(m_Desc.Info.pVBInstance);
+		Safe_Delete_Array(m_Info.pVertexPositions);
+		Safe_Delete_Array(m_Info.pInstanceVertices);
+		Safe_Delete_Array(m_Info.pSpeeds);
+		SAFE_RELEASE(m_Info.pVB);
+		SAFE_RELEASE(m_Info.pVBInstance);
 	}
 }
 

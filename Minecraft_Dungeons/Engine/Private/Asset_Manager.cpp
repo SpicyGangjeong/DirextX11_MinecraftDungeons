@@ -570,18 +570,42 @@ EFFECT_DESC* CAsset_Manager::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
 }
 HRESULT CAsset_Manager::Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey)
 {
-    //PARTICLE_DESC* pDesc = Find_Particle(wstrParticleKey);
-    //if (nullptr != pDesc) {
-    //    return E_UNEXPECTED;
-    //}
-    //pDesc = new PARTICLE_DESC();
+    PARTICLE_DESC* pDesc = Find_Particle(wstrParticleKey);
+    if (nullptr != pDesc) {
+        return E_UNEXPECTED;
+    }
+    pDesc = new PARTICLE_DESC();
 
+    PARTICLE_RESOURCES_PATHS Paths = {};
+    { // 파일 읽기
+        HANDLE hFile = CreateFile(CMyTools::ToWstring(pParticleFilePath).c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (0 == hFile) {
+            return E_FAIL;
+        }
+        DWORD	dwByte = { 0 };
+        if (!ReadFile(hFile, &pDesc->Info, sizeof(PARTICLE_INFO_DESC), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        if (!ReadFile(hFile, &Paths, sizeof(PARTICLE_RESOURCES_PATHS), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        CloseHandle(hFile);
+    }
+    Load_SRV(Paths.szDiffuseTexturePath, &pDesc->Resources.pDiffuseSRV);
+    Load_SRV(Paths.szMaskingTexturePath, &pDesc->Resources.pMaskingSRV);
+    Load_SRV(Paths.szDisolvingTexturePath, &pDesc->Resources.pDisolveSRV);
+
+    m_mapParticleDescription.emplace(wstrParticleKey, pDesc);
     
     return S_OK;
 }
 PARTICLE_DESC* CAsset_Manager::Find_Particle(const _wstring& wstrParticleKey)
 {
-    return nullptr;
+    unordered_map<_wstring, PARTICLE_DESC*>::iterator iter = m_mapParticleDescription.find(wstrParticleKey);
+    if (iter == m_mapParticleDescription.end()) {
+        return nullptr;
+    }
+    return iter->second;
 }
 #endif
 CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)

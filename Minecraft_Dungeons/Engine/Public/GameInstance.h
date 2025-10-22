@@ -112,6 +112,8 @@ public:
 #endif // EDITOR_PROJECT
 	HRESULT Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey);
 	EFFECT_DESC* Find_GamePlay_Effect(const _wstring& wstrEffectKey);
+	HRESULT Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey);
+	PARTICLE_DESC* Find_Particle(const _wstring& wstrParticleKey);
 #pragma endregion
 
 #pragma region KEY_MANAGER

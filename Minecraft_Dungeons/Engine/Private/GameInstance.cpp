@@ -399,6 +399,14 @@ EFFECT_DESC* CGameInstance::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
 	return m_pAsset_Manager->Find_GamePlay_Effect(wstrEffectKey);
 }
 
+HRESULT CGameInstance::Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey)
+{
+	return m_pAsset_Manager->Load_Particle(pParticleFilePath, wstrParticleKey);
+}
+PARTICLE_DESC* CGameInstance::Find_Particle(const _wstring& wstrParticleKey)
+{
+	return m_pAsset_Manager->Find_Particle(wstrParticleKey);
+}
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
