@@ -371,6 +371,8 @@ void CVIBuffer_Instance_Point::Free()
 		Safe_Delete_Array(m_pInstanceVertices);
 		Safe_Delete_Array(m_pSpeeds);
 	}
+	SAFE_RELEASE(m_pVB);
+	SAFE_RELEASE(m_pVBInstance);
 	SAFE_RELEASE(m_Resources.pDiffuseSRV);
 	SAFE_RELEASE(m_Resources.pDisolveSRV);
 	SAFE_RELEASE(m_Resources.pMaskingSRV);

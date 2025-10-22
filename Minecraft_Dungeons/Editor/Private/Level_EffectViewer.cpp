@@ -468,6 +468,12 @@ void CLevel_EffectViewer::Render_LoadOption()
 	if (nullptr != m_pEffect) {
 		GUI::PushItemWidth(350.f);
 		{
+			if (GUI::Button("SetDead_Effect")) {
+				m_pEffect->Set_Dead();
+				m_pEffect = nullptr;
+				GUI::End();
+				return;
+			}
 			if (GUI::ListBox("##MESH", &m_iCurrentMeshIndex, m_szMeshPaths, EFFECT_MESH_CNT)){
 				m_pEffect->Set_MeshPath(m_szMeshPaths[m_iCurrentMeshIndex], m_Meshes[m_iCurrentMeshIndex]);
 			}

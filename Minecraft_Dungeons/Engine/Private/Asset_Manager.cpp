@@ -786,24 +786,27 @@ void CAsset_Manager::Free()
     { // PARTICLE
         unordered_map<_wstring, PARTICLE_DESC*>::iterator iter = m_mapParticleDescription.begin();
         for (; iter != m_mapParticleDescription.end(); ++iter) {
-            //{ // Meshes
-            //    dwCount = SAFE_RELEASE(pRersources->pMesh);
-            //    if (dwCount != 0) {
-            //        assert(false);
-            //    }
-            //}
-            //{ // DIFFUSE
-            //    dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
-            //    if (dwCount != 0) {
-            //        assert(false);
-            //    }
-            //}
-            //{ // MASKING
-            //    dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
-            //    if (dwCount != 0) {
-            //        assert(false);
-            //    }
-            //}
+            PARTICLE_RESOURCES* pRersources = &((*iter).second)->Resources;
+
+            { // pDiffuseSRV
+                dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // pMaskingSRV
+                dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // pDisolveSRV
+                dwCount = SAFE_RELEASE(pRersources->pDisolveSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            Safe_Delete((*iter).second);
         }
         m_mapParticleDescription.clear();
     }

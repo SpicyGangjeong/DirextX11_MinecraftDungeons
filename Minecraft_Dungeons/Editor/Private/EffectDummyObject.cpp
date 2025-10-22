@@ -218,6 +218,12 @@ HRESULT CEffectDummyObject::Bind_ShaderResources()
 	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_ClippingTexture", m_iClippingTextureIndex))) {
 		return E_FAIL;
 	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_bUVTargetDiffuse", &m_Desc.bUVTargetDiffuse, sizeof(_bool)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_bAdditiveDisolve", &m_Desc.bAdditiveDisolve, sizeof(_bool)))) {
+		return E_FAIL;
+	}
 
 	_float2 vClipBoxInfo = { 0.5f, 0.5f };
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_vClipBoxSize", &vClipBoxInfo, sizeof(_float2)))) {
@@ -327,7 +333,8 @@ void CEffectDummyObject::Describe_Entity()
 		GUI::Text(m_Paths.szMaskingTexturePath);
 
 		GUI::Checkbox("bRepeat", &m_Desc.bRepeat);
-		//GUI::Checkbox("bAdditiveDisolve", )
+		GUI::Checkbox("bAdditiveDisolve", &m_Desc.bAdditiveDisolve);
+		GUI::Checkbox("bUVTargetDiffuse", &m_Desc.bUVTargetDiffuse);
 		GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
 		GUI::DragFloat3("vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
 		GUI::DragFloat3("vScale", reinterpret_cast<_float*>(&m_vScale), 0.2f, 0.2f, 0.f, "%.1f");
