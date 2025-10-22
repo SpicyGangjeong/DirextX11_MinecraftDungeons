@@ -72,6 +72,11 @@ HRESULT CEffectDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 	if (nullptr == m_pMesh) {
 		return E_FAIL;
 	}
+	//WriteFile(hFile, &m_DummyDesc, sizeof(DUMMYEFFECT_DESC), &dwByte, nullptr);
+	//WriteFile(hFile, &m_Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr);
+	if (nullptr == m_pMesh) {
+		return E_FAIL;
+	}
 	return m_pMesh->SaveAsBinary(hFile, dwByte);
 }
 HRESULT CEffectDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
@@ -102,6 +107,39 @@ HRESULT CEffectDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 	}
 	m_pGameInstance->Load_SRV(m_Paths.szDiffuseTexturePath, &m_pDiffuseSRV);
 	m_pGameInstance->Load_SRV(m_Paths.szMaskingTexturePath, &m_pMaskingSRV);
+
+//	{
+//		ZeroMemory(&m_DummyDesc, sizeof(DUMMYEFFECT_DESC));
+//		memcpy_s((&m_DummyDesc), sizeof(DUMMYEFFECT_DESC),
+//			&m_Desc, sizeof(EFFECT_INFO_DESC));
+////	enum class SHADER_PASS_MESH { DEFAULT, SHADOW, SKYBOX, ALPHABLEND, EFFECT_MASKING, EFFECT_DIFFUSE, EFFECT_MASKING_CULL, EFFECT_DIFFUSE_CULL, END };
+////	enum class SHADER_PASS_MESH { DEFAULT, SHADOW, SKYBOX, ALPHABLEND, EFFECT_ALPHABLEND, EFFECT_BLEND, EFFECT_ALPHABLEND_CULL, EFFECT_BLEND_CULL, END };
+//		switch (static_cast<SHADER_PASS_MESH>(m_DummyDesc.iCurrentShaderPass)) {
+//		case SHADER_PASS_MESH::EFFECT_MASKING:
+//			m_DummyDesc.iCurrentShaderPass = 4;
+//			m_DummyDesc.bUVTargetDiffuse = false;
+//			m_DummyDesc.bAdditiveDisolve = true;
+//			break;
+//		case SHADER_PASS_MESH::EFFECT_MASKING_CULL:
+//			m_DummyDesc.iCurrentShaderPass = 6;
+//			m_DummyDesc.bUVTargetDiffuse = false;
+//			m_DummyDesc.bAdditiveDisolve = true;
+//			break;
+//		case SHADER_PASS_MESH::EFFECT_DIFFUSE:
+//			m_DummyDesc.iCurrentShaderPass = 4;
+//			m_DummyDesc.bUVTargetDiffuse = true;
+//			m_DummyDesc.bAdditiveDisolve = true;
+//			break;
+//		case SHADER_PASS_MESH::EFFECT_DIFFUSE_CULL:
+//			m_DummyDesc.iCurrentShaderPass = 6;
+//			m_DummyDesc.bUVTargetDiffuse = true;
+//			m_DummyDesc.bAdditiveDisolve = true;
+//			break;
+//		default:
+//			break;
+//		}
+//	}
+
 	return S_OK;
 }
 void CEffectDummyObject::Set_MeshPath(const _char* const szMeshPath, CMesh* pMesh)
@@ -288,10 +326,8 @@ void CEffectDummyObject::Describe_Entity()
 		GUI::Text(m_Paths.szDiffuseTexturePath);
 		GUI::Text(m_Paths.szMaskingTexturePath);
 
-		GUI::Text("bRepeat = %d", m_Desc.bRepeat); GUI::SameLine();
-		if (GUI::Button("Toggle Repeatable")) {
-			m_Desc.bRepeat = NOT(m_Desc.bRepeat);
-		}
+		GUI::Checkbox("bRepeat", &m_Desc.bRepeat);
+		//GUI::Checkbox("bAdditiveDisolve", )
 		GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
 		GUI::DragFloat3("vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
 		GUI::DragFloat3("vScale", reinterpret_cast<_float*>(&m_vScale), 0.2f, 0.2f, 0.f, "%.1f");

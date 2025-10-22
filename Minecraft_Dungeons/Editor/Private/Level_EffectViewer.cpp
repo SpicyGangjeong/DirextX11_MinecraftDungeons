@@ -109,30 +109,42 @@ HRESULT CLevel_EffectViewer::Ready_Layer_Camera(const _wstring& strLayerTag)
 
 HRESULT CLevel_EffectViewer::ParseAll()
 {
-	for (int i = 0; i < EFFECT_VARIATION; ++i) {
-		Load_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+	for (int iIndex = 0; iIndex < EFFECT_VARIATION; ++iIndex) {
+		Load_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[iIndex]);
 		SAFE_ADDREF(m_pEffect);
 		const _char* pPath = m_pEffect->Get_MeshPath();
-		_bool bFound = false;
-		for (int j = 0; j < EFFECT_MESH_CNT; ++j) {
-			if (0 == strcmp(m_szMeshPaths[j], pPath)) {
-				m_pEffect->Set_MeshPath(m_szMeshPaths[j], m_Meshes[j]);
-				Save_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
-				bFound = true;
-
-				item_Log.append("Save Success\t");
-				item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
-				item_Log.append("\n");
-				break;
-			}
+		HRESULT hrResult = E_FAIL;
+		if (SUCCEEDED(ParsingBehavior(iIndex))) {
+			Save_Effect(CInfoInstance::GetInstance()->m_szEffectVariation[iIndex]);
+			hrResult = S_OK;
+			item_Log.append("Save Success\t");
+			item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[iIndex]);
+			item_Log.append("\n");
 		}
-		if (false == bFound) {
+		if (FAILED(hrResult)) {
 			item_Log.append("Save Failed\t");
-			item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[i]);
+			item_Log.append(CInfoInstance::GetInstance()->m_szEffectVariation[iIndex]);
 			item_Log.append("\n");
 		}
 		m_pEffect->Set_Dead();
 		SAFE_RELEASE(m_pEffect);
+	}
+	return S_OK;
+}
+HRESULT CLevel_EffectViewer::ParsingBehavior(_uint iEffectIndex)
+{
+	/*
+	* // AbnormalMeshParse
+		for (int j = 0; j < EFFECT_MESH_CNT; ++j) {
+			if (0 == strcmp(m_szMeshPaths[j], pPath)) {
+				m_pEffect->Set_MeshPath(m_szMeshPaths[j], m_Meshes[j]);
+				break;
+			}
+		}
+	*/
+	// AbnormalInfoParse
+	{
+		return S_OK;
 	}
 	return S_OK;
 }

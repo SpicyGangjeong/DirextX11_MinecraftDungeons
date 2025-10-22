@@ -3,6 +3,8 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
+bool g_bUVTargetDiffuse;
+bool g_bAdditiveDisolve;
 float g_fFar;
 float g_fTime;
 float g_fDeltaU;
@@ -163,61 +165,43 @@ VS_OUT_EFFECT VS_EFFECT(VS_IN In)
     return Out;
 }
 
-PS_OUT_EFFECT PS_EFFECT_MASKING(PS_IN_EFFECT In)
+PS_OUT_EFFECT PS_EFFECT(PS_IN_EFFECT In)
 {
     PS_OUT_EFFECT Out;
     
     float2 uv = In.vTexcoord;
+    float2 vClipBoxUV = g_vClipBoxLTPos + g_vClipBoxSize * In.vTexcoord;
     uv.x += g_fDeltaU * g_fTime;
     uv.y += g_fDeltaV * g_fTime;
 
-    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
-    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, uv);
-    float2 vClipBoxUV = g_vClipBoxLTPos + g_vClipBoxSize * In.vTexcoord;
+    vector vDiffuse;
+    vector vMasking;
     vector vClipCell = g_ClippingTexture.Sample(DefaultSampler, vClipBoxUV);
     vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
-    
-    //vMasking *= vClipCell;
-    
-    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
-    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
+    if (true == g_bUVTargetDiffuse)
+    {
+        vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, uv);
+        vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
+    }
+    else
+    {
+        vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+        vMasking = g_MaskingTexture.Sample(DefaultSampler, uv);
+    }
+    if (true == g_bAdditiveDisolve)
+    {
+        vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
+    }
+    else
+    {
+        vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r - vDisolveCell.r * g_fDisolveRatio);
+    }
     
     if (vDiffuse.a < 0.01f)
     {
         discard;
     }
     
-    Out.vColor = vDiffuse;
-    
-    return Out;
-}
-
-PS_OUT_EFFECT PS_EFFECT_DIFFUSE(PS_IN_EFFECT In)
-{
-    PS_OUT_EFFECT Out;
-    
-    float2 uv = In.vTexcoord;
-    uv.x += g_fDeltaU * g_fTime;
-    uv.y += g_fDeltaV * g_fTime;
-
-    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, uv);
-    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
-    
-    float2 vClipBoxUV = g_vClipBoxLTPos + g_vClipBoxSize * In.vTexcoord;
-    vector vClipCell = g_ClippingTexture.Sample(DefaultSampler, vClipBoxUV);
-    vector vDisolveCell = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
-    
-    //vMasking *= vClipCell;
-    
-    vDiffuse.a = saturate(vDiffuse.a * vMasking.r * vClipCell.r + vDisolveCell.r * g_fDisolveRatio);
-    //vDiffuse.a = vDiffuse.a * vMasking.r * vClipCell.r;
-    
-    if (vDiffuse.a < 0.01f)
-    {
-        discard;
-    }
-    
-
     Out.vColor = vDiffuse;
     
     return Out;
@@ -266,40 +250,41 @@ technique11 MeshTechnique11
     }
 
 
-    pass EffectPass_MASKING // 4
+
+    pass EffectPass_AlphaBlend // 4
     {
         SetRasterizerState(RS_Nocull);
         SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_EFFECT_MASKING();
+        PixelShader = compile ps_5_0 PS_EFFECT();
     }
-    pass EffectPass_DIFFUSE // 5
+    pass EffectPass_Blend // 5
     {
         SetRasterizerState(RS_Nocull);
         SetDepthStencilState(DSS_Effect, 0);
-        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_EFFECT_DIFFUSE();
+        PixelShader = compile ps_5_0 PS_EFFECT();
     }
-    pass EffectPass_MASKING_Cull // 6
+    pass EffectPass_AlphaBlend_Cull // 6
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_EFFECT_MASKING();
+        PixelShader = compile ps_5_0 PS_EFFECT();
     }
-    pass EffectPass_DIFFUSE_Cull // 7
+    pass EffectPass_Blend_Cull // 7
     {
         SetRasterizerState(RS_Default);
         SetDepthStencilState(DSS_Effect, 0);
-        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
-        PixelShader = compile ps_5_0 PS_EFFECT_DIFFUSE();
+        PixelShader = compile ps_5_0 PS_EFFECT();
     }
 }

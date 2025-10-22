@@ -75,16 +75,15 @@ private:
 		/*40*/	"../Bin/Resources/Effect/Meshes/fm_g_pillar_01.fbx",
 	};
 
-
 	const char* const m_szShaderPassKeys[ENUM_CLASS(SHADER_PASS_MESH::END)] = {
 		"DEFAULT",
-		"NOCULL",
-		"CUBE",
+		"SHADOW",
+		"SKYBOX",
 		"ALPHABLEND",
-		"EFFECT_MASKING",
-		"EFFECT_DIFFUSE",
-		"EFFECT_MASKING_CULL",
-		"EFFECT_DIFFUSE_CULL",
+		"EFFECT_ALPHABLEND",
+		"EFFECT_BLEND",
+		"EFFECT_ALPHABLEND_CULL",
+		"EFFECT_BLEND_CULL",
 	};
 
 private:
@@ -106,6 +105,7 @@ private:
 	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT ParseAll();
+	HRESULT ParsingBehavior(_uint iEffectIndex);
 	HRESULT Render_Log();
 
 private:

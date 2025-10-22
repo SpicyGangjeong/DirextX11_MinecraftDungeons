@@ -33,12 +33,12 @@ protected:
 	CMesh*							m_pMesh					= { nullptr };
 	CTexture*						m_pTextureCom			= { nullptr };
 	
-	EFFECT_INFO_DESC m_Desc = {};
-	EFFECT_RESOURCES_PATHS m_Paths = {};
-	_float3		m_vScale = { 1.f, 1.f, 1.f };
-	_float3		m_vTranslation = { };
-	_float3		m_vDegrees = { };
-	_int m_iClippingTextureIndex = { -1 };
+	EFFECT_INFO_DESC			m_Desc = {};
+	EFFECT_RESOURCES_PATHS		m_Paths = {};
+	_float3						m_vScale = { 1.f, 1.f, 1.f };
+	_float3						m_vTranslation = { };
+	_float3						m_vDegrees = { };
+	_int						m_iClippingTextureIndex = { -1 };
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

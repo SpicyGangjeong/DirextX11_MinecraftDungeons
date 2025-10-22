@@ -240,6 +240,8 @@ typedef struct tagEffectInformationDesc {
 	_float3		vDeltaTranslation = { 0.f, 0.f, 0.f };
 	_float3		vDeltaRotation = { 0.f, 0.f, 0.f };
 	_bool		bRepeat = { true };
+	_bool		bUVTargetDiffuse = {};
+	_bool		bAdditiveDisolve = {};
 }EFFECT_INFO_DESC;
 
 typedef struct tagEffectResourcesPaths {
