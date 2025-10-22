@@ -60,10 +60,43 @@ HRESULT CParticleDummyObject::Render()
 
 HRESULT CParticleDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	PARTICLE_DESC Desc = m_Desc;
+	PARTICLE_RESOURCES_PATHS Paths = m_Paths;
+	{
+		Desc.Info.pVertexPositions = nullptr;
+		Desc.Info.pInstanceVertices = nullptr;
+		Desc.Info.pSpeeds = nullptr;
+		Desc.Info.pVB = nullptr;
+		Desc.Info.pVBInstance = nullptr;
+	}
+	WriteFile(hFile, &Desc, sizeof(PARTICLE_DESC), &dwByte, nullptr);
+	WriteFile(hFile, &Paths, sizeof(PARTICLE_RESOURCES_PATHS), &dwByte, nullptr);
 	return S_OK;
 }
 HRESULT CParticleDummyObject::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
+	if (!ReadFile(hFile, &m_Desc, sizeof(PARTICLE_DESC), &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+	if (!ReadFile(hFile, &m_Paths, sizeof PARTICLE_RESOURCES_PATHS, &dwByte, nullptr)) {
+		return E_FAIL;
+	}
+
+	m_pGameInstance->Load_SRV(m_Paths.szDiffuseTexturePath, &m_pDiffuseSRV);
+	m_pGameInstance->Load_SRV(m_Paths.szMaskingTexturePath, &m_pMaskingSRV);
+	m_pGameInstance->Load_SRV(m_Paths.szDisolvingTexturePath, &m_pDisolvingSRV);
+	{
+		m_iNumInstance = m_Desc.Info.iNumInstance;
+		m_vSize = m_Desc.Info.vSize;
+		m_vCenter = m_Desc.Info.vCenter;
+		m_vRange = m_Desc.Info.vRange;
+		m_vPivot = m_Desc.Info.vPivot;
+		m_vLifeTime = m_Desc.Info.vLifeTime;
+		m_vSpeed = m_Desc.Info.vSpeed;
+		m_bIsLoop = m_Desc.Info.isLoop;
+	}
+	Initialize_VIBuffer();
+
 	return S_OK;
 }
 HRESULT CParticleDummyObject::Initialize_Prototype()
@@ -72,16 +105,7 @@ HRESULT CParticleDummyObject::Initialize_Prototype()
 }
 HRESULT CParticleDummyObject::Initialize(void* pArg)
 {
-	{
-		m_iNumInstance	= m_Desc.Info.iNumInstance = 50;
-		m_vSize			= m_Desc.Info.vSize = { 1.f, 2.f };
-		m_vCenter		= m_Desc.Info.vCenter = { 0.f, 0.f, 0.f };
-		m_vRange		= m_Desc.Info.vRange = { 1.f, 1.f, 1.f };
-		m_vPivot		= m_Desc.Info.vPivot = { 0.f, 1.f, 0.f };
-		m_vLifeTime		= m_Desc.Info.vLifeTime = { 0.5f, 2.f };
-		m_vSpeed		= m_Desc.Info.vSpeed = { 0.5f, 2.f };
-		m_bIsLoop		= m_Desc.Info.isLoop = { true };
-	}
+	Initialize_DummyInfo();
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
@@ -191,6 +215,17 @@ void CParticleDummyObject::Initialize_VIBuffer()
 		}
 	}
 
+}
+void CParticleDummyObject::Initialize_DummyInfo()
+{
+	m_iNumInstance = m_Desc.Info.iNumInstance = 50;
+	m_vSize = m_Desc.Info.vSize = { 1.f, 2.f };
+	m_vCenter = m_Desc.Info.vCenter = { 0.f, 0.f, 0.f };
+	m_vRange = m_Desc.Info.vRange = { 1.f, 1.f, 1.f };
+	m_vPivot = m_Desc.Info.vPivot = { 0.f, 1.f, 0.f };
+	m_vLifeTime = m_Desc.Info.vLifeTime = { 0.5f, 2.f };
+	m_vSpeed = m_Desc.Info.vSpeed = { 0.5f, 2.f };
+	m_bIsLoop = m_Desc.Info.isLoop = { true };
 }
 HRESULT CParticleDummyObject::Bind_ShaderResources()
 {

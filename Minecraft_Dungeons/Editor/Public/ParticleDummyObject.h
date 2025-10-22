@@ -68,6 +68,7 @@ protected:
 	HRESULT Bind_ShaderResources() override;
 	HRESULT Ready_Components(void* pArg);
 	void Initialize_VIBuffer();
+	void Initialize_DummyInfo();
 
 public:
 	static CParticleDummyObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
