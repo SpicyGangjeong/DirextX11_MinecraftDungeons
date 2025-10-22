@@ -19,13 +19,13 @@ void CTriggerBox::Late_Update(_float fTimeDelta)
 {
 	m_pGameInstance->Add_ColliderGroup(ENUM_CLASS(COLLIDABLEOBJECT::TRIGGERBOX), m_pColliderCom);
 }
+#ifdef _DEBUG
 HRESULT CTriggerBox::Render()
 {
-#ifdef _DEBUG
 	m_pColliderCom->Render();
-#endif // _DEBUG
 	return S_OK;
 }
+#endif // _DEBUG
 
 void CTriggerBox::OnCollision(CGameObject* pOther)
 {

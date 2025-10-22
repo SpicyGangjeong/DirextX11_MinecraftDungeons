@@ -105,6 +105,9 @@ HRESULT CCollider::Render(_float3 m_vColor)
 	return m_pBounding->Render(m_pBatch, XMLoadFloat3(&m_vColor));
 }
 
+
+#endif
+
 _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 {
 	m_isCollide = m_pBounding->Intersect(eType, pTarget->m_pBounding);
@@ -112,17 +115,16 @@ _bool CCollider::Intersect(COLLIDER eType, CCollider* pTarget)
 	return m_isCollide;
 }
 
-void CCollider::OnCollision(CGameObject* pOther)
-{
-	m_pOwner->OnCollision(pOther);
-}
-
 CGameObject* CCollider::Get_Caster()
 {
 	return m_pOwner;
 }
 
-#endif
+void CCollider::OnCollision(CGameObject* pOther)
+{
+	m_pOwner->OnCollision(pOther);
+}
+
 CCollider* CCollider::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CCollider* pInstance = new CCollider(pDevice, pContext);
@@ -151,14 +153,14 @@ void CCollider::Free()
 {
 	__super::Free();
 
+
+#ifdef _DEBUG
+	SAFE_RELEASE(m_pInputLayout);
 	if (false == m_bCloned)
 	{
 		Safe_Delete(m_pBatch);
 		Safe_Delete(m_pEffect);
 	}
-
-#ifdef _DEBUG
-	SAFE_RELEASE(m_pInputLayout);
 #endif
 
 	SAFE_RELEASE(m_pBounding);

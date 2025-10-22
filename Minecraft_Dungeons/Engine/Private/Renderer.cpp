@@ -83,6 +83,7 @@ HRESULT CRenderer::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRenderObje
 	return S_OK;
 }
 
+#ifdef _DEBUG
 HRESULT CRenderer::Add_DebugComponent(CComponent* pDebugCom)
 {
 	m_DebugComponents.push_back(pDebugCom);
@@ -91,6 +92,7 @@ HRESULT CRenderer::Add_DebugComponent(CComponent* pDebugCom)
 
 	return S_OK;
 }
+#endif
 
 void CRenderer::Render()
 {
@@ -623,9 +625,11 @@ void CRenderer::Free()
 	__super::Free();
 
 
-	for (auto& pDebugCom : m_DebugComponents){
+#ifdef _DEBUG
+	for (auto& pDebugCom : m_DebugComponents) {
 		SAFE_RELEASE(pDebugCom);
 	} m_DebugComponents.clear();
+#endif
 
 
 	for (auto& RenderObjects : m_RenderObjects)

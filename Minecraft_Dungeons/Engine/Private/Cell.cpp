@@ -58,9 +58,13 @@ HRESULT CCell::Initialize(const _float3* pPoints, _uint iIndex)
 
 	m_iIndex = iIndex;
 
+#ifdef _DEBUG
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, pPoints);
-	if (nullptr == m_pVIBuffer)
+	if (nullptr == m_pVIBuffer) {
 		return E_FAIL;
+	}
+#endif
+
 
 	XMStoreFloat4(&m_vPlane, XMPlaneFromPoints( XMLoadFloat3(&m_vPoints[0]), XMLoadFloat3(&m_vPoints[1]), XMLoadFloat3(&m_vPoints[2])));
 
@@ -120,21 +124,6 @@ _float CCell::Compute_Height(_fvector vPoint)
 	return (-m_vPlane.x * XMVectorGetX(vPoint) 
 		- m_vPlane.z * XMVectorGetZ(vPoint) - m_vPlane.w) / m_vPlane.y;
 }
-
-HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
-{
-	if (UINT_MAX == m_iIndex) {
-		assert(false); // 초기화 되지 않은 정점 저장 시도
-		return E_FAIL;
-	}
-	WriteFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr);
-	WriteFile(hFile, m_vLines, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
-	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
-	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
-	WriteFile(hFile, &m_ubyteCellAttribute, sizeof(_ubyte), &dwByte, nullptr);
-	return S_OK;
-}
-
 HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex)
 {
 	m_iIndex = iCellIndex;
@@ -154,9 +143,27 @@ HRESULT CCell::LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex)
 		return E_FAIL;
 	}
 
+#ifdef _DEBUG
 	m_pVIBuffer = CVIBuffer_Cell::Create(m_pDevice, m_pContext, m_vPoints);
+#endif // _DEBUG
 	return S_OK;
 }
+#ifdef _DEBUG
+
+HRESULT CCell::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+{
+	if (UINT_MAX == m_iIndex) {
+		assert(false); // 초기화 되지 않은 정점 저장 시도
+		return E_FAIL;
+	}
+	WriteFile(hFile, m_vPoints, sizeof(_float3) * ENUM_CLASS(NAVI_POINT::END), &dwByte, nullptr);
+	WriteFile(hFile, m_vLines, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
+	WriteFile(hFile, m_vNormals, sizeof(_float3) * ENUM_CLASS(NAVI_LINE::END), &dwByte, nullptr);
+	WriteFile(hFile, &m_vPlane, sizeof(_float4), &dwByte, nullptr);
+	WriteFile(hFile, &m_ubyteCellAttribute, sizeof(_ubyte), &dwByte, nullptr);
+	return S_OK;
+}
+
 
 void CCell::ReallocatedCellIndex(_uint iIndex)
 {
@@ -176,6 +183,8 @@ HRESULT CCell::Render()
 
 	return S_OK;
 }
+#endif // _DEBUG
+
 
 CCell* CCell::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, const _float3* vPoints, _uint iIndex)
 {

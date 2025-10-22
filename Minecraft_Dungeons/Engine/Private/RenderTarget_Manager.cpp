@@ -113,11 +113,11 @@ HRESULT CRenderTarget_Manager::Bind_RenderTarget(const _wstring& strTargetTag, C
 
     return pRenderTarget->Bind_ShaderResource(pShader, pConstantName);
 }
-
+#ifdef _DEBUG
 HRESULT CRenderTarget_Manager::Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY)
 {
     CRenderTarget* pRenderTarget = Find_RenderTarget(strTargetTag);
-    if (nullptr == pRenderTarget){
+    if (nullptr == pRenderTarget) {
         return E_FAIL;
     }
     return pRenderTarget->Ready_Debug(fX, fY, fSizeX, fSizeY);
@@ -127,7 +127,7 @@ HRESULT CRenderTarget_Manager::Render_RenderTarget_Debug(const _wstring& strMRTT
 {
     list<CRenderTarget*>* pMRTList = Find_MRT(strMRTTag);
 
-    if (nullptr == pMRTList){
+    if (nullptr == pMRTList) {
         return E_FAIL;
     }
 
@@ -138,6 +138,8 @@ HRESULT CRenderTarget_Manager::Render_RenderTarget_Debug(const _wstring& strMRTT
 
     return S_OK;
 }
+#endif // _DEBUG
+
 CRenderTarget* CRenderTarget_Manager::Find_RenderTarget(const _wstring& strRenderTargetKey)
 {
     auto    iter = m_RenderTargets.find(strRenderTargetKey);
