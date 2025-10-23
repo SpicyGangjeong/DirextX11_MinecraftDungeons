@@ -58,6 +58,10 @@ void CGameObject::OnCollision(CGameObject* pOther)
 void CGameObject::OnHit(CGameObject * pOther, CGameObject* pCaller)
 {
 }
+_vector CGameObject::Get_WorldPosVector()
+{
+	return m_pTransformCom->Get_State(STATE::POSITION);
+}
 HRESULT CGameObject::Render()
 {
 	return S_OK;

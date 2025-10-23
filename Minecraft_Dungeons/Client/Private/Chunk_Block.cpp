@@ -134,7 +134,7 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 30.f;
+	DescTransfrom.fRadius = 3000.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {

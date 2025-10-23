@@ -4,6 +4,7 @@
 #include "Camera_Gaze.h"
 #include "Layer.h"
 #include "Player.h"
+#include "CamPosition_Player.h"
 
 CFixedCamera_Container::CFixedCamera_Container(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     :CContainerObject(pDevice, pContext)

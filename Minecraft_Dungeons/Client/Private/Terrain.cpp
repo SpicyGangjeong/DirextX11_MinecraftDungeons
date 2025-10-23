@@ -37,12 +37,12 @@ void CTerrain::Priority_Update(_float fTimeDelta)
 void CTerrain::Update(_float fTimeDelta)
 {
 #ifdef _DEBUG
-	if (m_pGameInstance->Key_Down(DIK_MINUS)) {
-		m_pNavigationCom->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
-	}
-	if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
-		m_pNavigationCom->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	}
+	//if (m_pGameInstance->Key_Down(DIK_MINUS)) {
+	//	m_pNavigationCom->Change_PrimitiveTopology(D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
+	//}
+	//if (m_pGameInstance->Key_Down(DIK_EQUALS)) {
+	//	m_pNavigationCom->Change_PrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	//}
 #endif // _DEBUG
 
 	m_pNavigationCom->Update(XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()));
@@ -57,7 +57,7 @@ void CTerrain::Late_Update(_float fTimeDelta)
 HRESULT CTerrain::Render()
 {
 #ifdef _DEBUG
-	m_pNavigationCom->Render();
+	//m_pNavigationCom->Render();
 #endif
 	return S_OK;
 }

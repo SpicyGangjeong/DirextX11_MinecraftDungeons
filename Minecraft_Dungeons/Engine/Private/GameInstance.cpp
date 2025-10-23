@@ -84,7 +84,7 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pPipeLine) {
 		return E_FAIL;
 	}
-	m_pLight_Manager = CLight_Manager::Create();
+	m_pLight_Manager = CLight_Manager::Create(EngineDesc.iNumLevels);
 	if (nullptr == m_pLight_Manager) {
 		return E_FAIL;
 	}
@@ -146,6 +146,7 @@ void CGameInstance::Clear_Resources(_uint iLevelIndex)
 	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
 	m_pCamera_Manager->Clear_Cameras(iLevelIndex);
 	m_pObject_Manager->Clear(iLevelIndex);
+	m_pLight_Manager->Change_Level(iLevelIndex);
 }
 
 _float CGameInstance::Random_Normal()
@@ -534,14 +535,13 @@ const _vector CGameInstance::Get_CamXMPosition()
 {
 	return m_pPipeLine->Get_CamXMPosition();
 }
-const LIGHT_DESC* CGameInstance::Get_LightDesc(_uint iIndex) const
+HRESULT CGameInstance::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc)
 {
-	return m_pLight_Manager->Get_LightDesc(iIndex);
+	return m_pLight_Manager->On_Light(iLevel, wstrLightKey, LightDesc);
 }
-
-HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
+HRESULT CGameInstance::Off_Light(_uint iLevel, const _wstring& wstrLightKey)
 {
-	return m_pLight_Manager->Add_Light(LightDesc);
+	return m_pLight_Manager->Off_Light(iLevel, wstrLightKey);
 }
 
 HRESULT CGameInstance::Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer)

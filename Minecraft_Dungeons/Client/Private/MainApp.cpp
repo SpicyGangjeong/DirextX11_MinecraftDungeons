@@ -115,19 +115,6 @@ HRESULT CMainApp::Ready_Default_Setting()
 		return E_FAIL;
 	}
 
-	LIGHT_DESC			LightDesc{};
-
-	LightDesc.eType = LIGHT::DIRECTIONAL;
-	LightDesc.vDiffuse = _float4(0.5f, 0.5f, 0.5f, 1.f);
-	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
-	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
-
-	if (FAILED(m_pGameInstance->Add_Light(LightDesc))) {
-		return E_FAIL;
-	}
-
-
 	SHADOW_LIGHT_DESC		ShadowDesc{};
 	ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
 	ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);

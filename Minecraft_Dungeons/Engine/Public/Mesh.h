@@ -30,9 +30,9 @@ public:
 
 private:
 	virtual HRESULT Initialize_Prototype(HANDLE hFile, DWORD& dwByte);
+	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_VertexBuffer_For_NonAnim(HANDLE hFile, DWORD& dwByte);
 	HRESULT Ready_VertexBuffer_For_Anim(HANDLE hFile, DWORD& dwByte);
-	virtual HRESULT Initialize(void* pArg) override;
 
 private:
 	_char	m_szName[MAX_PATH] = {};

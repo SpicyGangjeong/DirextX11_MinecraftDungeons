@@ -13,7 +13,7 @@ HRESULT CLight::Initialize(const LIGHT_DESC& LightDesc)
 	return S_OK;
 }
 
-HRESULT CLight::Render(CShader* pShader, CVIBuffer* pVIBuffer)
+HRESULT CLight::Render(CShader* pShader, CVIBuffer* pVIBuffer) const
 {
 	_uint iPassIndex = { 0 };
 	if (LIGHT::DIRECTIONAL == m_LightDesc.eType) {

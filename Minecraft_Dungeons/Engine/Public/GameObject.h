@@ -22,6 +22,7 @@ public:
 	virtual _float Get_Depth();
 	virtual void OnCollision(CGameObject* pOther = nullptr);
 	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr);
+	virtual _vector Get_WorldPosVector();
 	_bool	isDead() const { return m_bDead; }
 	void	Set_Dead() { m_bDead = true; }
 	_uint	Get_ObjectTag() const { return m_iObjectTag; }

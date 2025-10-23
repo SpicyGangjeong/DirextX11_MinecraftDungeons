@@ -41,6 +41,12 @@ HRESULT CCamera::Initialize(void* pArg)
     SAFE_ADDREF(m_pLookTarget);
 
 
+    ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
+    ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
+    ShadowDesc.fFovy = XMConvertToRadians(20.f);
+    ShadowDesc.fAspect = m_fAspect; // static_cast<_float>(g_iWinSizeX) / g_iWinSizeY;
+    ShadowDesc.fNear = 0.1f;
+    ShadowDesc.fFar = 1700.f;
     return S_OK;
 }
 
@@ -49,6 +55,7 @@ HRESULT CCamera::Bind_Matrices()
     if (true == m_bActive) {
         m_pGameInstance->Set_Transform(D3DTS::VIEW, XMMatrixInverse(nullptr, XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr())));
         m_pGameInstance->Set_Transform(D3DTS::PROJ, XMMatrixPerspectiveFovLH(m_fFovy, m_fAspect, m_fNear, m_fFar));
+        Ready_Shadow();
     }
     return S_OK;
 }
@@ -137,6 +144,26 @@ _bool CCamera::IsImportantThan(CCamera* pOther) const
 const _float* CCamera::Get_CurrentFar()
 {
     return &m_fFar;
+}
+
+HRESULT CCamera::Ready_Shadow() 
+{
+    _vector vTargetPos = m_pLookTarget->Get_WorldPosVector();
+    XMStoreFloat4(&ShadowDesc.vAt, vTargetPos);
+
+
+    _matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
+    XMStoreFloat4(&ShadowDesc.vEye, vTargetPos - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
+
+    GUI::SliderFloat3("RPY", (_float*) & vRollPichYaw, -360.f, 360.f);
+    GUI::DragFloat("Far", &ShadowDesc.fFar, 1.f, 0.f, 7000.f);
+    GUI::SliderAngle("FOVY", &ShadowDesc.fFovy, 0.1f, 179.f);
+    GUI::Text("%f %f %f %f", ShadowDesc.vAt.x, ShadowDesc.vAt.y, ShadowDesc.vAt.z, ShadowDesc.vAt.w);
+
+    if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
+        return E_FAIL;
+    }
+    return S_OK;
 }
 
 void CCamera::Free()

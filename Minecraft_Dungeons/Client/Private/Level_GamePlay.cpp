@@ -131,9 +131,22 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
 
-	if (FAILED(m_pGameInstance->Add_Light(LightDesc))) {
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc))) {
 		return E_FAIL;
 	}
+
+	SHADOW_LIGHT_DESC		ShadowDesc{};
+	ShadowDesc.vEye			= _float4(50.f, 50.f, -50.f, 1.f);
+	ShadowDesc.vAt			= _float4(-10.f, -10.f, 10.f, 1.f);
+	ShadowDesc.fFovy		= XMConvertToRadians(120.0f);
+	ShadowDesc.fAspect		= static_cast<_float>(g_iWinSizeX) / g_iWinSizeY;
+	ShadowDesc.fNear		= 0.1f;
+	ShadowDesc.fFar			= 300.f;
+
+	if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 

@@ -58,7 +58,7 @@ HRESULT CParticleDummyObject::Render()
 	return S_OK;
 }
 
-HRESULT CParticleDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte)
+HRESULT CParticleDummyObject::SaveAsBinary(HANDLE hFile, DWORD& dwByte) const
 {
 	PARTICLE_INFO_DESC Info = m_Info;
 	PARTICLE_RESOURCES_PATHS Paths = m_Paths;

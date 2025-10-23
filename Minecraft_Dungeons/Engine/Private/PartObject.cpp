@@ -57,6 +57,11 @@ HRESULT CPartObject::Render()
     return S_OK;
 }
 
+_vector CPartObject::Get_WorldPosVector()
+{
+    return m_pOwner->Get_WorldPosVector();
+}
+
 
 void CPartObject::Free()
 {

@@ -44,7 +44,7 @@ void CEffectParts::Update(_float fTimeDelta)
 }
 void CEffectParts::Late_Update(_float fTimeDelta)
 {
-	if (true == m_pEffectGroup->isDead()) {
+	if (true == isDead()) {
 		return;
 	}
 	if (true == m_bVisible) {
@@ -56,7 +56,7 @@ void CEffectParts::Late_Update(_float fTimeDelta)
 }
 HRESULT CEffectParts::Render()
 {
-	if (true == m_pEffectGroup->isDead()) {
+	if (true == isDead()) {
 		return S_OK;
 	}
 	if (FAILED(Bind_ShaderResources())) {

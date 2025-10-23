@@ -17,7 +17,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
-	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte) const;
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Bind_Resources();
 	HRESULT Render_Instance();

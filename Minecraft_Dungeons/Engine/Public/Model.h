@@ -18,8 +18,8 @@ public:
 	_bool	Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
 	void	Stop_Animation(); // 애니메이션을 정지 (초기상태로)
 	void	Get_CurrentAnimationState();
-	_bool	IsFinishedAnim() { return m_bIsFinishedAnim; }
-	_bool	IsFinishedLerp() { return m_bIsFinishedLerp; }
+	_bool	IsFinishedAnim() const { return m_bIsFinishedAnim; }
+	_bool	IsFinishedLerp() const { return m_bIsFinishedLerp; }
 	void	RefreshAnim(); // 애님을 현재 애님의 초기상태로 되돌림
 	_float	Get_AnimProgressRatio();
 	_int	Get_AnimProgressPostion(const char* pAnimChannelName);
@@ -27,10 +27,10 @@ public:
 	void	Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition);
 	void	Set_AnimPauseState(_bool bValue);// 애님을 현재상태로 정지
 	void	ReallocateResources(class CTransform* pTransform = nullptr); // 애님 이동의 대상 트랜스폼(이동시켜야할 트랜스폼)을 재지정함
-	_int	Get_RootBoneIndex() { return m_iRootBoneIndex; }
+	_int	Get_RootBoneIndex() const { return m_iRootBoneIndex; }
 	const _float4x4* Get_BoneMatrixPtr(const _char* pBoneName) const;
 	_uint	Get_NumMeshes() const { return m_iNumMeshes; }
-	MODEL	Get_Type() { return m_eType; }
+	MODEL	Get_Type() const { return m_eType; }
 	_matrix Get_BoneMatrix(_uint iBoneIndex);
 
 public:
