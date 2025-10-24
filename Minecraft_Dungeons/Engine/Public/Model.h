@@ -33,6 +33,10 @@ public:
 	MODEL	Get_Type() const { return m_eType; }
 	_matrix Get_BoneMatrix(_uint iBoneIndex);
 
+	_float4x4* Get_PreTransformMatrixPtr() { return &m_PreTransformMatrix; }
+	_float4x4* Get_BoneMatrices();
+	_uint	Get_BonesNum() const { return (_uint)m_Bones.size(); }
+
 public:
 	HRESULT Bind_Material(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex);
 	HRESULT Bind_BoneMatrices(_uint iMeshIndex, class CShader* pShader, const _char* pConstantName);

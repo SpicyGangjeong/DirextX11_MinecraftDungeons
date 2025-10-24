@@ -83,6 +83,10 @@ HRESULT CEffectParts::Render()
 	}
 	return S_OK;
 }
+HRESULT CEffectParts::Render_Blur()
+{
+	return Render();
+}
 void CEffectParts::InitializeEffectPart()
 {
 	InitializeEffect();

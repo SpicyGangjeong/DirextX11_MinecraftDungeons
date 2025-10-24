@@ -49,7 +49,6 @@ protected:
 		}
 		*ppOut = pPartObject;
 		SAFE_ADDREF(pPartObject);
-
 		return S_OK;
 	}
 

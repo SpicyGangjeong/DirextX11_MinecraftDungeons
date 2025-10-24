@@ -5,6 +5,7 @@ matrix g_matWorld, g_matView, g_matProj;
 
 bool g_bUVTargetDiffuse;
 bool g_bAdditiveDisolve;
+float g_LifeRatio;
 float g_fFar;
 float g_fTime;
 float g_fDeltaU;
@@ -79,6 +80,24 @@ VS_OUT VS_MAIN(VS_IN In)
     return Out;
 }
 
+struct VS_OUT_CAPTUREDMODEL
+{
+    float4 vPosition : SV_Position;
+    float2 vTexcoord : TEXCOORD0;
+};
+
+VS_OUT_CAPTUREDMODEL VS_CAPTUREDMODEL(VS_IN In)
+{
+    VS_OUT_CAPTUREDMODEL Out;
+    
+    matrix matWV, matWVP;
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vTexcoord = In.vTexcoord;
+    return Out;
+}
 struct PS_IN
 {
     float4 vPosition : SV_POSITION;
@@ -207,6 +226,24 @@ PS_OUT_EFFECT PS_EFFECT(PS_IN_EFFECT In)
     return Out;
 }
 
+struct PS_IN_CAPTUREDMODEL
+{
+    float4 vPosition : SV_Position;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_OUT_CAPTUREDMODEL
+{
+    float4 vColor : SV_TARGET0;
+};
+
+PS_OUT_CAPTUREDMODEL PS_CAPTUREDMODEL(PS_IN_CAPTUREDMODEL In)
+{
+    PS_OUT_CAPTUREDMODEL Out = (PS_OUT_CAPTUREDMODEL) 0;
+    
+    Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    Out.vColor.a = saturate(1 - g_LifeRatio) * 0.5f;
+    return Out;
+}
 technique11 MeshTechnique11
 {
     pass MeshPass // 0
@@ -286,5 +323,14 @@ technique11 MeshTechnique11
         VertexShader = compile vs_5_0 VS_EFFECT();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_EFFECT();
+    }
+    pass CAPTUREDMODELPASS // 8
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_Effect, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_CAPTUREDMODEL();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_CAPTUREDMODEL();
     }
 }

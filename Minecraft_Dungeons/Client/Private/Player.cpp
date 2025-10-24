@@ -15,6 +15,7 @@
 #include "State_Player_Hurt.h"
 #include "State_Player_SetBlock.h"
 #include "State_Player_Drink.h"
+#include "Body_CapturePart.h"
 #include "State_Player_Transition.h"
 #include "State_Player_Distortion.h"
 #include "State_Player_DanceofFury.h"
@@ -170,10 +171,28 @@ void CPlayer::Update(_float fTimeDelta)
 			m_pBuffPart->Push_Buff(CBuffPart::BUFFID::FIRE);
 		}
 	}
+	
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
 {
+	m_pReaperCapturePart->Set_Renderable();
+	m_pSteveCapturePart->Set_Renderable();
+	if (*m_pStance == STANCE::REAPER) {
+		m_fReaperCaptureInterval.x -= fTimeDelta;
+		if (0.f >= m_fReaperCaptureInterval.x) {
+			m_fReaperCaptureInterval.x = m_fReaperCaptureInterval.y;
+			m_pReaperCapturePart->Capture_Model(fTimeDelta, m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
+		}
+	}
+	else if (*m_pStance == STANCE::STEVE) {
+		m_fSteveCaptureInterval.x -= fTimeDelta;
+		if (0.f >= m_fSteveCaptureInterval.x) {
+			m_fSteveCaptureInterval.x = m_fSteveCaptureInterval.y;
+			m_pSteveCapturePart->Capture_Model(fTimeDelta, m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
+		}
+	}
+
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -282,6 +301,30 @@ void CPlayer::EquipTNT()
 
 HRESULT CPlayer::Ready_PartObjects()
 {
+	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))->pMeshes;
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pStance = m_pStance;
+		Desc.fCaptureLifeTime = 15.f;
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Reaper", g_iStaticLevel, &m_pReaperCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"))->pMeshes;
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentState = &m_iStateMask;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pStance = m_pStance;
+		Desc.fCaptureLifeTime = 15.f;
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Steve", g_iStaticLevel, &m_pSteveCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
 	{
 		CBody_Reaper::Body_Reaper_DESC Desc{};
 		Desc.pParentState = &m_iStateMask;
@@ -721,6 +764,8 @@ void CPlayer::Free()
 	SAFE_RELEASE(m_pWeaponStevePart_R );
 	SAFE_RELEASE(m_pBodyReaperPart);
 	SAFE_RELEASE(m_pBodyStevePart);
+	SAFE_RELEASE(m_pSteveCapturePart);
+	SAFE_RELEASE(m_pReaperCapturePart);
 	SAFE_RELEASE(m_pFSMPart);
 	SAFE_RELEASE(m_pInfoInstance);
 }

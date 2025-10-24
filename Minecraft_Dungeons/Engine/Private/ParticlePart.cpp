@@ -66,6 +66,10 @@ HRESULT CParticlePart::Render()
 	}
 	return S_OK;
 }
+HRESULT CParticlePart::Render_Blur()
+{
+	return Render();
+}
 HRESULT CParticlePart::Initialize_Prototype()
 {
 	return S_OK;

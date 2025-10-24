@@ -33,6 +33,7 @@
 #include "Chunk_Block.h"
 #include "Player.h"
 #include "Body_Reaper.h"
+#include "Body_CapturePart.h"
 #include "Body_Steve.h"
 #include "Weapon_Steve.h"
 #include "Weapon_Reaper.h"
@@ -322,6 +323,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
+		TEXT("../Bin/Resources/Textures/skybox.png"), TEXT("SkyBox"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/ReaperIdentittyBar%d.png"), TEXT("IdentityReaperBar"), 3))) {
 		return E_FAIL;
 	}
@@ -443,6 +448,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
 		return E_FAIL;
+	}	
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/SkySphere/fm_d_sphere_001.bin", TEXT("Desc_Sky")))) {
+		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
@@ -485,6 +493,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Steve>(g_iStaticLevel, CBody_Steve::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_CapturePart>(g_iStaticLevel, CBody_CapturePart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Steve>(g_iStaticLevel, CWeapon_Steve::Create(m_pDevice, m_pContext)))) {

@@ -66,6 +66,9 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CModel>(g_iStaticLevel, CModel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(Add_Prototype<CModel_Capture>(g_iStaticLevel, CModel_Capture::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CVIBuffer_ChunkTerrain>(g_iStaticLevel, CVIBuffer_ChunkTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}

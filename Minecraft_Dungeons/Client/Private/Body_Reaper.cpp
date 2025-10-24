@@ -79,7 +79,6 @@ HRESULT CBody_Reaper::Render()
 			return E_FAIL;
 		}
 
-
 		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_ANIM::DEFAULT)))){
 			return E_FAIL;
 		}
@@ -141,7 +140,7 @@ HRESULT CBody_Reaper::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	m_pModelCom->ReallocateResources(m_pParentTransformCom);
-
+	
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Shader_Effects(FX_ANIMMESH)))) {

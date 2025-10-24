@@ -36,7 +36,9 @@ HRESULT CLight_Manager::Render_Lights(CShader* pShader, CVIBuffer* pVIBuffer)
     for (_uint i = 0; i < m_iNumLevel; ++i) {
         for (auto& pairLight : m_pLights[i])
         {
-            (pairLight.second)->Render(pShader, pVIBuffer);
+            if (FAILED((pairLight.second)->Render(pShader, pVIBuffer))) {
+                return E_FAIL;
+            }
         }
     }
 

@@ -265,6 +265,9 @@
     <Filter Include="01.Utility\06.Shadow">
       <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\CapturedModel">
+      <UniqueIdentifier>{3ffc101f-63ec-44bc-99d5-c56d9a17f285}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -870,6 +873,12 @@
     <ClInclude Include="..\Public\VIBuffer_Instance_Point.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance_Mesh.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Model_Captured.h">
+      <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1105,6 +1114,12 @@
     </ClCompile>
     <ClCompile Include="..\Private\VIBuffer_Instance_Point.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance_Mesh.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Model_Captured.cpp">
+      <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

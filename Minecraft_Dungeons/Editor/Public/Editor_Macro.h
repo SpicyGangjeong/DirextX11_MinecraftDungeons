@@ -61,7 +61,7 @@ namespace Editor {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
-#define MODEL_CNT			21
+#define MODEL_CNT			22
 
 	// 바뀌면 Client도 수정해줘야함
 #define EFFECT_MESH_CNT		42		//EffectViewer.h->m_szMeshPaths, CalcPreTransform

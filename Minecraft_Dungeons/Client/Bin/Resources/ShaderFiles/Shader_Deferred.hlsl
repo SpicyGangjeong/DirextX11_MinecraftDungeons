@@ -9,9 +9,9 @@ float2 g_vResolution;
 
 Texture2D g_Texture;
 
+float g_fLightRange;
 vector g_vLightDir;
 vector g_vLightPos;
-float g_fLightRange;
 vector g_vCamPosition;
 
 Texture2D g_NormalTexture;
@@ -144,7 +144,7 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
     vPosition = mul(vPosition, g_invMatView);
     vector vLightDir = vPosition - g_vLightPos;
     float fDistance = length(vLightDir);
-    float fAttenuation = saturate((g_fLightRange - fDistance) / g_fLightRange);
+    float fAttenuation = max(0.1f, saturate((g_fLightRange - fDistance) / g_fLightRange)) * 4.f;
     
     Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(normalize(vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
     
@@ -158,7 +158,9 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
 
 float g_fWeights[13] =
 {
-    0.0561, 0.1353, 0.278, 0.4868, 0.7261, 0.9231, 1.f, 0.9231, 0.7261, 0.4868, 0.278, 0.1353, 0.0561
+    0.0090, 0.0218, 0.0448, 0.0784, 0.1169,
+    0.1486, 0.1610, 0.1486, 0.1169, 0.0784,
+    0.0448, 0.0218, 0.0090
 };
 
 PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)

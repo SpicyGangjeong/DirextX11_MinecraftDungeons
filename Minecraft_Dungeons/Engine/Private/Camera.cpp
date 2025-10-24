@@ -148,6 +148,9 @@ const _float* CCamera::Get_CurrentFar()
 
 HRESULT CCamera::Ready_Shadow() 
 {
+    if (nullptr == m_pLookTarget) {
+        return S_OK;
+    }
     _vector vTargetPos = m_pLookTarget->Get_WorldPosVector();
     XMStoreFloat4(&ShadowDesc.vAt, vTargetPos);
 

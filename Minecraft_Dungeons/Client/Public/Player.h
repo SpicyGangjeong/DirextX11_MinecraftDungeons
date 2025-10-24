@@ -49,8 +49,12 @@ private:
 	class CWeapon_Steve*					m_pWeaponStevePart_R = { nullptr };
 	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
+	class CBody_CapturePart*				m_pReaperCapturePart = { nullptr };
+	class CBody_CapturePart*				m_pSteveCapturePart = { nullptr };
 	CFSMPart*								m_pFSMPart = { nullptr };
 	CBuffPart*								m_pBuffPart = { nullptr };
+	_float2									m_fReaperCaptureInterval = { 0.f, 5.15f };
+	_float2									m_fSteveCaptureInterval = { 0.f, 5.15f};
 
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };

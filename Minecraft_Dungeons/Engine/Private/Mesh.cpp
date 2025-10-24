@@ -32,6 +32,23 @@ HRESULT CMesh::Bind_BoneMatrices(const vector<class CBone*>& Bones, CShader* pSh
 	return pShader->Bind_Matrices(pConstantName, m_pBoneMatrices, m_iNumBones);
 }
 
+HRESULT CMesh::Bind_BoneMatrices(_float4x4* pCombinedMatrices, CShader* pShader, const _char* pConstantName)
+{
+	if (m_iNumBones >= 512) {
+		return E_FAIL;
+	}
+
+	for (size_t i = 0; i < m_iNumBones; ++i) {
+		XMStoreFloat4x4(&m_pBoneMatrices[i],
+			XMLoadFloat4x4(&m_offsetMatrices[i]) * XMLoadFloat4x4(&pCombinedMatrices[m_BoneIndices[i]]));
+	}
+	if (0 == m_iNumBones) {
+		return S_OK;
+	}
+
+	return pShader->Bind_Matrices(pConstantName, m_pBoneMatrices, m_iNumBones);
+}
+
 HRESULT CMesh::Render_Indexed(_uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation)
 {
 	m_pContext->DrawIndexed(IndexCount, StartIndexLocation, BaseVertexLocation);

@@ -32,6 +32,13 @@ struct VS_OUT_SHADOW
     float4 vPosition : SV_POSITION;
     float4 vProjPos : TEXCOORD0;
 };
+struct VS_OUT_BLUR
+{
+    float4 vPosition : SV_Position;
+    float3 vTexcoord : TEXCOORD0;
+    nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
+};
+
 
 VS_OUT VS_MAIN(VS_IN In)
 {
@@ -50,6 +57,25 @@ VS_OUT VS_MAIN(VS_IN In)
     Out.vTexcoord = In.vTexcoord;
     Out.vWorldPos = mul(vector(In.vPosition, 1.f), g_matWorld);
     Out.vProjPos = Out.vPosition;
+    Out.BlockTextureIndex = In.BlockTextureIndex;
+    
+    return Out;
+}
+
+VS_OUT_BLUR VS_MAIN_BLUR(VS_IN In)
+{
+    VS_OUT_BLUR Out;
+    
+    In.vPosition.x += In.vBlockPosition.x;
+    In.vPosition.y += In.vBlockPosition.y;
+    In.vPosition.z += In.vBlockPosition.z;
+    
+    matrix matWV, matWVP;
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vTexcoord = In.vTexcoord;
     Out.BlockTextureIndex = In.BlockTextureIndex;
     
     return Out;
@@ -82,6 +108,12 @@ struct PS_IN
     float4 vProjPos : TEXCOORD2;
     nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
 };
+struct PS_IN_BLUR
+{
+    float4 vPosition : SV_Position;
+    float3 vTexcoord : TEXCOORD0;
+    nointerpolation uint BlockTextureIndex : BLOCKTEXTUREINDEX;
+};
 
 struct PS_OUT
 {
@@ -99,6 +131,10 @@ struct PS_OUT_SHADOW
 {
     float4 vShadowLightDepth : SV_TARGET0;
 };
+struct PS_OUT_BLUR
+{
+    float4 vBlurColor : SV_TARGET0;
+};
 
 PS_OUT PS_MAIN(PS_IN In)
 {
@@ -109,11 +145,39 @@ PS_OUT PS_MAIN(PS_IN In)
     {
         discard;
     }
+
     Out.vDiffuse = vMtrlDiffuse;
     
 
     Out.vNormal = float4(In.vNormal * 0.5f + 0.5f, 0.f);
     Out.vDepth = float4(In.vProjPos.z / In.vProjPos.w, In.vProjPos.w / g_fFar, 0.0f, 1.0f);
+    return Out;
+}
+PS_OUT_BLUR PS_MAIN_BLUR(PS_IN_BLUR In)
+{
+    PS_OUT_BLUR Out;
+    
+    switch (In.BlockTextureIndex)
+    {
+        case 11:
+        case 51:
+        case 89:
+        case 91:
+        case 50:
+            break;
+        default:
+            discard;
+            break;
+    }
+    
+    vector vMtrlDiffuse = g_DiffuseTextureArray.Sample(DefaultSampler, float4(In.vTexcoord, In.BlockTextureIndex));
+    if (vMtrlDiffuse.a < 0.4f)
+    {
+        discard;
+    }
+
+    Out.vBlurColor = saturate(vMtrlDiffuse);
+    
     return Out;
 }
 
@@ -145,6 +209,15 @@ technique11 CubeTechnique11
         VertexShader = compile vs_5_0 VS_MAIN_SHADOW();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_SHADOW();
+    }
+    pass BlurPass
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN_BLUR();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_BLUR();
     }
  
 }

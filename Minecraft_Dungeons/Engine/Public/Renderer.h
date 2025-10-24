@@ -45,6 +45,7 @@ private:
 	};
 
 	ID3D11DepthStencilView* m_pShadowDSV = { nullptr };
+	ID3D11DepthStencilView* m_pBlurDSV = { nullptr };
 
 
 private:

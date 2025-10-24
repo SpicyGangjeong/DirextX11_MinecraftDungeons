@@ -98,8 +98,8 @@ void CRenderer::Render()
 {
 	_uint iNumViewPort = { 1 };
 	D3D11_VIEWPORT vp = {};
-	_float2 vResolution = { vp.Width, vp.Height };
 	m_pContext->RSGetViewports(&iNumViewPort, &vp);
+	_float2 vResolution = { vp.Width, vp.Height };
 	if (FAILED(m_pShader->Bind_RawValue("g_vResolution", &vResolution, sizeof(_float2)))) {
 		assert(false);
 	}
@@ -161,9 +161,9 @@ void CRenderer::Render_Shadow()
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)])
 	{
 		if (nullptr != pRenderObject){
-			if (FAILED(pRenderObject->Render_Shadow())) {
-				assert(false);
-			}
+			//if (FAILED(pRenderObject->Render_Shadow())) {
+			//	assert(false);
+			//}
 		}
 
 		SAFE_RELEASE(pRenderObject);
@@ -306,7 +306,7 @@ void CRenderer::Render_Blur()
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::BLUR)])
 	{
 		if (nullptr != pRenderObject)
-			if (FAILED(pRenderObject->Render())) {
+			if (FAILED(pRenderObject->Render_Blur())) {
 				assert(false);
 			}
 
@@ -415,6 +415,10 @@ HRESULT CRenderer::Ready_DepthStencilView(_uint iSizeX, _uint iSizeY)
 
 
 	if (FAILED(m_pDevice->CreateDepthStencilView(pDepthStencilTexture, nullptr, &m_pShadowDSV))){
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pDevice->CreateDepthStencilView(pDepthStencilTexture, nullptr, &m_pBlurDSV))){
 		return E_FAIL;
 	}
 
@@ -640,6 +644,7 @@ void CRenderer::Free()
 		RenderObjects.clear();
 	}
 
+	SAFE_RELEASE(m_pBlurDSV);
 	SAFE_RELEASE(m_pShadowDSV);
 	SAFE_RELEASE(m_pShader);
 	SAFE_RELEASE(m_pVIBuffer);

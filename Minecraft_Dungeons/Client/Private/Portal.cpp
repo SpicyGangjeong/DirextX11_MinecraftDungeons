@@ -46,6 +46,21 @@ HRESULT CPortal::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 1.f);
+	LightDesc.vAmbient = _float4(0.8f, 0.8f, 0.8f, 1.f);
+	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	LightDesc.fRange = 20.f;
+	XMStoreFloat4(&LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION));
+
+	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), LightDesc))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 HRESULT CPortal::Ready_Components(void* pArg)

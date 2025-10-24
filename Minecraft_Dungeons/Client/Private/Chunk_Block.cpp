@@ -47,6 +47,7 @@ void CChunk_Block::Late_Update(_float fTimeDelta)
 	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CChunk_Block::Render()
@@ -66,6 +67,31 @@ HRESULT CChunk_Block::Render()
 	}
 
 	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::DEFAULT)))) {
+		return E_FAIL;
+	}
+
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
+
+	return S_OK;
+}
+
+HRESULT CChunk_Block::Render_Blur()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+	vector<_uint> strides;
+	strides.push_back(sizeof(tagCHUNKBLOCK));
+	vector<_uint> offsets;
+	offsets.push_back(0);
+	vector<ID3D11Buffer*> buffers;
+	buffers.push_back(m_pBlocksBuffer);
+
+	if (FAILED(m_pVIBufferCom->Bind_Resources(0, 1, buffers, strides, offsets))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::BLUR)))) {
 		return E_FAIL;
 	}
 

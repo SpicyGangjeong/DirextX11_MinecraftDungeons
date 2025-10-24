@@ -4,6 +4,7 @@
 matrix g_matWorld, g_matView, g_matProj;
 
 float g_fFar;
+float g_LifeRatio;
 
 Texture2D g_DiffuseTexture;
 Texture2D g_NormalTexture;
@@ -61,6 +62,34 @@ VS_OUT VS_MAIN(VS_IN In)
     Out.vTexcoord = In.vTexcoord;
     Out.vWorldPos = mul(vPosition, g_matWorld);
     Out.vProjPos = Out.vPosition;
+    return Out;
+}
+
+struct VS_OUT_CAPTUREDMODEL
+{
+    float4 vPosition : SV_Position;
+    float2 vTexcoord : TEXCOORD0;
+};
+
+VS_OUT_CAPTUREDMODEL VS_CAPTUREDMODEL(VS_IN In)
+{
+    VS_OUT_CAPTUREDMODEL Out;
+    
+    float fWeightW = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
+    
+    matrix BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
+        g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
+        g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
+        g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
+    
+    vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
+    
+    matrix matWV, matWVP;
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vPosition, matWVP);
+    Out.vTexcoord = In.vTexcoord;
     return Out;
 }
 
@@ -153,6 +182,24 @@ PS_OUT_SHADOW PS_MAIN_SHADOW(PS_IN_SHADOW In)
     return Out;
 }
 
+struct PS_IN_CAPTUREDMODEL
+{
+    float4 vPosition : SV_Position;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_OUT_CAPTUREDMODEL
+{
+    float4 vColor : SV_TARGET0;
+};
+
+PS_OUT_CAPTUREDMODEL PS_CAPTUREDMODEL(PS_IN_CAPTUREDMODEL In)
+{
+    PS_OUT_CAPTUREDMODEL Out = (PS_OUT_CAPTUREDMODEL) 0;
+    
+    Out.vColor = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    Out.vColor.a = saturate(1 - g_LifeRatio) * 0.5f;
+    return Out;
+}
 technique11 DefaultTechnique
 {
     pass Default
@@ -173,6 +220,16 @@ technique11 DefaultTechnique
         VertexShader = compile vs_5_0 VS_MAIN_SHADOW();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_SHADOW();
+    }
+
+    pass CAPTUREDMODELPASS
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_Effect, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_CAPTUREDMODEL();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_CAPTUREDMODEL();
     }
  
 }

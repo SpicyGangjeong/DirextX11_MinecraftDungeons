@@ -481,9 +481,6 @@
     <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag">
       <UniqueIdentifier>{5019b767-0e72-400e-81fd-bfa848430808}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.GameObjects\Environment\SkyBox">
-      <UniqueIdentifier>{27536528-3b32-49aa-bba7-fda46cfa7fcf}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.GameObjects\EffectGroups">
       <UniqueIdentifier>{d72429aa-4de0-45f3-9d78-503cc5cf3ffe}</UniqueIdentifier>
     </Filter>
@@ -543,6 +540,12 @@
     </Filter>
     <Filter Include="02.GameObjects\EffectGroups\53.Healed">
       <UniqueIdentifier>{8b95ebd8-c110-4b42-8b8b-1c9e92e0dc0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Capture">
+      <UniqueIdentifier>{55eca820-966e-44db-9c37-cfa16b0db8fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\SkyBox">
+      <UniqueIdentifier>{27536528-3b32-49aa-bba7-fda46cfa7fcf}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -1041,6 +1044,9 @@
     <ClInclude Include="..\Public\EffectGroup_Healed.h">
       <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\Body_CapturePart.h">
+      <Filter>02.GameObjects\Player\Body_Capture</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1535,6 +1541,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp">
       <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_CapturePart.cpp">
+      <Filter>02.GameObjects\Player\Body_Capture</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
