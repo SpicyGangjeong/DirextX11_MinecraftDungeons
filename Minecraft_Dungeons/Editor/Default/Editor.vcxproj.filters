@@ -166,6 +166,9 @@
     <Filter Include="02.GameObjects\EffectGroups\53.Healed">
       <UniqueIdentifier>{cd017ee5-2eea-46cb-bf26-ce322da21aaf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\54.MobSpawner_Spark">
+      <UniqueIdentifier>{fceeb70a-976f-4293-a5e5-e6cba46f151c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -336,6 +339,9 @@
     <ClInclude Include="..\Public\EffectGroup_Healed.h">
       <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -486,6 +492,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp">
       <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

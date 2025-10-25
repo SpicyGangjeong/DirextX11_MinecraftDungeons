@@ -43,6 +43,7 @@ private:
 		/* 14 */ "Razer",
 		/* 15 */ "Flamed",
 		/* 16 */ "Healed",
+		/* 17 */ "MobSpawner_Spark",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

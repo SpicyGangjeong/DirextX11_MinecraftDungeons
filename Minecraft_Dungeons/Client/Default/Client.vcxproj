@@ -165,6 +165,7 @@
     <ClInclude Include="..\Public\CamPosition_Valtan.h" />
     <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
     <ClInclude Include="..\Public\EffectGroup_Healed.h" />
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
@@ -389,6 +390,7 @@
     <ClCompile Include="..\Private\DropItem.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />

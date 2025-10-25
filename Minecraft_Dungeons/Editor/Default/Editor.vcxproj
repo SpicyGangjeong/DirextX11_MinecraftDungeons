@@ -171,6 +171,7 @@
     <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Healed.h" />
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
@@ -231,6 +232,7 @@
     <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />

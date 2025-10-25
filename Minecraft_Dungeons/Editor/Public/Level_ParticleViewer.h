@@ -45,7 +45,7 @@ private:
 	_int								m_iMaskingTextureIndex = { 0 };
 	_int								m_iDisolveTextureIndex = { 0 };
 private:
-	_int		m_iParticleName = { PARTICLE_VARIATION - 1 };
+	_int								m_iParticleName = { PARTICLE_VARIATION - 1 };
 
 private:
 	virtual HRESULT Initialize() override;

@@ -853,7 +853,7 @@ void CValtan::Create_EffectStrike(_fvector vPos, _float fScale)
 	XMStoreFloat3(&Desc.vTranslation, vPos);
 	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
 	Desc.fPlaySpeed = 2.f;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
 		assert(false);
 	}
 }
@@ -866,7 +866,7 @@ void CValtan::Create_EffectHammerFall()
 	Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
 	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
 	Desc.fPlaySpeed = 1.f;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
 		assert(false);
 	}
 }

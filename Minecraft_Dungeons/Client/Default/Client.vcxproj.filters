@@ -547,6 +547,9 @@
     <Filter Include="02.GameObjects\Environment\SkyBox">
       <UniqueIdentifier>{27536528-3b32-49aa-bba7-fda46cfa7fcf}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\54.MobSpawner_Spark">
+      <UniqueIdentifier>{4d6d839a-90ab-4e86-bf69-91f9fe21f2f4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1047,6 +1050,9 @@
     <ClInclude Include="..\Public\Body_CapturePart.h">
       <Filter>02.GameObjects\Player\Body_Capture</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1544,6 +1550,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Body_CapturePart.cpp">
       <Filter>02.GameObjects\Player\Body_Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -35,9 +35,11 @@ private:
 	_vector			Get_RandomPos();
 	
 private:
+	class CEffectGroup_MobSpawner_Spark* m_pEffectPart = { nullptr };
 	CCollider*						m_pColliderCom = { nullptr };
-	CFSMPart*							m_pFSMCom = { nullptr };
+	CFSMPart*						m_pFSMCom = { nullptr };
 	class CBody_Spawner*			m_pBody_Spawner = { nullptr };
+	class CHPBoard*					m_pHPBoardPart = { nullptr };
 	unordered_map<size_t, CState*>	m_pStates = {};
 	CModel*							m_pModel = { nullptr };
 

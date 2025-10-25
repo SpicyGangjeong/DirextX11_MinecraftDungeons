@@ -11,6 +11,8 @@
 #include "Weapon_Bow.h"
 #include "FSMPart.h"
 #include "HitBox.h"
+#include "HPBoard.h"
+#include "EffectGroup_MobSpawner_Spark.h"
 #include "Marker.h"
 #include "Layer.h"
 #include "Player.h"
@@ -103,6 +105,7 @@ void CMobSpawner::Update(_float fTimeDelta)
 
 void CMobSpawner::Late_Update(_float fTimeDelta)
 {
+	m_pEffectPart->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -158,6 +161,30 @@ HRESULT CMobSpawner::Ready_PartObjects()
 	{
 		Ready_States();
 		m_pFSMCom->ChangeState(m_iStateMask);
+	}
+	{
+		CHPBoard::HPBoard_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBody_Spawner->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_Body");
+		Desc.iHpMax = &m_iMaxHp;
+		Desc.iHpCurrent = &m_iHp;
+		Desc.fRatioX = (100.f / 110.f);
+		Desc.fRatioY = (13.f / 23.f);
+		if (FAILED(Add_PartObject<CHPBoard>("HPBoard", g_iStaticLevel, &m_pHPBoardPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CEffectGroup::EFFECTGROUP_DESC Desc = {};
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+		XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+		Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+		Desc.fPlaySpeed = 1.f;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_MobSpawner_Spark>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffectPart))) {
+			assert(false);
+		}
+		SAFE_ADDREF(m_pEffectPart);
 	}
 	return S_OK;
 }
@@ -266,7 +293,12 @@ void CMobSpawner::Free()
 {
 	__super::Free();
 
+	if (nullptr != m_pEffectPart) {
+		m_pEffectPart->Set_Dead();
+		SAFE_RELEASE(m_pEffectPart);
+	}
 	SAFE_RELEASE(m_pBody_Spawner);
+	SAFE_RELEASE(m_pHPBoardPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMCom);
 }

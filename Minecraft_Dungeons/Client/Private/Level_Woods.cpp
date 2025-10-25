@@ -4,6 +4,7 @@
 #include "GamePlayCanvas.h"
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
+#include "SkyBox.h"
 #include "Level_Loading.h"
 #include "Camera_Gaze.h"
 #include "Layer.h"
@@ -178,6 +179,9 @@ HRESULT CLevel_Woods::Ready_Layer_UI(const _wstring& strLayerTag)
 HRESULT CLevel_Woods::Ready_Layer_Camera()
 {
 	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_BACKGROUND))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

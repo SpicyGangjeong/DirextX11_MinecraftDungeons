@@ -58,6 +58,11 @@ void CEffectGroup::Priority_Update(_float fTimeDelta)
 
 void CEffectGroup::Update(_float fTimeDelta)
 {
+	if (nullptr != m_pOwner) {
+		if (true == m_pOwner->isDead()) {
+			Set_Dead();
+		}
+	}
 	fTimeDelta *= m_fPlaySpeed;
 
 	m_fAccumulatedTime += fTimeDelta;

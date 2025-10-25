@@ -86,6 +86,7 @@
 #include "EffectGroup_Valtan_HammerFall.h"
 #include "EffectGroup_Flamed.h"
 #include "EffectGroup_Healed.h"
+#include "EffectGroup_MobSpawner_Spark.h"
 #include "ParticlePart.h"
 #include "BuffPart.h"
 #include "Attack_TrailObject.h"
@@ -640,6 +641,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Healed>(g_iStaticLevel, CEffectGroup_Healed::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_MobSpawner_Spark>(g_iStaticLevel, CEffectGroup_MobSpawner_Spark::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

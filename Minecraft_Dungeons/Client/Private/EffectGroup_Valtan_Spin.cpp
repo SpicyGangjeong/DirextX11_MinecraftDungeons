@@ -21,6 +21,7 @@ HRESULT CEffectGroup_Valtan_Spin::Initialize_Prototype()
 }
 HRESULT CEffectGroup_Valtan_Spin::Initialize(void* pArg)
 {
+	SAFE_ADDREF(m_pOwner);
 	CTransform::TRANSFORM_DESC Desc{};
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 10.f;
@@ -126,6 +127,7 @@ void CEffectGroup_Valtan_Spin::Free()
 
 	__super::Free();
 
+	SAFE_RELEASE(m_pOwner);
 	SAFE_RELEASE(m_pTrailPart);
 }
 

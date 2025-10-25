@@ -196,8 +196,13 @@ void CHostile::DropItem()
 void CHostile::Free()
 {
 	__super::Free();
-
-	SAFE_RELEASE(m_pFlameEffect);
+	for (auto& Pair : m_PartObjects) {
+		Pair.second->Set_Dead();
+	}
+	if (nullptr != m_pFlameEffect) {
+		m_pFlameEffect->Set_Dead();
+		SAFE_RELEASE(m_pFlameEffect);
+	}
 	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pTarget);
 	SAFE_RELEASE(m_pNavigationCom);

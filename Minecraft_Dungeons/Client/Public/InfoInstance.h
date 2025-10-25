@@ -81,8 +81,9 @@ public:
 	};
 
 	const char* const m_szParticleVariation[PARTICLE_VARIATION] = {
-		/*00*/	/*00*/		"BUFF_Fire",
-		/*01*/	/*01*/		"BUFF_Heal",
+		/* 00 */	/* 00 */		"BUFF_Fire",
+		/* 01 */	/* 01 */		"BUFF_Heal",
+		/* 02 */	/* 02 */		"MN_MobSpawner_Particle",
 	};
 
 public:
