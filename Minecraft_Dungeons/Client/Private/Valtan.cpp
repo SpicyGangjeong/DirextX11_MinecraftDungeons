@@ -6,6 +6,7 @@
 #include "State_Valtan_Run.h"
 #include "State_Valtan_Tackle.h"
 #include "State_Valtan_Stackable.h"
+#include "Body_CapturePart.h"
 #include "State_Valtan_Intro.h"
 #include "FSMPart.h"
 #include "HitBox.h"
@@ -66,6 +67,7 @@ void CValtan::Update(_float fTimeDelta)
 
 void CValtan::Late_Update(_float fTimeDelta)
 {
+	m_pWeaponCapturePart->Set_Renderable();
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -211,6 +213,17 @@ HRESULT CValtan::Ready_PartObjects()
 
 HRESULT CValtan::Ready_SubParts()
 {
+	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan_Weapon"))->pMeshes;
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fCaptureLifeTime = 3.f;
+		Desc.iMaximumCapture = 15;
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Valtan_Weapon", g_iStaticLevel, &m_pWeaponCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
 	{
 		CWeapon_Valtan::Weapon_Valtan_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
@@ -440,6 +453,7 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 	{
 		if (40 >= iPosition) {
 			GazeTarget();
+			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 		}
 		switch (iPosition)
 		{
@@ -553,6 +567,7 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 			}
 			break;
 		default:
+			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 			m_bSkillConductor = true;
 			break;
 		}
@@ -661,24 +676,28 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			switch (iPosition)
 			{
 			case 36: case 37: // 전방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 3.f);
 				}
 				break;
 			case 68: case 69: // 후방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::LOOK), 3.f);
 				}
 				break;
 			case 97: case 98: // 좌방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
 				}
 				break;
 			case 128: case 129: // 우방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
@@ -903,6 +922,7 @@ void CValtan::Free()
 	if (nullptr != m_pHPPannel) {
 		m_pHPPannel->m_bVisible = false;
 	}
+	SAFE_RELEASE(m_pWeaponCapturePart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pColliderCom);

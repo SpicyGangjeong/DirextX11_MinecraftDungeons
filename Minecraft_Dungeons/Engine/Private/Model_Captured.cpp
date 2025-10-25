@@ -75,6 +75,12 @@ HRESULT CModel_Capture::Capture_Model(CModel* pModel, const _float4x4& matCurren
 		return E_FAIL;
 	}
 	m_CaptureInfos.emplace_back(pInfo);
+	if (m_CaptureInfos.size() > m_iMaximumCapture) {
+		auto& iter = m_CaptureInfos.front();
+		Safe_Delete_Array(iter->pCaptureMatrices);
+		Safe_Delete(iter);
+		m_CaptureInfos.pop_front();
+	}
 	return S_OK;
 }
 
@@ -86,9 +92,10 @@ HRESULT CModel_Capture::Initialize_Prototype()
 HRESULT CModel_Capture::Initialize(void* pArg)
 {
 	MODELCAPTURE_DESC* pDesc = (static_cast<MODELCAPTURE_DESC*>(pArg));
-	m_fMaxCaptureLifeTime = pDesc->fMaxCaptureLifeTime;
-	m_Meshes = *pDesc->pMeshes;
-	m_iShaderPass = pDesc->iShaderPass;
+	m_fMaxCaptureLifeTime	= pDesc->fMaxCaptureLifeTime;
+	m_Meshes				= *pDesc->pMeshes;
+	m_iShaderPass			= pDesc->iShaderPass;
+	m_iMaximumCapture		= pDesc->iMaximumCapture;
 	for (auto& pMesh : m_Meshes) { 
 		SAFE_ADDREF(pMesh); 
 	}

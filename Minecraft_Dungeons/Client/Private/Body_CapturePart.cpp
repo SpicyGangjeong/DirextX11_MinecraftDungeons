@@ -68,7 +68,7 @@ HRESULT CBody_CapturePart::Render()
 	return S_OK;
 }
 
-HRESULT CBody_CapturePart::Capture_Model(_float fTimeDelta, CModel* pModel, const _float4x4* matCombinedTransform)
+HRESULT CBody_CapturePart::Capture_Model(CModel* pModel, const _float4x4* matCombinedTransform)
 {
 	if (FAILED(m_pModelCom->Capture_Model(pModel, *matCombinedTransform))) {
 		return E_FAIL;
@@ -85,8 +85,6 @@ void CBody_CapturePart::Set_Renderable()
 HRESULT CBody_CapturePart::Ready_Components(void* pArg)
 {
 	Body_CapturePart_DESC* pDesc = static_cast<Body_CapturePart_DESC*> (pArg);
-	m_pParentState = pDesc->pParentState;
-	m_pStance = pDesc->pStance;
 	{
 		CTransform::TRANSFORM_DESC DescTransfrom = {};
 		DescTransfrom.fRadius = 30.f;
@@ -100,6 +98,7 @@ HRESULT CBody_CapturePart::Ready_Components(void* pArg)
 		CModel_Capture::MODELCAPTURE_DESC Desc = {};
 		Desc.fMaxCaptureLifeTime = pDesc->fCaptureLifeTime;
 		Desc.pMeshes = pDesc->pMeshes;
+		Desc.iMaximumCapture = pDesc->iMaximumCapture;
 		Desc.iShaderPass = (MODEL::NONANIM == pDesc->eType) ? ENUM_CLASS(SHADER_PASS_MESH::CAPTURE) : ENUM_CLASS(SHADER_PASS_ANIM::CAPTURE);
 		if (FAILED(Add_Component<CModel_Capture>("Main_CModel_Capture", g_iStaticLevel,
 			static_cast<CModel_Capture**>(&m_pModelCom), &Desc))) {

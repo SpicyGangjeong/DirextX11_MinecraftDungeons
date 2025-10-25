@@ -5,6 +5,8 @@
 #include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
+#include "Body_CapturePart.h"
+#include "Body_Reaper.h"
 #include "HitBox.h"
 
 CState_Player_Distortion::CState_Player_Distortion(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -40,6 +42,9 @@ HRESULT CState_Player_Distortion::Update(_float fDeltaTime)
 	}
 	else {
 		_int iPosition = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimProgressPostion("b_root");
+		if (20 <= iPosition && iPosition < 27) {
+			m_pCapturePart->Capture_Model(m_pModels[ENUM_CLASS(*m_pStance)], m_pBodyPart->Get_CombinedWorldMatrix());
+		}
 		switch (iPosition)
 		{
 		case 18: case 19: case 22:case 23:
@@ -126,7 +131,8 @@ HRESULT CState_Player_Distortion::Initialize(void* pArg)
 	m_iSteveAnimStartIndex = { 21, m_iAdditionalAnimIndexMax.second };
 	m_iReaperAnimStartIndex = { 16, m_iAdditionalAnimIndexMax.first };
 	STATE_PLAYER_DISTORTION_DESC* pDesc = static_cast<STATE_PLAYER_DISTORTION_DESC*>(pArg);
-
+	m_pCapturePart = pDesc->pBodyPart;
+	m_pBodyPart = m_pOwner->Find_PartObject<CBody_Reaper>("Body_Reaper");
 	return S_OK;
 }
 

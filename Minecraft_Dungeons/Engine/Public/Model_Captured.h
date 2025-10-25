@@ -18,6 +18,7 @@ public:
 		vector<class CMesh*>* pMeshes = { nullptr };
 		_float fMaxCaptureLifeTime = {};
 		_uint iShaderPass = {};
+		_uint iMaximumCapture = { 10 };
 	}MODELCAPTURE_DESC;
 private:
 	CModel_Capture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -34,6 +35,7 @@ private:
 	list<CAPTUREINFO*>		m_CaptureInfos = { };
 	_float					m_fMaxCaptureLifeTime = {};
 	_uint					m_iShaderPass = {};
+	_uint					m_iMaximumCapture = { 10 };
 private:
 	HRESULT Initialize_Prototype() override;
 	HRESULT Initialize(void* pArg) override;

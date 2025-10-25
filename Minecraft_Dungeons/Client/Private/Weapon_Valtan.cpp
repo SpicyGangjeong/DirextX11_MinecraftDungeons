@@ -111,7 +111,7 @@ HRESULT CWeapon_Valtan::Render_Shadow()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::SHADOW)))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_ANIM::SHADOW)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pModelCom->Render(i))) {

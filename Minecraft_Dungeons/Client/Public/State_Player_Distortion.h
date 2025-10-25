@@ -9,7 +9,7 @@ class CState_Player_Distortion final : public CState_Player
 {
 public:
 	typedef struct tagState_Player_Distortion_Desc : public CState_Player::STATE_PLAYER_DESC {
-
+		class CBody_CapturePart* pBodyPart = { nullptr };
 	}STATE_PLAYER_DISTORTION_DESC;
 private:
 	CState_Player_Distortion(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,6 +23,8 @@ public:
 	HRESULT Exit() override;
 
 private:
+	CBody_CapturePart*	m_pCapturePart = { nullptr };
+	class CBody_Reaper*	m_pBodyPart= { nullptr };
 	_bool m_bAttackable = true;
 private:
 	virtual void Key_Input()override;

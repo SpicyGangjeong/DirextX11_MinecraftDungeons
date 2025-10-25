@@ -182,14 +182,14 @@ void CPlayer::Late_Update(_float fTimeDelta)
 		m_fReaperCaptureInterval.x -= fTimeDelta;
 		if (0.f >= m_fReaperCaptureInterval.x) {
 			m_fReaperCaptureInterval.x = m_fReaperCaptureInterval.y;
-			m_pReaperCapturePart->Capture_Model(fTimeDelta, m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
+			m_pReaperCapturePart->Capture_Model(m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
 		}
 	}
 	else if (*m_pStance == STANCE::STEVE) {
 		m_fSteveCaptureInterval.x -= fTimeDelta;
 		if (0.f >= m_fSteveCaptureInterval.x) {
 			m_fSteveCaptureInterval.x = m_fSteveCaptureInterval.y;
-			m_pSteveCapturePart->Capture_Model(fTimeDelta, m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
+			m_pSteveCapturePart->Capture_Model(m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
 		}
 	}
 
@@ -305,10 +305,9 @@ HRESULT CPlayer::Ready_PartObjects()
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
 		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))->pMeshes;
 		Desc.eType = MODEL::ANIM;
-		Desc.pParentState = &m_iStateMask;
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pStance = m_pStance;
-		Desc.fCaptureLifeTime = 15.f;
+		Desc.fCaptureLifeTime = 3.f;
+		Desc.iMaximumCapture = 10;
 		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Reaper", g_iStaticLevel, &m_pReaperCapturePart, &Desc))) {
 			return E_FAIL;
 		}
@@ -317,10 +316,9 @@ HRESULT CPlayer::Ready_PartObjects()
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
 		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"))->pMeshes;
 		Desc.eType = MODEL::ANIM;
-		Desc.pParentState = &m_iStateMask;
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.pStance = m_pStance;
-		Desc.fCaptureLifeTime = 15.f;
+		Desc.fCaptureLifeTime = 3.f;
+		Desc.iMaximumCapture = 10;
 		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Steve", g_iStaticLevel, &m_pSteveCapturePart, &Desc))) {
 			return E_FAIL;
 		}
@@ -620,6 +618,7 @@ void CPlayer::Ready_States()
 		CState_Player_Distortion::STATE_PLAYER_DISTORTION_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
+		Desc.pBodyPart = m_pReaperCapturePart;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::DISTORTION, (CState*)CState_Player_Distortion::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{

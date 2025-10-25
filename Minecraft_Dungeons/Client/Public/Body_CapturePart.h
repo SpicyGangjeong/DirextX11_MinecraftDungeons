@@ -14,10 +14,9 @@ public:
 	typedef struct tagBody_CapturePart_Desc : public CPartObject::PARTOBJECT_DESC
 	{
 		vector<class CMesh*>* pMeshes = { nullptr };
-		const size_t* pParentState = { nullptr };
-		const STANCE* pStance = { nullptr };
 		MODEL eType = {};
 		_float fCaptureLifeTime = {};
+		_uint iMaximumCapture = { 10 };
 	}Body_CapturePart_DESC;
 private:
 	CBody_CapturePart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -30,7 +29,7 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 
-	virtual HRESULT Capture_Model(_float fTimeDelta, CModel* pModel, const _float4x4* matCombinedTransform);
+	virtual HRESULT Capture_Model(CModel* pModel, const _float4x4* matCombinedTransform);
 	virtual void Set_Renderable();
 private:
 	ID3D11ShaderResourceView*	m_pSRV = { nullptr };
