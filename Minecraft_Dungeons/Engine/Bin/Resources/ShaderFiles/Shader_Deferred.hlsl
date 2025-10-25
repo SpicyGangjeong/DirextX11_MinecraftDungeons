@@ -185,7 +185,7 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
     float fViewZ = vDepthDesc.y * g_fFar;
     
-    vector vPosition;
+    vector vPosition, vPreShadowPosition;
     
     /* (로컬위치 * 월드 * 뷰 * 투영 / w) -> (로컬위치 * 월드)   */
     vPosition.x = In.vTexcoord.x * 2.f - 1.f;
@@ -197,20 +197,24 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     
     vPosition = mul(vPosition, g_invmatProj);
     vPosition = mul(vPosition, g_invMatView);
-    
+    vPreShadowPosition = vPosition;
     /* (로컬위치 * 월드) -> (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 ) */
     vPosition = mul(vPosition, g_LightViewMatrix);
     vPosition = mul(vPosition, g_LightProjMatrix);
+    vPreShadowPosition = mul(vPreShadowPosition, g_PreShadowLightViewMatrix);
+    vPreShadowPosition = mul(vPreShadowPosition, g_PreShadowLightProjMatrix);
     
     /* (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 ) -> (로컬위치 * 월드 * 광원의 뷰 * 광원의 투영 * (/w) */
-    float2 vTexcoord;
+    float2 vTexcoord, vPreShadowTexcoord;
     vTexcoord.x = (vPosition.x / vPosition.w) * 0.5f + 0.5f;
     vTexcoord.y = (vPosition.y / vPosition.w) * -0.5f + 0.5f;
-    
+    vPreShadowTexcoord.x = (vPreShadowPosition.x / vPreShadowPosition.w) * 0.5f + 0.5f;
+    vPreShadowTexcoord.y = (vPreShadowPosition.y / vPreShadowPosition.w) * -0.5f + 0.5f;
     /* 광원의 NDC에서 샘플링 */
     float fShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord).x;
+    float fPreShadowDepth = g_PreShadowTexture.Sample(DefaultSampler, vPreShadowTexcoord).x;
     
-    if (vPosition.z - 0.0005f > fShadowDepth)
+    if (vPosition.z - 0.0005f > min(fShadowDepth, fPreShadowDepth))
     {
         Out.vBackBuffer *= 0.5f;
     }

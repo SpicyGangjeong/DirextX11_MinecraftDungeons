@@ -34,6 +34,11 @@ HRESULT CChunk::Render()
 	return S_OK;
 }
 
+HRESULT CChunk::Render_Shadow()
+{
+	return m_pBlocks->Render_Shadow();
+}
+
 const _char* CChunk::Get_ChunkPath()
 {
 	return m_strPathWithID.c_str();

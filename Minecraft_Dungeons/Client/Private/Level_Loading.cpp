@@ -3,6 +3,7 @@
 
 #include "Loader.h"
 #include "GameInstance.h"
+#include "Layer.h"
 #include "InfoInstance.h"
 #include "Level_Logo.h"
 #include "Level_Restart.h"
@@ -78,7 +79,37 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		default:
 			break;
 		}
+		{
+			SHADOW_LIGHT_DESC		ShadowDesc{};
+			ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
+			ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
+			ShadowDesc.fFar = 800.f;
+			ShadowDesc.fNear = 0.1f;
+			ShadowDesc.fWidth = 800.f;
+			ShadowDesc.fHeight = 800.f;
+			_float3 vRollPichYaw = { 45.f, 45.f, 0.f };
 
+			_matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
+			XMStoreFloat4(&ShadowDesc.vEye, XMLoadFloat4(&ShadowDesc.vAt) - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
+
+
+
+			if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
+				assert(false);
+			}
+
+			CLayer* pLayer = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_CHUNK);
+			if (nullptr != pLayer) {
+				const list<CGameObject*>* pObjects = pLayer->Get_Objects();
+				_float4 vPos = {};
+				for (auto& pObject : *pObjects) {
+					if (FAILED(m_pGameInstance->Add_RenderGroup(RENDER::PRESHADOW, pObject, vPos, FLT_MAX))) {
+						assert(false);
+					}
+				}
+				m_pGameInstance->Render_PreShadow();
+			}
+		}
 		if (FAILED(m_pGameInstance->Change_Level(pNewLevel)))
 			return;
 	}
