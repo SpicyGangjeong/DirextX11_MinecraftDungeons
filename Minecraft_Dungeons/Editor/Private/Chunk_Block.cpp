@@ -167,7 +167,7 @@ HRESULT CChunk_Block::Ready_BlockMap()
 	vector<tagCHUNKBLOCK> Blocks(count);
 	for (int i = 0; i < count; ++i)
 	{
-		Blocks[i].vBlockPosition = XMFLOAT3(
+		Blocks[i].vBlockPosition = _float3(
 			m_Info[i].BlockPos[0],
 			m_Info[i].BlockPos[1],
 			m_Info[i].BlockPos[2]);

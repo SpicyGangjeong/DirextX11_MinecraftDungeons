@@ -142,9 +142,10 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
     vPosition = vPosition * fViewZ;
     vPosition = mul(vPosition, g_invmatProj);
     vPosition = mul(vPosition, g_invMatView);
+    
     vector vLightDir = vPosition - g_vLightPos;
     float fDistance = length(vLightDir);
-    float fAttenuation = max(0.1f, saturate((g_fLightRange - fDistance) / g_fLightRange)) * 4.f;
+    float fAttenuation = saturate((g_fLightRange - fDistance) / g_fLightRange);
     
     Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(normalize(vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
     

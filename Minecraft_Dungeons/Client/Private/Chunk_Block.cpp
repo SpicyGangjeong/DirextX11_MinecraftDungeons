@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Chunk_Block.h"
-
+#include "Chunk.h"
 #include "GameInstance.h"
 
 
@@ -45,7 +45,7 @@ void CChunk_Block::Update(_float fTimeDelta)
 void CChunk_Block::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
-	m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
+	//m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, *vPos, m_pTransformCom->Get_Radius());
 }
@@ -194,15 +194,30 @@ HRESULT CChunk_Block::Ready_BlockMap()
 	if (0 != m_BlockCapacity) {
 		return S_OK;
 	}
+	const _char* chunkid = static_cast<CChunk*>(m_pOwner)->Get_ChunkPath();
+	LIGHT_DESC TorchLightDesc;
+	TorchLightDesc.eType = LIGHT::POINT;
+	TorchLightDesc.fRange = 3.f;
+	TorchLightDesc.vDiffuse = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	TorchLightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	TorchLightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	TorchLightDesc.vPosition;
+
 	_int count = m_BlockCapacity = (_int)m_Info.size();
 	vector<tagCHUNKBLOCK> Blocks(count);
 	for (int i = 0; i < count; ++i)
 	{
-		Blocks[i].vBlockPosition = XMFLOAT3(
-			m_Info[i].BlockPos[0],
-			m_Info[i].BlockPos[1],
-			m_Info[i].BlockPos[2]);
+		Blocks[i].vBlockPosition = _float3(m_Info[i].BlockPos[0], m_Info[i].BlockPos[1], m_Info[i].BlockPos[2]);
 		Blocks[i].fBlockTextureIndex = m_Info[i].BlockID;
+		switch (Blocks[i].fBlockTextureIndex)
+		{
+		case 50:
+		case 51:
+			TorchLightDesc.vPosition = _float4(m_Info[i].BlockPos[0], m_Info[i].BlockPos[1], m_Info[i].BlockPos[2], 1.f);
+			m_pGameInstance->On_Light(NEXT_LEVEL, CMyTools::ToWstring(chunkid) + to_wstring(i), TorchLightDesc);
+		default:
+			break;
+		}
 	}
 
 	D3D11_BUFFER_DESC desc{};

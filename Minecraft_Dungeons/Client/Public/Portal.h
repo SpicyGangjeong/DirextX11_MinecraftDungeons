@@ -26,8 +26,10 @@ public:
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr)override;
 
 private:
-	CEffectGroup* m_pEffect = { nullptr };
+	CEffectGroup*	m_pEffect = { nullptr };
 
+	_float3			m_vLightPos = {};
+	LIGHT_DESC		m_LightDesc{};
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;

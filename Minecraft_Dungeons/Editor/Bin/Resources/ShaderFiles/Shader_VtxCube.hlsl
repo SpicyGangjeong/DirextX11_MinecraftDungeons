@@ -159,11 +159,11 @@ PS_OUT_BLUR PS_MAIN_BLUR(PS_IN_BLUR In)
     
     switch (In.BlockTextureIndex)
     {
-        case 11:
-        case 51:
-        case 89:
-        case 91:
-        case 50:
+        case 11: // lava
+        case 50: // torch
+        case 51: // fire
+        case 89: // glowstone
+        case 91: // jackolantern
             break;
         default:
             discard;

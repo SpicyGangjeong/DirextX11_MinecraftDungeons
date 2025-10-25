@@ -161,9 +161,9 @@ void CRenderer::Render_Shadow()
 	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)])
 	{
 		if (nullptr != pRenderObject){
-			//if (FAILED(pRenderObject->Render_Shadow())) {
-			//	assert(false);
-			//}
+			if (FAILED(pRenderObject->Render_Shadow())) {
+				assert(false);
+			}
 		}
 
 		SAFE_RELEASE(pRenderObject);

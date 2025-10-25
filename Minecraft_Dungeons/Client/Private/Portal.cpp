@@ -20,6 +20,18 @@ void CPortal::Priority_Update(_float fTimeDelta)
 
 void CPortal::Update(_float fTimeDelta)
 {
+	GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
+	GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
+	GUI::SliderFloat4("vAmbient", (_float*)&m_LightDesc.vAmbient, 0.f, 1.f);
+	GUI::SliderFloat4("vSpecular", (_float*)&m_LightDesc.vSpecular, 0.f, 1.f);
+	GUI::SliderFloat3("vPosition", (_float*)&m_vLightPos, -10.f, 10.f);
+	XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_vLightPos));
+	if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("Portal_Light")))) {
+		return ;
+	}
+	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc))) {
+		return;
+	}
 }
 
 void CPortal::Late_Update(_float fTimeDelta)
@@ -47,17 +59,16 @@ HRESULT CPortal::Initialize(void* pArg)
 	}
 
 
-	LIGHT_DESC			LightDesc{};
 
-	LightDesc.eType = LIGHT::POINT;
-	LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 1.f);
-	LightDesc.vAmbient = _float4(0.8f, 0.8f, 0.8f, 1.f);
-	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
-	LightDesc.fRange = 20.f;
-	XMStoreFloat4(&LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION));
+	m_LightDesc.eType = LIGHT::POINT;
+	m_LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 1.f);
+	m_LightDesc.vAmbient = _float4(0.8f, 0.8f, 0.8f, 1.f);
+	m_LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	m_LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+	m_LightDesc.fRange = 20.f;
+	XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.1f, 0.f, 0.f));
 
-	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), LightDesc))) {
+	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc))) {
 		return E_FAIL;
 	}
 

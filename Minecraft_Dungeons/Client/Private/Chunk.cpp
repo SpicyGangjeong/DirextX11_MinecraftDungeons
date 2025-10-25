@@ -34,6 +34,11 @@ HRESULT CChunk::Render()
 	return S_OK;
 }
 
+const _char* CChunk::Get_ChunkPath()
+{
+	return m_strPathWithID.c_str();
+}
+
 void CChunk::Move(_fvector fvMovement)
 {
 	m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(m_pTransformCom->Get_State(STATE::POSITION) + fvMovement, 1.f));
