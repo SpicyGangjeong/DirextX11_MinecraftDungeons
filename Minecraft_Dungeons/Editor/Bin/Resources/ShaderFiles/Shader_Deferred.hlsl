@@ -213,12 +213,19 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     /* 광원의 NDC에서 샘플링 */
     float fShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord).x;
     float fPreShadowDepth = g_PreShadowTexture.Sample(DefaultSampler, vPreShadowTexcoord).x;
-    
-    if (vPosition.z - 0.0005f > min(fShadowDepth, fPreShadowDepth))
+    bool IsShadow = { false };
+    if (vPosition.z - 0.0005f > fShadowDepth)
+    {
+        IsShadow = true;
+    }
+    if (vPreShadowPosition.z - 0.0005f > fPreShadowDepth)
+    {
+        IsShadow = true;
+    }
+    if (true == IsShadow)
     {
         Out.vBackBuffer *= 0.5f;
     }
-    
     
     float4 vColor = 0.f;
     

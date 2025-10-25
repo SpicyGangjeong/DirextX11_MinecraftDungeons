@@ -40,13 +40,6 @@ HRESULT CCamera::Initialize(void* pArg)
     m_pLookTarget  = pDesc->pLookTarget;
     SAFE_ADDREF(m_pLookTarget);
 
-
-    ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
-    ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
-    ShadowDesc.fFar = 800.f;
-    ShadowDesc.fNear = 0.1f;
-    ShadowDesc.fWidth = 800.f;
-    ShadowDesc.fHeight = 800.f;
     return S_OK;
 }
 
@@ -151,19 +144,24 @@ HRESULT CCamera::Ready_Shadow()
     if (nullptr == m_pLookTarget) {
         return S_OK;
     }
-    
-    //_vector vTargetPos = m_pLookTarget->Get_WorldPosVector();
-    //XMStoreFloat4(&ShadowDesc.vAt, vTargetPos);
+    ShadowDesc = *m_pGameInstance->Get_ShadowDesc();
 
-    //_matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
-    //XMStoreFloat4(&ShadowDesc.vEye, vTargetPos - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
+    ShadowDesc.fFar = 200.f;
+    ShadowDesc.fNear = 0.1f;
+    ShadowDesc.fWidth = 200.f;
+    ShadowDesc.fHeight = 200.f;
 
-    ////GUI::DragFloat3("RPY", (_float*) & vRollPichYaw, -180.f, 180.f);
-    ////GUI::Text("%f %f %f %f", ShadowDesc.vAt.x, ShadowDesc.vAt.y, ShadowDesc.vAt.z, ShadowDesc.vAt.w);
+    XMStoreFloat4(&ShadowDesc.vAt, m_pLookTarget->Get_WorldPosVector());
 
-    //if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
-    //    return E_FAIL;
-    //}
+    _matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
+    XMStoreFloat4(&ShadowDesc.vEye, XMLoadFloat4(&ShadowDesc.vAt) - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
+
+    //GUI::DragFloat3("RPY", (_float*) & vRollPichYaw, -180.f, 180.f);
+    //GUI::Text("%f %f %f %f", ShadowDesc.vAt.x, ShadowDesc.vAt.y, ShadowDesc.vAt.z, ShadowDesc.vAt.w);
+
+    if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
+        return E_FAIL;
+    }
     return S_OK;
 }
 
