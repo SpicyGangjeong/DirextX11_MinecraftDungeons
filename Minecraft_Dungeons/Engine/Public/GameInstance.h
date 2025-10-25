@@ -88,6 +88,7 @@ public:
 
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
+	void Render_PreShadow();
 
 #pragma endregion
 
@@ -182,7 +183,9 @@ public:
 
 #pragma region SHADOW
 	HRESULT Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc);
-	HRESULT Bind_Shadow_Resource(class CShader* pShader, const _char* pConstantName, D3DTS eType);
+	HRESULT Bind_Shadow_Resource(class CShader* pShader, const _char* pConstantName, D3DTS eType) const;
+	const _float4x4* Get_ShadowMatricesPtr();
+	const SHADOW_LIGHT_DESC* Get_ShadowDesc();
 #pragma endregion
 
 private:

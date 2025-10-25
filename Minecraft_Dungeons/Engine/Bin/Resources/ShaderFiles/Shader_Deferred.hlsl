@@ -3,8 +3,10 @@
 matrix g_matWorld, g_matView, g_matProj;
 matrix g_invMatView, g_invmatProj;
 matrix g_LightViewMatrix, g_LightProjMatrix;
+matrix g_PreShadowLightViewMatrix, g_PreShadowLightProjMatrix;
 
 float g_fFar;
+float g_fPreShadowFar;
 float2 g_vResolution;
 
 Texture2D g_Texture;
@@ -20,6 +22,7 @@ Texture2D g_ShadeTexture;
 Texture2D g_DepthTexture;
 Texture2D g_SpecularTexture;
 Texture2D g_ShadowTexture;
+Texture2D g_PreShadowTexture;
 Texture2D g_BlurTexture;
 Texture2D g_BlurXTexture;
 
@@ -205,9 +208,9 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     vTexcoord.y = (vPosition.y / vPosition.w) * -0.5f + 0.5f;
     
     /* 광원의 NDC에서 샘플링 */
-    vector vShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord);
+    float fShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord).x;
     
-    if (vPosition.w - 0.1f > vShadowDepth.x * g_fFar)
+    if (vPosition.z - 0.0005f > fShadowDepth)
     {
         Out.vBackBuffer *= 0.5f;
     }

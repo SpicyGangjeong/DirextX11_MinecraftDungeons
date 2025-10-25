@@ -136,12 +136,12 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	}
 
 	SHADOW_LIGHT_DESC		ShadowDesc{};
-	ShadowDesc.vEye			= _float4(50.f, 50.f, -50.f, 1.f);
-	ShadowDesc.vAt			= _float4(-10.f, -10.f, 10.f, 1.f);
-	ShadowDesc.fFovy		= XMConvertToRadians(120.0f);
-	ShadowDesc.fAspect		= static_cast<_float>(g_iWinSizeX) / g_iWinSizeY;
-	ShadowDesc.fNear		= 0.1f;
-	ShadowDesc.fFar			= 300.f;
+	ShadowDesc.vEye = _float4(50.f, 50.f, -50.f, 1.f);
+	ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
+	ShadowDesc.fFar = 800.f;
+	ShadowDesc.fNear = 0.1f;
+	ShadowDesc.fWidth = 800.f;
+	ShadowDesc.fHeight = 800.f;
 
 	if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
 		return E_FAIL;

@@ -179,6 +179,57 @@ void CRenderer::Render_Shadow()
 	m_pContext->RSSetViewports(iNumViewOldPort, &ViewPortOldDesc);
 }
 
+void CRenderer::Render_PreShadow()
+{
+	if (FAILED(m_pGameInstance->Begin_MRT(TEXT("MRT_PreShadow"), m_pPreShadowDSV))) {
+		return;
+	}
+
+	const _float4x4* pMatrices = m_pGameInstance->Get_ShadowMatricesPtr();
+	m_PreShadowDesc = *m_pGameInstance->Get_ShadowDesc();
+	for (int i = 0; i < ENUM_CLASS(D3DTS::END); ++i) {
+		m_PreShadowMatrices[i] = pMatrices[i];
+	}
+
+	D3D11_VIEWPORT			ViewPortOldDesc;
+	D3D11_VIEWPORT			ViewPortDesc;
+	_uint					iNumViewOldPort = { 1 };
+	ZeroMemory(&ViewPortOldDesc, sizeof(D3D11_VIEWPORT));
+	ZeroMemory(&ViewPortDesc, sizeof(D3D11_VIEWPORT));
+	{
+		ViewPortDesc.TopLeftX = 0;
+		ViewPortDesc.TopLeftY = 0;
+		ViewPortDesc.Width = (_float)g_iMaxShadowWidth;
+		ViewPortDesc.Height = (_float)g_iMaxShadowHeight;
+		ViewPortDesc.MinDepth = 0.f;
+		ViewPortDesc.MaxDepth = 1.f;
+	}
+	m_pContext->RSGetViewports(&iNumViewOldPort, &ViewPortOldDesc);
+	m_pContext->RSSetViewports(1, &ViewPortDesc);
+
+
+	for (auto& pRenderObject : m_RenderObjects[ENUM_CLASS(RENDER::PRESHADOW)])
+	{
+		if (nullptr != pRenderObject) {
+			if (FAILED(pRenderObject->Render_Shadow())) {
+				assert(false);
+			}
+		}
+
+		SAFE_RELEASE(pRenderObject);
+	}
+
+	m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)].clear();
+
+	if (FAILED(m_pGameInstance->End_MRT())) {
+		return;
+	}
+
+
+	m_pContext->RSSetViewports(iNumViewOldPort, &ViewPortOldDesc);
+
+}
+
 void CRenderer::Render_NonBlend()
 {
 	if (FAILED(m_pGameInstance->Begin_MRT(TEXT("MRT_GameObjects")))){
@@ -254,24 +305,36 @@ void CRenderer::Render_Combined()
 		if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShader, "g_LightProjMatrix", D3DTS::PROJ))) {
 			return;
 		}
+		if (FAILED(m_pShader->Bind_RawValue("g_fPreShadowFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+			return;
+		}
+		if (FAILED(m_pShader->Bind_Matrix("g_PreShadowLightViewMatrix", &m_PreShadowMatrices[ENUM_CLASS(D3DTS::VIEW)]))) {
+			return;
+		}
+		if (FAILED(m_pShader->Bind_Matrix("g_PreShadowLightProjMatrix", &m_PreShadowMatrices[ENUM_CLASS(D3DTS::PROJ)]))) {
+			return;
+		}
 	}
 
 	{ // Bind_Targets
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Diffuse"), m_pShader, "g_DiffuseTexture"))) {
 			return;
-		} // 0
+		} 
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shade"), m_pShader, "g_ShadeTexture"))) {
 			return;
-		} // 1
+		} 
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Specular"), m_pShader, "g_SpecularTexture"))) {
 			return;
-		} // 2
+		}
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Depth"), m_pShader, "g_DepthTexture"))) {
 			return;
-		} // 3
+		}
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Shadow"), m_pShader, "g_ShadowTexture"))) {
 			return;
-		} // 4
+		}
+		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_PreShadow"), m_pShader, "g_PreShadowTexture"))) {
+			return;
+		}
 		if (FAILED(m_pGameInstance->Bind_RenderTarget(TEXT("Target_Blur_X"), m_pShader, "g_BlurXTexture"))){
 			return;
 		}
@@ -418,7 +481,7 @@ HRESULT CRenderer::Ready_DepthStencilView(_uint iSizeX, _uint iSizeY)
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pDevice->CreateDepthStencilView(pDepthStencilTexture, nullptr, &m_pBlurDSV))){
+	if (FAILED(m_pDevice->CreateDepthStencilView(pDepthStencilTexture, nullptr, &m_pPreShadowDSV))){
 		return E_FAIL;
 	}
 
@@ -460,6 +523,9 @@ void CRenderer::Render_Debug()
 		return;
 	}
 	if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_Shadow"), m_pShader, m_pVIBuffer))){
+		return;
+	}
+	if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_PreShadow"), m_pShader, m_pVIBuffer))){
 		return;
 	}
 	//if (FAILED(m_pGameInstance->Render_RenderTarget_Debug(TEXT("MRT_Blur"), m_pShader, m_pVIBuffer))){
@@ -513,6 +579,11 @@ HRESULT CRenderer::Initialize()
 			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.f, 1.f, 1.f, 1.f)))){
 			return E_FAIL;
 		}
+		/* Target_Shadow */
+		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_PreShadow"), (_uint)g_iMaxShadowWidth, (_uint)g_iMaxShadowHeight,
+			DXGI_FORMAT_R32G32B32A32_FLOAT, _float4(1.f, 1.f, 1.f, 1.f)))){
+			return E_FAIL;
+		}
 
 		/* Target_Blur */
 		if (FAILED(m_pGameInstance->Add_RenderTarget(TEXT("Target_Blur"), (_uint)Viewport.Width, (_uint)Viewport.Height,
@@ -553,6 +624,10 @@ HRESULT CRenderer::Initialize()
 		}
 		/* MRT_Shadow */
 		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_Shadow"), TEXT("Target_Shadow")))) {
+			return E_FAIL;
+		}
+		/* MRT_PreShadow */
+		if (FAILED(m_pGameInstance->Add_MRT(TEXT("MRT_PreShadow"), TEXT("Target_PreShadow")))) {
 			return E_FAIL;
 		}
 
@@ -597,6 +672,9 @@ HRESULT CRenderer::Initialize()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Shadow"), Viewport.Width - 150.0f, 150.0f, 300.f, 300.f))){
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_PreShadow"), Viewport.Width - 150.0f, Viewport.Height - 150.0f, 300.f, 300.f))){
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Ready_RenderTarget_Debug(TEXT("Target_Blur"), Viewport.Width * 0.25f, Viewport.Height * 0.75f, Viewport.Width * 0.5f, Viewport.Height * 0.5f))){
@@ -644,7 +722,7 @@ void CRenderer::Free()
 		RenderObjects.clear();
 	}
 
-	SAFE_RELEASE(m_pBlurDSV);
+	SAFE_RELEASE(m_pPreShadowDSV);
 	SAFE_RELEASE(m_pShadowDSV);
 	SAFE_RELEASE(m_pShader);
 	SAFE_RELEASE(m_pVIBuffer);

@@ -9,12 +9,12 @@ CShadow::CShadow()
 
 HRESULT CShadow::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
 {
-	XMStoreFloat4x4(&m_TransformationMatrices[ENUM_CLASS(D3DTS::VIEW)],
-		XMMatrixLookAtLH(XMLoadFloat4(&Desc.vEye), XMLoadFloat4(&Desc.vAt), XMVectorSet(0.f, 1.f, 0.f, 0.f)));
+	m_Desc = Desc;
+	XMStoreFloat4x4(&m_TransformationMatrices[ENUM_CLASS(D3DTS::VIEW)], 
+		XMMatrixLookAtLH(XMLoadFloat4(&m_Desc .vEye), XMLoadFloat4(&m_Desc .vAt), XMVectorSet(0.f, 1.f, 0.f, 1.f)));
 
-	XMStoreFloat4x4(&m_TransformationMatrices[ENUM_CLASS(D3DTS::PROJ)],
-		XMMatrixPerspectiveFovLH(Desc.fFovy, Desc.fAspect, Desc.fNear, Desc.fFar));
-
+	XMStoreFloat4x4(&m_TransformationMatrices[ENUM_CLASS(D3DTS::PROJ)], 
+		XMMatrixOrthographicLH(m_Desc .fWidth, m_Desc .fHeight, m_Desc .fNear, m_Desc .fFar));
 	return S_OK;
 }
 

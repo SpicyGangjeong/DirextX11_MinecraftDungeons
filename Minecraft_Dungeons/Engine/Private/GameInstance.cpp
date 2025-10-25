@@ -318,6 +318,10 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
+void CGameInstance::Render_PreShadow()
+{
+	m_pRenderer->Render_PreShadow();
+}
 HRESULT CGameInstance::Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath)
 {
 	return m_pAsset_Manager->Load_FileNames(wstrFolderKey, pFolderPath);
@@ -606,17 +610,6 @@ HRESULT CGameInstance::Render_RenderTarget_Debug(const _wstring& strMRTTag, clas
 }
 #endif // _DEBUG
 
-HRESULT CGameInstance::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
-{
-	return m_pShadow->Ready_Shadow_Light(Desc);
-}
-
-HRESULT CGameInstance::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType)
-{
-	return m_pShadow->Bind_Shadow_Resource(pShader, pConstantName, eType);
-}
-
-
 HRESULT CGameInstance::Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey)
 {
 	return m_pCamera_Manager->Add_Camera(iLevel, pCamera, strCameraKey);
@@ -632,6 +625,26 @@ HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _
 const _float* CGameInstance::Get_CurrentCameraFar()
 {
 	return m_pCamera_Manager->Get_CurrentCameraFar();
+}
+
+HRESULT CGameInstance::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
+{
+	return m_pShadow->Ready_Shadow_Light(Desc);
+}
+
+HRESULT CGameInstance::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType) const
+{
+	return m_pShadow->Bind_Shadow_Resource(pShader, pConstantName, eType);
+}
+
+const _float4x4* CGameInstance::Get_ShadowMatricesPtr()
+{
+	return m_pShadow->Get_ShadowMatricesPtr();
+}
+
+const SHADOW_LIGHT_DESC* CGameInstance::Get_ShadowDesc()
+{
+	return m_pShadow->Get_ShadowDesc();
 }
 
 void CGameInstance::Release_Engine()

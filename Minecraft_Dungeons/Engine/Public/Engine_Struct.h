@@ -40,7 +40,7 @@ typedef struct tagLightDesc
 typedef struct tagShadowLight
 {
 	_float4		vEye, vAt;
-	_float		fNear, fFar, fFovy, fAspect;
+	_float		fWidth, fHeight, fNear, fFar;
 }SHADOW_LIGHT_DESC;
 
 typedef struct tagVertexInstance_Model
