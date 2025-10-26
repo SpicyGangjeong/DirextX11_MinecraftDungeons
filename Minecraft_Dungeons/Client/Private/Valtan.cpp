@@ -378,6 +378,22 @@ void CValtan::Ready_States()
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::GAZEATTACK, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
+		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
+		Desc.pModel = m_pModel;
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		Desc.pTargetPos = &m_vTargetPos;
+		Desc.pTargetDistance = &m_fTargetDistance;
+		Desc.iOwnerHp = &m_iHp;
+		Desc.fLerpDuration = { 0.06f };
+		Desc.eStateType = CState_Valtan::VALTAN_STATE::ATTSPIN;
+		Desc.iCurrentAnimIndex = { 14 };
+		Desc.bLoopAnim = { false };
+		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return AttackSpinBehavior(iCurrentStack, iAnimIndex, fDeltaTime); };
+		Desc.iMaxStack = 0;
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::ATTSPIN, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
+	}
+	{
 		CState_Valtan_Intro::State_Valtan_Intro_DESC Desc = {};
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
@@ -595,6 +611,27 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 		default:
 			break;
 		}
+	}
+	return false;
+}
+
+_bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
+{
+	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+	switch (iPosition)
+	{
+	case 5: case 6:
+	case 11: case 12:
+		if (true == m_bSkillConductor) {
+			Create_EffectSpin();
+			m_bSkillConductor = false;
+			Create_SpinHitBox();
+		}
+		break;
+	default:
+		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+		m_bSkillConductor = true;
+		break;
 	}
 	return false;
 }

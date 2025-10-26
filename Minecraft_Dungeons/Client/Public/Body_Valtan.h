@@ -2,7 +2,7 @@
 #include "PartObject.h"
 
 NS_BEGIN(Engine)
-
+class CEffectGroup;
 NS_END
 
 NS_BEGIN(Client)
@@ -29,6 +29,7 @@ public:
 	virtual HRESULT Render_Shadow() override;
 
 private:
+	CEffectGroup* m_pEffectGroup = { nullptr };
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 

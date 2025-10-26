@@ -57,6 +57,7 @@ private:
 	_bool	GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
 	void	Create_TackleHitBox();
 	_bool	SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
+	_bool	AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
 	void	Create_SpinHitBox();
 	void	ApproachToPlayer(_float fDeltaTime);
 	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);

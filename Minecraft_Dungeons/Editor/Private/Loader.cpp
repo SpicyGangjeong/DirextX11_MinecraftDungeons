@@ -38,6 +38,7 @@
 #include "EffectGroup_MobSpawner_Spark.h"
 #include "EffectGroup_Player_Attacked.h"
 #include "EffectGroup_Skeleton_Attacked.h"
+#include "EffectGroup_Valtan_BackBoneGas.h"
 #include "EffectGroup_Zombie_Attacked.h"
 
 
@@ -480,6 +481,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Skeleton_Attacked>(g_iStaticLevel, CEffectGroup_Skeleton_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_BackBoneGas>(g_iStaticLevel, CEffectGroup_Valtan_BackBoneGas::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Player_Attacked>(g_iStaticLevel, CEffectGroup_Player_Attacked::Create(m_pDevice, m_pContext)))) {

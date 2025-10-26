@@ -7,6 +7,8 @@ matrix g_PreShadowLightViewMatrix, g_PreShadowLightProjMatrix;
 
 float g_fFar;
 float g_fPreShadowFar;
+uint g_iMaxShadowWidth;
+uint g_iMaxShadowHeight;
 float2 g_vResolution;
 
 Texture2D g_Texture;
@@ -211,21 +213,24 @@ PS_OUT_BACKBUFFER PS_MAIN_COMBINED(PS_IN In)
     vPreShadowTexcoord.x = (vPreShadowPosition.x / vPreShadowPosition.w) * 0.5f + 0.5f;
     vPreShadowTexcoord.y = (vPreShadowPosition.y / vPreShadowPosition.w) * -0.5f + 0.5f;
     /* 광원의 NDC에서 샘플링 */
-    float fShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord).x;
-    float fPreShadowDepth = g_PreShadowTexture.Sample(DefaultSampler, vPreShadowTexcoord).x;
-    bool IsShadow = { false };
-    if (vPosition.z - 0.0005f > fShadowDepth)
-    {
-        IsShadow = true;
-    }
-    if (vPreShadowPosition.z - 0.0005f > fPreShadowDepth)
-    {
-        IsShadow = true;
-    }
-    if (true == IsShadow)
-    {
-        Out.vBackBuffer *= 0.5f;
-    }
+    float fVisibility_Dynamic = ShadowVisibility_hwPCF(g_ShadowTexture, vPosition, float2(g_iMaxShadowWidth, g_iMaxShadowHeight), 0.0005f);
+    float fVisibility_Static = ShadowVisibility_hwPCF(g_PreShadowTexture, vPreShadowPosition, float2(g_iMaxShadowWidth, g_iMaxShadowHeight), 0.0005f);
+    Out.vBackBuffer.rgb *= lerp(0.5f, 1.f, min(fVisibility_Dynamic, fVisibility_Static));
+    //float fShadowDepth = g_ShadowTexture.Sample(DefaultSampler, vTexcoord).x;
+    //float fPreShadowDepth = g_PreShadowTexture.Sample(DefaultSampler, vPreShadowTexcoord).x;
+    //bool IsShadow = { false };
+    //if (vPosition.z - 0.0005f > fShadowDepth)
+    //{
+    //    IsShadow = true;
+    //}
+    //if (vPreShadowPosition.z - 0.0005f > fPreShadowDepth)
+    //{
+    //    IsShadow = true;
+    //}
+    //if (true == IsShadow)
+    //{
+    //    Out.vBackBuffer *= 0.5f;
+    //}
     
     float4 vColor = 0.f;
     

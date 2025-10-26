@@ -553,6 +553,9 @@
     <Filter Include="02.GameObjects\EffectGroups\55.Attacked">
       <UniqueIdentifier>{0491ba6f-6a9a-47a1-8866-071d298c2604}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight">
+      <UniqueIdentifier>{16c663eb-55dc-44a8-a5cc-bcf5c4301a07}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1065,6 +1068,9 @@
     <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h">
       <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h">
+      <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1574,6 +1580,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp">
       <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp">
+      <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

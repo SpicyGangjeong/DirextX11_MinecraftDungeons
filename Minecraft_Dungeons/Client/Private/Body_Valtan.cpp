@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Body_Valtan.h"
 #include "GameInstance.h"
+#include "EffectGroup_Valtan_BackBoneGas.h"
 #include "Player.h"
 
 CBody_Valtan::CBody_Valtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -30,6 +31,19 @@ HRESULT CBody_Valtan::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	CEffectGroup::EFFECTGROUP_DESC Desc{};
+	Desc.fAnimDuration = Desc.fMaximumLifeTime = FLT_MAX;
+	Desc.fPlaySpeed = 1.f;
+	Desc.vEulerRadian = { };
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer< CEffectGroup_Valtan_BackBoneGas>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this, (CGameObject**)&m_pEffectGroup))) {
+		return E_FAIL;
+	}
+
+	SAFE_ADDREF(m_pEffectGroup);
+
+
 	return S_OK;
 }
 
@@ -44,6 +58,8 @@ void CBody_Valtan::Update(_float fTimeDelta)
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
+	;
+	m_pEffectGroup->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, (XMLoadFloat4x4(m_pModelCom->Get_BoneMatrixPtr("b_hair_f_03")) * XMLoadFloat4x4(&m_CombinedWorldMatrix)).r[3]);
 }
 
 void CBody_Valtan::Late_Update(_float fTimeDelta)
@@ -190,6 +206,7 @@ void CBody_Valtan::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pEffectGroup);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

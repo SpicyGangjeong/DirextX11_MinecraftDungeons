@@ -236,6 +236,8 @@ public:
 		/* 03 */	/* 03 */		"MN_Zombie_Attacked",
 		/* 04 */	/* 04 */		"MN_SKeleton_Attacked",
 		/* 05 */	/* 05 */		"SK_Player_Attacked",
+		/* 06 */	/* 06 */		"MN_Valtan_BackBoneGas",
+		/* 07 */	/* 07 */		"MN_Valtan_BackBoneLight",
 	};
 #pragma endregion
 	set<_string> m_PathObjectGroupMember;

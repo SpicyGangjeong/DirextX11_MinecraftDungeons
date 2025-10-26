@@ -182,6 +182,7 @@
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
     <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
@@ -246,6 +247,7 @@
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />

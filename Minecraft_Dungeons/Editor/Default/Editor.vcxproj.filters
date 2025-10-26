@@ -172,6 +172,9 @@
     <Filter Include="02.GameObjects\EffectGroups\55.Attacked">
       <UniqueIdentifier>{f21d70bb-6b2d-42a0-9b10-71088e6986d0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\33.ValtanBackBoneGass">
+      <UniqueIdentifier>{46982c0f-05aa-4693-a2b7-a34a960cebfe}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -354,6 +357,9 @@
     <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h">
       <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h">
+      <Filter>02.GameObjects\EffectGroups\33.ValtanBackBoneGass</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -516,6 +522,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp">
       <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp">
+      <Filter>02.GameObjects\EffectGroups\33.ValtanBackBoneGass</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -132,3 +132,22 @@ BlendState BS_UIBlend
 
     RenderTargetWriteMask[0] = 0x0F; // RGBA 모두 출력
 };
+
+float ShadowVisibility_hwPCF(Texture2D ShadowMap, float4 vLightClip, float2 vShadowMapSize, float bias)
+{
+    float2 uv = float2(vLightClip.x / vLightClip.w, -vLightClip.y / vLightClip.w) * 0.5f + 0.5f;
+    float fDepthCenter = saturate(vLightClip.z / vLightClip.w);
+    float2 vTexel = 1.f / vShadowMapSize;
+    
+    float fVisibility = 0.f;
+    for (int v = -1; v <= 1; ++v)
+    {
+        for (int u = -1; u <= 1; ++u)
+        {
+            float2 vOffset = float2(u, v) * vTexel;
+            float fDepth = ShadowMap.Sample(DefaultSampler, uv + vOffset).x;
+            fVisibility += (fDepthCenter - bias > fDepth) ? 0.f : 1.f;
+        }
+    }
+    return fVisibility / 9.f;
+}
