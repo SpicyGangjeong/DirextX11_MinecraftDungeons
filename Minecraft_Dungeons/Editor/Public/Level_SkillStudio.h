@@ -44,6 +44,9 @@ private:
 		/* 15 */ "Flamed",
 		/* 16 */ "Healed",
 		/* 17 */ "MobSpawner_Spark",
+		/* 18 */ "Zombie_Attacked",
+		/* 19 */ "Skeleton_Attacked",
+		/* 20 */ "Player_Attacked",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

@@ -71,7 +71,7 @@ VS_OUT VS_MAIN(VS_IN In)
     matWVP = mul(matWV, g_matProj);
     
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
-    Out.vNormal =  normalize(mul(vector(In.vNormal, 0.f), g_matWorld)).xyz;
+    Out.vNormal = normalize(mul(vector(In.vNormal, 0.f), g_matWorld)).xyz;
     Out.vTangent = normalize(mul(vector(In.vTangent, 0.f), g_matWorld)).xyz;
     Out.vBinormal = normalize(mul(vector(In.vBinormal, 0.f), g_matWorld)).xyz;
     Out.vTexcoord = In.vTexcoord;
@@ -101,7 +101,7 @@ VS_OUT_CAPTUREDMODEL VS_CAPTUREDMODEL(VS_IN In)
 struct PS_IN
 {
     float4 vPosition : SV_POSITION;
-    float3 vNormal  : NORMAL;
+    float3 vNormal : NORMAL;
     float3 vTangent : TANGENT;
     float3 vBinormal : BINORMAL;
     float2 vTexcoord : TEXCOORD0;
@@ -121,7 +121,10 @@ PS_OUT PS_MAIN(PS_IN In)
     PS_OUT Out;
 
     vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
-    if (vMtrlDiffuse.a < 0.4f) { discard; }
+    if (vMtrlDiffuse.a < 0.4f)
+    {
+        discard;
+    }
     
     vector vNormalDesc = g_NormalTexture.Sample(MirrorSampler, In.vTexcoord);
     float3x3 WorldMatrix = float3x3(In.vTangent, In.vBinormal * -1.f, In.vNormal);

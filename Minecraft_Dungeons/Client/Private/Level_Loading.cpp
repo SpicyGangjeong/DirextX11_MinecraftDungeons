@@ -39,6 +39,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		m_pGameInstance->Key_Down(DIK_RETURN))
 	{
 		CLevel* pNewLevel = { nullptr };
+		SHADOW_LIGHT_DESC		ShadowDesc{};
 
 		switch (m_eNextLevelID)
 		{
@@ -47,6 +48,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::GAMEPLAY: 
 		{
+			ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
+			ShadowDesc.fWidth = 300.f;
+			ShadowDesc.fHeight = 300.f;
 			CLIENT_LEVEL_DESC Desc = {};
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
@@ -55,6 +59,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		} break;
 		case LEVEL::WOODS: 
 		{
+			ShadowDesc.vAt = _float4(120.f, 80.f, 280.f, 1.f);
+			ShadowDesc.fWidth = 230.f;
+			ShadowDesc.fHeight = 230.f;
 			CLIENT_LEVEL_DESC Desc = {};
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
@@ -64,6 +71,9 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		case LEVEL::FINAL: 
 		{
+			ShadowDesc.vAt = _float4(-40.f, -25.f, -50.f, 1.f);
+			ShadowDesc.fWidth = 305.f;
+			ShadowDesc.fHeight = 305.f;
 			CLIENT_LEVEL_DESC Desc = {};
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
@@ -82,12 +92,8 @@ void CLevel_Loading::Update(_float fTimeDelta)
 		{
 			CLayer* pLayer = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_CHUNK);
 			if (nullptr != pLayer) {
-				SHADOW_LIGHT_DESC		ShadowDesc{};
-				ShadowDesc.vAt = _float4(-10.f, -10.f, 10.f, 1.f);
-				ShadowDesc.fFar =100.f;
+				ShadowDesc.fFar =1000.f;
 				ShadowDesc.fNear = 0.1f;
-				ShadowDesc.fWidth = 100.f;
-				ShadowDesc.fHeight = 100.f;
 				_float3 vRollPichYaw = { 45.f, 45.f, 0.f };
 
 				_matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));

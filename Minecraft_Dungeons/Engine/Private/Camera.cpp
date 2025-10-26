@@ -148,16 +148,13 @@ HRESULT CCamera::Ready_Shadow()
 
     ShadowDesc.fFar = 200.f;
     ShadowDesc.fNear = 0.1f;
-    ShadowDesc.fWidth = 200.f;
-    ShadowDesc.fHeight = 200.f;
+    ShadowDesc.fWidth = 30.f;
+    ShadowDesc.fHeight = 30.f;
 
     XMStoreFloat4(&ShadowDesc.vAt, m_pLookTarget->Get_WorldPosVector());
 
     _matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
     XMStoreFloat4(&ShadowDesc.vEye, XMLoadFloat4(&ShadowDesc.vAt) - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
-
-    //GUI::DragFloat3("RPY", (_float*) & vRollPichYaw, -180.f, 180.f);
-    //GUI::Text("%f %f %f %f", ShadowDesc.vAt.x, ShadowDesc.vAt.y, ShadowDesc.vAt.z, ShadowDesc.vAt.w);
 
     if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
         return E_FAIL;

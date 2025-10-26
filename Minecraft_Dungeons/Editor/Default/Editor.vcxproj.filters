@@ -169,6 +169,9 @@
     <Filter Include="02.GameObjects\EffectGroups\54.MobSpawner_Spark">
       <UniqueIdentifier>{fceeb70a-976f-4293-a5e5-e6cba46f151c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\55.Attacked">
+      <UniqueIdentifier>{f21d70bb-6b2d-42a0-9b10-71088e6986d0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -342,6 +345,15 @@
     <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h">
       <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -495,6 +507,15 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp">
       <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

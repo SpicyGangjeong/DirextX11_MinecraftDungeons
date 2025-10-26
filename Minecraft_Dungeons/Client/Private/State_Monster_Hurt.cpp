@@ -4,6 +4,8 @@
 #include "InfoInstance.h"
 #include "FSMPart.h"
 #include "Hostile.h"
+#include "EffectGroup_Zombie_Attacked.h"
+#include "EffectGroup_Skeleton_Attacked.h"
 #include "Layer.h"
 #include "Player.h"
 
@@ -31,6 +33,20 @@ HRESULT CState_Monster_Hurt::Enter()
 	Enable_State(MONSTER_BASIC_STATE::HURT);
 	ChangeAnim();
 	GazeTarget();
+	CEffectGroup::EFFECTGROUP_DESC Desc{};
+	Desc.fAnimDuration = Desc.fMaximumLifeTime = 0.5f;
+	Desc.fPlaySpeed = 1.f;
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION));
+	{
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Zombie_Attacked>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, m_pOwner))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Skeleton_Attacked>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, m_pOwner))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 

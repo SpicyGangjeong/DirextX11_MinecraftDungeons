@@ -47,9 +47,9 @@ VS_OUT VS_MAIN(VS_IN In)
         g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
     
     vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
-    vector vNormal  = mul(vector(In.vNormal, 0.f),    BoneMatrix);
-    vector vBinormal= mul(vector(In.vBinormal, 0.f),  BoneMatrix);
-    vector vTangent = mul(vector(In.vTangent, 0.f),   BoneMatrix);
+    vector vNormal = mul(vector(In.vNormal, 0.f), BoneMatrix);
+    vector vBinormal = mul(vector(In.vBinormal, 0.f), BoneMatrix);
+    vector vTangent = mul(vector(In.vTangent, 0.f), BoneMatrix);
     
     matrix matWV, matWVP;
     matWV = mul(g_matWorld, g_matView);
@@ -147,7 +147,10 @@ PS_OUT PS_MAIN(PS_IN In)
     PS_OUT Out;
     
     vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
-    if (vMtrlDiffuse.a < 0.4f) { discard; }
+    if (vMtrlDiffuse.a < 0.4f)
+    {
+        discard;
+    }
     
     vector vNormalDesc = g_NormalTexture.Sample(MirrorSampler, In.vTexcoord);
     float3x3 WorldMatrix = float3x3(In.vTangent, In.vBinormal * -1.f, In.vNormal);

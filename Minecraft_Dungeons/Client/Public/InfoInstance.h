@@ -84,6 +84,9 @@ public:
 		/* 00 */	/* 00 */		"BUFF_Fire",
 		/* 01 */	/* 01 */		"BUFF_Heal",
 		/* 02 */	/* 02 */		"MN_MobSpawner_Particle",
+		/* 03 */	/* 03 */		"MN_Zombie_Attacked",
+		/* 04 */	/* 04 */		"MN_SKeleton_Attacked",
+		/* 05 */	/* 05 */		"SK_Player_Attacked",
 	};
 
 public:

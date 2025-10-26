@@ -173,6 +173,7 @@
     <ClInclude Include="..\Public\EffectGroup_Healed.h" />
     <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
     <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h" />
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
     <ClInclude Include="..\Public\EffectGroup_Razer.h" />
@@ -180,9 +181,11 @@
     <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
     <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
     <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\Level_EffectViewer.h" />
@@ -234,6 +237,7 @@
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Razer.cpp" />
@@ -241,9 +245,11 @@
     <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
     <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
