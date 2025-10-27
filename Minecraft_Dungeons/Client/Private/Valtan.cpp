@@ -388,7 +388,7 @@ void CValtan::Ready_States()
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::ATTSPIN;
-		Desc.iCurrentAnimIndex = { 14 };
+		Desc.iCurrentAnimIndex = { 6 };
 		Desc.bLoopAnim = { false };
 		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return AttackSpinBehavior(iCurrentStack, iAnimIndex, fDeltaTime); };
 		Desc.iMaxStack = 0;
@@ -415,7 +415,7 @@ void CValtan::IdleBehavior()
 	GUI::Text("%f", m_fTargetDistance);
 	if (m_pModel->IsFinishedAnim()) {
 		Create_EffectHammerFall();
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
 		//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 		//if (m_fTargetDistance < 10.f) {
 		//	if (2 > iRandomBehavior) {
@@ -621,26 +621,32 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-
-	Push_TrailMatrix();
+	GUI::Text("%d", iPosition);
+	if (132 <= iPosition && iPosition <= 161) {
+		GUI::Text("Printing");
+		Push_TrailMatrix();
+	}
 	switch (iPosition)
 	{
-	case 5: case 6:
-	case 11: case 12:
+	case 54:
+	case 70:
+	case 93:
 		if (true == m_bSkillConductor) {
-			//Create_EffectSpin();
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
 		}
-		break;
-	case 52: case 53: case 54: case 55: case 56: 
-	case 69: case 70: case 71: case 72:
-	case 92: case 93: case 94: case 95:
+	case 49: case 50: case 51: case 52: case 53: case 55: case 56: 
+	case 66: case 67: case 68: case 69: case 71: case 72: case 73:
+	case 89: case 90: case 91: case 92: case 94: case 95: case 96:
+		Push_TrailMatrix();
 		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 		break;
 	default:
 		m_bSkillConductor = true;
 		break;
+	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSMPart->ChangeState(CState_Valtan::IDLE);
 	}
 	return false;
 }
@@ -920,8 +926,8 @@ void CValtan::Create_WeaponTrail()
 	XMStoreFloat3(&Desc.vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	Desc.iIndexMaskingTexture = 18;
 	Desc.iIndexDiffuseTexture = 13;
-	Desc.vTrailHigh = { 5.f, 0.f, 0.f, 1.f };
-	Desc.vTrailLow = { 1.f, 2.f, 0.f, 1.f };
+	Desc.vTrailHigh = { 3.f, 0.f, 0.f, 1.f };
+	Desc.vTrailLow = { -1.f, 0.f, 0.f, 1.f };
 	m_pGameInstance->Add_GameObject_ToLayer<CAttack_TrailObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pTrail_AttSpin);
 	SAFE_ADDREF(m_pTrail_AttSpin);
 
