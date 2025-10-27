@@ -180,11 +180,28 @@ HRESULT  CMarker::GenerateProps()
 		LightDesc.vSpecular = { 0.5f, 0.25f, 0.08f, 0.f };
 		LightDesc.vPosition = { m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z, 1.f };
 		LightDesc.fRange = 5.f;/* 6.f;*/
-		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, to_wstring(m_Desc.iCellIndex), LightDesc))) {
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
 			return E_FAIL;
 		}
-	}
-	break;
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex), LightDesc))) {
+			return E_FAIL;
+		}
+	} break;
+	case 1:
+	{
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
+			return E_FAIL;
+		}
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex)))) {
+			return E_FAIL;
+		}
+	} break;
 	default:
 		break;
 	}
