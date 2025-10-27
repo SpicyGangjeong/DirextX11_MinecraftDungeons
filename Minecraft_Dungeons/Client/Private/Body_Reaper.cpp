@@ -33,6 +33,8 @@ HRESULT CBody_Reaper::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	XMStoreFloat3(&m_vRimLightColor, CMyTools::ColorRGBA_HEXtoVECTOR((_uint)0x45050aff));
+
 	return S_OK;
 }
 
@@ -43,6 +45,11 @@ void CBody_Reaper::Priority_Update(_float fTimeDelta)
 
 void CBody_Reaper::Update(_float fTimeDelta)
 {
+	//GUI::Begin("RimLight");
+	//GUI::DragFloat("Rim Power", &m_fRimLightPower, 0.1f, 0.f, 100.f);
+	//GUI::DragFloat("Rim Strength", &m_fRimLightStrength, 0.01f, 0.f, 5.f);
+	//GUI::ColorEdit3("Rim Color", &m_vRimLightColor.x);
+	//GUI::End();
 	m_pModelCom->Play_Animation(fTimeDelta * CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED)));
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
@@ -162,6 +169,21 @@ HRESULT CBody_Reaper::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vCamPosition", m_pGameInstance->Get_CamPosition(), sizeof(_float4)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_bRimLight", &m_bRimLight, sizeof(_bool)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fRimStrength", &m_fRimLightStrength, sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fRimPower", &m_fRimLightPower, sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_vRimColor", &m_vRimLightColor, sizeof(_float3)))) {
 		return E_FAIL;
 	}
 	return S_OK;

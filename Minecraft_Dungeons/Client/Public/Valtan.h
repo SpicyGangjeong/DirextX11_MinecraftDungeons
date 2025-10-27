@@ -34,12 +34,11 @@ private:
 	class CValtanHPPannel*					m_pHPPannel = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
-	CCollider* m_pColliderCom = { nullptr };
-
-	CModel* m_pModel = { nullptr };
+	CCollider*								m_pColliderCom = { nullptr };
+	CModel*									m_pModel = { nullptr };
 	_float2									m_fWeaponCaptureInterval = { 0.f, FLT_MAX };
-	_bool m_bSkillConductor = { false };
-	_uint m_fTackleTime = { 0 };
+	_bool									m_bSkillConductor = { false };
+	_uint									m_fTackleTime = { 0 };
 
 
 private:

@@ -411,7 +411,7 @@ void CValtan::Ready_States()
 
 void CValtan::IdleBehavior()
 {
-	GUI::Text("%f", m_fTargetDistance);
+	/*GUI::Text("%f", m_fTargetDistance);
 	if (m_pModel->IsFinishedAnim()) {
 		Create_EffectHammerFall();
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
@@ -437,7 +437,7 @@ void CValtan::IdleBehavior()
 		else {
 			m_pFSMPart->ChangeState(CState_Valtan::RUN);
 		}
-	}
+	}*/
 }
 void CValtan::TackleBehavior()
 {

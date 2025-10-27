@@ -34,8 +34,12 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const size_t* m_pParentState = { nullptr };
-	_bool						m_isAnimFinish = { false };
+	const size_t*	m_pParentState = { nullptr };
+	_bool			m_isAnimFinish = { false };
+	_bool			m_bRimLight = { true };
+	_float			m_fRimLightPower = { 5.f };
+	_float			m_fRimLightStrength = { 1.5f };
+	_float3			m_vRimLightColor = { 54.f / 255.f, 194.f / 255.f, 132.f / 255.f };
 
 private:
 	HRESULT Ready_Components(void* pArg);

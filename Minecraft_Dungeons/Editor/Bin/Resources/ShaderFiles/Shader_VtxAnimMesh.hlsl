@@ -4,6 +4,7 @@
 matrix g_matWorld, g_matView, g_matProj;
 
 bool g_bRimLight;
+bool g_bUseNormalMap;
 
 float g_fFar;
 float g_LifeRatio;
@@ -166,7 +167,7 @@ PS_OUT PS_MAIN(PS_IN In)
     if (true == g_bRimLight)
     {
         float fRimLight = GetRimLight(g_vCamPosition.xyz, In.vWorldPos.xyz, vNormal, g_fRimPower, g_fRimStrength);
-        vMtrlDiffuse.xyz += g_vRimColor * fRimLight;
+        vMtrlDiffuse.xyz = (vMtrlDiffuse.xyz * (1 - fRimLight)) + g_vRimColor * fRimLight;
     }
     
     

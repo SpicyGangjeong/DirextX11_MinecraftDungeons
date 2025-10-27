@@ -178,20 +178,20 @@ void CPlayer::Late_Update(_float fTimeDelta)
 {
 	m_pReaperCapturePart->Set_Renderable();
 	m_pSteveCapturePart->Set_Renderable();
-	if (*m_pStance == STANCE::REAPER) {
-		m_fReaperCaptureInterval.x -= fTimeDelta;
-		if (0.f >= m_fReaperCaptureInterval.x) {
-			m_fReaperCaptureInterval.x = m_fReaperCaptureInterval.y;
-			m_pReaperCapturePart->Capture_Model(m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
-		}
-	}
-	else if (*m_pStance == STANCE::STEVE) {
-		m_fSteveCaptureInterval.x -= fTimeDelta;
-		if (0.f >= m_fSteveCaptureInterval.x) {
-			m_fSteveCaptureInterval.x = m_fSteveCaptureInterval.y;
-			m_pSteveCapturePart->Capture_Model(m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
-		}
-	}
+	//if (*m_pStance == STANCE::REAPER) {
+	//	m_fReaperCaptureInterval.x -= fTimeDelta;
+	//	if (0.f >= m_fReaperCaptureInterval.x) {
+	//		m_fReaperCaptureInterval.x = m_fReaperCaptureInterval.y;
+	//		m_pReaperCapturePart->Capture_Model(m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
+	//	}
+	//}
+	//else if (*m_pStance == STANCE::STEVE) {
+	//	m_fSteveCaptureInterval.x -= fTimeDelta;
+	//	if (0.f >= m_fSteveCaptureInterval.x) {
+	//		m_fSteveCaptureInterval.x = m_fSteveCaptureInterval.y;
+	//		m_pSteveCapturePart->Capture_Model(m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
+	//	}
+	//}
 
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
@@ -208,23 +208,23 @@ HRESULT CPlayer::Render()
 }
 void CPlayer::OnCollision(CGameObject* pOther) 
 {
-	_uint iCollisionID = pOther->GetCollisionID();
-	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		_u64Flag damageType = pHitBox->Get_DamageType();
+	//_uint iCollisionID = pOther->GetCollisionID();
+	//if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
+	//	CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+	//	_u64Flag damageType = pHitBox->Get_DamageType();
 
-		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
-		{
-			// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
-			m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-		}
-		_float fDamage = pHitBox->Get_Damage();
-		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		Get_Dammage(fDamage, bCritical);
-	}
-	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+	//	if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
+	//	{
+	//		// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
+	//		m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+	//	}
+	//	_float fDamage = pHitBox->Get_Damage();
+	//	_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+	//	Get_Dammage(fDamage, bCritical);
+	//}
+	//else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 
-	}
+	//}
 }
 void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
@@ -679,38 +679,38 @@ void CPlayer::Ready_States()
 
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
-	fDamage += (fDamage * bCritical);
-	_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
-	_wstring wstrContents = to_wstring(fDamage);
-	_wstring wstrFontKey = TEXT("HYHL");
-	if (fHp <= 0.f) {
-		m_bDead = true;
-	}
-	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
-	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
-	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
-	FontDesc.fSpeedPerSec = 0.075f;
-	FontDesc.fMaxDuration = 0.75f;
-	FontDesc.fRotationPerSec = 0.f;
-	FontDesc.fRadius = 10.f;
-	FontDesc.bCritical = bCritical;
-	FontDesc.pContents = &wstrContents;
-	FontDesc.pFontKey = &wstrFontKey;
-	{ // DAMAGE vInitialDirection
-		_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
-		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
-		_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
-		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
-	}
-	if (true == bCritical) {
-		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
-	}
-	else {
-		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
-	}
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
-		assert(false);
-	}
+	//fDamage += (fDamage * bCritical);
+	//_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	//_wstring wstrContents = to_wstring(fDamage);
+	//_wstring wstrFontKey = TEXT("HYHL");
+	//if (fHp <= 0.f) {
+	//	m_bDead = true;
+	//}
+	//CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	//XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	//FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	//FontDesc.fSpeedPerSec = 0.075f;
+	//FontDesc.fMaxDuration = 0.75f;
+	//FontDesc.fRotationPerSec = 0.f;
+	//FontDesc.fRadius = 10.f;
+	//FontDesc.bCritical = bCritical;
+	//FontDesc.pContents = &wstrContents;
+	//FontDesc.pFontKey = &wstrFontKey;
+	//{ // DAMAGE vInitialDirection
+	//	_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
+	//	_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+	//	_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
+	//	XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	//}
+	//if (true == bCritical) {
+	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
+	//}
+	//else {
+	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
+	//}
+	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+	//	assert(false);
+	//}
 }
 
 CPlayer* CPlayer::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
