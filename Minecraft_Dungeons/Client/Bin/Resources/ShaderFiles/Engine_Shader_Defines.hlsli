@@ -151,3 +151,11 @@ float ShadowVisibility_hwPCF(Texture2D ShadowMap, float4 vLightClip, float2 vSha
     }
     return fVisibility / 9.f;
 }
+
+float GetRimLight(float3 vCamPosition, float3 vPosition, float3 vNormal, float fRimPower, float fRimStrength)
+{
+    float fRimLight = (1 - dot(normalize(vCamPosition - vPosition), vNormal));
+    fRimLight = pow(fRimLight, fRimPower);
+    fRimLight = fRimLight * fRimStrength;
+    return fRimLight;
+}

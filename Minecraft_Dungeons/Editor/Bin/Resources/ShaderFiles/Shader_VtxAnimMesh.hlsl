@@ -3,8 +3,14 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
+bool g_bRimLight;
+
 float g_fFar;
 float g_LifeRatio;
+float g_fRimStrength;
+float g_fRimPower;
+float3 g_vRimColor;
+vector g_vCamPosition;
 
 Texture2D g_DiffuseTexture;
 Texture2D g_NormalTexture;
@@ -156,6 +162,13 @@ PS_OUT PS_MAIN(PS_IN In)
     float3x3 WorldMatrix = float3x3(In.vTangent, In.vBinormal * -1.f, In.vNormal);
     
     float3 vNormal = mul(vNormalDesc.xyz * 2.f - 1.f, WorldMatrix);
+    
+    if (true == g_bRimLight)
+    {
+        float fRimLight = GetRimLight(g_vCamPosition.xyz, In.vWorldPos.xyz, vNormal, g_fRimPower, g_fRimStrength);
+        vMtrlDiffuse.xyz += g_vRimColor * fRimLight;
+    }
+    
     
     Out.vDiffuse = vMtrlDiffuse;
     Out.vNormal = float4(vNormal * 0.5f + 0.5f, 0.f);

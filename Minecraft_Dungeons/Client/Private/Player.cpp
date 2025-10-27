@@ -228,30 +228,30 @@ void CPlayer::OnCollision(CGameObject* pOther)
 }
 void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
-	if (pCaller == nullptr) {
+	//if (pCaller == nullptr) {
 
-	}
-	else {
-		CHitBox* pHitBox = static_cast<CHitBox*>(pCaller);
+	//}
+	//else {
+	//	CHitBox* pHitBox = static_cast<CHitBox*>(pCaller);
 
-		_u64Flag damageType = pHitBox->Get_DamageType();
-		if (0 != (damageType & CHitBox::DAMAGE_TYPE::ABSORB)) {
-			m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 36.f);
-		}
+	//	_u64Flag damageType = pHitBox->Get_DamageType();
+	//	if (0 != (damageType & CHitBox::DAMAGE_TYPE::ABSORB)) {
+	//		m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::RAGE), 36.f);
+	//	}
 
 
-		if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
-			CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
-			Desc.pTarget = pOther;
-			m_pInfoInstance->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
-			m_pInfoInstance->Skill_Initialize(29, &Desc);
+	//	if (0 != (damageType & CHitBox::DAMAGE_TYPE::NIGHTMARE)) { // 나이트메어 스킬이었으면
+	//		CSkill_Nightmare_Second::Skill_Nightmare_Second_DESC Desc = {};
+	//		Desc.pTarget = pOther;
+	//		m_pInfoInstance->Skill_Equip(29, ENUM_CLASS(CPlayerInfo::SKILLSLOT::REAPER3));
+	//		m_pInfoInstance->Skill_Initialize(29, &Desc);
 
-			m_pNightmareTarget = pOther;
-			// 스킬 인포가 레퍼런스 카운터를 관리해주므로 여기서 들고있으면 안됨.
-			// 왜냐하면 레벨 이동할 때 얘가 쥐고 있으면 상호참조 때문에 관리가 안됨
-			// 심지어 스킬 인포가 이 변수(m_pNightmareTarget) 사용을 제어하기 때문에 댕글링이 날 이유도 없음
-		}
-	}
+	//		m_pNightmareTarget = pOther;
+	//		// 스킬 인포가 레퍼런스 카운터를 관리해주므로 여기서 들고있으면 안됨.
+	//		// 왜냐하면 레벨 이동할 때 얘가 쥐고 있으면 상호참조 때문에 관리가 안됨
+	//		// 심지어 스킬 인포가 이 변수(m_pNightmareTarget) 사용을 제어하기 때문에 댕글링이 날 이유도 없음
+	//	}
+	//}
 }
 
 void CPlayer::BackStep()
