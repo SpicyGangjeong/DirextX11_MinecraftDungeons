@@ -8,26 +8,35 @@ CLight_Manager::CLight_Manager()
 
 HRESULT CLight_Manager::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc)
 {
-    CLight* pLight = Find_Light(iLevel, wstrLightKey);
-    if (nullptr != pLight) {
+    list<CLight*>* pLights = Find_Lights(iLevel, wstrLightKey);
+    if (nullptr != pLights) {
+		if (*(*pLights).front() == LightDesc) { // 같은 종류, 같은 위치의 광원은 추가하지 않음
+            return E_FAIL;
+        }
+    }
+    else if (nullptr == pLights) {
+        pLights = new list<CLight*>();
+		m_pLights[iLevel].emplace(wstrLightKey, pLights);
+	}
+	CLight* pLight = CLight::Create(LightDesc);
+    if (nullptr == pLight) {
         return E_FAIL;
     }
-    pLight = CLight::Create(LightDesc);
-    if (nullptr == pLight){
-        return E_FAIL;
-    }
-    m_pLights[iLevel].emplace(wstrLightKey, pLight);
+    pLights->push_back(pLight);
     return S_OK;
 }
 
 HRESULT CLight_Manager::Off_Light(_uint iLevel, const _wstring& wstrLightKey)
 {
-    map<_wstring, CLight*>::iterator iter = m_pLights[iLevel].find(wstrLightKey);
+    map<_wstring, list<CLight*>*>::iterator iter = m_pLights[iLevel].find(wstrLightKey);
     if (iter == m_pLights[iLevel].end()) {
         return E_FAIL;
     }
-    SAFE_RELEASE((*iter).second);
-    m_pLights[iLevel].erase(iter);
+    for (auto& pLight : *(*iter).second) {
+        SAFE_RELEASE(pLight);
+    }
+	Safe_Delete((*iter).second);
+    (m_pLights[iLevel]).erase(iter);
     return S_OK;
 }
 
@@ -36,8 +45,10 @@ HRESULT CLight_Manager::Render_Lights(CShader* pShader, CVIBuffer* pVIBuffer)
     for (_uint i = 0; i < m_iNumLevel; ++i) {
         for (auto& pairLight : m_pLights[i])
         {
-            if (FAILED((pairLight.second)->Render(pShader, pVIBuffer))) {
-                return E_FAIL;
+            for (auto& pLight : *pairLight.second) {
+                if (FAILED((pLight)->Render(pShader, pVIBuffer))) {
+                    return E_FAIL;
+                }
             }
         }
     }
@@ -48,14 +59,17 @@ HRESULT CLight_Manager::Render_Lights(CShader* pShader, CVIBuffer* pVIBuffer)
 HRESULT CLight_Manager::Change_Level(_uint iLevel)
 {
     for (auto& pairLight : m_pLights[iLevel]) {
-        SAFE_RELEASE(pairLight.second);
+        for (auto& pLight : *pairLight.second) {
+            SAFE_RELEASE(pLight);
+        }
+        Safe_Delete(pairLight.second);
     } m_pLights[iLevel].clear();
     return S_OK;
 }
 
-CLight* CLight_Manager::Find_Light(_uint iLevel, const _wstring& wstrLightKey)
+list<CLight*>* CLight_Manager::Find_Lights(_uint iLevel, const _wstring& wstrLightKey)
 {
-    map<_wstring, CLight*>::iterator iter = m_pLights[iLevel].find(wstrLightKey);
+    map<_wstring, list<CLight*>*>::iterator iter = m_pLights[iLevel].find(wstrLightKey);
     if (iter == m_pLights[iLevel].end()) {
         return nullptr;
     }
@@ -65,7 +79,7 @@ CLight* CLight_Manager::Find_Light(_uint iLevel, const _wstring& wstrLightKey)
 HRESULT CLight_Manager::Initialize(_uint iLevelNumber)
 {
     m_iNumLevel = iLevelNumber;
-    m_pLights = new map<_wstring, class CLight*>[iLevelNumber];
+    m_pLights = new map<_wstring, list<CLight*>*>[iLevelNumber];
     return S_OK;
 }
 
@@ -84,7 +98,10 @@ void CLight_Manager::Free()
 
     for (_uint i = 0; i < m_iNumLevel; ++i) {
         for (auto& pairLight : m_pLights[i]) {
-            SAFE_RELEASE(pairLight.second);
+			for (auto& pLight : *pairLight.second) {
+                SAFE_RELEASE(pLight);
+            }
+            Safe_Delete(pairLight.second);
         } m_pLights[i].clear();
     }
 }

@@ -17,10 +17,10 @@ public:
 	HRESULT Change_Level(_uint iLevel);
 
 private:
-	map<_wstring, class CLight*>* m_pLights = { nullptr };;
+	map<_wstring, list<class CLight*>*>* m_pLights = { nullptr };;
 	_uint m_iNumLevel = {};
 private:
-	class CLight* Find_Light(_uint iLevel, const _wstring& wstrLightKey);
+	list<class CLight*>* Find_Lights(_uint iLevel, const _wstring& wstrLightKey);
 	HRESULT Initialize(_uint iNumLevel);
 
 public:

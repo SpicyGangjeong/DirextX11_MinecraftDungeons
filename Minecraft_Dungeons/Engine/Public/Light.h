@@ -11,6 +11,10 @@ private:
 	virtual ~CLight() = default;
 
 public:
+	_bool operator==(const CLight& rhs) const;
+	_bool operator==(const Engine::LIGHT_DESC& rhs) const;
+
+public:
 	HRESULT Initialize(const LIGHT_DESC& LightDesc);
 	HRESULT Render(class CShader* pShader, class CVIBuffer* pVIBuffer) const;
 

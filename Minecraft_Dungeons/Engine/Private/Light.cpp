@@ -7,6 +7,22 @@ CLight::CLight()
 {
 }
 
+_bool CLight::operator==(const CLight& rhs) const
+{
+	return this->operator==(rhs.m_LightDesc);
+}
+
+_bool CLight::operator==(const LIGHT_DESC& rhs) const
+{
+	if (m_LightDesc.eType == rhs.eType ||
+		m_LightDesc.vPosition.x != rhs.vPosition.x ||
+		m_LightDesc.vPosition.y != rhs.vPosition.y ||
+		m_LightDesc.vPosition.z != rhs.vPosition.z) {
+		return false;
+	}
+	return true;
+}
+
 HRESULT CLight::Initialize(const LIGHT_DESC& LightDesc)
 {
     m_LightDesc = LightDesc;
