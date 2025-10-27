@@ -8,6 +8,9 @@ class ENGINE_DLL CParticlePart final : public CPartObject
 public:
 	typedef struct tagParticlePart_Desc : public PARTOBJECT_DESC {
 		PARTICLE_DESC* pParticleDesc = { nullptr };
+		_float2 vDeltaUV = { 1.f, 1.f };
+		_uint* pIndexU = { nullptr };
+		_uint* pIndexV = { nullptr };
 	}PARTICLEPART_DESC;
 private:
 	CParticlePart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -25,10 +28,14 @@ private:
 	CShader* m_pShaderCom = { nullptr };
 	CVIBuffer_Instance_Point* m_pVIBuffer = { nullptr };
 	class CEffectGroup* m_pEffectGroup = { nullptr };
-	_uint m_iFuncIndex = { };
-	_uint m_iShaderPass = { };
+	_uint		m_iFuncIndex = { };
+	_uint		m_iShaderPass = { };
 
-	_bool m_bVisible = { true };
+	_float2		m_vDeltaUV = { 1.f, 1.f };
+	_uint*		m_pIndexU = { nullptr };
+	_uint*		m_pIndexV = { nullptr };
+
+	_bool		m_bVisible = { true };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

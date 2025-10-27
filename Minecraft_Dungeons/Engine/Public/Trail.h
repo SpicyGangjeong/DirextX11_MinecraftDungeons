@@ -6,6 +6,11 @@ NS_BEGIN(Engine)
 class ENGINE_DLL CTrail final :
 	public CComponent
 {
+public:
+	typedef struct tagTrailHighLow {
+		_float4		vHigh;
+		_float4		vLow;
+	}TRAILHIGHLOW;
 protected:
 	CTrail(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CTrail(const CTrail& rhs);
@@ -18,6 +23,8 @@ public:
 	_bool IsRenderable();
 
 private:
+	_float4			m_vHigh = { 0.f, -1.f, 0.f, 1.f };
+	_float4			m_vLow = { 0.f, 0.f, 0.f, 1.f };
 	ID3D11Buffer*	m_pVB = { nullptr };
 	ID3D11Buffer*	m_pIB = { nullptr };
 	VTXPOSTEX*		m_pVTXPOSTEXs = {};
@@ -25,11 +32,12 @@ private:
 	_uint			m_iEndIndex = {};
 	_uint			m_iNumVertices = {};
 	_uint			m_iNumIndices = {};
-	
+
+	_float4			m_vPreHighPositions[3]{};
+	_float4			m_vPreLowPositions[3]{};
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	void			Update_Resources(_fmatrix matCurrentWorld);
 	
 public:
 	static CTrail* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

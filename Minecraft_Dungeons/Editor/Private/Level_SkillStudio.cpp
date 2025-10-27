@@ -16,6 +16,7 @@
 #include "EffectGroup_Portal.h"
 #include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_StrikeField.h"
+#include "EffectGroup_Valtan_AttSpin.h"
 #include "EffectGroup_Valtan_HammerFall.h"
 #include "EffectGroup_Valtan_BackBoneGas.h"
 #include "EffectGroup_Flamed.h"
@@ -209,6 +210,10 @@ HRESULT CLevel_SkillStudio::Create_Effect()
 		} break;
 	case 21:
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_BackBoneGas>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+			return E_FAIL;
+		} break;
+	case 22:
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_AttSpin>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
 			return E_FAIL;
 		} break;
 	default:

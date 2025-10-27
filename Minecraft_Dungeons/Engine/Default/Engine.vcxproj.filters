@@ -849,9 +849,6 @@
     <ClInclude Include="..\Public\FontObject_UI.h">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Trail.h">
-      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\EffectParts.h">
       <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
     </ClInclude>
@@ -878,6 +875,9 @@
     </ClInclude>
     <ClInclude Include="..\Public\Model_Captured.h">
       <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Trail.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1091,9 +1091,6 @@
     <ClCompile Include="..\Private\FontObject_UI.cpp">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Trail.cpp">
-      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\EffectParts.cpp">
       <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
     </ClCompile>
@@ -1120,6 +1117,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Model_Captured.cpp">
       <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Trail.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

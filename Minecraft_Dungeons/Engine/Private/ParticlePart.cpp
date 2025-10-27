@@ -91,6 +91,9 @@ HRESULT CParticlePart::Ready_Components(void* pArg)
 	PARTICLEPART_DESC* pDesc = static_cast<PARTICLEPART_DESC*>(pArg);
 	m_iFuncIndex = pDesc->pParticleDesc->Info.iSelectedFunc;
 	m_iShaderPass = pDesc->pParticleDesc->Info.iSelectedShaderPassIndex;
+	m_vDeltaUV = pDesc->vDeltaUV;
+	m_pIndexU = pDesc->pIndexU;
+	m_pIndexV = pDesc->pIndexV;
 	{
 		CTransform::TRANSFORM_DESC Desc = {};
 		Desc.fRadius = 10.f;
@@ -130,6 +133,18 @@ HRESULT CParticlePart::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_vCamPosition", m_pGameInstance->Get_CamPosition(), sizeof(_float4)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaU", &m_vDeltaUV.x , sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_vDeltaUV.y , sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &m_pIndexU, sizeof(_uint)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &m_pIndexV, sizeof(_uint)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBuffer->Bind_SRV(m_pShaderCom, "g_DiffuseTexture", 0))) { // Diffuse

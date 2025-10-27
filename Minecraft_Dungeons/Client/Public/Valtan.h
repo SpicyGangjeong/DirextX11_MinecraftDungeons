@@ -32,6 +32,7 @@ private:
 	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };
 	class CCamPosition_Valtan*				m_pCamPosition_TopDown_LookPart = { nullptr };
 	class CValtanHPPannel*					m_pHPPannel = { nullptr };
+	class CAttack_TrailObject*				m_pTrail_AttSpin = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 	CCollider*								m_pColliderCom = { nullptr };
@@ -58,12 +59,15 @@ private:
 	_bool	SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
 	_bool	AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
 	void	Create_SpinHitBox();
+	void	Create_AttSpinHitBox();
 	void	ApproachToPlayer(_float fDeltaTime);
 	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
 	void	Create_FinalStartHitBox();
 	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
 	void	Create_EffectSpin();
-	void	Create_EffectStrike(_fvector vPos, _float fScale);
+	void	Create_WeaponTrail();
+	void	Push_TrailMatrix();
+	void	Create_EffectStrike(_fvector vDir, _float fScale);
 	void	Create_EffectHammerFall();
 
 public:

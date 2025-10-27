@@ -15,91 +15,9 @@ CTrail::CTrail(const CTrail& rhs)
 	SAFE_ADDREF(m_pIB);
 }
 
-void CTrail::Initialize_Trail()
-{
-	m_iNumPresent = 0;
-	m_iEndIndex = 0;
-	memset(m_pVTXPOSTEXs, 0, sizeof(VTXPOSTEX) * m_iNumVertices);
-}
-
-void CTrail::Update_Resources(_fmatrix matCurrentWorld)
-{
-	_vector vHigh = XMVectorSet(0.f, -1.f, 0.f, 1.f);
-	_vector vLow = XMVectorSet(0.f, 0.f, 0.f, 1.f);
-	XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent + 1].vPosition, XMVector3TransformCoord(vHigh, matCurrentWorld));
-	XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent].vPosition, XMVector3TransformCoord(vLow, matCurrentWorld));
-
-	m_iNumPresent += 2;
-}
-
-void CTrail::Update_Trail(_fmatrix matCurrentWorld, _bool bMakeTrail)
-{
-	if (true == bMakeTrail) {
-		if (m_iNumPresent + 2 >= m_iNumVertices) {
-			m_iNumPresent -= 2;
-			memmove(m_pVTXPOSTEXs, m_pVTXPOSTEXs + 2, sizeof(VTXPOSTEX) * m_iNumPresent);
-		}
-		Update_Resources(matCurrentWorld);
-	}
-	else if (0 != m_iNumPresent) {
-		m_iNumPresent -= 2;
-		memmove(m_pVTXPOSTEXs, m_pVTXPOSTEXs + 2, sizeof(VTXPOSTEX) * m_iNumPresent);
-	}
-
-	_uint iNumActivatedPairs = m_iNumPresent >> 1; // [1, (m_iNumVertices - 2) >> 1]
-	if (iNumActivatedPairs < 2) { return; } // 시작한지 얼마 안돼서 정점 갯수가 4 미만인 경우 얼리 리턴
-
-	{ // uv 매핑
-		for (_uint iIndex = 0; iIndex < iNumActivatedPairs; ++iIndex) {
-			_float u = (_float)iIndex / (_float)(iNumActivatedPairs - 1);
-			// 전체 UV에서 현재 노트가 위치한 u구하기 ( uv 늘이기 )
-
-			_uint iIndexLow = iIndex << 1;
-			_uint iIndexHigh = iIndexLow + 1;
-
-			m_pVTXPOSTEXs[iIndexHigh].vTexcoord = { u, 0.f };
-			m_pVTXPOSTEXs[iIndexLow].vTexcoord = { u, 1.f };
-		}
-	}
-	{ // Lock UnLock
-		D3D11_MAPPED_SUBRESOURCE SubResource{};
-		m_pContext->Map(m_pVB, 0, D3D11_MAP_WRITE_DISCARD, 0, &SubResource);
-
-		VTXPOSTEX* pVertices = static_cast<VTXPOSTEX*>(SubResource.pData);
-		for (_uint i = 0; i < m_iNumPresent; ++i) {
-			pVertices[i] = m_pVTXPOSTEXs[i];
-		}
-		m_pContext->Unmap(m_pVB, 0);
-	}
-}
-
-HRESULT CTrail::Render()
-{
-	if (m_iNumPresent < 4){ return S_OK; }
-
-	ID3D11Buffer*	VertexBuffers[] = { m_pVB };
-	_uint			VertexStrides[] = { sizeof(VTXPOSTEX) };
-	_uint			Offsets[] = { 0 };
-	
-	m_pContext->IASetVertexBuffers(0, 1, VertexBuffers, VertexStrides, Offsets);
-	m_pContext->IASetIndexBuffer(m_pIB, DXGI_FORMAT_R32_UINT, 0);
-	m_pContext->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-	
-	_uint iNumPair = m_iNumPresent >> 1;
-	_uint activeIndices = (iNumPair - 1) * 6;
-
-	m_pContext->DrawIndexed(activeIndices, 0, 0);
-	return S_OK;
-}
-
-_bool CTrail::IsRenderable()
-{
-	return (m_iNumPresent < 4);
-}
-
 HRESULT CTrail::Initialize_Prototype()
 {
-	m_iNumVertices = 36;
+	m_iNumVertices = 144;
 	m_iNumIndices = ((m_iNumVertices / 2) - 1) * 6;
 
 #pragma region IDX_BUFFER
@@ -143,9 +61,129 @@ HRESULT CTrail::Initialize_Prototype()
 
 	return S_OK;
 }
+void CTrail::Initialize_Trail()
+{
+	m_iNumPresent = 0;
+	m_iEndIndex = 0;
+	memset(m_pVTXPOSTEXs, 0, sizeof(VTXPOSTEX) * m_iNumVertices);
+}
+
+void CTrail::Update_Trail(_fmatrix matCurrentWorld, _bool bMakeTrail)
+{
+	if (false == bMakeTrail) {
+		if (0 != m_iNumPresent) {
+			m_iNumPresent -= 2;
+			memmove(m_pVTXPOSTEXs, m_pVTXPOSTEXs + 2, sizeof(VTXPOSTEX) * m_iNumPresent);
+		}
+		return;
+	}
+
+	memmove(m_vPreHighPositions, m_vPreHighPositions + 1, sizeof(_float4) * 2);
+	memmove(m_vPreLowPositions, m_vPreLowPositions + 1, sizeof(_float4) * 2);
+
+	XMStoreFloat4(&m_vPreHighPositions[2], XMVector3TransformCoord(XMLoadFloat4(&m_vHigh), matCurrentWorld));
+	XMStoreFloat4(&m_vPreLowPositions[2], XMVector3TransformCoord(XMLoadFloat4(&m_vLow), matCurrentWorld));
+
+	_uint iNumActivatedPairs = m_iNumPresent >> 1; // [1, (m_iNumVertices - 2) >> 1]
+	if (iNumActivatedPairs < 2) {
+
+		if (m_iNumPresent + 2 >= m_iNumVertices) {
+			m_iNumPresent -= 2;
+			memmove(m_pVTXPOSTEXs, m_pVTXPOSTEXs + 2, sizeof(VTXPOSTEX) * m_iNumPresent);
+		}
+
+		XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent + 1].vPosition, XMLoadFloat4(&m_vPreHighPositions[2]));
+		XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent].vPosition, XMLoadFloat4(&m_vPreLowPositions[2]));
+
+		m_iNumPresent += 2;
+
+		return; // 시작한지 얼마 안돼서 정점 갯수가 4 미만인 경우 얼리 리턴
+	}
+
+	{
+		_vector vHighPositions[4]{};
+		_vector vLowPositions[4]{};
+		_float fValue = {};
+		for (int i = 0; i < 3; ++i) {
+			vHighPositions[i] = XMLoadFloat4(&m_vPreHighPositions[i]);
+			vLowPositions[i] = XMLoadFloat4(&m_vPreLowPositions[i]);
+		}
+
+		for (int i = 0; i < 4; ++i) {
+			fValue = (_float)i / 3;
+
+			vHighPositions[3] = XMVectorCatmullRom(vHighPositions[0], vHighPositions[1], vHighPositions[2], vHighPositions[2] + (vHighPositions[2] - vHighPositions[1]), fValue);
+			vLowPositions[3] = XMVectorCatmullRom(vLowPositions[0], vLowPositions[1], vLowPositions[2], vLowPositions[2] + (vLowPositions[2] - vLowPositions[1]), fValue);
+
+			if (m_iNumPresent + 2 >= m_iNumVertices) {
+				m_iNumPresent -= 2;
+				memmove(m_pVTXPOSTEXs, m_pVTXPOSTEXs + 2, sizeof(VTXPOSTEX) * m_iNumPresent);
+			}
+
+			XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent + 1].vPosition, vHighPositions[3]);
+			XMStoreFloat3(&m_pVTXPOSTEXs[m_iNumPresent].vPosition, vLowPositions[3]);
+
+			m_iNumPresent += 2;
+		}
+	}
+
+	{ // uv 매핑
+		_uint iIndexLow;
+		_uint iIndexHigh;
+		for (_uint iIndex = 0; iIndex < iNumActivatedPairs; ++iIndex) {
+			_float u = (_float)iIndex / (_float)(iNumActivatedPairs - 1);
+			// 전체 UV에서 현재 노트가 위치한 u구하기 ( uv 늘이기 )
+
+			iIndexLow = iIndex << 1;
+			iIndexHigh = iIndexLow + 1;
+
+			m_pVTXPOSTEXs[iIndexHigh].vTexcoord = { u, 0.f };
+			m_pVTXPOSTEXs[iIndexLow].vTexcoord = { u, 1.f };
+		}
+	}
+	{ // Lock UnLock
+		D3D11_MAPPED_SUBRESOURCE SubResource{};
+		m_pContext->Map(m_pVB, 0, D3D11_MAP_WRITE_DISCARD, 0, &SubResource);
+
+		VTXPOSTEX* pVertices = static_cast<VTXPOSTEX*>(SubResource.pData);
+		for (_uint i = 0; i < m_iNumPresent; ++i) {
+			pVertices[i] = m_pVTXPOSTEXs[i];
+		}
+		m_pContext->Unmap(m_pVB, 0);
+	}
+}
+
+HRESULT CTrail::Render()
+{
+	if (m_iNumPresent < 4){ return S_OK; }
+
+	ID3D11Buffer*	VertexBuffers[] = { m_pVB };
+	_uint			VertexStrides[] = { sizeof(VTXPOSTEX) };
+	_uint			Offsets[] = { 0 };
+	
+	m_pContext->IASetVertexBuffers(0, 1, VertexBuffers, VertexStrides, Offsets);
+	m_pContext->IASetIndexBuffer(m_pIB, DXGI_FORMAT_R32_UINT, 0);
+	m_pContext->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+	
+	_uint iNumPair = m_iNumPresent >> 1;
+	_uint iActiveIndices = (iNumPair - 1) * 6;
+
+	m_pContext->DrawIndexed(iActiveIndices, 0, 0);
+	return S_OK;
+}
+
+_bool CTrail::IsRenderable()
+{
+	return (m_iNumPresent < 4);
+}
+
 
 HRESULT CTrail::Initialize(void* pArg)
 {
+	TRAILHIGHLOW* pDesc = static_cast<TRAILHIGHLOW*>(pArg);
+	m_vHigh = pDesc->vHigh;
+	m_vLow = pDesc->vLow;
+
 #pragma region VTX_BUFFER
 	D3D11_BUFFER_DESC VBDesc{};
 	VBDesc.ByteWidth = sizeof(VTXPOSTEX) * m_iNumVertices;

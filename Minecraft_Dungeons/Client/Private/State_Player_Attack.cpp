@@ -129,6 +129,8 @@ void CState_Player_Attack::Create_Effect(_int iIndex)
 	CAttack_TrailObject::TRAILDESC Desc{};
 	XMStoreFloat3(&Desc.vPos, m_pTransform->Get_State(STATE::POSITION));
 	Desc.iIndexMaskingTexture = 2;
+	Desc.vTrailHigh = { 0.f, -1.f, 0.f, 1.f };
+	Desc.vTrailLow = { 0.f, 0.f, 0.f, 1.f };
 	if ((*m_pStance) == STANCE::STEVE) {
 		Desc.iIndexDiffuseTexture = 1;
 	}

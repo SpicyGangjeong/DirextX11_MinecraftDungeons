@@ -89,6 +89,9 @@ HRESULT CEffectGroup_Flamed::Ready_PartObjects()
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[0]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Flame", g_iStaticLevel, &m_pFlamedPart, &ParticleDesc))) {
 			return E_FAIL;
 		}

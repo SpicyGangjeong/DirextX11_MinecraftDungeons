@@ -87,6 +87,8 @@ void CAttack_TrailObject::Push_NextMatrix(_fmatrix matNext)
 
 HRESULT CAttack_TrailObject::Ready_Components(void* pArg)
 {
+	TRAILDESC* pDesc = static_cast<TRAILDESC*>(pArg);
+
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
 	DescTransfrom.fRadius = 30.f;
 	DescTransfrom.fRotationPerSec = 0.f;
@@ -95,7 +97,11 @@ HRESULT CAttack_TrailObject::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 	/* Com_Trail */
-	if (FAILED(Add_Component<CTrail>("Main_CTrail", g_iStaticLevel, &m_pTrailCom))) {
+	CTrail::TRAILHIGHLOW Desc{};
+	Desc.vHigh = pDesc->vTrailHigh;
+	Desc.vLow = pDesc->vTrailLow;
+
+	if (FAILED(Add_Component<CTrail>("Main_CTrail", g_iStaticLevel, &m_pTrailCom, &Desc))) {
 		return E_FAIL;
 	}
 	/* Com_Shader */

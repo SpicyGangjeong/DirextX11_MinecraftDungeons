@@ -65,6 +65,9 @@ HRESULT CEffectGroup_Skeleton_Attacked::Ready_PartObjects(void* pArg) {
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[04]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Attacked", g_iStaticLevel, &m_pAttackedPart, &ParticleDesc))) {
 			return E_FAIL;
 		}

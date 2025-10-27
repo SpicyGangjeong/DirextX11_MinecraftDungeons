@@ -16,6 +16,8 @@ public:
 		_float3 vPos = {};
 		_uint iIndexDiffuseTexture = {};
 		_uint iIndexMaskingTexture = {};
+		_float4 vTrailHigh = {};
+		_float4 vTrailLow = {};
 	}TRAILDESC;
 private:
 	CAttack_TrailObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

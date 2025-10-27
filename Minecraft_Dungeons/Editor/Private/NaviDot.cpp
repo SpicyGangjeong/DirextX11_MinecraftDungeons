@@ -137,7 +137,7 @@ void CNaviDot::Highlight(_uint i)
 HRESULT CNaviDot::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = -30.f;
+	DescTransfrom.fRadius = 0.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 

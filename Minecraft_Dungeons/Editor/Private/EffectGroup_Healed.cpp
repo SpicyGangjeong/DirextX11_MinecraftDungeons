@@ -89,6 +89,9 @@ HRESULT CEffectGroup_Healed::Ready_PartObjects()
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[1]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Heal", g_iStaticLevel, &m_pHealingPart, &ParticleDesc))) {
 			return E_FAIL;
 		}

@@ -159,3 +159,10 @@ float GetRimLight(float3 vCamPosition, float3 vPosition, float3 vNormal, float f
     fRimLight = fRimLight * fRimStrength;
     return fRimLight;
 }
+
+float2 Get_MovedUV(float2 vOriginalUV, float fDeltaU, float fDeltaV, uint iIndexU, uint iIndexV)
+{
+    float2 vDelta = float2(fDeltaU, fDeltaV);
+    float2 vOffset = float2(iIndexU * fDeltaU, iIndexV * fDeltaV);
+    return vOriginalUV * vDelta + vOffset;
+}

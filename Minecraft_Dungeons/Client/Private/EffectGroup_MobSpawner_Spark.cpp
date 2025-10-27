@@ -74,6 +74,9 @@ HRESULT CEffectGroup_MobSpawner_Spark::Ready_PartObjects()
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[2]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Spark", g_iStaticLevel, &m_pSparkPart, &ParticleDesc))) {
 			return E_FAIL;
 		}

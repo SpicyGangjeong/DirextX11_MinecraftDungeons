@@ -57,17 +57,17 @@ void CBody_Valtan::Priority_Update(_float fTimeDelta)
 
 void CBody_Valtan::Update(_float fTimeDelta)
 {
-	//GUI::Begin("RimLight");
-	//GUI::DragFloat("Rim Power", &m_fRimLightPower, 0.1f, 0.f, 100.f);
-	//GUI::DragFloat("Rim Strength", &m_fRimLightStrength, 0.01f, 0.f, 100.f);
-	//GUI::ColorEdit3("Rim Color", &m_vRimLightColor.x);
-	//GUI::End();
+	GUI::Begin("RimLight");
+	GUI::DragFloat("Rim Power", &m_fRimLightPower, 0.1f, 0.f, 100.f);
+	GUI::DragFloat("Rim Strength", &m_fRimLightStrength, 0.01f, 0.f, 100.f);
+	GUI::ColorEdit3("Rim Color", &m_vRimLightColor.x);
+	GUI::End();
 	m_pModelCom->Play_Animation(fTimeDelta);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 	;
-	m_pEffectGroup->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, (XMLoadFloat4x4(m_pModelCom->Get_BoneMatrixPtr("b_hair_f_03")) * XMLoadFloat4x4(&m_CombinedWorldMatrix)).r[3]);
+	m_pEffectGroup->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, (XMLoadFloat4x4(m_pModelCom->Get_BoneMatrixPtr("b_tail_f_01")) * XMLoadFloat4x4(&m_CombinedWorldMatrix)).r[3]);
 }
 
 void CBody_Valtan::Late_Update(_float fTimeDelta)

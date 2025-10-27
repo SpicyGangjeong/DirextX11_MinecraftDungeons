@@ -26,7 +26,8 @@ private:
 	PARTICLE_RESOURCES		m_Resources = { };
 	_float3					m_vPivot = {};
 	_float*					m_pSpeeds = { nullptr };
-	_bool					m_isLoop = { false };
+	_bool					m_bIsLoop = { false };
+	_bool					m_bApplyWorldMatrix = { false };
 
 private:
 	virtual HRESULT			Initialize_Prototype() override;

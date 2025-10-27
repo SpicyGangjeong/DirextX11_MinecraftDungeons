@@ -4,6 +4,7 @@
 matrix g_matWorld, g_matView, g_matProj;
 
 bool g_bRimLight;
+bool g_bUseNormalMap;
 
 float g_fFar;
 float g_LifeRatio;

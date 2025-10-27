@@ -8,6 +8,7 @@
 #include "State_Valtan_Stackable.h"
 #include "Body_CapturePart.h"
 #include "State_Valtan_Intro.h"
+#include "Attack_TrailObject.h"
 #include "FSMPart.h"
 #include "HitBox.h"
 #include "Marker.h"
@@ -411,33 +412,34 @@ void CValtan::Ready_States()
 
 void CValtan::IdleBehavior()
 {
-	/*GUI::Text("%f", m_fTargetDistance);
+	GUI::Text("%f", m_fTargetDistance);
 	if (m_pModel->IsFinishedAnim()) {
 		Create_EffectHammerFall();
-		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-		if (m_fTargetDistance < 10.f) {
-			if (2 > iRandomBehavior) {
-				m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-			}
-			else {
-				m_pFSMPart->ChangeState(CState_Valtan::SPIN);
-			}
-		}
-		else if (m_fTargetDistance < 30.f) {
-			if (2 > iRandomBehavior) {
-				m_pFSMPart->ChangeState(CState_Valtan::RUN);
-			}
-			else if (4 > iRandomBehavior) {
-				m_pFSMPart->ChangeState(CState_Valtan::TACKLE);
-			}
-			else {
-				m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
-			}
-		}
-		else {
-			m_pFSMPart->ChangeState(CState_Valtan::RUN);
-		}
-	}*/
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
+		//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
+		//if (m_fTargetDistance < 10.f) {
+		//	if (2 > iRandomBehavior) {
+		//		m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
+		//	}
+		//	else {
+		//		m_pFSMPart->ChangeState(CState_Valtan::SPIN);
+		//	}
+		//}
+		//else if (m_fTargetDistance < 30.f) {
+		//	if (2 > iRandomBehavior) {
+		//		m_pFSMPart->ChangeState(CState_Valtan::RUN);
+		//	}
+		//	else if (4 > iRandomBehavior) {
+		//		m_pFSMPart->ChangeState(CState_Valtan::TACKLE);
+		//	}
+		//	else {
+		//		m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
+		//	}
+		//}
+		//else {
+		//	m_pFSMPart->ChangeState(CState_Valtan::RUN);
+		//}
+	}
 }
 void CValtan::TackleBehavior()
 {
@@ -571,7 +573,8 @@ void CValtan::Create_TackleHitBox()
 _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	if (iAnimIndex == 41) {
-		_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
+		Push_TrailMatrix();
+		/*_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
 		switch (iPosition)
 		{
 		case 5: case 6:
@@ -587,7 +590,7 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 			m_bSkillConductor = true;
 			break;
 		}
-		ApproachToPlayer(fDeltaTime);
+		ApproachToPlayer(fDeltaTime);*/
 	}
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
@@ -618,18 +621,24 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
+
+	Push_TrailMatrix();
 	switch (iPosition)
 	{
 	case 5: case 6:
 	case 11: case 12:
 		if (true == m_bSkillConductor) {
-			Create_EffectSpin();
+			//Create_EffectSpin();
 			m_bSkillConductor = false;
-			Create_SpinHitBox();
+			Create_AttSpinHitBox();
 		}
 		break;
-	default:
+	case 52: case 53: case 54: case 55: case 56: 
+	case 69: case 70: case 71: case 72:
+	case 92: case 93: case 94: case 95:
 		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+		break;
+	default:
 		m_bSkillConductor = true;
 		break;
 	}
@@ -661,6 +670,10 @@ void CValtan::Create_SpinHitBox()
 		Safe_Delete(pBoundingDesc);
 		HitBoxDesc.pBoundingDesc = nullptr;
 	}
+}
+
+void CValtan::Create_AttSpinHitBox()
+{
 }
 
 void CValtan::ApproachToPlayer(_float fDeltaTime)
@@ -901,6 +914,32 @@ void CValtan::Create_EffectSpin()
 	}
 }
 
+void CValtan::Create_WeaponTrail()
+{
+	CAttack_TrailObject::TRAILDESC Desc{};
+	XMStoreFloat3(&Desc.vPos, m_pTransformCom->Get_State(STATE::POSITION));
+	Desc.iIndexMaskingTexture = 18;
+	Desc.iIndexDiffuseTexture = 13;
+	Desc.vTrailHigh = { 5.f, 0.f, 0.f, 1.f };
+	Desc.vTrailLow = { 1.f, 2.f, 0.f, 1.f };
+	m_pGameInstance->Add_GameObject_ToLayer<CAttack_TrailObject>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pTrail_AttSpin);
+	SAFE_ADDREF(m_pTrail_AttSpin);
+
+}
+
+void CValtan::Push_TrailMatrix()
+{
+	if (nullptr == m_pTrail_AttSpin) {
+		Create_WeaponTrail();
+	}
+	else if (true == m_pTrail_AttSpin->isDead()) {
+		SAFE_RELEASE(m_pTrail_AttSpin);
+		Create_WeaponTrail();
+	}
+
+	m_pTrail_AttSpin->Push_NextMatrix(XMLoadFloat4x4(m_pWeaponPart->Get_CombinedWorldMatrix()));
+}
+
 void CValtan::Create_EffectStrike(_fvector vPos, _float fScale)
 {
 	CEffectGroup::EFFECTGROUP_DESC Desc = {};
@@ -959,6 +998,7 @@ void CValtan::Free()
 	if (nullptr != m_pHPPannel) {
 		m_pHPPannel->m_bVisible = false;
 	}
+	SAFE_RELEASE(m_pTrail_AttSpin);
 	SAFE_RELEASE(m_pWeaponCapturePart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);

@@ -27,6 +27,7 @@
 #include "EffectGroup_Portal.h"
 #include "EffectGroup_ReviveZone.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Valtan_AttSpin.h"
 #include "EffectGroup_Razer.h"
 #include "ParticleDummyObject.h"
 #include "EffectParts.h"
@@ -487,6 +488,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Player_Attacked>(g_iStaticLevel, CEffectGroup_Player_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_AttSpin>(g_iStaticLevel, CEffectGroup_Valtan_AttSpin::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

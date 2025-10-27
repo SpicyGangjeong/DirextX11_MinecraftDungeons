@@ -2,6 +2,11 @@
 
 matrix g_matWorld, g_matView, g_matProj;
 
+float g_fDeltaU;
+float g_fDeltaV;
+uint g_iIndexU;
+uint g_iIndexV;
+
 Texture2D g_DiffuseTexture;
 Texture2D g_MaskingTexture;
 Texture2D g_DisolveTexture;
@@ -117,7 +122,9 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    vector vDiffuse    = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    float2 vMovedUV = Get_MovedUV(In.vTexcoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
+    
+    vector vDiffuse    = g_DiffuseTexture.Sample(DefaultSampler, vMovedUV);
     vector vMask       = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
     vector vDisolve    = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     

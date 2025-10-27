@@ -340,7 +340,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.png"), TEXT("Trail"), 3))) {
+		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.png"), TEXT("Trail"), 19))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,

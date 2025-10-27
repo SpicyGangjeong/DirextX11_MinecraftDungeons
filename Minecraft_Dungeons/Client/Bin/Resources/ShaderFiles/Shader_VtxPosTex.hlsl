@@ -7,7 +7,6 @@ Texture2D g_DepthTexture;
 float   g_fFar;
 float   g_fDeltaU;
 float   g_fDeltaV;
-float   g_fAspect;
 uint    g_iIndexU;
 uint    g_iIndexV;
 
@@ -65,11 +64,10 @@ PS_OUT PS_MAIN(PS_IN In)
 PS_OUT PS_UVMove(PS_IN In)
 {
     PS_OUT Out;
-    float2 vDelta = float2(g_fDeltaU, g_fDeltaV);
-    float2 vOffset = float2(g_iIndexU * g_fDeltaU, g_iIndexV * g_fDeltaV);
 
-    float2 UV = In.vTexCoord * vDelta + vOffset;
-    Out.vColor = g_Texture.Sample(DefaultSampler, UV);
+    float2 vMovedUV = Get_MovedUV(In.vTexCoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
+    
+    Out.vColor = g_Texture.Sample(DefaultSampler, vMovedUV);
     clip(Out.vColor.a - 0.01f);
 
     return Out;

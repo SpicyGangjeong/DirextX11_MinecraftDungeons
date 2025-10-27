@@ -71,6 +71,9 @@ HRESULT CEffectGroup_Valtan_BackBoneGas::Ready_PartObjects()
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[6]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Gas", g_iStaticLevel, &m_pGasPart, &ParticleDesc))) {
 			return E_FAIL;
 		}
@@ -79,6 +82,9 @@ HRESULT CEffectGroup_Valtan_BackBoneGas::Ready_PartObjects()
 		CParticlePart::PARTICLEPART_DESC ParticleDesc{};
 		ParticleDesc.pParentTransform = m_pTransformCom;
 		ParticleDesc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[7]));
+		ParticleDesc.vDeltaUV = { 1.f, 1.f };
+		ParticleDesc.pIndexU = nullptr;
+		ParticleDesc.pIndexV = nullptr;
 		if (FAILED(Add_PartObject<CParticlePart>("Light", g_iStaticLevel, &m_pLightPart, &ParticleDesc))) {
 			return E_FAIL;
 		}
