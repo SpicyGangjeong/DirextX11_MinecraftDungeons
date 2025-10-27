@@ -190,7 +190,9 @@ HRESULT CLevel_GamePlay::Ready_TriggerBox()
 		_string* strBox = (*iter)->ReadBox();
 		if (strBox->compare("BEGIN_PLAYER") == 0) {
 			(*iter)->OnCollision(nullptr);
-			break;
+		}
+		else if (strBox->compare("TURN_ON_LOCAL_LIGHT") == 0) {
+			(*iter)->OnCollision(nullptr);
 		}
 	}
 	return S_OK;

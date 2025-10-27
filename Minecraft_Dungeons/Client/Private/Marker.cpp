@@ -168,6 +168,26 @@ HRESULT  CMarker::GenerateMonsters()
 }
 HRESULT  CMarker::GenerateProps()
 {
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
+	{
+		LIGHT_DESC LightDesc = {};
+		LightDesc.eType = LIGHT::POINT;
+		LightDesc.fRange = 10.f;
+		LightDesc.vDiffuse = { 0.8f, 0.4f, 0.2f, 0.f };
+		LightDesc.vAmbient = { 1.f, 1.f, 1.f, 0.f };
+		LightDesc.vSpecular = { 0.5f, 0.25f, 0.08f, 0.f };
+		LightDesc.vPosition = { m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z, 1.f };
+		LightDesc.fRange = 5.f;/* 6.f;*/
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, to_wstring(m_Desc.iCellIndex), LightDesc))) {
+			return E_FAIL;
+		}
+	}
+	break;
+	default:
+		break;
+	}
 	return S_OK;
 }
 HRESULT  CMarker::GeneratePlayer()
