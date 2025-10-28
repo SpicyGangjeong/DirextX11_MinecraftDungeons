@@ -40,10 +40,7 @@ private:
 	const size_t*	m_pParentState = { nullptr };
 	const STANCE*	m_pStance = { nullptr };
 	_bool			m_isAnimFinish = { false };
-	_bool			m_bRimLight = { true };
-	_float			m_fRimLightPower = { 5.f };
-	_float			m_fRimLightStrength = { 1.5f };
-	_float3			m_vRimLightColor = { 1.f, 0.9f, 0.7f };
+	_bool			m_bRimLight = { false };
 
 private:
 	HRESULT Ready_Components(void* pArg);

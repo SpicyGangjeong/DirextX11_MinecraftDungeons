@@ -539,9 +539,9 @@ const _vector CGameInstance::Get_CamXMPosition()
 {
 	return m_pPipeLine->Get_CamXMPosition();
 }
-HRESULT CGameInstance::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc)
+HRESULT CGameInstance::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, CLight** ppOut)
 {
-	return m_pLight_Manager->On_Light(iLevel, wstrLightKey, LightDesc);
+	return m_pLight_Manager->On_Light(iLevel, wstrLightKey, LightDesc, ppOut);
 }
 HRESULT CGameInstance::Off_Light(_uint iLevel, const _wstring& wstrLightKey)
 {

@@ -7,26 +7,18 @@ private:
 	CMyTools() = delete;
 	~CMyTools() = delete;
 public:
-
-	// RGBA --> Structure 변환
 	static _float4 ColorRGB_A_HEXtoFLOAT4(_uint hexCode, _float alpha) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
 		return _float4(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _float4 ColorRGBA_HEXtoFLOAT4(_uint hexCode) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
 		return _float4(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _vector ColorRGB_A_HEXtoVECTOR(_uint hexCode, _float alpha) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
 		return XMVectorSet(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _vector ColorRGBA_HEXtoVECTOR(_uint hexCode) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
 		return XMVectorSet(r, g, b, a);

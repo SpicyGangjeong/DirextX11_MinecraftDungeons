@@ -14,6 +14,8 @@ float2 g_vResolution;
 Texture2D g_Texture;
 
 float g_fLightRange;
+float g_fSpotInnerAngle;
+float g_fSpotOuterAngle;
 vector g_vLightDir;
 vector g_vLightPos;
 vector g_vCamPosition;
@@ -151,11 +153,64 @@ PS_OUT_LIGHT PS_MAIN_POINT(PS_IN In)
     vector vLightDir = vPosition - g_vLightPos;
     float fDistance = length(vLightDir);
     float fAttenuation = saturate((g_fLightRange - fDistance) / g_fLightRange);
+    if (fAttenuation <= 0.f)
+    {
+        discard;
+    }
+    vLightDir = normalize(vLightDir);
     
-    Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(normalize(vLightDir) * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
+    Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(vLightDir * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
     
     vector vLook = vPosition - g_vCamPosition;
-    vector vReflect = reflect(normalize(vLightDir), vNormal);
+    vector vReflect = reflect(vLightDir, vNormal);
+    
+    Out.vSpecular = fAttenuation * ((g_vLightSpecular * g_vMtrlSpecular) * pow(max(dot(normalize(vLook) * -1.f, normalize(vReflect)), 0.f), 50.f));
+    
+    return Out;
+}
+
+PS_OUT_LIGHT PS_MAIN_SPOT(PS_IN In)
+{
+    PS_OUT_LIGHT Out;
+    
+    vector vNormalDesc = g_NormalTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    float4 vNormal = vector(vNormalDesc.xyz * 2.f - 1.f, 0.f);
+    
+    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
+    float fViewZ = vDepthDesc.y * g_fFar;
+    
+    vector vPosition;
+    /* 0 ~ 1 에서 -1 ~ 1 */
+    vPosition.x = In.vTexcoord.x * 2.f - 1.f;
+    vPosition.y = In.vTexcoord.y * -2.f + 1.f;
+    vPosition.z = vDepthDesc.x;
+    vPosition.w = 1.f;
+    vPosition = vPosition * fViewZ;
+    vPosition = mul(vPosition, g_invmatProj);
+    vPosition = mul(vPosition, g_invMatView);
+    
+    vector vLightDir = vPosition - g_vLightPos;
+    float fDistance = length(vLightDir);
+    float fAttenuation = saturate((g_fLightRange - fDistance) / g_fLightRange);
+    if (fAttenuation <= 0.f)
+    {
+        discard;
+    }
+    vLightDir = normalize(vLightDir);
+    vector vSpotDir = normalize(g_vLightDir);
+    float fCosAngle = dot(vLightDir, vSpotDir);
+    if (fCosAngle < g_fSpotOuterAngle)
+    {
+        discard;
+    }
+    float fSpotAttenenuation = saturate((fCosAngle - g_fSpotInnerAngle) /  (g_fSpotInnerAngle - g_fSpotOuterAngle));
+    fAttenuation *= fSpotAttenenuation;
+    
+    Out.vShade = fAttenuation * (g_vLightDiffuse * saturate(max(dot(vLightDir * -1.f, vNormal), 0.f) + (g_vLightAmbient * g_vMtrlAmbient)));
+    
+    vector vLook = vPosition - g_vCamPosition;
+    vector vReflect = reflect(vLightDir, vNormal);
     
     Out.vSpecular = fAttenuation * ((g_vLightSpecular * g_vMtrlSpecular) * pow(max(dot(normalize(vLook) * -1.f, normalize(vReflect)), 0.f), 50.f));
     
@@ -323,5 +378,15 @@ technique11 DefaultTechnique
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_BLUR_X();
+    }
+
+    pass SpotPass
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_None, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_SPOT();
     }
 }

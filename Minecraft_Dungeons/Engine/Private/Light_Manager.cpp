@@ -6,7 +6,7 @@ CLight_Manager::CLight_Manager()
 {
 }
 
-HRESULT CLight_Manager::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc)
+HRESULT CLight_Manager::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, class CLight** ppOut)
 {
     list<CLight*>* pLights = Find_Lights(iLevel, wstrLightKey);
     if (nullptr != pLights) {
@@ -21,6 +21,9 @@ HRESULT CLight_Manager::On_Light(_uint iLevel, const _wstring& wstrLightKey, con
 	CLight* pLight = CLight::Create(LightDesc);
     if (nullptr == pLight) {
         return E_FAIL;
+    }
+    if (nullptr != ppOut) {
+        *ppOut = pLight;
     }
     pLights->push_back(pLight);
     return S_OK;

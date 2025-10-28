@@ -11,7 +11,7 @@ private:
 	virtual ~CLight_Manager() = default;
 
 public:
-	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc);
+	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, class CLight** ppOut);
 	HRESULT Off_Light(_uint iLevel, const _wstring& wstrLightKey);
 	HRESULT Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer);
 	HRESULT Change_Level(_uint iLevel);

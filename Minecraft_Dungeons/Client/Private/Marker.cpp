@@ -186,7 +186,7 @@ HRESULT  CMarker::GenerateProps()
 			return E_FAIL;
 		}
 		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
-		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex), LightDesc))) {
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex), LightDesc, nullptr))) {
 			return E_FAIL;
 		}
 	} break;

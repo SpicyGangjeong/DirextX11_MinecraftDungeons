@@ -621,9 +621,9 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-	GUI::Text("%d", iPosition);
-	if (132 <= iPosition && iPosition <= 161) {
-		GUI::Text("Printing");
+	if (true == m_bSkillConductor && 132 <= iPosition && iPosition <= 161) {
+		m_bSkillConductor = false;
+		Create_AttSpinHitBox();
 		Push_TrailMatrix();
 	}
 	switch (iPosition)
@@ -635,14 +635,16 @@ _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _floa
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
 		}
-	case 49: case 50: case 51: case 52: case 53: case 55: case 56: 
+	case 49: case 50: case 51: case 52: case 53: case 55: case 56:
 	case 66: case 67: case 68: case 69: case 71: case 72: case 73:
 	case 89: case 90: case 91: case 92: case 94: case 95: case 96:
 		Push_TrailMatrix();
 		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 		break;
 	default:
-		m_bSkillConductor = true;
+		if (iPosition < 132) {
+			m_bSkillConductor = true;
+		}
 		break;
 	}
 	if (true == m_pModel->IsFinishedAnim()) {
@@ -680,6 +682,27 @@ void CValtan::Create_SpinHitBox()
 
 void CValtan::Create_AttSpinHitBox()
 {
+	CHitBox::HITBOX_DESC HitBoxDesc = {};
+	HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
+	HitBoxDesc.pInfo.pCaster = this;
+	HitBoxDesc.pInfo.fDamage = 10.f;
+	HitBoxDesc.pInfo.fDuration = 1.f;
+	HitBoxDesc.pInfo.fSpeed = 0.f;
+	HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+	HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD | CHitBox::DAMAGE_TYPE::KNOCKBACK };
+	XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+	XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+	CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+	pBoundingDesc->eType = COLLIDER::SPHERE;
+	pBoundingDesc->fRadius = 5.5f;
+	pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.5f, 3.f };
+	HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+		assert(false);
+	}
+	Safe_Delete(pBoundingDesc);
+	HitBoxDesc.pBoundingDesc = nullptr;
 }
 
 void CValtan::ApproachToPlayer(_float fDeltaTime)

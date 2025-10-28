@@ -73,7 +73,7 @@ private:
 
 	class CEffectGroup_Flamed*				m_pFlameEffect = { nullptr };
 	class CEffectGroup_Healed*				m_pHealEffect = { nullptr };
-
+	class CLight*							m_pPlayerSpotLight = { nullptr };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;

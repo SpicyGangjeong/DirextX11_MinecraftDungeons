@@ -86,6 +86,8 @@ private:
 		"EFFECT_BLEND",
 		"EFFECT_ALPHABLEND_CULL",
 		"EFFECT_BLEND_CULL",
+		"CAPTURE",
+		"BLUR",
 	};
 
 private:

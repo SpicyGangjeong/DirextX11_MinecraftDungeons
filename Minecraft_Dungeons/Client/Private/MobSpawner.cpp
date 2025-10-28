@@ -63,6 +63,23 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
 		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
 	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+
+	MOBSPAWNER_DESC* pSpawnerDesc = static_cast<MOBSPAWNER_DESC*>(pArg);
+	m_iCellIndex = pSpawnerDesc->iCellIndex;
+
+	// Light
+	LIGHT_DESC LightDesc = {};
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.fRange = 3.f;
+	LightDesc.vPosition = { pDesc->vTranslation.x, pDesc->vTranslation.y + 0.3f, pDesc->vTranslation.z, 1.f };
+	LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700);
+	LightDesc.vAmbient = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700);
+	LightDesc.vSpecular = CMyTools::ColorRGBA_HEXtoFLOAT4(0xe7c13100); // 31c1e7
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("MOB_SPAWNER_LIGHT_") + to_wstring(m_iCellIndex), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 
@@ -292,6 +309,11 @@ CGameObject* CMobSpawner::Clone(void* pArg, CGameObject* pOwner)
 void CMobSpawner::Free()
 {
 	__super::Free();
+
+	if (true == m_bDead) {
+		m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("MOB_SPAWNER_LIGHT_") + to_wstring(m_iCellIndex));
+	}
+
 
 	if (nullptr != m_pEffectPart) {
 		m_pEffectPart->Set_Dead();

@@ -35,6 +35,7 @@ typedef struct tagLightDesc
 	_float4		vDirection;
 	_float4		vPosition;
 	_float		fRange;
+	_float2		vSpotAngles;
 }LIGHT_DESC;
 
 typedef struct tagShadowLight

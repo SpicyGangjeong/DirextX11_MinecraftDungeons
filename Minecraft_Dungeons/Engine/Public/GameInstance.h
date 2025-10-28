@@ -149,7 +149,7 @@ public:
 	const _vector Get_CamXMPosition();
 #pragma endregion
 #pragma region LIGHT_MANAGER
-	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc);
+	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, class CLight** ppOut);
 	HRESULT Off_Light(_uint iLevel, const _wstring& wstrLightKey);
 	HRESULT Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer);
 #pragma endregion

@@ -286,7 +286,7 @@ HRESULT CLevel_MapViewer::Ready_Layer_Lights(const _wstring& strLayerTag)
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
 
-	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc))) {
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
 		return E_FAIL;
 	}
 	return S_OK;

@@ -41,12 +41,33 @@ struct VS_OUT
     float4 vProjPos : TEXCOORD2;
 };
 
+struct VS_OUT_BLUR
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+
 struct VS_OUT_SHADOW
 {
     float4 vPosition : SV_POSITION;
     float4 vProjPos : TEXCOORD0;
 };
 
+
+VS_OUT_BLUR VS_MAIN_BLUR(VS_IN In)
+{
+    VS_OUT_BLUR Out;
+
+    matrix matWV, matWVP;
+    
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vTexcoord = In.vTexcoord;
+
+    return Out;
+}
 
 VS_OUT_SHADOW VS_MAIN_SHADOW(VS_IN In)
 {
@@ -115,7 +136,6 @@ struct PS_OUT
     float4 vNormal : SV_TARGET1;
     float4 vDepth : SV_TARGET2;
 };
-
 PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
@@ -147,6 +167,28 @@ struct PS_OUT_SHADOW
 {
     float4 vShadowLightDepth : SV_TARGET0;
 };
+
+struct PS_IN_BLUR
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_OUT_BLUR
+{
+    float4 vDiffuse : SV_TARGET0;
+};
+
+
+PS_OUT_BLUR PS_MAIN_BLUR(PS_IN_BLUR In)
+{
+    PS_OUT_BLUR Out = (PS_OUT_BLUR) 0;
+    
+    vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    Out.vDiffuse = saturate(vMtrlDiffuse);
+    
+    return Out;
+}
 
 PS_OUT_SHADOW PS_MAIN_SHADOW(PS_IN_SHADOW In)
 {
@@ -335,5 +377,14 @@ technique11 MeshTechnique11
         VertexShader = compile vs_5_0 VS_CAPTUREDMODEL();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_CAPTUREDMODEL();
+    }
+    pass BlurPass // 9
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN_BLUR();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_BLUR();
     }
 }

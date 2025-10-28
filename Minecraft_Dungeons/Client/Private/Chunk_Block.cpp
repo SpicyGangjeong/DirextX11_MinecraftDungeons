@@ -217,7 +217,7 @@ HRESULT CChunk_Block::Ready_BlockMap()
 		case 50:
 		case 51:
 			TorchLightDesc.vPosition = _float4(m_Info[i].BlockPos[0], m_Info[i].BlockPos[1], m_Info[i].BlockPos[2], 1.f);
-			m_pGameInstance->On_Light(NEXT_LEVEL, CMyTools::ToWstring(chunkid) + to_wstring(i), TorchLightDesc);
+			m_pGameInstance->On_Light(NEXT_LEVEL, CMyTools::ToWstring(chunkid) + to_wstring(i), TorchLightDesc, nullptr);
 		default:
 			break;
 		}

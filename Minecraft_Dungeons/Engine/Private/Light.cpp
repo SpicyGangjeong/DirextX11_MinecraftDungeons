@@ -23,6 +23,24 @@ _bool CLight::operator==(const LIGHT_DESC& rhs) const
 	return true;
 }
 
+HRESULT CLight::Replace_LightTo(_fvector vPosition)
+{
+	//GUI::Begin("Light_Position");
+	//GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
+	//GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
+	//GUI::SliderFloat4("vAmbient", (_float*)&m_LightDesc.vAmbient, 0.f, 1.f);
+	//GUI::SliderFloat4("vSpecular", (_float*)&m_LightDesc.vSpecular, 0.f, 1.f);
+	//GUI::SliderFloat3("fAngle", (_float*)&m_LightDesc.vDirection.x, -1.f, 1.f);
+	//GUI::SliderFloat("fSpotInner", (_float*)&m_LightDesc.vSpotAngles.x, 0.f, 1.f);
+	//GUI::SliderFloat("fSpotOutter", (_float*)&m_LightDesc.vSpotAngles.y, 0.f, 1.f);
+	//GUI::End();
+	if (LIGHT::POINT == m_LightDesc.eType || LIGHT::SPOT == m_LightDesc.eType) {
+		XMStoreFloat4(&m_LightDesc.vPosition, vPosition);
+		return S_OK;
+	}
+	return E_FAIL;
+}
+
 HRESULT CLight::Initialize(const LIGHT_DESC& LightDesc)
 {
     m_LightDesc = LightDesc;
@@ -37,6 +55,24 @@ HRESULT CLight::Render(CShader* pShader, CVIBuffer* pVIBuffer) const
 			return E_FAIL;
 		}
 		iPassIndex = ENUM_CLASS(SHADER_PASS_DEFERRED::DIRECTIONAL);
+	}
+	else if (LIGHT::SPOT == m_LightDesc.eType) {
+		if (FAILED(pShader->Bind_RawValue("g_vLightDir", &m_LightDesc.vDirection, sizeof(_float4)))) {
+			return E_FAIL;
+		}
+		if (FAILED(pShader->Bind_RawValue("g_vLightPos", &m_LightDesc.vPosition, sizeof(_float4)))) {
+			return E_FAIL;
+		}
+		if (FAILED(pShader->Bind_RawValue("g_fLightRange", &m_LightDesc.fRange, sizeof(_float)))) {
+			return E_FAIL;
+		}
+		if (FAILED(pShader->Bind_RawValue("g_fSpotInnerAngle", &m_LightDesc.vSpotAngles.x, sizeof(_float)))) {
+			return E_FAIL;
+		}
+		if (FAILED(pShader->Bind_RawValue("g_fSpotOuterAngle", &m_LightDesc.vSpotAngles.y, sizeof(_float)))) {
+			return E_FAIL;
+		}
+		iPassIndex = ENUM_CLASS(SHADER_PASS_DEFERRED::SPOT);
 	}
 	else {
 		if (FAILED(pShader->Bind_RawValue("g_vLightPos", &m_LightDesc.vPosition, sizeof(_float4)))) {

@@ -35,6 +35,7 @@
 #include "EffectGroup_Flamed.h"
 #include "EffectGroup_Healed.h"
 #include "TNT.h"
+#include "Light.h"
 #include "BuffPart.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -79,6 +80,20 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	LIGHT_DESC LightDesc = {};
+	LightDesc.eType = LIGHT::SPOT;
+	LightDesc.fRange = 5.5f;
+	XMStoreFloat4(&LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 2.f, 0.f, 0.f));
+	LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0xffffff00);
+	LightDesc.vAmbient = CMyTools::ColorRGBA_HEXtoFLOAT4(0xffffff00);
+	LightDesc.vSpecular = _float4(0.f, 1.f, 0.f, 0.f);
+	LightDesc.vDirection = { 0.f, -1.f, 0.f, 0.f };
+	LightDesc.vSpotAngles = { 0.626f, 0.386f };
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Player_SpotLight"), LightDesc, &m_pPlayerSpotLight))) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(m_pPlayerSpotLight);
 
 	return S_OK;
 }
@@ -192,7 +207,7 @@ void CPlayer::Late_Update(_float fTimeDelta)
 	//		m_pSteveCapturePart->Capture_Model(m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
 	//	}
 	//}
-
+	m_pPlayerSpotLight->Replace_LightTo(m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 2.f, 0.f, 0.f));
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -747,6 +762,8 @@ void CPlayer::Free()
 
 	__super::Free();
 
+
+	SAFE_RELEASE(m_pPlayerSpotLight);
 	SAFE_RELEASE(m_pHealEffect);
 	SAFE_RELEASE(m_pFlameEffect);
 	SAFE_RELEASE(m_pTNT);
