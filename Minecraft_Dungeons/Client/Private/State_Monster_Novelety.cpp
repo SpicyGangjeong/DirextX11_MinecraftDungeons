@@ -34,6 +34,9 @@ HRESULT CState_Monster_Novelety::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
+	if (true == m_pModel->IsFinishedAnim()) {
+		m_pFSM->ChangeState(CState_Monster_Basic::IDLE);
+	}
 	return S_OK;
 }
 HRESULT CState_Monster_Novelety::Exit()

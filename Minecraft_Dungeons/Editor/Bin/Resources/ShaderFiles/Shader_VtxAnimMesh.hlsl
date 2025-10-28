@@ -48,10 +48,11 @@ VS_OUT VS_MAIN(VS_IN In)
     
     float fWeightW = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
     
-    matrix BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
-        g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
-        g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
-        g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
+    matrix BoneMatrix =
+        mul(g_BoneMatrices[In.vBlendIndex.x], In.vBlendWeight.x) +
+        mul(g_BoneMatrices[In.vBlendIndex.y], In.vBlendWeight.y) +
+        mul(g_BoneMatrices[In.vBlendIndex.z], In.vBlendWeight.z) +
+        mul(g_BoneMatrices[In.vBlendIndex.w], fWeightW);
     
     vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
     vector vNormal = mul(vector(In.vNormal, 0.f), BoneMatrix);
@@ -78,16 +79,23 @@ struct VS_OUT_CAPTUREDMODEL
     float2 vTexcoord : TEXCOORD0;
 };
 
+struct VS_OUT_BLUR
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+
 VS_OUT_CAPTUREDMODEL VS_CAPTUREDMODEL(VS_IN In)
 {
     VS_OUT_CAPTUREDMODEL Out;
     
     float fWeightW = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
     
-    matrix BoneMatrix = g_BoneMatrices[In.vBlendIndex.x] * In.vBlendWeight.x +
-        g_BoneMatrices[In.vBlendIndex.y] * In.vBlendWeight.y +
-        g_BoneMatrices[In.vBlendIndex.z] * In.vBlendWeight.z +
-        g_BoneMatrices[In.vBlendIndex.w] * fWeightW;
+    matrix BoneMatrix = 
+        mul(g_BoneMatrices[In.vBlendIndex.x], In.vBlendWeight.x ) +
+        mul(g_BoneMatrices[In.vBlendIndex.y], In.vBlendWeight.y ) +
+        mul(g_BoneMatrices[In.vBlendIndex.z], In.vBlendWeight.z ) +
+        mul(g_BoneMatrices[In.vBlendIndex.w], fWeightW);
     
     vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
     
@@ -97,6 +105,30 @@ VS_OUT_CAPTUREDMODEL VS_CAPTUREDMODEL(VS_IN In)
     
     Out.vPosition = mul(vPosition, matWVP);
     Out.vTexcoord = In.vTexcoord;
+    return Out;
+}
+
+VS_OUT_BLUR VS_MAIN_BLUR(VS_IN In)
+{
+    VS_OUT_BLUR Out;
+    
+    float fWeightW = 1.f - (In.vBlendWeight.x + In.vBlendWeight.y + In.vBlendWeight.z);
+    
+    matrix BoneMatrix =
+        mul(g_BoneMatrices[In.vBlendIndex.x], In.vBlendWeight.x) +
+        mul(g_BoneMatrices[In.vBlendIndex.y], In.vBlendWeight.y) +
+        mul(g_BoneMatrices[In.vBlendIndex.z], In.vBlendWeight.z) +
+        mul(g_BoneMatrices[In.vBlendIndex.w], fWeightW);
+    
+    vector vPosition = mul(vector(In.vPosition, 1.f), BoneMatrix);
+    
+    matrix matWV, matWVP;
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vPosition, matWVP);
+    Out.vTexcoord = In.vTexcoord;
+
     return Out;
 }
 
@@ -217,6 +249,29 @@ PS_OUT_CAPTUREDMODEL PS_CAPTUREDMODEL(PS_IN_CAPTUREDMODEL In)
     Out.vColor.a = saturate(1 - g_LifeRatio) * 0.5f;
     return Out;
 }
+
+struct PS_IN_BLUR
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+struct PS_OUT_BLUR
+{
+    float4 vDiffuse : SV_TARGET0;
+};
+
+PS_OUT_BLUR PS_MAIN_BLUR(PS_IN_BLUR In)
+{
+    PS_OUT_BLUR Out = (PS_OUT_BLUR) 0;
+    
+    vector vMtrlDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    
+    Out.vDiffuse = saturate(vMtrlDiffuse);
+    
+    return Out;
+}
+
+
 technique11 DefaultTechnique
 {
     pass Default
@@ -248,5 +303,13 @@ technique11 DefaultTechnique
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_CAPTUREDMODEL();
     }
- 
+    pass BlurPass // 9
+    {
+        SetRasterizerState(RS_Default);
+        SetDepthStencilState(DSS_Default, 0);
+        SetBlendState(BS_Blend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_MAIN_BLUR();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_MAIN_BLUR();
+    }
 }

@@ -308,11 +308,12 @@ CGameObject* CMobSpawner::Clone(void* pArg, CGameObject* pOwner)
 }
 void CMobSpawner::Free()
 {
-	__super::Free();
-
 	if (true == m_bDead) {
 		m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("MOB_SPAWNER_LIGHT_") + to_wstring(m_iCellIndex));
 	}
+
+	__super::Free();
+
 
 
 	if (nullptr != m_pEffectPart) {

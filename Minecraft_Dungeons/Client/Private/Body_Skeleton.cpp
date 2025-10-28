@@ -87,6 +87,40 @@ HRESULT CBody_Skeleton::Render()
 	return S_OK;
 }
 
+HRESULT CBody_Skeleton::Render_Blur()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	if (FAILED(m_pShaderCom->Bind_SRV("g_NormalTexture", nullptr))) {
+		return E_FAIL;
+	}
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_ANIM::BLUR)))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
+
+
+	return S_OK;
+}
+
 HRESULT CBody_Skeleton::Render_Shadow()
 {
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {

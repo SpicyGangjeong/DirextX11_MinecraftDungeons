@@ -44,7 +44,7 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 	Desc.fRadius = 10.f;
 
-	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
+	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::NOVELTY;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -122,6 +122,9 @@ void CSkeleton::Late_Update(_float fTimeDelta)
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	if (true == m_pFSMPart->IsEnable(CState_Monster_Basic::NOVELTY)) {
+		m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, vPos, m_pTransformCom->Get_Radius());
+	}
 	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
 }
 HRESULT CSkeleton::Render()
@@ -132,9 +135,14 @@ HRESULT CSkeleton::Render()
 	return S_OK;
 }
 
+HRESULT CSkeleton::Render_Blur()
+{
+	return m_pBodyPart->Render_Blur();
+}
+
 void CSkeleton::OnCollision(CGameObject* pOther)
 {
-	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::NOVELTY))) {
 		Set_Target(pOther);
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
