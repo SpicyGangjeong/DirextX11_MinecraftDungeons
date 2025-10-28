@@ -253,8 +253,8 @@ void CGameInstance::Present_TimeCost() const
 	static int values_offset = 0;
 	static double refresh_time = 0.0;
 	if (refresh_time == 0.0)
-		refresh_time = ImGui::GetTime();
-	while (refresh_time < ImGui::GetTime()) // Create data at fixed 60 Hz rate for the demo
+		refresh_time = GUI::GetTime();
+	while (refresh_time < GUI::GetTime()) // Create data at fixed 60 Hz rate for the demo
 	{
 		values[values_offset] = m_fTimer_FrameCount;
 		values_offset = (values_offset + 1) % IM_ARRAYSIZE(values);
@@ -267,7 +267,33 @@ void CGameInstance::Present_TimeCost() const
 		average /= (float)IM_ARRAYSIZE(values);
 		char overlay[32];
 		sprintf_s(overlay, "avg %f", average);
-		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
+
+		float minY = 0.f;
+		float maxY = 0.025f;
+		//float threshold = 166.f / 250.f; // 약 0.664f
+		ImVec2 graph_size(0, 80.0f);
+		ImVec2 start_pos = GUI::GetCursorScreenPos();
+
+		GUI::PlotLines("##FrameCount", values, IM_ARRAYSIZE(values), values_offset,
+			overlay, minY, maxY, ImVec2(0, 80.0f));
+
+		// PlotLines의 실제 표시 영역 가져오기
+		ImVec2 plot_min = GUI::GetItemRectMin();
+		ImVec2 plot_max = GUI::GetItemRectMax();
+
+		// 기준선 (60FPS)
+		float threshold = 1.0f / 60.0f; // 0.0166초
+		float normalized = (threshold - minY) / (maxY - minY);
+		float y = plot_max.y - normalized * (plot_max.y - plot_min.y);
+
+		// 빨간 선 그리기
+		ImDrawList* draw_list = GUI::GetWindowDrawList();
+		draw_list->AddLine(
+			ImVec2(plot_min.x, y),
+			ImVec2(plot_max.x, y),
+			IM_COL32(255, 0, 0, 255),
+			2.0f
+		);
 	}
 	{
 		GUI::Text("%f\t%f", GUI::GetIO().Framerate, GUI::GetIO().DeltaTime);
