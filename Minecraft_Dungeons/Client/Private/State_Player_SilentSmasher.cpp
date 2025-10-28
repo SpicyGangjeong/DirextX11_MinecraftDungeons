@@ -96,7 +96,7 @@ void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.5f };
+		pBoundingDesc->fRadius = { 3.5f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 1.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 

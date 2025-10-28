@@ -97,8 +97,8 @@ void CState_Player_ShadowDot::Create_ShadowDotHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.f };
-		pBoundingDesc->vCenter = { 0.f, 1.f, 1.1f };
+		pBoundingDesc->fRadius = { 2.5f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, 1.4f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {

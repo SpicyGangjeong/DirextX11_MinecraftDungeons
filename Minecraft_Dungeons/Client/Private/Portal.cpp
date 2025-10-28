@@ -91,7 +91,7 @@ HRESULT CPortal::Ready_Components(void* pArg)
 		CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 
 		_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(),
-			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)), XMLoadFloat3(&pDesc->vTranslation));
 		m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	}
 	CreatePortalHitBox();

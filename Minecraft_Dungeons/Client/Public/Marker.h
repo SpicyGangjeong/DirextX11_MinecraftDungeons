@@ -24,7 +24,7 @@ public:
 	typedef struct tagMarker_Desc : public CNavigation::NAVIGATION_DESC {
 		_float3		vScale = { };
 		_float3		vTranslation = { };
-		_float3		vRotationDegree = { }; //RPY
+		_float3		vRotationRPYVector = { }; //RPY
 	}MARKER_PARSE_DESC;
 private:
 	CMarker();

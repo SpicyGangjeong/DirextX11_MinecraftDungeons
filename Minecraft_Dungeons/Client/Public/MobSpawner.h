@@ -47,6 +47,8 @@ private:
 	class CHPBoard*							m_pHPBoardPart = { nullptr };
 	unordered_map<size_t, CState*>			m_pStates = {};
 	CModel*									m_pModel = { nullptr };
+	_float2									m_vSpawnTimer			= { 0.f, 10.f };
+	_float3									m_vSpawnTimerMultiplier	= { 25.f, 240.f, 8.f };
 	_int									m_iCellIndex = { -1 };
 
 public:

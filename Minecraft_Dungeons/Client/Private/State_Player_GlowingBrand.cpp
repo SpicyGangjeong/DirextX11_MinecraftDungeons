@@ -98,7 +98,7 @@ void CState_Player_GlowingBrand::Create_GlowingBrandHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 2.f };
+		pBoundingDesc->fRadius = { 3.f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 0.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 

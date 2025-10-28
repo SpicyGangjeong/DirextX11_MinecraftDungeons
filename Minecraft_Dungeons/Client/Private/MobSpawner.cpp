@@ -61,7 +61,7 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 	}
 	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale),
 		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
-		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+		(XMLoadFloat3(&pDesc->vRotationRPYVector)), XMLoadFloat3(&pDesc->vTranslation));
 	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 
 	MOBSPAWNER_DESC* pSpawnerDesc = static_cast<MOBSPAWNER_DESC*>(pArg);
@@ -116,7 +116,18 @@ void CMobSpawner::Priority_Update(_float fTimeDelta)
 void CMobSpawner::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
-
+	GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
+	_float fMultiplier = 0.f;
+	if (m_fTargetDistance < m_vSpawnTimerMultiplier.x) {
+		fMultiplier = m_vSpawnTimerMultiplier.z;
+	}
+	else if (m_fTargetDistance > m_vSpawnTimerMultiplier.y) {
+		fMultiplier = 0.f;
+	}
+	else {
+		fMultiplier = (m_vSpawnTimerMultiplier.y - m_fTargetDistance) / (m_vSpawnTimerMultiplier.y - m_vSpawnTimerMultiplier.x);
+	}
+	m_vSpawnTimer.x += fTimeDelta * fMultiplier;
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
@@ -240,23 +251,14 @@ void CMobSpawner::Ready_States()
 
 void CMobSpawner::IdleBehavior()
 {
-	if (m_pModel->IsFinishedAnim()) {
-		_uint iRand = m_pGameInstance->Random_Int(0, 3);
-		switch (iRand)
-		{
-		case 0:
-		case 1:
-			break;
-		case 2:
-			m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
-			break;
-		default:
-			break;
-		}
+	if (m_vSpawnTimer.x >= m_vSpawnTimer.y) {
+		m_vSpawnTimer.x = 0.f;
+		m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
 	}
 }
 void CMobSpawner::AttackBehavior()
 {
+	m_vSpawnTimer.x = 0.f;
 	if (m_pModel->IsFinishedAnim()) {
 		_vector vDestPos = {};
 		_int iDestCell = {};
@@ -277,7 +279,7 @@ void CMobSpawner::AttackBehavior()
 _vector CMobSpawner::Get_RandomPos()
 {
 	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
-	vPos += { m_pGameInstance->Random_Float(-5.f, 5.f), 0.f, m_pGameInstance->Random_Float(-5.f, 5.f), 0.f};
+	vPos += { m_pGameInstance->Random_Float(-3.f, 3.f), 0.f, m_pGameInstance->Random_Float(-3.f, 3.f), 0.f};
 	return vPos;
 }
 

@@ -160,7 +160,7 @@ void CState_Player_Attack::Create_AttackHitBox()
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pSphereDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pSphereDesc->eType = COLLIDER::SPHERE;
-		pSphereDesc->fRadius = 1.f;
+		pSphereDesc->fRadius = 2.f;
 		pSphereDesc->vCenter = { 0.f, 0.f, 2.f };
 		HitBoxDesc.pBoundingDesc = pSphereDesc;
 

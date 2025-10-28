@@ -79,7 +79,7 @@ void CState_Player_Distortion::Create_DistortionHitBox()
 		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
 		pBoundingDesc->eType = COLLIDER::OBB;
 		pBoundingDesc->vAngles = { 0.f, 0.f, 0.f };
-		pBoundingDesc->vSize = { 1.f, 1.f, 5.f };
+		pBoundingDesc->vSize = { 2.f, 1.f, 6.f };
 		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z * 0.7f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 

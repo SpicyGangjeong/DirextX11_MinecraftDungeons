@@ -229,7 +229,10 @@ void CBody_Valtan::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pEffectGroup);
+	if (nullptr != m_pEffectGroup) {
+		m_pEffectGroup->Set_Dead();
+		SAFE_RELEASE(m_pEffectGroup);
+	}
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

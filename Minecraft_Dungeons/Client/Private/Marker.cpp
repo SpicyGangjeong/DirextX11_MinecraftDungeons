@@ -107,7 +107,7 @@ HRESULT  CMarker::GenerateMonsters()
 		{
 			CSkeleton* pMonster = { nullptr };
 			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+			MarkerDesc.vRotationRPYVector = { 0.f, m_pGameInstance->Random_Float(0.f, XM_2PI), 0.f };
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
@@ -115,13 +115,12 @@ HRESULT  CMarker::GenerateMonsters()
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
-		} 
-		break;
+		} break;
 	case MONSTER_DESC::ZOMBIE:
 		{
 			CZombie* pMonster = { nullptr };
 			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+			MarkerDesc.vRotationRPYVector = { 0.f, m_pGameInstance->Random_Float(0.f, XM_2PI), 0.f };
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
@@ -129,34 +128,33 @@ HRESULT  CMarker::GenerateMonsters()
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
-		} 
-		break;
+		} break;
 	case MONSTER_DESC::VALTAN:
 		{
-		CValtan* pMonster = { nullptr };
-		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-		MarkerDesc.vScale = m_Desc.vScale;
-		MarkerDesc.vTranslation = m_Desc.vTranslation;
-		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = m_pCells; m_bParsed = true;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-			return E_FAIL;
-		}
+			CValtan* pMonster = { nullptr };
+			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+			MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
+			MarkerDesc.vScale = m_Desc.vScale;
+			MarkerDesc.vTranslation = m_Desc.vTranslation;
+			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+			MarkerDesc.pCells = m_pCells; m_bParsed = true;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+				return E_FAIL;
+			}
 		} break;
 	case MONSTER_DESC::MOBSPAWNER:
-	{
-		CMobSpawner* pMonster = { nullptr };
-		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-		MarkerDesc.vScale = m_Desc.vScale;
-		MarkerDesc.vTranslation = m_Desc.vTranslation;
-		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = m_pCells; m_bParsed = true;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMobSpawner>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-			return E_FAIL;
-		}
-	}  break;
+		{
+			CMobSpawner* pMonster = { nullptr };
+			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+			MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
+			MarkerDesc.vScale = m_Desc.vScale;
+			MarkerDesc.vTranslation = m_Desc.vTranslation;
+			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+			MarkerDesc.pCells = m_pCells; m_bParsed = true;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMobSpawner>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+				return E_FAIL;
+			}
+		}  break;
 	case MONSTER_DESC::REDSTONEMONSTROSITY:
 		{
 
@@ -230,7 +228,7 @@ HRESULT CMarker::GeneratePortal()
 	{
 		CPortal* pPortal = { nullptr };
 		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
 		MarkerDesc.vScale = m_Desc.vScale;
 		MarkerDesc.vTranslation = m_Desc.vTranslation;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {

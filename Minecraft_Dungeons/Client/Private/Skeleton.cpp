@@ -61,7 +61,7 @@ HRESULT CSkeleton::Initialize(void* pArg)
 	}
 	_fmatrix WorldMatrix = XMMatrixAffineTransformation( XMLoadFloat3(&pDesc->vScale),
 		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
-		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+		(XMLoadFloat3(&pDesc->vRotationRPYVector)), XMLoadFloat3(&pDesc->vTranslation));
 	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	return S_OK;
 }
