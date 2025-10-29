@@ -34,41 +34,41 @@ public:
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
 
 private:
-	class CBody_Reaper*				m_pBodyReaperPart = { nullptr };
-	class CWeapon_Reaper*			m_pWeaponReaperPart = { nullptr };
-	class CFSMPart*						m_pFSMPart = { nullptr };
+	class CBody_Reaper*						m_pBodyReaperPart = { nullptr };
+	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
+	class CFSMPart*							m_pFSMPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 
 private:
 	size_t									m_iStateMask = {  };
-	CCollider* m_pColliderCom = { nullptr };
-	CNavigation* m_pNavigationCom = { nullptr };
-	CModel* m_pModel = { nullptr };
-	class CInfoInstance* m_pInfoInstance = { nullptr };
-	STANCE		m_eStance = STANCE::REAPER;
-	_bool m_bAttackable = { true };
+	STANCE									m_eStance = STANCE::REAPER;
+	CCollider*								m_pColliderCom = { nullptr };
+	CNavigation*							m_pNavigationCom = { nullptr };
+	CModel*									m_pModel = { nullptr };
+	class CInfoInstance*					m_pInfoInstance = { nullptr };
+	_bool									m_bAttackable = { true };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	HRESULT Bind_ShaderResources() override;
-	HRESULT Ready_Components(void* pArg);
-	HRESULT Ready_PartObjects();
-	HRESULT Ready_Subparts();
-	void	Get_Dammage(_float fDammage, _bool bCritical);
-	void	Ready_States();
+	HRESULT			Bind_ShaderResources() override;
+	HRESULT			Ready_Components(void* pArg);
+	HRESULT			Ready_PartObjects();
+	HRESULT			Ready_Subparts();
+	void			Get_Dammage(_float fDammage, _bool bCritical);
+	void			Ready_States();
 
 
-	void LookAtMousePos();
-	void	IdleBehavior();
-	void	RageSpearBehavior();
-	void	DanceOfFuryBehavior();
-	void	GlowingBrandBehavior();
-	void	SilentSmasherBehavior();
-	void	Create_DanceOfFuryHitBox();
-	void	Create_GlowingBrandHitBox();
-	void	Create_SilentSmasherHitBox();
-	void	Create_RageSpearHitBox();
+	void			LookAtMousePos();
+	void			IdleBehavior();
+	void			RageSpearBehavior();
+	void			DanceOfFuryBehavior();
+	void			GlowingBrandBehavior();
+	void			SilentSmasherBehavior();
+	void			Create_DanceOfFuryHitBox();
+	void			Create_GlowingBrandHitBox();
+	void			Create_SilentSmasherHitBox();
+	void			Create_RageSpearHitBox();
 public:
 	static CShadowClone* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;

@@ -14,7 +14,7 @@ private:
 public:
 	static _int Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones);	// 본의 벡터와 이름을 넘겨주면 인덱스를 넘겨줌 ( n 순회 )
 	void	Set_RootBoneIndex(_int iIndex) { m_iRootBoneIndex = iIndex; }
-	void	Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration);	// 애니메이션을 다른 인덱스로 변경함
+	void	Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration, _bool bIgnoreCurrentIndex = false);	// 애니메이션을 다른 인덱스로 변경함
 	_bool	Play_Animation(_float fTimeDelta); // 애니메이션에 델타타임을 넣어줌
 	void	Stop_Animation(); // 애니메이션을 정지 (초기상태로)
 	void	Get_CurrentAnimationState();

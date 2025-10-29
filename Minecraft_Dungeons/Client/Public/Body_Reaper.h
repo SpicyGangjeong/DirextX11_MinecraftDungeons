@@ -33,8 +33,8 @@ public:
 	virtual HRESULT Render_Shadow() override;
 
 private:
-	CModel* m_pModelCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
+	CModel*			m_pModelCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
 
 private:
 	const size_t*	m_pParentState = { nullptr };

@@ -18,7 +18,6 @@ void CEffectParts::Priority_Update(_float fTimeDelta)
 }
 void CEffectParts::Update(_float fTimeDelta)
 {
-	GUI::Text("%f", m_fDisolveRatio);
 	m_fDisolveRatio = m_Desc.Info.fAccumulatedTime / m_Desc.Info.fMaximumTime;
 	if (true == m_bVisible) {
 		{

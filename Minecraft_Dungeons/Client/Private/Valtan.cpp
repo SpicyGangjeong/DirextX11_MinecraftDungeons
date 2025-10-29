@@ -49,18 +49,13 @@ void CValtan::Update(_float fTimeDelta)
 	_vector vCorrectedDir = vCurrentDir;
 
 	if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCorrectedDir))) {
-		if (CMyTools::DirectionCompare(vCurrentDir, vCorrectedDir) < 0.98f /* (cos 10)Degree */) {
-			if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::TACKLE)) {
-				m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
-			}
-		}
 		m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCorrectedDir + vCurrentPos, 1.f));
 	}
-	else {
-		if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::TACKLE)) {
-			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
-		}
-	}
+	//else {
+	//	if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::TACKLE)) {
+	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+	//	}
+	//}
 
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta);
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
@@ -69,6 +64,7 @@ void CValtan::Update(_float fTimeDelta)
 void CValtan::Late_Update(_float fTimeDelta)
 {
 	m_pWeaponCapturePart->Set_Renderable();
+	m_pBodyCapturePart->Set_Renderable();
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -226,6 +222,17 @@ HRESULT CValtan::Ready_SubParts()
 		}
 	}
 	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan"))->pMeshes;
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fCaptureLifeTime = 1.f;
+		Desc.iMaximumCapture = 15;
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Valtan_Body", g_iStaticLevel, &m_pBodyCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
 		CWeapon_Valtan::Weapon_Valtan_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.pSocketMatrix = m_pBodyPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_r_01");
@@ -280,11 +287,9 @@ void CValtan::GazeTarget()
 	m_pTransformCom->LookAt(XMVectorSetW(vDir, 1.f));
 }
 
-
 void CValtan::Ready_States()
 {
 	m_pModel = m_pBodyPart->Find_Component<CModel>("Main_CModel");
-	//m_pMeshIndex = m_pWeaponBowPart->Get_MeshIndexPtr();
 	{
 		CState_Valtan_Idle::State_Valtan_Idle_DESC Desc = {};
 		Desc.pModel = m_pModel;
@@ -312,11 +317,11 @@ void CValtan::Ready_States()
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::RUN;
 		Desc.iCurrentAnimIndex = { 4 };
 		Desc.bLoopAnim = { true };
-		Desc.fMinimumApproacingDistance = { 12.f };
+		Desc.fMinimumApproacingDistance = { 150.f };
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::RUN, (CState*)CState_Valtan_Run::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
-		CState_Valtan_Tackle::State_Valtan_Tackle_DESC Desc = {};
+		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
@@ -326,9 +331,10 @@ void CValtan::Ready_States()
 		Desc.fLerpDuration = { 0.06f };
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::TACKLE;
 		Desc.iCurrentAnimIndex = { 43 };
-		Desc.bLoopAnim = { false };
-		Desc.funcAttackBehavior = [this]() { TackleBehavior(); };
-		m_pStates.emplace(CState_Valtan::VALTAN_STATE::TACKLE, (CState*)CState_Valtan_Tackle::Create(m_pDevice, m_pContext, &Desc));
+		Desc.bLoopAnim = { true };
+		Desc.iMaxStack = 4;
+		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return TackleBehavior(iCurrentStack, iAnimIndex, fDeltaTime); };
+		m_pStates.emplace(CState_Valtan::VALTAN_STATE::TACKLE, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
 		CState_Valtan_Stackable::STATE_VALTAN_STACKABLE_DESC Desc = {};
@@ -412,54 +418,130 @@ void CValtan::Ready_States()
 
 void CValtan::IdleBehavior()
 {
-	GUI::Text("%f", m_fTargetDistance);
-	if (m_pModel->IsFinishedAnim()) {
-		Create_EffectHammerFall();
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
-		//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-		//if (m_fTargetDistance < 10.f) {
-		//	if (2 > iRandomBehavior) {
-		//		m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-		//	}
-		//	else {
-		//		m_pFSMPart->ChangeState(CState_Valtan::SPIN);
-		//	}
-		//}
-		//else if (m_fTargetDistance < 30.f) {
-		//	if (2 > iRandomBehavior) {
-		//		m_pFSMPart->ChangeState(CState_Valtan::RUN);
-		//	}
-		//	else if (4 > iRandomBehavior) {
-		//		m_pFSMPart->ChangeState(CState_Valtan::TACKLE);
-		//	}
-		//	else {
-		//		m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
-		//	}
-		//}
-		//else {
-		//	m_pFSMPart->ChangeState(CState_Valtan::RUN);
-		//}
+	GUI::Begin("Valtan Behavior");
+	if (GUI::Button("RUN"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
 	}
+	if (GUI::Button("TACKLE"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+	}
+	if (GUI::Button("SPIN"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
+	}
+	if (GUI::Button("ATTSPIN"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+	}
+	if (GUI::Button("GAZEATTACK"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::GAZEATTACK);
+	}
+	if (GUI::Button("FINALSTART"))
+	{
+		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
+	}
+	GUI::End();
+
+	//GUI::Text("ValtanTargetDistance %f", m_fTargetDistance);
+	//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
+	//if (300.f <= m_fTargetDistance) {
+	//	if (1 < iRandomBehavior) {
+	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
+	//	}
+	//	else {
+	//		++m_vBodyCaptureInterval.x;
+	//		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+	//			m_vBodyCaptureInterval.x = 0.f; 
+	//			Create_EffectHammerFall();
+	//		}
+	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+	//	}
+	//}
+	//else {
+	//	++m_vBodyCaptureInterval.x;
+	//	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+	//		m_vBodyCaptureInterval.x = 0.f;
+	//		Create_EffectHammerFall();
+	//	}
+	//	switch (iRandomBehavior)
+	//	{
+	//	case 0:
+	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+	//		break;
+	//	//case 1:
+	//	//	//m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
+	//	//	break;
+	//	//case 2:
+	//	//	m_pFSMPart->ChangeState(CState_Valtan::SPIN);
+	//	//	break;
+	//	//case 3:
+	//	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+	//	//	break;
+	//	//case 4:
+	//	//	m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
+	//	//	break;
+	//	default:
+	//		break;
+	//	}
+	//}
 }
-void CValtan::TackleBehavior()
+_bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-	if (78 <= iPosition && iPosition <= 103) {
-		Create_TackleHitBox();
-	}
-	if (58 >= iPosition) {
-		GazeTarget();
-		m_fTackleTime = 0;
-	}
-	if (103 < iPosition) {
-		m_fTackleTime++;
-		if (m_fTackleTime < 5) {
-			m_pModel->Set_AnimProgressPostion("b_root", 86);
+	switch (iAnimIndex)
+	{
+	case 43:
+	{
+		if (true == m_pModel->IsFinishedAnim()) {
+			iAnimIndex++;
+			m_vBodyCaptureInterval.x = m_vBodyCaptureInterval.y;
+			return true;
 		}
+		if (58 >= iPosition) {
+			GazeTarget();
+		}
+	} break;
+	case 44:
+	{
+		m_vBodyCaptureInterval.x += fDeltaTime;
+		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+			m_vBodyCaptureInterval.x = 0.f;
+			Create_TackleHitBox();
+			m_pBodyCapturePart->Capture_Model(m_pBodyPart->Find_Component<CModel>("Main_CModel"), m_pBodyPart->Get_CombinedWorldMatrix());
+		}
+		if (true == m_pModel->IsFinishedAnim()) {
+			iCurrentStack--;
+			if (iCurrentStack == 0) {
+				iAnimIndex++;
+				return true;
+			}
+			_vector vCurrentDir = m_pTransformCom->Get_State(STATE::LOOK);
+			_vector vTargetDir = XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION);
+			_float fDot = XMVectorGetX(XMVector3Dot(vCurrentDir, vTargetDir));
+			if (fDot < 0.3f) {
+				iCurrentStack = 0;
+				iAnimIndex++;
+				return true;
+			}
+			m_pTransformCom->RewindMomentum();
+			m_pModel->Play_Animation(fDeltaTime);
+			m_pTransformCom->RewindMomentum();
+
+		}
+	} break;
+	case 45:
+	{
+		if (true == m_pModel->IsFinishedAnim()) {
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+		}
+	} break;
+	default:
+		break;
 	}
-	if (m_pModel->IsFinishedAnim()) {
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
-	}
+	return false;
 }
 
 _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
@@ -621,30 +703,31 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-	if (true == m_bSkillConductor && 132 <= iPosition && iPosition <= 161) {
-		m_bSkillConductor = false;
-		Create_AttSpinHitBox();
-		Push_TrailMatrix();
-	}
 	switch (iPosition)
 	{
+	// HitBox 생성 위치
 	case 54:
 	case 70:
 	case 93:
+	case 146:
 		if (true == m_bSkillConductor) {
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
 		}
+	// [49 to 56] // 전방 휘두르기 54에서 히트박스
 	case 49: case 50: case 51: case 52: case 53: case 55: case 56:
+	// [66 to 73] // 옆으로 휘두르기 70에서 히트박스
 	case 66: case 67: case 68: case 69: case 71: case 72: case 73:
+	// [89 to 96] // 크게 내려찍기 93에서 히트박스
 	case 89: case 90: case 91: case 92: case 94: case 95: case 96:
-		Push_TrailMatrix();
+	/* [132	to 161] */ // 크게 전방 휘두르기, 146에서 히트박스
+	case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: case 142: case 143: case 144: case 145:
 		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+	case 147: case 148: case 149:	case 150: case 151: case 152: case 153: case 154: case 155: case 156: case 157: case 158: case 159: case 160: case 161:
+		Push_TrailMatrix();
 		break;
 	default:
-		if (iPosition < 132) {
-			m_bSkillConductor = true;
-		}
+		m_bSkillConductor = true;
 		break;
 	}
 	if (true == m_pModel->IsFinishedAnim()) {
@@ -717,6 +800,7 @@ void CValtan::ApproachToPlayer(_float fDeltaTime)
 
 _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 {
+	GUI::Text("FINALSTART");
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -1027,7 +1111,9 @@ void CValtan::Free()
 	if (nullptr != m_pHPPannel) {
 		m_pHPPannel->m_bVisible = false;
 	}
+
 	SAFE_RELEASE(m_pTrail_AttSpin);
+	SAFE_RELEASE(m_pBodyCapturePart);
 	SAFE_RELEASE(m_pWeaponCapturePart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);

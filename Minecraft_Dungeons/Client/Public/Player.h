@@ -51,6 +51,8 @@ private:
 	class CWeapon_Reaper*					m_pWeaponReaperPart = { nullptr };
 	class CBody_CapturePart*				m_pReaperCapturePart = { nullptr };
 	class CBody_CapturePart*				m_pSteveCapturePart = { nullptr };
+
+
 	CFSMPart*								m_pFSMPart = { nullptr };
 	CBuffPart*								m_pBuffPart = { nullptr };
 	_float2									m_fReaperCaptureInterval = { 0.f, 1.2f };

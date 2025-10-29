@@ -29,6 +29,7 @@ private:
 	class CBody_Valtan*						m_pBodyPart = { nullptr };
 	class CWeapon_Valtan*					m_pWeaponPart = { nullptr };
 	class CBody_CapturePart*				m_pWeaponCapturePart = { nullptr };
+	class CBody_CapturePart*				m_pBodyCapturePart = { nullptr };
 	class CCamPosition_Cinematic*			m_pCamPosition_Cinematic_FollowPart = { nullptr };
 	class CCamPosition_Valtan*				m_pCamPosition_TopDown_LookPart = { nullptr };
 	class CValtanHPPannel*					m_pHPPannel = { nullptr };
@@ -39,36 +40,45 @@ private:
 	CModel*									m_pModel = { nullptr };
 	_float2									m_fWeaponCaptureInterval = { 0.f, FLT_MAX };
 	_bool									m_bSkillConductor = { false };
-	_uint									m_fTackleTime = { 0 };
+
+	_float2									m_vPatternInterval = { 0.f, 3.f };
+	_float2									m_vBodyCaptureInterval = { 0.f, 0.2f };
 
 
 private:
-	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
+	HRESULT Bind_ShaderResources() override;
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
-
-	void	IdleBehavior();
-	void	GazeTarget();
 	void	Ready_States();
-	void	TackleBehavior();
+
+	/* Behaviors */
+	void	IdleBehavior();
+	_bool	TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
 	_bool	GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
-	void	Create_TackleHitBox();
 	_bool	SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
 	_bool	AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime);
-	void	Create_SpinHitBox();
-	void	Create_AttSpinHitBox();
-	void	ApproachToPlayer(_float fDeltaTime);
 	_bool	FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex);
-	void	Create_FinalStartHitBox();
-	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
+
+	/* Effects */
 	void	Create_EffectSpin();
-	void	Create_WeaponTrail();
-	void	Push_TrailMatrix();
 	void	Create_EffectStrike(_fvector vDir, _float fScale);
 	void	Create_EffectHammerFall();
+
+	/* ETC_Act */
+	void	Create_WeaponTrail();
+	void	Push_TrailMatrix();
+	void	GazeTarget();
+	void	ApproachToPlayer(_float fDeltaTime);
+
+	/* HitBox */
+	void	Create_TackleHitBox();
+	void	Create_SpinHitBox();
+	void	Create_AttSpinHitBox();
+	void	Create_FinalStartHitBox();
+	void	Create_SpreadHitBox(_fvector vDir, _float fScale);
 
 public:
 	static CValtan* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

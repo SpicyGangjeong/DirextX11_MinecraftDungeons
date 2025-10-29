@@ -35,14 +35,9 @@ _int CModel::Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones)
 	return iBoneIndex;
 }
 
-void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration)
+void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration, _bool bIgnoreCurrentIndex)
 {
-	//if (m_iCurrentAnimIndex == -1) {
-	//	// 대상 애니메이션으로 이동
-
-	//	return; 
-	//}
-	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+	if (false == bIgnoreCurrentIndex && m_iCurrentAnimIndex == iAnimationIndex) { return; }
 	m_iCurrentAnimIndex = iAnimationIndex;
 	m_bIsLoop = bIsLoop;
 	RefreshAnim();

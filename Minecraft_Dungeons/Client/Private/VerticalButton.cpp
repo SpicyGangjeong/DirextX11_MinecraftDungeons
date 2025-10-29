@@ -22,7 +22,6 @@ void CVerticalButton::UI_Update(_float fTimeDelta)
 	m_iTextureIndex = 1;
 	m_pUIButtonCom->Update(fTimeDelta);
 	m_fRatio = CMyTools::InverseLerp_f1D((_float)m_iButtonMinPos, (_float)m_iButtonMaxPos, m_fY);
-	GUI::Text("%d, %f, %d, %f", m_iButtonMinPos, m_fY, m_iButtonMaxPos, m_fRatio);
 	Update_Transform(m_pTransformCom);
 	__super::UI_Update(fTimeDelta);
 	Apply_RenderTextureScale();

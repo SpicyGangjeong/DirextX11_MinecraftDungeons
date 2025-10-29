@@ -556,6 +556,9 @@
     <Filter Include="02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight">
       <UniqueIdentifier>{16c663eb-55dc-44a8-a5cc-bcf5c4301a07}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\LightFairy">
+      <UniqueIdentifier>{b4bc3ebc-df8a-41e6-b015-8247660877c1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
