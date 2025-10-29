@@ -17,6 +17,7 @@ public:
 		MODEL eType = {};
 		_float fCaptureLifeTime = {};
 		_uint iMaximumCapture = { 10 };
+		_uint iNumBones = { 0 };
 	}Body_CapturePart_DESC;
 private:
 	CBody_CapturePart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "Model_Captured.h" 
+#include "Model_Capture.h" 
 #include "GameInstance.h" 
 
 CModel_Capture::CModel_Capture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext):
@@ -17,12 +17,14 @@ HRESULT CModel_Capture::Update_Capture(_float fDeltaTime)
 	list<CAPTUREINFO*>::iterator iter =  m_CaptureInfos.begin();
 	for (;iter != m_CaptureInfos.end();)
 	{
-		(*iter)->fCaptureLifeTime -= fDeltaTime;
-		_float fTime = (*iter)->fCaptureLifeTime;
+		CAPTUREINFO* pInfo = (*iter);
+		pInfo->fCaptureLifeTime -= fDeltaTime;
+		_float fTime = pInfo->fCaptureLifeTime;
 		if (0 >= fTime) {
-			Safe_Delete_Array((*iter)->pCaptureMatrices);
-			Safe_Delete((*iter));
+			memset(pInfo->pCaptureMatrices, 0, sizeof(_float4x4) * m_iNumBones);
+			m_RemainingInfos.push(pInfo);
 			iter = m_CaptureInfos.erase(iter);
+			continue;
 		}
 		else {
 			iter++;
@@ -67,20 +69,22 @@ HRESULT CModel_Capture::Render(CShader* pShader)
 
 HRESULT CModel_Capture::Capture_Model(CModel* pModel, const _float4x4& matCurrentWorld)
 {
-	CAPTUREINFO* pInfo = new CAPTUREINFO();
-	pInfo->pCaptureMatrices = pModel->Get_BoneMatrices();
-	pInfo->matWorld = matCurrentWorld;
-	pInfo->fCaptureLifeTime = m_fMaxCaptureLifeTime;
-	if (nullptr == pInfo->pCaptureMatrices) {
-		return E_FAIL;
-	}
-	m_CaptureInfos.emplace_back(pInfo);
-	if (m_CaptureInfos.size() > m_iMaximumCapture) {
-		auto& iter = m_CaptureInfos.front();
-		Safe_Delete_Array(iter->pCaptureMatrices);
-		Safe_Delete(iter);
+	CAPTUREINFO* pInfo = { nullptr };
+	if (m_RemainingInfos.empty()) {
+		pInfo = m_CaptureInfos.front();
+		memset(pInfo->pCaptureMatrices, 0, sizeof(_float4x4) * m_iNumBones);
 		m_CaptureInfos.pop_front();
 	}
+	else {
+		pInfo = m_RemainingInfos.front();
+		m_RemainingInfos.pop();
+	}
+	pModel->Get_BoneMatrices(pInfo->pCaptureMatrices);
+	pInfo->matWorld = matCurrentWorld;
+	pInfo->fCaptureLifeTime = m_fMaxCaptureLifeTime;
+	m_CaptureInfos.emplace_back(pInfo);
+
+	
 	return S_OK;
 }
 
@@ -91,15 +95,26 @@ HRESULT CModel_Capture::Initialize_Prototype()
 
 HRESULT CModel_Capture::Initialize(void* pArg)
 {
-	MODELCAPTURE_DESC* pDesc = (static_cast<MODELCAPTURE_DESC*>(pArg));
-	m_fMaxCaptureLifeTime	= pDesc->fMaxCaptureLifeTime;
-	m_Meshes				= *pDesc->pMeshes;
-	m_iShaderPass			= pDesc->iShaderPass;
-	m_iMaximumCapture		= pDesc->iMaximumCapture;
+	MODELCAPTURE_DESC* pDesc	= (static_cast<MODELCAPTURE_DESC*>(pArg));
+	m_fMaxCaptureLifeTime		= pDesc->fMaxCaptureLifeTime;
+	m_Meshes					= *pDesc->pMeshes;
+	m_iShaderPass				= pDesc->iShaderPass;
+	m_iMaximumCapture			= pDesc->iMaximumCapture;
+	m_iNumBones					= pDesc->iNumBones;
+	if (nullptr == pDesc->pMeshes ||
+		pDesc->iMaximumCapture == 0 ||
+		pDesc->iNumBones == 0) {
+		return E_FAIL;
+	}
+	for (_uint i = 0; i < pDesc->iMaximumCapture; ++i) {
+		CAPTUREINFO* pInfo = new CAPTUREINFO();
+		pInfo->pCaptureMatrices = new _float4x4[pDesc->iNumBones];
+		m_RemainingInfos.push(pInfo);
+	}
+
 	for (auto& pMesh : m_Meshes) { 
 		SAFE_ADDREF(pMesh); 
 	}
-
 	return S_OK;
 }
 
@@ -140,9 +155,16 @@ void CModel_Capture::Free()
 		Safe_Delete((*iter));
 		iter = m_CaptureInfos.erase(iter);
 	}
+	while (NOT(m_RemainingInfos.empty()))
+	{
+		CAPTUREINFO* pInfo = m_RemainingInfos.front();
+		Safe_Delete_Array(pInfo->pCaptureMatrices);
+		Safe_Delete(pInfo);
+		m_RemainingInfos.pop();
+	}
 	for (auto& pMeshes : m_Meshes) {
 		SAFE_RELEASE(pMeshes);
-	}
+	} m_Meshes.clear();
 }
 
 void CModel_Capture::Describe_Entity()

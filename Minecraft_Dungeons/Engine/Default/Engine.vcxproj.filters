@@ -873,7 +873,7 @@
     <ClInclude Include="..\Public\VIBuffer_Instance_Mesh.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Model_Captured.h">
+    <ClInclude Include="..\Public\Model_Capture.h">
       <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Trail.h">
@@ -1115,7 +1115,7 @@
     <ClCompile Include="..\Private\VIBuffer_Instance_Mesh.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Model_Captured.cpp">
+    <ClCompile Include="..\Private\Model_Capture.cpp">
       <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Trail.cpp">

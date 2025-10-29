@@ -34,7 +34,7 @@ public:
 	_matrix Get_BoneMatrix(_uint iBoneIndex);
 
 	_float4x4* Get_PreTransformMatrixPtr() { return &m_PreTransformMatrix; }
-	_float4x4* Get_BoneMatrices();
+	void Get_BoneMatrices(_float4x4* pOut);
 	_uint	Get_BonesNum() const { return (_uint)m_Bones.size(); }
 
 public:

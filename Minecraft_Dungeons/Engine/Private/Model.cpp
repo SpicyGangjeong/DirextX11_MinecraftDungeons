@@ -208,16 +208,14 @@ _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
 	return m_Bones[iBoneIndex]->Get_CombinedTransformationMatrix();
 }
 
-_float4x4* CModel::Get_BoneMatrices()
+void CModel::Get_BoneMatrices(_float4x4* pOut)
 {
 	if (0 == m_Bones.size()) {
-		return nullptr;
+		return;
 	}
-	_float4x4* pBoneMatrices = new _float4x4[m_Bones.size()];
 	for (_uint i = 0; i < m_Bones.size(); ++i) {
-		pBoneMatrices[i] = *m_Bones[i]->Get_CombinedTransformationMatrixPtr();
+		pOut[i] = *m_Bones[i]->Get_CombinedTransformationMatrixPtr();
 	}
-	return pBoneMatrices;
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)

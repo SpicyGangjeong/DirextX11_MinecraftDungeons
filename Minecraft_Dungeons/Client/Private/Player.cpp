@@ -318,18 +318,23 @@ HRESULT CPlayer::Ready_PartObjects()
 {
 	{
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
-		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"))->pMeshes;
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
 		Desc.eType = MODEL::ANIM;
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fCaptureLifeTime = 3.f;
 		Desc.iMaximumCapture = 10;
+
 		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Reaper", g_iStaticLevel, &m_pReaperCapturePart, &Desc))) {
 			return E_FAIL;
 		}
 	}
 	{
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
-		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"))->pMeshes;
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
 		Desc.eType = MODEL::ANIM;
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fCaptureLifeTime = 3.f;

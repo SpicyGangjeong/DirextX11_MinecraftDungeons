@@ -99,6 +99,7 @@ HRESULT CBody_CapturePart::Ready_Components(void* pArg)
 		Desc.fMaxCaptureLifeTime = pDesc->fCaptureLifeTime;
 		Desc.pMeshes = pDesc->pMeshes;
 		Desc.iMaximumCapture = pDesc->iMaximumCapture;
+		Desc.iNumBones = pDesc->iNumBones;
 		Desc.iShaderPass = (MODEL::NONANIM == pDesc->eType) ? ENUM_CLASS(SHADER_PASS_MESH::CAPTURE) : ENUM_CLASS(SHADER_PASS_ANIM::CAPTURE);
 		if (FAILED(Add_Component<CModel_Capture>("Main_CModel_Capture", g_iStaticLevel,
 			static_cast<CModel_Capture**>(&m_pModelCom), &Desc))) {

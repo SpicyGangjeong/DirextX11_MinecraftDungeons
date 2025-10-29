@@ -9,7 +9,7 @@
 #include "UIButton.h"
 #include "UIProgressBar.h"
 #include "Model.h"
-#include "Model_Captured.h"
+#include "Model_Capture.h"
 #include "Mesh.h"
 #include "Bone.h"
 #include "Animation.h"

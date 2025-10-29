@@ -211,7 +211,9 @@ HRESULT CValtan::Ready_SubParts()
 {
 	{
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
-		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan_Weapon"))->pMeshes;
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan_Weapon"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
 		Desc.eType = MODEL::ANIM;
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fCaptureLifeTime = 3.f;
@@ -222,7 +224,9 @@ HRESULT CValtan::Ready_SubParts()
 	}
 	{
 		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
-		Desc.pMeshes = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan"))->pMeshes;
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Valtan"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
 		Desc.eType = MODEL::ANIM;
 		Desc.pParentTransform = m_pTransformCom;
 		Desc.fCaptureLifeTime = 1.f;
