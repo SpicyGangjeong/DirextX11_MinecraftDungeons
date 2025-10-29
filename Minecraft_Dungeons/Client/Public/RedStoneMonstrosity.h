@@ -4,7 +4,7 @@
 #include "Hostile.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CState;
 NS_END
 
@@ -24,7 +24,7 @@ public:
 	virtual HRESULT Render() override;
 
 private:
-	class CFSM*								m_pFSMPart = { nullptr };
+	class CFSMPart*								m_pFSMPart = { nullptr };
 	class CBody_RedStoneMonstrosity*		m_pBodyPart = { nullptr };
 	unordered_map<size_t, class CState*>	m_pStates = {};
 

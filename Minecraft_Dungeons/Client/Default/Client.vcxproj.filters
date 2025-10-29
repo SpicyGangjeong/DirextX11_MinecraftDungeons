@@ -181,9 +181,6 @@
     <Filter Include="04.Mechanic\State\Player\01.ATTACK">
       <UniqueIdentifier>{77cb7215-6881-4234-941c-d636f31a4203}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04.Mechanic\State\Player\31.Distortion">
-      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04.Mechanic\State\Player\21.SetBlock">
       <UniqueIdentifier>{da55f663-662e-40b9-858d-642b519efb8b}</UniqueIdentifier>
     </Filter>
@@ -192,9 +189,6 @@
     </Filter>
     <Filter Include="04.Mechanic\State\Player\03.Transition">
       <UniqueIdentifier>{13af44c5-00ed-4bfe-a491-17cad1545679}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Player\Collider_Player">
-      <UniqueIdentifier>{67ca89b3-72f9-47cc-b2d5-87c27f94ca76}</UniqueIdentifier>
     </Filter>
     <Filter Include="02.GameObjects\Player\Body_Reaper">
       <UniqueIdentifier>{04ef9fbb-6555-4efe-a19a-1243f9fd45d7}</UniqueIdentifier>
@@ -234,9 +228,6 @@
     </Filter>
     <Filter Include="04.Mechanic\Skill\21.Skill_Nightmare">
       <UniqueIdentifier>{ced59a95-74cc-4b68-a9ae-f1cecc3bdb69}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="04.Mechanic\State\Player\32.DanceofFury">
-      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
     </Filter>
     <Filter Include="04.Mechanic\State\Player\33.Nightmare">
       <UniqueIdentifier>{340e5a9f-ce92-4364-a4b9-c8e153f8a586}</UniqueIdentifier>
@@ -490,6 +481,87 @@
     <Filter Include="02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag">
       <UniqueIdentifier>{5019b767-0e72-400e-81fd-bfa848430808}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups">
+      <UniqueIdentifier>{d72429aa-4de0-45f3-9d78-503cc5cf3ffe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\10.ShadowTrap">
+      <UniqueIdentifier>{fb36fe27-4968-4129-8ac7-96c24b18a01d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\11.GlowingBrand">
+      <UniqueIdentifier>{1335a963-9a62-4a7a-945e-f9bf281b5ea4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\12.Nightmare">
+      <UniqueIdentifier>{831178dc-f8dc-4ce7-90ce-fc06d95dc0a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\13.DanceofFury">
+      <UniqueIdentifier>{8e845d58-ec6b-4e89-a948-042b9f3904ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\14.RageSpear">
+      <UniqueIdentifier>{ddd1aebf-b2be-4746-b0da-dccaa8792dba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\15.SilentSmasher">
+      <UniqueIdentifier>{634ec590-8dd2-430f-8d64-3d1783725bdd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\16.ShadowDot">
+      <UniqueIdentifier>{36218858-d683-4e0b-907b-c40b8c9aaf88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\20.Eclipse_Cadenza">
+      <UniqueIdentifier>{965632e3-c04f-4eb2-b31f-f94ddbc5fcf1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\30.Valtan_Spin">
+      <UniqueIdentifier>{de4f4898-0d77-4ce4-9c45-3d04e113809f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\32.DanceofFury">
+      <UniqueIdentifier>{94749b29-e80c-46ac-b535-7ee345f4aead}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\31.Distortion">
+      <UniqueIdentifier>{c5bdccbe-8674-4325-945a-e1b6de2f1e4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\31.Valtan_StrikeField">
+      <UniqueIdentifier>{892a5d2b-b869-44e8-ad49-254991a42391}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\50.Portal">
+      <UniqueIdentifier>{4bf7bb8e-0349-4139-9f90-9b5acfb27e54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\51.ReviveZone">
+      <UniqueIdentifier>{5ccc1b99-2e98-4087-9440-34adc624bdba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04.Mechanic\State\Player\23.Drink">
+      <UniqueIdentifier>{73abfcb9-915a-4f0f-9a19-2ea136447b31}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Attack_Trail">
+      <UniqueIdentifier>{27038ee8-9b46-455e-ac51-46c34b12af11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\32.Valtan_HammerFall">
+      <UniqueIdentifier>{c018dc83-16cf-4af1-963a-988668fafab5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\52.Flamed">
+      <UniqueIdentifier>{84592e68-6581-4045-948b-b43b0b4094a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\53.Healed">
+      <UniqueIdentifier>{8b95ebd8-c110-4b42-8b8b-1c9e92e0dc0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Player\Body_Capture">
+      <UniqueIdentifier>{55eca820-966e-44db-9c37-cfa16b0db8fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\SkyBox">
+      <UniqueIdentifier>{27536528-3b32-49aa-bba7-fda46cfa7fcf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\54.MobSpawner_Spark">
+      <UniqueIdentifier>{4d6d839a-90ab-4e86-bf69-91f9fe21f2f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\55.Attacked">
+      <UniqueIdentifier>{0491ba6f-6a9a-47a1-8866-071d298c2604}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight">
+      <UniqueIdentifier>{16c663eb-55dc-44a8-a5cc-bcf5c4301a07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\NPC\Ally\LightFairy">
+      <UniqueIdentifier>{b4bc3ebc-df8a-41e6-b015-8247660877c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Environment\Prop">
+      <UniqueIdentifier>{53df92d5-966e-4015-a7b1-99f1ea88f0f8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -665,9 +737,6 @@
     </ClInclude>
     <ClInclude Include="..\Public\State_Player_Transition.h">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Public\Collider_Player.h">
-      <Filter>02.GameObjects\Player\Collider_Player</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Body_Steve.h">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
@@ -936,6 +1005,81 @@
     <ClInclude Include="..\Public\ValtanNamePannel.h">
       <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SkyBox.h">
+      <Filter>02.GameObjects\Environment\SkyBox</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h">
+      <Filter>02.GameObjects\EffectGroups\13.DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h">
+      <Filter>02.GameObjects\EffectGroups\20.Eclipse_Cadenza</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_GlowingBrand.h">
+      <Filter>02.GameObjects\EffectGroups\11.GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h">
+      <Filter>02.GameObjects\EffectGroups\12.Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h">
+      <Filter>02.GameObjects\EffectGroups\14.RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h">
+      <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h">
+      <Filter>02.GameObjects\EffectGroups\10.ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
+      <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h">
+      <Filter>02.GameObjects\EffectGroups\30.Valtan_Spin</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h">
+      <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Portal.h">
+      <Filter>02.GameObjects\EffectGroups\50.Portal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h">
+      <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\State_Player_Drink.h">
+      <Filter>04.Mechanic\State\Player\23.Drink</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Attack_TrailObject.h">
+      <Filter>02.GameObjects\Player\Attack_Trail</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h">
+      <Filter>02.GameObjects\EffectGroups\32.Valtan_HammerFall</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Healed.h">
+      <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Body_CapturePart.h">
+      <Filter>02.GameObjects\Player\Body_Capture</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h">
+      <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\FirePillar.h">
+      <Filter>02.GameObjects\Environment\Prop</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1106,9 +1250,6 @@
     </ClCompile>
     <ClCompile Include="..\Private\State_Player_Transition.cpp">
       <Filter>04.Mechanic\State\Player\03.Transition</Filter>
-    </ClCompile>
-    <ClCompile Include="..\Private\Collider_Player.cpp">
-      <Filter>02.GameObjects\Player\Collider_Player</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Body_Steve.cpp">
       <Filter>02.GameObjects\Player\Body_Steve</Filter>
@@ -1379,6 +1520,81 @@
     </ClCompile>
     <ClCompile Include="..\Private\ValtanNamePannel.cpp">
       <Filter>02.GameObjects\UI\Pannel\13.ValtanHPBar\ValtanNameTag</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SkyBox.cpp">
+      <Filter>02.GameObjects\Environment\SkyBox</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp">
+      <Filter>02.GameObjects\EffectGroups\13.DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp">
+      <Filter>02.GameObjects\EffectGroups\20.Eclipse_Cadenza</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp">
+      <Filter>02.GameObjects\EffectGroups\11.GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp">
+      <Filter>02.GameObjects\EffectGroups\12.Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp">
+      <Filter>02.GameObjects\EffectGroups\14.RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp">
+      <Filter>02.GameObjects\EffectGroups\16.ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp">
+      <Filter>02.GameObjects\EffectGroups\10.ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
+      <Filter>02.GameObjects\EffectGroups\15.SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp">
+      <Filter>02.GameObjects\EffectGroups\30.Valtan_Spin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp">
+      <Filter>02.GameObjects\EffectGroups\31.Valtan_StrikeField</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp">
+      <Filter>02.GameObjects\EffectGroups\50.Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp">
+      <Filter>02.GameObjects\EffectGroups\51.ReviveZone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\State_Player_Drink.cpp">
+      <Filter>04.Mechanic\State\Player\23.Drink</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Attack_TrailObject.cpp">
+      <Filter>02.GameObjects\Player\Attack_Trail</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp">
+      <Filter>02.GameObjects\EffectGroups\32.Valtan_HammerFall</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp">
+      <Filter>02.GameObjects\EffectGroups\52.Flamed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp">
+      <Filter>02.GameObjects\EffectGroups\53.Healed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Body_CapturePart.cpp">
+      <Filter>02.GameObjects\Player\Body_Capture</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp">
+      <Filter>02.GameObjects\EffectGroups\54.MobSpawner_Spark</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp">
+      <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FirePillar.cpp">
+      <Filter>02.GameObjects\Environment\Prop</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

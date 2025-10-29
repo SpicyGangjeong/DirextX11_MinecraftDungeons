@@ -2,10 +2,11 @@
 #include "State_Player_ShadowDot.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
 #include "HitBox.h"
+#include "EffectGroup_ShadowDot.h"
 
 CState_Player_ShadowDot::CState_Player_ShadowDot(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -50,6 +51,7 @@ HRESULT CState_Player_ShadowDot::Update(_float fDeltaTime)
 				LookAtMousePos();
 				m_pInfoInstance->ReduceRageSkillCoolTime();
 				Create_ShadowDotHitBox(iPosition);
+				Create_Effect();
 			}
 			break;
 		default:
@@ -81,7 +83,7 @@ void CState_Player_ShadowDot::Key_Input()
 
 void CState_Player_ShadowDot::Create_ShadowDotHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -95,8 +97,8 @@ void CState_Player_ShadowDot::Create_ShadowDotHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.f };
-		pBoundingDesc->vCenter = { 0.f, 1.f, 0.1f };
+		pBoundingDesc->fRadius = { 2.5f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, 1.4f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
@@ -116,6 +118,19 @@ HRESULT CState_Player_ShadowDot::Exit()
 	return S_OK;
 }
 
+void CState_Player_ShadowDot::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fMaximumLifeTime = 0.5f;
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ShadowDot>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 HRESULT CState_Player_ShadowDot::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {

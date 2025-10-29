@@ -24,9 +24,17 @@ public:
 
 private:
 	_uint m_iValtanIntroSequence = { 0 };
+	_bool m_bCameraBinded = { false };
 	class CCamPosition_Cinematic* m_pCamFollowCinematic = { nullptr };
 
 private:
+	void Valtan_CinematicIntro_Zero();
+	void Valtan_CinematicIntro_One();
+	void Valtan_CinematicIntro_Two();
+	void Valtan_CinematicIntro_Three();
+	void Valtan_CinematicIntro_Four();
+	void Valtan_CinematicIntro_Five();
+
 	HRESULT Initialize(void* pArg) override;
 
 public:

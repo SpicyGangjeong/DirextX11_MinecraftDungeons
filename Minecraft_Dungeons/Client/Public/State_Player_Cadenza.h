@@ -34,6 +34,7 @@ private:
 	void Cadenza_Cinematic_SequenceTwo();
 	virtual void Key_Input()override;
 	void Create_Cadenza_SpreadingHitBox(_uint iKeyFrame);
+	void Create_Effect();
 	HRESULT Initialize(void* pArg) override;
 
 public:

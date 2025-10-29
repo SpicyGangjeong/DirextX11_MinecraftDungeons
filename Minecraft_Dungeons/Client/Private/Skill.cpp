@@ -90,7 +90,7 @@ HRESULT CSkill::Initialize(void* pArg)
 	return S_OK;
 }
 
-_uint CSkill::Get_SkillSerialCode()
+_uint CSkill::Get_SkillSerialCode() const
 {
 	return m_iSerialCode;
 }

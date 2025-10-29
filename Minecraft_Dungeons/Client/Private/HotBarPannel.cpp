@@ -47,7 +47,7 @@ HRESULT CHotBarPannel::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(2))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -104,7 +104,7 @@ HRESULT			CHotBarPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -167,10 +167,10 @@ HRESULT			CHotBarPannel::Organize_UI()
 	}
 	{ // CIdentityPannel
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 150.f;
-		UIDesc.fSizeY = 150.f;
-		UIDesc.fX = 0.f + (m_vTexSize.x * 0.5f) - 150.f;
-		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.25f);
+		UIDesc.fSizeX = 200.f;
+		UIDesc.fSizeY = 200.f;
+		UIDesc.fX = 0.f + (m_vTexSize.x * 0.5f) - UIDesc.fSizeX * 0.5f;
+		UIDesc.fY = 0.f - (UIDesc.fSizeY * 0.30f);
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {

@@ -8,6 +8,10 @@
 #include "LoadingCanvas.h"
 
 
+#ifdef _DEBUG
+_float g_fTimeMult = 1.f;
+#endif // _DEBUG
+
 CInfoInstance* CMainApp::s_pInfoInstance = { nullptr };
 
 CMainApp::CMainApp()
@@ -31,20 +35,25 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
-	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext)))
+	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Default_Setting()))
+	if (FAILED(Ready_Default_Setting())){
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Prototypes()))
+	if (FAILED(Ready_Prototypes())) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Start_Level(LEVEL::LOGO)))
+	if (FAILED(Start_Level(LEVEL::LOGO))) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_IMGUI()))
+	if (FAILED(Ready_IMGUI())) {
 		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -56,8 +65,12 @@ void CMainApp::Update(_float fTimeDelta)
 	GUI::NewFrame();
 #ifdef _DEBUG
 	m_pGameInstance->Present_TimeCost();
+	GUI::DragFloat("fTimeMult", &g_fTimeMult, 0.01f, 0.f, 4.f);
+	m_pGameInstance->Update_Engine(fTimeDelta * g_fTimeMult);
 #endif // _DEBUG
+#ifndef _DEBUG
 	m_pGameInstance->Update_Engine(fTimeDelta);
+#endif // !_DEBUG
 }
 
 HRESULT CMainApp::Render()
@@ -102,15 +115,6 @@ HRESULT CMainApp::Ready_Default_Setting()
 		return E_FAIL;
 	}
 
-	LIGHT_DESC			LightDesc{};
-
-	LightDesc.eType = LIGHT::DIRECTIONAL;
-	LightDesc.vDiffuse = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
-	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
-	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
-
-	m_pGameInstance->Add_Light(LightDesc);
 	return S_OK;
 }
 

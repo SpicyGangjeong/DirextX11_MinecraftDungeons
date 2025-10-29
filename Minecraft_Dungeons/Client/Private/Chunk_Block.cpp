@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Chunk_Block.h"
-
+#include "Chunk.h"
 #include "GameInstance.h"
 
 
@@ -45,7 +45,9 @@ void CChunk_Block::Update(_float fTimeDelta)
 void CChunk_Block::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+	//m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
 HRESULT CChunk_Block::Render()
@@ -64,14 +66,75 @@ HRESULT CChunk_Block::Render()
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::DEFAULT)))) {
 		return E_FAIL;
 	}
 
-	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); // 복사해서 count만큼 Gpu가 실행해줌
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); //  count만큼 Gpu가 실행해줌
 
 	return S_OK;
 }
+
+HRESULT CChunk_Block::Render_Blur()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+	vector<_uint> strides;
+	strides.push_back(sizeof(tagCHUNKBLOCK));
+	vector<_uint> offsets;
+	offsets.push_back(0);
+	vector<ID3D11Buffer*> buffers;
+	buffers.push_back(m_pBlocksBuffer);
+
+	if (FAILED(m_pVIBufferCom->Bind_Resources(0, 1, buffers, strides, offsets))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::BLUR)))) {
+		return E_FAIL;
+	}
+
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); //  count만큼 Gpu가 실행해줌
+
+	return S_OK;
+}
+
+HRESULT CChunk_Block::Render_Shadow()
+{
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matView", D3DTS::VIEW))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matProj", D3DTS::PROJ))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", &m_pGameInstance->Get_ShadowDesc()->fFar, sizeof(_float)))) {
+		return E_FAIL;
+	}
+
+	vector<_uint> strides;
+	strides.push_back(sizeof(tagCHUNKBLOCK));
+	vector<_uint> offsets;
+	offsets.push_back(0);
+	vector<ID3D11Buffer*> buffers;
+	buffers.push_back(m_pBlocksBuffer);
+
+	if (FAILED(m_pVIBufferCom->Bind_Resources(0, 1, buffers, strides, offsets))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_CUBE::SHADOW)))) {
+		return E_FAIL;
+	}
+
+	m_pContext->DrawIndexedInstanced(36, m_BlockCapacity, 0, 0, 0); //  count만큼 Gpu가 실행해줌
+
+	return S_OK;
+}
+
 
 HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 {
@@ -100,7 +163,7 @@ HRESULT CChunk_Block::LoadAsBinary(HANDLE hFile, DWORD& dwByte)
 HRESULT CChunk_Block::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 3.f;
+	DescTransfrom.fRadius = 3000.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 	if (FAILED(__super::Ready_Components(&DescTransfrom))) {
@@ -122,7 +185,7 @@ HRESULT CChunk_Block::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_CUBEMESH)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_CUBEMESH)))) {
 		return E_FAIL;
 	}
 
@@ -134,15 +197,30 @@ HRESULT CChunk_Block::Ready_BlockMap()
 	if (0 != m_BlockCapacity) {
 		return S_OK;
 	}
+	const _char* chunkid = static_cast<CChunk*>(m_pOwner)->Get_ChunkPath();
+	LIGHT_DESC TorchLightDesc;
+	TorchLightDesc.eType = LIGHT::POINT;
+	TorchLightDesc.fRange = 3.f;
+	TorchLightDesc.vDiffuse = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	TorchLightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 1.f);
+	TorchLightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	TorchLightDesc.vPosition;
+
 	_int count = m_BlockCapacity = (_int)m_Info.size();
 	vector<tagCHUNKBLOCK> Blocks(count);
 	for (int i = 0; i < count; ++i)
 	{
-		Blocks[i].vBlockPosition = XMFLOAT3(
-			m_Info[i].BlockPos[0],
-			m_Info[i].BlockPos[1],
-			m_Info[i].BlockPos[2]);
+		Blocks[i].vBlockPosition = _float3(m_Info[i].BlockPos[0], m_Info[i].BlockPos[1], m_Info[i].BlockPos[2]);
 		Blocks[i].fBlockTextureIndex = m_Info[i].BlockID;
+		switch (Blocks[i].fBlockTextureIndex)
+		{
+		case 50:
+		case 51:
+			TorchLightDesc.vPosition = _float4(m_Info[i].BlockPos[0], m_Info[i].BlockPos[1], m_Info[i].BlockPos[2], 1.f);
+			m_pGameInstance->On_Light(NEXT_LEVEL, CMyTools::ToWstring(chunkid) + to_wstring(i), TorchLightDesc, nullptr);
+		default:
+			break;
+		}
 	}
 
 	D3D11_BUFFER_DESC desc{};

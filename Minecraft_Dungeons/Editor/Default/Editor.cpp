@@ -108,7 +108,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
             pGameInstance->Compute_TimeDelta(TEXT("Timer_60"));
 
+#ifdef _DEBUG
+            pMainApp->Update(1.f / 60.f);
+#endif // _DEBUG
+#ifndef _DEBUG
             pMainApp->Update(pGameInstance->Get_TimeDelta(TEXT("Timer_60")));
+#endif
             pMainApp->Render();
 
             fTimeAcc = 0.f;

@@ -28,6 +28,7 @@ public:
 		TACKLE				= 1ULL << 12,
 		TURN				= 1ULL << 13,
 		HURT				= 1ULL << 14,
+		ATTSPIN				= 1ULL << 15,
 		INTRO				= 1ULL << 31,
 	};
 public:

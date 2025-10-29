@@ -2,9 +2,10 @@
 #include "State_Player_Cadenza.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
+#include "EffectGroup_Eclipse_Cadenza.h"
 #include "CamPosition_Cinematic.h"
 #include "HitBox.h"
 
@@ -28,7 +29,7 @@ HRESULT CState_Player_Cadenza::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	Cadenza_Cinematic_SequenceZero();
-	m_iCadenzaSequence = 1;
+	Create_Effect();
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
 	return S_OK;
 }
@@ -186,7 +187,7 @@ void CState_Player_Cadenza::Key_Input()
 
 void CState_Player_Cadenza::Create_Cadenza_SpreadingHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -223,6 +224,18 @@ HRESULT CState_Player_Cadenza::Exit()
 	return S_OK;
 }
 
+void CState_Player_Cadenza::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 void CState_Player_Cadenza::Ready_CameraAnim(CCamPosition_Cinematic* pCamFollowCinematic)
 {
 	m_pCamFollowCinematic = pCamFollowCinematic;

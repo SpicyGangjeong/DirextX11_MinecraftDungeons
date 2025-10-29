@@ -2,8 +2,9 @@
 #include "State_Player_DanceofFury.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
+#include "EffectGroup_DanceofFury.h"
 #include "PlayerInfo.h"
 #include "HitBox.h"
 
@@ -26,6 +27,7 @@ HRESULT CState_Player_DanceofFury::Enter()
 	Enable_State(PLAYER_STATE::DANCEOFFURY);
 	ChangeAnim();
 	LookAtMousePos();
+	Create_Effect();
 	_bool m_bAttackable = true;
 	return S_OK;
 }
@@ -82,7 +84,7 @@ void CState_Player_DanceofFury::Key_Input()
 
 void CState_Player_DanceofFury::Create_DanceofFuryHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -96,8 +98,8 @@ void CState_Player_DanceofFury::Create_DanceofFuryHitBox(_uint iKeyFrame)
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 2.f };
-		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 1.f};
+		pBoundingDesc->fRadius = { 3.f };
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 4.f};
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
@@ -114,7 +116,18 @@ HRESULT CState_Player_DanceofFury::Exit()
 
 	return S_OK;
 }
-
+void CState_Player_DanceofFury::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 2.f, 2.f, 2.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + 3 * m_pTransform->Get_State(STATE::LOOK) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 HRESULT CState_Player_DanceofFury::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {

@@ -5,9 +5,7 @@
 #include "Weapon_Steve.h"
 #include "Body_Steve.h"
 #include "Weapon_Reaper.h"
-#include "Collider_Player.h"
-#include "Layer.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
 #include "State_Player_Attack.h"
@@ -16,6 +14,8 @@
 #include "State_Player_Roll.h"
 #include "State_Player_Hurt.h"
 #include "State_Player_SetBlock.h"
+#include "State_Player_Drink.h"
+#include "Body_CapturePart.h"
 #include "State_Player_Transition.h"
 #include "State_Player_Distortion.h"
 #include "State_Player_DanceofFury.h"
@@ -32,8 +32,11 @@
 #include "CamPosition_Player.h"
 #include "CamPosition_Cinematic.h"
 #include "CamPosition_Arm.h"
+#include "EffectGroup_Flamed.h"
+#include "EffectGroup_Healed.h"
 #include "TNT.h"
-#include "ShadowClone.h"
+#include "Light.h"
+#include "BuffPart.h"
 
 CPlayer::CPlayer(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CContainerObject{ pDevice, pContext }
@@ -77,6 +80,20 @@ HRESULT CPlayer::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	LIGHT_DESC LightDesc = {};
+	LightDesc.eType = LIGHT::SPOT;
+	LightDesc.fRange = 5.5f;
+	XMStoreFloat4(&LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 2.f, 0.f, 0.f));
+	LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0xffffff00);
+	LightDesc.vAmbient = CMyTools::ColorRGBA_HEXtoFLOAT4(0xffffff00);
+	LightDesc.vSpecular = _float4(0.f, 1.f, 0.f, 0.f);
+	LightDesc.vDirection = { 0.f, -1.f, 0.f, 0.f };
+	LightDesc.vSpotAngles = { 0.626f, 0.386f };
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Player_SpotLight"), LightDesc, &m_pPlayerSpotLight))) {
+		return E_FAIL;
+	}
+	SAFE_ADDREF(m_pPlayerSpotLight);
 
 	return S_OK;
 }
@@ -166,13 +183,31 @@ void CPlayer::Update(_float fTimeDelta)
 	{ // 용암 셀 체크
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
-			Get_Dammage(1.f, false);
+			m_pBuffPart->Push_Buff(CBuffPart::BUFFID::FIRE);
 		}
 	}
+	
 }
 
 void CPlayer::Late_Update(_float fTimeDelta)
 {
+	m_pReaperCapturePart->Set_Renderable();
+	m_pSteveCapturePart->Set_Renderable();
+	//if (*m_pStance == STANCE::REAPER) {
+	//	m_fReaperCaptureInterval.x -= fTimeDelta;
+	//	if (0.f >= m_fReaperCaptureInterval.x) {
+	//		m_fReaperCaptureInterval.x = m_fReaperCaptureInterval.y;
+	//		m_pReaperCapturePart->Capture_Model(m_pBodyReaperPart->Find_Component<CModel>("Main_CModel"), m_pBodyReaperPart->Get_CombinedWorldMatrix());
+	//	}
+	//}
+	//else if (*m_pStance == STANCE::STEVE) {
+	//	m_fSteveCaptureInterval.x -= fTimeDelta;
+	//	if (0.f >= m_fSteveCaptureInterval.x) {
+	//		m_fSteveCaptureInterval.x = m_fSteveCaptureInterval.y;
+	//		m_pSteveCapturePart->Capture_Model(m_pBodyStevePart->Find_Component<CModel>("Main_CModel"), m_pBodyStevePart->Get_CombinedWorldMatrix());
+	//	}
+	//}
+	m_pPlayerSpotLight->Replace_LightTo(m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 2.f, 0.f, 0.f));
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -282,6 +317,33 @@ void CPlayer::EquipTNT()
 HRESULT CPlayer::Ready_PartObjects()
 {
 	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Reaper"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fCaptureLifeTime = 3.f;
+		Desc.iMaximumCapture = 10;
+
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Reaper", g_iStaticLevel, &m_pReaperCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CBody_CapturePart::Body_CapturePart_DESC Desc = {};
+		MODEL_DESC* pModelDesc = m_pGameInstance->Find_Model_Desc(TEXT("Desc_Player"));
+		Desc.pMeshes = pModelDesc->pMeshes;
+		Desc.iNumBones = static_cast<_uint>(pModelDesc->pBones->size());
+		Desc.eType = MODEL::ANIM;
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.fCaptureLifeTime = 3.f;
+		Desc.iMaximumCapture = 10;
+		if (FAILED(Add_PartObject<CBody_CapturePart>("Body_Capture_Steve", g_iStaticLevel, &m_pSteveCapturePart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
 		CBody_Reaper::Body_Reaper_DESC Desc{};
 		Desc.pParentState = &m_iStateMask;
 		Desc.pParentTransform = m_pTransformCom;
@@ -303,23 +365,93 @@ HRESULT CPlayer::Ready_PartObjects()
 			return E_FAIL;
 		}
 	}
-	{
-		CCollider_Player::Collider_Player_DESC Desc{};
-		Desc.pParentState = &m_iStateMask;
-		Desc.pParentTransform = m_pTransformCom;
-
-		/* Part_Body */
-		if (FAILED(Add_PartObject<CCollider_Player>("Collider", g_iStaticLevel, &m_pColliderPart, &Desc))) {
-			return E_FAIL;
-		}
-	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+			return E_FAIL;
+		}
+	}
+	/* BuffPart */
+	{
+		CBuffPart::BUFFEFFECTS BuffEffects = {};
+		BuffEffects.pParentTransform = m_pTransformCom;
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() {
+				if (nullptr != m_pFlameEffect) {
+					m_pFlameEffect->Set_Dead();
+					SAFE_RELEASE(m_pFlameEffect);
+					assert(false);
+				}
+				CEffectGroup::EFFECTGROUP_DESC Desc = {};
+				Desc.vScale = { 1.f, 1.f, 1.f };
+				Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+				XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+				Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+				Desc.fPlaySpeed = 1.f;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pFlameEffect))) {
+					assert(false);
+				}
+				SAFE_ADDREF(m_pFlameEffect);
+			};
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) {  Get_Dammage(fStrength, false); };
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Set_Dead(); SAFE_RELEASE(m_pFlameEffect); };
+
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() {
+				if (nullptr != m_pHealEffect) {
+					m_pHealEffect->Set_Dead();
+					SAFE_RELEASE(m_pHealEffect);
+					assert(false);
+				}
+				CEffectGroup::EFFECTGROUP_DESC Desc = {};
+				Desc.vScale = { 1.f, 1.f, 1.f };
+				Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+				XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+				Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+				Desc.fPlaySpeed = 1.f;
+				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Healed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pHealEffect))) {
+					assert(false);
+				}
+				SAFE_ADDREF(m_pHealEffect);
+			};
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this](_float fStrength) {  m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), fStrength); };
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() { m_pHealEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = [this]() { m_pHealEffect->Set_Dead(); SAFE_RELEASE(m_pHealEffect); };
+
+		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
+			return E_FAIL;
+		}
+	}
+	{/* CWeapon_Steve */
+		CWeapon_Steve::Weapon_Steve_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_L", g_iStaticLevel, &m_pWeaponStevePart_L, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{/* CWeapon_Steve */
+		CWeapon_Steve::Weapon_Steve_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_R_Weapon");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_R", g_iStaticLevel, &m_pWeaponStevePart_R, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{/* CWeapon_Reaper */
+		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
+		Desc.pStance = m_pStance;
+
+		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -333,36 +465,6 @@ HRESULT CPlayer::Ready_PartObjects()
 
 HRESULT CPlayer::Ready_Subparts()
 {
-	{
-		CWeapon_Steve::Weapon_Steve_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_L_Weapon");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_L", g_iStaticLevel, &m_pWeaponStevePart_L, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		CWeapon_Steve::Weapon_Steve_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyStevePart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_R_Weapon");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Steve>("Weapon_Steve_Dagger_R", g_iStaticLevel, &m_pWeaponStevePart_R, &Desc))) {
-			return E_FAIL;
-		}
-	}
-	{
-		CWeapon_Reaper::Weapon_Reaper_DESC Desc{};
-		Desc.pParentTransform = m_pTransformCom;
-		Desc.pSocketMatrix = m_pBodyReaperPart->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("b_wp_1");
-		Desc.pStance = m_pStance;
-
-		if (FAILED(Add_PartObject<CWeapon_Reaper>("Weapon_Reaper_Dagger", g_iStaticLevel, &m_pWeaponReaperPart, &Desc))) {
-			return E_FAIL;
-		}
-	}
 	{
 		CCamPosition_Player::CAMERAPOSITION_PLAYER_DESC Desc{};
 		Desc.pStance = m_pStance;
@@ -503,6 +605,9 @@ void CPlayer::Ready_States()
 		CState_Player_Attack::STATE_PLAYER_ATTACK_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
+		Desc.pWeaponPart[0] = { m_pWeaponStevePart_L };
+		Desc.pWeaponPart[1] = { m_pWeaponStevePart_R };
+		Desc.pWeaponPart[2] = { m_pWeaponReaperPart };
 		m_pStates.emplace(CState_Player::PLAYER_STATE::ATTACK, (CState*)CState_Player_Attack::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -533,6 +638,7 @@ void CPlayer::Ready_States()
 		CState_Player_Distortion::STATE_PLAYER_DISTORTION_DESC Desc = {};
 		Desc.pOwner = this;
 		Desc.stateMask = &m_iStateMask;
+		Desc.pBodyPart = m_pReaperCapturePart;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::DISTORTION, (CState*)CState_Player_Distortion::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -583,41 +689,55 @@ void CPlayer::Ready_States()
 		Desc.stateMask = &m_iStateMask;
 		m_pStates.emplace(CState_Player::PLAYER_STATE::CADENZA, (CState*)CState_Player_Cadenza::Create(m_pDevice, m_pContext, &Desc));
 	}
+	{
+		CState_Player_Drink::State_Player_Drink_DESC Desc = {};
+		Desc.pOwner = this;
+		Desc.stateMask = &m_iStateMask;
+		m_pStates.emplace(CState_Player::PLAYER_STATE::DRINK, (CState*)CState_Player_Drink::Create(m_pDevice, m_pContext, &Desc));
+	}
 }
 
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
-	fDamage += (fDamage * bCritical);
-	_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
-	_wstring wstrContents = to_wstring(fDamage);
-	_wstring wstrFontKey = TEXT("HYHL");
-	if (fHp <= 0.f) {
-		m_bDead = true;
-	}
-	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
-	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
-	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
-	FontDesc.fSpeedPerSec = 0.075f;
-	FontDesc.fMaxDuration = 0.75f;
-	FontDesc.fRotationPerSec = 0.f;
-	FontDesc.fRadius = 10.f;
-	FontDesc.bCritical = bCritical;
-	FontDesc.pContents = &wstrContents;
-	FontDesc.pFontKey = &wstrFontKey;
-	{ // DAMAGE vInitialDirection
-		_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
-		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
-		_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
-		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
-	}
-	if (true == bCritical) {
-		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
-	}
-	else {
-		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
-	}
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
-		assert(false);
+	//fDamage += (fDamage * bCritical);
+	//_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	//_wstring wstrContents = to_wstring(fDamage);
+	//_wstring wstrFontKey = TEXT("HYHL");
+	//if (fHp <= 0.f) {
+	//	m_bDead = true;
+	//}
+	//CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	//XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	//FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	//FontDesc.fSpeedPerSec = 0.075f;
+	//FontDesc.fMaxDuration = 0.75f;
+	//FontDesc.fRotationPerSec = 0.f;
+	//FontDesc.fRadius = 10.f;
+	//FontDesc.bCritical = bCritical;
+	//FontDesc.pContents = &wstrContents;
+	//FontDesc.pFontKey = &wstrFontKey;
+	//{ // DAMAGE vInitialDirection
+	//	_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
+	//	_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+	//	_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
+	//	XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	//}
+	//if (true == bCritical) {
+	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
+	//}
+	//else {
+	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
+	//}
+	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+	//	assert(false);
+	//}
+}
+
+void CPlayer::Push_RunState(_float3& vDestination)
+{
+	if (m_pFSMPart->IsEnable(CState_Player::IDLE | CState_Player::RUN | CState_Player::ATTACK)) {
+		m_pFSMPart->ChangeState(CState_Player::RUN);
+		static_cast<CState_Player_Run*>(m_pStates.at(static_cast<size_t>(CState_Player::PLAYER_STATE::RUN)))->Set_Destination(vDestination);
 	}
 }
 
@@ -655,7 +775,12 @@ void CPlayer::Free()
 
 	__super::Free();
 
+
+	SAFE_RELEASE(m_pPlayerSpotLight);
+	SAFE_RELEASE(m_pHealEffect);
+	SAFE_RELEASE(m_pFlameEffect);
 	SAFE_RELEASE(m_pTNT);
+	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pCamPosition_Cinematic_FollowPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_LookPart);
 	SAFE_RELEASE(m_pCamPosition_TopDown_FollowPart);
@@ -666,9 +791,10 @@ void CPlayer::Free()
 	SAFE_RELEASE(m_pWeaponReaperPart);
 	SAFE_RELEASE(m_pWeaponStevePart_L );
 	SAFE_RELEASE(m_pWeaponStevePart_R );
-	SAFE_RELEASE(m_pColliderPart);
 	SAFE_RELEASE(m_pBodyReaperPart);
 	SAFE_RELEASE(m_pBodyStevePart);
+	SAFE_RELEASE(m_pSteveCapturePart);
+	SAFE_RELEASE(m_pReaperCapturePart);
 	SAFE_RELEASE(m_pFSMPart);
 	SAFE_RELEASE(m_pInfoInstance);
 }

@@ -14,6 +14,7 @@ public:
 	void	Refresh_Renderer();
 	void	Render();
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
+	void Render_PreShadow();
 
 #ifdef _DEBUG
 private:
@@ -44,11 +45,19 @@ private:
 		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
 	};
 
+	ID3D11DepthStencilView* m_pShadowDSV = { nullptr };
+	ID3D11DepthStencilView* m_pPreShadowDSV = { nullptr };
+
+	SHADOW_LIGHT_DESC m_PreShadowDesc = {};
+	_float4x4 m_PreShadowMatrices[ENUM_CLASS(D3DTS::END)] = {};
+
 
 private:
 	void Render_Priority();
+	void Render_Shadow();
 	void Render_NonBlend();
 	void Render_LightAcc();
+	void Render_Blur();
 	void Render_Combined();
 	void Render_NonLight();
 	void Render_Blend();
@@ -58,6 +67,11 @@ private:
 private:
 	void Render_Debug();
 #endif
+
+private:
+	HRESULT Ready_DepthStencilView(_uint iSizeX, _uint iSizeY);
+
+
 
 private:
 	HRESULT Initialize();

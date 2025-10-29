@@ -17,6 +17,7 @@ public:
 	}
 
 	HRESULT Bind_BoneMatrices(const vector<class CBone*>& Bones, class CShader* pShader, const _char* pConstantName);
+	HRESULT Bind_BoneMatrices(_float4x4* pCombinedMatrices, class CShader* pShader, const _char* pConstantName);
 	HRESULT Render_Indexed(_uint IndexCount, _uint StartIndexLocation, _uint BaseVertexLocation);
 #ifdef EDITOR_PROJECT
 private:
@@ -30,9 +31,9 @@ public:
 
 private:
 	virtual HRESULT Initialize_Prototype(HANDLE hFile, DWORD& dwByte);
+	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_VertexBuffer_For_NonAnim(HANDLE hFile, DWORD& dwByte);
 	HRESULT Ready_VertexBuffer_For_Anim(HANDLE hFile, DWORD& dwByte);
-	virtual HRESULT Initialize(void* pArg) override;
 
 private:
 	_char	m_szName[MAX_PATH] = {};

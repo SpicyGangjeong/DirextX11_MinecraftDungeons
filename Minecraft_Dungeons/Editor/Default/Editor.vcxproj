@@ -29,27 +29,27 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <EnableASAN>true</EnableASAN>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
     <EnableASAN>true</EnableASAN>
@@ -110,11 +110,12 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>EDITOR_PROJECT;_DEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>Default</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -131,11 +132,12 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>EDITOR_PROJECT;NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>../Public/;../../EngineSDK/Inc/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>Default</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -157,19 +159,50 @@
     <ClInclude Include="..\Public\Editor_Define.h" />
     <ClInclude Include="..\Public\Editor_Macro.h" />
     <ClInclude Include="..\Public\Editor_Struct.h" />
-    <ClInclude Include="..\Public\EffectObject.h" />
+    <ClInclude Include="..\Public\EffectDummyObject.h" />
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h" />
+    <ClInclude Include="..\Public\EffectGroup_Explosion.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_FireBlock.h" />
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
+    <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
+    <ClInclude Include="..\Public\EffectGroup_Healed.h" />
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Portal.h" />
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_Razer.h" />
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_AttSpin.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h" />
     <ClInclude Include="..\Public\FixedCamera.h" />
-    <ClInclude Include="..\Public\Information.h" />
+    <ClInclude Include="..\Public\InfoInstance.h" />
     <ClInclude Include="..\Public\Level_EffectViewer.h" />
     <ClInclude Include="..\Public\Level_LevelViewer.h" />
     <ClInclude Include="..\Public\Level_MapViewer.h" />
     <ClInclude Include="..\Public\Level_Loading.h" />
     <ClInclude Include="..\Public\Level_Logo.h" />
     <ClInclude Include="..\Public\Level_ObjectViewer.h" />
+    <ClInclude Include="..\Public\Level_ParticleViewer.h" />
     <ClInclude Include="..\Public\Level_SkillStudio.h" />
     <ClInclude Include="..\Public\Loader.h" />
     <ClInclude Include="..\Public\MainApp.h" />
     <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\ParticleDummyObject.h" />
     <ClInclude Include="..\Public\SliderCamera.h" />
     <ClInclude Include="..\Public\Terrain.h" />
     <ClInclude Include="..\Public\NaviDot.h" />
@@ -193,19 +226,50 @@
     <ClCompile Include="..\Private\DummyCamera.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\DummyObject.cpp" />
-    <ClCompile Include="..\Private\EffectObject.cpp" />
+    <ClCompile Include="..\Private\EffectDummyObject.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Explosion.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Razer.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_AttSpin.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp" />
     <ClCompile Include="..\Private\FixedCamera.cpp" />
-    <ClCompile Include="..\Private\Information.cpp" />
+    <ClCompile Include="..\Private\InfoInstance.cpp" />
     <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
     <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
     <ClCompile Include="..\Private\Level_MapViewer.cpp" />
     <ClCompile Include="..\Private\Level_Loading.cpp" />
     <ClCompile Include="..\Private\Level_Logo.cpp" />
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp" />
+    <ClCompile Include="..\Private\Level_ParticleViewer.cpp" />
     <ClCompile Include="..\Private\Level_SkillStudio.cpp" />
     <ClCompile Include="..\Private\Loader.cpp" />
     <ClCompile Include="..\Private\MainApp.cpp" />
     <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\ParticleDummyObject.cpp" />
     <ClCompile Include="..\Private\SliderCamera.cpp" />
     <ClCompile Include="..\Private\Terrain.cpp" />
     <ClCompile Include="..\Private\NaviDot.cpp" />

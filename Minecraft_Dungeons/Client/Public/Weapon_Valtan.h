@@ -29,13 +29,18 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Shadow() override;
 
 	_uint* Get_MeshIndexPtr();
 
 private:
-	_uint m_iMeshIndex = { 3 };
-	CModel* m_pModelCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
+	_uint			m_iMeshIndex = { 3 };
+	CModel*			m_pModelCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
+	_bool			m_bRimLight = { true };
+	_float			m_fRimLightPower = { 1.8f };
+	_float			m_fRimLightStrength = { 1.1f };
+	_float3			m_vRimLightColor = { 54.f / 255.f, 194.f / 255.f, 132.f / 255.f };
 
 private:
 	const _float4x4* m_pSocketMatrix = { nullptr };

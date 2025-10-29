@@ -2,7 +2,7 @@
 #include "PartObject.h"
 
 NS_BEGIN(Engine)
-
+class CEffectGroup;
 NS_END
 
 NS_BEGIN(Client)
@@ -26,14 +26,20 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Shadow() override;
 
 private:
+	CEffectGroup* m_pEffectGroup = { nullptr };
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const size_t* m_pParentState = { nullptr };
-	_bool						m_isAnimFinish = { false };
+	const size_t*	m_pParentState = { nullptr };
+	_bool			m_isAnimFinish = { false };
+	_bool			m_bRimLight = { true };
+	_float			m_fRimLightPower = { 3.5f };
+	_float			m_fRimLightStrength = { 1.1f };
+	_float3			m_vRimLightColor = { 54.f / 255.f, 194.f / 255.f, 132.f / 255.f };
 
 private:
 	HRESULT Ready_Components(void* pArg);

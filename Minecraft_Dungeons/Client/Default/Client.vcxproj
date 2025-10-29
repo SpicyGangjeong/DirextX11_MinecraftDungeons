@@ -29,27 +29,27 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <EnableASAN>true</EnableASAN>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
     <EnableASAN>true</EnableASAN>
@@ -116,6 +116,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <TreatWarningAsError>true</TreatWarningAsError>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -139,6 +140,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <TreatWarningAsError>true</TreatWarningAsError>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -153,12 +155,35 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\Public\Attack_TrailObject.h" />
+    <ClInclude Include="..\Public\Body_CapturePart.h" />
     <ClInclude Include="..\Public\CamPosition_Arm.h" />
     <ClInclude Include="..\Public\CamPosition.h" />
     <ClInclude Include="..\Public\CamPosition_Cinematic.h" />
     <ClInclude Include="..\Public\CamPosition_Hangger.h" />
     <ClInclude Include="..\Public\CamPosition_Player.h" />
     <ClInclude Include="..\Public\CamPosition_Valtan.h" />
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
+    <ClInclude Include="..\Public\EffectGroup_Healed.h" />
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Portal.h" />
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h" />
+    <ClInclude Include="..\Public\EffectGroup_GlowingBrand.h" />
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h" />
+    <ClInclude Include="..\Public\FirePillar.h" />
     <ClInclude Include="..\Public\Level_Restart.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -171,7 +196,9 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\SkyBox.h" />
     <ClInclude Include="..\Public\State_Player_Cadenza.h" />
+    <ClInclude Include="..\Public\State_Player_Drink.h" />
     <ClInclude Include="..\Public\State_ShadowClone.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -270,7 +297,6 @@
     <ClInclude Include="..\Public\Chunk.h" />
     <ClInclude Include="..\Public\Chunk_Block.h" />
     <ClInclude Include="..\Public\Client_Enum.h" />
-    <ClInclude Include="..\Public\Collider_Player.h" />
     <ClInclude Include="..\Public\DummyCube.h" />
     <ClInclude Include="..\Public\IdentityPannel.h" />
     <ClInclude Include="..\Public\Canvas.h" />
@@ -358,6 +384,8 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\Private\Attack_TrailObject.cpp" />
+    <ClCompile Include="..\Private\Body_CapturePart.cpp" />
     <ClCompile Include="..\Private\CamPosition_Arm.cpp" />
     <ClCompile Include="..\Private\CamPosition.cpp" />
     <ClCompile Include="..\Private\CamPosition_Cinematic.cpp" />
@@ -365,6 +393,27 @@
     <ClCompile Include="..\Private\CamPosition_Player.cpp" />
     <ClCompile Include="..\Private\CamPosition_Valtan.cpp" />
     <ClCompile Include="..\Private\DropItem.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp" />
+    <ClCompile Include="..\Private\FirePillar.cpp" />
     <ClCompile Include="..\Private\Level_Final.cpp" />
     <ClCompile Include="..\Private\Level_Restart.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -379,7 +428,9 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\SkyBox.cpp" />
     <ClCompile Include="..\Private\State_Player_Cadenza.cpp" />
+    <ClCompile Include="..\Private\State_Player_Drink.cpp" />
     <ClCompile Include="..\Private\State_ShadowClone.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -475,7 +526,6 @@
     <ClCompile Include="..\Private\Chunk.cpp" />
     <ClCompile Include="..\Private\Chunk_Block.cpp" />
     <ClCompile Include="..\Private\IdentityProgressBar.cpp" />
-    <ClCompile Include="..\Private\Collider_Player.cpp" />
     <ClCompile Include="..\Private\DummyCube.cpp" />
     <ClCompile Include="..\Private\IdentityPannel.cpp" />
     <ClCompile Include="..\Private\Canvas.cpp" />

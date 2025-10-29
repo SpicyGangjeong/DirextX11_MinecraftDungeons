@@ -1,10 +1,12 @@
 ﻿#include "pch.h"
 #include "Hostile.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "FontObject_Damage.h"
 #include "State_Monster_Basic.h"
 #include "DropItem.h"
+#include "EffectGroup_Flamed.h"
 #include "InfoInstance.h"
+#include "BuffPart.h"
 
 CHostile::CHostile(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CContainerObject(pDevice, pContext)
@@ -43,7 +45,7 @@ void CHostile::Update(_float fTimeDelta)
 	{ // 용암 셀 체크
 		_ubyte ubyteCellInfo = m_pNavigationCom->Get_CellAttribute();
 		if ((ubyteCellInfo & (_ubyte)CELL_ATTRIBUTE::DAMMAGABLE) > 0) {
-			Get_Dammage(1.f, false);
+			m_pBuffPart->Push_Buff(CBuffPart::BUFFID::FIRE);
 		}
 	}
 }
@@ -63,7 +65,47 @@ HRESULT CHostile::Initialize(void* pArg)
 	if (FAILED(__super::Initialize(pArg))) {
 		return E_FAIL;
 	}
+	if (FAILED(Ready_PartObjects())) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
 
+HRESULT CHostile::Ready_PartObjects() 
+{
+	/* BuffPart */
+	{
+		CBuffPart::BUFFEFFECTS BuffEffects = {};
+		BuffEffects.pParentTransform = m_pTransformCom;
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() {
+			if (nullptr != m_pFlameEffect) {
+				m_pFlameEffect->Set_Dead();
+				SAFE_RELEASE(m_pFlameEffect);
+				assert(false);
+			}
+			CEffectGroup::EFFECTGROUP_DESC Desc = {};
+			Desc.vScale = { 1.f, 1.f, 1.f };
+			Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+			XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+			Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+			Desc.fPlaySpeed = 1.f;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pFlameEffect))) {
+				assert(false);
+			}
+			SAFE_ADDREF(m_pFlameEffect);
+			};
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) {  Get_Dammage(fStrength, false); };
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Set_Dead(); SAFE_RELEASE(m_pFlameEffect); };
+
+		BuffEffects.funcEnterEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = nullptr;
+		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = nullptr;
+		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = nullptr;
+		BuffEffects.funcEndEvent[ENUM_CLASS(CBuffPart::BUFFID::REGENERATION)] = nullptr;
+		if (FAILED(Add_PartObject<CBuffPart>("BUFF", g_iStaticLevel, &m_pBuffPart, &BuffEffects))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -118,7 +160,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
-void CHostile::ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta)
+void CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
@@ -154,7 +196,14 @@ void CHostile::DropItem()
 void CHostile::Free()
 {
 	__super::Free();
-
+	for (auto& Pair : m_PartObjects) {
+		Pair.second->Set_Dead();
+	}
+	if (nullptr != m_pFlameEffect) {
+		m_pFlameEffect->Set_Dead();
+		SAFE_RELEASE(m_pFlameEffect);
+	}
+	SAFE_RELEASE(m_pBuffPart);
 	SAFE_RELEASE(m_pTarget);
 	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pInfoInstance);

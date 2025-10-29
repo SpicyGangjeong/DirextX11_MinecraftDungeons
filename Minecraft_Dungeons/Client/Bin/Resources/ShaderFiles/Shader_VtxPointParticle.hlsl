@@ -1,8 +1,15 @@
 #include "Engine_Shader_Defines.hlsli"
 
-matrix g_WorldMatrix, g_ViewMatrix, g_ProjMatrix;
+matrix g_matWorld, g_matView, g_matProj;
 
-texture2D g_Texture;
+float g_fDeltaU;
+float g_fDeltaV;
+uint g_iIndexU;
+uint g_iIndexV;
+
+Texture2D g_DiffuseTexture;
+Texture2D g_MaskingTexture;
+Texture2D g_DisolveTexture;
 vector g_vCamPosition;
 
 
@@ -28,7 +35,7 @@ VS_OUT VS_MAIN(VS_IN In)
    
     vector vPosition = mul(vector(In.vPosition, 1.f), In.TransformMatrix);
     
-    Out.vPosition = mul(vPosition, g_WorldMatrix);
+    Out.vPosition = mul(vPosition, g_matWorld);
     Out.fSize = length(In.TransformMatrix._11_12_13);
     Out.vLifeTime = In.vLifeTime;
 
@@ -62,7 +69,7 @@ void GS_MAIN(point GS_IN In[1], inout TriangleStream<GS_OUT> OutStream)
     float3 vUp = normalize(cross(vLook, vRight)) * In[0].fSize * 0.5f;
     
     
-    matrix matVP = mul(g_ViewMatrix, g_ProjMatrix);
+    matrix matVP = mul(g_matView, g_matProj);
     
     Out[0].vPosition = mul(float4(In[0].vPosition.xyz + vRight + vUp, 1.f), matVP);
     Out[0].vTexcoord = float2(0.f, 0.f);
@@ -115,13 +122,14 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexcoord);
+    float2 vMovedUV = Get_MovedUV(In.vTexcoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
     
-    if (Out.vColor.a < 0.4f)
-        discard;
+    vector vDiffuse    = g_DiffuseTexture.Sample(DefaultSampler, vMovedUV);
+    vector vMask       = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
+    vector vDisolve    = g_DisolveTexture.Sample(DefaultSampler, In.vTexcoord);
     
-    Out.vColor.a = saturate(In.vLifeTime.y - In.vLifeTime.x);
-    
+    vDiffuse.a = saturate(vDiffuse.a * vMask.r - vDisolve.r * (2.f * In.vLifeTime.x / In.vLifeTime.y));
+    Out.vColor = vDiffuse;
     return Out;
 }
 
@@ -129,28 +137,12 @@ technique11 DefaultTechnique
 {
     pass Explosion
     {
-        SetRasterizerState(RS_Default);
-        SetDepthStencilState(DSS_Default, 0);
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_Effect, 0);
         SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
         VertexShader = compile vs_5_0 VS_MAIN();
         GeometryShader = compile gs_5_0 GS_MAIN();
         PixelShader = compile ps_5_0 PS_MAIN();
     }
 
-    //pass Frame
-    //{
-    //    VertexShader = compile vs_5_0 VS_MAIN();
-    //    PixelShader = compile ps_5_0 PS_MAIN();
-    //}
-    //pass AlphaBlend
-    //{
-    //    VertexShader = compile vs_5_0 VS_MAIN();
-    //    PixelShader = compile ps_5_0 PS_MAIN();
-    //}
-
-
- 
-    
-
- 
 }

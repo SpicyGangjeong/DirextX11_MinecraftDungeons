@@ -16,6 +16,10 @@ HRESULT CLayer::Initialize()
 	return S_OK;
 }
 
+_uint CLayer::Get_Size() {
+	return (_uint)m_ObjectList.size();
+}
+
 void CLayer::Priority_Update(_float fTimeDelta)
 {
 	for (auto& iter : m_ObjectList)

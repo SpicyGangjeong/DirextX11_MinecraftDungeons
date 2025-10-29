@@ -8,8 +8,8 @@ CRenderTarget::CRenderTarget(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
     : m_pDevice{ pDevice }
     , m_pContext{ pContext }
 {
-    Safe_AddRef(m_pDevice);
-    Safe_AddRef(m_pContext);
+    SAFE_ADDREF(m_pDevice);
+    SAFE_ADDREF(m_pContext);
 }
 
 
@@ -44,13 +44,16 @@ HRESULT CRenderTarget::Initialize(_uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixel
         return E_FAIL;
     }
 
+    m_vClearColor = vClearColor;
+
     return S_OK;
 }
 
 HRESULT CRenderTarget::Bind_ShaderResource(CShader* pShader, const _char* pConstantName)
 {
-    if (FAILED(pShader->Bind_SRV(pConstantName, m_pSRV)))
+    if (FAILED(pShader->Bind_SRV(pConstantName, m_pSRV))){
         return E_FAIL;
+    }
 
     return S_OK;
 }
@@ -60,6 +63,10 @@ void CRenderTarget::Clear()
     m_pContext->ClearRenderTargetView(m_pRTV, reinterpret_cast<_float*>(&m_vClearColor));
 }
 
+void CRenderTarget::Copy_Resource(ID3D11Texture2D* pTexture2D)
+{
+    m_pContext->CopyResource(pTexture2D, m_pTexture2D);
+}
 #ifdef _DEBUG
 
 HRESULT CRenderTarget::Ready_Debug(_float fX, _float fY, _float fSizeX, _float fSizeY)
@@ -88,7 +95,7 @@ void CRenderTarget::Render_Debug(CShader* pShader, CVIBuffer_Rect* pVIBuffer)
     if (FAILED(pShader->Bind_SRV("g_Texture", m_pSRV)))
         return;
 
-    if (FAILED(pShader->Begin(0)))
+    if (FAILED(pShader->Begin(ENUM_CLASS(SHADER_PASS_DEFERRED::DEBUG))))
         return;
 
     if (FAILED(pVIBuffer->Bind_Resources()))

@@ -70,7 +70,7 @@ HRESULT CNaviDot::Render()
 	if (FAILED(Bind_ShaderResources())) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Begin(0))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::DEFAULT)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -137,7 +137,7 @@ void CNaviDot::Highlight(_uint i)
 HRESULT CNaviDot::Ready_Components(void* pArg)
 {
 	CTransform::TRANSFORM_DESC DescTransfrom = {};
-	DescTransfrom.fRadius = 1.f;
+	DescTransfrom.fRadius = 0.f;
 	DescTransfrom.fRotationPerSec = 0.f;
 	DescTransfrom.fSpeedPerSec = 0.f;
 
@@ -155,7 +155,7 @@ HRESULT CNaviDot::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 	return S_OK;

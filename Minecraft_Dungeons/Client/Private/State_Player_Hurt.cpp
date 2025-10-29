@@ -2,8 +2,9 @@
 #include "State_Player_Hurt.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
+#include "EffectGroup_Player_Attacked.h"
 
 
 CState_Player_Hurt::CState_Player_Hurt(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -24,6 +25,15 @@ HRESULT CState_Player_Hurt::Enter()
 {
 	Enable_State(PLAYER_STATE::HURT);
 	ChangeAnim();
+	CEffectGroup::EFFECTGROUP_DESC Desc{};
+	Desc.fAnimDuration = Desc.fMaximumLifeTime = 0.5f;
+	Desc.fPlaySpeed = 1.f;
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Player_Attacked>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, m_pOwner))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 

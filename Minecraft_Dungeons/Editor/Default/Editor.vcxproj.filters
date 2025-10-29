@@ -10,6 +10,24 @@
     <Filter Include="99.Define\Default">
       <UniqueIdentifier>{913bef30-f3b0-45ee-bb0e-e3068f86355d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\SHADER">
+      <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects">
+      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03.Information">
+      <UniqueIdentifier>{db8e2464-4d23-4888-9550-1b5802053555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\ZLib">
+      <UniqueIdentifier>{ac72b926-57f5-4a8a-bdd1-8658ba2bff27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="99.Define\json">
+      <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups">
+      <UniqueIdentifier>{8b5d45a5-6ea2-4367-83ec-89ab690d45d3}</UniqueIdentifier>
+    </Filter>
     <Filter Include="01.Level">
       <UniqueIdentifier>{c48e506e-e775-4577-acda-d62b148bb99b}</UniqueIdentifier>
     </Filter>
@@ -25,80 +43,152 @@
     <Filter Include="01.Level\00.Loading">
       <UniqueIdentifier>{fbe0c266-80a9-4012-8925-896ca3c29231}</UniqueIdentifier>
     </Filter>
-    <Filter Include="WIP">
-      <UniqueIdentifier>{94acc014-0172-47f3-b44d-2d5964d0650f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Level\00.Loading\Loader">
       <UniqueIdentifier>{7a3f1046-ff0f-4dc7-acc1-f8ff0b62f11f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="99.Define\SHADER">
-      <UniqueIdentifier>{0d33e68f-632a-4e90-a952-c9b8e2827d79}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01.Level\04.LevelViewer">
       <UniqueIdentifier>{a3edc2cd-144d-495e-a190-61a5964d26f9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects">
-      <UniqueIdentifier>{7f8dd7dd-4a46-45ff-8a68-27552352e2ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\DebugCamera">
-      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\DummyObject">
-      <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="03.Information">
-      <UniqueIdentifier>{db8e2464-4d23-4888-9550-1b5802053555}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="99.Define\ZLib">
-      <UniqueIdentifier>{ac72b926-57f5-4a8a-bdd1-8658ba2bff27}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="99.Define\json">
-      <UniqueIdentifier>{3304a6e8-f94e-4c4d-abec-32c941f7fde4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Chunk">
-      <UniqueIdentifier>{1d3be78b-3990-4eef-ae55-7e7ab709816e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Chunk\Chunk_Terrain">
-      <UniqueIdentifier>{e1cb81d7-4f4c-4aff-a462-0718c4e92892}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Chunk\Chunk_Block">
-      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Marker">
-      <UniqueIdentifier>{be8b1783-5e69-4b7b-bbde-23d62485a239}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\DummyCube">
-      <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Chunk\Chunk_Boundary">
-      <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\TriggerBox">
-      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Terrain">
-      <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Terrain\Dot">
-      <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Camera">
-      <UniqueIdentifier>{4ee2a616-8dc2-424e-9013-662024a0442e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Camera\FixedCamera">
-      <UniqueIdentifier>{1ab5bd91-e4e3-45c0-beec-7475f60ce4d5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\Camera\SliderCamera">
-      <UniqueIdentifier>{fa45f82f-235b-4b65-b0cf-5a51daa4d45e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="02.GameObjects\CameraRail">
-      <UniqueIdentifier>{7d5009c2-aa9d-410c-9790-6bf1579f6b22}</UniqueIdentifier>
     </Filter>
     <Filter Include="01.Level\05.EffectViewer">
       <UniqueIdentifier>{149ffc9f-270a-41e7-8975-4bd03aa0cf9c}</UniqueIdentifier>
     </Filter>
     <Filter Include="01.Level\06.SkillStudio">
       <UniqueIdentifier>{f9b7fdc6-51a2-465d-8e44-ed757dd24aa4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Level\07.ParticleViewer">
+      <UniqueIdentifier>{e99f79ec-89c3-4d2b-a4b4-a80c4fb0de33}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env">
+      <UniqueIdentifier>{c09ca9b9-dc4c-4ee0-9f24-208b49751fd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Camera">
+      <UniqueIdentifier>{4ee2a616-8dc2-424e-9013-662024a0442e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Camera\FixedCamera">
+      <UniqueIdentifier>{1ab5bd91-e4e3-45c0-beec-7475f60ce4d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Camera\SliderCamera">
+      <UniqueIdentifier>{fa45f82f-235b-4b65-b0cf-5a51daa4d45e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\CameraRail">
+      <UniqueIdentifier>{7d5009c2-aa9d-410c-9790-6bf1579f6b22}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Chunk">
+      <UniqueIdentifier>{1d3be78b-3990-4eef-ae55-7e7ab709816e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Chunk\Chunk_Terrain">
+      <UniqueIdentifier>{e1cb81d7-4f4c-4aff-a462-0718c4e92892}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Chunk\Chunk_Block">
+      <UniqueIdentifier>{30a1658d-bb58-4b2e-9dae-dd29d2f2d36a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Chunk\Chunk_Boundary">
+      <UniqueIdentifier>{c4178042-7f76-45df-810b-ca3dd9f5840d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Marker">
+      <UniqueIdentifier>{be8b1783-5e69-4b7b-bbde-23d62485a239}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Terrain">
+      <UniqueIdentifier>{118e7e8c-418e-4ff6-be23-4f535e08c65a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\Terrain\Dot">
+      <UniqueIdentifier>{b8788b94-cabd-412a-bdb8-bd3f2858541f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Env\TriggerBox">
+      <UniqueIdentifier>{b8500647-839c-4b3c-8ce2-b5ee22ff46a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy">
+      <UniqueIdentifier>{b1a48e46-8f7d-47a8-9fd1-014654563e6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy\DummyObject">
+      <UniqueIdentifier>{407492dd-1174-4693-ac95-4fd55f81d5fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy\DebugCamera">
+      <UniqueIdentifier>{fafb1f2b-fde1-4e1f-b414-673b25dfe8f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy\DummyCube">
+      <UniqueIdentifier>{f0634be6-1c88-4aac-8486-211d2b13c17c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy\EffectDummyObject">
+      <UniqueIdentifier>{64acba90-7304-49ad-b7bd-358abd7482cf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\Dummy\ParticleDummyObject">
+      <UniqueIdentifier>{a92962a1-2171-4d0b-becb-797a812b544c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player">
+      <UniqueIdentifier>{e9c0e21f-02a4-417b-a8ee-80d7b7b95d5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env">
+      <UniqueIdentifier>{e90476a9-7a5d-48c1-b6e1-ab94e1b6e655}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster">
+      <UniqueIdentifier>{abee746f-99e7-4b38-b635-6fe0085ebab7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\10.ShadowTrap">
+      <UniqueIdentifier>{d9770aff-5a7a-4100-a070-b6b89d529a03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\11.GlowingBrand">
+      <UniqueIdentifier>{c986dafc-d78f-4791-a730-c3fdee84fd69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\12.Nightmare">
+      <UniqueIdentifier>{e071bd63-3db5-4771-b588-24592f4aea32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\13.DanceofFury">
+      <UniqueIdentifier>{54aa0240-967b-479d-b658-e30c17824aa1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\14.RageSpear">
+      <UniqueIdentifier>{ea56eee8-a466-4aad-a54e-62f0fcdb1f44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\15.SilentSmasher">
+      <UniqueIdentifier>{ed6eaaad-ad2b-418f-88db-f4262a9ce857}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\16.ShadowDot">
+      <UniqueIdentifier>{d4051df1-6df8-43a3-8d3e-b85cf0bd383f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\20.Eclipse_Cadenza">
+      <UniqueIdentifier>{b63da245-9fc3-4da6-b06d-037b8721d8d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\17.Explosion">
+      <UniqueIdentifier>{46e8211d-ff70-4680-bb84-1c2d80caaa20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Player\18.Razer">
+      <UniqueIdentifier>{ef41d99d-87c6-4363-b3d6-ae514f0b2264}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\50.Portal">
+      <UniqueIdentifier>{939e03ae-8f1d-4cf5-aa33-a94df32aab0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\51.ReviveZone">
+      <UniqueIdentifier>{9812ada3-b9eb-4ff5-97cc-098c182d033b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\52.Flamed">
+      <UniqueIdentifier>{d4bca02f-6cc5-49ba-aba5-6dc10d2158c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\53.Healed">
+      <UniqueIdentifier>{cd017ee5-2eea-46cb-bf26-ce322da21aaf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\30.ValtanSpin">
+      <UniqueIdentifier>{c4f6ff1a-6a6a-4b72-9bea-c8e9bb98bf43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\31.ValtanStrikeField">
+      <UniqueIdentifier>{4fc5ff9f-5b04-4d0a-8a5e-656784e86b29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\32.ValtanHammerFall">
+      <UniqueIdentifier>{6ba5a73d-1cad-44cc-b7d9-c12f62d3ea02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\33.ValtanBackBoneGass">
+      <UniqueIdentifier>{46982c0f-05aa-4693-a2b7-a34a960cebfe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\55.Attacked">
+      <UniqueIdentifier>{f21d70bb-6b2d-42a0-9b10-71088e6986d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\54.MobSpawner_Spark">
+      <UniqueIdentifier>{fceeb70a-976f-4293-a5e5-e6cba46f151c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin">
+      <UniqueIdentifier>{d95a4b09-8e15-4971-8769-aabba5df873a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\56.FireBlock">
+      <UniqueIdentifier>{9451514b-aa88-4b8c-9f8f-4f2c2fc48785}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -133,10 +223,10 @@
       <Filter>01.Level\02.MapViewer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DebugCamera.h">
-      <Filter>02.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\Dummy\DebugCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Block.h">
-      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Block</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Loader.h">
       <Filter>01.Level\00.Loading\Loader</Filter>
@@ -145,7 +235,7 @@
       <Filter>01.Level\03.ObjectViewer</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyObject.h">
-      <Filter>02.GameObjects\DummyObject</Filter>
+      <Filter>02.GameObjects\Dummy\DummyObject</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_LevelViewer.h">
       <Filter>01.Level\04.LevelViewer</Filter>
@@ -153,7 +243,7 @@
     <ClInclude Include="BlockBitMap.py">
       <Filter>01.Level\02.MapViewer</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\Information.h">
+    <ClInclude Include="..\Public\InfoInstance.h">
       <Filter>03.Information</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\ZLib\zlib.h">
@@ -169,49 +259,127 @@
       <Filter>99.Define</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Terrain.h">
-      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk.h">
-      <Filter>02.GameObjects\Chunk</Filter>
+      <Filter>02.GameObjects\Env\Chunk</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\TriggerBox.h">
-      <Filter>02.GameObjects\TriggerBox</Filter>
+      <Filter>02.GameObjects\Env\TriggerBox</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Marker.h">
-      <Filter>02.GameObjects\Marker</Filter>
+      <Filter>02.GameObjects\Env\Marker</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCube.h">
-      <Filter>02.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\Dummy\DummyCube</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Chunk_Boundary.h">
-      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Boundary</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Terrain.h">
-      <Filter>02.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Env\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\NaviDot.h">
-      <Filter>02.GameObjects\Terrain\Dot</Filter>
+      <Filter>02.GameObjects\Env\Terrain\Dot</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\SliderCamera.h">
-      <Filter>02.GameObjects\Camera\SliderCamera</Filter>
+      <Filter>02.GameObjects\Env\Camera\SliderCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\FixedCamera.h">
-      <Filter>02.GameObjects\Camera\FixedCamera</Filter>
+      <Filter>02.GameObjects\Env\Camera\FixedCamera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\DummyCamera.h">
-      <Filter>02.GameObjects\Camera</Filter>
+      <Filter>02.GameObjects\Env\Camera</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\CameraRail.h">
-      <Filter>02.GameObjects\CameraRail</Filter>
+      <Filter>02.GameObjects\Env\CameraRail</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Level_EffectViewer.h">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\EffectObject.h">
-      <Filter>01.Level\05.EffectViewer</Filter>
-    </ClInclude>
     <ClInclude Include="..\Public\Level_SkillStudio.h">
       <Filter>01.Level\06.SkillStudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectDummyObject.h">
+      <Filter>02.GameObjects\Dummy\EffectDummyObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h">
+      <Filter>02.GameObjects\EffectGroups\Player\10.ShadowTrap</Filter>
+    </ClInclude>
+    <ClInclude Include="..\public\EffectGroup_GlowingBrand.h">
+      <Filter>02.GameObjects\EffectGroups\Player\11.GlowingBrand</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h">
+      <Filter>02.GameObjects\EffectGroups\Player\12.Nightmare</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h">
+      <Filter>02.GameObjects\EffectGroups\Player\13.DanceofFury</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h">
+      <Filter>02.GameObjects\EffectGroups\Player\14.RageSpear</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h">
+      <Filter>02.GameObjects\EffectGroups\Player\15.SilentSmasher</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h">
+      <Filter>02.GameObjects\EffectGroups\Player\20.Eclipse_Cadenza</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h">
+      <Filter>02.GameObjects\EffectGroups\Player\16.ShadowDot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Explosion.h">
+      <Filter>02.GameObjects\EffectGroups\Player\17.Explosion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\30.ValtanSpin</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\31.ValtanStrikeField</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Portal.h">
+      <Filter>02.GameObjects\EffectGroups\Env\50.Portal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h">
+      <Filter>02.GameObjects\EffectGroups\Env\51.ReviveZone</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\32.ValtanHammerFall</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Razer.h">
+      <Filter>02.GameObjects\EffectGroups\Player\18.Razer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Level_ParticleViewer.h">
+      <Filter>01.Level\07.ParticleViewer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ParticleDummyObject.h">
+      <Filter>02.GameObjects\Dummy\ParticleDummyObject</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h">
+      <Filter>02.GameObjects\EffectGroups\Env\52.Flamed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Healed.h">
+      <Filter>02.GameObjects\EffectGroups\Env\53.Healed</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\54.MobSpawner_Spark</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\33.ValtanBackBoneGass</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_AttSpin.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_FireBlock.h">
+      <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -245,67 +413,145 @@
       <Filter>01.Level\02.MapViewer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DebugCamera.cpp">
-      <Filter>02.GameObjects\DebugCamera</Filter>
+      <Filter>02.GameObjects\Dummy\DebugCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Block.cpp">
-      <Filter>02.GameObjects\Chunk\Chunk_Block</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Block</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_ObjectViewer.cpp">
       <Filter>01.Level\03.ObjectViewer</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyObject.cpp">
-      <Filter>02.GameObjects\DummyObject</Filter>
+      <Filter>02.GameObjects\Dummy\DummyObject</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_LevelViewer.cpp">
       <Filter>01.Level\04.LevelViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\Information.cpp">
+    <ClCompile Include="..\Private\InfoInstance.cpp">
       <Filter>03.Information</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Terrain.cpp">
-      <Filter>02.GameObjects\Chunk\Chunk_Terrain</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk.cpp">
-      <Filter>02.GameObjects\Chunk</Filter>
+      <Filter>02.GameObjects\Env\Chunk</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\TriggerBox.cpp">
-      <Filter>02.GameObjects\TriggerBox</Filter>
+      <Filter>02.GameObjects\Env\TriggerBox</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Marker.cpp">
-      <Filter>02.GameObjects\Marker</Filter>
+      <Filter>02.GameObjects\Env\Marker</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCube.cpp">
-      <Filter>02.GameObjects\DummyCube</Filter>
+      <Filter>02.GameObjects\Dummy\DummyCube</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Chunk_Boundary.cpp">
-      <Filter>02.GameObjects\Chunk\Chunk_Boundary</Filter>
+      <Filter>02.GameObjects\Env\Chunk\Chunk_Boundary</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Terrain.cpp">
-      <Filter>02.GameObjects\Terrain</Filter>
+      <Filter>02.GameObjects\Env\Terrain</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\NaviDot.cpp">
-      <Filter>02.GameObjects\Terrain\Dot</Filter>
+      <Filter>02.GameObjects\Env\Terrain\Dot</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\SliderCamera.cpp">
-      <Filter>02.GameObjects\Camera\SliderCamera</Filter>
+      <Filter>02.GameObjects\Env\Camera\SliderCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\FixedCamera.cpp">
-      <Filter>02.GameObjects\Camera\FixedCamera</Filter>
+      <Filter>02.GameObjects\Env\Camera\FixedCamera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\DummyCamera.cpp">
-      <Filter>02.GameObjects\Camera</Filter>
+      <Filter>02.GameObjects\Env\Camera</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\CameraRail.cpp">
-      <Filter>02.GameObjects\CameraRail</Filter>
+      <Filter>02.GameObjects\Env\CameraRail</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Level_EffectViewer.cpp">
       <Filter>01.Level\05.EffectViewer</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\EffectObject.cpp">
-      <Filter>01.Level\05.EffectViewer</Filter>
-    </ClCompile>
     <ClCompile Include="..\Private\Level_SkillStudio.cpp">
       <Filter>01.Level\06.SkillStudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectDummyObject.cpp">
+      <Filter>02.GameObjects\Dummy\EffectDummyObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\10.ShadowTrap</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\11.GlowingBrand</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\12.Nightmare</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\13.DanceofFury</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\14.RageSpear</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\15.SilentSmasher</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\20.Eclipse_Cadenza</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\16.ShadowDot</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Explosion.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\17.Explosion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\30.ValtanSpin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\31.ValtanStrikeField</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\50.Portal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\51.ReviveZone</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\32.ValtanHammerFall</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Razer.cpp">
+      <Filter>02.GameObjects\EffectGroups\Player\18.Razer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Level_ParticleViewer.cpp">
+      <Filter>01.Level\07.ParticleViewer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ParticleDummyObject.cpp">
+      <Filter>02.GameObjects\Dummy\ParticleDummyObject</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\52.Flamed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\53.Healed</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\54.MobSpawner_Spark</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\55.Attacked</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\33.ValtanBackBoneGass</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_AttSpin.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -2,6 +2,7 @@
 #include "Portal.h"
 #include "HitBox.h"
 #include "Marker.h"
+#include "EffectGroup_Portal.h"
 
 CPortal::CPortal(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CGameObject(pDevice, pContext)
@@ -19,6 +20,20 @@ void CPortal::Priority_Update(_float fTimeDelta)
 
 void CPortal::Update(_float fTimeDelta)
 {
+	GUI::Begin("Portal_Light");
+	GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
+	GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
+	GUI::SliderFloat4("vAmbient", (_float*)&m_LightDesc.vAmbient, 0.f, 1.f);
+	GUI::SliderFloat4("vSpecular", (_float*)&m_LightDesc.vSpecular, 0.f, 1.f);
+	GUI::SliderFloat3("vPosition", (_float*)&m_vLightPos, -10.f, 10.f);
+	XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_vLightPos));
+	GUI::End();
+	if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("Portal_Light")))) {
+		return ;
+	}
+	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc, nullptr))) {
+		return;
+	}
 }
 
 void CPortal::Late_Update(_float fTimeDelta)
@@ -45,6 +60,19 @@ HRESULT CPortal::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+
+
+	m_LightDesc.eType = LIGHT::POINT;
+	m_LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700); // CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700)
+	m_LightDesc.vAmbient = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700);
+	m_LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
+	m_LightDesc.fRange = 20.f;
+	XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.4f, 0.f, 0.f));
+
+	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc, nullptr))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 HRESULT CPortal::Ready_Components(void* pArg)
@@ -63,7 +91,7 @@ HRESULT CPortal::Ready_Components(void* pArg)
 		CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 
 		_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale), XMVectorZero(),
-			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
+			XMQuaternionRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)), XMLoadFloat3(&pDesc->vTranslation));
 		m_pTransformCom->Set_WorldMatrix(WorldMatrix);
 	}
 	CreatePortalHitBox();
@@ -87,11 +115,26 @@ void CPortal::CreatePortalHitBox()
 	AABBDesc->vCenter = { 0.f, AABBDesc->vSize.y * 0.5f, 0.f };
 	HitBoxDesc.pBoundingDesc = AABBDesc;
 
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this))) {
 		assert(false);
 	}
 	Safe_Delete(AABBDesc);
 	HitBoxDesc.pBoundingDesc = nullptr;
+
+	CreateEffect();
+}
+void CPortal::CreateEffect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fAnimDuration = Desc.fMaximumLifeTime = FLT_MAX;
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Portal>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffect))) {
+		assert(false);
+	}
+	SAFE_ADDREF(m_pEffect);
 }
 void CPortal::Warp_To()
 {
@@ -143,6 +186,10 @@ void CPortal::Free()
 {
 	__super::Free();
 
+	if (nullptr != m_pEffect) {
+		m_pEffect->Set_Dead();
+		SAFE_RELEASE(m_pEffect);
+	}
 }
 
 void CPortal::Describe_Entity()

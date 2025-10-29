@@ -15,6 +15,7 @@
 #include "Marker.h"
 #include "Chunk.h"
 #include "TriggerBox.h"
+#include "SkyBox.h"
 
 
 
@@ -54,9 +55,6 @@ HRESULT CLevel_GamePlay::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	if (FAILED(Ready_TriggerBox())) {
-		return E_FAIL;
-	}
-	if (FAILED(Ready_Layer_Camera())) {
 		return E_FAIL;
 	}
 	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
@@ -122,6 +120,18 @@ HRESULT CLevel_GamePlay::Render()
 
 HRESULT CLevel_GamePlay::Ready_Lights()
 {
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 0.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 0.f);
+	LightDesc.vSpecular = _float4(0.f, 0.f, 0.f, 0.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
+
 
 	return S_OK;
 }
@@ -152,7 +162,10 @@ HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 
 HRESULT CLevel_GamePlay::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_BACKGROUND))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -174,7 +187,9 @@ HRESULT CLevel_GamePlay::Ready_TriggerBox()
 		_string* strBox = (*iter)->ReadBox();
 		if (strBox->compare("BEGIN_PLAYER") == 0) {
 			(*iter)->OnCollision(nullptr);
-			break;
+		}
+		else if (strBox->compare("TURN_ON_LOCAL_LIGHT") == 0) {
+			(*iter)->OnCollision(nullptr);
 		}
 	}
 	return S_OK;
@@ -185,7 +200,7 @@ HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
+pair<CLevel*, function<void()>> CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
 {
 	CLevel_GamePlay* pInstance = new CLevel_GamePlay(pDevice, pContext, eLevelID);
 
@@ -195,7 +210,7 @@ CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceCont
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_GamePlay::Free()

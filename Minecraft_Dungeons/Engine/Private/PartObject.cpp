@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 
 #include "PartObject.h"
 
@@ -55,6 +55,11 @@ void CPartObject::Late_Update(_float fTimeDelta)
 HRESULT CPartObject::Render()
 {
     return S_OK;
+}
+
+_vector CPartObject::Get_WorldPosVector()
+{
+    return m_pOwner->Get_WorldPosVector();
 }
 
 

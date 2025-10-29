@@ -7,7 +7,7 @@
 #include "Mesh.h"
 #include "Bone.h"
 #include "DummyObject.h"
-#include "Information.h"
+#include "InfoInstance.h"
 
 
 
@@ -63,25 +63,9 @@ void CLevel_ObjectViewer::Ready_Lights()
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
 
-	m_pGameInstance->Add_Light(LightDesc);
-
-	LightDesc.eType = LIGHT::POINT;
-	LightDesc.vDiffuse = _float4(1.f, 0.0f, 0.f, 1.f);
-	LightDesc.vAmbient = _float4(0.4f, 0.2f, 0.2f, 1.f);
-	LightDesc.vSpecular = LightDesc.vDiffuse;
-	LightDesc.vPosition = _float4(20.f, 5.f, 20.f, 1.f);
-	LightDesc.fRange = 10.f;
-
-	m_pGameInstance->Add_Light(LightDesc);
-
-	LightDesc.eType = LIGHT::POINT;
-	LightDesc.vDiffuse = _float4(0.f, 1.f, 0.f, 1.f);
-	LightDesc.vAmbient = _float4(0.2f, 0.4f, 0.2f, 1.f);
-	LightDesc.vSpecular = LightDesc.vDiffuse;
-	LightDesc.vPosition = _float4(30.f, 5.f, 20.f, 1.f);
-	LightDesc.fRange = 10.f;
-
-	m_pGameInstance->Add_Light(LightDesc);
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
+		return ;
+	}
 }
 HRESULT CLevel_ObjectViewer::Ready_Layer_BackGround(const _wstring& strLayerTag)
 {
@@ -112,8 +96,8 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 	GUI::Begin("option");
 
 	static int item_current = 1;
-	GUI::ListBox("Object_Path", &item_current, CInformation::GetInstance()->m_szModelPaths, MODEL_CNT);
-	m_strPath = CInformation::GetInstance()->m_szModelPaths[item_current];
+	GUI::ListBox("Object_Path", &item_current, CInfoInstance::GetInstance()->m_szModelPaths, MODEL_CNT);
+	m_strPath = CInfoInstance::GetInstance()->m_szModelPaths[item_current];
 	if (GUI::Button("Parse All_Object")) {
 		m_bSaved = true;
 		m_bWelcome = false;
@@ -134,7 +118,7 @@ HRESULT CLevel_ObjectViewer::Render_Welcome()
 		m_bWelcome = false;
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, (_uint)item_current);
-		if (FAILED(Load_Model(m_strPath.c_str(), CInformation::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInformation::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
+		if (FAILED(Load_Model(m_strPath.c_str(), CInfoInstance::GetInstance()->m_eModelTypes[item_current], matPreTransform, CInfoInstance::GetInstance()->m_iModelRootBoneIndex[item_current]))) {
 			GUI::End();
 			return E_FAIL;
 		}
@@ -203,18 +187,18 @@ HRESULT CLevel_ObjectViewer::Load_Model()
 		_matrix matPreTransform = XMMatrixIdentity();
 		CalcModelMatrix(matPreTransform, i);
 		if (FAILED(Assimp_Model_Load(
-			CInformation::GetInstance()->m_szModelPaths[i],
-			CInformation::GetInstance()->m_eModelTypes[i],
+			CInfoInstance::GetInstance()->m_szModelPaths[i],
+			CInfoInstance::GetInstance()->m_eModelTypes[i],
 			matPreTransform,
-			CInformation::GetInstance()->m_iModelRootBoneIndex[i] ))) 
+			CInfoInstance::GetInstance()->m_iModelRootBoneIndex[i] ))) 
 		{
 			item_Log.append("Save Failed\t");
-			item_Log.append(CInformation::GetInstance()->m_szModelPaths[i]);
+			item_Log.append(CInfoInstance::GetInstance()->m_szModelPaths[i]);
 			item_Log.append("\n");
 			//return E_FAIL;
 		}
 		Save_Model(
-			CInformation::GetInstance()->m_szModelPaths[i]
+			CInfoInstance::GetInstance()->m_szModelPaths[i]
 		);
 	}
 	
@@ -262,6 +246,10 @@ void CLevel_ObjectViewer::CalcModelMatrix(_matrix& matPreTransform, _uint i)
 		{
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(-90)));
 		} break;
+	case 22:
+		{
+			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(-90)));
+		} break;
 	default:
 		{
 			matPreTransform = XMMatrixMultiply(XMMatrixScaling(0.01f, 0.01f, 0.01f), XMMatrixRotationY(XMConvertToRadians(180.f)));
@@ -278,7 +266,7 @@ HRESULT CLevel_ObjectViewer::Create_Model()
 		/* Com_Shader */
 		if (FAILED(m_pSelectedObject->Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 			&m_pSelectedObject->m_pShaderCom,
-			m_pGameInstance->Find_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
+			m_pGameInstance->Find_Shader_Effects((m_pDesc->eType == MODEL::ANIM) ? FX_ANIMMESH : FX_MESH)))) {
 			return E_FAIL;
 		}
 		/* Com_Model */

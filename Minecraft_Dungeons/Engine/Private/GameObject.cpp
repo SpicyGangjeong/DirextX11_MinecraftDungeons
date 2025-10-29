@@ -33,6 +33,13 @@ HRESULT CGameObject::Initialize(void* pArg)
 	return S_OK;
 }
 
+void CGameObject::Compute_Depth()
+{
+	_vector		vCamPosition = XMLoadFloat4(m_pGameInstance->Get_CamPosition());
+
+	m_fCamDepth = XMVectorGetX(XMVector3LengthSq(vCamPosition - m_pTransformCom->Get_State(STATE::POSITION)));
+}
+
 void CGameObject::Priority_Update(_float fTimeDelta)
 {
 }
@@ -51,9 +58,18 @@ void CGameObject::OnCollision(CGameObject* pOther)
 void CGameObject::OnHit(CGameObject * pOther, CGameObject* pCaller)
 {
 }
+_vector CGameObject::Get_WorldPosVector()
+{
+	return m_pTransformCom->Get_State(STATE::POSITION);
+}
 HRESULT CGameObject::Render()
 {
 	return S_OK;
+}
+
+_float CGameObject::Get_Depth()
+{
+	return m_fCamDepth;
 }
 
 HRESULT CGameObject::Ready_Components(void* pArg)

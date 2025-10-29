@@ -16,6 +16,7 @@ private:
 
 public:
 	virtual void Update(_float fTimeDelta) override;
+	void Capture_TerrainShadow(Engine::SHADOW_LIGHT_DESC& ShadowDesc);
 	virtual HRESULT Render() override;
 	virtual _uint	Get_NextLevelID() override { return ENUM_CLASS(m_eNextLevelID); } ;
 

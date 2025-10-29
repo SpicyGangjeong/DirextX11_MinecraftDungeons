@@ -32,19 +32,17 @@ private:
 	CShader*				m_pShaderCom = { nullptr };
 	CVIBuffer_Rect*			m_pVIBufferCom = { nullptr };
 private:
-	_int					m_iLoadingMax_Fog = { 39 };
+	_uint					m_iLoadingMax_Fog = { 40 };
 	_float					m_fDeltaU_Fog = { };
 	_float					m_fDeltaV_Fog = { };
-	_float					m_fAspect_Fog = { };
-	_int					m_iIndexU_Fog = { };
-	_int					m_iIndexV_Fog = { };
+	_float					m_fIndexU_Fog = { };
+	_float					m_fIndexV_Fog = { };
 private:
-	_int					m_iLoadingMax_Head = { 22 };
+	_uint					m_iLoadingMax_Head = { 23 };
 	_float					m_fDeltaU_Head = { };
 	_float					m_fDeltaV_Head = { };
-	_float					m_fAspect_Head = { };
-	_int					m_iIndexU_Head = { };
-	_int					m_iIndexV_Head = { };
+	_float					m_fIndexU_Head = { };
+	_float					m_fIndexV_Head = { };
 private:
 	_float4x4				m_matHead = {};
 	_float4x4				m_matMask = {};

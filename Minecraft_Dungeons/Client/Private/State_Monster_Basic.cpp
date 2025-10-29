@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "State_Monster_Basic.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 
 CState_Monster_Basic::CState_Monster_Basic(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -51,7 +51,7 @@ HRESULT CState_Monster_Basic::Initialize(void* pArg)
 	m_pTargetDistance	= pDesc->pTargetDistance;
 	m_pTargetPos		= pDesc->pTargetPos;
 	m_pOwnerHp			= pDesc->iOwnerHp;
-	m_pFSM				= m_pOwner->Find_PartObject<CFSM>("FSM");
+	m_pFSM				= m_pOwner->Find_PartObject<CFSMPart>("FSM");
 	if (nullptr == m_pFSM) {
 		assert(false);
 		return E_FAIL;

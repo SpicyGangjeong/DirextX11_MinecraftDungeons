@@ -11,18 +11,20 @@ private:
 	virtual ~CLight_Manager() = default;
 
 public:
-	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
-
-public:
-	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
+	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, class CLight** ppOut);
+	HRESULT Off_Light(_uint iLevel, const _wstring& wstrLightKey);
 	HRESULT Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer);
-
+	HRESULT Change_Level(_uint iLevel);
 
 private:
-	list<class CLight*>				m_Lights;
+	map<_wstring, list<class CLight*>*>* m_pLights = { nullptr };;
+	_uint m_iNumLevel = {};
+private:
+	list<class CLight*>* Find_Lights(_uint iLevel, const _wstring& wstrLightKey);
+	HRESULT Initialize(_uint iNumLevel);
 
 public:
-	static CLight_Manager* Create();
+	static CLight_Manager* Create(_uint iNumLevel);
 	virtual void Free() override;
 };
 

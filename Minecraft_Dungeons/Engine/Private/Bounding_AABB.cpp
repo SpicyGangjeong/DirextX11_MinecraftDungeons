@@ -75,7 +75,7 @@ CBounding_AABB* CBounding_AABB::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Created : CBounding_AABB");
-		Safe_Release(pInstance);
+		SAFE_RELEASE(pInstance);
 	}
 
 	return pInstance;

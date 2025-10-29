@@ -9,8 +9,10 @@
 #include "State_Monster_Stun.h"
 #include "State_Monster_Run.h"
 #include "Weapon_Bow.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "HitBox.h"
+#include "HPBoard.h"
+#include "EffectGroup_MobSpawner_Spark.h"
 #include "Marker.h"
 #include "Layer.h"
 #include "Player.h"
@@ -57,10 +59,28 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale),
-		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
-		(XMLoadFloat3(&pDesc->vRotationDegree)), XMLoadFloat3(&pDesc->vTranslation));
-	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+
+	m_pTransformCom->Set_WorldMatrix( // apply
+		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) *
+		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)) *
+		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
+
+	MOBSPAWNER_DESC* pSpawnerDesc = static_cast<MOBSPAWNER_DESC*>(pArg);
+	m_iCellIndex = pSpawnerDesc->iCellIndex;
+
+	// Light
+	LIGHT_DESC LightDesc = {};
+	LightDesc.eType = LIGHT::POINT;
+	LightDesc.fRange = 3.f;
+	LightDesc.vPosition = { pDesc->vTranslation.x, pDesc->vTranslation.y + 0.3f, pDesc->vTranslation.z, 1.f };
+	LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700);
+	LightDesc.vAmbient = CMyTools::ColorRGBA_HEXtoFLOAT4(0x31c1e700);
+	LightDesc.vSpecular = CMyTools::ColorRGBA_HEXtoFLOAT4(0xe7c13100); // 31c1e7
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("MOB_SPAWNER_LIGHT_") + to_wstring(m_iCellIndex), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
+
 	return S_OK;
 }
 
@@ -97,12 +117,24 @@ void CMobSpawner::Priority_Update(_float fTimeDelta)
 void CMobSpawner::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
-
+	GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
+	_float fMultiplier = 0.f;
+	if (m_fTargetDistance < m_vSpawnTimerMultiplier.x) {
+		fMultiplier = m_vSpawnTimerMultiplier.z;
+	}
+	else if (m_fTargetDistance > m_vSpawnTimerMultiplier.y) {
+		fMultiplier = 0.f;
+	}
+	else {
+		fMultiplier = (m_vSpawnTimerMultiplier.y - m_fTargetDistance) / (m_vSpawnTimerMultiplier.y - m_vSpawnTimerMultiplier.x);
+	}
+	m_vSpawnTimer.x += fTimeDelta * fMultiplier;
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }
 
 void CMobSpawner::Late_Update(_float fTimeDelta)
 {
+	m_pEffectPart->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION));
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
@@ -145,11 +177,11 @@ HRESULT CMobSpawner::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMCom, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMCom, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}
@@ -158,6 +190,30 @@ HRESULT CMobSpawner::Ready_PartObjects()
 	{
 		Ready_States();
 		m_pFSMCom->ChangeState(m_iStateMask);
+	}
+	{
+		CHPBoard::HPBoard_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pSocketMatrix = m_pBody_Spawner->Find_Component<CModel>("Main_CModel")->Get_BoneMatrixPtr("J_Body");
+		Desc.iHpMax = &m_iMaxHp;
+		Desc.iHpCurrent = &m_iHp;
+		Desc.fRatioX = (100.f / 110.f);
+		Desc.fRatioY = (13.f / 23.f);
+		if (FAILED(Add_PartObject<CHPBoard>("HPBoard", g_iStaticLevel, &m_pHPBoardPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CEffectGroup::EFFECTGROUP_DESC Desc = {};
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+		XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION));
+		Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+		Desc.fPlaySpeed = 1.f;
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_MobSpawner_Spark>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pEffectPart))) {
+			assert(false);
+		}
+		SAFE_ADDREF(m_pEffectPart);
 	}
 	return S_OK;
 }
@@ -196,23 +252,14 @@ void CMobSpawner::Ready_States()
 
 void CMobSpawner::IdleBehavior()
 {
-	if (m_pModel->IsFinishedAnim()) {
-		_uint iRand = m_pGameInstance->Random_Int(0, 3);
-		switch (iRand)
-		{
-		case 0:
-		case 1:
-			break;
-		case 2:
-			m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
-			break;
-		default:
-			break;
-		}
+	if (m_vSpawnTimer.x >= m_vSpawnTimer.y) {
+		m_vSpawnTimer.x = 0.f;
+		m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
 	}
 }
 void CMobSpawner::AttackBehavior()
 {
+	m_vSpawnTimer.x = 0.f;
 	if (m_pModel->IsFinishedAnim()) {
 		_vector vDestPos = {};
 		_int iDestCell = {};
@@ -233,7 +280,7 @@ void CMobSpawner::AttackBehavior()
 _vector CMobSpawner::Get_RandomPos()
 {
 	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
-	vPos += { m_pGameInstance->Random_Float(-5.f, 5.f), 0.f, m_pGameInstance->Random_Float(-5.f, 5.f), 0.f};
+	vPos += { m_pGameInstance->Random_Float(-3.f, 3.f), 0.f, m_pGameInstance->Random_Float(-3.f, 3.f), 0.f};
 	return vPos;
 }
 
@@ -264,9 +311,20 @@ CGameObject* CMobSpawner::Clone(void* pArg, CGameObject* pOwner)
 }
 void CMobSpawner::Free()
 {
+	if (true == m_bDead) {
+		m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("MOB_SPAWNER_LIGHT_") + to_wstring(m_iCellIndex));
+	}
+
 	__super::Free();
 
+
+
+	if (nullptr != m_pEffectPart) {
+		m_pEffectPart->Set_Dead();
+		SAFE_RELEASE(m_pEffectPart);
+	}
 	SAFE_RELEASE(m_pBody_Spawner);
+	SAFE_RELEASE(m_pHPBoardPart);
 	SAFE_RELEASE(m_pColliderCom);
 	SAFE_RELEASE(m_pFSMCom);
 }

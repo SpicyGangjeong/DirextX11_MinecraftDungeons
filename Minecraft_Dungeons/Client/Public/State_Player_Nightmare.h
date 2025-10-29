@@ -27,6 +27,7 @@ private:
 private:
 	virtual void Key_Input()override;
 	void Create_NightmareHitBox(_uint iKeyFrame);
+	void Create_Effect(class CHitBox* pHitBox);
 	void Create_Nightmare_SecondHitBox(_uint iKeyFrame);
 	HRESULT Initialize(void* pArg) override;
 

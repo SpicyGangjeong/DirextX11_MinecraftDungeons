@@ -2,11 +2,12 @@
 #include "State_Player_Nightmare.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 #include "PlayerInfo.h"
 #include "HitBox.h"
 #include "Player.h"
+#include "EffectGroup_Nightmare.h"
 
 CState_Player_Nightmare::CState_Player_Nightmare(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -95,14 +96,14 @@ void CState_Player_Nightmare::Key_Input()
 
 void CState_Player_Nightmare::Create_NightmareHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
 		HitBoxDesc.pInfo.pCaster = m_pOwner;
 		HitBoxDesc.pInfo.fDamage = fPower;
 		HitBoxDesc.pInfo.fDuration = 1.1f;
-		HitBoxDesc.pInfo.fSpeed = 1.f;
+		HitBoxDesc.pInfo.fSpeed = 0.5f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
 		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::NIGHTMARE | CHitBox::DAMAGE_TYPE::ABSORB };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
@@ -113,16 +114,18 @@ void CState_Player_Nightmare::Create_NightmareHitBox(_uint iKeyFrame)
 		pBoundingDesc->vCenter = { 0.f, 1.f, 0.1f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+		CHitBox* pHitBox = { nullptr };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, (CGameObject**)&pHitBox))) {
 			assert(false);
 		}
 		Safe_Delete(pBoundingDesc);
 		HitBoxDesc.pBoundingDesc = nullptr;
+		Create_Effect(pHitBox);
 	}
 }
 void CState_Player_Nightmare::Create_Nightmare_SecondHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -154,7 +157,22 @@ HRESULT CState_Player_Nightmare::Exit()
 
 	return S_OK;
 }
+void CState_Player_Nightmare::Create_Effect(class CHitBox* pHitBox)
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + 2 * m_pTransform->Get_State(STATE::LOOK) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fMaximumLifeTime = FLT_MAX; 
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
 
+	CEffectGroup_Nightmare* pEffect = nullptr;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Nightmare>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&pEffect))) {
+		assert(false);
+	}
+	pEffect->Designate_HitBox(pHitBox);
+}
 HRESULT CState_Player_Nightmare::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {

@@ -35,14 +35,9 @@ _int CModel::Get_BoneIndex(const _char* pBoneName, vector<class CBone*> Bones)
 	return iBoneIndex;
 }
 
-void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration)
+void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float fLerpDuration, _bool bIgnoreCurrentIndex)
 {
-	//if (m_iCurrentAnimIndex == -1) {
-	//	// 대상 애니메이션으로 이동
-
-	//	return; 
-	//}
-	if (m_iCurrentAnimIndex == iAnimationIndex) { return; }
+	if (false == bIgnoreCurrentIndex && m_iCurrentAnimIndex == iAnimationIndex) { return; }
 	m_iCurrentAnimIndex = iAnimationIndex;
 	m_bIsLoop = bIsLoop;
 	RefreshAnim();
@@ -73,7 +68,7 @@ void CModel::Change_AnimationIndex(_int iAnimationIndex, _bool bIsLoop, _float f
 	}
 
 	// 엔딩 키프레임 채우기 pair < 본인덱스, 키프레임 >
-	vector<LERPDESC> LerpEndFrames = m_Animations[iAnimationIndex]->Get_StartFrameInfomations();
+	vector<LERPDESC> LerpEndFrames = m_Animations[iAnimationIndex]->Get_StartFrameInformations();
 
 	// 럴프 애니메이션 시작
 	m_pLerpAnim->Begin(m_Bones, LerpStartFrames, LerpEndFrames, fLerpDuration, m_iRootBoneIndex);
@@ -168,6 +163,16 @@ _int CModel::Get_AnimProgressPostion(const char* pAnimChannelName)
 {
 	return m_Animations[m_iCurrentAnimIndex]->Get_AnimProgressPostion(pAnimChannelName);
 }
+_float CModel::Get_AnimEstimatedDuration()
+{
+	if (MODEL::ANIM == m_eType) {
+		return m_Animations[m_iCurrentAnimIndex]->Get_AnimEstimatedDuration();
+	}
+	else {
+		return 0.f;
+	}
+
+}
 void CModel::Set_AnimProgressPostion(const _char* pChannelName, _uint iPosition)
 {
 	return m_Animations[m_iCurrentAnimIndex]->Set_AnimProgressPostion(pChannelName, iPosition);
@@ -201,6 +206,16 @@ const _float4x4* CModel::Get_BoneMatrixPtr(const _char* pBoneName) const
 _matrix CModel::Get_BoneMatrix(_uint iBoneIndex)
 {
 	return m_Bones[iBoneIndex]->Get_CombinedTransformationMatrix();
+}
+
+void CModel::Get_BoneMatrices(_float4x4* pOut)
+{
+	if (0 == m_Bones.size()) {
+		return;
+	}
+	for (_uint i = 0; i < m_Bones.size(); ++i) {
+		pOut[i] = *m_Bones[i]->Get_CombinedTransformationMatrixPtr();
+	}
 }
 
 HRESULT CModel::Render(_uint iMeshIndex)

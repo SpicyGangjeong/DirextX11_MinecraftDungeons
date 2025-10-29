@@ -22,6 +22,7 @@ public:
 		HOVER				= 1ULL << 6,
 		SETBLOCK			= 1ULL << 21,
 		TNT					= 1ULL << 22,
+		DRINK				= 1ULL << 23,
 		DISTORTION			= 1ULL << 31,
 		DANCEOFFURY			= 1ULL << 32,
 		NIGHTMARE			= 1ULL << 33,

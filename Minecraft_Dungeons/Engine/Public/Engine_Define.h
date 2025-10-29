@@ -11,6 +11,8 @@
 namespace Engine {
 	static _uint g_iStaticLevel;
 	static _uint g_iBackUpLevel;
+
 }
+
 
 using namespace Engine;

@@ -9,7 +9,7 @@ class CState_Valtan_Tackle final : public CState_Valtan
 {
 public:
 	typedef struct tagState_Valtan_Tackle_Desc : public CState_Valtan::STATE_VALTAN_DESC {
-		function<void()>	funcAttackBehavior = { nullptr };
+		function<void(_float)>	funcAttackBehavior = { nullptr };
 	}State_Valtan_Tackle_DESC;
 private:
 	CState_Valtan_Tackle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,7 +23,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-	function<void()>	m_funcAttackBehavior = { nullptr };
+	function<void(_float)>	m_funcAttackBehavior = { nullptr };
 	_float				m_fAccumulatedTime = { 0.f };
 private:
 	HRESULT Initialize(void* pArg) override;

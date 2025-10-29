@@ -39,7 +39,7 @@ public:
 	virtual void Set_Equip(_int iKey) { m_iInputKey = iKey; m_bEquipped = true; }
 	virtual void Set_UnEquip() { m_iInputKey = 0; m_bEquipped = false; }
 	virtual HRESULT UseSkill()PURE;
-	_uint		Get_SkillSerialCode();
+	_uint		Get_SkillSerialCode() const;
 	void Reduce_CoolTime(_float fTimeDelta);
 	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
 	HRESULT Render_CoolTime(class CTransform* pTransform, const _char* pConstantTransformName, class CShader* pShader, _uint iPassIndex, class CVIBuffer* pVIBuffer, const _char* pConstantTextureName);

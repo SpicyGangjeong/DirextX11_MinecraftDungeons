@@ -65,7 +65,7 @@ HRESULT CArrow::Render()
 		return E_FAIL;
 	}
 
-	if (FAILED(m_pShaderCom->Begin(1))) {
+	if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 		return E_FAIL;
 	}
 
@@ -123,7 +123,7 @@ HRESULT CArrow::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_MESH)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 	{ // HitBox

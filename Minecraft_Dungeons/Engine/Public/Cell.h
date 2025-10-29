@@ -28,10 +28,10 @@ public:
 	inline _bool IsEnable(_ubyte attributeMask) const { return (m_ubyteCellAttribute & attributeMask) != 0; }
 	inline void	 Set_Attribute(_ubyte attributeMask) { m_ubyteCellAttribute = attributeMask; }
 
-	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte, _uint iCellIndex);
 #ifdef _DEBUG
 public:
+	HRESULT SaveAsBinary(HANDLE hFile, DWORD& dwByte);
 	void ReallocatedCellIndex(_uint iIndex);
 	void Change_PrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY eType = D3D10_PRIMITIVE_TOPOLOGY_LINESTRIP);
 	HRESULT Render();

@@ -18,17 +18,19 @@ private:
 	CTransform(const CTransform& rhs);
 	virtual ~CTransform() = default;
 public:
-	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName);
+	HRESULT Bind_ShaderResource(class CShader* pShader, const _char* pConstantName) const;
 
 	void		Set_Scale(_float3& vScale);
 	void		Mult_Scale(_float3& vScale);
 	void		Set_State(STATE eState, _fvector vState) { XMStoreFloat4(reinterpret_cast<_float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)]), vState); }
 	void		Set_WorldMatrix(_float4x4& dstMatrix) { memcpy_s(&m_WorldMatrix, sizeof(_float4x4), &dstMatrix, sizeof(_float4x4)); }
 	void		Set_WorldMatrix(_fmatrix& dstMatrix) { XMStoreFloat4x4(&m_WorldMatrix, dstMatrix); }
-	_float		Get_Speed() { return m_fSpeedPerSec; }
-	_float		Get_Radius() { return m_fRadius; }
+	_float		Get_Speed() const { return m_fSpeedPerSec; }
+	_float		Get_RotationSpeed() const { return m_fRotationPerSec; }
+	_float		Get_Radius() const { return m_fRadius; }
 	_float3		Get_Scale() const;
-	_vector		Get_QuarternionVector() { return XMQuaternionRotationMatrix(XMLoadFloat4x4(&m_WorldMatrix)); } // 회전정보를 담고 있는 쿼터니언 벡터를 out 
+	_vector		Get_QuarternionVector() const; // 회전정보를 담고 있는 쿼터니언 벡터를 out 
+	_vector		Get_RollPitchYawVector() const;
 	_vector		Get_State(STATE eState) const { return XMLoadFloat4(reinterpret_cast<const _float4*>(&m_WorldMatrix.m[ENUM_CLASS(eState)])); }
 	const _float4x4* Get_WorldMatrixPtr() const { return &m_WorldMatrix; }
 	const _matrix Get_XMWorldMatrix() const { return XMLoadFloat4x4(&m_WorldMatrix); }
@@ -40,15 +42,18 @@ public:
 	_vector Go_Right(_float fTimeDelta);
 	_vector Go_Up(_float fTimeDelta);
 	_vector Go_Down(_float fTimeDelta);
+	void	Translation(_float3& vTrans);
+	void	Translation(_fvector vTrans);
 	void	AccumulateMomentum(_fvector vMomentum);
-	_vector Get_CurrentMomentum();
-	_vector Get_EstimatedPositionByMomentum();
+	_vector Get_CurrentMomentum() const;
+	_vector Get_EstimatedPositionByMomentum() const;
 	void	RewindMomentum();
 	void	BookMomentum(_fvector vMomentum);
 
 	void Turn(_fvector vAxis, _float fTimeDelta);
 	void Rotation(_fvector vAxis, _float fRadian);
 	void Rotation(_float fRadianX, _float fRadianY, _float fRadianZ);
+	void Rotation(_float3& vRadian);
 
 	void LookAt(_fvector vAt);
 

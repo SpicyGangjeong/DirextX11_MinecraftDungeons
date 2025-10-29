@@ -23,6 +23,7 @@ void CMarker::Update(_float fTimeDelta)
 void CMarker::Late_Update(_float fTimeDelta)
 {
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, *vPos, m_pTransformCom->Get_Radius());
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 }
 
@@ -45,7 +46,7 @@ HRESULT CMarker::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 			return E_FAIL;
 		}
 
@@ -55,6 +56,37 @@ HRESULT CMarker::Render()
 	}
 
 
+
+	return S_OK;
+}
+
+HRESULT CMarker::Render_Blur()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::BLUR)))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
 
 	return S_OK;
 }
@@ -129,7 +161,7 @@ HRESULT CMarker::Ready_Components(void* pArg)
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_MESH)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -200,7 +232,7 @@ void CMarker::Free()
 void CMarker::Describe_Entity()
 {
 	GUI::InputText("ActiveEvent", m_szActiveEventName, _MAX_PATH);
-	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 1.f, 0.f, 0.f, "%.1f");
+	GUI::DragFloat3("vPosition", reinterpret_cast<_float*>(&m_vTranslation), 0.1f, 0.f, 0.f, "%.1f");
 	GUI::DragFloat3("m_vDegrees", reinterpret_cast<_float*>(&m_vDegrees), 1.f, 0.f, 0.f, "%.1f");
 	GUI::InputInt("m_iUnitCode", &m_iUnitCode);
 	GUI::InputInt("m_iUnitDescribe", &m_iUnitDescribe);

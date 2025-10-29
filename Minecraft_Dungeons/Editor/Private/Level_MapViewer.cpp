@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "Level_MapViewer.h"
 #include "GameInstance.h"
-#include "Information.h"
+#include "InfoInstance.h"
 #include "Chunk.h"
 #include "Chunk_Block.h"
 #include "Chunk_Terrain.h"
@@ -44,13 +44,13 @@ void CLevel_MapViewer::Render_Welcome()
 	static _bool bWelcome = true;
 	if (bWelcome) {
 		GUI::Begin("option");
-		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		GUI::InputText("SavePath", CInfoInstance::GetInstance()->m_szMapName, _MAX_PATH);
 		if (GUI::Button("Load Json")) {
 			bWelcome = false;
 			_char szPath[MAX_PATH] = {};
-			strcpy_s(szPath, CInformation::GetInstance()->m_szLevelPaths[0]);
+			strcpy_s(szPath, CInfoInstance::GetInstance()->m_szLevelPaths[0]);
 			strcat_s(szPath, m_szLevelName);
-			CInformation::GetInstance()->DecodeJson_Level(szPath);
+			CInfoInstance::GetInstance()->DecodeJson_Level(szPath);
 			Ready_Maps();
 		}
 		if (GUI::Button("Load Chunk")) {
@@ -100,7 +100,7 @@ void CLevel_MapViewer::KeyInput() {
 
 void CLevel_MapViewer::Ready_Maps()
 {
-	map<_string, ObjectGroupMember>* pMember = &CInformation::GetInstance()->m_ObjectGroupMember;
+	map<_string, ObjectGroupMember>* pMember = &CInfoInstance::GetInstance()->m_ObjectGroupMember;
 	for (map<_string, ObjectGroupMember>::iterator iter = (*pMember).begin(); iter != (*pMember).end(); ++iter) {
 		CChunk::CHUNK_DESC chunkDesc = {};
 		// Terrain
@@ -138,7 +138,7 @@ void CLevel_MapViewer::Ready_Maps()
 		// Block
 		{
 			vector<BLOCKINFO> vBlockContainer = {};
-			CInformation::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
+			CInfoInstance::GetInstance()->Parse_Blocks((*iter).second, vBlockContainer);
 			CChunk_Block::CHUNKBLOCK_DESC Desc = {};
 			Desc.pParentTransform = nullptr;
 			Desc.vBlockContainer = vBlockContainer;
@@ -182,8 +182,8 @@ void CLevel_MapViewer::Ready_Maps()
 
 HRESULT CLevel_MapViewer::SaveAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),
@@ -221,7 +221,7 @@ HRESULT CLevel_MapViewer::Describe_SelectedChunk()
 	GUI::Begin("Selected_Chunk");
 	if (nullptr != m_pSelectedChunk) {
 		m_pSelectedChunk->Describe_Entity();
-		GUI::InputText("SavePath", CInformation::GetInstance()->m_szMapName, _MAX_PATH);
+		GUI::InputText("SavePath", CInfoInstance::GetInstance()->m_szMapName, _MAX_PATH);
 		if (GUI::Button("Add_CombinedGroup")) {
 			m_CombinedChunk.push_back(m_pSelectedChunk);
 		}
@@ -286,32 +286,16 @@ HRESULT CLevel_MapViewer::Ready_Layer_Lights(const _wstring& strLayerTag)
 	LightDesc.vSpecular = _float4(1.f, 1.f, 1.f, 1.f);
 	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
 
-	m_pGameInstance->Add_Light(LightDesc);
-
-	LightDesc.eType = LIGHT::POINT;
-	LightDesc.vDiffuse = _float4(1.f, 0.0f, 0.f, 1.f);
-	LightDesc.vAmbient = _float4(0.4f, 0.2f, 0.2f, 1.f);
-	LightDesc.vSpecular = LightDesc.vDiffuse;
-	LightDesc.vPosition = _float4(20.f, 5.f, 20.f, 1.f);
-	LightDesc.fRange = 10.f;
-
-	m_pGameInstance->Add_Light(LightDesc);
-
-	LightDesc.eType = LIGHT::POINT;
-	LightDesc.vDiffuse = _float4(0.f, 1.f, 0.f, 1.f);
-	LightDesc.vAmbient = _float4(0.2f, 0.4f, 0.2f, 1.f);
-	LightDesc.vSpecular = LightDesc.vDiffuse;
-	LightDesc.vPosition = _float4(30.f, 5.f, 20.f, 1.f);
-	LightDesc.fRange = 10.f;
-
-	m_pGameInstance->Add_Light(LightDesc);
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
 HRESULT CLevel_MapViewer::LoadAsBinary()
 {
-	_string temp = CInformation::GetInstance()->m_szMapSavePath[0];
-	temp.append(CInformation::GetInstance()->m_szMapName);
+	_string temp = CInfoInstance::GetInstance()->m_szMapSavePath[0];
+	temp.append(CInfoInstance::GetInstance()->m_szMapName);
 	temp.append(".bin");
 	_wstring wstrPath = CMyTools::ToWstring(temp);
 	HANDLE	hFile = CreateFile(wstrPath.c_str(),

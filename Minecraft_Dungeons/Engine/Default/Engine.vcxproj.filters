@@ -160,9 +160,6 @@
     <Filter Include="00.System\99.Base">
       <UniqueIdentifier>{13ed04c0-0413-41e2-95e7-3483659306c3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\04.State\00.Manager">
-      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\06.Navigation">
       <UniqueIdentifier>{1d73aff3-0631-4440-9c2d-25216b3f8bd2}</UniqueIdentifier>
     </Filter>
@@ -232,11 +229,44 @@
     <Filter Include="01.Utility\05.Light\Manager">
       <UniqueIdentifier>{e35210db-78a4-488f-b70e-18020a90894d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02.Element\02.GameObject\EffectObject">
-      <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02.Element\03.Component\02.VIBuffer\Trail">
       <UniqueIdentifier>{e37e7276-32a8-4dcf-b786-f9d14cbdc4a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup">
+      <UniqueIdentifier>{f579c5cf-bdbc-437f-9340-3ce316f82e0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup\EffectPart">
+      <UniqueIdentifier>{e928d40a-e383-413f-a777-b915822d1436}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts">
+      <UniqueIdentifier>{ad8b0138-ad5f-432c-a7b7-c6fa4dfcd3b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts\BuffPart">
+      <UniqueIdentifier>{09fed0dc-2d8d-42fc-bdf1-af178494ebea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\Parts\FSMPart">
+      <UniqueIdentifier>{bce7f2f0-4c2f-4177-a430-8f2972f72c06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\02.GameObject\EffectGroup\ParticlePart">
+      <UniqueIdentifier>{57340090-a935-422a-b57c-fa6d55ec1416}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance">
+      <UniqueIdentifier>{20247872-d59f-472f-b858-24f84213dc81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Mesh">
+      <UniqueIdentifier>{b54e272d-4934-4097-a22e-cd87d589dbc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Rect">
+      <UniqueIdentifier>{0b2674f9-f261-4b54-9e71-7a62961031f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\02.VIBuffer\Instance\Point">
+      <UniqueIdentifier>{95b14741-0494-429e-82c8-7f6dc04adb0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01.Utility\06.Shadow">
+      <UniqueIdentifier>{bc4fdd5a-85b8-4a63-a503-4d27d80b1372}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02.Element\03.Component\05.Model\CapturedModel">
+      <UniqueIdentifier>{3ffc101f-63ec-44bc-99d5-c56d9a17f285}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -753,8 +783,8 @@
     <ClInclude Include="..\Public\State.h">
       <Filter>02.Element\04.State</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\FSM.h">
-      <Filter>02.Element\04.State\00.Manager</Filter>
+    <ClInclude Include="..\Public\FSMPart.h">
+      <Filter>02.Element\02.GameObject\Parts\FSMPart</Filter>
     </ClInclude>
     <ClInclude Include="..\Public\Light_Manager.h">
       <Filter>01.Utility\05.Light\Manager</Filter>
@@ -819,7 +849,34 @@
     <ClInclude Include="..\Public\FontObject_UI.h">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClInclude>
-    <ClInclude Include="..\Public\VIBuffer_Trail.h">
+    <ClInclude Include="..\Public\EffectParts.h">
+      <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup.h">
+      <Filter>02.Element\02.GameObject\EffectGroup</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Shadow.h">
+      <Filter>01.Utility\06.Shadow</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\BuffPart.h">
+      <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\ParticlePart.h">
+      <Filter>02.Element\02.GameObject\EffectGroup\ParticlePart</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance_Point.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\VIBuffer_Instance_Mesh.h">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Model_Capture.h">
+      <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Public\Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
   </ItemGroup>
@@ -968,8 +1025,8 @@
     <ClCompile Include="..\Private\State.cpp">
       <Filter>02.Element\04.State</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\FSM.cpp">
-      <Filter>02.Element\04.State\00.Manager</Filter>
+    <ClCompile Include="..\Private\FSMPart.cpp">
+      <Filter>02.Element\02.GameObject\Parts\FSMPart</Filter>
     </ClCompile>
     <ClCompile Include="..\Private\Light_Manager.cpp">
       <Filter>01.Utility\05.Light\Manager</Filter>
@@ -1034,7 +1091,34 @@
     <ClCompile Include="..\Private\FontObject_UI.cpp">
       <Filter>02.Element\02.GameObject\FontObject\UI</Filter>
     </ClCompile>
-    <ClCompile Include="..\Private\VIBuffer_Trail.cpp">
+    <ClCompile Include="..\Private\EffectParts.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup\EffectPart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Shadow.cpp">
+      <Filter>01.Utility\06.Shadow</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\BuffPart.cpp">
+      <Filter>02.Element\02.GameObject\Parts\BuffPart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\ParticlePart.cpp">
+      <Filter>02.Element\02.GameObject\EffectGroup\ParticlePart</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance_Point.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Point</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\VIBuffer_Instance_Mesh.cpp">
+      <Filter>02.Element\03.Component\02.VIBuffer\Instance\Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Model_Capture.cpp">
+      <Filter>02.Element\03.Component\05.Model\CapturedModel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
   </ItemGroup>

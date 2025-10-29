@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "GameInstance.h"
 #include "State.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "ContainerObject.h"
 
 CState::CState(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

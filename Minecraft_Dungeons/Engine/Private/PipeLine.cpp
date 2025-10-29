@@ -35,6 +35,11 @@ const _float4* CPipeLine::Get_CamPosition()
 	return &m_vCamPosition;
 }
 
+const _vector CPipeLine::Get_CamXMPosition()
+{
+	return XMLoadFloat4(&m_vCamPosition);
+}
+
 void CPipeLine::Update() 
 {
 	for (_uint i = 0; i < ENUM_CLASS(D3DTS::END); ++i)

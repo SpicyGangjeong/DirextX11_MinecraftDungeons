@@ -47,14 +47,13 @@ void CWeapon_Steve::Update(_float fTimeDelta)
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
-
-	m_pTrailCom->Update_Trail(socketMatrix * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
 }
 
 void CWeapon_Steve::Late_Update(_float fTimeDelta)
 {
 	if (*m_pStance == STANCE::STEVE) {
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
@@ -76,8 +75,12 @@ HRESULT CWeapon_Steve::Render()
 		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
 			return E_FAIL;
 		}
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_NormalTexture", aiTextureType_NORMALS, 0))) {
+			return E_FAIL;
+		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
 			return E_FAIL;
 		}
 
@@ -85,23 +88,40 @@ HRESULT CWeapon_Steve::Render()
 			return E_FAIL;
 		}
 	}
-	_float4x4 matIden = {};
-	XMStoreFloat4x4(&matIden, XMMatrixIdentity());
-	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &matIden))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pShaderCom->Begin(1))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTrailCom->Bind_Resources())) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pTrailCom->Render())) {
+	return S_OK;
+}
+HRESULT CWeapon_Steve::Render_Shadow()
+{
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
 		return E_FAIL;
 	}
 
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matView", D3DTS::VIEW))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matProj", D3DTS::PROJ))) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::SHADOW)))) {
+			return E_FAIL;
+		}
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
+
 
 HRESULT CWeapon_Steve::Ready_Components(void* pArg)
 {
@@ -121,11 +141,7 @@ HRESULT CWeapon_Steve::Ready_Components(void* pArg)
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
-		&m_pShaderCom, m_pGameInstance->Find_Effects(FX_MESH)))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(Add_Component<CVIBuffer_Trail>("Main_CVIBuffer_Trail", g_iStaticLevel, &m_pTrailCom))) {
+		&m_pShaderCom, m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -160,10 +176,10 @@ CWeapon_Steve* CWeapon_Steve::Create(ID3D11Device* pDevice, ID3D11DeviceContext*
 
 	return pInstance;
 }
-CWeapon_Steve* CWeapon_Steve::Clone(void* pArg, class CGameObject* pOWner)
+CWeapon_Steve* CWeapon_Steve::Clone(void* pArg, class CGameObject* pOwner)
 {
 	CWeapon_Steve* pInstance = new CWeapon_Steve(*this);
-	pInstance->m_pOwner = pOWner;
+	pInstance->m_pOwner = pOwner;
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Cloned : CWeapon_Steve");
@@ -177,7 +193,6 @@ void CWeapon_Steve::Free()
 {
 	__super::Free();
 
-	SAFE_RELEASE(m_pTrailCom);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
 }

@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Key_Manager.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CKey_Manager::CKey_Manager()
 {

@@ -4,6 +4,7 @@
 #include "GamePlayCanvas.h"
 #include "Player.h"
 #include "RedStoneMonstrosity.h"
+#include "SkyBox.h"
 #include "Level_Loading.h"
 #include "Camera_Gaze.h"
 #include "Layer.h"
@@ -49,9 +50,6 @@ HRESULT CLevel_Final::Initialize(void* pArg)
 		return E_FAIL;
 	}
 	if (FAILED(Ready_TriggerBox())) {
-		return E_FAIL;
-	}
-	if (FAILED(Ready_Layer_Camera())) {
 		return E_FAIL;
 	}
 	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
@@ -121,6 +119,17 @@ HRESULT CLevel_Final::Render()
 
 HRESULT CLevel_Final::Ready_Lights()
 {
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 0.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 0.f);
+	LightDesc.vSpecular = _float4(0.f, 0.f, 0.f, 0.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
@@ -180,7 +189,10 @@ HRESULT CLevel_Final::Ready_Layer_UI(const _wstring& strLayerTag)
 }
 HRESULT CLevel_Final::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_BACKGROUND))) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -190,7 +202,7 @@ HRESULT CLevel_Final::Ready_Layer_Effect(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-CLevel_Final* CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
+pair<CLevel*, function<void()>> CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
 {
 	CLevel_Final* pInstance = new CLevel_Final(pDevice, pContext, eLevelID);
 
@@ -200,7 +212,7 @@ CLevel_Final* CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Final::Free()

@@ -88,25 +88,33 @@ public:
 
 #pragma region RENDERER
 	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
+	void Render_PreShadow();
 
 #pragma endregion
 
 #pragma region ASSET_MANAGER
+	HRESULT Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath);
+	vector<_string>* Find_FileNames(const _wstring& wstrFolderKey);
+	_int Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName);
 	HRESULT Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey);
 	HRESULT Render_Font(const _wstring& strFontKey, const _tchar* pText, const _float2& vPosition, _fvector vColorr = XMVectorSet(1.f, 1.f, 1.f, 1.f));
 	HRESULT Load_Cells(const _tchar* pNavigationDataFiles, const _wstring& wstrTextureKey);
 	vector<class CCell*>* Find_Cells(const _wstring& wstrTextureKey);
+	HRESULT Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV);
 	HRESULT Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures);
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
-	HRESULT Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
-	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Effects(const _wstring& wstrEffectKey);
+	HRESULT Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
+	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Shader_Effects(const _wstring& wstrEffectKey);
 	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 #ifdef EDITOR_PROJECT
 	HRESULT Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC* pDesc);
 #endif // EDITOR_PROJECT
-
+	HRESULT Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey);
+	EFFECT_DESC* Find_GamePlay_Effect(const _wstring& wstrEffectKey);
+	HRESULT Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey);
+	PARTICLE_DESC* Find_Particle(const _wstring& wstrParticleKey);
 #pragma endregion
 
 #pragma region KEY_MANAGER
@@ -138,10 +146,11 @@ public:
 	const _float4x4* Get_Transform_Float4x4_Inverse(D3DTS eState);
 	_matrix Get_Transform_Matrix_Inverse(D3DTS eState);
 	const _float4* Get_CamPosition();
+	const _vector Get_CamXMPosition();
 #pragma endregion
 #pragma region LIGHT_MANAGER
-	const LIGHT_DESC* Get_LightDesc(_uint iIndex) const;
-	HRESULT Add_Light(const LIGHT_DESC& LightDesc);
+	HRESULT On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, class CLight** ppOut);
+	HRESULT Off_Light(_uint iLevel, const _wstring& wstrLightKey);
 	HRESULT Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer);
 #pragma endregion
 #pragma region COLLIDER_MANAGER
@@ -156,8 +165,9 @@ public:
 #pragma region RENDERTARGET_MANAGER
 	HRESULT Add_RenderTarget(const _wstring& strRenderTargetKey, _uint iSizeX, _uint iSizeY, DXGI_FORMAT ePixelFormat, const _float4& vClearColor);
 	HRESULT Add_MRT(const _wstring& strMultiRenderTargetKey, const _wstring& strRenderTargetKey);
-	HRESULT Begin_MRT(const _wstring& strMultiRenderTargetKey);
+	HRESULT Begin_MRT(const _wstring& strMultiRenderTargetKey, ID3D11DepthStencilView* pDSV = nullptr);
 	HRESULT End_MRT();
+	HRESULT Copy_RenderTarget(const _wstring& strTargetTag, ID3D11Texture2D* pTexture2D);
 	HRESULT Bind_RenderTarget(const _wstring& strTargetTag, class CShader* pShader, const _char* pConstantName);
 #ifdef _DEBUG
 	HRESULT Ready_RenderTarget_Debug(const _wstring& strTargetTag, _float fX, _float fY, _float fSizeX, _float fSizeY);
@@ -166,9 +176,18 @@ public:
 #pragma endregion
 #pragma region CAMERA_MANAGER
 	HRESULT Clear_Cameras(_uint iLevel);
+	HRESULT Release_Camera(_uint iLevel, const _wstring& wstrCameraKey);
 	HRESULT Add_Camera(_uint iLevel, class CCamera* pCamera, const _wstring& strCameraKey);
 	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority);
+	HRESULT IsBinded_Camera(const _wstring& strCameraKey);
 	const _float* Get_CurrentCameraFar();
+#pragma endregion
+
+#pragma region SHADOW
+	HRESULT Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc);
+	HRESULT Bind_Shadow_Resource(class CShader* pShader, const _char* pConstantName, D3DTS eType) const;
+	const _float4x4* Get_ShadowMatricesPtr();
+	const SHADOW_LIGHT_DESC* Get_ShadowDesc();
 #pragma endregion
 
 private:
@@ -188,6 +207,7 @@ private:
 	class CObstacle_Manager*		m_pObstacle_Manager = { nullptr };
 	class CRenderTarget_Manager*	m_pRenderTarget_Manager = { nullptr };
 	class CCamera_Manager*			m_pCamera_Manager = { nullptr };
+	class CShadow*					m_pShadow = { nullptr };
 #ifdef _DEBUG
 private:
 	_float							m_fTimer_PriorityUpdate = { 0.f };

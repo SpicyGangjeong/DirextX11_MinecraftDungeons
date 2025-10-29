@@ -9,14 +9,16 @@
 #include "UIButton.h"
 #include "UIProgressBar.h"
 #include "Model.h"
+#include "Model_Capture.h"
 #include "Mesh.h"
 #include "Bone.h"
 #include "Animation.h"
 #include "Channel.h"
 #include "VIBuffer_ChunkTerrain.h"
+#include "VIBuffer_Instance_Point.h"
 #include "VIBuffer_CellDot.h"
 #include "Collider.h"
-#include "VIBuffer_Trail.h"
+#include "Trail.h"
 
 NS_BEGIN(Engine)
 class CGameInstance;

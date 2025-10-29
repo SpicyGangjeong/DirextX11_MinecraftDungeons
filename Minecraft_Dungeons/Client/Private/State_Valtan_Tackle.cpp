@@ -2,7 +2,7 @@
 #include "State_Valtan_Tackle.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CState_Valtan_Tackle::CState_Valtan_Tackle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Valtan(pDevice, pContext)
@@ -32,7 +32,7 @@ HRESULT CState_Valtan_Tackle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	m_funcAttackBehavior();
+	m_funcAttackBehavior(fDeltaTime);
 	return S_OK;
 }
 

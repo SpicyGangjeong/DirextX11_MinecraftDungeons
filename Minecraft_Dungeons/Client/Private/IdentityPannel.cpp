@@ -42,7 +42,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -63,7 +63,7 @@ HRESULT CIdentityPannel::Render()
 		if (FAILED(m_pTextureCom_Fog->Bind_ShaderResource(m_pShaderCom, "g_Texture", iFogTextureIndex))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(3))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UVMOVE)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -74,14 +74,14 @@ HRESULT CIdentityPannel::Render()
 		}
 	}
 	{ // Animation_Head
-		XMStoreFloat4((_float4*)&m_matHead.m[3], m_pTransformCom->Get_State(STATE::POSITION));
+		XMStoreFloat4((_float4*)&m_matHead.m[3], m_pTransformCom->Get_State(STATE::POSITION) - XMVectorSet(0.f, 20.f, 0.f, 0.f));
 		if (FAILED(Bind_ShaderResources_Head())) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pTextureCom_Head->Bind_ShaderResource(m_pShaderCom, "g_Texture", 0))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(3))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UVMOVE)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -92,14 +92,14 @@ HRESULT CIdentityPannel::Render()
 		}
 	}
 	{ // BarBackground
-		XMStoreFloat4((_float4*)&m_matBarBackground.m[3], m_pTransformCom->Get_State(STATE::POSITION));
+		XMStoreFloat4((_float4*)&m_matBarBackground.m[3], m_pTransformCom->Get_State(STATE::POSITION) - XMVectorSet(0.f, 40.f, 0.f, 0.f));
 		if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_matBarBackground))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", 1))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -112,6 +112,7 @@ HRESULT CIdentityPannel::Render()
 	{ // HeadMask
 		_uint iMaskIndex = 2 + iRageLevel;
 		m_matMask = m_matHead;
+		m_matMask.m[3][1] -= 10.f;
 		switch (iRageLevel)
 		{
 		case 0:
@@ -129,13 +130,13 @@ HRESULT CIdentityPannel::Render()
 		default:
 			break;
 		}
-		if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_matHead))) {
+		if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_matMask))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pTextureCom_Extra->Bind_ShaderResource(m_pShaderCom, "g_Texture", iMaskIndex))) {
 			return E_FAIL;
 		}
-		if (FAILED(m_pShaderCom->Begin(2))) {
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_POSTEX::UI)))) {
 			return E_FAIL;
 		}
 		if (FAILED(m_pVIBufferCom->Bind_Resources())) {
@@ -154,27 +155,23 @@ HRESULT	CIdentityPannel::Bind_ShaderResources()
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaU", &m_fDeltaU_Fog, sizeof(_float)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_fDeltaV_Fog, sizeof(_float)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_fAspect", &m_fAspect_Fog, sizeof(_float)))) {
+	_uint iTempFloorValue = (_uint)floorf(m_fIndexU_Fog);
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &iTempFloorValue, sizeof(_uint)))) {
 		return E_FAIL;
 	}
-	m_iIndexU_Fog++;
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &m_iIndexU_Fog, sizeof(_float)))) {
+	iTempFloorValue = (_uint)floorf(m_fIndexV_Fog);
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &iTempFloorValue, sizeof(_uint)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &m_iIndexV_Fog, sizeof(_float)))) {
-		return E_FAIL;
-	}
-	if (m_iIndexU_Fog >= m_iLoadingMax_Fog) {
-		m_iIndexU_Fog = 0;
+	m_fIndexU_Fog += 0.3f;
+	if (m_fIndexU_Fog >= m_iLoadingMax_Fog) {
+		m_fIndexU_Fog = 0;
 	}
 	return S_OK;
 }
@@ -183,28 +180,23 @@ HRESULT CIdentityPannel::Bind_ShaderResources_Head()
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_matHead))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
-		return E_FAIL;
-	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaU", &m_fDeltaU_Head, sizeof(_float)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_fDeltaV_Head, sizeof(_float)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_fAspect", &m_fAspect_Head, sizeof(_float)))) {
+	_uint iTempFloorValue = (_uint)floorf(m_fIndexU_Head);
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &iTempFloorValue, sizeof(_uint)))) {
 		return E_FAIL;
 	}
-	m_iIndexU_Head++;
-	//GUI::DragInt("Head", &m_iIndexU_Head);
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &m_iIndexU_Head, sizeof(_float)))) {
+	iTempFloorValue = (_uint)floorf(m_fIndexV_Head);
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &iTempFloorValue, sizeof(_uint)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &m_iIndexV_Head, sizeof(_float)))) {
-		return E_FAIL;
-	}
-	if (m_iIndexU_Head >= m_iLoadingMax_Head) {
-		m_iIndexU_Head = 0;
+	m_fIndexU_Head += 0.3f;
+	if (m_fIndexU_Head >= m_iLoadingMax_Head) {
+		m_fIndexU_Head = 0;
 	}
 	return S_OK;
 }
@@ -234,7 +226,7 @@ HRESULT			CIdentityPannel::Ready_Components(void* pArg)
 	}
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 		&m_pShaderCom,
-		m_pGameInstance->Find_Effects(FX_POSTEX)))) {
+		m_pGameInstance->Find_Shader_Effects(FX_POSTEX)))) {
 		return E_FAIL;
 	}
 
@@ -261,31 +253,30 @@ HRESULT	CIdentityPannel::Initialize(void* pArg)
 
 	m_fDeltaU_Fog = 1.f / 40.f;
 	m_fDeltaV_Fog = 1.f / 1.f;
-	m_fAspect_Fog = 12000.f / 300.f;
-	m_iIndexU_Fog = 0;
-	m_iIndexV_Fog = 0;
+	m_fIndexU_Fog = 0;
+	m_fIndexV_Fog = 0;
 
 	m_fDeltaU_Head = 1.f / 23.f;
 	m_fDeltaV_Head = 1.f / 1.f;
-	m_fAspect_Head = 2300.f / 100.f;
-	m_iIndexU_Head = 0;
-	m_iIndexV_Head = 0;
+	m_fIndexU_Head = 0;
+	m_fIndexV_Head = 0;
+
 	XMStoreFloat4x4(&m_matHead, XMMatrixIdentity());
 	XMStoreFloat4x4(&m_matBarBackground, XMMatrixIdentity());
 	m_matHead._11 = 100.f * 0.75f;
 	m_matHead._22 = 152.f * 0.75f;
-	m_matBarBackground._11 = 192.f * 0.75f;
-	m_matBarBackground._22 = 176.f * 0.75f;
+	m_matBarBackground._11 = 192.f * 0.65f;
+	m_matBarBackground._22 = 176.f * 0.65f;
 	return S_OK;
 }
 HRESULT			CIdentityPannel::Organize_UI()
 {
 	{
 		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 113.f;
-		UIDesc.fSizeY = 52.f;
+		UIDesc.fSizeX = 113.f * 0.65f;
+		UIDesc.fSizeY = 52.f * 0.65f;
 		UIDesc.fX = 0.f;
-		UIDesc.fY = -m_fY;
+		UIDesc.fY = -m_fY + 15.f;
 		UIDesc.fSpeedPerSec = 5.f;
 		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CIdentityProgressBar>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {

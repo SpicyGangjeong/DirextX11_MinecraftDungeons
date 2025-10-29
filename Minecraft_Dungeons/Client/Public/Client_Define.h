@@ -22,3 +22,7 @@ using namespace Client;
 
 extern HINSTANCE g_hInstance;
 extern HWND g_hWnd;
+
+#ifdef _DEBUG
+extern float g_fTimeMult;
+#endif // _DEBUG

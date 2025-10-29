@@ -21,6 +21,7 @@ public:
 	HRESULT Update(_float fTimeDelta);
 
 	_float	Modify_Stat(_uint iType, _float fVariation);
+	_float	Get_Stat(_uint iType);
 	void	Set_Stat(_uint iType, _float fVariation);
 
 	_uint	Get_SkillSerialCode(_uint iDestSlot);

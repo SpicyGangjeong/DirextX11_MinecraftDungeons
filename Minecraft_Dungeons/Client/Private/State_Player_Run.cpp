@@ -5,7 +5,7 @@
 #include "InfoInstance.h"
 #include "Camera_Gaze.h"
 #include "Layer.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "Player.h"
 
 CState_Player_Run::CState_Player_Run(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -73,6 +73,14 @@ HRESULT CState_Player_Run::Exit()
 	m_iAdditionalAnimIndexOffset.first = 0;
 	m_iAdditionalAnimIndexOffset.second = 0;
 	return S_OK;
+}
+
+void CState_Player_Run::Set_Destination(_float3 vDestination)
+{
+	m_vDestination = vDestination;
+
+	_vector vDir = XMVectorSetY(XMLoadFloat3(&m_vDestination), XMVectorGetY(m_pTransform->Get_State(STATE::POSITION)));
+	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
 }
 
 void CState_Player_Run::Move(_float fDeltaTime)

@@ -57,6 +57,10 @@ _float CAnimation::Get_AnimProgressRatio()
 {
 	return (m_fCurrentTrackPosition / m_fDuration);
 }
+_float CAnimation::Get_AnimEstimatedDuration()
+{
+	return m_fDuration / m_TickPerSeconds[0];
+}
 _int CAnimation::Get_AnimProgressPostion(const _char* pAnimChannelName)
 {
 	for (_int iIndex = 0; iIndex < m_Channels.size(); ++iIndex) {

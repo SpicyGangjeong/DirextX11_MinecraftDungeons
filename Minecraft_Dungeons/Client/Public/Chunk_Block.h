@@ -23,6 +23,8 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Blur() override;
+	virtual HRESULT Render_Shadow() override;
 public:
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 

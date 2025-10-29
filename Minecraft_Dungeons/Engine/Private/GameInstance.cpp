@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "GameInstance.h"
-
+#include "Shadow.h"
 #include "Prototype_Manager.h"
 #include "GameObject_Manager.h"
 #include "Graphic_Device.h"
@@ -84,7 +84,7 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	if (nullptr == m_pPipeLine) {
 		return E_FAIL;
 	}
-	m_pLight_Manager = CLight_Manager::Create();
+	m_pLight_Manager = CLight_Manager::Create(EngineDesc.iNumLevels);
 	if (nullptr == m_pLight_Manager) {
 		return E_FAIL;
 	}
@@ -98,6 +98,10 @@ HRESULT CGameInstance::Initialize_Engine(const ENGINE_DESC& EngineDesc, ID3D11De
 	}
 	m_pCamera_Manager = CCamera_Manager::Create(*ppDevice, *ppContext, EngineDesc.iNumLevels);
 	if (nullptr == m_pCamera_Manager) {
+		return E_FAIL;
+	}
+	m_pShadow = CShadow::Create();
+	if (nullptr == m_pShadow) {
 		return E_FAIL;
 	}
 
@@ -142,6 +146,7 @@ void CGameInstance::Clear_Resources(_uint iLevelIndex)
 	m_pPrototype_Manager->Clear_Resource(iLevelIndex);
 	m_pCamera_Manager->Clear_Cameras(iLevelIndex);
 	m_pObject_Manager->Clear(iLevelIndex);
+	m_pLight_Manager->Change_Level(iLevelIndex);
 }
 
 _float CGameInstance::Random_Normal()
@@ -248,8 +253,8 @@ void CGameInstance::Present_TimeCost() const
 	static int values_offset = 0;
 	static double refresh_time = 0.0;
 	if (refresh_time == 0.0)
-		refresh_time = ImGui::GetTime();
-	while (refresh_time < ImGui::GetTime()) // Create data at fixed 60 Hz rate for the demo
+		refresh_time = GUI::GetTime();
+	while (refresh_time < GUI::GetTime()) // Create data at fixed 60 Hz rate for the demo
 	{
 		values[values_offset] = m_fTimer_FrameCount;
 		values_offset = (values_offset + 1) % IM_ARRAYSIZE(values);
@@ -262,7 +267,33 @@ void CGameInstance::Present_TimeCost() const
 		average /= (float)IM_ARRAYSIZE(values);
 		char overlay[32];
 		sprintf_s(overlay, "avg %f", average);
-		ImGui::PlotLines("FrameCount", values, IM_ARRAYSIZE(values), values_offset, overlay, 0.f, 1.f / 60.f, ImVec2(0, 80.0f));
+
+		float minY = 0.f;
+		float maxY = 0.025f;
+		//float threshold = 166.f / 250.f; // 약 0.664f
+		ImVec2 graph_size(0, 80.0f);
+		ImVec2 start_pos = GUI::GetCursorScreenPos();
+
+		GUI::PlotLines("##FrameCount", values, IM_ARRAYSIZE(values), values_offset,
+			overlay, minY, maxY, ImVec2(0, 80.0f));
+
+		// PlotLines의 실제 표시 영역 가져오기
+		ImVec2 plot_min = GUI::GetItemRectMin();
+		ImVec2 plot_max = GUI::GetItemRectMax();
+
+		// 기준선 (60FPS)
+		float threshold = 1.0f / 60.0f; // 0.0166초
+		float normalized = (threshold - minY) / (maxY - minY);
+		float y = plot_max.y - normalized * (plot_max.y - plot_min.y);
+
+		// 빨간 선 그리기
+		ImDrawList* draw_list = GUI::GetWindowDrawList();
+		draw_list->AddLine(
+			ImVec2(plot_min.x, y),
+			ImVec2(plot_max.x, y),
+			IM_COL32(255, 0, 0, 255),
+			2.0f
+		);
 	}
 	{
 		GUI::Text("%f\t%f", GUI::GetIO().Framerate, GUI::GetIO().DeltaTime);
@@ -313,7 +344,22 @@ HRESULT CGameInstance::Add_RenderGroup(RENDER eRenderGroup, CGameObject* pRender
 {
 	return m_pRenderer->Add_RenderGroup(eRenderGroup, pRenderObject, vPos, fCullRadius);
 }
-
+void CGameInstance::Render_PreShadow()
+{
+	m_pRenderer->Render_PreShadow();
+}
+HRESULT CGameInstance::Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath)
+{
+	return m_pAsset_Manager->Load_FileNames(wstrFolderKey, pFolderPath);
+}
+vector<_string>* CGameInstance::Find_FileNames(const _wstring& wstrFolderKey)
+{
+	return m_pAsset_Manager->Find_FileNames(wstrFolderKey);
+}
+_int CGameInstance::Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName)
+{
+	return m_pAsset_Manager->Get_FileNamesIndex(wstrFolderKey, pFileName);
+}
 HRESULT CGameInstance::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
 	return m_pAsset_Manager->Load_Font(pFontFilePath, wstrFontKey);
@@ -332,6 +378,10 @@ vector<CCell*>* CGameInstance::Find_Cells(const _wstring& wstrTextureKey)
 {
 	return m_pAsset_Manager->Find_Cells(wstrTextureKey);
 }
+HRESULT CGameInstance::Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV)
+{
+	return m_pAsset_Manager->Load_SRV(szPath, ppSRV);
+}
 HRESULT CGameInstance::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, _wstring wstrTextureKey, _uint iNumTextures)
 {
 	return m_pAsset_Manager->Load_Texture(eType, pTextureFilePath, wstrTextureKey, iNumTextures);
@@ -342,14 +392,14 @@ vector<ID3D11ShaderResourceView*>* CGameInstance::Find_Textures(_wstring wstrTex
 	return m_pAsset_Manager->Find_Textures(wstrTextureKey);
 }
 
-HRESULT CGameInstance::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+HRESULT CGameInstance::Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
-	return m_pAsset_Manager->Load_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
+	return m_pAsset_Manager->Load_Shader_Effects(pShaderFilePath, wstrEffectKey, pElements, iNumElements);
 }
 
-pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Effects(const _wstring& wstrEffectKey)
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Shader_Effects(const _wstring& wstrEffectKey)
 {
-	return m_pAsset_Manager->Find_Effects(wstrEffectKey);
+	return m_pAsset_Manager->Find_Shader_Effects(wstrEffectKey);
 }
 
 HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
@@ -370,8 +420,24 @@ HRESULT CGameInstance::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC*
 {
 	return m_pAsset_Manager->Load_Model_Desc(wstrModelKey, pDesc);
 }
-
 #endif
+HRESULT CGameInstance::Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey)
+{
+	return m_pAsset_Manager->Load_GamePlay_Effect(pEffectFilePath, wstrEffectKey);
+}
+EFFECT_DESC* CGameInstance::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
+{
+	return m_pAsset_Manager->Find_GamePlay_Effect(wstrEffectKey);
+}
+
+HRESULT CGameInstance::Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey)
+{
+	return m_pAsset_Manager->Load_Particle(pParticleFilePath, wstrParticleKey);
+}
+PARTICLE_DESC* CGameInstance::Find_Particle(const _wstring& wstrParticleKey)
+{
+	return m_pAsset_Manager->Find_Particle(wstrParticleKey);
+}
 bool		CGameInstance::Key_Pressing(int _iKey)
 {
 	if (NOT(GUI::IsWindowFocused(ImGuiFocusedFlags_AnyWindow))) {
@@ -495,15 +561,17 @@ const _float4* CGameInstance::Get_CamPosition()
 {
 	return m_pPipeLine->Get_CamPosition();
 }
-
-const LIGHT_DESC* CGameInstance::Get_LightDesc(_uint iIndex) const
+const _vector CGameInstance::Get_CamXMPosition() 
 {
-	return m_pLight_Manager->Get_LightDesc(iIndex);
+	return m_pPipeLine->Get_CamXMPosition();
 }
-
-HRESULT CGameInstance::Add_Light(const LIGHT_DESC& LightDesc)
+HRESULT CGameInstance::On_Light(_uint iLevel, const _wstring& wstrLightKey, const LIGHT_DESC& LightDesc, CLight** ppOut)
 {
-	return m_pLight_Manager->Add_Light(LightDesc);
+	return m_pLight_Manager->On_Light(iLevel, wstrLightKey, LightDesc, ppOut);
+}
+HRESULT CGameInstance::Off_Light(_uint iLevel, const _wstring& wstrLightKey)
+{
+	return m_pLight_Manager->Off_Light(iLevel, wstrLightKey);
 }
 
 HRESULT CGameInstance::Render_Lights(class CShader* pShader, class CVIBuffer* pVIBuffer)
@@ -539,14 +607,20 @@ HRESULT CGameInstance::Add_MRT(const _wstring& strMultiRenderTargetKey, const _w
 {
 	return m_pRenderTarget_Manager->Add_MRT(strMultiRenderTargetKey, strRenderTargetKey);
 }
-HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey)
+HRESULT CGameInstance::Begin_MRT(const _wstring& strMultiRenderTargetKey, ID3D11DepthStencilView* pDSV)
 {
-	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey);
+	return m_pRenderTarget_Manager->Begin_MRT(strMultiRenderTargetKey, pDSV);
 }
 HRESULT CGameInstance::End_MRT()
 {
 	return m_pRenderTarget_Manager->End_MRT();
 }
+
+HRESULT CGameInstance::Copy_RenderTarget(const _wstring& strTargetTag, ID3D11Texture2D* pTexture2D)
+{
+	return m_pRenderTarget_Manager->Copy_RenderTarget(strTargetTag, pTexture2D);
+}
+
 HRESULT CGameInstance::Bind_RenderTarget(const _wstring& strTargetTag, CShader* pShader, const _char* pConstantName)
 {
 	return m_pRenderTarget_Manager->Bind_RenderTarget(strTargetTag, pShader, pConstantName);
@@ -570,19 +644,48 @@ HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
 {
 	return m_pCamera_Manager->Clear_Cameras(iLevel);
 }
+HRESULT CGameInstance::Release_Camera(_uint iLevel, const _wstring& wstrCameraKey)
+{
+	return m_pCamera_Manager->Release_Camera(iLevel, wstrCameraKey);
+}
 HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
 	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey, bIgnorePriority);
+}
+HRESULT CGameInstance::IsBinded_Camera(const _wstring& strCameraKey)
+{
+	return m_pCamera_Manager->IsBinded_Camera(strCameraKey);
 }
 const _float* CGameInstance::Get_CurrentCameraFar()
 {
 	return m_pCamera_Manager->Get_CurrentCameraFar();
 }
 
+HRESULT CGameInstance::Ready_Shadow_Light(const SHADOW_LIGHT_DESC& Desc)
+{
+	return m_pShadow->Ready_Shadow_Light(Desc);
+}
+
+HRESULT CGameInstance::Bind_Shadow_Resource(CShader* pShader, const _char* pConstantName, D3DTS eType) const
+{
+	return m_pShadow->Bind_Shadow_Resource(pShader, pConstantName, eType);
+}
+
+const _float4x4* CGameInstance::Get_ShadowMatricesPtr()
+{
+	return m_pShadow->Get_ShadowMatricesPtr();
+}
+
+const SHADOW_LIGHT_DESC* CGameInstance::Get_ShadowDesc()
+{
+	return m_pShadow->Get_ShadowDesc();
+}
+
 void CGameInstance::Release_Engine()
 {
 	DestroyInstance();
 
+	SAFE_RELEASE(m_pShadow);
 	SAFE_RELEASE(m_pCamera_Manager);
 	SAFE_RELEASE(m_pRenderTarget_Manager);
 	SAFE_RELEASE(m_pObstacle_Manager);

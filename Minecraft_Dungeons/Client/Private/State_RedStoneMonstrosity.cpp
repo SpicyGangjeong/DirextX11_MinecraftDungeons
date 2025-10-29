@@ -3,7 +3,7 @@
 #include "Body_RedStoneMonstrosity.h"
 #include "RedStoneMonstrosity.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 
 CState_RedStoneMonstrosity::CState_RedStoneMonstrosity(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -46,7 +46,7 @@ HRESULT CState_RedStoneMonstrosity::Initialize(void* pArg)
 	m_pOwner = pDesc->pOwner;
 	m_pTargetDistance = pDesc->fTargetDistance;
 	m_pOwnerHp = pDesc->iOwnerHp;
-	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
+	m_pFSM = m_pOwner->Find_PartObject<CFSMPart>("FSM");
 	{
 		CBody_RedStoneMonstrosity* m_pBody_RedStoneMonstrosity = m_pOwner->Find_PartObject<CBody_RedStoneMonstrosity>("Body_RedStoneMonstrosity");
 		m_pModel = m_pBody_RedStoneMonstrosity->Find_Component<CModel>("Main_CModel");

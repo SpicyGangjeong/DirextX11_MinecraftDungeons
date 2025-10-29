@@ -16,17 +16,17 @@ public:
 	virtual HRESULT Render();
 
 protected:
-	ID3D11Buffer*					m_pVB = { nullptr };
-	ID3D11Buffer*					m_pIB = { nullptr };
-	_float3*						m_pVertexPositions = {};
-	_uint*							m_pIndices = {};
-	_uint							m_iNumVertexBuffers = {};
-	_uint							m_iNumVertices = {};
-	_uint							m_iVertexStride = {};
-	_uint							m_iNumIndices = {};
-	_uint							m_iIndexStride = {};
-	DXGI_FORMAT						m_eIndexFormat = {};
-	D3D11_PRIMITIVE_TOPOLOGY		m_ePrimitive = {};
+	ID3D11Buffer*				m_pVB = { nullptr };
+	ID3D11Buffer*				m_pIB = { nullptr };
+	_float3*					m_pVertexPositions = {};
+	_uint*						m_pIndices = {};
+	_uint						m_iNumVertexBuffers = {};
+	_uint						m_iNumVertices = {};
+	_uint						m_iVertexStride = {};
+	_uint						m_iNumIndices = {};
+	_uint						m_iIndexStride = {};
+	DXGI_FORMAT					m_eIndexFormat = {};
+	D3D11_PRIMITIVE_TOPOLOGY	m_ePrimitive = {};
 
 
 public:

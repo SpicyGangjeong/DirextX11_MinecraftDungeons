@@ -26,14 +26,17 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Blur() override;
+	virtual HRESULT Render_Shadow() override;
 
 private:
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
 
 private:
-	const size_t* m_pParentState = { nullptr };
-	_bool						m_isAnimFinish = { false };
+	const size_t*	m_pParentState = { nullptr };
+	_bool			m_isAnimFinish = { false };
+	_bool			m_bRimLight = { false };
 
 private:
 	HRESULT Ready_Components(void* pArg);

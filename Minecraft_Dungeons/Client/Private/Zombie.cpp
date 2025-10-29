@@ -9,7 +9,7 @@
 #include "State_Monster_Stun.h"
 #include "State_Monster_Run.h"
 #include "Weapon_Bow.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "HitBox.h"
 #include "Marker.h"
 #include "Layer.h"
@@ -43,7 +43,7 @@ HRESULT CZombie::Initialize(void* pArg)
 	Desc.fSpeedPerSec = 10.f;
 	Desc.fRadius = 10.f;
 
-	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE;
+	m_iStateMask = CState_Monster_Basic::MONSTER_BASIC_STATE::NOVELTY;
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
 
@@ -57,13 +57,10 @@ HRESULT CZombie::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	_fmatrix WorldMatrix = XMMatrixAffineTransformation(
-		XMLoadFloat3(&pDesc->vScale),
-		XMVectorZero(),
-		XMQuaternionRotationRollPitchYawFromVector
-		(XMLoadFloat3(&pDesc->vRotationDegree)),
-		XMLoadFloat3(&pDesc->vTranslation));
-	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+	m_pTransformCom->Set_WorldMatrix( // apply
+		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale))*
+		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector))*
+		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
 	return S_OK;
 }
 
@@ -125,6 +122,9 @@ void CZombie::Late_Update(_float fTimeDelta)
 	__super::Late_Update(fTimeDelta);
 	_float4 vPos = {}; XMStoreFloat4(&vPos, m_pTransformCom->Get_State(STATE::POSITION));
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, vPos, m_pTransformCom->Get_Radius());
+	if (true == m_pFSMPart->IsEnable(CState_Monster_Basic::NOVELTY)) {
+		m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, vPos, m_pTransformCom->Get_Radius());
+	}
 	m_pGameInstance->Add_ColliderGroup(m_iCollisionID, m_pColliderCom);
 }
 HRESULT CZombie::Render()
@@ -135,9 +135,14 @@ HRESULT CZombie::Render()
 	return S_OK;
 }
 
+HRESULT CZombie::Render_Blur()
+{
+	return m_pBodyPart->Render_Blur();
+}
+
 void CZombie::OnCollision(CGameObject* pOther)
 {
-	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
+	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX) && NOT(m_pFSMPart->IsEnable(CState_Monster_Basic::NOVELTY))) {
 		Set_Target(pOther);
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
@@ -182,11 +187,11 @@ HRESULT CZombie::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}

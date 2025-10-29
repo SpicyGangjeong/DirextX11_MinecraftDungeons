@@ -10,6 +10,7 @@
 #include "InventorySlot.h"
 #include "VerticalButton.h"
 #include "VerticalSlider.h"
+#include "SkyBox.h"
 #include "Terrain.h"
 #include "DebugCamera.h"
 #include "SkillSlot.h"
@@ -28,16 +29,16 @@
 #include "InfoInstance.h"
 #include "MainApp.h"
 #include "Chunk.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "Chunk_Block.h"
 #include "Player.h"
 #include "Body_Reaper.h"
+#include "Body_CapturePart.h"
 #include "Body_Steve.h"
 #include "Weapon_Steve.h"
 #include "Weapon_Reaper.h"
 #include "Weapon_Bow.h"
 #include "Weapon_Valtan.h"
-#include "Collider_Player.h"
 #include "Camera_Gaze.h"
 #include "RedStoneMonstrosity.h"
 #include "Body_RedStoneMonstrosity.h"
@@ -68,6 +69,32 @@
 #include "ShadowClone.h"
 #include "CamPosition_Valtan.h"
 #include "ValtanNamePannel.h"
+#include "EffectParts.h"
+#include "EffectGroup_ShadowTrap.h"
+#include "State_Player_Drink.h"
+#include "EffectGroup_GlowingBrand.h"
+#include "EffectGroup_Nightmare.h"
+#include "EffectGroup_RageSpear.h"
+#include "EffectGroup_Eclipse_Cadenza.h"
+#include "EffectGroup_SilentSmasher.h"
+#include "EffectGroup_ShadowDot.h"
+#include "EffectGroup_DanceofFury.h"
+#include "EffectGroup_Portal.h"
+#include "EffectGroup_ReviveZone.h"
+#include "EffectGroup_Valtan_Spin.h"
+#include "EffectGroup_Valtan_StrikeField.h"
+#include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Flamed.h"
+#include "EffectGroup_Healed.h"
+#include "EffectGroup_MobSpawner_Spark.h"
+#include "EffectGroup_Player_Attacked.h"
+#include "EffectGroup_Valtan_BackBoneGas.h"
+#include "EffectGroup_Skeleton_Attacked.h"
+#include "EffectGroup_Zombie_Attacked.h"
+#include "ParticlePart.h"
+#include "BuffPart.h"
+#include "Attack_TrailObject.h"
+#include "FirePillar.h"
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
@@ -157,23 +184,27 @@ HRESULT CLoader::Loading_For_Logo()
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxNorTex.hlsl"),
 		FX_NORTEX, VTXNORTEX::Elements, VTXNORTEX::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxMesh.hlsl"),
 		FX_MESH, VTXMESH::Elements, VTXMESH::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxAnimMesh.hlsl"),
 		FX_ANIMMESH, VTXANIMMESH::Elements, VTXANIMMESH::iNumElements))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPointParticle.hlsl"),
+		FX_PARTICLE, VTX_POS_INSTANCE_PARTICLE::Elements, VTX_POS_INSTANCE_PARTICLE::iNumElements))) {
 		return E_FAIL;
 	}
 	D3D11_INPUT_ELEMENT_DESC CombinedDesc[VTXBLOCK::iNumElements + tagCHUNKBLOCK::iNumElements];
 	memcpy(CombinedDesc, VTXBLOCK::Elements, sizeof(VTXBLOCK::Elements));
 	memcpy(CombinedDesc + VTXBLOCK::iNumElements, tagCHUNKBLOCK::Elements, sizeof(tagCHUNKBLOCK::Elements));
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxCube.hlsl"),
 		FX_CUBEMESH, CombinedDesc, VTXBLOCK::iNumElements + tagCHUNKBLOCK::iNumElements))) {
 		return E_FAIL;
 	}
@@ -261,6 +292,34 @@ HRESULT CLoader::Loading_For_GamePlay()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Diffuse/"), TEXT("Diffuse"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Masking/"), TEXT("Masking"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Clipping/"), TEXT("Clipping"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
+		TEXT("../Bin/Resources/Effect/Disolving/"), TEXT("Disolving"), 1))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Clipping"), "../Bin/Resources/Effect/Clipping/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Diffuse"), "../Bin/Resources/Effect/Diffuse/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Masking"), "../Bin/Resources/Effect/Masking/"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_FileNames(TEXT("Disolving"), "../Bin/Resources/Effect/Disolving/"))) {
+		return E_FAIL;
+	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/CubeArray.dds"), TEXT("Cube"), 1))) {
 		return E_FAIL;
@@ -270,7 +329,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/identityreaper%d.dds"), TEXT("IdentityReaper"), 27))) {
+		TEXT("../Bin/Resources/Textures/skybox%d.png"), TEXT("SkyBox"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -279,6 +338,10 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
 		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperFog_%d.png"), TEXT("IdentityReaperFog"), 2))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
+		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.png"), TEXT("Trail"), 20))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -391,17 +454,42 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
 		return E_FAIL;
+	}	
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/SkySphere/fm_d_sphere_001.bin", TEXT("Desc_Sky")))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/FirePillar/FirePillar.bin", TEXT("Desc_FirePillar")))) {
+		return E_FAIL;
 	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Cell.hlsl"),
 		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
 		return E_FAIL;
 	}
 
+	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
+	for (int i = 0; i < EFFECT_VARIATION; ++i) {
+		_string strFileName = "../Bin/Resources/Effect/Elements/" + _string(CInfoInstance::GetInstance()->m_szEffectVariation[i]) + ".efx";
+		if (FAILED(m_pGameInstance->Load_GamePlay_Effect(strFileName.c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[i])))) {
+			return E_FAIL;
+		}
+	}
+	for (int i = 0; i < PARTICLE_VARIATION; ++i) {
+		_string strFileName = "../Bin/Resources/Effect/Particle/Elements/" + _string(CInfoInstance::GetInstance()->m_szParticleVariation[i]) + ".ptc";
+		if (FAILED(m_pGameInstance->Load_Particle(strFileName.c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[i])))) {
+			return E_FAIL;
+		}
+	}
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
-	if (FAILED(m_pGameInstance->Add_Prototype<CFSM>(g_iStaticLevel, CFSM::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(m_pGameInstance->Add_Prototype<CFSMPart>(g_iStaticLevel, CFSMPart::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBuffPart>(g_iStaticLevel, CBuffPart::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CAttack_TrailObject>(g_iStaticLevel, CAttack_TrailObject::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CCamera_Gaze>(g_iStaticLevel, CCamera_Gaze::Create(m_pDevice, m_pContext)))) {
@@ -414,6 +502,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CBody_Steve>(g_iStaticLevel, CBody_Steve::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CBody_CapturePart>(g_iStaticLevel, CBody_CapturePart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CWeapon_Steve>(g_iStaticLevel, CWeapon_Steve::Create(m_pDevice, m_pContext)))) {
@@ -459,9 +550,6 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CChunk_Block>(g_iStaticLevel, CChunk_Block::Create(m_pDevice, m_pContext)))) {
-		return E_FAIL;
-	}
-	if (FAILED(m_pGameInstance->Add_Prototype<CCollider_Player>(g_iStaticLevel, CCollider_Player::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CHitBox>(g_iStaticLevel, CHitBox::Create(m_pDevice, m_pContext)))) {
@@ -513,6 +601,78 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CShadowClone>(g_iStaticLevel, CShadowClone::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CSkyBox>(g_iStaticLevel, CSkyBox::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CFirePillar>(g_iStaticLevel, CFirePillar::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowTrap>(g_iStaticLevel, CEffectGroup_ShadowTrap::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_GlowingBrand>(g_iStaticLevel, CEffectGroup_GlowingBrand::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Nightmare>(g_iStaticLevel, CEffectGroup_Nightmare::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_DanceofFury>(g_iStaticLevel, CEffectGroup_DanceofFury::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_RageSpear>(g_iStaticLevel, CEffectGroup_RageSpear::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Eclipse_Cadenza>(g_iStaticLevel, CEffectGroup_Eclipse_Cadenza::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_SilentSmasher>(g_iStaticLevel, CEffectGroup_SilentSmasher::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ShadowDot>(g_iStaticLevel, CEffectGroup_ShadowDot::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Portal>(g_iStaticLevel, CEffectGroup_Portal::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_ReviveZone>(g_iStaticLevel, CEffectGroup_ReviveZone::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CEffectGroup_Valtan_HammerFall::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_Spin>(g_iStaticLevel, CEffectGroup_Valtan_Spin::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_StrikeField>(g_iStaticLevel, CEffectGroup_Valtan_StrikeField::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Flamed>(g_iStaticLevel, CEffectGroup_Flamed::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Healed>(g_iStaticLevel, CEffectGroup_Healed::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_MobSpawner_Spark>(g_iStaticLevel, CEffectGroup_MobSpawner_Spark::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Zombie_Attacked>(g_iStaticLevel, CEffectGroup_Zombie_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Skeleton_Attacked>(g_iStaticLevel, CEffectGroup_Skeleton_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Player_Attacked>(g_iStaticLevel, CEffectGroup_Player_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_BackBoneGas>(g_iStaticLevel, CEffectGroup_Valtan_BackBoneGas::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CParticlePart>(g_iStaticLevel, CParticlePart::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");

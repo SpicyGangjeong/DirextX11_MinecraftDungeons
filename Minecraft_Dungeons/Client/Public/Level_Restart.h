@@ -26,7 +26,7 @@ private:
 private:
 	LEVEL m_eNextLevel = {};
 public:
-	static CLevel_Restart* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
+	static pair<CLevel*, function<void()>> Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID);
 	virtual void Free() override;
 };
 

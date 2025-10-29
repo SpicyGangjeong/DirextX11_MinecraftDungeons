@@ -28,6 +28,7 @@ private:
 private:
 	virtual void Key_Input()override;
 	void Create_DanceofFuryHitBox(_uint iKeyFrame);
+	void Create_Effect();
 	HRESULT Initialize(void* pArg) override;
 
 public:

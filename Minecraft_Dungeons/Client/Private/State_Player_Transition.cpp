@@ -2,7 +2,7 @@
 #include "State_Player_Transition.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
 
 

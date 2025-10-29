@@ -27,14 +27,15 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Shadow() override;
 
 	_uint* Get_MeshIndexPtr();
 
 private:
-	_uint m_iMeshIndex = { 3 };
-	CModel* m_pModelCom = { nullptr };
-	CShader* m_pShaderCom = { nullptr };
-
+	_uint			m_iMeshIndex = { 3 };
+	CModel*			m_pModelCom = { nullptr };
+	CShader*		m_pShaderCom = { nullptr };
+	_bool			m_bRimLight = { false };
 private:
 	const _float4x4* m_pSocketMatrix = { nullptr };
 

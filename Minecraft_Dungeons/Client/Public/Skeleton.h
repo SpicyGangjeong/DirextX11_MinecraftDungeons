@@ -4,7 +4,7 @@
 #include "Hostile.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
 class CNavigation;
 class CState;
 NS_END
@@ -23,12 +23,13 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
+	virtual HRESULT Render_Blur() override;
 	virtual void OnCollision(CGameObject* pOther = nullptr)override;
 	virtual void OnHit(CGameObject * pOther, CGameObject* pCaller = nullptr)override;
 
 private:
 	unordered_map<size_t, class CState*>	m_pStates = {};
-	class CFSM*				m_pFSMPart = { nullptr };
+	class CFSMPart*				m_pFSMPart = { nullptr };
 	class CBody_Skeleton*	m_pBodyPart = { nullptr };
 	class CWeapon_Bow*		m_pWeaponBowPart = { nullptr };
 	class CHPBoard*			m_pHPBoardPart= { nullptr };

@@ -10,6 +10,8 @@
 #include "Portal.h"
 #include "MobSpawner.h"
 #include "TriggerBox.h"
+#include "FirePillar.h"
+#include "EffectGroup_ReviveZone.h"
 #include "FixedCamera_Container.h"
 
 CMarker::CMarker()
@@ -25,6 +27,9 @@ CMarker* CMarker::Create()
 }
 HRESULT CMarker::Ready(vector<CCell*>* pCells, const vector<CTriggerBox*>* pTriggerBoxes)
 {
+	if (3 == m_Desc.iUnitCode && 1 == m_Desc.iUnitDescribe) {
+		Create_Effect();
+	}
 	m_pCells = new vector<CCell*>(*pCells);
 	vector<CTriggerBox*>::const_iterator iter = pTriggerBoxes->begin();
 	_string strKey = m_Desc.szActiveEventName;
@@ -91,6 +96,10 @@ _bool CMarker::Compare_UnitCode(_int iCode)
 {
 	return m_Desc.iUnitCode == iCode;
 }
+_string CMarker::Get_ActiveEventName()
+{
+	return m_Desc.szActiveEventName;
+}
 HRESULT  CMarker::GenerateMonsters()
 {
 	switch (MONSTER_DESC(m_Desc.iUnitDescribe))
@@ -99,7 +108,7 @@ HRESULT  CMarker::GenerateMonsters()
 		{
 			CSkeleton* pMonster = { nullptr };
 			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+			MarkerDesc.vRotationRPYVector = { 0.f, m_pGameInstance->Random_Float(0.f, XM_2PI), 0.f };
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
@@ -107,13 +116,12 @@ HRESULT  CMarker::GenerateMonsters()
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkeleton>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
-		} 
-		break;
+		} break;
 	case MONSTER_DESC::ZOMBIE:
 		{
 			CZombie* pMonster = { nullptr };
 			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-			MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+			MarkerDesc.vRotationRPYVector = { 0.f, m_pGameInstance->Random_Float(0.f, XM_2PI), 0.f };
 			MarkerDesc.vScale = m_Desc.vScale;
 			MarkerDesc.vTranslation = m_Desc.vTranslation;
 			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
@@ -121,34 +129,33 @@ HRESULT  CMarker::GenerateMonsters()
 			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CZombie>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
 				return E_FAIL;
 			}
-		} 
-		break;
+		} break;
 	case MONSTER_DESC::VALTAN:
 		{
-		CValtan* pMonster = { nullptr };
-		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-		MarkerDesc.vScale = m_Desc.vScale;
-		MarkerDesc.vTranslation = m_Desc.vTranslation;
-		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = m_pCells; m_bParsed = true;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-			return E_FAIL;
-		}
+			CValtan* pMonster = { nullptr };
+			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+			MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
+			MarkerDesc.vScale = m_Desc.vScale;
+			MarkerDesc.vTranslation = m_Desc.vTranslation;
+			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+			MarkerDesc.pCells = m_pCells; m_bParsed = true;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CValtan>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+				return E_FAIL;
+			}
 		} break;
 	case MONSTER_DESC::MOBSPAWNER:
-	{
-		CMobSpawner* pMonster = { nullptr };
-		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
-		MarkerDesc.vScale = m_Desc.vScale;
-		MarkerDesc.vTranslation = m_Desc.vTranslation;
-		MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
-		MarkerDesc.pCells = m_pCells; m_bParsed = true;
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMobSpawner>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
-			return E_FAIL;
-		}
-	}  break;
+		{
+			CMobSpawner* pMonster = { nullptr };
+			CMarker::MARKER_PARSE_DESC MarkerDesc = {};
+			MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
+			MarkerDesc.vScale = m_Desc.vScale;
+			MarkerDesc.vTranslation = m_Desc.vTranslation;
+			MarkerDesc.iCurrentCellIndex = m_Desc.iCellIndex;
+			MarkerDesc.pCells = m_pCells; m_bParsed = true;
+			if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CMobSpawner>(g_iStaticLevel, NEXT_LEVEL, LAYER_MONSTER, &MarkerDesc, nullptr, (CGameObject**)(&pMonster)))) {
+				return E_FAIL;
+			}
+		}  break;
 	case MONSTER_DESC::REDSTONEMONSTROSITY:
 		{
 
@@ -160,6 +167,68 @@ HRESULT  CMarker::GenerateMonsters()
 }
 HRESULT  CMarker::GenerateProps()
 {
+	switch (m_Desc.iUnitDescribe)
+	{
+	case 0:
+	{
+		LIGHT_DESC LightDesc = {};
+		LightDesc.eType = LIGHT::POINT;
+		LightDesc.fRange = 10.f;
+		LightDesc.vDiffuse = { 0.8f, 0.4f, 0.2f, 0.f };
+		LightDesc.vAmbient = { 1.f, 1.f, 1.f, 0.f };
+		LightDesc.vSpecular = { 0.5f, 0.25f, 0.08f, 0.f };
+		LightDesc.vPosition = { m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z, 1.f };
+		LightDesc.fRange = 5.f;/* 6.f;*/
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
+			return E_FAIL;
+		}
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex), LightDesc, nullptr))) {
+			return E_FAIL;
+		}
+	} break;
+	case 1:
+	{
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
+			return E_FAIL;
+		}
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex)))) {
+			return E_FAIL;
+		}
+	} break;
+	case 2:
+	{
+		LIGHT_DESC LightDesc = {};
+		LightDesc.eType = LIGHT::POINT;
+		LightDesc.fRange = 10.f;
+		LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0x11683dff);
+		LightDesc.vAmbient = { 1.f, 1.f, 1.f, 0.f };
+		LightDesc.vSpecular = { 0.f, 0.f, 0.f, 0.f };
+		LightDesc.vPosition = { m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z, 1.f };
+		LightDesc.fRange = 10.f;
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
+			return E_FAIL;
+		}
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Final_Torch_Light") + CMyTools::ToWstring(strLightIndex), LightDesc, nullptr))) {
+			return E_FAIL;
+		}
+
+		CGameObject* pFirePillar = nullptr;
+		m_pGameInstance->Add_GameObject_ToLayer<CFirePillar>(g_iStaticLevel, NEXT_LEVEL, LAYER_PROP, nullptr, nullptr, &pFirePillar);
+		CTransform* pTransform = pFirePillar->Find_Component<CTransform>("Main_CTransform");
+		pTransform->Set_State(STATE::POSITION, XMLoadFloat4(&LightDesc.vPosition));
+	} break;
+	default:
+		break;
+	}
 	return S_OK;
 }
 HRESULT  CMarker::GeneratePlayer()
@@ -185,7 +254,7 @@ HRESULT CMarker::GeneratePortal()
 	{
 		CPortal* pPortal = { nullptr };
 		CMarker::MARKER_PARSE_DESC MarkerDesc = {};
-		MarkerDesc.vRotationDegree = m_Desc.vRotationDegree;
+		MarkerDesc.vRotationRPYVector = m_Desc.vRotationDegree;
 		MarkerDesc.vScale = m_Desc.vScale;
 		MarkerDesc.vTranslation = m_Desc.vTranslation;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CPortal>(g_iStaticLevel, NEXT_LEVEL, LAYER_PORTAL, &MarkerDesc, nullptr, (CGameObject**)(&pPortal)))) {
@@ -196,7 +265,9 @@ HRESULT CMarker::GeneratePortal()
 	case 1:
 	{
 		if (CInfoInstance::GetInstance()->IsRestartable()) {
-			GeneratePlayer();
+			if (nullptr == m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)) {
+				GeneratePlayer();
+			}
 		}
 		CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
 	}
@@ -234,6 +305,20 @@ HRESULT  CMarker::GenerateCamera(const _float4x4* pTriggerredWorldMatrix)
 
 	return S_OK;
 }
+void CMarker::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vEulerRadian = { XMConvertToRadians(m_Desc.vRotationDegree.x), XMConvertToRadians(m_Desc.vRotationDegree.y), XMConvertToRadians(m_Desc.vRotationDegree.z) };
+	Desc.vTranslation = m_Desc.vTranslation;
+	Desc.vTranslation.y += 0.01f;
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = FLT_MAX;
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_ReviveZone>(g_iStaticLevel, NEXT_LEVEL, LAYER_EFFECT, &Desc, nullptr, &m_pBindedObject))) {
+		assert(false);
+	}
+	SAFE_ADDREF(m_pBindedObject);
+}
 void CMarker::Free()
 {
 	__super::Free();
@@ -241,4 +326,8 @@ void CMarker::Free()
 		Safe_Delete(m_pCells);
 	}
 	SAFE_RELEASE(m_pGameInstance);
+	if (nullptr != m_pBindedObject) {
+		m_pBindedObject->Set_Dead();
+		SAFE_RELEASE(m_pBindedObject);
+	}
 }

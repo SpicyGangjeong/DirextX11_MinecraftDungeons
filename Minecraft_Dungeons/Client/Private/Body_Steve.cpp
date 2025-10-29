@@ -2,6 +2,8 @@
 #include "Body_Steve.h"
 #include "Weapon_Steve.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 #include "Player.h"
 
 CBody_Steve::CBody_Steve(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -40,8 +42,7 @@ void CBody_Steve::Priority_Update(_float fTimeDelta)
 
 void CBody_Steve::Update(_float fTimeDelta)
 {
-
-	m_pModelCom->Play_Animation(fTimeDelta * 2.f);
+	m_pModelCom->Play_Animation(fTimeDelta * CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED)) );
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,
 		XMLoadFloat4x4(m_pTransformCom->Get_WorldMatrixPtr()) * XMLoadFloat4x4(m_pParentTransformCom->Get_WorldMatrixPtr()));
@@ -51,6 +52,7 @@ void CBody_Steve::Late_Update(_float fTimeDelta)
 {
 	if (*m_pStance == STANCE::STEVE) {
 		_float4* vPos = (_float4*)(m_CombinedWorldMatrix.m[3]);
+		m_pGameInstance->Add_RenderGroup(RENDER::SHADOW, this, *vPos, m_pTransformCom->Get_Radius());
 		m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
 	}
 }
@@ -63,6 +65,9 @@ HRESULT CBody_Steve::Render()
 
 	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
 
+	if (FAILED(m_pShaderCom->Bind_SRV("g_NormalTexture", nullptr))) {
+		return E_FAIL;
+	}
 	for (_uint i = 0; i < iNumMeshes; i++)
 	{
 		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
@@ -73,7 +78,8 @@ HRESULT CBody_Steve::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pShaderCom->Begin(0))) {
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_ANIM::DEFAULT)))) {
 			return E_FAIL;
 		}
 
@@ -83,6 +89,39 @@ HRESULT CBody_Steve::Render()
 	}
 
 
+	return S_OK;
+}
+
+HRESULT CBody_Steve::Render_Shadow()
+{
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matWorld", &m_CombinedWorldMatrix))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matView", D3DTS::VIEW))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Bind_Shadow_Resource(m_pShaderCom, "g_matProj", D3DTS::PROJ))) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_BoneMatrices(i, m_pShaderCom, "g_BoneMatrices"))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_ANIM::SHADOW)))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
 	return S_OK;
 }
 
@@ -104,7 +143,7 @@ HRESULT CBody_Steve::Ready_Components(void* pArg)
 
 	/* Com_Shader */
 	if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
-		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Effects(FX_ANIMMESH)))) {
+		static_cast<CShader**>(&m_pShaderCom), m_pGameInstance->Find_Shader_Effects(FX_ANIMMESH)))) {
 		return E_FAIL;
 	}
 
@@ -123,6 +162,9 @@ HRESULT CBody_Steve::Bind_ShaderResources()
 		return E_FAIL;
 	}
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_bRimLight", &m_bRimLight, sizeof(_bool)))) {
 		return E_FAIL;
 	}
 	return S_OK;

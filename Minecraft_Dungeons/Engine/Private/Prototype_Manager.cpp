@@ -66,10 +66,16 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CModel>(g_iStaticLevel, CModel::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
+	if (FAILED(Add_Prototype<CModel_Capture>(g_iStaticLevel, CModel_Capture::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
 	if (FAILED(Add_Prototype<CVIBuffer_ChunkTerrain>(g_iStaticLevel, CVIBuffer_ChunkTerrain::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Prototype<CVIBuffer_CellDot>(g_iStaticLevel, CVIBuffer_CellDot::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(Add_Prototype<CVIBuffer_Instance_Point>(g_iStaticLevel, CVIBuffer_Instance_Point::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(Add_Prototype<CNavigation>(g_iStaticLevel, CNavigation::Create(m_pDevice, m_pContext)))) {
@@ -78,7 +84,7 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 	if (FAILED(Add_Prototype<CCollider>(g_iStaticLevel, CCollider::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
-	if (FAILED(Add_Prototype<CVIBuffer_Trail>(g_iStaticLevel, CVIBuffer_Trail::Create(m_pDevice, m_pContext)))) {
+	if (FAILED(Add_Prototype<CTrail>(g_iStaticLevel, CTrail::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -86,11 +92,11 @@ HRESULT CPrototype_Manager::Ready_StaticComponents()
 
 HRESULT CPrototype_Manager::Ready_EngineAssets()
 {
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_VtxPosTex.hlsl"),
 		TEXT("FX_POSTEX"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pGameInstance->Load_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
+	if (FAILED(m_pGameInstance->Load_Shader_Effects(TEXT("../Bin/Resources/ShaderFiles/Shader_Deferred.hlsl"),
 		TEXT("FX_DEFERRED"), VTXPOSTEX::Elements, VTXPOSTEX::iNumElements))) {
 		return E_FAIL;
 	}

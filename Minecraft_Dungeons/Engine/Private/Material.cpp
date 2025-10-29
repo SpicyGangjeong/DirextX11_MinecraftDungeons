@@ -1,14 +1,16 @@
 ﻿#include "pch.h"
 #include "Material.h"
-
+#include "GameInstance.h"
 #include "Shader.h"
 
 CMaterial::CMaterial(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: m_pDevice{ pDevice }
 	, m_pContext{ pContext }
+	, m_pGameInstance { CGameInstance::GetInstance() }
 {
 	SAFE_ADDREF(m_pDevice);
 	SAFE_ADDREF(m_pContext);
+	SAFE_ADDREF(m_pGameInstance);
 }
 #ifdef EDITOR_PROJECT
 HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAIMaterial)
@@ -19,53 +21,38 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, const aiMaterial* pAI
 
 		m_SRVs[i].reserve(iNumSRVs);
 
+		ID3D11ShaderResourceView* pSRV = { nullptr };
+
+		HRESULT			hr = {};
+
 		for (size_t j = 0; j < iNumSRVs; j++)
 		{
-			/*pModelFilePath : 모델파일이 저장되어있느 ㄴㄱ경로 + 모델파일이름 + 모델파일확장자. */
-			/* 추출한파일의경로 + 파일이름 + 확장자 */
 			aiString	strTexturePath;
 
-
-			_char		szDrive[MAX_PATH] = {};
-			_char		szDir[MAX_PATH] = {};
-			_char		szFileName[MAX_PATH] = {};
-			_char		szEXT[MAX_PATH] = {};
-
-			if (FAILED(pAIMaterial->GetTexture(static_cast<aiTextureType>(i), (_uint)j, &strTexturePath)))
+			if (FAILED(pAIMaterial->GetTexture(static_cast<aiTextureType>(i), (_uint)j, &strTexturePath))){
 				continue;
-
-			_char		szTextureFilePath[MAX_PATH] = {};
+			}
+			_char szTextureDir[MAX_PATH] = {};
+			_char szSaveDir[MAX_PATH] = {};
+			_char szDrive[MAX_PATH] = {};
+			_char szDir[MAX_PATH] = {};
+			_char szName[MAX_PATH] = {};
+			_char szExt[MAX_PATH] = {};
 			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
-			_splitpath_s(strTexturePath.data, nullptr, 0, nullptr, 0, szFileName, MAX_PATH, szEXT, MAX_PATH);
+			_splitpath_s(strTexturePath.C_Str(), nullptr, 0, nullptr, 0, szName, MAX_PATH, szExt, MAX_PATH);
+			strcpy_s(szTextureDir, sizeof(_char)* MAX_PATH, szDrive);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szDir);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szName);
+			strcat_s(szTextureDir, sizeof(_char)* MAX_PATH, szExt);
+			hr = m_pGameInstance->Load_SRV(szTextureDir, &pSRV);
 
-			strcpy_s(szTextureFilePath, szDrive);
-			strcat_s(szTextureFilePath, szDir);
-			strcat_s(szTextureFilePath, szFileName);
-			strcat_s(szTextureFilePath, szEXT);
+			strcpy_s(szSaveDir, sizeof(_char) * MAX_PATH, szName);
+			strcat_s(szSaveDir, sizeof(_char) * MAX_PATH, szExt);
 
-			_tchar		szPerfectPath[MAX_PATH] = {};
-			MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
-				szPerfectPath, MAX_PATH);
-
-			_char szTextureName[MAX_PATH] = {};
-			strcpy_s(szTextureName, szFileName);
-			strcat_s(szTextureName, szEXT);
-			m_strPath[i].push_back(szTextureName);
-
-			ID3D11ShaderResourceView* pSRV = { nullptr };
-
-			HRESULT			hr = {};
-
-			if (false == strcmp(".dds", szEXT))
-				hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-			else if (false == strcmp(".tga", szEXT))
-				hr = S_OK;
-			else
-				hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-
-			if (FAILED(hr))
+			if (FAILED(hr)){
 				return E_FAIL;
-
+			}
+			m_strPath[i].push_back(szSaveDir);
 			m_SRVs[i].push_back(pSRV);
 		}
 	}
@@ -107,6 +94,12 @@ CMaterial* CMaterial::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContex
 
 HRESULT CMaterial::Bind_SRV(CShader* pShader, const _char* pConstantName, _uint iType, _uint iTextureIndex)
 {
+	if (m_SRVs[iType].empty()) {
+		//assert(false);
+		return S_OK;
+	}
+
+
 	return pShader->Bind_SRV(pConstantName, m_SRVs[iType][iTextureIndex]);
 }
 
@@ -125,6 +118,9 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& 
 			continue;
 		}
 		m_SRVs[i].reserve(iNumSrv);
+		
+		ID3D11ShaderResourceView* pSRV = { nullptr };
+		HRESULT hr = {};
 
 		for (_uint j = 0; j < iNumSrv; ++j) {
 			_uint strLength = { 0 };
@@ -136,51 +132,18 @@ HRESULT CMaterial::Initialize(const _char* pModelFilePath, HANDLE hFile, DWORD& 
 				return E_FAIL;
 			}
 
-			_char		szTextureFileName[MAX_PATH] = {};
-			_char		szTextureFilePath[MAX_PATH] = {};
-			_char		szDrive[MAX_PATH] = {};
-			_char		szDir[MAX_PATH] = {};
-			_char		szFileName[MAX_PATH] = {};
-			_char		szEXT[MAX_PATH] = {};
+			_char szTextureDir[MAX_PATH] = {};
+			_char szDrive[MAX_PATH] = {};
+			_char szDir[MAX_PATH] = {};
 			_splitpath_s(pModelFilePath, szDrive, MAX_PATH, szDir, MAX_PATH, nullptr, 0, nullptr, 0);
-			strcpy_s(szTextureFileName, szDrive);
-			strcat_s(szTextureFileName, szDir);
-			_splitpath_s(szTextureName, nullptr, 0, nullptr, 0, szFileName, MAX_PATH, szEXT, MAX_PATH);
-			strcat_s(szTextureFileName, szFileName);
+			strcpy_s(szTextureDir, sizeof(_char) * MAX_PATH, szDrive);
+			strcat_s(szTextureDir, sizeof(_char) * MAX_PATH, szDir);
+			strcat_s(szTextureDir, sizeof(_char) * MAX_PATH, szTextureName);
+			hr = m_pGameInstance->Load_SRV(szTextureDir, &pSRV);
 
-			strcat_s(szTextureFilePath, szTextureFileName);
-			strcat_s(szTextureFilePath, ".dds");
-
-			_tchar		szPerfectPath[MAX_PATH] = {};
-			MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
-				szPerfectPath, MAX_PATH);
-
-
-			ID3D11ShaderResourceView* pSRV = { nullptr };
-
-			HRESULT			hr = {};
-
-			hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV); // 일단 dds로 시도하고
 			if (FAILED(hr)){
-				memset(szTextureFilePath, 0, sizeof(_char) * MAX_PATH); // 실패하면 원래 확장자로 다시 시도
-				memset(szPerfectPath, 0, sizeof(_tchar) * MAX_PATH);
-				strcat_s(szTextureFilePath, szTextureFileName);
-				strcat_s(szTextureFilePath, szEXT);
-				MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
-					szPerfectPath, MAX_PATH);
-
-				if (false == strcmp(".tga", szEXT)) {
-					hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-					assert(false); // trying to Load TGA
-					hr = S_OK;
-				}
-				else {
-					hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-				}
-			}
-
-			if (FAILED(hr))
 				return E_FAIL;
+			}
 
 			m_SRVs[i].push_back(pSRV);
 		}
@@ -206,6 +169,7 @@ void CMaterial::Free()
 {
 	__super::Free();
 
+	SAFE_RELEASE(m_pGameInstance);
 	SAFE_RELEASE(m_pDevice);
 	SAFE_RELEASE(m_pContext);
 

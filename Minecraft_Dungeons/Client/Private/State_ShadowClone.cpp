@@ -2,7 +2,7 @@
 #include "State_ShadowClone.h"
 #include "ContainerObject.h"
 #include "InfoInstance.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 
 CState_ShadowClone::CState_ShadowClone(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -87,7 +87,7 @@ HRESULT CState_ShadowClone::Initialize(void* pArg)
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
 	m_pTransform = m_pOwner->Find_Component<CTransform>("Main_CTransform");
-	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
+	m_pFSM = m_pOwner->Find_PartObject<CFSMPart>("FSM");
 	m_fAnimLerpDuration = pDesc->fAnimLerpDuration;
 	m_iAnimStartIndex = pDesc->iAnimStartIndex;
 	m_bLoopAnim = pDesc->bLoopAnim;

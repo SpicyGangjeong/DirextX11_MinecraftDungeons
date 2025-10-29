@@ -10,7 +10,7 @@
 #include "State_RedStoneMonstrosity_Shorkwave.h"
 #include "State_RedStoneMonstrosity_Shot.h"
 #include "State_RedStoneMonstrosity_Shotgun.h"
-#include "FSM.h"
+#include "FSMPart.h"
 
 CRedStoneMonstrosity::CRedStoneMonstrosity(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CHostile(pDevice, pContext)
@@ -87,11 +87,11 @@ HRESULT CRedStoneMonstrosity::Ready_PartObjects()
 	}
 	/* Finite_State_Machine */
 	{
-		CFSM::FSM_DESC fsm_Desc = {};
+		CFSMPart::FSM_DESC fsm_Desc = {};
 		fsm_Desc.pParentTransform = m_pTransformCom;
 		fsm_Desc.pStates = &m_pStates;
 		fsm_Desc.stateMask = &m_iStateMask;
-		if (FAILED(Add_PartObject<CFSM>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
+		if (FAILED(Add_PartObject<CFSMPart>("FSM", g_iStaticLevel, &m_pFSMPart, &fsm_Desc))) {
 			return E_FAIL;
 		}
 	}

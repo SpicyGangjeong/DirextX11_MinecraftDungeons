@@ -32,9 +32,10 @@ public:
 	virtual void Late_Update(_float fTimeDelta) override;
 	virtual HRESULT Render() override;
 	virtual HRESULT	Ready_Components(void* pArg)override;
-	_bool IsActive() { return m_bActive; }
-	_bool IsImportantThan(CCamera* pOther);
+	_bool IsActive() const { return m_bActive; }
+	_bool IsImportantThan(CCamera* pOther) const ;
 	const _float* Get_CurrentFar();
+	HRESULT Ready_Shadow();
 
 protected:
 	_float			m_fFovy = {};
@@ -51,6 +52,9 @@ protected:
 	_bool			m_bActive = { false };
 	CGameObject*	m_pFollowTarget = { nullptr };
 	CGameObject*	m_pLookTarget = { nullptr };
+
+	SHADOW_LIGHT_DESC		ShadowDesc{};
+	_float3 vRollPichYaw = { 45.f, 45.f, 0.f };
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

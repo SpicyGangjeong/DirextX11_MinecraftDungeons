@@ -23,7 +23,7 @@ HRESULT CLevel_Restart::Initialize()
 void CLevel_Restart::Update(_float fTimeDelta)
 {
 	CInfoInstance::GetInstance()->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), 
-		CInfoInstance::GetInstance()->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
+		CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
 
 
 	if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, m_eNextLevel)))) {
@@ -36,7 +36,7 @@ HRESULT CLevel_Restart::Render()
 	return S_OK;
 }
 
-CLevel_Restart* CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+pair<CLevel*, function<void()>> CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
 	CLevel_Restart* pInstance = new CLevel_Restart(pDevice, pContext, eLevelID);
 
@@ -46,7 +46,7 @@ CLevel_Restart* CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, nullptr };
 }
 
 void CLevel_Restart::Free()

@@ -19,7 +19,7 @@ void CCamera_Gaze::Priority_Update(_float fTimeDelta)
 		return;
 	}
 	Transition(fTimeDelta);
-
+	Describe_Entity();
 
 	if (false == m_bIsCurrentTransition) {
 		m_pTransformCom->Set_State(STATE::POSITION, m_pFollowTarget->Find_Component<CTransform>("Main_CTransform")->Get_State(STATE::POSITION));
@@ -107,4 +107,7 @@ void CCamera_Gaze::Free()
 
 void CCamera_Gaze::Describe_Entity()
 {
+	GUI::Begin("Camera");
+	m_pTransformCom->Describe_Entity();
+	GUI::End();
 }

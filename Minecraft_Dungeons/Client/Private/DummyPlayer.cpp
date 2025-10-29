@@ -93,7 +93,7 @@ HRESULT CDummyPlayer::Ready_Components(void* pArg)
 	///* Com_Shader */
 	//if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
 	//	&m_pShaderCom,
-	//	m_pGameInstance->Find_Effects(TEXT("FX_MESH"))))) {
+	//	m_pGameInstance->Find_Shader_Effects(TEXT("FX_MESH"))))) {
 	//	return E_FAIL;
 	//}
 

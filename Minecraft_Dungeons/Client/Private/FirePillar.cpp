@@ -1,0 +1,163 @@
+#include "pch.h"
+#include "FirePillar.h"
+#include "Item.h"
+#include "InfoInstance.h"
+#include "Layer.h"
+#include "Player.h"
+#include "GameInstance.h"
+
+CFirePillar::CFirePillar(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+	: CGameObject{ pDevice, pContext }
+{
+}
+
+CFirePillar::CFirePillar(const CFirePillar& rhs)
+	: CGameObject(rhs)
+{
+}
+
+HRESULT CFirePillar::Initialize_Prototype()
+{
+	return S_OK;
+}
+
+HRESULT CFirePillar::Initialize(void* pArg)
+{
+	if (FAILED(__super::Initialize(pArg))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(Ready_Components(pArg))) {
+		return E_FAIL;
+	}
+
+	return S_OK;
+}
+
+void CFirePillar::Priority_Update(_float fTimeDelta)
+{
+
+}
+
+void CFirePillar::Update(_float fTimeDelta)
+{
+}
+
+void CFirePillar::Late_Update(_float fTimeDelta)
+{
+	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
+	m_pGameInstance->Add_RenderGroup(RENDER::PRIORITY, this, *vPos, m_pTransformCom->Get_Radius());
+}
+
+HRESULT CFirePillar::Render()
+{
+	if (FAILED(Bind_ShaderResources())) {
+		return E_FAIL;
+	}
+
+	_uint		iNumMeshes = m_pModelCom->Get_NumMeshes();
+	_uint iShaderPass = ENUM_CLASS(SHADER_PASS_MESH::DEFAULT);
+	for (_uint i = 0; i < iNumMeshes; i++)
+	{
+		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pShaderCom->Begin(iShaderPass))) {
+			return E_FAIL;
+		}
+
+		if (FAILED(m_pModelCom->Render(i))) {
+			return E_FAIL;
+		}
+	}
+
+	return S_OK;
+}
+void CFirePillar::OnCollision(CGameObject* pOther)
+{
+}
+void CFirePillar::OnHit(CGameObject* pOther, CGameObject* pCaller)
+{
+}
+
+
+HRESULT CFirePillar::Ready_Components(void* pArg)
+{
+	CTransform::TRANSFORM_DESC TransformDesc = {};
+	TransformDesc.fRadius = FLT_MAX;
+	TransformDesc.fRotationPerSec = XMConvertToRadians(90.f);
+	TransformDesc.fSpeedPerSec = 5.f;
+
+	if (FAILED(__super::Ready_Components(&TransformDesc))) {
+		return E_FAIL;
+	}
+	{
+		if (FAILED(Add_Component<CShader>("Main_CShader", g_iStaticLevel,
+			&m_pShaderCom,
+			m_pGameInstance->Find_Shader_Effects(FX_MESH)))) {
+			return E_FAIL;
+		}
+	}
+	{
+		if (FAILED(Add_Component<CModel>("Main_CModel", g_iStaticLevel, &m_pModelCom, m_pGameInstance->Find_Model_Desc(TEXT("Desc_FirePillar"))))) {
+			return E_FAIL;
+		}
+	}
+	return S_OK;
+}
+
+HRESULT CFirePillar::Bind_ShaderResources()
+{
+	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_matWorld"))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matView", m_pGameInstance->Get_Transform_Float4x4(D3DTS::VIEW)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_Matrix("g_matProj", m_pGameInstance->Get_Transform_Float4x4(D3DTS::PROJ)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+CFirePillar* CFirePillar::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+{
+	CFirePillar* pInstance = new CFirePillar(pDevice, pContext);
+
+	if (FAILED(pInstance->Initialize_Prototype()))
+	{
+		MSG_BOX("Failed to Created : CFirePillar");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+CGameObject* CFirePillar::Clone(void* pArg, CGameObject* pOwner)
+{
+	CFirePillar* pInstance = new CFirePillar(*this);
+	pInstance->m_pOwner = pOwner;
+	if (FAILED(pInstance->Initialize(pArg)))
+	{
+		MSG_BOX("Failed to Cloned : CFirePillar");
+		SAFE_RELEASE(pInstance);
+	}
+
+	return pInstance;
+}
+
+void CFirePillar::Free()
+{
+	__super::Free();
+
+	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pModelCom);
+}
+
+void CFirePillar::Describe_Entity()
+{
+}

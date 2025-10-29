@@ -13,7 +13,7 @@ private:
 
 public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
-	_bool	Check_LevelShouldChange();
+	_bool	Check_LevelShouldChange() const;
 	void	Set_LevelToChange();
 	_uint	Get_Current_LevelID();
 	_uint	Get_NextLevelID();

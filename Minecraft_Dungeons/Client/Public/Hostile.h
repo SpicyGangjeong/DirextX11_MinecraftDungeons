@@ -4,7 +4,8 @@
 #include "ContainerObject.h"
 
 NS_BEGIN(Engine)
-class CFSM;
+class CFSMPart;
+class CBuffPart;
 NS_END
 
 NS_BEGIN(Client)
@@ -25,21 +26,26 @@ public:
 	virtual void Get_Dammage(_float fDamage, _bool bCritical);
 
 protected:
-	_int									m_iMaxHp = 100;
-	_int									m_iHp	= 100;
-	size_t									m_iStateMask = {  };
-	CGameObject*							m_pTarget = {};
-	_float									m_fTargetDistance = { 100.f };
-	_float									m_fObstacleRadius = { 0.35f };
-	_float									m_fDelayedTime = { 0.f };
-	_float4									m_vTargetPos = {};
+	_int					m_iMaxHp = 100;
+	_int					m_iHp	= 100;
+	size_t					m_iStateMask = {  };
+	CGameObject*			m_pTarget = {};
+	_float					m_fTargetDistance = { 100.f };
+	_float					m_fObstacleRadius = { 0.35f };
+	_float					m_fDelayedTime = { 0.f };
+	_float4					m_vTargetPos = {};
 
-	CNavigation*							m_pNavigationCom = { nullptr };
-	class CInfoInstance*					m_pInfoInstance = { nullptr };
+	CNavigation*			m_pNavigationCom = { nullptr };
+	CBuffPart*				m_pBuffPart = { nullptr };
+	class CInfoInstance*	m_pInfoInstance = { nullptr };
+
+
+	class CEffectGroup_Flamed* m_pFlameEffect = { nullptr };
 protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
-	void			ProccessMomentum(CFSM* pFSMPart, _float fTimeDelta);
+	HRESULT			Ready_PartObjects();
+	void			ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta);
 	void			DropItem();
 public:
 	virtual void Free() override;

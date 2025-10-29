@@ -4,7 +4,7 @@
 #include "Body_Reaper.h"
 #include "Body_Steve.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "ShadowClone.h"
 #include "Player.h"
 
@@ -181,7 +181,9 @@ void CState_Player::ProcessSkill()
 			}
 		}
 		else if (m_pGameInstance->Key_Down(DIK_R)) {
-
+			if (SUCCEEDED(m_pInfoInstance->UseSkill('R'))) {
+				m_pFSM->ChangeState(PLAYER_STATE::DRINK);
+			}
 		}
 		else if (m_pGameInstance->Key_Down(DIK_F)) {
 
@@ -251,7 +253,7 @@ HRESULT CState_Player::Initialize(void* pArg)
 	STATE_PLAYER_DESC* pDesc = static_cast<STATE_PLAYER_DESC*>(pArg);
 	m_pStateMask = pDesc->stateMask;
 	m_pOwner = pDesc->pOwner;
-	m_pFSM = m_pOwner->Find_PartObject<CFSM>("FSM");
+	m_pFSM = m_pOwner->Find_PartObject<CFSMPart>("FSM");
 	{
 		CBody_Reaper* m_pBodyReaper = m_pOwner->Find_PartObject<CBody_Reaper>("Body_Reaper");
 		m_pModels[ENUM_CLASS(STANCE::REAPER)] = m_pBodyReaper->Find_Component<CModel>("Main_CModel");

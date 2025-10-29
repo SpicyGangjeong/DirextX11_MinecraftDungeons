@@ -21,6 +21,7 @@ public:
 	HRESULT Enter() override;
 	HRESULT Update(_float fDeltaTime) override;
 	HRESULT Exit() override;
+	void Set_Destination(_float3 vDestination);
 
 private:
 

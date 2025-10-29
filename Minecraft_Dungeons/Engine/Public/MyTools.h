@@ -7,26 +7,18 @@ private:
 	CMyTools() = delete;
 	~CMyTools() = delete;
 public:
-
-	// RGBA --> Structure 변환
 	static _float4 ColorRGB_A_HEXtoFLOAT4(_uint hexCode, _float alpha) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
 		return _float4(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _float4 ColorRGBA_HEXtoFLOAT4(_uint hexCode) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
 		return _float4(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _vector ColorRGB_A_HEXtoVECTOR(_uint hexCode, _float alpha) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, false); a = alpha;
 		return XMVectorSet(r, g, b, a);
 	}
-
-	// RGBA --> Structure 변환
 	static _vector ColorRGBA_HEXtoVECTOR(_uint hexCode) {
 		float r, g, b, a; DecodeRGBA(hexCode, r, g, b, a, true);
 		return XMVectorSet(r, g, b, a);
@@ -114,7 +106,7 @@ public:
 		_float3 ndc;
 		XMStoreFloat3(&ndc, vNDCPos);
 
-		_float3 screen;
+		_float3 screen = {};
 		screen.x = vp.TopLeftX + (ndc.x + 1.0f) * 0.5f * vp.Width;
 		screen.y = vp.TopLeftY + (1.0f - ndc.y) * 0.5f * vp.Height;
 		screen.z = vp.MinDepth + ndc.z * (vp.MaxDepth - vp.MinDepth);
@@ -152,6 +144,17 @@ public:
 		_vector vNormalB = XMVector3Normalize(b);
 		return XMVectorGetX(XMVector3Dot(vNormalA, vNormalB));
 	}
+
+	static _float Saturate(_float fValue) {
+		if (fValue > 1.f) {
+			fValue = 1.f;
+		}
+		else if (fValue < 0.f) {
+			fValue = 0.f;
+		}
+		return fValue;
+	}
+
 private:
 	inline static void DecodeRGBA(_uint hex, float& r, float& g, float& b, float& a, bool hasAlpha)
 	{

@@ -17,10 +17,69 @@ CAsset_Manager::CAsset_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pCont
     SAFE_ADDREF(pContext);
 }
 
+HRESULT CAsset_Manager::Load_FileNames(const _wstring& wstrFolderKey, const _char* pFolderPath)
+{
+    vector<_string>* pExistingNames = Find_FileNames(wstrFolderKey);
+    if (nullptr != pExistingNames) {
+        return E_FAIL;
+    }
+
+    vector<_string> FileContentsNames = {};
+    {
+        _string strFolder = pFolderPath;
+        _string strSearch = strFolder + "\\*";
+        {
+            WIN32_FIND_DATAA fileData{};
+            HANDLE hFindResult = FindFirstFileA(strSearch.c_str(), &fileData);
+            if (hFindResult == INVALID_HANDLE_VALUE) {
+                return E_FAIL;
+            }
+            FileContentsNames.reserve(128);
+            do {
+                if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+                    continue; // ..폴더 무시
+                }
+                _string strName = fileData.cFileName;
+                _string strFull = strFolder + "\\" + strName;
+
+                FileContentsNames.push_back(fileData.cFileName);
+            } while (FindNextFileA(hFindResult, &fileData));
+            FindClose(hFindResult);
+            sort(FileContentsNames.begin(), FileContentsNames.end());
+            if (FileContentsNames.empty()) {
+                return E_FAIL;
+            }
+        }
+    }
+    FileContentsNames.shrink_to_fit();
+    m_mapFolderContentsNames.emplace(wstrFolderKey, FileContentsNames);
+    return S_OK;
+}
+vector<_string>* CAsset_Manager::Find_FileNames(const _wstring& wstrFolderKey)
+{
+    unordered_map<_wstring, vector<_string>>::iterator iter = m_mapFolderContentsNames.find(wstrFolderKey);
+    if (iter == m_mapFolderContentsNames.end()) {
+        return nullptr;
+    }
+    return &(*iter).second;
+}
+_int CAsset_Manager::Get_FileNamesIndex(const _wstring& wstrFolderKey, const _char* pFileName)
+{
+    _int iResult = -1;
+    vector<_string>* pExistingNames = Find_FileNames(wstrFolderKey);
+    if (nullptr == pExistingNames) {
+        return iResult;
+    }
+    auto iter = find_if(pExistingNames->begin(), pExistingNames->end(), [pFileName, &iResult](const _string& str) { iResult += 1; return str == pFileName; });
+    if (iter == pExistingNames->end()) {
+        return iResult = -1;
+    }
+    return iResult;
+}
 HRESULT CAsset_Manager::Load_Font(const _tchar* pFontFilePath, const _wstring& wstrFontKey)
 {
     if (nullptr != Find_Font(wstrFontKey)) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     CCustomFont* pFont = CCustomFont::Create(m_pDevice, m_pContext, pFontFilePath);
     if (nullptr == pFont) {
@@ -35,7 +94,7 @@ HRESULT CAsset_Manager::Render_Font(const _wstring& wstrFontKey, const _tchar* p
 {
     CCustomFont* pFont = Find_Font(wstrFontKey);
     if (nullptr == pFont) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
 
     return pFont->Render_Font(pText, vPosition, vColor);
@@ -113,10 +172,48 @@ vector<CCell*>* CAsset_Manager::Find_Cells(const _wstring& wstrTextureKey)
     return (*iter).second;
 }
 
+
+HRESULT CAsset_Manager::Load_SRV(const _char* szPath, ID3D11ShaderResourceView** ppSRV)
+{
+    *ppSRV = nullptr;
+    _char		szTextureFileName[MAX_PATH] = {};
+    _char		szTextureFilePath[MAX_PATH] = {};
+    _char		szDrive[MAX_PATH] = {};
+    _char		szDir[MAX_PATH] = {};
+    _char		szFileName[MAX_PATH] = {};
+    _char		szEXT[MAX_PATH] = {};
+    _splitpath_s(szPath, szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, szEXT, MAX_PATH);
+    strcpy_s(szTextureFileName, szDrive);
+    strcat_s(szTextureFileName, szDir);
+    strcat_s(szTextureFileName, szFileName);
+
+    strcat_s(szTextureFilePath, szTextureFileName);
+    strcat_s(szTextureFilePath, ".dds");
+
+    HRESULT			hr = {};
+
+    hr = CreateDDSTextureFromFile(m_pDevice, CMyTools::ToWstring(szTextureFilePath).c_str(), nullptr, ppSRV); // 일단 dds로 시도하고
+    if (FAILED(hr)) {
+        memset(szTextureFilePath, 0, sizeof(_char) * MAX_PATH); // 실패하면 원래 확장자로 다시 시도
+        strcat_s(szTextureFilePath, szTextureFileName);
+        strcat_s(szTextureFilePath, szEXT);
+
+        if (false == strcmp(".tga", szEXT)) {
+            assert(false); // trying to Load TGA
+            hr = S_OK;
+        }
+        else {
+            hr = CreateWICTextureFromFile(m_pDevice, CMyTools::ToWstring(szTextureFilePath).c_str(), nullptr, ppSRV);
+        }
+    }
+    return hr;
+}
+
+
 HRESULT CAsset_Manager::Load_Texture(TEXTURE eType, const _tchar* pTextureFilePath, const _wstring& wstrTextureKey, _uint iNumTextures)
 {
     if (nullptr != Find_Textures(wstrTextureKey)) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     vector<ID3D11ShaderResourceView*>* pViews = new vector<ID3D11ShaderResourceView*>();
 
@@ -150,29 +247,8 @@ HRESULT CAsset_Manager::ParseTextureStreamToSRVs(_uint iNumTextures, const _tcha
     {
         wsprintf(szFullPath, pTextureFilePath, i);
 
-        _char		szDrive[MAX_PATH] = {};
-        _char		szDir[MAX_PATH] = {};
-        _char		szFileName[MAX_PATH] = {};
-        _char		szEXT[MAX_PATH] = {};
+        hr = Load_SRV(CMyTools::ToString(szFullPath).c_str(), &pSRV);
 
-        _string strFilePath = CMyTools::ToString(szFullPath);
-        _char		szTextureFilePath[MAX_PATH] = {};
-        _splitpath_s(strFilePath.c_str(), szDrive, MAX_PATH, szDir, MAX_PATH, szFileName, MAX_PATH, szEXT, MAX_PATH);
-
-        strcpy_s(szTextureFilePath, szDrive);
-        strcat_s(szTextureFilePath, szDir);
-        strcat_s(szTextureFilePath, szFileName);
-        strcat_s(szTextureFilePath, szEXT);
-
-        _tchar		szPerfectPath[MAX_PATH] = {};
-        MultiByteToWideChar(CP_ACP, 0, szTextureFilePath, (DWORD)strlen(szTextureFilePath),
-            szPerfectPath, MAX_PATH);
-        if (false == strcmp(szEXT, ".dds")) {
-            hr = CreateDDSTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-        }
-        else {
-            hr = CreateWICTextureFromFile(m_pDevice, szPerfectPath, nullptr, &pSRV);
-        }
         if (FAILED(hr)) {
             return E_FAIL;
         }
@@ -196,7 +272,7 @@ HRESULT CAsset_Manager::ParseTexturePathToSRVs(const _tchar* pTextureFolderPath,
         files.reserve(128);
         do {
             if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-                continue; // 서브폴더 무시
+                continue; // ..폴더 무시
             }
             _wstring wstrName = fileData.cFileName;
             _wstring wstrFull = wstrFolder + L"\\" + wstrName;
@@ -239,12 +315,11 @@ vector<ID3D11ShaderResourceView*>* CAsset_Manager::Find_Textures(const _wstring&
     return (*iter).second;
 }
 
-HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
+HRESULT CAsset_Manager::Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements)
 {
-
-    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Effects(wstrEffectKey);
+    pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* pShaderInfo = Find_Shader_Effects(wstrEffectKey);
     if (nullptr != pShaderInfo) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     ID3DX11Effect* pEffect = { nullptr };
     UINT HLSLFlags = 0;
@@ -301,16 +376,16 @@ HRESULT CAsset_Manager::Load_Effects(const _tchar* pShaderFilePath, const _wstri
     }
 
     pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> Result = { pEffect, pLayouts };
-    m_mapEffects.emplace(wstrEffectKey, Result);
+    m_mapShaderEffects.emplace(wstrEffectKey, Result);
 
     return S_OK;
 }
 
 
-pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Effects(const _wstring& wstrEffectKey)
+pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Shader_Effects(const _wstring& wstrEffectKey)
 {
-    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.find(wstrEffectKey);
-    if (iter == m_mapEffects.end()) {
+    unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapShaderEffects.find(wstrEffectKey);
+    if (iter == m_mapShaderEffects.end()) {
         return nullptr;
     }
     return &(*iter).second;
@@ -334,7 +409,7 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _char* pModelFilePath, const _wstr
 {
     MODEL_DESC* pDesc = Find_Model_Desc(wstrModelKey);
     if (pDesc != nullptr) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     pDesc = new MODEL_DESC;
 
@@ -446,10 +521,91 @@ HRESULT CAsset_Manager::Load_Model_Desc(const _wstring& wstrModelKey, MODEL_DESC
 {
     MODEL_DESC* pSearchDesc = Find_Model_Desc(wstrModelKey);
     if (pSearchDesc != nullptr) {
-        return E_FAIL;
+        return E_UNEXPECTED;
     }
     m_mapModelDescription.emplace(wstrModelKey, pDesc);
     return S_OK;
+}
+HRESULT CAsset_Manager::Load_GamePlay_Effect(const _char* pEffectFilePath, const _wstring& wstrEffectKey)
+{
+    EFFECT_DESC* pDesc = Find_GamePlay_Effect(wstrEffectKey);
+    if (nullptr != pDesc) {
+        return E_UNEXPECTED;
+    }
+    pDesc = new EFFECT_DESC;
+    EFFECT_RESOURCES_PATHS Paths = {};
+    { // 파일 읽기
+        HANDLE hFile = CreateFile(CMyTools::ToWstring(pEffectFilePath).c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (0 == hFile) {
+            return E_FAIL;
+        }
+        DWORD	dwByte = { 0 };
+        if (!ReadFile(hFile, &pDesc->Info, sizeof(EFFECT_INFO_DESC), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        pDesc->Info.fAccumulatedTime = 0.f;
+        if (!ReadFile(hFile, &Paths, sizeof(EFFECT_RESOURCES_PATHS), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        pDesc->Resources.pMesh = CMesh::Create(m_pDevice, m_pContext, hFile, dwByte);
+        if (nullptr == pDesc->Resources.pMesh) {
+            return E_FAIL;
+        }
+        CloseHandle(hFile);
+    }
+    Load_SRV(Paths.szDiffuseTexturePath, &pDesc->Resources.pDiffuseSRV);
+    Load_SRV(Paths.szMaskingTexturePath, &pDesc->Resources.pMaskingSRV);
+
+    m_mapGamePlayEffectDescription.emplace(wstrEffectKey, pDesc);
+
+    return S_OK;
+}
+EFFECT_DESC* CAsset_Manager::Find_GamePlay_Effect(const _wstring& wstrEffectKey)
+{
+    unordered_map<_wstring, EFFECT_DESC*>::iterator iter = m_mapGamePlayEffectDescription.find(wstrEffectKey);
+    if (iter == m_mapGamePlayEffectDescription.end()) {
+        return nullptr;
+    }
+    return (*iter).second;
+}
+HRESULT CAsset_Manager::Load_Particle(const _char* pParticleFilePath, const _wstring& wstrParticleKey)
+{
+    PARTICLE_DESC* pDesc = Find_Particle(wstrParticleKey);
+    if (nullptr != pDesc) {
+        return E_UNEXPECTED;
+    }
+    pDesc = new PARTICLE_DESC();
+
+    PARTICLE_RESOURCES_PATHS Paths = {};
+    { // 파일 읽기
+        HANDLE hFile = CreateFile(CMyTools::ToWstring(pParticleFilePath).c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+        if (0 == hFile) {
+            return E_FAIL;
+        }
+        DWORD	dwByte = { 0 };
+        if (!ReadFile(hFile, &pDesc->Info, sizeof(PARTICLE_INFO_DESC), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        if (!ReadFile(hFile, &Paths, sizeof(PARTICLE_RESOURCES_PATHS), &dwByte, nullptr)) {
+            return E_FAIL;
+        }
+        CloseHandle(hFile);
+    }
+    Load_SRV(Paths.szDiffuseTexturePath, &pDesc->Resources.pDiffuseSRV);
+    Load_SRV(Paths.szMaskingTexturePath, &pDesc->Resources.pMaskingSRV);
+    Load_SRV(Paths.szDisolvingTexturePath, &pDesc->Resources.pDisolveSRV);
+
+    m_mapParticleDescription.emplace(wstrParticleKey, pDesc);
+    
+    return S_OK;
+}
+PARTICLE_DESC* CAsset_Manager::Find_Particle(const _wstring& wstrParticleKey)
+{
+    unordered_map<_wstring, PARTICLE_DESC*>::iterator iter = m_mapParticleDescription.find(wstrParticleKey);
+    if (iter == m_mapParticleDescription.end()) {
+        return nullptr;
+    }
+    return iter->second;
 }
 #endif
 CCustomFont* CAsset_Manager::Find_Font(const _wstring& strFontKey)
@@ -497,9 +653,9 @@ void CAsset_Manager::Free()
             vector<CCell*>::iterator vecIter = pCells->begin();
             for (; vecIter != pCells->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                //if (dwCount != 0) {
-                //    assert(false);
-                //}
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pCells->erase(vecIter);
             }
             pCells->clear();
@@ -527,29 +683,29 @@ void CAsset_Manager::Free()
         m_mapSRVs.clear();
     }
     { // Release ShaderInfo
-        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapEffects.begin();
-        for (; iter != m_mapEffects.end();) {
+        unordered_map<_wstring, pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>>::iterator iter = m_mapShaderEffects.begin();
+        for (; iter != m_mapShaderEffects.end();) {
             pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*> pairShaderInfo = (*iter).second;
             vector<ID3D11InputLayout*>::iterator vecIter = pairShaderInfo.second->begin();
             for (; vecIter != pairShaderInfo.second->end();) {
                 dwCount = SAFE_RELEASE((*vecIter));
-                //if (dwCount != 0) {
-                //    assert(false);
-                //}
+                if (dwCount != 0) {
+                    assert(false);
+                }
                 vecIter = pairShaderInfo.second->erase(vecIter);
             }
             pairShaderInfo.second->clear();
             dwCount = SAFE_RELEASE(pairShaderInfo.first);
-            //if (dwCount != 0) {
-            //    assert(false);
-            //}
+            if (dwCount != 0) {
+                assert(false);
+            }
             if (pairShaderInfo.second->size() > 0) {
                 assert(false);
             }
             Safe_Delete(pairShaderInfo.second);
-            iter = m_mapEffects.erase(iter);
+            iter = m_mapShaderEffects.erase(iter);
         }
-        m_mapEffects.clear();
+        m_mapShaderEffects.clear();
     }
     { // Release Models
         unordered_map<_wstring, MODEL_DESC*>::iterator outIter = m_mapModelDescription.begin();
@@ -559,9 +715,9 @@ void CAsset_Manager::Free()
                 vector<CMesh*>::iterator vecIter = pMeshes->begin();
                 for (; vecIter != pMeshes->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMeshes->erase(vecIter);
                 }
                 pMeshes->clear();
@@ -572,9 +728,9 @@ void CAsset_Manager::Free()
                 vector<CMaterial*>::iterator vecIter = pMaterials->begin();
                 for (; vecIter != pMaterials->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pMaterials->erase(vecIter);
                 }
                 pMaterials->clear();
@@ -585,9 +741,9 @@ void CAsset_Manager::Free()
                 vector<CBone*>::iterator vecIter= pBones->begin();
                 for (; vecIter != pBones->end();) {
                     dwCount = SAFE_RELEASE((*vecIter));
-                    //if (dwCount != 0) {
-                    //    assert(false);
-                    //}
+                    if (dwCount != 0) {
+                        assert(false);
+                    }
                     vecIter = pBones->erase(vecIter);
                 }
                 pBones->clear();
@@ -601,7 +757,59 @@ void CAsset_Manager::Free()
         }
         m_mapModelDescription.clear();
     }
+    { // EFFECT
+        unordered_map<_wstring, EFFECT_DESC*>::iterator iter = m_mapGamePlayEffectDescription.begin();
+        for (; iter != m_mapGamePlayEffectDescription.end(); ++iter) {
+            EFFECT_RESOURCES* pRersources = &((*iter).second)->Resources;
+            { // Meshes
+                dwCount = SAFE_RELEASE(pRersources->pMesh);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // DIFFUSE
+                dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // MASKING
+                dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            Safe_Delete((*iter).second);
+        }
+        m_mapGamePlayEffectDescription.clear();
+    }
+    { // PARTICLE
+        unordered_map<_wstring, PARTICLE_DESC*>::iterator iter = m_mapParticleDescription.begin();
+        for (; iter != m_mapParticleDescription.end(); ++iter) {
+            PARTICLE_RESOURCES* pRersources = &((*iter).second)->Resources;
 
+            { // pDiffuseSRV
+                dwCount = SAFE_RELEASE(pRersources->pDiffuseSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // pMaskingSRV
+                dwCount = SAFE_RELEASE(pRersources->pMaskingSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            { // pDisolveSRV
+                dwCount = SAFE_RELEASE(pRersources->pDisolveSRV);
+                if (dwCount != 0) {
+                    assert(false);
+                }
+            }
+            Safe_Delete((*iter).second);
+        }
+        m_mapParticleDescription.clear();
+    }
     SAFE_RELEASE(m_pDevice);
     SAFE_RELEASE(m_pContext);
 }

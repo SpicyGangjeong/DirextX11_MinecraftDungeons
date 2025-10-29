@@ -2,8 +2,9 @@
 #include "State_Player_RageSpear.h"
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
-#include "FSM.h"
+#include "FSMPart.h"
 #include "InfoInstance.h"
+#include "EffectGroup_RageSpear.h"
 #include "PlayerInfo.h"
 #include "HitBox.h"
 
@@ -26,6 +27,7 @@ HRESULT CState_Player_RageSpear::Enter()
 	Enable_State(PLAYER_STATE::RAGESPEAR);
 	ChangeAnim();
 	LookAtMousePos();
+	Create_Effect();
 	_bool m_bAttackable = true;
 	return S_OK;
 }
@@ -49,7 +51,6 @@ HRESULT CState_Player_RageSpear::Update(_float fDeltaTime)
 		case 26:case 27:
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
-				LookAtMousePos();
 				Create_RageSpearHitBox(iPosition);
 			}
 			break;
@@ -82,7 +83,7 @@ void CState_Player_RageSpear::Key_Input()
 
 void CState_Player_RageSpear::Create_RageSpearHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -97,8 +98,8 @@ void CState_Player_RageSpear::Create_RageSpearHitBox(_uint iKeyFrame)
 		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
 		pBoundingDesc->eType = COLLIDER::OBB;
 		pBoundingDesc->vAngles = { 0.f, 0.f, 0.f };
-		pBoundingDesc->vSize = { 1.f, 1.f, 5.f };
-		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z };
+		pBoundingDesc->vSize = { 3.f, 1.f, 5.f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z * 0.75f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
@@ -118,6 +119,18 @@ HRESULT CState_Player_RageSpear::Exit()
 	return S_OK;
 }
 
+void CState_Player_RageSpear::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransform->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransform->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModels[ENUM_CLASS(STANCE::REAPER)]->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 HRESULT CState_Player_RageSpear::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg))) {

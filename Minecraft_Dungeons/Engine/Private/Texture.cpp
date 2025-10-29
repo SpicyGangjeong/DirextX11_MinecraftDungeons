@@ -1,4 +1,5 @@
-﻿#include "pch.h"
+﻿#include "Texture.h"
+#include "pch.h"
 #include "Texture.h"
 #include "Shader.h"
 
@@ -29,6 +30,11 @@ HRESULT CTexture::Bind_ShaderResources(CShader* pShader, const _char* pConstantN
 ID3D11ShaderResourceView* CTexture::Get_SRV(_uint iTextureIndex)
 {
 	return m_pSRVs[iTextureIndex];
+}
+
+_uint CTexture::Get_Size()
+{
+	return (_uint)m_pSRVs.size();
 }
 
 HRESULT CTexture::Initialize_Prototype()
