@@ -36,10 +36,14 @@ public:
 	virtual HRESULT Render() override;
 	virtual void OnCollision(CGameObject* pOther = nullptr) override;
 	virtual void OnHit(CGameObject* pOther, CGameObject* pCaller = nullptr) override;
+
+
+	/* Behavior */
 	virtual void BackStep();
 	HRESULT ThrowTNT();
 	void	EquipTNT();
 	void	Get_Dammage(_float fDammage, _bool bCritical);
+	void 	Push_RunState(_float3& vDestination);
 
 private:
 	size_t									m_iStateMask = {};

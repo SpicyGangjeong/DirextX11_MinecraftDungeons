@@ -27,6 +27,7 @@ private:
 	CTexture* m_pTextureCom = { nullptr };
 	CModel* m_pModelCom = { nullptr };
 	CShader* m_pShaderCom = { nullptr };
+	_uint m_iIndexSkyTexture = { 1 };
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

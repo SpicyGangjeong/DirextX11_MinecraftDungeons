@@ -36,7 +36,7 @@ HRESULT CLevel_Restart::Render()
 	return S_OK;
 }
 
-CLevel_Restart* CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+pair<CLevel*, function<void()>> CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
 	CLevel_Restart* pInstance = new CLevel_Restart(pDevice, pContext, eLevelID);
 
@@ -46,7 +46,7 @@ CLevel_Restart* CLevel_Restart::Create(ID3D11Device* pDevice, ID3D11DeviceContex
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, nullptr };
 }
 
 void CLevel_Restart::Free()

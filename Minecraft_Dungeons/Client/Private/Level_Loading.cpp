@@ -35,16 +35,16 @@ HRESULT CLevel_Loading::Initialize(LEVEL eNextLevelID)
 
 void CLevel_Loading::Update(_float fTimeDelta)
 {
-	if (true == m_pLoader->isFinished() &&
-		m_pGameInstance->Key_Down(DIK_RETURN))
+	if (true == m_pLoader->isFinished() /*&&
+		m_pGameInstance->Key_Down(DIK_RETURN)*/)
 	{
-		CLevel* pNewLevel = { nullptr };
+		pair<CLevel*, function<void()>> pairLevel = { nullptr, nullptr };
 		SHADOW_LIGHT_DESC		ShadowDesc{};
 
 		switch (m_eNextLevelID)
 		{
 		case LEVEL::LOGO:
-			pNewLevel = CLevel_Logo::Create(m_pDevice, m_pContext, m_eNextLevelID);
+			pairLevel = CLevel_Logo::Create(m_pDevice, m_pContext, m_eNextLevelID);
 			break;
 		case LEVEL::GAMEPLAY: 
 		{
@@ -55,7 +55,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
 			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
-			pNewLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+			pairLevel = CLevel_GamePlay::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		} break;
 		case LEVEL::WOODS: 
 		{
@@ -66,7 +66,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
 			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
-			pNewLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+			pairLevel = CLevel_Woods::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		}
 			break;
 		case LEVEL::FINAL: 
@@ -78,43 +78,55 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			Desc.pChunks		= m_pLoader->Get_Chunks();
 			Desc.pMarkers		= m_pLoader->Get_Markers();
 			Desc.pTriggerBox	= m_pLoader->Get_TriggerBox();
-			pNewLevel = CLevel_Final::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
+			pairLevel = CLevel_Final::Create(m_pDevice, m_pContext, m_eNextLevelID, &Desc);
 		}
 			break;
 		case LEVEL::RESTART: 
 		{
-			pNewLevel = CLevel_Restart::Create(m_pDevice, m_pContext, m_eNextLevelID);
+			pairLevel = CLevel_Restart::Create(m_pDevice, m_pContext, m_eNextLevelID);
 		}
 			break;
 		default:
 			break;
 		}
-		{
-			CLayer* pLayer = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_CHUNK);
-			if (nullptr != pLayer) {
-				ShadowDesc.fFar =1000.f;
-				ShadowDesc.fNear = 0.1f;
-				_float3 vRollPichYaw = { 45.f, 45.f, 0.f };
-
-				_matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
-				XMStoreFloat4(&ShadowDesc.vEye, XMLoadFloat4(&ShadowDesc.vAt) - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
-
-				if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
-					assert(false);
-				}
-
-				const list<CGameObject*>* pObjects = pLayer->Get_Objects();
-				_float4 vPos = {};
-				for (auto& pObject : *pObjects) {
-					if (FAILED(m_pGameInstance->Add_RenderGroup(RENDER::PRESHADOW, pObject, vPos, FLT_MAX))) {
-						assert(false);
-					}
-				}
-				m_pGameInstance->Render_PreShadow();
+		Capture_TerrainShadow(ShadowDesc);
+		if (FAILED(m_pGameInstance->Change_Level(pairLevel.first))){
+			return;
+		}
+		else {
+			if (nullptr != pairLevel.second)
+			{
+				pairLevel.second();
 			}
 		}
-		if (FAILED(m_pGameInstance->Change_Level(pNewLevel)))
-			return;
+	}
+}
+
+void CLevel_Loading::Capture_TerrainShadow(Engine::SHADOW_LIGHT_DESC& ShadowDesc)
+{
+	{
+		CLayer* pLayer = m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_CHUNK);
+		if (nullptr != pLayer) {
+			ShadowDesc.fFar = 1000.f;
+			ShadowDesc.fNear = 0.1f;
+			_float3 vRollPichYaw = { 45.f, 45.f, 0.f };
+
+			_matrix matRotation = XMMatrixRotationRollPitchYaw(XMConvertToRadians(vRollPichYaw.x), XMConvertToRadians(vRollPichYaw.y), XMConvertToRadians(vRollPichYaw.z));
+			XMStoreFloat4(&ShadowDesc.vEye, XMLoadFloat4(&ShadowDesc.vAt) - matRotation.r[2] * (ShadowDesc.fFar * 0.25f));
+
+			if (FAILED(m_pGameInstance->Ready_Shadow_Light(ShadowDesc))) {
+				assert(false);
+			}
+
+			const list<CGameObject*>* pObjects = pLayer->Get_Objects();
+			_float4 vPos = {};
+			for (auto& pObject : *pObjects) {
+				if (FAILED(m_pGameInstance->Add_RenderGroup(RENDER::PRESHADOW, pObject, vPos, FLT_MAX))) {
+					assert(false);
+				}
+			}
+			m_pGameInstance->Render_PreShadow();
+		}
 	}
 }
 

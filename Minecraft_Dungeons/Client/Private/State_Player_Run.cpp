@@ -75,6 +75,14 @@ HRESULT CState_Player_Run::Exit()
 	return S_OK;
 }
 
+void CState_Player_Run::Set_Destination(_float3 vDestination)
+{
+	m_vDestination = vDestination;
+
+	_vector vDir = XMVectorSetY(XMLoadFloat3(&m_vDestination), XMVectorGetY(m_pTransform->Get_State(STATE::POSITION)));
+	m_pTransform->LookAt(XMVectorSetW(vDir, 1.f));
+}
+
 void CState_Player_Run::Move(_float fDeltaTime)
 {
 	_float fSpeed = m_pTransform->Get_Speed() * fDeltaTime;

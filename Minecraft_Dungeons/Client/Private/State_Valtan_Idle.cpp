@@ -34,7 +34,7 @@ HRESULT CState_Valtan_Idle::Update(_float fDeltaTime)
 	if (FAILED(__super::Update(fDeltaTime))) {
 		return E_FAIL;
 	}
-	m_funcIdleBehavior();
+	m_funcIdleBehavior(fDeltaTime);
 	return S_OK;
 }
 

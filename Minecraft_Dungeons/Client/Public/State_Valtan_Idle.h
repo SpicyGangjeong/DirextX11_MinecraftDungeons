@@ -9,7 +9,7 @@ class CState_Valtan_Idle final : public CState_Valtan
 {
 public:
 	typedef struct tagState_Valtan_Idle_Desc : public CState_Valtan::STATE_VALTAN_DESC {
-		function<void()> funcIdleBehavior = { nullptr };
+		function<void(_float fTimeDelta)> funcIdleBehavior = { nullptr };
 	}State_Valtan_Idle_DESC;
 private:
 	CState_Valtan_Idle(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,7 +23,7 @@ public:
 	HRESULT Exit() override;
 
 private:
-	function<void()>	m_funcIdleBehavior = { nullptr };
+	function<void(_float fTimeDelta)>	m_funcIdleBehavior = { nullptr };
 	HRESULT Initialize(void* pArg) override;
 
 public:

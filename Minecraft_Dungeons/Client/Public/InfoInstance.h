@@ -22,6 +22,7 @@ public:
 	void Release_Informations();
 
 public:
+#pragma region INFO
 	_char m_szMapPath[_MAX_PATH] = "../Bin/Resources/Maps/";
 	_char m_szMapName[ENUM_CLASS(LEVEL::END)][_MAX_PATH] = {
 		"Level_STATIC",
@@ -91,6 +92,7 @@ public:
 		/* 07 */	/* 07 */		"MN_Valtan_BackBoneLight",
 	};
 
+#pragma endregion
 public:
 	HRESULT Update(_float fTimeDelta);
 	void Change_Level(LEVEL eNextLevel);

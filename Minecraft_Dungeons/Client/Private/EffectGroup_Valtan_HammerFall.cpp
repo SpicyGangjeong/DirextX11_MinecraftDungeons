@@ -2,6 +2,7 @@
 #include "EffectGroup_Valtan_HammerFall.h"
 #include "EffectParts.h"
 #include "InfoInstance.h"
+#include "HitBox.h"
 
 CEffectGroup_Valtan_HammerFall::CEffectGroup_Valtan_HammerFall(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -61,9 +62,13 @@ void CEffectGroup_Valtan_HammerFall::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
 	{
-		CTransform* pTrasnform = m_pHammerPart->Find_Component<CTransform>("Main_CTransform");
-		_vector vHammerPos = pTrasnform->Get_State(STATE::POSITION);
-		pTrasnform->Set_State(STATE::POSITION, XMVectorSetW(XMVectorLerp(vHammerPos, XMVectorZero(), CMyTools::Saturate(m_fAccumulatedTime * m_fAccumulatedTime * m_fAccumulatedTime / m_fMaximumLifeTime)), 1.f));
+		CTransform* pTransform = m_pHammerPart->Find_Component<CTransform>("Main_CTransform");
+		_vector vHammerPos = pTransform->Get_State(STATE::POSITION);
+		_vector vPos = XMVectorSetW(XMVectorLerp(vHammerPos, XMVectorZero(), CMyTools::Saturate(m_fAccumulatedTime * m_fAccumulatedTime * m_fAccumulatedTime / m_fMaximumLifeTime)), 1.f);
+		pTransform->Set_State(STATE::POSITION, vPos);
+		if (vPos.m128_f32[1] < 3.f) {
+			Create_HitBox();
+		}
 	}
 }
 
@@ -145,6 +150,34 @@ HRESULT CEffectGroup_Valtan_HammerFall::Ready_PartObjects()
 HRESULT CEffectGroup_Valtan_HammerFall::Ready_Subparts()
 {
 	return S_OK;
+}
+
+void CEffectGroup_Valtan_HammerFall::Create_HitBox()
+{
+	{ // 플레이어 발밑
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
+		HitBoxDesc.pInfo.pCaster = this;
+		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDuration = 2.f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::HARD };
+		HitBoxDesc.pInfo.vDeltaDirection = { 0.f, 1.f, 0.f };
+		HitBoxDesc.pInfo.worldMatrix = *m_pTransformCom->Get_WorldMatrixPtr();
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = 3.5f;
+		pBoundingDesc->vCenter = { 0.f, 0.f, 0.f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
+			assert(false);
+		}
+
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
 }
 
 void CEffectGroup_Valtan_HammerFall::Additional_BlendingShaderResources(CEffectParts* pPart)

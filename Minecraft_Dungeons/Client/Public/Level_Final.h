@@ -41,7 +41,7 @@ private:
 	vector<CTriggerBox*>	m_TriggerBox = { nullptr };
 	vector<CCell*>			m_pCells = { nullptr };
 public:
-	static CLevel_Final* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg);
+	static pair<CLevel*, function<void()>> Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg);
 	virtual void Free() override;
 };
 

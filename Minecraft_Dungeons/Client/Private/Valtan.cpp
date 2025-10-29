@@ -38,10 +38,15 @@ CValtan::CValtan(const CValtan& rhs)
 void CValtan::Priority_Update(_float fTimeDelta)
 {
 	__super::Priority_Update(fTimeDelta);
+
+	Bind_Player();
 }
+
 
 void CValtan::Update(_float fTimeDelta)
 {
+	BindBossCamera(fTimeDelta);
+
 	__super::Update(fTimeDelta);
 
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
@@ -144,6 +149,17 @@ void CValtan::OnCollision(CGameObject* pOther)
 		_u64Flag damageType = pHitBox->Get_DamageType();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(pHitBox->Get_Damage(), bCritical);
+		if (true == m_bDead) {
+			if (nullptr != m_pCinematic_Camera) {
+				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+				SAFE_RELEASE(m_pCinematic_Camera);
+			}
+			if (nullptr != m_pBoss_Camera) {
+				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
+				SAFE_RELEASE(m_pBoss_Camera);
+				m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
+			}
+		}
 	}
 }
 
@@ -274,12 +290,38 @@ HRESULT CValtan::Ready_SubParts()
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 		Desc.iPriority = 89;
 
-		CCamera_Gaze* pCamera = { nullptr };
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&pCamera))) {
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&m_pCinematic_Camera))) {
 			return E_FAIL;
 		}
-		m_pGameInstance->Add_Camera(NEXT_LEVEL, pCamera, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
-
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, m_pCinematic_Camera, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+		SAFE_ADDREF(m_pCinematic_Camera);
+	}
+	{
+		CPartObject::PARTOBJECT_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		if (FAILED(Add_PartObject<CCamPosition_Cinematic>("Cam_Player_Follow", g_iStaticLevel, &m_pCamPosition_Player_FollowPart, &Desc))) {
+			return E_FAIL;
+		}
+	}
+	{
+		CCamera_Gaze::CAMERA_GAZE_DESC Desc{};
+		Desc.fFovy = XMConvertToRadians(60.0f);
+		Desc.fNear = 0.1f;
+		Desc.fFar = 100.f;
+		Desc.fSpeedPerSec = 5.f;
+		Desc.fRotationPerSec = XMConvertToRadians(90.f);
+		Desc.bFollowLerp = true;
+		Desc.bLookLerp = true;
+		Desc.bTransitionLerp = true;
+		Desc.pFollowTarget = m_pCamPosition_Player_FollowPart;
+		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
+		Desc.iPriority = 54;
+		
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CCamera_Gaze>(g_iStaticLevel, NEXT_LEVEL, LAYER_CAMERA, &Desc, nullptr, (CGameObject**)&m_pBoss_Camera))) {
+			return E_FAIL;
+		}
+		m_pGameInstance->Add_Camera(NEXT_LEVEL, m_pBoss_Camera, TEXT("CAM_BOSS_PLAYER_TRACKER"));
+		SAFE_ADDREF(m_pBoss_Camera);
 	}
 	return S_OK;
 }
@@ -305,7 +347,7 @@ void CValtan::Ready_States()
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::IDLE;
 		Desc.iCurrentAnimIndex = { 3 };
 		Desc.bLoopAnim = { true };
-		Desc.funcIdleBehavior = [this]() { IdleBehavior(); };
+		Desc.funcIdleBehavior = [this](_float fTimeDelta) { IdleBehavior(fTimeDelta); };
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::IDLE, (CState*)CState_Valtan_Idle::Create(m_pDevice, m_pContext, &Desc));
 	}
 	{
@@ -349,7 +391,7 @@ void CValtan::Ready_States()
 		Desc.iOwnerHp = &m_iHp;
 		Desc.fLerpDuration = { 0.06f };
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::FINALSTART;
-		Desc.iCurrentAnimIndex = { 8 };
+		Desc.iCurrentAnimIndex = { 12 };
 		Desc.bLoopAnim = { true };
 		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return FinalStartBehavior(iCurrentStack, iAnimIndex); };
 		Desc.iMaxStack = 4;
@@ -419,7 +461,63 @@ void CValtan::Ready_States()
 	}
 }
 
-void CValtan::IdleBehavior()
+void CValtan::BindBossCamera(_float fTimeDelta)
+{ // 보스전에서는 항상 보스캠
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"), false);
+	m_vCamBoundingInterval.x += fTimeDelta;
+	
+	if (m_vCamBoundingInterval.x < m_vCamBoundingInterval.y) {
+		return;
+	} m_vCamBoundingInterval.x = 0.f;
+
+	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
+	CTransform*			pPlayerTransform = m_pPlayer->Find_Component<CTransform>("Main_CTransform");
+	_matrix				matTarget = pPlayerTransform->Get_XMWorldMatrix();
+	_float4x4			CurrentMatrix = *m_pCamPosition_Player_FollowPart->Get_CurrentTargetMatrix();
+	
+	_vector vDir = XMVector3Normalize(XMLoadFloat4(&m_vTargetPos) - m_pTransformCom->Get_State(STATE::POSITION));
+	matTarget.r[3] += XMVectorSetW(XMVectorSetY(15 * vDir, 7.f), 0.f);
+
+	
+	_vector vRight = -XMVector3Normalize(XMVector3Cross(XMVectorSet(0.f, 1.f, 0.f, 0.f), vDir));
+	_vector vStraight = -vDir;
+	_vector vPlayerDirection = {};
+	if (m_pGameInstance->Key_Pressing(DIK_W)) {
+		vPlayerDirection += vStraight;
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_A)) {
+		vPlayerDirection -= vRight;
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_S)) {
+		vPlayerDirection -= vStraight;
+	}
+	if (m_pGameInstance->Key_Pressing(DIK_D)) {
+		vPlayerDirection += vRight;
+	}
+
+	_float3 vPlayerDirFloat3 = {};
+	if (XMVectorGetX(XMVector3Length(vPlayerDirection)) > 0.8f)
+	{
+		XMStoreFloat3(&vPlayerDirFloat3, 5 * XMVector3Normalize(vPlayerDirection) + pPlayerTransform->Get_State(STATE::POSITION));
+		m_pPlayer->Push_RunState(vPlayerDirFloat3);
+	}
+
+
+
+
+	{ // 디스크립션 바운딩
+		_float4x4 TargetMatrix = {};
+		XMStoreFloat4x4(&TargetMatrix, matTarget);
+		Desc.fMaxAccumulateTime = 0.16f;
+		Desc.StartTargetMatrix = &CurrentMatrix;
+		Desc.NextTargetMatrix = &TargetMatrix;
+		m_pCamPosition_Player_FollowPart->Set_NextTargetMatrix(Desc);
+	}
+	return;
+
+}
+
+void CValtan::IdleBehavior(_float fTimeDelta)
 {
 	GUI::Begin("Valtan Behavior");
 	if (GUI::Button("RUN"))
@@ -448,6 +546,11 @@ void CValtan::IdleBehavior()
 	}
 	GUI::End();
 
+	m_vBodyCaptureInterval.x += fTimeDelta;
+	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+		m_vBodyCaptureInterval.x = 0.f;
+		Create_EffectHammerFall();
+	}
 	//GUI::Text("ValtanTargetDistance %f", m_fTargetDistance);
 	//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 	//if (300.f <= m_fTargetDistance) {
@@ -556,11 +659,14 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 	{
 		if (40 >= iPosition) {
 			GazeTarget();
-			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 		}
 		switch (iPosition)
 		{
-		case 50: case 51: case 52:
+		case 47: case 48: case 49: case 50: 
+			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+			Push_TrailMatrix();
+			break;
+		case 51: case 52:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.f);
@@ -574,8 +680,7 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			iAnimIndex++;
 			return true;
 		}
-	}
-		break;
+	} break;
 	case 14:
 	{
 		if (20 >= iPosition) {
@@ -583,6 +688,10 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		}
 		switch (iPosition)
 		{
+		case 26: case 27: case 28: case 29:
+			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+			Push_TrailMatrix();
+			break;
 		case 30: case 31: case 32:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
@@ -598,12 +707,15 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			iAnimIndex++;
 			return true;
 		}
-	}
-		break;
+	} break;
 	case 15:
 	{
 		switch (iPosition)
 		{
+		case 34: case 35: case 36:
+			m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+			Push_TrailMatrix();
+			break;
 		case 37: case 38: case 39:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
@@ -618,8 +730,7 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		if (true == m_pModel->IsFinishedAnim()) {
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
 		}
-	}
-		break;
+	} break;
 	default:
 		break;
 	}
@@ -659,13 +770,13 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 {
 	if (iAnimIndex == 41) {
 		Push_TrailMatrix();
-		/*_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
+		_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
 		switch (iPosition)
 		{
 		case 5: case 6:
 		case 11: case 12:
 			if (true == m_bSkillConductor) {
-				Create_EffectSpin();
+				Create_EffectSpin(m_pModel->Get_AnimEstimatedDuration());
 				m_bSkillConductor = false;
 				Create_SpinHitBox();
 			}
@@ -675,7 +786,7 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 			m_bSkillConductor = true;
 			break;
 		}
-		ApproachToPlayer(fDeltaTime);*/
+		ApproachToPlayer(fDeltaTime);
 	}
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
@@ -706,25 +817,32 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
 	_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
-	switch (iPosition)
-	{
-	// HitBox 생성 위치
-	case 54:
-	case 70:
-	case 93:
-	case 146:
-		if (true == m_bSkillConductor) {
+	if (true == m_bSkillConductor) {
+		if (54 == iPosition || 70 == iPosition) {
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
 		}
-	// [49 to 56] // 전방 휘두르기 54에서 히트박스
-	case 49: case 50: case 51: case 52: case 53: case 55: case 56:
-	// [66 to 73] // 옆으로 휘두르기 70에서 히트박스
-	case 66: case 67: case 68: case 69: case 71: case 72: case 73:
-	// [89 to 96] // 크게 내려찍기 93에서 히트박스
-	case 89: case 90: case 91: case 92: case 94: case 95: case 96:
-	/* [132	to 161] */ // 크게 전방 휘두르기, 146에서 히트박스
-	case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: case 142: case 143: case 144: case 145:
+		if (93 == iPosition) {
+			m_bSkillConductor = false;
+			_fvector vDir = m_pTransformCom->Get_State(STATE::LOOK);
+			Create_SpreadHitBox(vDir, 1.1f);
+		}
+		if (146 == iPosition) {
+			m_bSkillConductor = false;
+			Create_SpinHitBox();
+			Create_EffectSpin(m_pModel->Get_AnimEstimatedDuration() * 0.1f);
+		}
+	}
+	switch (iPosition)
+	{
+	// [49 to 56] // 전방 휘두르기
+	case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56:
+	// [66 to 73] // 옆으로 휘두르기
+	case 66: case 67: case 68: case 69: case 70: case 71: case 72: case 73:
+	// [89 to 96] // 크게 내려찍기
+	case 89: case 90: case 91: case 92:case 93: case 94: case 95: case 96:
+	/* [132	to 161] */ // 크게 전방 휘두르기
+	case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: case 142: case 143: case 144: case 145: case 146:
 		m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 	case 147: case 148: case 149:	case 150: case 151: case 152: case 153: case 154: case 155: case 156: case 157: case 158: case 159: case 160: case 161:
 		Push_TrailMatrix();
@@ -801,19 +919,22 @@ void CValtan::ApproachToPlayer(_float fDeltaTime)
 	m_pTransformCom->AccumulateMomentum(vDirection);
 }
 
+void CValtan::Bind_Player()
+{
+	SAFE_RELEASE(m_pPlayer);
+	m_pPlayer = static_cast<CPlayer*>(m_pTarget);
+	SAFE_ADDREF(m_pPlayer);
+}
 _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 {
-	GUI::Text("FINALSTART");
+	GUI::Text("%d, %d", iCurrentStack, iAnimIndex);
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
-		case 8: // 사방치기
+		case 8: // 두둥 시작
 			iAnimIndex++;
 			return true;
-		case 9: // 두둥 시작
-			iAnimIndex++;
-			return true;
-		case 10: // 두둥 두둥 두둥 두둥
+		case 9: // 두둥 두둥 두둥 두둥
 			if (iCurrentStack == 0) {
 				iAnimIndex++;
 				return true;
@@ -822,13 +943,16 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				iCurrentStack--;
 			}
 			break;
-		case 11: // 쾅
+		case 10: // 쾅
 			iAnimIndex++;
 			return true;
 			break;
-		case 12: // 끝
+		case 11: // 끝
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
 			break;
+		case 12: // 사방치기
+			iAnimIndex = 8;
+			return true;
 		default:
 			break;
 		}
@@ -837,45 +961,7 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		_int iPosition = m_pModel->Get_AnimProgressPostion("b_root");
 		switch (iAnimIndex)
 		{
-		case 8: // 사방치기
-		{
-			switch (iPosition)
-			{
-			case 36: case 37: // 전방
-				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
-				if (true == m_bSkillConductor) {
-					m_bSkillConductor = false;
-					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 3.f);
-				}
-				break;
-			case 68: case 69: // 후방
-				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
-				if (true == m_bSkillConductor) {
-					m_bSkillConductor = false;
-					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::LOOK), 3.f);
-				}
-				break;
-			case 97: case 98: // 좌방
-				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
-				if (true == m_bSkillConductor) {
-					m_bSkillConductor = false;
-					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
-				}
-				break;
-			case 128: case 129: // 우방
-				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
-				if (true == m_bSkillConductor) {
-					m_bSkillConductor = false;
-					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 3.f);
-				}
-				break;
-			default:
-				m_bSkillConductor = true;
-				break;
-			}
-		}
-			break;
-		case 10: //두둥 두둥 두둥 두둥
+		case 9: //두둥 두둥 두둥 두둥
 		{
 			switch (iPosition)
 			{
@@ -890,9 +976,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_bSkillConductor = true;
 				break;
 			}
-		}
-			break;
-		case 11: // 쾅
+		} break;
+		case 10: // 쾅
 		{
 			switch (iPosition)
 			{
@@ -906,9 +991,45 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_bSkillConductor = true;
 				break;
 			}
-		}
-			break;
-		case 12:
+		} break;
+		case 12: // 사방치기
+		{
+			switch (iPosition)
+			{
+			case 36: case 37: // 전방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 2.f);
+				}
+				break;
+			case 68: case 69: // 후방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::LOOK), 2.f);
+				}
+				break;
+			case 97: case 98: // 좌방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					Create_SpreadHitBox(-m_pTransformCom->Get_State(STATE::RIGHT), 2.f);
+				}
+				break;
+			case 128: case 129: // 우방
+				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 2.f);
+				}
+				break;
+			default:
+				m_bSkillConductor = true;
+				break;
+			}
+		} break;
+		case 11:
 			break;
 		default:
 			break;
@@ -1017,13 +1138,13 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 	}
 }
 
-void CValtan::Create_EffectSpin()
+void CValtan::Create_EffectSpin(_float fAnimTime)
 {
 	CEffectGroup::EFFECTGROUP_DESC Desc = {};
 	Desc.vScale = { 2.5f, 1.f, 2.5f };
 	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
 	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 3.f, 0.f, 0.f));
-	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = fAnimTime;
 	Desc.fPlaySpeed = 1.f;
 	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_Spin>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
 		assert(false);
@@ -1072,13 +1193,22 @@ void CValtan::Create_EffectStrike(_fvector vPos, _float fScale)
 void CValtan::Create_EffectHammerFall()
 {
 	CEffectGroup::EFFECTGROUP_DESC Desc = {};
-	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vScale = { 0.6f, 0.6f, 0.6f };
 	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
-	Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
+	
 	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
 	Desc.fPlaySpeed = 1.f;
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
-		assert(false);
+	//{ // 플레이어 위치 하나
+	//	Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
+	//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
+	//		assert(false);
+	//	}
+	//}
+	{ // 랜덤 위치
+		Desc.vTranslation = { m_vTargetPos.x + m_pGameInstance->Random_Int(-5, 5), m_vTargetPos.y, m_vTargetPos.z + m_pGameInstance->Random_Int(-5, 5) };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
+			assert(false);
+		}
 	}
 }
 
@@ -1109,12 +1239,22 @@ CGameObject* CValtan::Clone(void* pArg, CGameObject* pOwner)
 }
 void CValtan::Free()
 {
+	if (nullptr != m_pCinematic_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+		SAFE_RELEASE(m_pCinematic_Camera);
+	}
+	if (nullptr != m_pBoss_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
+		SAFE_RELEASE(m_pBoss_Camera);
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
+	}
 	__super::Free();
 
 	if (nullptr != m_pHPPannel) {
 		m_pHPPannel->m_bVisible = false;
 	}
 
+	SAFE_RELEASE(m_pPlayer);
 	SAFE_RELEASE(m_pTrail_AttSpin);
 	SAFE_RELEASE(m_pBodyCapturePart);
 	SAFE_RELEASE(m_pWeaponCapturePart);

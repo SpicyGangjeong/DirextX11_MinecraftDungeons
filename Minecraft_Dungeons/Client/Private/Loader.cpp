@@ -329,7 +329,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/skybox.png"), TEXT("SkyBox"), 1))) {
+		TEXT("../Bin/Resources/Textures/skybox%d.png"), TEXT("SkyBox"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,

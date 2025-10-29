@@ -45,6 +45,22 @@ void CSkyBox::Update(_float fTimeDelta)
 
 void CSkyBox::Late_Update(_float fTimeDelta)
 {
+
+	//if (GUI::Button("1")) {
+	//	m_iIndexSkyTexture = 1;
+	//}
+	//if (GUI::Button("0")) {
+	//	m_iIndexSkyTexture = 0;
+	//}
+	if (SUCCEEDED(m_pGameInstance->IsBinded_Camera(TEXT("CAM_CINEMATIC_PLAYER"))))
+	{
+		m_iIndexSkyTexture = 1;
+	}
+	else
+	{
+		m_iIndexSkyTexture = 0;
+	}
+
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::PRIORITY, this, *vPos, m_pTransformCom->Get_Radius());
 }
@@ -118,7 +134,7 @@ HRESULT CSkyBox::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(_float)))) {
 		return E_FAIL;
 	}
-	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", 0))) {
+	if (FAILED(m_pTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DiffuseTexture", m_iIndexSkyTexture))) {
 		return E_FAIL;
 	}
 	return S_OK;

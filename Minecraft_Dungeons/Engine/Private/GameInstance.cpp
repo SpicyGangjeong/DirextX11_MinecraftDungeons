@@ -644,9 +644,17 @@ HRESULT CGameInstance::Clear_Cameras(_uint iLevel)
 {
 	return m_pCamera_Manager->Clear_Cameras(iLevel);
 }
+HRESULT CGameInstance::Release_Camera(_uint iLevel, const _wstring& wstrCameraKey)
+{
+	return m_pCamera_Manager->Release_Camera(iLevel, wstrCameraKey);
+}
 HRESULT CGameInstance::Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority)
 {
 	return m_pCamera_Manager->Bind_Camera(iLevel, strCameraKey, bIgnorePriority);
+}
+HRESULT CGameInstance::IsBinded_Camera(const _wstring& strCameraKey)
+{
+	return m_pCamera_Manager->IsBinded_Camera(strCameraKey);
 }
 const _float* CGameInstance::Get_CurrentCameraFar()
 {

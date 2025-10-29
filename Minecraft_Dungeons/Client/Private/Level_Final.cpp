@@ -52,9 +52,6 @@ HRESULT CLevel_Final::Initialize(void* pArg)
 	if (FAILED(Ready_TriggerBox())) {
 		return E_FAIL;
 	}
-	if (FAILED(Ready_Layer_Camera())) {
-		return E_FAIL;
-	}
 	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
 		return E_FAIL;
 	}
@@ -192,8 +189,8 @@ HRESULT CLevel_Final::Ready_Layer_UI(const _wstring& strLayerTag)
 }
 HRESULT CLevel_Final::Ready_Layer_Camera()
 {
-	m_pGameInstance->Bind_Camera(NEXT_LEVEL, TEXT("CAM_TOPVIEW"), true);
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, NEXT_LEVEL, LAYER_BACKGROUND))) {
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_BACKGROUND))) {
 		return E_FAIL;
 	}
 	return S_OK;
@@ -205,7 +202,7 @@ HRESULT CLevel_Final::Ready_Layer_Effect(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-CLevel_Final* CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
+pair<CLevel*, function<void()>> CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
 {
 	CLevel_Final* pInstance = new CLevel_Final(pDevice, pContext, eLevelID);
 
@@ -215,7 +212,7 @@ CLevel_Final* CLevel_Final::Create(ID3D11Device* pDevice, ID3D11DeviceContext* p
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Final::Free()

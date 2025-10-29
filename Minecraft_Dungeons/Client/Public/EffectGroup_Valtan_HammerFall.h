@@ -23,6 +23,8 @@ public:
 private:
 	_float			m_fHeight = 50.f;
 	_float3			m_vInitialHammerPos = { };
+	_bool 			m_bHammerFall = { false };
+	_bool			m_bHammerImpact = { false };
 
 	class CEffectParts* m_pCirclePart = { nullptr };
 	class CEffectParts* m_pRingPart = { nullptr };
@@ -35,6 +37,7 @@ private:
 	HRESULT Ready_Components(void* pArg);
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_Subparts();
+	void Create_HitBox();
 
 	virtual void Additional_BlendingShaderResources(CEffectParts* pPart) override;
 

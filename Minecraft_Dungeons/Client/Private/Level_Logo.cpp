@@ -22,12 +22,12 @@ HRESULT CLevel_Logo::Initialize()
 
 void CLevel_Logo::Update(_float fTimeDelta)
 {
-	if (m_pGameInstance->Mouse_Up(DIM_RBUTTON))
-	{
+	//if (m_pGameInstance->Mouse_Up(DIM_RBUTTON))
+	//{
 		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::GAMEPLAY)))){
 			return;
 		}
-	}
+	//}
 }
 
 HRESULT CLevel_Logo::Render()
@@ -57,7 +57,7 @@ HRESULT CLevel_Logo::Ready_Layer_UI(const _wstring& strLayerTag)
 	return S_OK;
 }
 
-CLevel_Logo* CLevel_Logo::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+pair<CLevel_Logo*, function<void()>> CLevel_Logo::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 {
 	CLevel_Logo* pInstance = new CLevel_Logo(pDevice, pContext, eLevelID);
 
@@ -67,7 +67,7 @@ CLevel_Logo* CLevel_Logo::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pCo
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, nullptr };
 }
 
 

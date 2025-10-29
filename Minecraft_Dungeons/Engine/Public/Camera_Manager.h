@@ -12,8 +12,10 @@ private:
 
 public:
 	HRESULT Clear_Cameras(_uint iLevel);
-	HRESULT Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& strCameraKey);
-	HRESULT Bind_Camera(_uint iLevel, const _wstring& strCameraKey, _bool bIgnorePriority);
+	HRESULT Release_Camera(_uint iLevel, const _wstring& wstrCameraKey);
+	HRESULT Add_Camera(_uint iLevel, CCamera* pCamera, const _wstring& wstrCameraKey);
+	HRESULT Bind_Camera(_uint iLevel, const _wstring& wstrCameraKey, _bool bIgnorePriority);
+	HRESULT IsBinded_Camera(const _wstring& wstrCameraKey);
 	const _float* Get_CurrentCameraFar();
 
 
@@ -25,6 +27,7 @@ private:
 
 	_uint										m_iLevelNumber = { };
 	CCamera*									m_pCurrentMainCamera = { nullptr };
+	_wstring									m_wstrCurrentCameraKey = {};
 
 	_float										m_fFar = 500.f;
 

@@ -23,6 +23,7 @@ public:
 	virtual void Update(_float fTimeDelta) override;
 	virtual void Late_Update(_float fTimeDelta) override;
 	void Set_NextTargetMatrix(CAMERAPOSITION_CINEMATIC_DESC& Desc);
+	const _float4x4* Get_CurrentTargetMatrix() const { return &m_TargetMatrix; }
 	_bool IsFinishedLerp();
 
 private:
