@@ -391,7 +391,7 @@ pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CAsset_Manager::Find_Shader_E
     return &(*iter).second;
 }
 
-HRESULT CAsset_Manager::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
+HRESULT CAsset_Manager::Load_Sound(SOUND::SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
 {
     //// 사운드 생성, 파일 불러오기
     FMOD_RESULT fr = CSound_Manager::s_pSystem->createSound(

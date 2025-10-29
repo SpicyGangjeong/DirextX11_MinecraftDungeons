@@ -105,7 +105,7 @@ public:
 	vector<ID3D11ShaderResourceView*>* Find_Textures(_wstring wstrTextureKey);
 	HRESULT Load_Shader_Effects(const _tchar* pShaderFilePath, const _wstring& wstrEffectKey, const D3D11_INPUT_ELEMENT_DESC* pElements, _uint iNumElements);
 	pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* Find_Shader_Effects(const _wstring& wstrEffectKey);
-	HRESULT Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
+	HRESULT Load_Sound(SOUND::SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode = FMOD_DEFAULT);
 	HRESULT Load_Model_Desc(const _char* pModelFilePath, const _wstring& wstrModelKey);
 	MODEL_DESC* Find_Model_Desc(const _wstring& wstrModelKey);
 #ifdef EDITOR_PROJECT
@@ -188,6 +188,16 @@ public:
 	HRESULT Bind_Shadow_Resource(class CShader* pShader, const _char* pConstantName, D3DTS eType) const;
 	const _float4x4* Get_ShadowMatricesPtr();
 	const SHADOW_LIGHT_DESC* Get_ShadowDesc();
+#pragma endregion
+#pragma region SOUND_MANAGER
+	void Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat = false);
+	void Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin = 3.f, _float fMax = 20.f, _bool bRepeat = false);
+	void Sound_Pause_Channel(SD_CHANNEL_GROUP eSoundChannel, bool bPause); // 채널 일시정지
+	void Sound_Set3DListenerPos(class CTransform* pTransform);
+	void Sound_StopChannel(SD_CHANNEL_GROUP eSoundChannel); // 특정채널 정지
+	void Sound_Stop(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel); // 특정 사운드 정지
+	void Sound_StopAll(); // 전체 정지
+	void Sound_SetVolume(SD_CHANNEL_GROUP eSoundChannel, float fVolume);
 #pragma endregion
 
 private:

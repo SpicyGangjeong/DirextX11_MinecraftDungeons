@@ -879,6 +879,9 @@
     <ClInclude Include="..\Public\Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SoundSrc.h">
+      <Filter>99.Define</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1121,6 +1124,7 @@
     <ClCompile Include="..\Private\Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClCompile>
+    <ClCompile Include="..\Private\SoundSrc.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Public\fMod\fmod_errors.cs">
@@ -1184,5 +1188,8 @@
     <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_Deferred.hlsl">
       <Filter>99.Define\SHADER</Filter>
     </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="헤더.txt" />
   </ItemGroup>
 </Project>

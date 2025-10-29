@@ -3,11 +3,9 @@
 #include "Transform.h"
 
 System* CSound_Manager::s_pSystem = { nullptr };
+_string CSound_Manager::s_ArrChannelName[ENUM_CLASS(SD_CHANNEL_GROUP::END)] = { "BGM", "ENVIRONMENT", "EFFECT", "VOICE" };
 list<Channel*> CSound_Manager::s_listChannel[ENUM_CLASS(SD_CHANNEL_GROUP::END)] = {};
-_string CSound_Manager::s_ArrChannelName[ENUM_CLASS(SD_CHANNEL_GROUP::END)] = {
-    "BGM", "ENVIRONMENT", "EFFECT", "VOICE", "JINGLE", "FOOT_STEP"
-};
-Sound* CSound_Manager::s_ArrSounds[ENUM_CLASS(SD_KIND::END)] = {};
+Sound* CSound_Manager::s_ArrSounds[ENUM_CLASS(SOUND::SD_KIND::END)] = {};
 
 
 CSound_Manager::CSound_Manager(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -37,11 +35,12 @@ HRESULT CSound_Manager::Update()
             }
         }
     }
+    Sound_Test();
 
     return S_OK;
 }
 
-void CSound_Manager::Sound_Play(SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat)
+void CSound_Manager::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat)
 {
     auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
 
@@ -73,7 +72,7 @@ void CSound_Manager::Sound_Play(SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChann
     }
 }
 
-void CSound_Manager::Sound_Play_3DPos(SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin, _float fMax, _bool bRepeat)
+void CSound_Manager::Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin, _float fMax, _bool bRepeat)
 {
     auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
 
@@ -116,8 +115,9 @@ void CSound_Manager::Sound_Pause_Channel(SD_CHANNEL_GROUP eSoundChannel, bool bP
     auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
     for (auto& pChannel : channelList)
     {
-        if (pChannel)
+        if (pChannel){
             pChannel->setPaused(bPause);
+        }
     }
 }
 
@@ -138,18 +138,18 @@ void CSound_Manager::Sound_Set3DListenerPos(CTransform* pTransform)
 
 }
 
-void CSound_Manager::Sound_SetStop(SD_CHANNEL_GROUP eSoundChannel)
+void CSound_Manager::Sound_StopChannel(SD_CHANNEL_GROUP eSoundChannel)
 {
     auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
     for (auto& pChannel : channelList)
     {
-        if (pChannel)
+        if (pChannel){
             pChannel->stop();
-    }
-    channelList.clear(); // 리스트 초기화
+        }
+    } channelList.clear(); // 리스트 초기화
 }
 
-void CSound_Manager::Sound_Stop(SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel)
+void CSound_Manager::Sound_Stop(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel)
 {
     auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
 
@@ -195,6 +195,32 @@ void CSound_Manager::Sound_SetVolume(SD_CHANNEL_GROUP eSoundChannel, float fVolu
 
 void CSound_Manager::Sound_Test()
 {
+    GUI::Begin("Music_Player");
+    static int item_selected_CHANNEL = 0;
+    static int item_selected_SD_KIND = 0;
+
+    GUI::BeginChild("##ITEMs", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+    for (int iIndex = 0; iIndex < SOUND::SD_KIND::END; ++iIndex) {
+        if (GUI::Button(CMyTools::ToString(SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str())) {
+            item_selected_SD_KIND = iIndex;
+        }
+    }
+    GUI::EndChild();
+    GUI::BeginChild("##Channels", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+    for (int iIndex = 0; iIndex < ENUM_CLASS(SD_CHANNEL_GROUP::END); ++iIndex) {
+        if (GUI::Button(s_ArrChannelName[iIndex].c_str())) {
+            item_selected_CHANNEL = iIndex;
+        }
+    }
+    GUI::EndChild();
+
+    if (GUI::Button("Play_Sound", { 50, 50 })) {
+        Sound_Play(static_cast<SOUND::SD_KIND>(item_selected_SD_KIND), static_cast<SD_CHANNEL_GROUP>(item_selected_CHANNEL));
+    } GUI::SameLine();
+    if (GUI::Button("Sound_STOP", { 50, 50 })) {
+        Sound_StopAll();
+    }
+    GUI::End();
 }
 
 HRESULT CSound_Manager::Initialize()
@@ -237,7 +263,7 @@ void CSound_Manager::Free()
 {
     __super::Free();
     Sound_StopAll();
-    for (int i = 0; i < ENUM_CLASS(SD_KIND::END); ++i) {
+    for (int i = 0; i < ENUM_CLASS(SOUND::SD_KIND::END); ++i) {
         if (s_ArrSounds[i]) {
             s_ArrSounds[i]->release();
             s_ArrSounds[i] = nullptr;

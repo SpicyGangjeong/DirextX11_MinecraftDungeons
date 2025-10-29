@@ -180,6 +180,10 @@ HRESULT CLoader::Loading_For_Logo()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
+	m_strMessage = TEXT("사운드를(을) 로딩 중 입니다.");
+	if (FAILED(Loading_For_Sounds())) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
@@ -783,6 +787,19 @@ HRESULT CLoader::Loading_For_FINAL()
 
 	m_isFinished = true;
 
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Sounds()
+{
+	m_strMessage = TEXT("사운드를(을) 로딩 중 입니다.");
+	const _tchar* pSoundFilePath = TEXT("../Bin/Resources/Sounds/");
+	for (int iIndex = 0; iIndex < ENUM_CLASS(SOUND::SD_KIND::END); ++iIndex) {
+		m_pGameInstance->Load_Sound((SOUND::SD_KIND)iIndex, (_wstring(pSoundFilePath) + SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str());
+		//if (FAILED()) {
+		//	return E_FAIL;
+		//}
+	}
 	return S_OK;
 }
 
