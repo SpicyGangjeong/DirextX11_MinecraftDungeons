@@ -49,6 +49,7 @@ private:
 		/* 20 */ "Player_Attacked",
 		/* 21 */ "Valtan_Backbone_Gas",
 		/* 22 */ "Valtan_AttSpin_First",
+		/* 23 */ "Fire_Block",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

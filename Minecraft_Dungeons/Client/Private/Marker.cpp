@@ -10,6 +10,7 @@
 #include "Portal.h"
 #include "MobSpawner.h"
 #include "TriggerBox.h"
+#include "FirePillar.h"
 #include "EffectGroup_ReviveZone.h"
 #include "FixedCamera_Container.h"
 
@@ -199,6 +200,31 @@ HRESULT  CMarker::GenerateProps()
 		if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("LOCAL_LIGHT_") + CMyTools::ToWstring(strLightIndex)))) {
 			return E_FAIL;
 		}
+	} break;
+	case 2:
+	{
+		LIGHT_DESC LightDesc = {};
+		LightDesc.eType = LIGHT::POINT;
+		LightDesc.fRange = 10.f;
+		LightDesc.vDiffuse = CMyTools::ColorRGBA_HEXtoFLOAT4(0x11683dff);
+		LightDesc.vAmbient = { 1.f, 1.f, 1.f, 0.f };
+		LightDesc.vSpecular = { 0.f, 0.f, 0.f, 0.f };
+		LightDesc.vPosition = { m_Desc.vTranslation.x, m_Desc.vTranslation.y, m_Desc.vTranslation.z, 1.f };
+		LightDesc.fRange = 10.f;
+		_string strLightName = m_Desc.szActiveEventName;
+		size_t iUnderscorePos = strLightName.find_last_of('_');
+		if (iUnderscorePos == string::npos) {
+			return E_FAIL;
+		}
+		_string strLightIndex = strLightName.substr(iUnderscorePos + 1);
+		if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Final_Torch_Light") + CMyTools::ToWstring(strLightIndex), LightDesc, nullptr))) {
+			return E_FAIL;
+		}
+
+		CGameObject* pFirePillar = nullptr;
+		m_pGameInstance->Add_GameObject_ToLayer<CFirePillar>(g_iStaticLevel, NEXT_LEVEL, LAYER_PROP, nullptr, nullptr, &pFirePillar);
+		CTransform* pTransform = pFirePillar->Find_Component<CTransform>("Main_CTransform");
+		pTransform->Set_State(STATE::POSITION, XMLoadFloat4(&LightDesc.vPosition));
 	} break;
 	default:
 		break;

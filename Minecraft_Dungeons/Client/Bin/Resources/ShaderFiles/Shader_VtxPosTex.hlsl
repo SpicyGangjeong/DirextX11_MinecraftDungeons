@@ -18,13 +18,13 @@ Texture2D g_MaskingTexture;
 struct VS_IN
 {
     float3 vPosition : POSITION;
-    float2 vTexCoord : TEXCOORD0;
+    float2 vTexcoord : TEXCOORD0;
 };
 
 struct VS_OUT
 {
     float4 vPosition : SV_Position;
-    float2 vTexCoord : TEXCOORD0;
+    float2 vTexcoord : TEXCOORD0;
 };
 
 VS_OUT VS_MAIN(VS_IN In)
@@ -37,7 +37,7 @@ VS_OUT VS_MAIN(VS_IN In)
     matWVP = mul(matWV, g_matProj);
     
     Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
-    Out.vTexCoord = In.vTexCoord;
+    Out.vTexcoord = In.vTexcoord;
     
     return Out;
 }
@@ -45,7 +45,7 @@ VS_OUT VS_MAIN(VS_IN In)
 struct PS_IN
 {
     float4 vPosition : SV_Position;
-    float2 vTexCoord : TEXCOORD0;
+    float2 vTexcoord : TEXCOORD0;
 };
 
 struct PS_OUT
@@ -57,7 +57,7 @@ PS_OUT PS_MAIN(PS_IN In)
 {
     PS_OUT Out;
     
-    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexCoord);
+    Out.vColor = g_Texture.Sample(DefaultSampler, In.vTexcoord);
     
     return Out;
 }
@@ -65,7 +65,7 @@ PS_OUT PS_UVMove(PS_IN In)
 {
     PS_OUT Out;
 
-    float2 vMovedUV = Get_MovedUV(In.vTexCoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
+    float2 vMovedUV = Get_MovedUV(In.vTexcoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
     
     Out.vColor = g_Texture.Sample(DefaultSampler, vMovedUV);
     clip(Out.vColor.a - 0.01f);
@@ -76,12 +76,12 @@ PS_OUT PS_Trail(PS_IN In)
 {
     PS_OUT Out;
     
-    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexCoord);
-    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexCoord);
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, In.vTexcoord);
+    vector vMasking = g_MaskingTexture.Sample(DefaultSampler, In.vTexcoord);
     
     vDiffuse.a = vDiffuse.a * vMasking.r;
     Out.vColor = vDiffuse;
-    Out.vColor.a *= In.vTexCoord.x;
+    Out.vColor.a *= In.vTexcoord.x;
     clip(Out.vColor.a - 0.01f);
     return Out;
 }

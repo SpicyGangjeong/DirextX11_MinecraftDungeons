@@ -37,6 +37,9 @@ public:
 		/* 19 */	"../Bin/Resources/Models/Arrow/Arrow.fbx",
 		/* 20 */	"../Bin/Resources/Models/Emerald/Emerald.fbx",
 		/* 21 */	"../Bin/Resources/Models/SkySphere/fm_d_sphere_001.fbx",
+		/* 22 */	"../Bin/Resources/Models/FirePillar/FirePillar.fbx",
+		/* 23 */	"../Bin/Resources/Models/FireMesh/SM_FireBlock.fbx",
+		/* 24 */	"../Bin/Resources/Models/FireMesh/SM_FireBlockDeluxe.fbx",
 	};
 	const char* const	m_szModelKeys[MODEL_CNT] = {
 		/* 00 */		"Desc_Player",
@@ -61,6 +64,9 @@ public:
 		/* 19 */		"Desc_Arrow",
 		/* 20 */		"Desc_Emerald",
 		/* 21 */		"Desc_Sky",
+		/* 22 */		"Desc_FirePillar",
+		/* 23 */		"Desc_FireBlock",
+		/* 24 */		"Desc_FireBlock_Delexe",
 	};
 	const MODEL	m_eModelTypes[MODEL_CNT] = {
 		/* 00 */		MODEL::ANIM,
@@ -85,6 +91,9 @@ public:
 		/* 19 */		MODEL::NONANIM,
 		/* 20 */		MODEL::NONANIM,
 		/* 21 */		MODEL::NONANIM,
+		/* 22 */		MODEL::NONANIM,
+		/* 23 */		MODEL::NONANIM,
+		/* 24 */		MODEL::NONANIM,
 	};
 	const _uint	m_iModelRootBoneIndex[MODEL_CNT] = {
 		/* 00 */		2,
@@ -109,6 +118,9 @@ public:
 		/* 19 */		0,
 		/* 20 */		0,
 		/* 21 */		0,
+		/* 22 */		0,
+		/* 23 */		0,
+		/* 24 */		0,
 	};
 
 #pragma endregion
@@ -218,7 +230,6 @@ public:
 		/* 40 */	/* 40 */		"MN_Valtan_HammerFall_Ring",
 		/* 41 */	/* 41 */		"SK_Razer",
 		/* 42 */	/* 42 */		"EN_HealedCircle",
-		/* 43 */	/* 43 */		"MN_ValtanAttSpin_First",
 	};
 
 #pragma endregion

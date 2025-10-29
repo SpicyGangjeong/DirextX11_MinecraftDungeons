@@ -10,6 +10,9 @@ float g_fFar;
 float g_fTime;
 float g_fDeltaU;
 float g_fDeltaV;
+uint g_iIndexU;
+uint g_iIndexV;
+
 float g_fDisolveRatio;
 
 float2 g_vClipBoxSize;
@@ -101,6 +104,25 @@ VS_OUT VS_MAIN(VS_IN In)
     return Out;
 }
 
+struct VS_OUT_EFFECT
+{
+    float4 vPosition : SV_POSITION;
+    float2 vTexcoord : TEXCOORD0;
+};
+VS_OUT_EFFECT VS_EFFECT(VS_IN In)
+{
+    VS_OUT_EFFECT Out;
+  
+    matrix matWV, matWVP;
+    
+    matWV = mul(g_matWorld, g_matView);
+    matWVP = mul(matWV, g_matProj);
+    
+    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vTexcoord = In.vTexcoord;
+
+    return Out;
+}
 struct VS_OUT_CAPTUREDMODEL
 {
     float4 vPosition : SV_Position;
@@ -199,11 +221,6 @@ PS_OUT_SHADOW PS_MAIN_SHADOW(PS_IN_SHADOW In)
     return Out;
 }
 
-struct VS_OUT_EFFECT
-{
-    float4 vPosition : SV_POSITION;
-    float2 vTexcoord : TEXCOORD0;
-};
 struct PS_IN_EFFECT
 {
     float4 vPosition : SV_POSITION;
@@ -214,18 +231,22 @@ struct PS_OUT_EFFECT
     float4 vColor : SV_TARGET0;
 };
 
-VS_OUT_EFFECT VS_EFFECT(VS_IN In)
-{
-    VS_OUT_EFFECT Out;
-  
-    matrix matWV, matWVP;
-    
-    matWV = mul(g_matWorld, g_matView);
-    matWVP = mul(matWV, g_matProj);
-    
-    Out.vPosition = mul(vector(In.vPosition, 1.f), matWVP);
-    Out.vTexcoord = In.vTexcoord;
 
+PS_OUT_EFFECT PS_EFFECT_UVMOVE(PS_IN_EFFECT In)
+{
+    PS_OUT_EFFECT Out;
+    
+    float2 vMovedUV = Get_MovedUV(In.vTexcoord, g_fDeltaU, g_fDeltaV, g_iIndexU, g_iIndexV);
+    
+    vector vDiffuse = g_DiffuseTexture.Sample(DefaultSampler, vMovedUV);
+    
+    if (vDiffuse.a < 0.01f)
+    {
+        discard;
+    }
+    
+    Out.vColor = vDiffuse;
+    
     return Out;
 }
 
@@ -386,5 +407,14 @@ technique11 MeshTechnique11
         VertexShader = compile vs_5_0 VS_MAIN_BLUR();
         GeometryShader = NULL;
         PixelShader = compile ps_5_0 PS_MAIN_BLUR();
+    }
+    pass UVMovePass
+    {
+        SetRasterizerState(RS_Nocull);
+        SetDepthStencilState(DSS_Effect, 0);
+        SetBlendState(BS_AlphaBlend, float4(0.f, 0.f, 0.f, 0.f), 0xffffffff);
+        VertexShader = compile vs_5_0 VS_EFFECT();
+        GeometryShader = NULL;
+        PixelShader = compile ps_5_0 PS_EFFECT_UVMOVE();
     }
 }

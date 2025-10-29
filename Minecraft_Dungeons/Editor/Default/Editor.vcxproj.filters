@@ -187,6 +187,9 @@
     <Filter Include="02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin">
       <UniqueIdentifier>{d95a4b09-8e15-4971-8769-aabba5df873a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Env\56.FireBlock">
+      <UniqueIdentifier>{9451514b-aa88-4b8c-9f8f-4f2c2fc48785}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -375,6 +378,9 @@
     <ClInclude Include="..\Public\EffectGroup_Valtan_AttSpin.h">
       <Filter>02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_FireBlock.h">
+      <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -543,6 +549,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Valtan_AttSpin.cpp">
       <Filter>02.GameObjects\EffectGroups\Monster\34.ValtanAttSpin</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp">
+      <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

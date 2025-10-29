@@ -61,12 +61,12 @@ namespace Editor {
 #pragma region MACRO_EXTRA
 
 #define INVEN_SIZE			70
-#define MODEL_CNT			22
+#define MODEL_CNT			25
 
 	// 바뀌면 Client도 수정해줘야함
 #define EFFECT_MESH_CNT				43		//EffectViewer.h->m_szMeshPaths, CalcPreTransform
-#define EFFECT_VARIATION			44		//Information.h->m_szEffectVariation
-#define EFFECT_GROUP_VARIATION		23		//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
+#define EFFECT_VARIATION			43		//Information.h->m_szEffectVariation
+#define EFFECT_GROUP_VARIATION		24		//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
 #define PARTICLE_VARIATION			8		//Information.h->m_szParticleVariation
 #define PARTICLE_FUNC_VARIATION		3
 

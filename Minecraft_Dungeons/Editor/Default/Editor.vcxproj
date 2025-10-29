@@ -168,6 +168,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_FireBlock.h" />
     <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
     <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
     <ClInclude Include="..\Public\EffectGroup_Healed.h" />
@@ -234,6 +235,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
     <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />

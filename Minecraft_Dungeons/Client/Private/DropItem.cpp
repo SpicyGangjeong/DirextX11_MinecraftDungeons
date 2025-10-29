@@ -43,15 +43,13 @@ void CDropItem::Priority_Update(_float fTimeDelta)
 
 void CDropItem::Update(_float fTimeDelta)
 {
-	m_fMinimumWaitTime -= fTimeDelta;
-	if (m_fMinimumWaitTime > 0) {
-
-	}
-	else {
+	if (m_fMinimumWaitTime <= 0){
 		m_fAccumultatedDuration += fTimeDelta;
 		Get_Momentum();
+	} else {
+		m_fMinimumWaitTime -= fTimeDelta;
 	}
-
+	m_pTransformCom->Rotation(XMVectorSet(0.f, 1.f, 0.f, 0.f), (m_fAccumultatedDuration + (2.f - m_fMinimumWaitTime)) * 2.f);
 	m_pTransformCom->Set_State(STATE::POSITION, m_pTransformCom->Get_EstimatedPositionByMomentum());
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
 }

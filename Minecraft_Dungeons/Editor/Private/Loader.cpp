@@ -36,6 +36,7 @@
 #include "InfoInstance.h"
 #include "EffectGroup_Flamed.h"
 #include "EffectGroup_Healed.h"
+#include "EffectGroup_FireBlock.h"
 #include "EffectGroup_MobSpawner_Spark.h"
 #include "EffectGroup_Player_Attacked.h"
 #include "EffectGroup_Skeleton_Attacked.h"
@@ -402,6 +403,14 @@ HRESULT CLoader::Loading_For_SkillStudio()
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Box/Box.bin", TEXT("Desc_Box")))) {
 		return E_FAIL;
 	}
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/FireMesh/SM_FireBlock.fbx", TEXT("Desc_FireBlock")))) {
+		return E_FAIL;
+	}
+
+	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/FireMesh/SM_FireBlockDeluxe.fbx", TEXT("Desc_FireBlock_Delexe")))) {
+		return E_FAIL;
+	}
 	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
 	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
 	{
@@ -491,6 +500,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_AttSpin>(g_iStaticLevel, CEffectGroup_Valtan_AttSpin::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_FireBlock>(g_iStaticLevel, CEffectGroup_FireBlock::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectParts>(g_iStaticLevel, CEffectParts::Create(m_pDevice, m_pContext)))) {

@@ -183,6 +183,7 @@
     <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
     <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h" />
+    <ClInclude Include="..\Public\FirePillar.h" />
     <ClInclude Include="..\Public\Level_Restart.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
       </ExcludedFromBuild>
@@ -412,6 +413,7 @@
     <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp" />
+    <ClCompile Include="..\Private\FirePillar.cpp" />
     <ClCompile Include="..\Private\Level_Final.cpp" />
     <ClCompile Include="..\Private\Level_Restart.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">

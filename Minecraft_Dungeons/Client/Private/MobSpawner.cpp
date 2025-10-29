@@ -59,10 +59,11 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 	if (FAILED(Ready_Components(pArg))) {
 		return E_FAIL;
 	}
-	_fmatrix WorldMatrix = XMMatrixAffineTransformation(XMLoadFloat3(&pDesc->vScale),
-		XMVectorZero(), XMQuaternionRotationRollPitchYawFromVector
-		(XMLoadFloat3(&pDesc->vRotationRPYVector)), XMLoadFloat3(&pDesc->vTranslation));
-	m_pTransformCom->Set_WorldMatrix(WorldMatrix);
+
+	m_pTransformCom->Set_WorldMatrix( // apply
+		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) *
+		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)) *
+		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
 
 	MOBSPAWNER_DESC* pSpawnerDesc = static_cast<MOBSPAWNER_DESC*>(pArg);
 	m_iCellIndex = pSpawnerDesc->iCellIndex;

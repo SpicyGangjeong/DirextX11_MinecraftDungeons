@@ -44,7 +44,7 @@ private:
 	_float			m_fMaxDuration = {};
 	_float			m_fAccumultatedDuration = { 0.f };
 	_float			m_fMinimumWaitTime = { 2.f };
-	
+
 private:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;

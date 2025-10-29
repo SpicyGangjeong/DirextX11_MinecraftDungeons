@@ -559,6 +559,9 @@
     <Filter Include="02.GameObjects\NPC\Ally\LightFairy">
       <UniqueIdentifier>{b4bc3ebc-df8a-41e6-b015-8247660877c1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\Environment\Prop">
+      <UniqueIdentifier>{53df92d5-966e-4015-a7b1-99f1ea88f0f8}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1074,6 +1077,9 @@
     <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h">
       <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\FirePillar.h">
+      <Filter>02.GameObjects\Environment\Prop</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1586,6 +1592,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp">
       <Filter>02.GameObjects\EffectGroups\33.Valtan_BackBone_GasLight</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\FirePillar.cpp">
+      <Filter>02.GameObjects\Environment\Prop</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -50,7 +50,7 @@ private:
 		/* 15 */	"../Bin/Resources/Effect/Meshes/fm_d_cylinder_008.fbx",
 		/* 16 */	"../Bin/Resources/Effect/Meshes/fm_d_electric_04_vertexcolor.fbx",
 		/* 17 */	"../Bin/Resources/Effect/Meshes/fm_d_electric_05_vertexcolor.fbx",
-		/* 18 */	"../Bin/Resources/Effect/Meshes/fm_d_electric_06_vertexcolor.fbx",
+		/* 18 */	"../Bin/Resources/Effect/Meshes/fm_d_electric_06_vertexcolor.fbx",	
 		/* 19 */	"../Bin/Resources/Effect/Meshes/fm_g_sphere_01.fbx",
 		/* 20 */	"../Bin/Resources/Effect/Meshes/sm_n_MyRing_002.fbx",
 		/* 21 */	"../Bin/Resources/Effect/Meshes/fm_d_sphere_001.fbx",
@@ -88,6 +88,7 @@ private:
 		"EFFECT_BLEND_CULL",
 		"CAPTURE",
 		"BLUR",
+		"EFFECT_ALPHABLEND_UVMOVE",
 	};
 
 private:
