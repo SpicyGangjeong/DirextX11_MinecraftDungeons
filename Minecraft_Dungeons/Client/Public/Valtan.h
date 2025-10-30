@@ -45,6 +45,7 @@ private:
 	CModel*									m_pModel = { nullptr };
 	_float2									m_fWeaponCaptureInterval = { 0.f, FLT_MAX };
 	_bool									m_bSkillConductor = { false };
+	_bool									m_bSkillSoundConductor = { false };
 
 	_float2									m_vPatternInterval = { 0.f, 3.f };
 	_float2									m_vBodyCaptureInterval = { 0.f, 1.5f };

@@ -68,6 +68,9 @@ void CEffectGroup_Valtan_HammerFall::Update(_float fTimeDelta)
 		pTransform->Set_State(STATE::POSITION, vPos);
 		if (false == m_bHammerImpact && vPos.m128_f32[1] < 3.f) {
 			m_bHammerImpact = true;
+
+			_uint iSound = SOUND::SD_KIND::VALTAN_HAMMERFAL00;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 			Create_HitBox();
 		}
 	}

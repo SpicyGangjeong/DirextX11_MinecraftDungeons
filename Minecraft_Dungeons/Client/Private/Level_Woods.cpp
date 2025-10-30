@@ -182,6 +182,13 @@ HRESULT CLevel_Woods::Ready_Layer_Camera()
 	return S_OK;
 }
 
+HRESULT CLevel_Woods::Ready_Layer_Sound()
+{
+	_uint iSound = SOUND::SD_KIND::BGM_ARENA0;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
+	return S_OK;
+}
+
 HRESULT CLevel_Woods::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
 

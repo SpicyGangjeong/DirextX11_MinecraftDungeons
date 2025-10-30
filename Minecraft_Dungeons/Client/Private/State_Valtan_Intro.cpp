@@ -24,6 +24,10 @@ HRESULT CState_Valtan_Intro::Enter()
 {
 	Enable_State(m_eStateType);
 	ChangeAnim();
+
+	m_pGameInstance->Sound_StopAll();
+	_uint iSound = SOUND::SD_KIND::BGM_VALTAN_INTRO;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 1.f);
 	return S_OK;
 }
 
@@ -71,6 +75,9 @@ HRESULT CState_Valtan_Intro::Update(_float fDeltaTime)
 HRESULT CState_Valtan_Intro::Exit()
 {
 	Disable_State(m_eStateType);
+	m_pGameInstance->Sound_StopAll();
+	_uint iSound = SOUND::SD_KIND::BGM_VALTAN_MAIN;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
 	return S_OK;
 }
 

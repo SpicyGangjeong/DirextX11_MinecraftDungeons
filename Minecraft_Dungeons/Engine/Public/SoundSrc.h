@@ -243,9 +243,30 @@ enum SD_KIND {
 		SK_DASH12,
 		SK_DASH13,
 #pragma endregion Dash
-#pragma region BURN
+#pragma region ENV
 		ENV_Burn,
-#pragma endregion Burn
+#pragma endregion Env
+#pragma region BGM
+		BGM_VALTAN_INTRO,
+		BGM_VALTAN_MAIN,
+		BGM_FORGE,
+		BGM_ARENA0,
+		BGM_ARENA1,
+#pragma endregion bgm
+#pragma region VALTAN
+		VALTAN_HAMMERFAL00,
+		VALTAN_SPIN00,
+		VALTAN_SPIN01,
+		VALTAN_STRIKE00,
+		VALTAN_STRIKE01,
+		VALTAN_STRIKE02,
+		VALTAN_DASH00,
+		VALTAN_DASH01,
+		VALTAN_DASH02,
+		VALTAN_DASH03,
+		VALTAN_DASH04,
+		VALTAN_DASH05,
+#pragma endregion Valtan
 	END
 };
 constexpr size_t SD_KIND_COUNT = static_cast<size_t>(SD_KIND::END);

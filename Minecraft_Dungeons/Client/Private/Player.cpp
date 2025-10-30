@@ -179,7 +179,7 @@ void CPlayer::Update(_float fTimeDelta)
 				if (m_vMoveDistance.y < m_vMoveDistance.x) {
 					m_vMoveDistance.x = 0.f;
 
-					_uint iSound = SOUND::SD_KIND::PLAYER_STEPGRASS00 + m_pGameInstance->Random_Int(0, 16);
+					_uint iSound = SOUND::SD_KIND::PLAYER_STEPSTONE00 + m_pGameInstance->Random_Int(0, 6);
 					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				}
 			}

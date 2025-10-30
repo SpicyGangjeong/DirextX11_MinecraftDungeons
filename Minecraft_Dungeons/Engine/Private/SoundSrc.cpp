@@ -247,6 +247,27 @@ const _tchar* const SD_PATH::SD_KIND_STRING[SD_KIND_COUNT] = {
 #pragma region ENV
 	TEXT("ENV/Burn.wav"),
 #pragma endregion ENV
+#pragma region BGM
+	TEXT("BGM/Valtan_Intro.wav"),
+	TEXT("BGM/Valtan_BGM.wav"),
+	TEXT("BGM/Forge.mp3"),
+	TEXT("BGM/Arena0.mp3"),
+	TEXT("BGM/Arena1.mp3"),
+#pragma endregion bgm
+#pragma region VALTAN
+	TEXT("Valtan/HammerFall0.wav"),
+	TEXT("Valtan/Spin0.wav"),
+	TEXT("Valtan/Spin1.wav"),
+	TEXT("Valtan/Strike0.wav"),
+	TEXT("Valtan/Strike1.wav"),
+	TEXT("Valtan/Strike2.wav"),
+	TEXT("Valtan/Dash0.wav"),
+	TEXT("Valtan/Dash1.wav"),
+	TEXT("Valtan/Dash2.wav"),
+	TEXT("Valtan/Dash3.wav"),
+	TEXT("Valtan/Dash4.wav"),
+	TEXT("Valtan/Dash5.wav"),
+#pragma endregion Valtan
 
 };
 

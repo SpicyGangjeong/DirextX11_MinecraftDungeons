@@ -99,7 +99,7 @@ HRESULT CValtan::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 5.f;
 	m_fObstacleRadius = { 3.f };
-	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
+	m_iStateMask = CState_Valtan::VALTAN_STATE::INTRO;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -466,6 +466,7 @@ void CValtan::Ready_States()
 
 void CValtan::Dead()
 {
+	m_pGameInstance->Sound_StopAll();
 }
 
 void CValtan::Dammage()
@@ -612,6 +613,33 @@ _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fD
 	{
 	case 43:
 	{
+		switch (iPosition)
+		{
+		case 2:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH00;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		case 52:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH01;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		case 78:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH02;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
 		if (true == m_pModel->IsFinishedAnim()) {
 			iAnimIndex++;
 			m_vBodyCaptureInterval.x = m_vBodyCaptureInterval.y;
@@ -623,6 +651,20 @@ _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fD
 	} break;
 	case 44:
 	{
+		switch (iPosition)
+		{
+		case 14: case 20:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH03+ m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			}
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
+
 		m_vBodyCaptureInterval.x += fDeltaTime;
 		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
 			m_vBodyCaptureInterval.x = 0.f;
@@ -680,9 +722,11 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 51: case 52:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.f);
-			}
-			break;
+			} break;
 		default:
 			m_bSkillConductor = true;
 			break;
@@ -706,10 +750,12 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 30: case 31: case 32:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.f);
 				iCurrentStack--;
-			}
-			break;
+			} break;
 		default:
 			m_bSkillConductor = true;
 			break;
@@ -730,6 +776,8 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 37: case 38: case 39:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.6f);
 				iCurrentStack--;
 			}
@@ -799,6 +847,22 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 		}
 		ApproachToPlayer(fDeltaTime);
 	}
+	else if (iAnimIndex == 40) {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
+		switch (iPosition)
+		{
+		case 22:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+				_uint iSound = SOUND::SD_KIND::VALTAN_SPIN00;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
+	}
+
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -832,14 +896,18 @@ _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _floa
 		if (54 == iPosition || 70 == iPosition) {
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
-		}
-		if (93 == iPosition) {
+
+		} else if (93 == iPosition) {
 			m_bSkillConductor = false;
 			_fvector vDir = m_pTransformCom->Get_State(STATE::LOOK);
 			Create_SpreadHitBox(vDir, 1.1f);
-		}
-		if (146 == iPosition) {
+			_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+
+		} else if (146 == iPosition) {
 			m_bSkillConductor = false;
+			_uint iSound = SOUND::SD_KIND::VALTAN_SPIN01;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 			Create_SpinHitBox();
 			Create_EffectSpin(m_pModel->Get_AnimEstimatedDuration() * 0.1f);
 		}
