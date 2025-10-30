@@ -68,6 +68,10 @@ HRESULT CState_Valtan_Intro::Update(_float fDeltaTime)
 			break;
 		}
 	}
+	if (m_pGameInstance->Key_Down(DIK_SPACE)) {
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+		m_pFSM->ChangeState(VALTAN_STATE::IDLE);
+	}
 	return S_OK;
 }
 
@@ -116,7 +120,7 @@ void CState_Valtan_Intro::Valtan_CinematicIntro_One()
 {
 	m_iValtanIntroSequence = 2;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 4.f;
+	Desc.fMaxAccumulateTime = 2.f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};
@@ -142,7 +146,7 @@ void CState_Valtan_Intro::Valtan_CinematicIntro_Two()
 {
 	m_iValtanIntroSequence = 3;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 3.f;
+	Desc.fMaxAccumulateTime = 1.5f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};
@@ -168,7 +172,7 @@ void CState_Valtan_Intro::Valtan_CinematicIntro_Three()
 {
 	m_iValtanIntroSequence = 4;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 4.f;
+	Desc.fMaxAccumulateTime = 1.5f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};
@@ -194,7 +198,7 @@ void CState_Valtan_Intro::Valtan_CinematicIntro_Four()
 {
 	m_iValtanIntroSequence = 5;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 4.f;
+	Desc.fMaxAccumulateTime = 1.5f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};
@@ -220,7 +224,7 @@ void CState_Valtan_Intro::Valtan_CinematicIntro_Five()
 {
 	m_iValtanIntroSequence = 6;
 	CCamPosition_Cinematic::CAMERAPOSITION_CINEMATIC_DESC Desc{};
-	Desc.fMaxAccumulateTime = 4.f;
+	Desc.fMaxAccumulateTime = 3.f;
 	Desc.NextTargetMatrix = {};
 	_float4x4 fMatStart = {};
 	_float4x4 fMatEnd = {};

@@ -92,6 +92,7 @@
 #include "EffectGroup_Valtan_BackBoneGas.h"
 #include "EffectGroup_Skeleton_Attacked.h"
 #include "EffectGroup_Zombie_Attacked.h"
+#include "EffectGroup_Valtan_FirePillar.h"
 #include "ParticlePart.h"
 #include "BuffPart.h"
 #include "Attack_TrailObject.h"
@@ -660,6 +661,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_MobSpawner_Spark>(g_iStaticLevel, CEffectGroup_MobSpawner_Spark::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_FirePillar>(g_iStaticLevel, CEffectGroup_Valtan_FirePillar::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Zombie_Attacked>(g_iStaticLevel, CEffectGroup_Zombie_Attacked::Create(m_pDevice, m_pContext)))) {

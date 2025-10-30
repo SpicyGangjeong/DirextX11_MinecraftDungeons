@@ -23,6 +23,7 @@
 #include "EffectGroup_Valtan_Spin.h"
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Valtan_FirePillar.h"
 
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -396,7 +397,7 @@ void CValtan::Ready_States()
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::FINALSTART;
 		Desc.iCurrentAnimIndex = { 12 };
 		Desc.bLoopAnim = { true };
-		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return FinalStartBehavior(iCurrentStack, iAnimIndex); };
+		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool {  return FinalStartBehavior(iCurrentStack, iAnimIndex); };
 		Desc.iMaxStack = 4;
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::FINALSTART, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -1006,7 +1007,11 @@ void CValtan::Bind_Player()
 }
 _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 {
-	GUI::Text("%d, %d", iCurrentStack, iAnimIndex);
+	if (true == m_bSkillSoundConductor) {
+		m_bSkillConductor = false;
+		_uint iSound = SOUND::SD_KIND::VALTAN_FINAL0;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+	}
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -1023,14 +1028,20 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			}
 			break;
 		case 10: // 쾅
+		{
 			iAnimIndex++;
+			_uint iSound = SOUND::SD_KIND::VALTAN_FINAL1;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 			return true;
+		}
 			break;
 		case 11: // 끝
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
 			break;
 		case 12: // 사방치기
+		{
 			iAnimIndex = 8;
+		}
 			return true;
 		default:
 			break;
@@ -1045,9 +1056,20 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			switch (iPosition)
 			{
 			case 7: case 8: case 9: //두
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH05;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
+					Create_FinalStartHitBox();
+				} 
+				break;
 			case 14: case 15: case 16: // 둥
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH03;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
 				}
 				break;
@@ -1063,6 +1085,9 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			case 31: case 32: case 33: // 콰앙
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH04;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
 				}
 				break;
@@ -1100,6 +1125,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE01;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 2.f);
 				}
 				break;
@@ -1155,7 +1182,7 @@ void CValtan::Create_FinalStartHitBox()
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
 		pBoundingDesc->fRadius = 1.5f;
-		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 10.f, m_vTargetPos.z }; // 발밑에서 생겨서 y스케일링하면 두둥이랑 같이 등장함
+		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 20.f, m_vTargetPos.z }; // 발밑에서 생겨서 y스케일링하면 두둥이랑 같이 등장함
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
 			assert(false);
@@ -1286,6 +1313,21 @@ void CValtan::Create_EffectHammerFall()
 	{ // 랜덤 위치
 		Desc.vTranslation = { m_vTargetPos.x + m_pGameInstance->Random_Int(-5, 5), m_vTargetPos.y, m_vTargetPos.z + m_pGameInstance->Random_Int(-5, 5) };
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_HammerFall>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
+			assert(false);
+		}
+	}
+}
+
+void CValtan::Create_EffectFirePillar()
+{
+	{
+		CEffectGroup::EFFECTGROUP_DESC Desc = {};
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+		Desc.fMaximumLifeTime = Desc.fAnimDuration = 2.f;
+		Desc.fPlaySpeed = 1.f;
+		Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_FirePillar>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
 			assert(false);
 		}
 	}

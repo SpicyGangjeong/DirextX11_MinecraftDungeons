@@ -258,6 +258,7 @@ const _tchar* const SD_PATH::SD_KIND_STRING[SD_KIND_COUNT] = {
 	TEXT("Valtan/HammerFall0.wav"),
 	TEXT("Valtan/Spin0.wav"),
 	TEXT("Valtan/Spin1.wav"),
+	TEXT("Valtan/Spin2.wav"),
 	TEXT("Valtan/Strike0.wav"),
 	TEXT("Valtan/Strike1.wav"),
 	TEXT("Valtan/Strike2.wav"),
@@ -267,6 +268,8 @@ const _tchar* const SD_PATH::SD_KIND_STRING[SD_KIND_COUNT] = {
 	TEXT("Valtan/Dash3.wav"),
 	TEXT("Valtan/Dash4.wav"),
 	TEXT("Valtan/Dash5.wav"),
+	TEXT("Valtan/Final0.wav"),
+	TEXT("Valtan/Final1.wav"),
 #pragma endregion Valtan
 
 };

@@ -230,6 +230,8 @@ public:
 		/* 40 */	/* 40 */		"MN_Valtan_HammerFall_Ring",
 		/* 41 */	/* 41 */		"SK_Razer",
 		/* 42 */	/* 42 */		"EN_HealedCircle",
+		/* 43 */	/* 43 */		"MN_Valtan_FirePiller_Circle",
+		/* 44 */	/* 44 */		"MN_Valtan_FirePiller_Pillar",
 	};
 
 #pragma endregion
@@ -250,7 +252,7 @@ public:
 		/* 05 */	/* 05 */		"SK_Player_Attacked",
 		/* 06 */	/* 06 */		"MN_Valtan_BackBoneGas",
 		/* 07 */	/* 07 */		"MN_Valtan_BackBoneLight",
-		/* 08 */	/* 08 */		"SK_TNT_Debris",
+		/* 08 */	/* 08 */		"MN_Valtan_FirePillar",
 		/* 09 */	/* 09 */		"SK_TNT_Gas",
 	};
 #pragma endregion

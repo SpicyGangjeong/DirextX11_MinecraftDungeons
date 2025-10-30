@@ -190,6 +190,9 @@
     <Filter Include="02.GameObjects\EffectGroups\Env\56.FireBlock">
       <UniqueIdentifier>{9451514b-aa88-4b8c-9f8f-4f2c2fc48785}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\Monster\35.ValtanFirePillar">
+      <UniqueIdentifier>{9cfd6dd0-2f71-45d8-af53-f527f794be6b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor.h">
@@ -381,6 +384,9 @@
     <ClInclude Include="..\Public\EffectGroup_FireBlock.h">
       <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_FirePillar.h">
+      <Filter>02.GameObjects\EffectGroups\Monster\35.ValtanFirePillar</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Editor.ico">
@@ -552,6 +558,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp">
       <Filter>02.GameObjects\EffectGroups\Env\56.FireBlock</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_FirePillar.cpp">
+      <Filter>02.GameObjects\EffectGroups\Monster\35.ValtanFirePillar</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

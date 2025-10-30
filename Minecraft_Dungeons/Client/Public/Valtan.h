@@ -75,6 +75,7 @@ private:
 	void	Create_EffectSpin(_float fAnimTime);
 	void	Create_EffectStrike(_fvector vDir, _float fScale);
 	void	Create_EffectHammerFall();
+	void	Create_EffectFirePillar();
 
 	/* ETC_Act */
 	void	Bind_Player();

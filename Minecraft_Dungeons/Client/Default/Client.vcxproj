@@ -236,6 +236,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_FirePillar.h" />
     <ClInclude Include="..\Public\VerticalCamera_Container.h" />
     <ClInclude Include="..\Public\FixedCamera_Container.h" />
     <ClInclude Include="..\Public\HPBoard.h" />
@@ -466,6 +467,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_FirePillar.cpp" />
     <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />
     <ClCompile Include="..\Private\HPBoard.cpp" />

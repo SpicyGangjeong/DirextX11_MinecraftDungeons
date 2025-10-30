@@ -565,6 +565,9 @@
     <Filter Include="02.GameObjects\EffectGroups\21.TNT">
       <UniqueIdentifier>{6912a60a-77aa-4fdb-b924-3a070e7187b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\34.Valtan_FirePillar">
+      <UniqueIdentifier>{1bca425c-57f3-4730-ab34-dd55aa409724}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1086,6 +1089,9 @@
     <ClInclude Include="..\Public\EffectGroup_TNT.h">
       <Filter>02.GameObjects\EffectGroups\21.TNT</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_FirePillar.h">
+      <Filter>02.GameObjects\EffectGroups\34.Valtan_FirePillar</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1604,6 +1610,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\EffectGroup_TNT.cpp">
       <Filter>02.GameObjects\EffectGroups\21.TNT</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_FirePillar.cpp">
+      <Filter>02.GameObjects\EffectGroups\34.Valtan_FirePillar</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
