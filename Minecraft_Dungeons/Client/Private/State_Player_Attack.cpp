@@ -60,6 +60,9 @@ void CState_Player_Attack::Key_Input()
 				ReleaseEffect(1);
 				if (true == m_bAttackable) {
 					m_bAttackable = false;
+					_uint iSound = SOUND::SD_KIND::SK_Melee00 + m_pGameInstance->Random_Int(0, 9);
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+
 					LookAtMousePos();
 					Create_AttackHitBox();
 				}
@@ -89,6 +92,8 @@ void CState_Player_Attack::Key_Input()
 				ReleaseEffect(1);
 				if (true == m_bAttackable) {
 					m_bAttackable = false;
+					_uint iSound = SOUND::SD_KIND::DAGGER_UNIQUE3SWING00 + m_pGameInstance->Random_Int(0, 3);
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 					LookAtMousePos();
 					Create_AttackHitBox();
 				}

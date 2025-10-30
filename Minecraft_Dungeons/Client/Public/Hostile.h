@@ -34,6 +34,7 @@ protected:
 	_float					m_fObstacleRadius = { 0.35f };
 	_float					m_fDelayedTime = { 0.f };
 	_float4					m_vTargetPos = {};
+	_float2					m_vMoveDistance = { 0.f, 1.f };
 
 	CNavigation*			m_pNavigationCom = { nullptr };
 	CBuffPart*				m_pBuffPart = { nullptr };
@@ -45,8 +46,10 @@ protected:
 	virtual HRESULT Initialize_Prototype() override;
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT			Ready_PartObjects();
-	void			ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta);
+	_float			ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta);
 	void			DropItem();
+	virtual void	Dead()PURE;
+	virtual void	Dammage()PURE;
 public:
 	virtual void Free() override;
 

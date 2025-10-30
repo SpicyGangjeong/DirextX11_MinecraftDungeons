@@ -682,9 +682,9 @@ const SHADOW_LIGHT_DESC* CGameInstance::Get_ShadowDesc()
 	return m_pShadow->Get_ShadowDesc();
 }
 
-void CGameInstance::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat)
+void CGameInstance::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat, _bool bIgnoreStackingSound, _float fVolume)
 {
-	m_pSound_Manager->Sound_Play(eSoundKind, eSoundChannel, bRepeat);
+	m_pSound_Manager->Sound_Play(eSoundKind, eSoundChannel, bRepeat, bIgnoreStackingSound, fVolume);
 }
 
 void CGameInstance::Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin, _float fMax, _bool bRepeat)

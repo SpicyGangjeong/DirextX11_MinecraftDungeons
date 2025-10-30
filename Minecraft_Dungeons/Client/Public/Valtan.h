@@ -58,6 +58,8 @@ private:
 	HRESULT Ready_PartObjects();
 	HRESULT Ready_SubParts();
 	void	Ready_States();
+	virtual void Dead()override;
+	virtual void Dammage()override;
 
 	/* Behaviors */
 	void	BindBossCamera(_float fTimeDelta);

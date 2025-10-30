@@ -93,6 +93,9 @@ HRESULT CHostile::Ready_PartObjects()
 				assert(false);
 			}
 			SAFE_ADDREF(m_pFlameEffect);
+
+			_uint iSound = SOUND::SD_KIND::ENV_Burn;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 			};
 		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) {  Get_Dammage(fStrength, false); };
 		BuffEffects.funcPassiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this]() { m_pFlameEffect->Find_Component<CTransform>("Main_CTransform")->Set_State(STATE::POSITION, m_pTransformCom->Get_State(STATE::POSITION)); };
@@ -160,7 +163,7 @@ void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 	}
 }
 
-void CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
+_float CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
 {
 	_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 	_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
@@ -170,6 +173,7 @@ void CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
 			if (SUCCEEDED(m_pNavigationCom->isIn(vDest))) {
 				m_fDelayedTime = 0.f;
 				m_pTransformCom->Set_State(STATE::POSITION, vDest);
+				return XMVectorGetX(XMVector3Length(vCurrentDir));
 			}
 		}
 		else {
@@ -178,8 +182,10 @@ void CHostile::ProccessMomentum(CFSMPart* pFSMPart, _float fTimeDelta)
 			if (m_fDelayedTime > 0.4f) {
 				//pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
 			}
+			return 0.f;
 		}
 	}
+	return 0.f;
 }
 
 void CHostile::DropItem()

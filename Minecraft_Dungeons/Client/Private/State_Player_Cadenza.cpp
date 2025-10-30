@@ -31,6 +31,9 @@ HRESULT CState_Player_Cadenza::Enter()
 	Cadenza_Cinematic_SequenceZero();
 	Create_Effect();
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
+	_uint iSound = SOUND::SD_KIND::SK_CADENZA00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+
 	return S_OK;
 }
 

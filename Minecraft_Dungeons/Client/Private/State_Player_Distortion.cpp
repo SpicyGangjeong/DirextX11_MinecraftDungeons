@@ -29,6 +29,8 @@ HRESULT CState_Player_Distortion::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	m_bAttackable = true;
+	_uint iSound = SOUND::SD_KIND::SK_Distortion00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 

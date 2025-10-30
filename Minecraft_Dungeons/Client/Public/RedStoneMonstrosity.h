@@ -34,6 +34,8 @@ private:
 	virtual HRESULT Initialize(void* pArg) override;
 	HRESULT Ready_PartObjects();
 	void Ready_States();
+	virtual void Dead()override;
+	virtual void Dammage()override;
 
 public:
 	static CRedStoneMonstrosity* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

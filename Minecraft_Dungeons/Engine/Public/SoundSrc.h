@@ -219,11 +219,33 @@ enum SD_KIND {
 		SK_ShadowTrap01,
 #pragma endregion ShadowTrap
 #pragma region SILENTSMASHER
-		SilentSmasher00,
-		SilentSmasher01,
-		SilentSmasher02,
-		SilentSmasher03,
+		SK_SilentSmasher00,
+		SK_SilentSmasher01,
+		SK_SilentSmasher02,
+		SK_SilentSmasher03,
 #pragma endregion SilentSmasher
+#pragma region MELEE
+		SK_Melee00,
+		SK_Melee01,
+		SK_Melee02,
+		SK_Melee10,
+		SK_Melee11,
+		SK_Melee12,
+		SK_Melee20,
+		SK_Melee21,
+		SK_Melee22,
+#pragma endregion Melee
+#pragma region DASH
+		SK_DASH00,
+		SK_DASH01,
+		SK_DASH10,
+		SK_DASH11,
+		SK_DASH12,
+		SK_DASH13,
+#pragma endregion Dash
+#pragma region BURN
+		ENV_Burn,
+#pragma endregion Burn
 	END
 };
 constexpr size_t SD_KIND_COUNT = static_cast<size_t>(SD_KIND::END);

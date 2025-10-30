@@ -225,6 +225,28 @@ const _tchar* const SD_PATH::SD_KIND_STRING[SD_KIND_COUNT] = {
 	TEXT("SilentSmasher/SK_silentsmasher02.wav"),
 	TEXT("SilentSmasher/SK_silentsmasher03.wav"),
 #pragma endregion SilentSmasher
+#pragma region MELEE
+	TEXT("Melee/melee00.wav"),
+	TEXT("Melee/melee01.wav"),
+	TEXT("Melee/melee02.wav"),
+	TEXT("Melee/melee10.wav"),
+	TEXT("Melee/melee11.wav"),
+	TEXT("Melee/melee12.wav"),
+	TEXT("Melee/melee20.wav"),
+	TEXT("Melee/melee21.wav"),
+	TEXT("Melee/melee22.wav"),
+#pragma endregion Melee
+#pragma region DASH
+	TEXT("Dash/SK_Dash00.wav"),
+	TEXT("Dash/SK_Dash01.wav"),
+	TEXT("Dash/SK_Dash10.wav"),
+	TEXT("Dash/SK_Dash11.wav"),
+	TEXT("Dash/SK_Dash12.wav"),
+	TEXT("Dash/SK_Dash13.wav"),
+#pragma endregion Dash
+#pragma region ENV
+	TEXT("ENV/Burn.wav"),
+#pragma endregion ENV
 
 };
 

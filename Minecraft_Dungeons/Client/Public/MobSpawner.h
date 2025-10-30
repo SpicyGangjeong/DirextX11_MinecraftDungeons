@@ -38,6 +38,8 @@ private:
 	virtual void	IdleBehavior();
 	virtual void	AttackBehavior();
 	_vector			Get_RandomPos();
+	virtual void	Dead()override;
+	virtual void	Dammage()override;
 	
 private:
 	class CEffectGroup_MobSpawner_Spark*	m_pEffectPart = { nullptr };

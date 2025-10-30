@@ -24,6 +24,8 @@ HRESULT CState_Player_Drink::Enter()
 	Enable_State(PLAYER_STATE::DRINK);
 	ChangeAnim();
 	LookAtMousePos();
+	_uint iSound = SOUND::SD_KIND::PLAYER_HEALINGRAY00 + m_pGameInstance->Random_Int(0, 0);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 	return S_OK;
 }
 

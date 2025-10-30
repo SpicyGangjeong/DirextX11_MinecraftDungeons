@@ -64,6 +64,8 @@ HRESULT CSkeleton::Initialize(void* pArg)
 		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) *
 		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)) *
 		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
+
+	m_pGameInstance->Sound_Play(SOUND::SD_KIND::SKELETON_SPIN00, SD_CHANNEL_GROUP::EFFECT, false, true);
 	return S_OK;
 }
 
@@ -112,7 +114,12 @@ void CSkeleton::Update(_float fTimeDelta)
 		m_pFSMPart->ChangeState(CState_Monster_Basic::MONSTER_BASIC_STATE::IDLE);
 	}
 
-	ProccessMomentum(m_pFSMPart, fTimeDelta);
+	m_vMoveDistance.x += ProccessMomentum(m_pFSMPart, fTimeDelta);
+	if (m_vMoveDistance.y < m_vMoveDistance.x) {
+		m_vMoveDistance.x = 0.f;
+		_uint iSound = SOUND::SD_KIND::SKELETON_STEP00 + m_pGameInstance->Random_Int(0, 4);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
+	}
 
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
 	m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
@@ -325,6 +332,8 @@ void CSkeleton::Ready_States()
 void CSkeleton::IdleBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
+		_uint iSound = SOUND::SD_KIND::SKELETON_IDLE00 + m_pGameInstance->Random_Int(0, 3);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 		_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
 		if (m_fTargetDistance < 50.f) {
 			if (2 > iRandomBehavior) {
@@ -355,6 +364,8 @@ void CSkeleton::AttackBehavior()
 		*m_pMeshIndex = 3;
 	}
 	else if (iPosition < 22) {
+		_uint iSound = SOUND::SD_KIND::BOW_LOAD00 + m_pGameInstance->Random_Int(0, 4);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 		m_bSkillConductor = true;
 		*m_pMeshIndex = 1;
 	}
@@ -366,6 +377,8 @@ void CSkeleton::AttackBehavior()
 		*m_pMeshIndex = 0;
 	}
 	else if (iPosition < 41) { // 41 루프 번째 시위 시작지점
+		_uint iSound = SOUND::SD_KIND::BOW_LOAD00 + m_pGameInstance->Random_Int(0, 4);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 		*m_pMeshIndex = 2;
 		m_bSkillConductor = true;
 	}
@@ -393,6 +406,9 @@ void CSkeleton::AttackBehavior()
 
 void CSkeleton::Create_Arrow()
 {
+	_uint iSound = SOUND::SD_KIND::BOW_SHOOT00 + m_pGameInstance->Random_Int(0, 3);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
+
 	{// 화살 ( 중력 적용 안받음. 나중에 추가할거 다 추가하고나서 중력 할지 말지 결정할 것임 )
 		CArrow::ARROW_DESC ArrowDesc = {};
 		ArrowDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
@@ -415,6 +431,18 @@ void CSkeleton::Create_Arrow()
 		Safe_Delete(pBoundingDesc);
 		ArrowDesc.pBoundingDesc = nullptr;
 	}
+}
+
+void CSkeleton::Dead()
+{
+	_uint iSound = SOUND::SD_KIND::SKELETON_DEATH00 + m_pGameInstance->Random_Int(0, 7);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+}
+
+void CSkeleton::Dammage()
+{
+	_uint iSound = SOUND::SD_KIND::SKELETON_HURT00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 }
 
 CSkeleton* CSkeleton::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

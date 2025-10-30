@@ -29,6 +29,8 @@ HRESULT CState_Player_RageSpear::Enter()
 	LookAtMousePos();
 	Create_Effect();
 	_bool m_bAttackable = true;
+	_uint iSound = SOUND::SD_KIND::SK_RageSpear00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 

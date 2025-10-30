@@ -795,10 +795,9 @@ HRESULT CLoader::Loading_For_Sounds()
 	m_strMessage = TEXT("사운드를(을) 로딩 중 입니다.");
 	const _tchar* pSoundFilePath = TEXT("../Bin/Resources/Sounds/");
 	for (int iIndex = 0; iIndex < ENUM_CLASS(SOUND::SD_KIND::END); ++iIndex) {
-		m_pGameInstance->Load_Sound((SOUND::SD_KIND)iIndex, (_wstring(pSoundFilePath) + SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str());
-		//if (FAILED()) {
-		//	return E_FAIL;
-		//}
+		if (FAILED(m_pGameInstance->Load_Sound((SOUND::SD_KIND)iIndex, (_wstring(pSoundFilePath) + SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str()))) {
+			return E_FAIL;
+		}
 	}
 	return S_OK;
 }

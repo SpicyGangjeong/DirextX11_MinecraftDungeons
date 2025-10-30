@@ -31,10 +31,14 @@ HRESULT CState_Player_Nightmare::Enter()
 	if (21 == iSerialCode) {
 		m_iAdditionalAnimIndexOffset.second = 0;
 		LookAtMousePos();
+		_uint iSound = SOUND::SD_KIND::SK_Nightmare00 + m_pGameInstance->Random_Int(0, 3);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	}
 	else if (29 == iSerialCode) {
 		m_iAdditionalAnimIndexOffset.second = 1;
 		static_cast<CPlayer*>(m_pOwner)->BackStep();
+		_uint iSound = SOUND::SD_KIND::SK_Nightmare10 + m_pGameInstance->Random_Int(0, 3);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	}
 	_bool m_bAttackable = true;
 	return S_OK;

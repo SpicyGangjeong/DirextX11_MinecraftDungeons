@@ -20,6 +20,10 @@ void CPortal::Priority_Update(_float fTimeDelta)
 
 void CPortal::Update(_float fTimeDelta)
 {
+
+	_uint iSound = SOUND::SD_KIND::PORTAL_ACTIVEIDLE00 + m_pGameInstance->Random_Int(0, 0);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+
 	GUI::Begin("Portal_Light");
 	GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
 	GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
@@ -73,6 +77,8 @@ HRESULT CPortal::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	_uint iSound = SOUND::SD_KIND::PORTAL_ACTIVATE00 + m_pGameInstance->Random_Int(0, 0);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 	return S_OK;
 }
 HRESULT CPortal::Ready_Components(void* pArg)
@@ -151,6 +157,8 @@ void CPortal::OnCollision(CGameObject* pOther)
 void CPortal::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::PLAYER)) {
+		_uint iSound = SOUND::SD_KIND::PORTAL_DENIED00 + m_pGameInstance->Random_Int(0, 3);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 		m_pGameInstance->Set_LevelToChange();
 	}
 	else {

@@ -61,6 +61,7 @@ private:
 	CBuffPart*								m_pBuffPart = { nullptr };
 	_float2									m_fReaperCaptureInterval = { 0.f, 1.2f };
 	_float2									m_fSteveCaptureInterval = { 0.f, 1.2f };
+	_float2									m_vMoveDistance = { 0.f, 2.f };
 
 
 	class CCamPosition_Player*				m_pCamPosition_TopDown_LookPart = { nullptr };

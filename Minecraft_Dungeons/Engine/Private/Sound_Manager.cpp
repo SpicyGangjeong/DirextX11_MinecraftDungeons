@@ -40,36 +40,69 @@ HRESULT CSound_Manager::Update()
     return S_OK;
 }
 
-void CSound_Manager::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat)
+void CSound_Manager::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat, _bool bIgnoreStackingSound, _float fVolume)
 {
-    auto& channelList = s_listChannel[ENUM_CLASS(eSoundChannel)];
+    _uint iIndexSound = ENUM_CLASS(eSoundKind);
+    _uint iIndexGroup = ENUM_CLASS(eSoundChannel);
+    Sound* pSound = s_ArrSounds[iIndexSound];
 
-    // 중복 재생 방지 (같은 Sound가 재생 중인지 확인)
+    auto& channelList = s_listChannel[iIndexGroup];
 
-    if (!bRepeat)
+    // 이미 끝난 채널 정리
+    for (auto iter = channelList.begin(); iter != channelList.end(); )
     {
-        for (auto& pChannel : channelList)
+        Channel* pChannel = *iter;
+        bool bIsPlaying = false;
+        if (!pChannel || pChannel->isPlaying(&bIsPlaying) != FMOD_OK || !bIsPlaying){
+            iter = channelList.erase(iter);
+        }
+        else{
+            ++iter;
+        }
+    }
+
+    // 중복 재생 방지
+    if (!bIgnoreStackingSound)
+    {
+        for (Channel* pChannel : channelList)
         {
-            Sound* pCurrentSound = nullptr;
-            if (pChannel && FMOD_OK == pChannel->getCurrentSound(&pCurrentSound))
+            if (NOT(pChannel)) {
+                continue;
+            }
+
+            bool bIsPlaying = false;
+            if (pChannel->isPlaying(&bIsPlaying) == FMOD_OK && bIsPlaying)
             {
-                if (pCurrentSound == s_ArrSounds[ENUM_CLASS(eSoundKind)])
-                    return; // 이미 같은 사운드 재생 중이면 무시
+                Sound* pCurrentSound = nullptr;
+                if (pChannel->getCurrentSound(&pCurrentSound) == FMOD_OK && pCurrentSound == pSound)
+                {
+                    return;
+                }
             }
         }
     }
 
-
     Channel* pChannel = nullptr;
-    s_pSystem->playSound(
-        s_ArrSounds[ENUM_CLASS(eSoundKind)],
-        nullptr,
-        false,
-        &pChannel);
-    if (pChannel)
-    {
-        channelList.push_back(pChannel);
+    FMOD_RESULT fRersult = s_pSystem->playSound(pSound, nullptr, true, &pChannel);
+    if (fRersult != FMOD_OK || nullptr == pChannel){
+        return;
     }
+
+    if (true == bRepeat)
+    {
+        pChannel->setMode(FMOD_LOOP_NORMAL);
+        pChannel->setLoopCount(-1);
+    }
+    else
+    {
+        pChannel->setMode(FMOD_LOOP_OFF);
+    }
+
+    
+    pChannel->setVolume(fVolume);
+
+    pChannel->setPaused(false);
+    channelList.push_back(pChannel);
 }
 
 void CSound_Manager::Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin, _float fMax, _bool bRepeat)
@@ -92,11 +125,7 @@ void CSound_Manager::Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROU
     }
 
     Channel* pChannel = nullptr;
-    s_pSystem->playSound(
-        s_ArrSounds[ENUM_CLASS(eSoundKind)],
-        nullptr,
-        true,
-        &pChannel);
+    s_pSystem->playSound(s_ArrSounds[ENUM_CLASS(eSoundKind)], nullptr, true, &pChannel);
 
     if (pChannel)
     {
@@ -215,7 +244,7 @@ void CSound_Manager::Sound_Test()
     GUI::EndChild();
 
     if (GUI::Button("Play_Sound", { 50, 50 })) {
-        Sound_Play(static_cast<SOUND::SD_KIND>(item_selected_SD_KIND), static_cast<SD_CHANNEL_GROUP>(item_selected_CHANNEL));
+        Sound_Play(static_cast<SOUND::SD_KIND>(item_selected_SD_KIND), static_cast<SD_CHANNEL_GROUP>(item_selected_CHANNEL), false, false, 1.f);
     } GUI::SameLine();
     if (GUI::Button("Sound_STOP", { 50, 50 })) {
         Sound_StopAll();

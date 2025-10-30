@@ -165,6 +165,9 @@ HRESULT CTNT::Bind_ShaderResources()
 
 void CTNT::Detonate()
 {
+	_uint iSound = SOUND::SD_KIND::EXPLODE_MULTI00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+
 	m_bDead = true;
 	_float fPower = 30.f;
 	{

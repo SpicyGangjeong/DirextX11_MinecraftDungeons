@@ -90,6 +90,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		}
 		Capture_TerrainShadow(ShadowDesc);
+		m_pGameInstance->Sound_StopAll();
 		if (FAILED(m_pGameInstance->Change_Level(pairLevel.first))){
 			return;
 		}

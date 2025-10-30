@@ -47,6 +47,8 @@ HRESULT CState_Player_ShadowDot::Update(_float fDeltaTime)
 		case 65:case 66:
 		case 80:case 81:
 			if (true == m_bAttackable) {
+				_uint iSound = SOUND::SD_KIND::SK_ShadowDot00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 				m_bAttackable = false;
 				LookAtMousePos();
 				m_pInfoInstance->ReduceRageSkillCoolTime();

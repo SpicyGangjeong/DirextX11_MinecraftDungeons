@@ -168,13 +168,21 @@ void CPlayer::Update(_float fTimeDelta)
 
 	__super::Update(fTimeDelta);
 
-
 	{ // 이동 처리
 		_vector vCurrentDir = m_pTransformCom->Get_CurrentMomentum();
 		_vector vCurrentPos = m_pTransformCom->Get_State(STATE::POSITION);
 
 		if (SUCCEEDED(m_pNavigationCom->isMove(vCurrentPos, vCurrentDir, vCurrentDir))) {
 			m_pTransformCom->Set_State(STATE::POSITION, XMVectorSetW(vCurrentDir + vCurrentPos, 1.f));
+			if (m_pFSMPart->IsEnable(CState_Player::RUN)) {
+				m_vMoveDistance.x += XMVectorGetX(XMVector3Length(vCurrentDir));
+				if (m_vMoveDistance.y < m_vMoveDistance.x) {
+					m_vMoveDistance.x = 0.f;
+
+					_uint iSound = SOUND::SD_KIND::PLAYER_STEPGRASS00 + m_pGameInstance->Random_Int(0, 16);
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+				}
+			}
 		}
 		m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Player::HOVER));
 		m_pColliderCom->Update(m_pTransformCom->Get_XMWorldMatrix());
@@ -394,6 +402,8 @@ HRESULT CPlayer::Ready_PartObjects()
 				if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Flamed>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, nullptr, (CGameObject**)&m_pFlameEffect))) {
 					assert(false);
 				}
+				_uint iSound = SOUND::SD_KIND::ENV_Burn;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 				SAFE_ADDREF(m_pFlameEffect);
 			};
 		BuffEffects.funcActiveEvent[ENUM_CLASS(CBuffPart::BUFFID::FIRE)] = [this](_float fStrength) {  Get_Dammage(fStrength, false); };
@@ -699,38 +709,40 @@ void CPlayer::Ready_States()
 
 void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
-	//fDamage += (fDamage * bCritical);
-	//_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
-	//_wstring wstrContents = to_wstring(fDamage);
-	//_wstring wstrFontKey = TEXT("HYHL");
-	//if (fHp <= 0.f) {
-	//	m_bDead = true;
-	//}
-	//CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
-	//XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
-	//FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
-	//FontDesc.fSpeedPerSec = 0.075f;
-	//FontDesc.fMaxDuration = 0.75f;
-	//FontDesc.fRotationPerSec = 0.f;
-	//FontDesc.fRadius = 10.f;
-	//FontDesc.bCritical = bCritical;
-	//FontDesc.pContents = &wstrContents;
-	//FontDesc.pFontKey = &wstrFontKey;
-	//{ // DAMAGE vInitialDirection
-	//	_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
-	//	_vector vUp = { 0.f, 1.f, 0.f, 0.f };
-	//	_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
-	//	XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
-	//}
-	//if (true == bCritical) {
-	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
-	//}
-	//else {
-	//	FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
-	//}
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
-	//	assert(false);
-	//}
+	fDamage += (fDamage * bCritical);
+	_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
+	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrFontKey = TEXT("HYHL");
+	if (fHp <= 0.f) {
+		_uint iSound = SOUND::SD_KIND::PLAYER_DEAD00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+		m_bDead = true;
+	}
+	CFontObject_Damage::FONTOBJECTDAMAGE_DESC FontDesc = {};
+	XMStoreFloat3(&FontDesc.vInitialPos, m_pTransformCom->Get_State(STATE::POSITION));
+	FontDesc.vInitialPos.y += m_pTransformCom->Get_Scale().y + 1.5f;
+	FontDesc.fSpeedPerSec = 0.075f;
+	FontDesc.fMaxDuration = 0.75f;
+	FontDesc.fRotationPerSec = 0.f;
+	FontDesc.fRadius = 10.f;
+	FontDesc.bCritical = bCritical;
+	FontDesc.pContents = &wstrContents;
+	FontDesc.pFontKey = &wstrFontKey;
+	{ // DAMAGE vInitialDirection
+		_vector vDir = -m_pTransformCom->Get_State(STATE::LOOK);
+		_vector vUp = { 0.f, 1.f, 0.f, 0.f };
+		_vector vTilted = XMVector3Normalize( XMVectorLerp(vDir, vUp, 0.78f) );
+		XMStoreFloat3(&FontDesc.vInitialDirection, vTilted);
+	}
+	if (true == bCritical) {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xef5050ff);
+	}
+	else {
+		FontDesc.vColor = CMyTools::ColorRGBA_HEXtoFLOAT4(0xd0703cff);;
+	}
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CFontObject_Damage>(g_iStaticLevel, CURRENT_LEVEL, LAYER_FONT, &FontDesc))) {
+		assert(false);
+	}
 }
 
 void CPlayer::Push_RunState(_float3& vDestination)

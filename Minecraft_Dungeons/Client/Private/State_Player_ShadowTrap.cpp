@@ -28,6 +28,8 @@ HRESULT CState_Player_ShadowTrap::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	Create_Effect();
+	_uint iSound = SOUND::SD_KIND::SK_ShadowTrap00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 

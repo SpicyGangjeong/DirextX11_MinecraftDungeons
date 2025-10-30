@@ -190,7 +190,7 @@ public:
 	const SHADOW_LIGHT_DESC* Get_ShadowDesc();
 #pragma endregion
 #pragma region SOUND_MANAGER
-	void Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat = false);
+	void Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat, _bool bIgnoreStackingSound, _float fVolume = 1.f);
 	void Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin = 3.f, _float fMax = 20.f, _bool bRepeat = false);
 	void Sound_Pause_Channel(SD_CHANNEL_GROUP eSoundChannel, bool bPause); // 채널 일시정지
 	void Sound_Set3DListenerPos(class CTransform* pTransform);

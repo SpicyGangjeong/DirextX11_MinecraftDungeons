@@ -50,6 +50,8 @@ private:
 	void	IdleBehavior();
 	void	AttackBehavior();
 	void	CreateBiteHitBox();
+	virtual void Dead()override;
+	virtual void Dammage()override;
 
 public:
 	static CZombie* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);

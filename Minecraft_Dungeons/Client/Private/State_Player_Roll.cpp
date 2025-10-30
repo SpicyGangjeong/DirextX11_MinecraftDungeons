@@ -23,6 +23,13 @@ HRESULT CState_Player_Roll::Enter()
 	Enable_State(PLAYER_STATE::ROLL);
 	ChangeAnim();
 	LookAtMousePos();
+	_uint iSound = {};
+	if (*m_pStance == STANCE::STEVE) {
+		iSound = SOUND::SD_KIND::SK_DASH00 + m_pGameInstance->Random_Int(0, 2);
+	} else {
+		iSound = SOUND::SD_KIND::SK_DASH10 + m_pGameInstance->Random_Int(0, 4);
+	}
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 	return S_OK;
 }
 

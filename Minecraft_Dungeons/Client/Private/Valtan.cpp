@@ -461,6 +461,14 @@ void CValtan::Ready_States()
 	}
 }
 
+void CValtan::Dead()
+{
+}
+
+void CValtan::Dammage()
+{
+}
+
 void CValtan::BindBossCamera(_float fTimeDelta)
 { // 보스전에서는 항상 보스캠
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"), false);
@@ -1240,13 +1248,10 @@ CGameObject* CValtan::Clone(void* pArg, CGameObject* pOwner)
 void CValtan::Free()
 {
 	if (nullptr != m_pCinematic_Camera) {
-		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
 		SAFE_RELEASE(m_pCinematic_Camera);
 	}
 	if (nullptr != m_pBoss_Camera) {
-		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
 		SAFE_RELEASE(m_pBoss_Camera);
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
 	}
 	__super::Free();
 

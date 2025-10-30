@@ -103,6 +103,14 @@ HRESULT CRedStoneMonstrosity::Ready_PartObjects()
 	return S_OK;
 }
 
+void CRedStoneMonstrosity::Dead()
+{
+}
+
+void CRedStoneMonstrosity::Dammage()
+{
+}
+
 void CRedStoneMonstrosity::Ready_States()
 {
 	{
