@@ -73,7 +73,7 @@ namespace Client {
 //#define EFFECT_MESH_CNT			40
 #define EFFECT_VARIATION			43			//InfoInstance.h->m_szEffectVariation
 //#define EFFECT_GROUP_VARIATION	18
-#define PARTICLE_VARIATION			8			// InfoInstance.h->m_szParticleVariation
+#define PARTICLE_VARIATION			10			// InfoInstance.h->m_szParticleVariation
 #define PARTICLE_FUNC_VARIATION		3
 #pragma endregion
 }

@@ -247,15 +247,18 @@ HRESULT CParticleDummyObject::Bind_ShaderResources()
 	if (FAILED(m_pShaderCom->Bind_SRV("g_DisolveTexture", m_pDisolvingSRV))) {
 		return E_FAIL;
 	}
-	//if (FAILED(m_pDiffuseTextureCom->Bind_ShaderResource(m_pShaderCom, "g_Texture", m_iSelectedDiffuseTextureIndex))){
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pMaskingTextureCom->Bind_ShaderResource(m_pShaderCom, "g_MaskingTexture", m_iSelectedMaskingTextureIndex))){
-	//	return E_FAIL;
-	//}
-	//if (FAILED(m_pDisolvingTextureCom->Bind_ShaderResource(m_pShaderCom, "g_DisolveTexture", m_iSelectedDisolveTextureIndex))){
-	//	return E_FAIL;
-	//}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaU", &m_vDeltaUV.x, sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_fDeltaV", &m_vDeltaUV.y, sizeof(_float)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexU", &m_pIndexU, sizeof(_uint)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pShaderCom->Bind_RawValue("g_iIndexV", &m_pIndexV, sizeof(_uint)))) {
+		return E_FAIL;
+	}
 
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_vCamPosition", m_pGameInstance->Get_CamPosition(), sizeof(_float3)))){
 		return E_FAIL;
@@ -281,27 +284,6 @@ HRESULT CParticleDummyObject::Ready_Components(void* pArg)
 			return E_FAIL;
 		}
 	}
-	//{
-	//	/* Main_CTexture */
-	//	if (FAILED(Add_Component<CTexture>("Main_CTexture", g_iStaticLevel, &m_pDiffuseTextureCom,
-	//		m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Diffuses"))))) {
-	//		return E_FAIL;
-	//	}
-	//}
-	//{
-	//	/* Sub_CTexture */
-	//	if (FAILED(Add_Component<CTexture>("Sub_CTexture", g_iStaticLevel, &m_pMaskingTextureCom,
-	//		m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Maskings"))))) {
-	//		return E_FAIL;
-	//	}
-	//}
-	//{
-	//	/* Sub_CTexture1 */
-	//	if (FAILED(Add_Component<CTexture>("Sub_CTexture1", g_iStaticLevel, &m_pDisolvingTextureCom,
-	//		m_pGameInstance->Find_Textures(TEXT("Paricle_Sprites_Disolving"))))) {
-	//		return E_FAIL;
-	//	}
-	//}
 	return S_OK;
 }
 

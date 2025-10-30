@@ -85,6 +85,7 @@
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "EffectGroup_Valtan_HammerFall.h"
 #include "EffectGroup_Flamed.h"
+#include "EffectGroup_TNT.h"
 #include "EffectGroup_Healed.h"
 #include "EffectGroup_MobSpawner_Spark.h"
 #include "EffectGroup_Player_Attacked.h"
@@ -662,6 +663,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Zombie_Attacked>(g_iStaticLevel, CEffectGroup_Zombie_Attacked::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_TNT>(g_iStaticLevel, CEffectGroup_TNT::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Skeleton_Attacked>(g_iStaticLevel, CEffectGroup_Skeleton_Attacked::Create(m_pDevice, m_pContext)))) {

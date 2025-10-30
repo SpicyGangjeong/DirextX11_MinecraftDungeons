@@ -21,9 +21,11 @@ public:
 	HRESULT LoadAsBinary(HANDLE hFile, DWORD& dwByte);
 	HRESULT Bind_Resources();
 	HRESULT Render_Instance();
+
 	void Drop(_float fTimeDelta);
 	void Spread(_float fTimeDelta);
 	void Throw(_float fTimeDelta);
+
 	_int* Get_ShaderPassIndex();
 	void Set_DiffuseTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pDiffuseSRV);
 	void Set_MaskingTexturePath(const _char* const szTexturePath, ID3D11ShaderResourceView* pMaskingSRV);
@@ -58,6 +60,12 @@ protected:
 	_float2		m_vLifeTime = {};
 	_float2		m_vSpeed = {};
 	_bool		m_bIsLoop = {};
+
+
+	_float2		m_vDeltaUV = { 1.f, 1.f };
+
+	_uint* m_pIndexU = { nullptr };
+	_uint* m_pIndexV = { nullptr };
 
 protected:
 	virtual HRESULT Initialize_Prototype() override;

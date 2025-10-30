@@ -2,6 +2,7 @@
 #include "EffectGroup_Explosion.h"
 #include "EffectParts.h"
 #include "InfoInstance.h"
+#include "ParticlePart.h"
 
 CEffectGroup_Explosion::CEffectGroup_Explosion(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CEffectGroup{ pDevice, pContext }
@@ -58,6 +59,14 @@ void CEffectGroup_Explosion::Priority_Update(_float fTimeDelta)
 void CEffectGroup_Explosion::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+
+	m_fAccumulatedTime += fTimeDelta;
+
+	for (int i = 0; i < 10; ++i) {
+		_vector vDir = XMLoadFloat3(&m_vInitialDirection[i]) * (m_fMaximumLifeTime - m_fAccumulatedTime);
+		CTransform* pTransform = m_pDebris[i]->Find_Component<CTransform>("Main_CTransform");
+		pTransform->Set_State(STATE::POSITION, pTransform->Get_State(STATE::POSITION) + vDir);
+	}
 }
 
 void CEffectGroup_Explosion::Late_Update(_float fTimeDelta)
@@ -67,20 +76,33 @@ void CEffectGroup_Explosion::Late_Update(_float fTimeDelta)
 
 HRESULT CEffectGroup_Explosion::Ready_PartObjects()
 {
+	_float fUpY = 0.8f;
+	for (int i = 0; i < 10; ++i) {
+		_float theta = XM_2PI * (_float)i / (_float)10;
+		_float fSin, fCos; XMScalarSinCos(&fSin, &fCos, theta);
+
+		XMVECTOR dir = XMVector3Normalize(XMVectorSet(fCos, fUpY, fSin, 0.f));
+		XMStoreFloat3(&m_vInitialDirection[i], dir);
+	}
+	for (int i = 0; i < 10; ++i)
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
 		Desc.pParentTransform = m_pTransformCom;
-		Desc.vRadian = { };
+		Desc.vRadian = { m_pGameInstance->Random_Float(0.f, XM_2PI),m_pGameInstance->Random_Float(0.f, XM_2PI),m_pGameInstance->Random_Float(0.f, XM_2PI) };
 		Desc.vScale = { 1.f, 1.f, 1.f };
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[28]));
-		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
-		if (FAILED(Add_PartObject<CEffectParts>("Sphere", g_iStaticLevel, &m_pSphereParts, &Desc))) {
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[27]));
+		
+		Desc.LoadedDesc.Info.fMaximumTime = (XM_2PI / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
+		Desc.LoadedDesc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.LoadedDesc.Info.fMaximumTime);
+
+		if (FAILED(Add_PartObject<CEffectParts>("debris" + to_string(i), g_iStaticLevel, &m_pDebris[i], &Desc))) {
 			return E_FAIL;
 		}
-		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pSphereParts);
+
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pDebris[i]);
 	}
 	{
 		CEffectParts::EFFECT_PARTS_DESC Desc{};
@@ -90,13 +112,23 @@ HRESULT CEffectGroup_Explosion::Ready_PartObjects()
 		Desc.vTranslation = { };
 		Desc.funcAdditionalBidingResources_AlphaBlend = [this](CEffectParts* pPart) { Additional_BlendingShaderResources(pPart); };
 		Desc.funcOnEnd = nullptr;
-		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[27]));
-		Desc.LoadedDesc.Info.fMaximumTime = (XM_2PI / m_pTransformCom->Get_RotationSpeed()) / m_fMaximumLifeTime;
-		Desc.LoadedDesc.Info.fAccumulatedTime = m_pGameInstance->Random_Float(0.f, Desc.LoadedDesc.Info.fMaximumTime);
-		if (FAILED(Add_PartObject<CEffectParts>("Cube", g_iStaticLevel, &m_pCubePart, &Desc))) {
+		Desc.LoadedDesc.Info.fMaximumTime = m_fMaximumLifeTime;
+		Desc.LoadedDesc = *m_pGameInstance->Find_GamePlay_Effect(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[28]));
+		if (FAILED(Add_PartObject<CEffectParts>("SPHERE", g_iStaticLevel, &m_pBlurCircle, &Desc))) {
 			return E_FAIL;
 		}
-		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pCubePart);
+		RegisterEffectParts(0.f, Desc.LoadedDesc.Info.fMaximumTime, m_pBlurCircle);
+	}
+	{
+		CParticlePart::PARTICLEPART_DESC Desc{};
+		Desc.pParentTransform = m_pTransformCom;
+		Desc.pParticleDesc = m_pGameInstance->Find_Particle(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szParticleVariation[9]));
+		Desc.vDeltaUV = { 1.f, 1.f };
+		Desc.pIndexU = nullptr;
+		Desc.pIndexV = nullptr;
+		if (FAILED(Add_PartObject<CParticlePart>("Gas", g_iStaticLevel, &m_pGasPart, &Desc))) {
+			return E_FAIL;
+		}
 	}
 	m_StartList.sort(compare_StartList());
 	return S_OK;
@@ -160,8 +192,13 @@ void CEffectGroup_Explosion::Free()
 
 	__super::Free();
 
-	SAFE_RELEASE(m_pCubePart);
-	SAFE_RELEASE(m_pSphereParts);
+	if (nullptr != m_pDebris[0]) {
+		for (int i = 0; i < 10; ++i) {
+			SAFE_RELEASE(m_pDebris[i]);
+		}
+	}
+	SAFE_RELEASE(m_pGasPart);
+	SAFE_RELEASE(m_pBlurCircle);
 }
 
 void CEffectGroup_Explosion::Describe_Entity()

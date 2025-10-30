@@ -90,6 +90,8 @@ public:
 		/* 05 */	/* 05 */		"SK_Player_Attacked",
 		/* 06 */	/* 06 */		"MN_Valtan_BackBoneGas",
 		/* 07 */	/* 07 */		"MN_Valtan_BackBoneLight",
+		/* 08 */	/* 08 */		"SK_TNT_Debris",
+		/* 09 */	/* 09 */		"SK_TNT_Gas",
 	};
 
 #pragma endregion

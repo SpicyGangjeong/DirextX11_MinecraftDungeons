@@ -51,7 +51,6 @@ namespace Editor {
 #define LAYER_CELL			TEXT("Layer_Cell")
 #define LAYER_TRIGGER		TEXT("Layer_Trigger")
 
-
 #pragma endregion
 #pragma region MACRO_TEXTURE
 
@@ -67,7 +66,7 @@ namespace Editor {
 #define EFFECT_MESH_CNT				43		//EffectViewer.h->m_szMeshPaths, CalcPreTransform
 #define EFFECT_VARIATION			43		//Information.h->m_szEffectVariation
 #define EFFECT_GROUP_VARIATION		24		//SkillStudio.h->m_szSkillNames, SkillStudio.cpp->CreateEffect
-#define PARTICLE_VARIATION			8		//Information.h->m_szParticleVariation
+#define PARTICLE_VARIATION			10		//Information.h->m_szParticleVariation
 #define PARTICLE_FUNC_VARIATION		3
 
 #pragma endregion

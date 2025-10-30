@@ -170,6 +170,7 @@
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_TNT.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
@@ -400,6 +401,7 @@
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_TNT.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />

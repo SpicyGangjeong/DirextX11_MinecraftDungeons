@@ -4,6 +4,8 @@
 #include "EffectGroup.h"
 
 NS_BEGIN(Engine)
+class CEffectParts;
+class CParticlePart;
 NS_END
 
 NS_BEGIN(Editor)
@@ -23,9 +25,11 @@ public:
 private:
 
 private:
-	class CEffectParts* m_pSphereParts = { nullptr };
-	class CEffectParts* m_pCubePart = { nullptr };
-	_float m_fIncreaseTime = 0.35f;
+	_float3			m_vInitialDirection[10] = {};
+	CEffectParts*	m_pDebris[10] = { nullptr };
+	CEffectParts*	m_pBlurCircle = { nullptr };
+	CParticlePart*	m_pGasPart = { nullptr };
+	_float			m_fAccumultatedDuration = 0.f;
 
 private:
 	virtual HRESULT Initialize_Prototype() override;

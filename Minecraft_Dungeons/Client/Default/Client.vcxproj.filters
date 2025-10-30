@@ -562,6 +562,9 @@
     <Filter Include="02.GameObjects\Environment\Prop">
       <UniqueIdentifier>{53df92d5-966e-4015-a7b1-99f1ea88f0f8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02.GameObjects\EffectGroups\21.TNT">
+      <UniqueIdentifier>{6912a60a-77aa-4fdb-b924-3a070e7187b4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Client.h">
@@ -1080,6 +1083,9 @@
     <ClInclude Include="..\Public\FirePillar.h">
       <Filter>02.GameObjects\Environment\Prop</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_TNT.h">
+      <Filter>02.GameObjects\EffectGroups\21.TNT</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="Client.ico">
@@ -1595,6 +1601,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\FirePillar.cpp">
       <Filter>02.GameObjects\Environment\Prop</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_TNT.cpp">
+      <Filter>02.GameObjects\EffectGroups\21.TNT</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
