@@ -26,8 +26,8 @@ public:
 	virtual void Get_Dammage(_float fDamage, _bool bCritical);
 
 protected:
-	_int					m_iMaxHp = 100;
-	_int					m_iHp	= 100;
+	_int					m_iMaxHp = 1000;
+	_int					m_iHp	= 1000;
 	size_t					m_iStateMask = {  };
 	CGameObject*			m_pTarget = {};
 	_float					m_fTargetDistance = { 100.f };

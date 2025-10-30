@@ -413,7 +413,7 @@ void CSkeleton::Create_Arrow()
 		CArrow::ARROW_DESC ArrowDesc = {};
 		ArrowDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		ArrowDesc.pInfo.pCaster = nullptr; // 화살이 주인이 되도록 할것임
-		ArrowDesc.pInfo.fDamage = 10.f;
+		ArrowDesc.pInfo.fDamage = 35.f + m_pGameInstance->Random_Float(0.f, 20.f);
 		ArrowDesc.pInfo.fDuration = 0.4f;
 		ArrowDesc.pInfo.fSpeed = 0.4f;
 		ArrowDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };

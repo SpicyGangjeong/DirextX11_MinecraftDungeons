@@ -49,7 +49,6 @@ HRESULT CState_Player_ShadowTrap::Update(_float fDeltaTime)
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
 				LookAtMousePos();
-				Create_ShadowTrapHitBox(iPosition);
 			}
 			break;
 		default:
@@ -79,33 +78,6 @@ void CState_Player_ShadowTrap::Key_Input()
 	//}
 }
 
-void CState_Player_ShadowTrap::Create_ShadowTrapHitBox(_uint iKeyFrame)
-{
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
-	{
-		CHitBox::HITBOX_DESC HitBoxDesc = {};
-		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
-		HitBoxDesc.pInfo.pCaster = m_pOwner;
-		HitBoxDesc.pInfo.fDamage = fPower;
-		HitBoxDesc.pInfo.fDuration = 1.1f;
-		HitBoxDesc.pInfo.fSpeed = 0.f;
-		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
-		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::GRAPPLE | CHitBox::DAMAGE_TYPE::ABSORB };
-		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
-		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());
-		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
-		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 3.5f };
-		pBoundingDesc->vCenter = { 0.f, 1.f, 2.1f };
-		HitBoxDesc.pBoundingDesc = pBoundingDesc;
-
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
-			assert(false);
-		}
-		Safe_Delete(pBoundingDesc);
-		HitBoxDesc.pBoundingDesc = nullptr;
-	}
-}
 
 HRESULT CState_Player_ShadowTrap::Exit()
 {

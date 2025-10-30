@@ -231,23 +231,25 @@ HRESULT CPlayer::Render()
 }
 void CPlayer::OnCollision(CGameObject* pOther) 
 {
-	//_uint iCollisionID = pOther->GetCollisionID();
-	//if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-	//	CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-	//	_u64Flag damageType = pHitBox->Get_DamageType();
+	_uint iCollisionID = pOther->GetCollisionID();
+	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
 
-	//	if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
-	//	{
-	//		// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
-	//		m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
-	//	}
-	//	_float fDamage = pHitBox->Get_Damage();
-	//	_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-	//	Get_Dammage(fDamage, bCritical);
-	//}
-	//else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
+		{
+			// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
+			if ((pHitBox->Get_DamageType() & CHitBox::HARD) > 0) {
+				m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+			}
+		}
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+	}
+	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
 
-	//}
+	}
 }
 void CPlayer::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
@@ -711,7 +713,7 @@ void CPlayer::Get_Dammage(_float fDamage, _bool bCritical)
 {
 	fDamage += (fDamage * bCritical);
 	_float fHp = m_pInfoInstance->Modify_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), -fDamage);
-	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrContents = to_wstring((_uint)fDamage);
 	_wstring wstrFontKey = TEXT("HYHL");
 	if (fHp <= 0.f) {
 		_uint iSound = SOUND::SD_KIND::PLAYER_DEAD00;

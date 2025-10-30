@@ -1,6 +1,8 @@
 ﻿#include "pch.h"
 #include "EffectGroup_ShadowTrap.h"
 #include "EffectParts.h"
+#include "PlayerInfo.h"
+#include "HitBox.h"
 #include "InfoInstance.h"
 
 CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -60,6 +62,12 @@ void CEffectGroup_ShadowTrap::Priority_Update(_float fTimeDelta)
 void CEffectGroup_ShadowTrap::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
+
+	m_vHitBoxTimer.x += fTimeDelta;
+	if (m_vHitBoxTimer.y < m_vHitBoxTimer.x) {
+		m_vHitBoxTimer.x = 0.f;
+		Create_ShadowTrapHitBox();
+	}
 }
 
 void CEffectGroup_ShadowTrap::Late_Update(_float fTimeDelta)
@@ -136,6 +144,33 @@ HRESULT CEffectGroup_ShadowTrap::Ready_PartObjects()
 HRESULT CEffectGroup_ShadowTrap::Ready_Subparts()
 {
 	return S_OK;
+}
+void CEffectGroup_ShadowTrap::Create_ShadowTrapHitBox()
+{
+	_float fPower = CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	{
+		CHitBox::HITBOX_DESC HitBoxDesc = {};
+		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
+		HitBoxDesc.pInfo.pCaster = m_pOwner;
+		HitBoxDesc.pInfo.fDamage = fPower;
+		HitBoxDesc.pInfo.fDuration = 1.1f;
+		HitBoxDesc.pInfo.fSpeed = 0.f;
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL | CHitBox::DAMAGE_TYPE::GRAPPLE | CHitBox::DAMAGE_TYPE::ABSORB };
+		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransformCom->Get_State(STATE::LOOK), 0.f)));
+		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
+		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
+		pBoundingDesc->eType = COLLIDER::SPHERE;
+		pBoundingDesc->fRadius = { 3.5f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, 2.1f };
+		HitBoxDesc.pBoundingDesc = pBoundingDesc;
+
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
+			assert(false);
+		}
+		Safe_Delete(pBoundingDesc);
+		HitBoxDesc.pBoundingDesc = nullptr;
+	}
 }
 
 CEffectGroup_ShadowTrap* CEffectGroup_ShadowTrap::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

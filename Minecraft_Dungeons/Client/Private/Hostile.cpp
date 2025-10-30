@@ -127,7 +127,7 @@ void CHostile::Set_Target(CGameObject* pTarget)
 void CHostile::Get_Dammage(_float fDamage, _bool bCritical)
 {
 	_uint iDamage = (_int)(fDamage + (fDamage * bCritical));
-	_wstring wstrContents = to_wstring(fDamage);
+	_wstring wstrContents = to_wstring((_uint)fDamage);
 	_wstring wstrFontKey = TEXT("HYHL");
 	m_iHp -= iDamage;
 	if (m_iHp <= 0.f) {

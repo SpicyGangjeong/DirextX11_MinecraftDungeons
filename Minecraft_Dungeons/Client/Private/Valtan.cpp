@@ -119,6 +119,9 @@ HRESULT CValtan::Initialize(void* pArg)
 		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)) *
 		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
 
+	m_iMaxHp = 30000;
+	m_iHp = 30000;
+
 	{ // BossHPBar
 		CGamePlayCanvas* pCanvas = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_UI)->Get_Object<CGamePlayCanvas>();
 

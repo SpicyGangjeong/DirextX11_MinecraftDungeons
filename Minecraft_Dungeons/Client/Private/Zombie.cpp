@@ -376,7 +376,7 @@ void CZombie::CreateBiteHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 75.f + m_pGameInstance->Random_Float(0.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };

@@ -4,9 +4,9 @@
 
 const CBuffPart::BUFFINFO CBuffPart::s_BuffInfo[ENUM_CLASS(BUFFID::END)] = {
 	/* FIRE */ 
-	{ 6, 0.75f, 3.f },
+	{ 6, 0.75f, 75.f },
 	/* REGENERATION */
-	{ 10, 0.25f, 2.f },
+	{ 10, 0.25f, 120.f },
 };
 
 CBuffPart::CBuffPart(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

@@ -66,7 +66,8 @@ void CEffectGroup_Valtan_HammerFall::Update(_float fTimeDelta)
 		_vector vHammerPos = pTransform->Get_State(STATE::POSITION);
 		_vector vPos = XMVectorSetW(XMVectorLerp(vHammerPos, XMVectorZero(), CMyTools::Saturate(m_fAccumulatedTime * m_fAccumulatedTime * m_fAccumulatedTime / m_fMaximumLifeTime)), 1.f);
 		pTransform->Set_State(STATE::POSITION, vPos);
-		if (vPos.m128_f32[1] < 3.f) {
+		if (false == m_bHammerImpact && vPos.m128_f32[1] < 3.f) {
+			m_bHammerImpact = true;
 			Create_HitBox();
 		}
 	}

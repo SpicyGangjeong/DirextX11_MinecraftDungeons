@@ -29,16 +29,16 @@ public:
 
 private:
 	unordered_map<size_t, class CState*>	m_pStates = {};
-	class CWeapon_Bow*		m_pWeaponBowPart = { nullptr };
-	class CFSMPart*				m_pFSMPart = { nullptr };
-	class CBody_Zombie*		m_pBodyPart = { nullptr };
-	class CHPBoard*			m_pHPBoardPart = { nullptr };
+	class CWeapon_Bow*						m_pWeaponBowPart = { nullptr };
+	class CFSMPart*							m_pFSMPart = { nullptr };
+	class CBody_Zombie*						m_pBodyPart = { nullptr };
+	class CHPBoard*							m_pHPBoardPart = { nullptr };
 
-	CCollider* m_pColliderCom = { nullptr };
-	CModel* m_pModel = { nullptr };
+	CCollider*		m_pColliderCom = { nullptr };
+	CModel*			m_pModel = { nullptr };
 
-	_uint* m_pMeshIndex = { nullptr };
-	_bool m_bSkillConductor = { false };
+	_uint*			m_pMeshIndex = { nullptr };
+	_bool			m_bSkillConductor = { false };
 private:
 	HRESULT Bind_ShaderResources() override;
 	virtual HRESULT Initialize_Prototype() override;

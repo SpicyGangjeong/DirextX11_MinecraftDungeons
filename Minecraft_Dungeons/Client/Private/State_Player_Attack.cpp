@@ -151,7 +151,7 @@ void CState_Player_Attack::ReleaseEffect(_int iIndex)
 }
 void CState_Player_Attack::Create_AttackHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.15f + m_pGameInstance->Random_Float(0.f, 0.01f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -159,7 +159,7 @@ void CState_Player_Attack::Create_AttackHitBox()
 		HitBoxDesc.pInfo.fDamage = fPower;
 		HitBoxDesc.pInfo.fDuration = 2.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
-		HitBoxDesc.pInfo.vDeltaScale = {1.0f, 1.0f, 1.0f };
+		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
 		HitBoxDesc.pInfo.u64DamageType = { CHitBox::DAMAGE_TYPE::NORMAL };
 		XMStoreFloat3(&HitBoxDesc.pInfo.vDeltaDirection, XMVector3Normalize(XMVectorSetY(m_pTransform->Get_State(STATE::LOOK), 0.f)));
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransform->Get_XMWorldMatrix());

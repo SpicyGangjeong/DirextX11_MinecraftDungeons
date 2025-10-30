@@ -26,7 +26,6 @@ private:
 	_bool m_bAttackable = true;
 private:
 	virtual void Key_Input()override;
-	void Create_ShadowTrapHitBox(_uint iKeyFrame);
 	void Create_Effect();
 	HRESULT Initialize(void* pArg) override;
 
