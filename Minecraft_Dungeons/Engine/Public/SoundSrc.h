@@ -21,7 +21,6 @@ enum SD_KIND {
 	BOW_SHOOT01,
 	BOW_SHOOT02,
 #pragma endregion BOW
-
 #pragma region DAGGER
 	DAGGER_UNIQUE3SWING00,
 	DAGGER_UNIQUE3SWING01,
@@ -31,7 +30,6 @@ enum SD_KIND {
 	DAGGER_HIT02,
 	DAGGER_HIT03,
 #pragma endregion DAGGER
-
 #pragma region EMERALD
 	EMERALD_BURSTOUTPING00,
 	EMERALD_BURSTOUTPING01,
@@ -45,14 +43,12 @@ enum SD_KIND {
 	EMERALD_DROPALT02,
 	EMERALD_DROPALT03,
 #pragma endregion EMERALD
-
 #pragma region EXPLODE
 	EXPLODE_MULTI00,
 	EXPLODE_MULTI01,
 	EXPLODE_MULTI02,
 	EXPLODE_MULTI03,
 #pragma endregion EXPLODE
-
 #pragma region MOBSPAWNER
 	MOBSPAWNER_CAGELOOP00,
 	MOBSPAWNER_CAGESCATTERER00,
@@ -85,7 +81,6 @@ enum SD_KIND {
 	MOBSPAWNER_SPAWN00,
 	MOBSPAWNER_SPAWN01,
 #pragma endregion MOBSPAWNER
-
 #pragma region PLAYER
 	PLAYER_HEALINGRAY00,
 	PLAYER_RESPAWN00,
@@ -110,7 +105,6 @@ enum SD_KIND {
 	PLAYER_STEPSTONE04,
 	PLAYER_STEPSTONE05,
 #pragma endregion PLAYER
-
 #pragma region PORTAL
 	PORTAL_ACTIVATE00,
 	PORTAL_ACTIVEIDLE00,
@@ -118,7 +112,6 @@ enum SD_KIND {
 	PORTAL_DENIED01,
 	PORTAL_DENIED02,
 #pragma endregion PORTAL
-
 #pragma region SKELETON
 	SKELETON_DEATH00,
 	SKELETON_DEATH01,
@@ -140,13 +133,11 @@ enum SD_KIND {
 	SKELETON_STEP02,
 	SKELETON_STEP03,
 #pragma endregion SKELETON
-
 #pragma region UI
 	UI_LEVELUP00,
 	UI_STARTGAME00,
 	UI_STARTGAMEALT00,
 #pragma endregion UI
-
 #pragma region ZOMBIE
 	ZOMBIE_HUSKNOVELTY00,
 	ZOMBIE_ATTACK00,
@@ -182,7 +173,57 @@ enum SD_KIND {
 	ZOMBIE_WHOOSH01,
 	ZOMBIE_WHOOSH02,
 #pragma endregion ZOMBIE
-
+#pragma region CADENZA
+		SK_CADENZA00,
+		SK_CADENZA01,
+#pragma endregion Cadenza
+#pragma region DANCEOFFURY
+		SK_DanceOfFury00,
+		SK_DanceOfFury01,
+		SK_DanceOfFury02,
+		SK_DanceOfFury03,
+#pragma endregion DanceOfFury
+#pragma region DISTORTION
+		SK_Distortion00,
+		SK_Distortion01,
+		SK_Distortion02,
+		SK_Distortion03,
+#pragma endregion Distortion
+#pragma region GLOWINGBRAND
+		SK_GlowingBrand00,
+		SK_GlowingBrand01,
+		SK_GlowingBrand02,
+		SK_GlowingBrand03,
+#pragma endregion Glowingbrand
+#pragma region NIGHTMARE
+		SK_Nightmare00,
+		SK_Nightmare01,
+		SK_Nightmare02,
+		SK_Nightmare10,
+		SK_Nightmare11,
+		SK_Nightmare12,
+#pragma endregion Nightmare
+#pragma region RAGESPEAR
+		SK_RageSpear00,
+		SK_RageSpear01,
+		SK_RageSpear02,
+		SK_RageSpear03,
+#pragma endregion RageSpear
+#pragma region SHADOWDOT
+		SK_ShadowDot00,
+		SK_ShadowDot01,
+		SK_ShadowDot02,
+#pragma endregion ShadowDot
+#pragma region SHADOWTRAP
+		SK_ShadowTrap00,
+		SK_ShadowTrap01,
+#pragma endregion ShadowTrap
+#pragma region SILENTSMASHER
+		SilentSmasher00,
+		SilentSmasher01,
+		SilentSmasher02,
+		SilentSmasher03,
+#pragma endregion SilentSmasher
 	END
 };
 constexpr size_t SD_KIND_COUNT = static_cast<size_t>(SD_KIND::END);
