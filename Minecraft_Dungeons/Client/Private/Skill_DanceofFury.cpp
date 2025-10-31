@@ -39,8 +39,8 @@ HRESULT CSkill_DanceofFury::Initialize_Prototype(void* pArg)
 
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 16 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 4.f };
-    m_fInitialCoolTime = { 4.f };
+    m_fRemainingCoolTime = { 16.f };
+    m_fInitialCoolTime = { 16.f };
 
     return S_OK;
 }

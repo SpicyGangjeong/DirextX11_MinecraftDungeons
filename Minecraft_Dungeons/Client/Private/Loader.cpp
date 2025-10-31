@@ -298,6 +298,27 @@ HRESULT CLoader::Loading_For_GamePlay()
 {
 	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
 
+
+	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
+	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
+
+	m_strMessage = TEXT("정보를 불러오는 중입니다.");
+	
+	m_strMessage = TEXT("로딩이 완료되었습니다..");
+
+	m_isFinished = true;
+
+	return S_OK;
+}
+
+HRESULT CLoader::Loading_For_Woods()
+{
+	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
+
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::PATH,
 		TEXT("../Bin/Resources/Effect/Diffuse/"), TEXT("Diffuse"), 1))) {
 		return E_FAIL;
@@ -395,10 +416,9 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Item/Item%d.dds"), TEXT("Item"),95))) {
+		TEXT("../Bin/Resources/Textures/Item/Item%d.dds"), TEXT("Item"), 95))) {
 		return E_FAIL;
 	}
-
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/Player/Player.bin", TEXT("Desc_Player")))) {
@@ -460,7 +480,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/MobSpawner/MobSpawner.bin", TEXT("Desc_MobSpawner")))) {
 		return E_FAIL;
-	}	
+	}
 	if (FAILED(m_pGameInstance->Load_Model_Desc("../Bin/Resources/Models/SkySphere/fm_d_sphere_001.bin", TEXT("Desc_Sky")))) {
 		return E_FAIL;
 	}
@@ -473,8 +493,8 @@ HRESULT CLoader::Loading_For_GamePlay()
 		FX_CELL, VTXPOS::Elements, VTXPOS::iNumElements))) {
 		return E_FAIL;
 	}
+	m_strMessage = TEXT("이펙트를 로딩 중입니다");
 
-	m_strMessage = TEXT("이펙트를(을) 로딩 중 입니다.");
 	for (int i = 0; i < EFFECT_VARIATION; ++i) {
 		_string strFileName = "../Bin/Resources/Effect/Elements/" + _string(CInfoInstance::GetInstance()->m_szEffectVariation[i]) + ".efx";
 		if (FAILED(m_pGameInstance->Load_GamePlay_Effect(strFileName.c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szEffectVariation[i])))) {
@@ -487,6 +507,7 @@ HRESULT CLoader::Loading_For_GamePlay()
 			return E_FAIL;
 		}
 	}
+
 	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
 
 	if (FAILED(m_pGameInstance->Add_Prototype<CFSMPart>(g_iStaticLevel, CFSMPart::Create(m_pDevice, m_pContext)))) {
@@ -688,47 +709,13 @@ HRESULT CLoader::Loading_For_GamePlay()
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("정보를 불러오는 중입니다.");
-	
+
 	CMainApp::Initialize_Information(m_pDevice, m_pContext);
 
 	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
 	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
 	temp.append(".cel");
 	if (FAILED(m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)])))) {
-		return E_FAIL;
-	}
-
-	if (FAILED(LoadMapInfoAsBianary())) {
-		return E_FAIL;
-	}
-
-	m_strMessage = TEXT("로딩이 완료되었습니다..");
-
-	m_isFinished = true;
-
-	return S_OK;
-}
-
-HRESULT CLoader::Loading_For_Woods()
-{
-	m_strMessage = TEXT("텍스쳐를(을) 로딩 중 입니다.");
-
-	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
-
-	m_strMessage = TEXT("셰이더를(을) 로딩 중 입니다.");
-
-	m_strMessage = TEXT("객체원형를(을) 로딩 중 입니다.");
-
-	m_strMessage = TEXT("정보를 불러오는 중입니다.");
-	
-	CInfoInstance::GetInstance()->Change_Level(m_eNextLevelID);
-
-	_string temp = CInfoInstance::GetInstance()->m_szMapPath;
-	temp.append(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]);
-	temp.append(".cel");
-	HRESULT hr = {};
-	hr = m_pGameInstance->Load_Cells(CMyTools::ToWstring(temp).c_str(), CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[ENUM_CLASS(m_eNextLevelID)]));
-	if (E_FAIL == hr) {
 		return E_FAIL;
 	}
 

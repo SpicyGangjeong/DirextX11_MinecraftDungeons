@@ -134,18 +134,18 @@ HRESULT CLogoCanvas::Initialize(void* pArg)
 
 HRESULT CLogoCanvas::Organize_UI()
 {
-	{
-		CUIObject::UIOBJECT_DESC UIDesc = {};
-		UIDesc.fSizeX = 600.f;
-		UIDesc.fSizeY = 200.f;
-		UIDesc.fX = 0.f;
-		UIDesc.fY = 0.f;
-		UIDesc.fSpeedPerSec = 5.f;
-		UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
-			return E_FAIL;
-		}
-	}
+	//{
+	//	CUIObject::UIOBJECT_DESC UIDesc = {};
+	//	UIDesc.fSizeX = 600.f;
+	//	UIDesc.fSizeY = 200.f;
+	//	UIDesc.fX = 0.f;
+	//	UIDesc.fY = 0.f;
+	//	UIDesc.fSpeedPerSec = 5.f;
+	//	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	//	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CLogoPannel>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc, this))) {
+	//		return E_FAIL;
+	//	}
+	//}
 
 	return S_OK;
 }

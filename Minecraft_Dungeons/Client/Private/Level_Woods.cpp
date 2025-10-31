@@ -184,7 +184,7 @@ HRESULT CLevel_Woods::Ready_Layer_Camera()
 
 HRESULT CLevel_Woods::Ready_Layer_Sound()
 {
-	_uint iSound = SOUND::SD_KIND::BGM_ARENA0;
+	_uint iSound = SOUND::SD_KIND::BGM_ARENA1;
 	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
 	return S_OK;
 }
@@ -205,7 +205,9 @@ pair<CLevel*, function<void()>> CLevel_Woods::Create(ID3D11Device* pDevice, ID3D
 		SAFE_RELEASE(pInstance);
 	}
 
-	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
+	return { pInstance, [pInstance]() { 
+		pInstance->Ready_Layer_Sound();
+		pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Woods::Free()

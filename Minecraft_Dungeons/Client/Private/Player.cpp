@@ -544,7 +544,7 @@ HRESULT CPlayer::Ready_Subparts()
 		Desc.fRotationPerSec = XMConvertToRadians(90.f);
 		Desc.bFollowLerp = false;
 		Desc.bLookLerp = false;
-		Desc.bTransitionLerp = true;
+		Desc.bTransitionLerp = false;
 		Desc.pFollowTarget = m_pCamPosition_TopDown_FollowPart;
 		Desc.pLookTarget = m_pCamPosition_TopDown_LookPart;
 		Desc.iPriority = 51;

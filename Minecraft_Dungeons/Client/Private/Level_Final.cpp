@@ -219,7 +219,10 @@ pair<CLevel*, function<void()>> CLevel_Final::Create(ID3D11Device* pDevice, ID3D
 		SAFE_RELEASE(pInstance);
 	}
 
-	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
+
+	return { pInstance, [pInstance]() {
+		pInstance->Ready_Layer_Sound();
+		pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Final::Free()
