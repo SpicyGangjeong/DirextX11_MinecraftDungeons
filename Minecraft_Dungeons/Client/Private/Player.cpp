@@ -239,8 +239,11 @@ void CPlayer::OnCollision(CGameObject* pOther)
 		if (m_pFSMPart->IsEnable(CState_Player::PLAYER_STATE::IDLE | CState_Player::PLAYER_STATE::ATTACK | CState_Player::PLAYER_STATE::RUN | CState_Player::PLAYER_STATE::HURT))
 		{
 			// 경직면역상태(스킬사용중이아님)가 아니고 다친 상태가 아니라면
-			if ((pHitBox->Get_DamageType() & CHitBox::HARD) > 0) {
-				m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+			// 치트상태도 아니라면
+			if (800.f > m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER))) {
+				if ((pHitBox->Get_DamageType() & CHitBox::HARD) > 0) {
+					m_pFSMPart->ChangeState(CState_Player::PLAYER_STATE::HURT);
+				}
 			}
 		}
 		_float fDamage = pHitBox->Get_Damage();

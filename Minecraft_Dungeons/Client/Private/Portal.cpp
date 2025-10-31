@@ -24,20 +24,20 @@ void CPortal::Update(_float fTimeDelta)
 	_uint iSound = SOUND::SD_KIND::PORTAL_ACTIVEIDLE00 + m_pGameInstance->Random_Int(0, 0);
 	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 
-	GUI::Begin("Portal_Light");
-	GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
-	GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
-	GUI::SliderFloat4("vAmbient", (_float*)&m_LightDesc.vAmbient, 0.f, 1.f);
-	GUI::SliderFloat4("vSpecular", (_float*)&m_LightDesc.vSpecular, 0.f, 1.f);
-	GUI::SliderFloat3("vPosition", (_float*)&m_vLightPos, -10.f, 10.f);
-	XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_vLightPos));
-	GUI::End();
-	if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("Portal_Light")))) {
-		return ;
-	}
-	if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc, nullptr))) {
-		return;
-	}
+	//GUI::Begin("Portal_Light");
+	//GUI::SliderFloat("fRange", (_float*)&m_LightDesc.fRange, 0.f, 30.f);
+	//GUI::SliderFloat4("vDiffuse", (_float*)&m_LightDesc.vDiffuse, 0.f, 1.f);
+	//GUI::SliderFloat4("vAmbient", (_float*)&m_LightDesc.vAmbient, 0.f, 1.f);
+	//GUI::SliderFloat4("vSpecular", (_float*)&m_LightDesc.vSpecular, 0.f, 1.f);
+	//GUI::SliderFloat3("vPosition", (_float*)&m_vLightPos, -10.f, 10.f);
+	//XMStoreFloat4(&m_LightDesc.vPosition, m_pTransformCom->Get_State(STATE::POSITION) + XMLoadFloat3(&m_vLightPos));
+	//GUI::End();
+	//if (FAILED(m_pGameInstance->Off_Light(CURRENT_LEVEL, TEXT("Portal_Light")))) {
+	//	return ;
+	//}
+	//if (FAILED(m_pGameInstance->On_Light(CURRENT_LEVEL, TEXT("Portal_Light"), m_LightDesc, nullptr))) {
+	//	return;
+	//}
 }
 
 void CPortal::Late_Update(_float fTimeDelta)

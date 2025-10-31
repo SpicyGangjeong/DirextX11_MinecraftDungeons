@@ -120,7 +120,7 @@ void CMobSpawner::Priority_Update(_float fTimeDelta)
 void CMobSpawner::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
-	GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
+	//GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
 	_float fMultiplier = 0.f;
 	if (m_fTargetDistance < m_vSpawnTimerMultiplier.x) {
 		fMultiplier = m_vSpawnTimerMultiplier.z;

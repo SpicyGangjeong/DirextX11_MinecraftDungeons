@@ -224,32 +224,32 @@ void CSound_Manager::Sound_SetVolume(SD_CHANNEL_GROUP eSoundChannel, float fVolu
 
 void CSound_Manager::Sound_Test()
 {
-    GUI::Begin("Music_Player");
-    static int item_selected_CHANNEL = 0;
-    static int item_selected_SD_KIND = 0;
+    //GUI::Begin("Music_Player");
+    //static int item_selected_CHANNEL = 0;
+    //static int item_selected_SD_KIND = 0;
 
-    GUI::BeginChild("##ITEMs", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
-    for (int iIndex = 0; iIndex < SOUND::SD_KIND::END; ++iIndex) {
-        if (GUI::Button(CMyTools::ToString(SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str())) {
-            item_selected_SD_KIND = iIndex;
-        }
-    }
-    GUI::EndChild();
-    GUI::BeginChild("##Channels", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
-    for (int iIndex = 0; iIndex < ENUM_CLASS(SD_CHANNEL_GROUP::END); ++iIndex) {
-        if (GUI::Button(s_ArrChannelName[iIndex].c_str())) {
-            item_selected_CHANNEL = iIndex;
-        }
-    }
-    GUI::EndChild();
+    //GUI::BeginChild("##ITEMs", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+    //for (int iIndex = 0; iIndex < SOUND::SD_KIND::END; ++iIndex) {
+    //    if (GUI::Button(CMyTools::ToString(SOUND::SD_PATH::SD_KIND_STRING[iIndex]).c_str())) {
+    //        item_selected_SD_KIND = iIndex;
+    //    }
+    //}
+    //GUI::EndChild();
+    //GUI::BeginChild("##Channels", ImVec2(350.f, 175.f), true, ImGuiWindowFlags_HorizontalScrollbar);
+    //for (int iIndex = 0; iIndex < ENUM_CLASS(SD_CHANNEL_GROUP::END); ++iIndex) {
+    //    if (GUI::Button(s_ArrChannelName[iIndex].c_str())) {
+    //        item_selected_CHANNEL = iIndex;
+    //    }
+    //}
+    //GUI::EndChild();
 
-    if (GUI::Button("Play_Sound", { 50, 50 })) {
-        Sound_Play(static_cast<SOUND::SD_KIND>(item_selected_SD_KIND), static_cast<SD_CHANNEL_GROUP>(item_selected_CHANNEL), false, false, 1.f);
-    } GUI::SameLine();
-    if (GUI::Button("Sound_STOP", { 50, 50 })) {
-        Sound_StopAll();
-    }
-    GUI::End();
+    //if (GUI::Button("Play_Sound", { 50, 50 })) {
+    //    Sound_Play(static_cast<SOUND::SD_KIND>(item_selected_SD_KIND), static_cast<SD_CHANNEL_GROUP>(item_selected_CHANNEL), false, false, 1.f);
+    //} GUI::SameLine();
+    //if (GUI::Button("Sound_STOP", { 50, 50 })) {
+    //    Sound_StopAll();
+    //}
+    //GUI::End();
 }
 
 HRESULT CSound_Manager::Initialize()
