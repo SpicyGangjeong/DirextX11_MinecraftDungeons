@@ -19,6 +19,7 @@ private:
 	virtual HRESULT Initialize() override;
 	HRESULT Ready_Layer_Camera(const _wstring& strLayerTag);
 	HRESULT Ready_Layer_UI(const _wstring& strLayerTag);
+	_bool m_bSoundPlayed = { false };
 
 
 public:

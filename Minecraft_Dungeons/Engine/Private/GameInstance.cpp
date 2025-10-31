@@ -529,6 +529,10 @@ _bool   CGameInstance::MousePicking_InWorldSpace(const _float3& vPointA, const _
 {
 	return m_pMouse_Manager->MousePicking_InWorldSpace(vPointA, vPointB, vPointC, pOut);
 }
+void CGameInstance::Mouse_Render()
+{
+	m_pMouse_Manager->Mouse_Render();
+}
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
 	return m_pMouse_Manager->Get_MouseViewPortPos();

@@ -147,22 +147,17 @@ HRESULT CValtan::Initialize(void* pArg)
 
 void CValtan::OnCollision(CGameObject* pOther)
 {
-
+	if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::FINALSTART)) {
+		return;
+	}
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(pHitBox->Get_Damage(), bCritical);
 		if (true == m_bDead) {
-			if (nullptr != m_pCinematic_Camera) {
-				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
-				SAFE_RELEASE(m_pCinematic_Camera);
-			}
-			if (nullptr != m_pBoss_Camera) {
-				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
-				SAFE_RELEASE(m_pBoss_Camera);
-				m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
-			}
+			m_bDead = false;
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
 		}
 	}
 }
@@ -467,6 +462,15 @@ void CValtan::Ready_States()
 
 void CValtan::Dead()
 {
+	if (nullptr != m_pCinematic_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+		SAFE_RELEASE(m_pCinematic_Camera);
+	}
+	if (nullptr != m_pBoss_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
+		SAFE_RELEASE(m_pBoss_Camera);
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
+	}
 	m_pGameInstance->Sound_StopAll();
 }
 
@@ -532,80 +536,74 @@ void CValtan::BindBossCamera(_float fTimeDelta)
 
 void CValtan::IdleBehavior(_float fTimeDelta)
 {
-	GUI::Begin("Valtan Behavior");
-	if (GUI::Button("RUN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
-	}
-	if (GUI::Button("TACKLE"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	}
-	if (GUI::Button("SPIN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
-	}
-	if (GUI::Button("ATTSPIN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
-	}
-	if (GUI::Button("GAZEATTACK"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::GAZEATTACK);
-	}
-	if (GUI::Button("FINALSTART"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
-	}
-	GUI::End();
+	//GUI::Begin("Valtan Behavior");
+	//if (GUI::Button("RUN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
+	//}
+	//if (GUI::Button("TACKLE"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+	//}
+	//if (GUI::Button("SPIN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
+	//}
+	//if (GUI::Button("ATTSPIN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+	//}
+	//if (GUI::Button("GAZEATTACK"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::GAZEATTACK);
+	//}
+	//if (GUI::Button("FINALSTART"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
+	//}
+	//GUI::End();
 
 	m_vBodyCaptureInterval.x += fTimeDelta;
 	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
 		m_vBodyCaptureInterval.x = 0.f;
 		Create_EffectHammerFall();
 	}
-	//GUI::Text("ValtanTargetDistance %f", m_fTargetDistance);
-	//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-	//if (300.f <= m_fTargetDistance) {
-	//	if (1 < iRandomBehavior) {
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
-	//	}
-	//	else {
-	//		++m_vBodyCaptureInterval.x;
-	//		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
-	//			m_vBodyCaptureInterval.x = 0.f; 
-	//			Create_EffectHammerFall();
-	//		}
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	//	}
-	//}
-	//else {
-	//	++m_vBodyCaptureInterval.x;
-	//	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
-	//		m_vBodyCaptureInterval.x = 0.f;
-	//		Create_EffectHammerFall();
-	//	}
-	//	switch (iRandomBehavior)
-	//	{
-	//	case 0:
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	//		break;
-	//	//case 1:
-	//	//	//m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
-	//	//	break;
-	//	//case 2:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::SPIN);
-	//	//	break;
-	//	//case 3:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
-	//	//	break;
-	//	//case 4:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-	//	//	break;
-	//	default:
-	//		break;
-	//	}
-	//}
+	_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 4);
+	if (300.f <= m_fTargetDistance) {
+		if (1 < iRandomBehavior) {
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
+		}
+		else {
+			if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+				m_vBodyCaptureInterval.x = 0.f; 
+				Create_EffectHammerFall();
+			}
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+		}
+	}
+	else {
+		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+			m_vBodyCaptureInterval.x = 0.f;
+			Create_EffectHammerFall();
+		}
+		switch (iRandomBehavior)
+		{
+		case 0:
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+			break;
+		case 1:
+			m_pFSMPart->ChangeState(CState_Valtan::SPIN);
+			break;
+		case 2:
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+			break;
+		case 3:
+			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
+			break;
+		default:
+			break;
+		}
+	}
 }
 _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
@@ -1032,6 +1030,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			break;
 		case 11: // 끝
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+			m_bDead = true;
+			Dead();
 			break;
 		case 12: // 사방치기
 		{

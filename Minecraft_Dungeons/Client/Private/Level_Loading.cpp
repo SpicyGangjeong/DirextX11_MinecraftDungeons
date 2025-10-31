@@ -101,6 +101,12 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			}
 		}
 	}
+
+	if (false == m_bSoundPlayed) {
+		m_bSoundPlayed = true;
+		_uint iSound = SOUND::SD_KIND::UI_LEVELUP00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, false, false);
+	}
 }
 
 void CLevel_Loading::Capture_TerrainShadow(Engine::SHADOW_LIGHT_DESC& ShadowDesc)

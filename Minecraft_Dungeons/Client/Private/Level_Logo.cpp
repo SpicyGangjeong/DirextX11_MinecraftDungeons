@@ -28,6 +28,11 @@ void CLevel_Logo::Update(_float fTimeDelta)
 			return;
 		}
 	}
+	if (false == m_bSoundPlayed) {
+		m_bSoundPlayed = true;
+		_uint iSound = SOUND::SD_KIND::UI_STARTGAME00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, false, false);
+	}
 }
 
 HRESULT CLevel_Logo::Render()

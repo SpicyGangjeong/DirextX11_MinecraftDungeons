@@ -451,9 +451,10 @@ void CRenderer::Render_UI()
 				assert(false);
 			}
 		}
-
 		SAFE_RELEASE(pRenderObject);
 	}
+	m_pGameInstance->Mouse_Render();
+
 	m_RenderObjects[ENUM_CLASS(RENDER::UI)].clear();
 }
 

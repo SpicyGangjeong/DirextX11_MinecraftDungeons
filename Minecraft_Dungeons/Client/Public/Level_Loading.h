@@ -23,7 +23,7 @@ public:
 private:
 	LEVEL			m_eNextLevelID = { LEVEL::END };
 	class CLoader*	m_pLoader = { nullptr };
-
+	_bool m_bSoundPlayed = { false };
 private:
 	virtual HRESULT Initialize(LEVEL eNextLevelID);
 	HRESULT Initialize() override;
