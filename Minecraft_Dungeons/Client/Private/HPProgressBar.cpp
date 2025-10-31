@@ -105,9 +105,9 @@ HRESULT			CHPProgressBar::Ready_Components(void* pArg)
 	}
 
 	CUIProgressBar::PROGRESSBARDESC UIDesc = {};
-	UIDesc.fMax = m_vTexSize.y;
+	UIDesc.fMax = CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP));
 	UIDesc.fMin = 0.f;
-	UIDesc.fValue = m_vTexSize.y;
+	UIDesc.fValue = CInfoInstance::GetInstance()->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP));
 	m_fRealSize = m_vTexSize.y;
 	m_fValue = m_vTexSize.y;
 	if (FAILED(Add_Component<CUIProgressBar>("Main_CUIProgressBar", g_iStaticLevel, &m_pUIProgressBar, &UIDesc))) {

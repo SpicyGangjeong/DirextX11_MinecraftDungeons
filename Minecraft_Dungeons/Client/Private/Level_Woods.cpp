@@ -95,6 +95,11 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
+	if (m_pGameInstance->Key_Down(DIK_K)) {
+		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::RESTART)))) {
+			return;
+		}
+	}
 	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
 		m_pGameInstance->Set_LevelToChange();
 	}

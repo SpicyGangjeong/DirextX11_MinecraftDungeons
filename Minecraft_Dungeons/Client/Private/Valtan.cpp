@@ -803,7 +803,7 @@ void CValtan::Create_TackleHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 350.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -943,7 +943,7 @@ void CValtan::Create_SpinHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -969,7 +969,7 @@ void CValtan::Create_AttSpinHitBox()
 	CHitBox::HITBOX_DESC HitBoxDesc = {};
 	HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 	HitBoxDesc.pInfo.pCaster = this;
-	HitBoxDesc.pInfo.fDamage = 10.f;
+	HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 	HitBoxDesc.pInfo.fDuration = 1.f;
 	HitBoxDesc.pInfo.fSpeed = 0.f;
 	HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1147,7 +1147,7 @@ void CValtan::Create_FinalStartHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1169,7 +1169,7 @@ void CValtan::Create_FinalStartHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 250.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 2.f;
 		HitBoxDesc.pInfo.fSpeed = 0.5f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1195,7 +1195,7 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 300.f;
 		HitBoxDesc.pInfo.fDuration = 0.5f;
 		HitBoxDesc.pInfo.fSpeed = 1.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
