@@ -24,6 +24,7 @@ HRESULT CState_ShadowClone_Attack::Enter()
 	Enable_State(m_eState);
 	ChangeAnim();
 	LookAtMousePos();
+	m_funcEffectBehavior();
 	return S_OK;
 }
 
@@ -51,6 +52,7 @@ HRESULT CState_ShadowClone_Attack::Initialize(void* pArg)
 
 	State_ShadowClone_Attack_DESC* pDesc = static_cast<State_ShadowClone_Attack_DESC*>(pArg);
 	m_funcAttackBehavior = pDesc->funcAttackBehavior;
+	m_funcEffectBehavior = pDesc->funcEffectBehavior;
 	return S_OK;
 }
 

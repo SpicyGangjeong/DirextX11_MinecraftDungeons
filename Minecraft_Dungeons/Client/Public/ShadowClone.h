@@ -69,6 +69,11 @@ private:
 	void			Create_GlowingBrandHitBox();
 	void			Create_SilentSmasherHitBox();
 	void			Create_RageSpearHitBox();
+
+	void			Create_EffectDanceofFury();
+	void			Create_EffectGlowingBrand();
+	void			Create_EffectSilentSmasher();
+	void			Create_EffectRageSpear();
 public:
 	static CShadowClone* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg, class CGameObject* pOwner) override;

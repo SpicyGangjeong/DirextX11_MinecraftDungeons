@@ -1007,11 +1007,6 @@ void CValtan::Bind_Player()
 }
 _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 {
-	if (true == m_bSkillSoundConductor) {
-		m_bSkillConductor = false;
-		_uint iSound = SOUND::SD_KIND::VALTAN_FINAL0;
-		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
-	}
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -1058,7 +1053,7 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			case 7: case 8: case 9: //두
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
-					_uint iSound = SOUND::SD_KIND::VALTAN_DASH05;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH03;
 					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
@@ -1067,7 +1062,7 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			case 14: case 15: case 16: // 둥
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
-					_uint iSound = SOUND::SD_KIND::VALTAN_DASH03;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH05;
 					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
@@ -1104,6 +1099,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_FINAL0;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 2.f);
 				}
 				break;
