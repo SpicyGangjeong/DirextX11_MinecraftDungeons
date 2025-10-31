@@ -161,6 +161,13 @@ void CMobSpawner::OnCollision(CGameObject* pOther)
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(fDamage, bCritical);
 	}
+	else if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+	}
 }
 
 void CMobSpawner::OnHit(CGameObject* pOther, CGameObject* pCaller)

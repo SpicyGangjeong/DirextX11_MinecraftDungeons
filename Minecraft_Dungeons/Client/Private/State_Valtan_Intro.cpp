@@ -41,7 +41,7 @@ HRESULT CState_Valtan_Intro::Update(_float fDeltaTime)
 		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"), true);
 		Valtan_CinematicIntro_Zero();
 	}
-	GUI::Text("Going to %d Level", m_iValtanIntroSequence);
+	//GUI::Text("Going to %d Level", m_iValtanIntroSequence);
 	if (true == m_pCamFollowCinematic->IsFinishedLerp()) {
 		switch (m_iValtanIntroSequence)
 		{

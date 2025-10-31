@@ -34,6 +34,9 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
         }
         pSkill->Update(fTimeDelta);
     }
+    if (m_fStats[ENUM_CLASS(STAT::HP)] > m_fStats[ENUM_CLASS(STAT::MAXHP)]) {
+        m_fStats[ENUM_CLASS(STAT::HP)] = m_fStats[ENUM_CLASS(STAT::MAXHP)];
+    }
     return S_OK;
 }
 
