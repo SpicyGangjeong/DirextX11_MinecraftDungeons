@@ -15,8 +15,8 @@ CEffectGroup_ShadowTrap::CEffectGroup_ShadowTrap(const CEffectGroup_ShadowTrap& 
 
 HRESULT CEffectGroup_ShadowTrap::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_ShadowTrap::Initialize(void* pArg)

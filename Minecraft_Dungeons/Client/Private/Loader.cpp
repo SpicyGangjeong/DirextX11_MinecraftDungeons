@@ -356,27 +356,27 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/skybox%d.png"), TEXT("SkyBox"), 2))) {
+		TEXT("../Bin/Resources/Textures/skybox%d.dds"), TEXT("SkyBox"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/ReaperIdentittyBar%d.png"), TEXT("IdentityReaperBar"), 3))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/ReaperIdentittyBar%d.dds"), TEXT("IdentityReaperBar"), 3))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperFog_%d.png"), TEXT("IdentityReaperFog"), 2))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperFog_%d.dds"), TEXT("IdentityReaperFog"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.png"), TEXT("Trail"), 20))) {
+		TEXT("../Bin/Resources/Textures/Trail/FX_Trail_%d.dds"), TEXT("Trail"), 20))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperHead.png"), TEXT("IdentityReaperHead"), 1))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperHead.dds"), TEXT("IdentityReaperHead"), 1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperExtra_%d.png"), TEXT("IdentityReaperExtra"), 5))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperExtra_%d.dds"), TEXT("IdentityReaperExtra"), 5))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -384,15 +384,15 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/Healthbar/Health%d.png"), TEXT("HealthBar"), 6))) {
+		TEXT("../Bin/Resources/Textures/HUD/Healthbar/Health%d.dds"), TEXT("HealthBar"), 6))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/Healthbar/boss_skull.png"), TEXT("boss_skull"), 1))) {
+		TEXT("../Bin/Resources/Textures/HUD/Healthbar/boss_skull.dds"), TEXT("boss_skull"), 1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/filled_heart.png"), TEXT("filled_heart"), 1))) {
+		TEXT("../Bin/Resources/Textures/HUD/filled_heart.dds"), TEXT("filled_heart"), 1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -408,11 +408,11 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.png"), TEXT("Inventory"), 3))) {
+		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.dds"), TEXT("Inventory"), 3))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Misc/Scroll%d.png"), TEXT("Scroll"), 4))) {
+		TEXT("../Bin/Resources/Textures/Misc/Scroll%d.dds"), TEXT("Scroll"), 4))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,

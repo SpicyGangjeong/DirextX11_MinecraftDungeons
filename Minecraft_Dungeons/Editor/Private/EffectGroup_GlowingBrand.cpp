@@ -15,8 +15,8 @@ CEffectGroup_GlowingBrand::CEffectGroup_GlowingBrand(const CEffectGroup_GlowingB
 
 HRESULT CEffectGroup_GlowingBrand::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_GlowingBrand::Initialize(void* pArg)

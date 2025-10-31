@@ -106,7 +106,7 @@ HRESULT CBody_CapturePart::Ready_Components(void* pArg)
 			return E_FAIL;
 		}
 	}
-	if (FAILED(m_pGameInstance->Load_SRV("../Bin/Resources/Effect/Diffuse/flame_Purple.png", &m_pSRV))) {
+	if (FAILED(m_pGameInstance->Load_SRV("../Bin/Resources/Effect/Diffuse/flame_Purple.dds", &m_pSRV))) {
 		return E_FAIL;
 	}
 

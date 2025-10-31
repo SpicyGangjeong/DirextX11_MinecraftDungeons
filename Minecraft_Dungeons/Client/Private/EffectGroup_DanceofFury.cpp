@@ -15,8 +15,8 @@ CEffectGroup_DanceofFury::CEffectGroup_DanceofFury(const CEffectGroup_DanceofFur
 
 HRESULT CEffectGroup_DanceofFury::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_d_noise_035.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_d_noise_035.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_DanceofFury::Initialize(void* pArg)

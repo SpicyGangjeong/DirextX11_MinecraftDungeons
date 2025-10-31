@@ -16,8 +16,8 @@ CEffectGroup_Valtan_FirePillar::CEffectGroup_Valtan_FirePillar(const CEffectGrou
 
 HRESULT CEffectGroup_Valtan_FirePillar::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "00Masking.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "00Masking.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_Valtan_FirePillar::Initialize(void* pArg)

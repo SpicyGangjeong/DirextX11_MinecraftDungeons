@@ -16,8 +16,8 @@ CEffectGroup_TNT::CEffectGroup_TNT(const CEffectGroup_TNT& rhs)
 
 HRESULT CEffectGroup_TNT::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_d_noise_012.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_d_noise_012.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_TNT::Initialize(void* pArg)

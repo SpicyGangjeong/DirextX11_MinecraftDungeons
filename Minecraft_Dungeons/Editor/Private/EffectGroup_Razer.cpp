@@ -15,8 +15,8 @@ CEffectGroup_Razer::CEffectGroup_Razer(const CEffectGroup_Razer& rhs)
 
 HRESULT CEffectGroup_Razer::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_1_ycl.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_d_atypical_118_1_ycl.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_Razer::Initialize(void* pArg)

@@ -56,7 +56,7 @@ HRESULT CEffectGroup_FireBlock::Ready_Components(void* pArg)
 		return E_FAIL;
 	}
 
-	m_pGameInstance->Load_SRV("../Bin/Resources/Models/FireMesh/T_FireBlock1x1.png", &m_pFireTextureCom);
+	m_pGameInstance->Load_SRV("../Bin/Resources/Models/FireMesh/T_FireBlock1x1.dds", &m_pFireTextureCom);
 	return S_OK;
 }
 
