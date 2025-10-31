@@ -148,6 +148,7 @@ HRESULT CValtan::Initialize(void* pArg)
 void CValtan::OnCollision(CGameObject* pOther)
 {
 	if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::FINALSTART)) {
+		Dammage();
 		return;
 	}
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
@@ -155,6 +156,7 @@ void CValtan::OnCollision(CGameObject* pOther)
 		_u64Flag damageType = pHitBox->Get_DamageType();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(pHitBox->Get_Damage(), bCritical);
+		Dammage();
 		if (true == m_bDead) {
 			m_bDead = false;
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
@@ -166,6 +168,7 @@ void CValtan::OnCollision(CGameObject* pOther)
 		_float fDamage = pHitBox->Get_Damage();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(fDamage, bCritical);
+		Dammage();
 		if (true == m_bDead) {
 			m_bDead = false;
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
@@ -487,6 +490,8 @@ void CValtan::Dead()
 
 void CValtan::Dammage()
 {
+	_uint iSound = SOUND::SD_KIND::DAGGER_HIT00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 }
 
 void CValtan::BindBossCamera(_float fTimeDelta)

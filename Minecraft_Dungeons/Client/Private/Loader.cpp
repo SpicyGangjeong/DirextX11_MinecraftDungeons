@@ -364,7 +364,7 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperFog_%d.dds"), TEXT("IdentityReaperFog"), 2))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperFog_%d.png"), TEXT("IdentityReaperFog"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -372,7 +372,7 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperHead.dds"), TEXT("IdentityReaperHead"), 1))) {
+		TEXT("../Bin/Resources/Textures/HUD/ReaperHUD/Anim/IdentityReaperHead.png"), TEXT("IdentityReaperHead"), 1))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
@@ -404,19 +404,19 @@ HRESULT CLoader::Loading_For_Woods()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSide%d.dds"), TEXT("SkillSide"), 2))) {
+		TEXT("../Bin/Resources/Textures/HUD/SkillSlot/SkillSide%d.png"), TEXT("SkillSide"), 2))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.dds"), TEXT("Inventory"), 3))) {
+		TEXT("../Bin/Resources/Textures/Inventory/Inventory%d.png"), TEXT("Inventory"), 3))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Misc/Scroll%d.dds"), TEXT("Scroll"), 4))) {
+		TEXT("../Bin/Resources/Textures/Misc/Scroll%d.png"), TEXT("Scroll"), 4))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Load_Texture(TEXTURE::STREAM,
-		TEXT("../Bin/Resources/Textures/Item/Item%d.dds"), TEXT("Item"), 95))) {
+		TEXT("../Bin/Resources/Textures/Item/Item%d.png"), TEXT("Item"), 95))) {
 		return E_FAIL;
 	}
 	m_strMessage = TEXT("모델를(을) 로딩 중 입니다.");
