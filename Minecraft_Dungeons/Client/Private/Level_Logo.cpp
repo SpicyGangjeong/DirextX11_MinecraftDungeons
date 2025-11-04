@@ -22,12 +22,17 @@ HRESULT CLevel_Logo::Initialize()
 
 void CLevel_Logo::Update(_float fTimeDelta)
 {
-	//if (m_pGameInstance->Mouse_Up(DIM_RBUTTON))
-	//{
-		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::GAMEPLAY)))){
+	if (false == m_bSoundPlayed) {
+		m_bSoundPlayed = true;
+		_uint iSound = SOUND::SD_KIND::UI_STARTGAME00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, false, false);
+	}
+	if (m_pGameInstance->Mouse_Up(DIM_RBUTTON))
+	{
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))){
 			return;
 		}
-	//}
+	}
 }
 
 HRESULT CLevel_Logo::Render()

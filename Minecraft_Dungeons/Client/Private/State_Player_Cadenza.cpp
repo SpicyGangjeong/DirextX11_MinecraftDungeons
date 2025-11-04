@@ -31,6 +31,9 @@ HRESULT CState_Player_Cadenza::Enter()
 	Cadenza_Cinematic_SequenceZero();
 	Create_Effect();
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_PLAYER"), true);
+	_uint iSound = SOUND::SD_KIND::SK_CADENZA00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+
 	return S_OK;
 }
 
@@ -187,7 +190,7 @@ void CState_Player_Cadenza::Key_Input()
 
 void CState_Player_Cadenza::Create_Cadenza_SpreadingHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.25f + m_pGameInstance->Random_Float(0.f, 0.04f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

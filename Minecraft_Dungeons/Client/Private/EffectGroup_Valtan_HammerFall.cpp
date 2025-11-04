@@ -16,8 +16,8 @@ CEffectGroup_Valtan_HammerFall::CEffectGroup_Valtan_HammerFall(const CEffectGrou
 
 HRESULT CEffectGroup_Valtan_HammerFall::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_m_noise_003.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "fx_m_noise_003.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_Valtan_HammerFall::Initialize(void* pArg)
@@ -39,7 +39,6 @@ HRESULT CEffectGroup_Valtan_HammerFall::Initialize(void* pArg)
 	if (FAILED(Ready_Subparts())) {
 		return E_FAIL;
 	}
-
 
 	return S_OK;
 }
@@ -66,7 +65,11 @@ void CEffectGroup_Valtan_HammerFall::Update(_float fTimeDelta)
 		_vector vHammerPos = pTransform->Get_State(STATE::POSITION);
 		_vector vPos = XMVectorSetW(XMVectorLerp(vHammerPos, XMVectorZero(), CMyTools::Saturate(m_fAccumulatedTime * m_fAccumulatedTime * m_fAccumulatedTime / m_fMaximumLifeTime)), 1.f);
 		pTransform->Set_State(STATE::POSITION, vPos);
-		if (vPos.m128_f32[1] < 3.f) {
+		if (false == m_bHammerImpact && vPos.m128_f32[1] < 3.f) {
+			m_bHammerImpact = true;
+
+			_uint iSound = SOUND::SD_KIND::VALTAN_HAMMERFAL00;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, true);
 			Create_HitBox();
 		}
 	}

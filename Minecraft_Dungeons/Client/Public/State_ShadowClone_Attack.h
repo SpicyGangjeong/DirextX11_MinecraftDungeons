@@ -10,6 +10,7 @@ class CState_ShadowClone_Attack final : public CState_ShadowClone
 public:
 	typedef struct tagState_ShadowClone_Attack_Desc : public CState_ShadowClone::State_ShadowClone_DESC {
 		function<void()>	funcAttackBehavior = { nullptr };
+		function<void()>	funcEffectBehavior = { nullptr };
 	}State_ShadowClone_Attack_DESC;
 private:
 	CState_ShadowClone_Attack(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -25,6 +26,7 @@ public:
 
 private:
 	function<void()>	m_funcAttackBehavior = { nullptr };
+	function<void()>	m_funcEffectBehavior = { nullptr };
 private:
 	HRESULT Initialize(void* pArg) override;
 

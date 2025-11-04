@@ -17,7 +17,7 @@ CEffectDummyObject::CEffectDummyObject(const CEffectDummyObject& rhs)
 
 void CEffectDummyObject::Priority_Update(_float fTimeDelta)
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Masking"), "00Masking.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Masking"), "00Masking.dds");
 }
 void CEffectDummyObject::Update(_float fTimeDelta)
 {

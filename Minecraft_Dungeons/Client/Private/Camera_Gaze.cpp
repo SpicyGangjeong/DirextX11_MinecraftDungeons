@@ -107,7 +107,7 @@ void CCamera_Gaze::Free()
 
 void CCamera_Gaze::Describe_Entity()
 {
-	GUI::Begin("Camera");
-	m_pTransformCom->Describe_Entity();
-	GUI::End();
+	//GUI::Begin("Camera");
+	//m_pTransformCom->Describe_Entity();
+	//GUI::End();
 }

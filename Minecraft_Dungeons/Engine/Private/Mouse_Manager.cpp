@@ -28,6 +28,22 @@ HRESULT CMouse_Manager::Initialize()
 	m_iWinCX = (_uint)viewPort.Width;
 	m_iWinCY = (_uint)viewPort.Height;
 
+	m_pGameInstance->Load_SRV("../Bin/Resources/Textures/HUD/BasicCursor.dds", &m_pMouseSRV);
+
+
+	XMStoreFloat4x4(&m_ViewMatrix, XMMatrixIdentity());
+	XMStoreFloat4x4(&m_ProjMatrix, XMMatrixOrthographicLH(1280.f, 720.f, 0.f, 1.f + FLT_EPSILON));
+
+	m_pShader = m_pGameInstance->Clone_Prototype<CShader>(g_iStaticLevel,
+		m_pGameInstance->Find_Shader_Effects(TEXT("FX_POSTEX")), nullptr);
+	if (nullptr == m_pShader) {
+		return E_FAIL;
+	}
+
+	m_pRect = CVIBuffer_Rect::Create(m_pDevice, m_pContext);
+	if (nullptr == m_pRect) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -44,25 +60,25 @@ void CMouse_Manager::Update()
 		m_ptOldMouseCur = m_ptCurrentMouseCur;
 
 
-		GUI::Begin("Mouse_Manager");
-		GUI::Text("AccumulateMomentum %f, %f", m_vMove.x, m_vMove.y);
-		GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
-		GUI::Text("Lock %d", m_bLockMouseToCenter);
-		POINT pt = Get_MouseViewPortPos();
-		ImGuiIO& io = ImGui::GetIO();
-		GUI::Text("IMGUI MousePos: %.1f, %.1f", io.MousePos.x, io.MousePos.y);
-		//io.MousePos = ImVec2((float)pt.x, (float)pt.y);
-		GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
-		pt = Get_MouseScreenPos();
-		GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
+		//GUI::Begin("Mouse_Manager");
+		//GUI::Text("AccumulateMomentum %f, %f", m_vMove.x, m_vMove.y);
+		//GUI::Text("CurPos %d, %d", m_ptCurrentMouseCur.x, m_ptCurrentMouseCur.y);
+		//GUI::Text("Lock %d", m_bLockMouseToCenter);
+		//POINT pt = Get_MouseViewPortPos();
+		//ImGuiIO& io = ImGui::GetIO();
+		//GUI::Text("IMGUI MousePos: %.1f, %.1f", io.MousePos.x, io.MousePos.y);
+		////io.MousePos = ImVec2((float)pt.x, (float)pt.y);
+		//GUI::Text("VPPOS: %d, %d", pt.x, pt.y);
+		//pt = Get_MouseScreenPos();
+		//GUI::Text("SCPOS: %d, %d", pt.x, pt.y);
 
-		pt = Get_MouseViewPortPos();
-		D3D11_VIEWPORT	viewPort;
-		_uint TargetViewPort = 1;
-		m_pContext->RSGetViewports(&TargetViewPort, &viewPort);
-		GUI::Text("INV_VPPOS: %f, %f", pt.x - (viewPort.Width * 0.5f), pt.y - (viewPort.Height * 0.5f));
+		//pt = Get_MouseViewPortPos();
+		//D3D11_VIEWPORT	viewPort;
+		//_uint TargetViewPort = 1;
+		//m_pContext->RSGetViewports(&TargetViewPort, &viewPort);
+		//GUI::Text("INV_VPPOS: %f, %f", pt.x - (viewPort.Width * 0.5f), pt.y - (viewPort.Height * 0.5f));
 
-		GUI::End();
+		//GUI::End();
 
 		Picking();
 	}
@@ -162,6 +178,45 @@ _bool CMouse_Manager::MousePicking_InWorldSpace(const _float3& vPointA, const _f
 	}
 
 	return isCollision;
+}
+
+void CMouse_Manager::Mouse_Render()
+{
+	RECT rc{}; GetClientRect(m_ghWnd, &rc);
+	const float cw = float(rc.right - rc.left);
+	const float ch = float(rc.bottom - rc.top);
+
+	// 2) 뷰/프로젝션: 화면 좌상단(0,0) ~ (cw,ch), Y-다운
+	XMFLOAT4X4 view{}, proj{};
+	XMStoreFloat4x4(&view, XMMatrixIdentity());
+	XMStoreFloat4x4(&proj, XMMatrixOrthographicOffCenterLH(0.f, cw, ch, 0.f, 0.f, 1.f));
+
+	// 3) 마우스 좌표 (클라이언트 좌표로 변환)
+	POINT pt{}; GetCursorPos(&pt); ScreenToClient(m_ghWnd, &pt);
+
+	// 4) 월드 행렬: 30x30 스케일 + 위치(픽셀 센터 정렬: +0.5f)
+	XMFLOAT4X4 world{};
+	world._11 = 30.f;  // width
+	world._22 = 30.f;  // height
+	world._33 = 1.f;   // keep
+	world._44 = 1.f;   // keep
+	world._41 = floorf((float)pt.x) + 0.5f;  // translation X (row-vector 규약)
+	world._42 = floorf((float)pt.y) + 0.5f;  // translation Y
+
+	// 5) 바인딩
+	m_pShader->Bind_Matrix("g_matWorld", &world);
+	m_pShader->Bind_Matrix("g_matView", &view);
+	m_pShader->Bind_Matrix("g_matProj", &proj);
+
+	m_pShader->Bind_SRV("g_Texture", m_pMouseSRV);
+	m_pShader->Bind_RawValue("g_fFar", m_pGameInstance->Get_CurrentCameraFar(), sizeof(float));
+
+	// 6) 상태 셋업(권장)
+	// - DepthTest OFF / DepthWrite OFF (UI)
+	// - AlphaBlend ON (필요시)
+	m_pShader->Begin(2);
+	m_pRect->Bind_Resources();
+	m_pRect->Render();
 }
 
 POINT CMouse_Manager::Get_ScreenCenterPos()

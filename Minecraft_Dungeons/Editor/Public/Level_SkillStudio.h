@@ -50,6 +50,7 @@ private:
 		/* 21 */ "Valtan_Backbone_Gas",
 		/* 22 */ "Valtan_AttSpin_First",
 		/* 23 */ "Fire_Block",
+		/* 24 */ "Valtan_FirePillar",
 	};
 
 	CEffectGroup* m_pEffect = { nullptr };

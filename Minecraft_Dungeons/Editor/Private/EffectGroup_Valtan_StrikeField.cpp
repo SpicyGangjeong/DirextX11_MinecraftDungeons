@@ -16,9 +16,9 @@ CEffectGroup_Valtan_StrikeField::CEffectGroup_Valtan_StrikeField(const CEffectGr
 
 HRESULT CEffectGroup_Valtan_StrikeField::Initialize_Prototype()
 {
-	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.png");
-	m_iClippingTextureIndex_Crash = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_b_atypical_010_ycl.png");
-	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.png");
+	m_iClippingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "00Masking.dds");
+	m_iClippingTextureIndex_Crash = m_pGameInstance->Get_FileNamesIndex(TEXT("Clipping"), "fx_b_atypical_010_ycl.dds");
+	m_iDisolvingTextureIndex = m_pGameInstance->Get_FileNamesIndex(TEXT("Disolving"), "None.dds");
 	return S_OK;
 }
 HRESULT CEffectGroup_Valtan_StrikeField::Initialize(void* pArg)

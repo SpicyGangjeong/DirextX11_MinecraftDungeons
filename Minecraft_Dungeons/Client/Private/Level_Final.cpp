@@ -196,6 +196,13 @@ HRESULT CLevel_Final::Ready_Layer_Camera()
 	return S_OK;
 }
 
+HRESULT CLevel_Final::Ready_Layer_Sound()
+{
+	_uint iSound = SOUND::SD_KIND::BGM_FORGE;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
+	return S_OK;
+}
+
 HRESULT CLevel_Final::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
 
@@ -212,7 +219,10 @@ pair<CLevel*, function<void()>> CLevel_Final::Create(ID3D11Device* pDevice, ID3D
 		SAFE_RELEASE(pInstance);
 	}
 
-	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
+
+	return { pInstance, [pInstance]() {
+		pInstance->Ready_Layer_Sound();
+		pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Final::Free()

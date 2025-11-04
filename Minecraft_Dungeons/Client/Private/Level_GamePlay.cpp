@@ -169,6 +169,13 @@ HRESULT CLevel_GamePlay::Ready_Layer_Camera()
 	return S_OK;
 }
 
+HRESULT CLevel_GamePlay::Ready_Layer_Sound()
+{
+	_uint iSound = SOUND::SD_KIND::BGM_ARENA0;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
+	return S_OK;
+}
+
 HRESULT CLevel_GamePlay::Ready_Markers()
 {
 	vector<CMarker*>::iterator iter = m_Markers.begin();
@@ -210,7 +217,7 @@ pair<CLevel*, function<void()>> CLevel_GamePlay::Create(ID3D11Device* pDevice, I
 		SAFE_RELEASE(pInstance);
 	}
 
-	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
+	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); pInstance->Ready_Layer_Sound(); } };
 }
 
 void CLevel_GamePlay::Free()

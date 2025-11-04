@@ -268,6 +268,9 @@
     <Filter Include="02.Element\03.Component\05.Model\CapturedModel">
       <UniqueIdentifier>{3ffc101f-63ec-44bc-99d5-c56d9a17f285}</UniqueIdentifier>
     </Filter>
+    <Filter Include="99.Define\NS_SOUND">
+      <UniqueIdentifier>{0860d80b-9fcb-4a22-a943-57bc15aad926}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Public\Engine_Define.h">
@@ -879,6 +882,9 @@
     <ClInclude Include="..\Public\Trail.h">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
     </ClInclude>
+    <ClInclude Include="..\Public\SoundSrc.h">
+      <Filter>99.Define\NS_SOUND</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\Private\Base.cpp">
@@ -1120,6 +1126,9 @@
     </ClCompile>
     <ClCompile Include="..\Private\Trail.cpp">
       <Filter>02.Element\03.Component\02.VIBuffer\Trail</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Private\SoundSrc.cpp">
+      <Filter>99.Define\NS_SOUND</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

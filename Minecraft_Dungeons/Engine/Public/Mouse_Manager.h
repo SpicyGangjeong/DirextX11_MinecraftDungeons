@@ -18,7 +18,7 @@ public:
 	HRESULT Ray_WorldToLocal(_fmatrix* InvWorldMatrix);
 	_bool   MousePicking_InLocalSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
 	_bool   MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut);
-
+	virtual void Mouse_Render();
 
 	_bool	Toggle_MouseCenter() { return m_bLockMouseToCenter = !m_bLockMouseToCenter; }
 
@@ -40,6 +40,13 @@ private:
 
 	_float3					m_vRayPos[ENUM_CLASS(RAY::END)] = {};
 	_float3					m_vRayDir[ENUM_CLASS(RAY::END)] = {};
+
+	_float4x4 m_ViewMatrix = {};
+	_float4x4 m_ProjMatrix = {};
+
+	ID3D11ShaderResourceView* m_pMouseSRV = { nullptr };
+	class CShader* m_pShader = { nullptr };
+	class CVIBuffer_Rect* m_pRect = { nullptr };
 
 private:
 	HRESULT Initialize();

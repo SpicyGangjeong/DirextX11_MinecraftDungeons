@@ -23,6 +23,7 @@
 #include "EffectGroup_Valtan_Spin.h"
 #include "EffectGroup_Valtan_StrikeField.h"
 #include "EffectGroup_Valtan_HammerFall.h"
+#include "EffectGroup_Valtan_FirePillar.h"
 
 
 CValtan::CValtan(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -99,7 +100,7 @@ HRESULT CValtan::Initialize(void* pArg)
 	Desc.fRotationPerSec = XMConvertToRadians(180.0f);
 	Desc.fSpeedPerSec = 5.f;
 	m_fObstacleRadius = { 3.f };
-	m_iStateMask = CState_Valtan::VALTAN_STATE::IDLE;
+	m_iStateMask = CState_Valtan::VALTAN_STATE::INTRO;
 
 	CMarker::MARKER_PARSE_DESC* pDesc = static_cast<CMarker::MARKER_PARSE_DESC*>(pArg);
 	Set_Target(m_pGameInstance->Get_Layer(NEXT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>());
@@ -118,6 +119,9 @@ HRESULT CValtan::Initialize(void* pArg)
 		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale)) *
 		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector)) *
 		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
+
+	m_iMaxHp = 30000;
+	m_iHp = 30000;
 
 	{ // BossHPBar
 		CGamePlayCanvas* pCanvas = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_UI)->Get_Object<CGamePlayCanvas>();
@@ -143,22 +147,31 @@ HRESULT CValtan::Initialize(void* pArg)
 
 void CValtan::OnCollision(CGameObject* pOther)
 {
-
+	if (m_pFSMPart->IsEnable(CState_Valtan::VALTAN_STATE::FINALSTART)) {
+		Dammage();
+		return;
+	}
 	if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX)) {
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(pHitBox->Get_Damage(), bCritical);
+		Dammage();
 		if (true == m_bDead) {
-			if (nullptr != m_pCinematic_Camera) {
-				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
-				SAFE_RELEASE(m_pCinematic_Camera);
-			}
-			if (nullptr != m_pBoss_Camera) {
-				m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
-				SAFE_RELEASE(m_pBoss_Camera);
-				m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
-			}
+			m_bDead = false;
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
+		}
+	}
+	else if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+		Dammage();
+		if (true == m_bDead) {
+			m_bDead = false;
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
 		}
 	}
 }
@@ -393,7 +406,7 @@ void CValtan::Ready_States()
 		Desc.eStateType = CState_Valtan::VALTAN_STATE::FINALSTART;
 		Desc.iCurrentAnimIndex = { 12 };
 		Desc.bLoopAnim = { true };
-		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool { return FinalStartBehavior(iCurrentStack, iAnimIndex); };
+		Desc.funcAttackBehavior = [this](_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)->_bool {  return FinalStartBehavior(iCurrentStack, iAnimIndex); };
 		Desc.iMaxStack = 4;
 		m_pStates.emplace(CState_Valtan::VALTAN_STATE::FINALSTART, (CState*)CState_Valtan_Stackable::Create(m_pDevice, m_pContext, &Desc));
 	}
@@ -461,6 +474,26 @@ void CValtan::Ready_States()
 	}
 }
 
+void CValtan::Dead()
+{
+	if (nullptr != m_pCinematic_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
+		SAFE_RELEASE(m_pCinematic_Camera);
+	}
+	if (nullptr != m_pBoss_Camera) {
+		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
+		SAFE_RELEASE(m_pBoss_Camera);
+		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
+	}
+	m_pGameInstance->Sound_StopAll();
+}
+
+void CValtan::Dammage()
+{
+	_uint iSound = SOUND::SD_KIND::DAGGER_HIT00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+}
+
 void CValtan::BindBossCamera(_float fTimeDelta)
 { // 보스전에서는 항상 보스캠
 	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"), false);
@@ -519,80 +552,74 @@ void CValtan::BindBossCamera(_float fTimeDelta)
 
 void CValtan::IdleBehavior(_float fTimeDelta)
 {
-	GUI::Begin("Valtan Behavior");
-	if (GUI::Button("RUN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
-	}
-	if (GUI::Button("TACKLE"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	}
-	if (GUI::Button("SPIN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
-	}
-	if (GUI::Button("ATTSPIN"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
-	}
-	if (GUI::Button("GAZEATTACK"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::GAZEATTACK);
-	}
-	if (GUI::Button("FINALSTART"))
-	{
-		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
-	}
-	GUI::End();
+	//GUI::Begin("Valtan Behavior");
+	//if (GUI::Button("RUN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
+	//}
+	//if (GUI::Button("TACKLE"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+	//}
+	//if (GUI::Button("SPIN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::SPIN);
+	//}
+	//if (GUI::Button("ATTSPIN"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+	//}
+	//if (GUI::Button("GAZEATTACK"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::GAZEATTACK);
+	//}
+	//if (GUI::Button("FINALSTART"))
+	//{
+	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::FINALSTART);
+	//}
+	//GUI::End();
 
 	m_vBodyCaptureInterval.x += fTimeDelta;
 	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
 		m_vBodyCaptureInterval.x = 0.f;
 		Create_EffectHammerFall();
 	}
-	//GUI::Text("ValtanTargetDistance %f", m_fTargetDistance);
-	//_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 5);
-	//if (300.f <= m_fTargetDistance) {
-	//	if (1 < iRandomBehavior) {
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
-	//	}
-	//	else {
-	//		++m_vBodyCaptureInterval.x;
-	//		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
-	//			m_vBodyCaptureInterval.x = 0.f; 
-	//			Create_EffectHammerFall();
-	//		}
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	//	}
-	//}
-	//else {
-	//	++m_vBodyCaptureInterval.x;
-	//	if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
-	//		m_vBodyCaptureInterval.x = 0.f;
-	//		Create_EffectHammerFall();
-	//	}
-	//	switch (iRandomBehavior)
-	//	{
-	//	case 0:
-	//		m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
-	//		break;
-	//	//case 1:
-	//	//	//m_pFSMPart->ChangeState(CState_Valtan::FINALSTART);
-	//	//	break;
-	//	//case 2:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::SPIN);
-	//	//	break;
-	//	//case 3:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
-	//	//	break;
-	//	//case 4:
-	//	//	m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
-	//	//	break;
-	//	default:
-	//		break;
-	//	}
-	//}
+	_uint iRandomBehavior = m_pGameInstance->Random_Int(0, 4);
+	if (300.f <= m_fTargetDistance) {
+		if (1 < iRandomBehavior) {
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::RUN);
+		}
+		else {
+			if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+				m_vBodyCaptureInterval.x = 0.f; 
+				Create_EffectHammerFall();
+			}
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+		}
+	}
+	else {
+		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
+			m_vBodyCaptureInterval.x = 0.f;
+			Create_EffectHammerFall();
+		}
+		switch (iRandomBehavior)
+		{
+		case 0:
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::TACKLE);
+			break;
+		case 1:
+			m_pFSMPart->ChangeState(CState_Valtan::SPIN);
+			break;
+		case 2:
+			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::ATTSPIN);
+			break;
+		case 3:
+			m_pFSMPart->ChangeState(CState_Valtan::GAZEATTACK);
+			break;
+		default:
+			break;
+		}
+	}
 }
 _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDeltaTime)
 {
@@ -601,6 +628,33 @@ _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fD
 	{
 	case 43:
 	{
+		switch (iPosition)
+		{
+		case 2:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH00;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		case 52:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH01;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		case 78:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH02;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
 		if (true == m_pModel->IsFinishedAnim()) {
 			iAnimIndex++;
 			m_vBodyCaptureInterval.x = m_vBodyCaptureInterval.y;
@@ -612,6 +666,20 @@ _bool CValtan::TackleBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fD
 	} break;
 	case 44:
 	{
+		switch (iPosition)
+		{
+		case 14: case 20:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_DASH03+ m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			}
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
+
 		m_vBodyCaptureInterval.x += fDeltaTime;
 		if (m_vBodyCaptureInterval.x >= m_vBodyCaptureInterval.y) {
 			m_vBodyCaptureInterval.x = 0.f;
@@ -669,9 +737,11 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 51: case 52:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.f);
-			}
-			break;
+			} break;
 		default:
 			m_bSkillConductor = true;
 			break;
@@ -695,10 +765,12 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 30: case 31: case 32:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.f);
 				iCurrentStack--;
-			}
-			break;
+			} break;
 		default:
 			m_bSkillConductor = true;
 			break;
@@ -719,6 +791,8 @@ _bool CValtan::GazeAttackBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 		case 37: case 38: case 39:
 			if (m_bSkillConductor) {
 				m_bSkillConductor = false;
+				_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 				Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 1.6f);
 				iCurrentStack--;
 			}
@@ -743,7 +817,7 @@ void CValtan::Create_TackleHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 350.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -788,6 +862,22 @@ _bool CValtan::SpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _float fDel
 		}
 		ApproachToPlayer(fDeltaTime);
 	}
+	else if (iAnimIndex == 40) {
+		_int iPosition = m_pModel->Get_AnimProgressPostion("bip001-head");
+		switch (iPosition)
+		{
+		case 22:
+			if (true == m_bSkillSoundConductor) {
+				m_bSkillSoundConductor = false;
+				_uint iSound = SOUND::SD_KIND::VALTAN_SPIN00;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+			} break;
+		default:
+			m_bSkillSoundConductor = true;
+			break;
+		}
+	}
+
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -821,14 +911,18 @@ _bool CValtan::AttackSpinBehavior(_uint& iCurrentStack, _uint& iAnimIndex, _floa
 		if (54 == iPosition || 70 == iPosition) {
 			m_bSkillConductor = false;
 			Create_AttSpinHitBox();
-		}
-		if (93 == iPosition) {
+
+		} else if (93 == iPosition) {
 			m_bSkillConductor = false;
 			_fvector vDir = m_pTransformCom->Get_State(STATE::LOOK);
 			Create_SpreadHitBox(vDir, 1.1f);
-		}
-		if (146 == iPosition) {
+			_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE00 + m_pGameInstance->Random_Int(0, 3);
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+
+		} else if (146 == iPosition) {
 			m_bSkillConductor = false;
+			_uint iSound = SOUND::SD_KIND::VALTAN_SPIN01;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 			Create_SpinHitBox();
 			Create_EffectSpin(m_pModel->Get_AnimEstimatedDuration() * 0.1f);
 		}
@@ -863,7 +957,7 @@ void CValtan::Create_SpinHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -889,7 +983,7 @@ void CValtan::Create_AttSpinHitBox()
 	CHitBox::HITBOX_DESC HitBoxDesc = {};
 	HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 	HitBoxDesc.pInfo.pCaster = this;
-	HitBoxDesc.pInfo.fDamage = 10.f;
+	HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 	HitBoxDesc.pInfo.fDuration = 1.f;
 	HitBoxDesc.pInfo.fSpeed = 0.f;
 	HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -927,7 +1021,6 @@ void CValtan::Bind_Player()
 }
 _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 {
-	GUI::Text("%d, %d", iCurrentStack, iAnimIndex);
 	if (m_pModel->IsFinishedAnim()) {
 		switch (iAnimIndex)
 		{
@@ -944,14 +1037,22 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			}
 			break;
 		case 10: // 쾅
+		{
 			iAnimIndex++;
+			_uint iSound = SOUND::SD_KIND::VALTAN_FINAL1;
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 			return true;
+		}
 			break;
 		case 11: // 끝
 			m_pFSMPart->ChangeState(CState_Valtan::VALTAN_STATE::IDLE);
+			m_bDead = true;
+			Dead();
 			break;
 		case 12: // 사방치기
+		{
 			iAnimIndex = 8;
+		}
 			return true;
 		default:
 			break;
@@ -966,9 +1067,20 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			switch (iPosition)
 			{
 			case 7: case 8: case 9: //두
+				if (true == m_bSkillConductor) {
+					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH03;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
+					Create_FinalStartHitBox();
+				} 
+				break;
 			case 14: case 15: case 16: // 둥
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH05;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
 				}
 				break;
@@ -984,6 +1096,9 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 			case 31: case 32: case 33: // 콰앙
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_DASH04;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+					Create_EffectFirePillar();
 					Create_FinalStartHitBox();
 				}
 				break;
@@ -1000,6 +1115,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_FINAL0;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::LOOK), 2.f);
 				}
 				break;
@@ -1021,6 +1138,8 @@ _bool CValtan::FinalStartBehavior(_uint& iCurrentStack, _uint& iAnimIndex)
 				m_pWeaponCapturePart->Capture_Model(m_pWeaponPart->Find_Component<CModel>("Main_CModel"), m_pWeaponPart->Get_CombinedWorldMatrix());
 				if (true == m_bSkillConductor) {
 					m_bSkillConductor = false;
+					_uint iSound = SOUND::SD_KIND::VALTAN_STRIKE01;
+					m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 					Create_SpreadHitBox(m_pTransformCom->Get_State(STATE::RIGHT), 2.f);
 				}
 				break;
@@ -1044,7 +1163,7 @@ void CValtan::Create_FinalStartHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 150.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1066,7 +1185,7 @@ void CValtan::Create_FinalStartHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 250.f + m_pGameInstance->Random_Float(-30.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 2.f;
 		HitBoxDesc.pInfo.fSpeed = 0.5f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1076,7 +1195,7 @@ void CValtan::Create_FinalStartHitBox()
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
 		pBoundingDesc->fRadius = 1.5f;
-		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 10.f, m_vTargetPos.z }; // 발밑에서 생겨서 y스케일링하면 두둥이랑 같이 등장함
+		pBoundingDesc->vCenter = { m_vTargetPos.x, m_vTargetPos.y - 20.f, m_vTargetPos.z }; // 발밑에서 생겨서 y스케일링하면 두둥이랑 같이 등장함
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, this, nullptr))) {
 			assert(false);
@@ -1092,7 +1211,7 @@ void CValtan::Create_SpreadHitBox(_fvector vDir, _float fScale)
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 300.f;
 		HitBoxDesc.pInfo.fDuration = 0.5f;
 		HitBoxDesc.pInfo.fSpeed = 1.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };
@@ -1212,6 +1331,21 @@ void CValtan::Create_EffectHammerFall()
 	}
 }
 
+void CValtan::Create_EffectFirePillar()
+{
+	{
+		CEffectGroup::EFFECTGROUP_DESC Desc = {};
+		Desc.vScale = { 1.f, 1.f, 1.f };
+		Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+		Desc.fMaximumLifeTime = Desc.fAnimDuration = 2.f;
+		Desc.fPlaySpeed = 1.f;
+		Desc.vTranslation = { m_vTargetPos.x, m_vTargetPos.y, m_vTargetPos.z };
+		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_Valtan_FirePillar>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc, this))) {
+			assert(false);
+		}
+	}
+}
+
 CValtan* CValtan::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
 	CValtan* pInstance = new CValtan(pDevice, pContext);
@@ -1240,13 +1374,10 @@ CGameObject* CValtan::Clone(void* pArg, CGameObject* pOwner)
 void CValtan::Free()
 {
 	if (nullptr != m_pCinematic_Camera) {
-		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_CINEMATIC_VALTAN_INTRO"));
 		SAFE_RELEASE(m_pCinematic_Camera);
 	}
 	if (nullptr != m_pBoss_Camera) {
-		m_pGameInstance->Release_Camera(CURRENT_LEVEL, TEXT("CAM_BOSS_PLAYER_TRACKER"));
 		SAFE_RELEASE(m_pBoss_Camera);
-		m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), false);
 	}
 	__super::Free();
 

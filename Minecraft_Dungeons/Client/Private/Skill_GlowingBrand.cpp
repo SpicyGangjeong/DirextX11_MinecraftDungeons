@@ -39,8 +39,8 @@ HRESULT CSkill_GlowingBrand::Initialize_Prototype(void* pArg)
 
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 13 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 4.f };
-    m_fInitialCoolTime = { 4.f };
+    m_fRemainingCoolTime = { 23.f };
+    m_fInitialCoolTime = { 23.f };
 
     return S_OK;
 }

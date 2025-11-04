@@ -33,6 +33,10 @@ HRESULT CDropItem::Initialize(void* pArg)
 	m_fMaxDuration = 10.f;
 	m_pTarget = m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)->Get_Object<CPlayer>();
 
+	_uint iSound = SOUND::SD_KIND::EMERALD_BURSTOUTPING00 + m_pGameInstance->Random_Int(0, 3);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+
+
 	return S_OK;
 }
 
@@ -47,6 +51,9 @@ void CDropItem::Update(_float fTimeDelta)
 		m_fAccumultatedDuration += fTimeDelta;
 		Get_Momentum();
 	} else {
+		_uint iSound = SOUND::SD_KIND::EMERALD_DROPALT00 + m_pGameInstance->Random_Int(0, 4);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+		
 		m_fMinimumWaitTime -= fTimeDelta;
 	}
 	m_pTransformCom->Rotation(XMVectorSet(0.f, 1.f, 0.f, 0.f), (m_fAccumultatedDuration + (2.f - m_fMinimumWaitTime)) * 2.f);
@@ -130,6 +137,10 @@ void CDropItem::OnCollision(CGameObject* pOther)
 		Desc.iNumItem = 1;
 		Desc.iSerialCode = m_pGameInstance->Random_Int(3, 6);
 		CInfoInstance::GetInstance()->Push_Item(CItem::Create(m_pDevice, m_pContext, &Desc));
+
+
+		_uint iSound = SOUND::SD_KIND::EMERALD_COLLECT00 + m_pGameInstance->Random_Int(0, 4);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 	}
 }
 void CDropItem::OnHit(CGameObject* pOther, CGameObject* pCaller)

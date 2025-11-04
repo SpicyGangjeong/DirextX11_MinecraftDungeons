@@ -28,6 +28,8 @@ HRESULT CState_Player_SilentSmasher::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	Create_Effect();
+	_uint iSound = SOUND::SD_KIND::SK_SilentSmasher00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 
@@ -82,7 +84,7 @@ void CState_Player_SilentSmasher::Key_Input()
 
 void CState_Player_SilentSmasher::Create_SilentSmasherHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.85f + m_pGameInstance->Random_Float(0.f, 0.05f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

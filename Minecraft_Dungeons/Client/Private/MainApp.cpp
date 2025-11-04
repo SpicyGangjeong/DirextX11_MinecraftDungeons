@@ -35,6 +35,8 @@ HRESULT CMainApp::Initialize()
 	EngineDesc.iNumLevels = ENUM_CLASS(LEVEL::END);
 	EngineDesc.iNumCollidableGroup = ENUM_CLASS(COLLIDABLEOBJECT::END);
 
+	ShowCursor(false);
+
 	if (FAILED(m_pGameInstance->Initialize_Engine(EngineDesc, &m_pDevice, &m_pContext))) {
 		return E_FAIL;
 	}
@@ -81,7 +83,7 @@ HRESULT CMainApp::Render()
 
 	m_pGameInstance->Draw();
 	GUI::Render();
-	m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
+	//m_pGameInstance->Render_Font(TEXT("HYHL"), TEXT("피곤해 못 써"), _float2(0.f, 0.f), XMVectorSet(1.f, 0.f, 0.f, 1.f));
 	ImGui_ImplDX11_RenderDrawData(GUI::GetDrawData());
 	m_pGameInstance->Render_End();
 

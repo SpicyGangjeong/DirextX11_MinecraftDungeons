@@ -267,9 +267,14 @@ HRESULT CMarker::GeneratePortal()
 		if (CInfoInstance::GetInstance()->IsRestartable()) {
 			if (nullptr == m_pGameInstance->Get_Layer(CURRENT_LEVEL, LAYER_PLAYER)) {
 				GeneratePlayer();
+				_uint iSound = SOUND::SD_KIND::UI_LEVELUP00;
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 			}
 		}
 		CInfoInstance::GetInstance()->Set_RestartPosition(m_Desc.szActiveEventName, (LEVEL)NEXT_LEVEL);
+		_uint iSound = SOUND::SD_KIND::PLAYER_HEARTBEAT00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
+
 	}
 		break;
 	default:

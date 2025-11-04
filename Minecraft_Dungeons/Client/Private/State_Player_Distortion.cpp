@@ -29,6 +29,8 @@ HRESULT CState_Player_Distortion::Enter()
 	ChangeAnim();
 	LookAtMousePos();
 	m_bAttackable = true;
+	_uint iSound = SOUND::SD_KIND::SK_Distortion00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 
@@ -64,7 +66,7 @@ HRESULT CState_Player_Distortion::Update(_float fDeltaTime)
 
 void CState_Player_Distortion::Create_DistortionHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.35f + m_pGameInstance->Random_Float(0.f, 0.03f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

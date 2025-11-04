@@ -6,6 +6,10 @@
 #include "InfoInstance.h"
 #include "State_Player.h"
 #include "FontObject_Damage.h"
+#include "EffectGroup_DanceofFury.h"
+#include "EffectGroup_SilentSmasher.h"
+#include "EffectGroup_GlowingBrand.h"
+#include "EffectGroup_RageSpear.h"
 #include "State_ShadowClone.h"
 #include "State_ShadowClone_Idle.h"
 #include "State_ShadowClone_Run.h"
@@ -128,26 +132,11 @@ void CShadowClone::OnCollision(CGameObject* pOther)
 {
 	_uint iCollisionID = pOther->GetCollisionID();
 	if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX)) {
-		//CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
-		//_u64Flag damageType = pHitBox->Get_DamageType();
-
-		//// 넉백 혹은 그랩 공격이라면
-		//if (0 != (damageType & (CHitBox::DAMAGE_TYPE::KNOCKBACK))) {
-
-		//}
-		//else if (0 != (damageType & (CHitBox::DAMAGE_TYPE::GRAPPLE))) {
-
-		//}
-		//// 다친 상태가 아니라면
-		//if (NOT(m_pFSMPart->IsEnable(CState_ShadowClone::ShadowClone_STATE::HURT))) {
-		//	m_pFSMPart->ChangeState(CState_ShadowClone::ShadowClone_STATE::HURT);
-		//}
-		//_float fDamage = pHitBox->Get_Damage();
-		//_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
-		//Get_Dammage(fDamage, bCritical);
-	}
-	else if (iCollisionID == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
-
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
 	}
 }
 void CShadowClone::OnHit(CGameObject* pOther, CGameObject* pCaller)
@@ -236,6 +225,7 @@ void CShadowClone::Ready_States()
 		Desc.eStateType = CState_ShadowClone::DANCEOFFURY;
 		Desc.fAnimLerpDuration = 0.1f;
 		Desc.funcAttackBehavior = [this]() { DanceOfFuryBehavior(); };
+		Desc.funcEffectBehavior = [this]() { Create_EffectDanceofFury(); };
 		Desc.iAnimStartIndex = 27;
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
@@ -249,6 +239,7 @@ void CShadowClone::Ready_States()
 		Desc.eStateType = CState_ShadowClone::RAGESPEAR;
 		Desc.fAnimLerpDuration = 0.1f;
 		Desc.funcAttackBehavior = [this]() { RageSpearBehavior(); };
+		Desc.funcEffectBehavior = [this]() { Create_EffectRageSpear(); };
 		Desc.iAnimStartIndex = 17;
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
@@ -262,6 +253,7 @@ void CShadowClone::Ready_States()
 		Desc.eStateType = CState_ShadowClone::GLOWINGBRAND;
 		Desc.fAnimLerpDuration = 0.1f;
 		Desc.funcAttackBehavior = [this]() { GlowingBrandBehavior(); };
+		Desc.funcEffectBehavior = [this]() { Create_EffectGlowingBrand(); };
 		Desc.iAnimStartIndex = 18;
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
@@ -275,6 +267,7 @@ void CShadowClone::Ready_States()
 		Desc.eStateType = CState_ShadowClone::SILENTSMASHER;
 		Desc.fAnimLerpDuration = 0.1f;
 		Desc.funcAttackBehavior = [this]() { SilentSmasherBehavior(); };
+		Desc.funcEffectBehavior = [this]() { Create_EffectSilentSmasher(); };
 		Desc.iAnimStartIndex = 21;
 		Desc.pModel = m_pModel;
 		Desc.pOwner = this;
@@ -310,7 +303,6 @@ void CShadowClone::RageSpearBehavior()
 		case 26:case 27:
 			if (true == m_bAttackable) {
 				m_bAttackable = false;
-				LookAtMousePos();
 				Create_RageSpearHitBox();
 			}
 			break;
@@ -404,7 +396,7 @@ void CShadowClone::SilentSmasherBehavior()
 
 void CShadowClone::Create_RageSpearHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.45f + m_pGameInstance->Random_Float(0.f, 0.03f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -419,8 +411,8 @@ void CShadowClone::Create_RageSpearHitBox()
 		CBounding_OBB::BOUNDING_OBB_DESC* pBoundingDesc = new CBounding_OBB::BOUNDING_OBB_DESC();
 		pBoundingDesc->eType = COLLIDER::OBB;
 		pBoundingDesc->vAngles = { 0.f, 0.f, 0.f };
-		pBoundingDesc->vSize = { 1.f, 1.f, 5.f };
-		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z };
+		pBoundingDesc->vSize = { 3.f, 1.f, 5.f };
+		pBoundingDesc->vCenter = { 0.f, 1.f, pBoundingDesc->vSize.z * 0.75f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
@@ -430,9 +422,57 @@ void CShadowClone::Create_RageSpearHitBox()
 		HitBoxDesc.pBoundingDesc = nullptr;
 	}
 }
+void CShadowClone::Create_EffectDanceofFury()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 2.f, 2.f, 2.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + 3 * m_pTransformCom->Get_State(STATE::LOOK) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_DanceofFury>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
+void CShadowClone::Create_EffectGlowingBrand()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_GlowingBrand>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
+void CShadowClone::Create_EffectSilentSmasher()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_SilentSmasher>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
+void CShadowClone::Create_EffectRageSpear()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = m_pModel->Get_AnimEstimatedDuration();
+	Desc.fPlaySpeed = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::SPEED));
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_RageSpear>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 void CShadowClone::Create_DanceOfFuryHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.25f + m_pGameInstance->Random_Float(0.f, 0.03f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -446,8 +486,8 @@ void CShadowClone::Create_DanceOfFuryHitBox()
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 2.f };
-		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 1.f };
+		pBoundingDesc->fRadius = { 3.f };
+		pBoundingDesc->vCenter = { 0.f, pBoundingDesc->fRadius * 0.7f, 4.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
 		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CHitBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_HITBOX, &HitBoxDesc, m_pOwner, nullptr))) {
@@ -460,7 +500,8 @@ void CShadowClone::Create_DanceOfFuryHitBox()
 
 void CShadowClone::Create_GlowingBrandHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (1.25f + m_pGameInstance->Random_Float(0.f, 0.13f));
+
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -475,7 +516,7 @@ void CShadowClone::Create_GlowingBrandHitBox()
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 2.f };
+		pBoundingDesc->fRadius = { 3.f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 0.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 
@@ -489,7 +530,7 @@ void CShadowClone::Create_GlowingBrandHitBox()
 
 void CShadowClone::Create_SilentSmasherHitBox()
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.85f + m_pGameInstance->Random_Float(0.f, 0.05f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);
@@ -503,7 +544,7 @@ void CShadowClone::Create_SilentSmasherHitBox()
 		XMStoreFloat4x4(&HitBoxDesc.pInfo.worldMatrix, m_pTransformCom->Get_XMWorldMatrix());
 		CBounding_Sphere::BOUNDING_SPHERE_DESC* pBoundingDesc = new CBounding_Sphere::BOUNDING_SPHERE_DESC();
 		pBoundingDesc->eType = COLLIDER::SPHERE;
-		pBoundingDesc->fRadius = { 1.5f };
+		pBoundingDesc->fRadius = { 3.5f };
 		pBoundingDesc->vCenter = { 0.f, 0.f, 1.f };
 		HitBoxDesc.pBoundingDesc = pBoundingDesc;
 

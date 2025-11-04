@@ -39,17 +39,17 @@ HRESULT CGameObject_Manager::Add_GameObject_ToLayer(_uint iLayerLevelIndex, cons
 
 void CGameObject_Manager::Render_Describe()
 {
-	GUI::Begin("Describe_AllObject");
-	for (_uint i = 0; i < m_iNumLevels; ++i) {
-		GUI::Text("Level : %d", i);
-		map<const _wstring, class CLayer*>::iterator iter = (m_pLayers[i]).begin();
-		for (; iter != m_pLayers[i].end(); ++iter) {
-			if (GUI::CollapsingHeader(CMyTools::ToString(iter->first).c_str())) {
-				iter->second->Render_Describe();
-			}
-		}
-	}
-	GUI::End();
+	//GUI::Begin("Describe_AllObject");
+	//for (_uint i = 0; i < m_iNumLevels; ++i) {
+	//	GUI::Text("Level : %d", i);
+	//	map<const _wstring, class CLayer*>::iterator iter = (m_pLayers[i]).begin();
+	//	for (; iter != m_pLayers[i].end(); ++iter) {
+	//		if (GUI::CollapsingHeader(CMyTools::ToString(iter->first).c_str())) {
+	//			iter->second->Render_Describe();
+	//		}
+	//	}
+	//}
+	//GUI::End();
 }
 
 

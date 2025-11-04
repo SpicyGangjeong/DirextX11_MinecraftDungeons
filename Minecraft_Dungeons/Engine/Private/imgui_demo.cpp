@@ -6785,9 +6785,9 @@ static void DemoWindowTables()
                 { "desktop.ini",                  "System file",  1024,    -1,-1    }, // 3
                 { "File1_a.wav",                  "Audio file",   123000,  -1,-1    }, // 4
                 { "File1_b.wav",                  "Audio file",   456000,  -1,-1    }, // 5
-                { "Image001.png",                 "Image file",   203128,  -1,-1    }, // 6
-                { "Copy of Image001.png",         "Image file",   203256,  -1,-1    }, // 7
-                { "Copy of Image001 (Final2).png","Image file",   203512,  -1,-1    }, // 8
+                { "Image001.dds",                 "Image file",   203128,  -1,-1    }, // 6
+                { "Copy of Image001.dds",         "Image file",   203256,  -1,-1    }, // 7
+                { "Copy of Image001 (Final2).dds","Image file",   203512,  -1,-1    }, // 8
             };
 
             MyTreeNode::DisplayNode(&nodes[0], nodes);

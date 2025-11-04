@@ -29,6 +29,8 @@ HRESULT CState_Player_RageSpear::Enter()
 	LookAtMousePos();
 	Create_Effect();
 	_bool m_bAttackable = true;
+	_uint iSound = SOUND::SD_KIND::SK_RageSpear00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 
@@ -83,7 +85,10 @@ void CState_Player_RageSpear::Key_Input()
 
 void CState_Player_RageSpear::Create_RageSpearHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.45f + m_pGameInstance->Random_Float(0.f, 0.03f));
+	if (iKeyFrame < 20) {
+		fPower *= 0.5f;
+	}
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

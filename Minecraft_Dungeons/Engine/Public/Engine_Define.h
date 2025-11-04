@@ -7,6 +7,7 @@
 #include "Engine_Struct.h"
 #include "Engine_Function.h"
 #include "MyTools.h"
+#include "SoundSrc.h"
 
 namespace Engine {
 	static _uint g_iStaticLevel;

@@ -23,6 +23,7 @@ public:
 	HRESULT Exit() override;
 
 private:
+	_float2 m_fPowerStat = { 3000.f, 680.f };
 
 private:
 	virtual void Key_Input()override;

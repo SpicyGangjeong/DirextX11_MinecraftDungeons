@@ -170,6 +170,7 @@
     <ClInclude Include="..\Public\EffectGroup_Portal.h" />
     <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
     <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_TNT.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
     <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
@@ -235,6 +236,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_Valtan_FirePillar.h" />
     <ClInclude Include="..\Public\VerticalCamera_Container.h" />
     <ClInclude Include="..\Public\FixedCamera_Container.h" />
     <ClInclude Include="..\Public\HPBoard.h" />
@@ -400,6 +402,7 @@
     <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
     <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_TNT.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
     <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
@@ -464,6 +467,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
       </ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_Valtan_FirePillar.cpp" />
     <ClCompile Include="..\Private\VerticalCamera_Container.cpp" />
     <ClCompile Include="..\Private\FixedCamera_Container.cpp" />
     <ClCompile Include="..\Private\HPBoard.cpp" />

@@ -61,6 +61,9 @@ HRESULT CZombie::Initialize(void* pArg)
 		XMMatrixScalingFromVector(XMLoadFloat3(&pDesc->vScale))*
 		XMMatrixRotationRollPitchYawFromVector(XMLoadFloat3(&pDesc->vRotationRPYVector))*
 		XMMatrixTranslationFromVector(XMLoadFloat3(&pDesc->vTranslation)));
+
+	_uint iSound = SOUND::SD_KIND::ZOMBIE_HUSKNOVELTY00 + m_pGameInstance->Random_Int(0, 1);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 	return S_OK;
 }
 
@@ -110,7 +113,13 @@ void CZombie::Update(_float fTimeDelta)
 	}
 
 
-	ProccessMomentum(m_pFSMPart, fTimeDelta);
+	m_vMoveDistance.x += ProccessMomentum(m_pFSMPart, fTimeDelta);
+	if (m_vMoveDistance.y < m_vMoveDistance.x) {
+		m_vMoveDistance.x = 0.f;
+
+		_uint iSound = SOUND::SD_KIND::ZOMBIE_STEP00 + m_pGameInstance->Random_Int(0, 5);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+	}
 
 
 	m_pNavigationCom->Compute_Height(m_pTransformCom, fTimeDelta, m_pFSMPart->IsEnable(CState_Monster_Basic::MONSTER_BASIC_STATE::HOVER));
@@ -168,10 +177,29 @@ void CZombie::OnCollision(CGameObject* pOther)
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(fDamage, bCritical);
 	}
+	else if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+	}
 }
 
 void CZombie::OnHit(CGameObject* pOther, CGameObject* pCaller)
 {
+}
+
+void CZombie::Dead()
+{
+	_uint iSound = SOUND::SD_KIND::ZOMBIE_DEATH00 + m_pGameInstance->Random_Int(0, 3);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+}
+
+void CZombie::Dammage()
+{
+	_uint iSound = SOUND::SD_KIND::ZOMBIE_HURT00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 }
 
 HRESULT CZombie::Ready_PartObjects()
@@ -316,6 +344,8 @@ void CZombie::Ready_States()
 void CZombie::IdleBehavior()
 {
 	if (m_pModel->IsFinishedAnim()) {
+		_uint iSound = SOUND::SD_KIND::ZOMBIE_IDLE00 + m_pGameInstance->Random_Int(0, 3);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 		if (m_fTargetDistance < 2.f) {
 				m_pFSMPart->ChangeState(CState_Monster_Basic::ATTACK);
 		}
@@ -331,6 +361,9 @@ void CZombie::AttackBehavior()
 	{
 	case 14: case 15:
 		if (true == m_bSkillConductor) {
+			_uint iSound = SOUND::SD_KIND::ZOMBIE_ATTACK00 + m_pGameInstance->Random_Int(0, 4);
+			m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+
 			m_bSkillConductor = false;
 			CreateBiteHitBox();
 		}
@@ -350,7 +383,7 @@ void CZombie::CreateBiteHitBox()
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX);
 		HitBoxDesc.pInfo.pCaster = this;
-		HitBoxDesc.pInfo.fDamage = 10.f;
+		HitBoxDesc.pInfo.fDamage = 75.f + m_pGameInstance->Random_Float(0.f, 30.f);
 		HitBoxDesc.pInfo.fDuration = 1.f;
 		HitBoxDesc.pInfo.fSpeed = 0.f;
 		HitBoxDesc.pInfo.vDeltaScale = { 1.0f, 1.0f, 1.0f };

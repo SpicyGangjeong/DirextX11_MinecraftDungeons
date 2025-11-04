@@ -95,6 +95,11 @@ void CLevel_Woods::Update(_float fTimeDelta)
 
 	CInfoInstance::GetInstance()->Update(fTimeDelta);
 
+	if (m_pGameInstance->Key_Down(DIK_K)) {
+		if (SUCCEEDED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::RESTART)))) {
+			return;
+		}
+	}
 	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
 		m_pGameInstance->Set_LevelToChange();
 	}
@@ -182,6 +187,13 @@ HRESULT CLevel_Woods::Ready_Layer_Camera()
 	return S_OK;
 }
 
+HRESULT CLevel_Woods::Ready_Layer_Sound()
+{
+	_uint iSound = SOUND::SD_KIND::BGM_ARENA1;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
+	return S_OK;
+}
+
 HRESULT CLevel_Woods::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
 
@@ -198,7 +210,9 @@ pair<CLevel*, function<void()>> CLevel_Woods::Create(ID3D11Device* pDevice, ID3D
 		SAFE_RELEASE(pInstance);
 	}
 
-	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); } };
+	return { pInstance, [pInstance]() { 
+		pInstance->Ready_Layer_Sound();
+		pInstance->Ready_Layer_Camera(); } };
 }
 
 void CLevel_Woods::Free()

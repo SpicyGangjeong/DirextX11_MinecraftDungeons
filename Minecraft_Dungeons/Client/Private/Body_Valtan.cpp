@@ -57,11 +57,11 @@ void CBody_Valtan::Priority_Update(_float fTimeDelta)
 
 void CBody_Valtan::Update(_float fTimeDelta)
 {
-	GUI::Begin("RimLight");
-	GUI::DragFloat("Rim Power", &m_fRimLightPower, 0.1f, 0.f, 100.f);
-	GUI::DragFloat("Rim Strength", &m_fRimLightStrength, 0.01f, 0.f, 100.f);
-	GUI::ColorEdit3("Rim Color", &m_vRimLightColor.x);
-	GUI::End();
+	//GUI::Begin("RimLight");
+	//GUI::DragFloat("Rim Power", &m_fRimLightPower, 0.1f, 0.f, 100.f);
+	//GUI::DragFloat("Rim Strength", &m_fRimLightStrength, 0.01f, 0.f, 100.f);
+	//GUI::ColorEdit3("Rim Color", &m_vRimLightColor.x);
+	//GUI::End();
 	m_pModelCom->Play_Animation(fTimeDelta);
 
 	XMStoreFloat4x4(&m_CombinedWorldMatrix,

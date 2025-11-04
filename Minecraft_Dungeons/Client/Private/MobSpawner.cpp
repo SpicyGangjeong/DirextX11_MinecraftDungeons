@@ -81,6 +81,9 @@ HRESULT CMobSpawner::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	_uint iSound = SOUND::SD_KIND::MOBSPAWNER_CAGESCATTERER00 + m_pGameInstance->Random_Int(0, 3);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+
 	return S_OK;
 }
 
@@ -117,7 +120,7 @@ void CMobSpawner::Priority_Update(_float fTimeDelta)
 void CMobSpawner::Update(_float fTimeDelta)
 {
 	__super::Update(fTimeDelta);
-	GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
+	//GUI::Text("%f, %f", m_vSpawnTimer.x, m_fTargetDistance);
 	_float fMultiplier = 0.f;
 	if (m_fTargetDistance < m_vSpawnTimerMultiplier.x) {
 		fMultiplier = m_vSpawnTimerMultiplier.z;
@@ -154,6 +157,13 @@ void CMobSpawner::OnCollision(CGameObject* pOther)
 		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
 		_u64Flag damageType = pHitBox->Get_DamageType();
 
+		_float fDamage = pHitBox->Get_Damage();
+		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
+		Get_Dammage(fDamage, bCritical);
+	}
+	else if (pOther->GetCollisionID() == ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX)) {
+		CHitBox* pHitBox = static_cast<CHitBox*>(pOther);
+		_u64Flag damageType = pHitBox->Get_DamageType();
 		_float fDamage = pHitBox->Get_Damage();
 		_bool bCritical = (0 != (damageType & (CHitBox::DAMAGE_TYPE::CRITICAL)));
 		Get_Dammage(fDamage, bCritical);
@@ -253,12 +263,17 @@ void CMobSpawner::Ready_States()
 void CMobSpawner::IdleBehavior()
 {
 	if (m_vSpawnTimer.x >= m_vSpawnTimer.y) {
+		_uint iSound = SOUND::SD_KIND::MOBSPAWNER_IDLE00 + m_pGameInstance->Random_Int(0, 5);
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
+
 		m_vSpawnTimer.x = 0.f;
 		m_pFSMCom->ChangeState(CState_Monster_Attack::MONSTER_BASIC_STATE::ATTACK);
 	}
 }
 void CMobSpawner::AttackBehavior()
 {
+	_uint iSound = SOUND::SD_KIND::MOBSPAWNER_SPAWN00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 	m_vSpawnTimer.x = 0.f;
 	if (m_pModel->IsFinishedAnim()) {
 		_vector vDestPos = {};
@@ -282,6 +297,18 @@ _vector CMobSpawner::Get_RandomPos()
 	_vector vPos = m_pTransformCom->Get_State(STATE::POSITION);
 	vPos += { m_pGameInstance->Random_Float(-3.f, 3.f), 0.f, m_pGameInstance->Random_Float(-3.f, 3.f), 0.f};
 	return vPos;
+}
+
+void CMobSpawner::Dead()
+{
+	_uint iSound = SOUND::SD_KIND::MOBSPAWNER_DEATH00 + m_pGameInstance->Random_Int(0, 2);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
+}
+
+void CMobSpawner::Dammage()
+{
+	_uint iSound = SOUND::SD_KIND::MOBSPAWNER_HURT00 + m_pGameInstance->Random_Int(0, 3);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 }
 
 CMobSpawner* CMobSpawner::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)

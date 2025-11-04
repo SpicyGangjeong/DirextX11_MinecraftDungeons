@@ -99,9 +99,9 @@ int MakeMipMapTex(const std::string& inputDir, const std::string& outputDir) {
         std::string command =
             std::string("texconv -f BC7_UNORM -m 0 -y -o \"") + outputDir + "\" \"" + p.path().string() + "\"";
 
-        std::cout << "===================================\n";
-        std::cout << "[실행 명령어]: " << command << "\n";
-        std::cout << "===================================\n";
+        //std::cout << "===================================\n";
+        //std::cout << "[실행 명령어]: " << command << "\n";
+        //std::cout << "===================================\n";
 
         int result = std::system(command.c_str());
         if (result != 0) {
@@ -110,7 +110,7 @@ int MakeMipMapTex(const std::string& inputDir, const std::string& outputDir) {
             continue;
         }
 
-        std::cout << "[성공] " << outPath.filename().string() << " 생성 완료.\n";
+        //std::cout << "[성공] " << outPath.filename().string() << " 생성 완료.\n";
     }
 
     return failCount == 0 ? 0 : 1;

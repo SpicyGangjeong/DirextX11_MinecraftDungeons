@@ -224,7 +224,7 @@ void CAnimation::Free()
 ;
 void CAnimation::Describe_Entity() 
 {
-	if (GUI::CollapsingHeader(m_strName.c_str())) {
-		
-	}
+	//if (GUI::CollapsingHeader(m_strName.c_str())) {
+	//	
+	//}
 }

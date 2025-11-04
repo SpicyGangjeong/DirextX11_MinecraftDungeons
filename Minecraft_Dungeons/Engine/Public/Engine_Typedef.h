@@ -20,6 +20,7 @@ typedef		unsigned long				_ulong;
 
 typedef		char						_char;
 typedef		wchar_t						_tchar;
+typedef		wchar_t						_wchar;
 
 typedef		float						_float;
 typedef		double						_double;

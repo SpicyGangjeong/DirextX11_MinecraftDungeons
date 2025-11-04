@@ -32,13 +32,6 @@ enum class SD_CHANNEL_GROUP {
 	ENVIRONMENT,
 	EFFECT,
 	VOICE,
-	JINGLE,
-	FOOT_STEP,
-	END
-};
-
-enum class SD_KIND {
-	FIRST,
 	END
 };
 

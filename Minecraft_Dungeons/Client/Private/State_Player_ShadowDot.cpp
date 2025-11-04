@@ -47,6 +47,8 @@ HRESULT CState_Player_ShadowDot::Update(_float fDeltaTime)
 		case 65:case 66:
 		case 80:case 81:
 			if (true == m_bAttackable) {
+				_uint iSound = SOUND::SD_KIND::SK_ShadowDot00 + m_pGameInstance->Random_Int(0, 3);
+				m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, true);
 				m_bAttackable = false;
 				LookAtMousePos();
 				m_pInfoInstance->ReduceRageSkillCoolTime();
@@ -83,7 +85,7 @@ void CState_Player_ShadowDot::Key_Input()
 
 void CState_Player_ShadowDot::Create_ShadowDotHitBox(_uint iKeyFrame)
 {
-	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER));
+	_float fPower = m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) * (0.25f + m_pGameInstance->Random_Float(0.f, 0.03f));
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX);

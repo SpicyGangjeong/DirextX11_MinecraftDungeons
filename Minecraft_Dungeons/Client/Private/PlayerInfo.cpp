@@ -34,6 +34,9 @@ HRESULT CPlayerInfo::Update(_float fTimeDelta)
         }
         pSkill->Update(fTimeDelta);
     }
+    if (m_fStats[ENUM_CLASS(STAT::HP)] > m_fStats[ENUM_CLASS(STAT::MAXHP)]) {
+        m_fStats[ENUM_CLASS(STAT::HP)] = m_fStats[ENUM_CLASS(STAT::MAXHP)];
+    }
     return S_OK;
 }
 
@@ -251,11 +254,11 @@ void CPlayerInfo::Swap_ItemSlots(_int iSrcIndex, _int iDestIndex)
 }
 
 HRESULT CPlayerInfo::Initialize() {
-    m_fStats[ENUM_CLASS(STAT::POWER)] = 10;
+    m_fStats[ENUM_CLASS(STAT::POWER)] = 680;
     m_fStats[ENUM_CLASS(STAT::AGILITY)] = 10;
     m_fStats[ENUM_CLASS(STAT::INTELLIGENT)] = 10;
-    m_fStats[ENUM_CLASS(STAT::MAXHP)] = 100;
-    m_fStats[ENUM_CLASS(STAT::HP)] = 90;
+    m_fStats[ENUM_CLASS(STAT::MAXHP)] = 1700;
+    m_fStats[ENUM_CLASS(STAT::HP)] = 1700;
     m_fStats[ENUM_CLASS(STAT::ARMOR)] = 10;
     m_fStats[ENUM_CLASS(STAT::SPEED)] = 2;
     m_fStats[ENUM_CLASS(STAT::RAGE)] = 0;

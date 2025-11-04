@@ -24,6 +24,9 @@ HRESULT CState_Player_Transition::Enter()
 {
 	Enable_State(PLAYER_STATE::TRANSITION);
 	ChangeAnim();
+
+	_uint iSound = SOUND::SD_KIND::PORTAL_DENIED02;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::EFFECT, false, false);
 	return S_OK;
 }
 

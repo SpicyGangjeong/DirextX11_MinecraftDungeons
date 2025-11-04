@@ -54,6 +54,7 @@ private:
 	HRESULT Loading_For_Woods();
 	HRESULT Loading_For_Restart();
 	HRESULT Loading_For_FINAL();
+	HRESULT Loading_For_Sounds();
 
 
 private:

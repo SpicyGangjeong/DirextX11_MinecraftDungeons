@@ -35,6 +35,11 @@ HRESULT CLevel_Loading::Initialize(LEVEL eNextLevelID)
 
 void CLevel_Loading::Update(_float fTimeDelta)
 {
+	if (false == m_bSoundPlayed) {
+		m_bSoundPlayed = true;
+		_uint iSound = SOUND::SD_KIND::UI_LEVELUP00;
+		m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, false, false);
+	}
 	if (true == m_pLoader->isFinished() /*&&
 		m_pGameInstance->Key_Down(DIK_RETURN)*/)
 	{
@@ -90,6 +95,7 @@ void CLevel_Loading::Update(_float fTimeDelta)
 			break;
 		}
 		Capture_TerrainShadow(ShadowDesc);
+		m_pGameInstance->Sound_StopAll();
 		if (FAILED(m_pGameInstance->Change_Level(pairLevel.first))){
 			return;
 		}

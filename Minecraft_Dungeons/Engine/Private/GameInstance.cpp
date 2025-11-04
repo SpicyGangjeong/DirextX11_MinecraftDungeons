@@ -112,6 +112,7 @@ void CGameInstance::Update_Engine(_float fTimeDelta)
 {
 	m_pKey_Manager->Update();
 	m_pMouse_Manager->Update();
+	m_pSound_Manager->Update();
 
 	m_pObject_Manager->Priority_Update(fTimeDelta);
 
@@ -402,7 +403,7 @@ pair<ID3DX11Effect*, vector<ID3D11InputLayout*>*>* CGameInstance::Find_Shader_Ef
 	return m_pAsset_Manager->Find_Shader_Effects(wstrEffectKey);
 }
 
-HRESULT CGameInstance::Load_Sound(SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
+HRESULT CGameInstance::Load_Sound(SOUND::SD_KIND eKind, const _tchar* wstrSoundFilePath, FMOD_MODE eSoundMode)
 {
 	return m_pAsset_Manager->Load_Sound(eKind, wstrSoundFilePath, eSoundMode);
 }
@@ -527,6 +528,10 @@ _bool   CGameInstance::MousePicking_InLocalSpace(const _float3& vPointA, const _
 _bool   CGameInstance::MousePicking_InWorldSpace(const _float3& vPointA, const _float3& vPointB, const _float3& vPointC, _float3& pOut)
 {
 	return m_pMouse_Manager->MousePicking_InWorldSpace(vPointA, vPointB, vPointC, pOut);
+}
+void CGameInstance::Mouse_Render()
+{
+	m_pMouse_Manager->Mouse_Render();
 }
 POINT	CGameInstance::Get_MouseViewPortPos()
 {
@@ -679,6 +684,46 @@ const _float4x4* CGameInstance::Get_ShadowMatricesPtr()
 const SHADOW_LIGHT_DESC* CGameInstance::Get_ShadowDesc()
 {
 	return m_pShadow->Get_ShadowDesc();
+}
+
+void CGameInstance::Sound_Play(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _bool bRepeat, _bool bIgnoreStackingSound, _float fVolume)
+{
+	m_pSound_Manager->Sound_Play(eSoundKind, eSoundChannel, bRepeat, bIgnoreStackingSound, fVolume);
+}
+
+void CGameInstance::Sound_Play_3DPos(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel, _float3& refSpeaker, _float fMin, _float fMax, _bool bRepeat)
+{
+	m_pSound_Manager->Sound_Play_3DPos(eSoundKind, eSoundChannel, refSpeaker, fMin, fMax, bRepeat);
+}
+
+void CGameInstance::Sound_Pause_Channel(SD_CHANNEL_GROUP eSoundChannel, bool bPause)
+{
+	m_pSound_Manager->Sound_Pause_Channel(eSoundChannel, bPause);
+}
+
+void CGameInstance::Sound_Set3DListenerPos(CTransform* pTransform)
+{
+	m_pSound_Manager->Sound_Set3DListenerPos(pTransform);
+}
+
+void CGameInstance::Sound_StopChannel(SD_CHANNEL_GROUP eSoundChannel)
+{
+	m_pSound_Manager->Sound_StopChannel(eSoundChannel);
+}
+
+void CGameInstance::Sound_Stop(SOUND::SD_KIND eSoundKind, SD_CHANNEL_GROUP eSoundChannel)
+{
+	m_pSound_Manager->Sound_Stop(eSoundKind, eSoundChannel);
+}
+
+void CGameInstance::Sound_StopAll()
+{
+	m_pSound_Manager->Sound_StopAll();
+}
+
+void CGameInstance::Sound_SetVolume(SD_CHANNEL_GROUP eSoundChannel, float fVolume)
+{
+	m_pSound_Manager->Sound_SetVolume(eSoundChannel, fVolume);
 }
 
 void CGameInstance::Release_Engine()

@@ -1,8 +1,10 @@
 ﻿#include "pch.h"
 #include "TNT.h"
 #include "HitBox.h"
-
+#include "EffectGroup_TNT.h"
 #include "GameInstance.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
 
 CTNT::CTNT(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
@@ -10,12 +12,17 @@ CTNT::CTNT(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 }
 
 CTNT::CTNT(const CTNT& rhs)
-	: CGameObject(rhs)
+	: CGameObject(rhs),
+	m_pSRV(rhs.m_pSRV)
 {
+	SAFE_ADDREF(m_pSRV);
 }
 
 HRESULT CTNT::Initialize_Prototype()
 {
+	if FAILED(m_pGameInstance->Load_SRV("../Bin/Resources/Models/TNTBox/T_TNTBox0.dds", &m_pSRV)) {
+		return E_FAIL;
+	}
 	return S_OK;
 }
 
@@ -39,10 +46,31 @@ void CTNT::Priority_Update(_float fTimeDelta)
 
 void CTNT::Update(_float fTimeDelta)
 {
+	m_vTextureSwapTimer.x += fTimeDelta;
 	m_fAccumultatedDuration += fTimeDelta;
 	if (m_fMaxDuration <= m_fAccumultatedDuration) {
 		Detonate();
+		Create_Effect();
 	}
+	if (true == m_bWhiteTexture) {
+		m_vWhiteTextureTimer.x += fTimeDelta;
+		if (m_vWhiteTextureTimer.x >= m_vWhiteTextureTimer.y) {
+			m_vWhiteTextureTimer.x = 0.f;
+			m_bWhiteTexture = false;
+		}
+	}
+	else {
+		m_vTextureSwapTimer.x += fTimeDelta;
+		if (m_vTextureSwapTimer.x >= m_vTextureSwapTimer.z) {
+			m_bWhiteTexture = true;
+			m_vTextureSwapTimer.x = 0.f;
+			m_vTextureSwapTimer.z *= 0.5f;
+			if (m_vTextureSwapTimer.z < m_vTextureSwapTimer.y) {
+				m_vTextureSwapTimer.z = m_vTextureSwapTimer.y;
+			}
+		}
+	}
+
 	if (true == m_bThrowned) {
 		if (true == m_bMovable) {
 			{
@@ -75,6 +103,9 @@ void CTNT::Late_Update(_float fTimeDelta)
 
 	_float4* vPos = (_float4*)(m_pTransformCom->Get_WorldMatrixPtr()->m[3]);
 	m_pGameInstance->Add_RenderGroup(RENDER::NONBLEND, this, *vPos, m_pTransformCom->Get_Radius());
+	if (m_bWhiteTexture) {
+		m_pGameInstance->Add_RenderGroup(RENDER::BLUR, this, *vPos, m_pTransformCom->Get_Radius());
+	}
 }
 
 HRESULT CTNT::Render()
@@ -91,8 +122,14 @@ HRESULT CTNT::Render()
 			return E_FAIL;
 		}
 
-		if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
-			return E_FAIL;
+		if (true == m_bWhiteTexture) {
+			if (FAILED(m_pShaderCom->Bind_SRV("g_DiffuseTexture", m_pSRV))) {
+				return E_FAIL;
+			}
+		} else {
+			if (FAILED(m_pModelCom->Bind_Material(i, m_pShaderCom, "g_DiffuseTexture", aiTextureType_DIFFUSE, 0))) {
+				return E_FAIL;
+			}
 		}
 
 		if (FAILED(m_pShaderCom->Begin(ENUM_CLASS(SHADER_PASS_MESH::DEFAULT)))) {
@@ -106,6 +143,11 @@ HRESULT CTNT::Render()
 
 
 	return S_OK;
+}
+
+HRESULT CTNT::Render_Blur()
+{
+	return Render();
 }
 
 void CTNT::Throw(_float3 vDeltaDirection, _uint iCurrentCell, vector<CCell*>* pCells)
@@ -163,10 +205,25 @@ HRESULT CTNT::Bind_ShaderResources()
 	return S_OK;
 }
 
+void CTNT::Create_Effect()
+{
+	CEffectGroup::EFFECTGROUP_DESC Desc = {};
+	Desc.vScale = { 1.f, 1.f, 1.f };
+	Desc.vEulerRadian = { 0.f, 0.f, 0.f };
+	XMStoreFloat3(&Desc.vEulerRadian, m_pTransformCom->Get_RollPitchYawVector());
+	XMStoreFloat3(&Desc.vTranslation, m_pTransformCom->Get_State(STATE::POSITION) + XMVectorSet(0.f, 0.01f, 0.f, 0.f));
+	Desc.fMaximumLifeTime = Desc.fAnimDuration = 1.f;
+	Desc.fPlaySpeed = 1.f;
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CEffectGroup_TNT>(g_iStaticLevel, CURRENT_LEVEL, LAYER_EFFECT, &Desc))) {
+		assert(false);
+	}
+}
 void CTNT::Detonate()
 {
+	_uint iSound = SOUND::SD_KIND::EXPLODE_MULTI00 + m_pGameInstance->Random_Int(0, 4);
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::VOICE, false, false);
 	m_bDead = true;
-	_float fPower = 30.f;
+	_float fPower = 700.f;
 	{
 		CHitBox::HITBOX_DESC HitBoxDesc = {};
 		HitBoxDesc.pInfo.iColliderGroup = ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX);
@@ -225,6 +282,7 @@ void CTNT::Free()
 	SAFE_RELEASE(m_pNavigationCom);
 	SAFE_RELEASE(m_pModelCom);
 	SAFE_RELEASE(m_pShaderCom);
+	SAFE_RELEASE(m_pSRV);
 }
 
 void CTNT::Describe_Entity()

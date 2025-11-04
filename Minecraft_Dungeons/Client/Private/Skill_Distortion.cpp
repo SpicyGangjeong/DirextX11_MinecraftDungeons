@@ -39,8 +39,8 @@ HRESULT CSkill_Distortion::Initialize_Prototype(void* pArg)
 
     m_iKind = SKILLKIND_ACTIVE | SKILLKIND_OTHER_TARGET;
     m_iSerialCode = { 8 }; // 텍스쳐 인덱스에 쓰이는거
-    m_fRemainingCoolTime = { 4.f };
-    m_fInitialCoolTime = { 4.f };
+    m_fRemainingCoolTime = { 7.f };
+    m_fInitialCoolTime = { 7.f };
 
     return S_OK;
 }

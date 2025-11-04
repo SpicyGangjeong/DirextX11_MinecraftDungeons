@@ -3,6 +3,9 @@
 #include "Body_Reaper.h"
 #include "ContainerObject.h"
 #include "FSMPart.h"
+#include "InfoInstance.h"
+#include "PlayerInfo.h"
+
 
 CState_Player_SetBlock::CState_Player_SetBlock(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	:CState_Player(pDevice, pContext)
@@ -23,6 +26,13 @@ HRESULT CState_Player_SetBlock::Enter()
 	Enable_State(PLAYER_STATE::SETBLOCK);
 	ChangeAnim();
 	LookAtMousePos();
+	
+	if (m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER)) > 800.f) {
+		m_pInfoInstance->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER), m_fPowerStat.y);
+	}
+	else {
+		m_pInfoInstance->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::POWER), m_fPowerStat.x);
+	}
 	return S_OK;
 }
 
@@ -34,6 +44,7 @@ HRESULT CState_Player_SetBlock::Update(_float fDeltaTime)
 	if (true == m_pModels[ENUM_CLASS(*m_pStance)]->IsFinishedAnim()) {
 		m_pFSM->ChangeState(IDLE);
 	}
+	m_pInfoInstance->Set_Stat(ENUM_CLASS(CPlayerInfo::STAT::HP), m_pInfoInstance->Get_Stat(ENUM_CLASS(CPlayerInfo::STAT::MAXHP)));
 	return S_OK;
 }
 

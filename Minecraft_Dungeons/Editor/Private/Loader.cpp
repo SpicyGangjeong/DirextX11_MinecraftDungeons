@@ -42,6 +42,7 @@
 #include "EffectGroup_Skeleton_Attacked.h"
 #include "EffectGroup_Valtan_BackBoneGas.h"
 #include "EffectGroup_Zombie_Attacked.h"
+#include "EffectGroup_Valtan_FirePillar.h"
 
 
 CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
@@ -500,6 +501,9 @@ HRESULT CLoader::Loading_For_SkillStudio()
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_AttSpin>(g_iStaticLevel, CEffectGroup_Valtan_AttSpin::Create(m_pDevice, m_pContext)))) {
+		return E_FAIL;
+	}
+	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_Valtan_FirePillar>(g_iStaticLevel, CEffectGroup_Valtan_FirePillar::Create(m_pDevice, m_pContext)))) {
 		return E_FAIL;
 	}
 	if (FAILED(m_pGameInstance->Add_Prototype<CEffectGroup_FireBlock>(g_iStaticLevel, CEffectGroup_FireBlock::Create(m_pDevice, m_pContext)))) {
