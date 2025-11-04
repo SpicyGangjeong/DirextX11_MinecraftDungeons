@@ -1,0 +1,102 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_turtlespec_01'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[2] = Texture2D'fx_j_risingforce_01'
+    ReferencedTextures[3] = Texture2D'fx_l_redmoon_01_cl'
+    ReferencedTextures[4] = Texture2D'fx_f_aura_004_1'
+    ReferencedTextures[5] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[6] = Texture2D'fx_k_fluidtile_01'
+    ReferencedTextures[7] = Texture2D'fx_d_atypical_011'
+}
+Expressions[186] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_25'
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_24'
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_4'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_3'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_8'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_9'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_10'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_11'
+    Expressions[67] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_12'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_13'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_14'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionscalarparameter_15'
+    Expressions[101] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionvectorparameter_5'
+    Expressions[117] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionvectorparameter_6'
+    Expressions[140] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_redmoon_time_04_tr.materialexpressionvectorparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=main_tex, Group=tex }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_l_redmoon_01_cl'
+        Name = main_tex
+        Group = tex
+    }
+}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=tilingy, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=tilingx, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=tilingy, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=tilingx, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=uv_scale_x, Group=uv }
+    CollectedScalarParameters[5] = { Value=1, Name=uv_scale_y, Group=uv }
+    CollectedScalarParameters[6] = { Value=1, Name=mask_intensity, Group=mask_control }
+    CollectedScalarParameters[7] = { Value=0, Name=uv_position_x, Group=uv }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = cricle_rotation
+        Group = mask_control
+    }
+    CollectedScalarParameters[9] = { Value=0, Name=uv_position_y, Group=uv }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0.8
+        Name = mask_hardness
+        Group = mask_control
+    }
+    CollectedScalarParameters[11] = { Value=1, Name=mask_power, Group=mask_control }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=13, G=1.2, B=0.01, A=0.03 }
+        Name = 02.corona.a_uvscale_pan
+        Group = 01_corona
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=7, G=0.9, B=-0.01, A=0.04 }
+        Name = 12.corona.b_uvscale_pan
+        Group = 01_corona
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=3, G=0.7, B=0, A=-0.03 }
+        Name = 22.corona.c_uvscale_pan
+        Group = 01_corona
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

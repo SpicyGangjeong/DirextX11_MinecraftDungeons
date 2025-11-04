@@ -1,0 +1,53 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_risingforce_01'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_070_1'
+    ReferencedTextures[2] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[3] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[4] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[5] = Texture2D'fx_a_noise_003'
+}
+Expressions[118] =
+{
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionscalarparameter_3'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionscalarparameter_4'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionscalarparameter_5'
+    Expressions[108] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionstaticswitchparameter_3'
+    Expressions[109] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionstaticswitchparameter_5'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionscalarparameter_8'
+    Expressions[112] = MaterialExpressionScalarParameter'fx_m.fx_l_po_lightofdestiny_01.materialexpressionscalarparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.2, Name=noise_str2, Group=noise }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.4
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.2
+        Name = vignetting hardness
+        Group = vignetting
+    }
+    CollectedScalarParameters[3] = { Value=0, Name=use3, Group=None }
+    CollectedScalarParameters[4] = { Value=0, Name=use3, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

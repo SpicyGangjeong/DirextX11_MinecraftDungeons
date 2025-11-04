@@ -1,0 +1,60 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_001_n'
+    ReferencedTextures[1] = Texture2D'texture.fx_q_rpms_01'
+}
+Expressions[54] =
+{
+    Expressions[9] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_2'
+    Expressions[16] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_0'
+    Expressions[20] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_5'
+    Expressions[25] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_6'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressiontexturesampleparameter2d_12'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressiontexturesampleparameter2d_13'
+    Expressions[33] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_7'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[46] = MaterialExpressionStaticSwitchParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[51] = MaterialExpressionStaticSwitchParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[53] = MaterialExpressionScalarParameter'bfx_m.bfx_b_pa_dragon_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_noise_001_n'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_c_noise_001_n'
+        Name = normal_tex
+        Group = normal
+    }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.05, Name=intensity, Group=None }
+    CollectedScalarParameters[1] = { Value=-0.5, Name=speed, Group=None }
+    CollectedScalarParameters[2] = { Value=2, Name=normal_tex_tilling, Group=normal }
+    CollectedScalarParameters[3] = { Value=0.5, Name=normal_intensity, Group=normal }
+    CollectedScalarParameters[4] = { Value=0.1, Name=water_wave_speed, Group=water }
+    CollectedScalarParameters[5] = { Value=0, Name=direction, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

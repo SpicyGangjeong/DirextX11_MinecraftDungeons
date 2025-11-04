@@ -1,0 +1,51 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_atypical_011' }
+Expressions[64] =
+{
+    Expressions[0] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressionstaticswitchparameter_6'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressionscalarparameter_13'
+    Expressions[38] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressiontexturesampleparameter2d_1'
+    Expressions[44] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressiontexturesampleparameter2d_3'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressiontexturesampleparameter2d_7'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_circleshine_01_ad_depth.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_011'
+        Name = map_c
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_atypical_011'
+        Name = map_c
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_atypical_011'
+        Name = map_c
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=0.1, Name=radiusgab[0-0.45], Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=depth, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

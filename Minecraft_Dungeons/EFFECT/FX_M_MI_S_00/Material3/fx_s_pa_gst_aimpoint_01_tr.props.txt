@@ -1,0 +1,46 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_y_gbs_03' }
+Expressions[39] =
+{
+    Expressions[1] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_pa_gst_aimpoint_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_pa_gst_aimpoint_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_pa_gst_aimpoint_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_pa_gst_aimpoint_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[38] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_pa_gst_aimpoint_01_tr.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_y_gbs_03'
+        Name = rtex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_y_gbs_03'
+        Name = btex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_y_gbs_03'
+        Name = gtex
+        Group = None
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

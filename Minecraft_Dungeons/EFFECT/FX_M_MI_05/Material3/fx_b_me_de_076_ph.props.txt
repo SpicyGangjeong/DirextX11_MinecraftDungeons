@@ -1,0 +1,61 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_decal_012_n'
+    ReferencedTextures[1] = Texture2D'fx_a_decal_012'
+}
+Expressions[13] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_me_de_076_ph.materialexpressiontexturesampleparameter2d_46'
+    Expressions[2] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_me_de_076_ph.materialexpressiontexturesampleparameter2d_45'
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_b_me_de_076_ph.materialexpressionscalarparameter_27'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_b_me_de_076_ph.materialexpressionscalarparameter_28'
+    Expressions[6] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_b_me_de_076_ph.materialexpressiontexturesampleparameter2d_43'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_b_me_de_076_ph.materialexpressionscalarparameter_26'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_012_n'
+        Name = normaltexture
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_012'
+        Name = opacitytexture
+        Group = opacity
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_decal_012'
+        Name = diffusetexture
+        Group = diffuse_specular
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 100
+        Name = specularpowerdensity
+        Group = specularpower
+    }
+    CollectedScalarParameters[1] = { Value=1.5, Name=speculardensity, Group=specular }
+    CollectedScalarParameters[2] = { Value=0, Name=desaturationvalue, Group=emissive }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

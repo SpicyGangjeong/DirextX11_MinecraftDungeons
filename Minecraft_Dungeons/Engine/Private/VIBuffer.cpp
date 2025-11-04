@@ -10,11 +10,15 @@ CVIBuffer::CVIBuffer(const CVIBuffer& rhs)
 	: CComponent(rhs)
 	, m_pVB(rhs.m_pVB)
 	, m_pIB(rhs.m_pIB)
-	, m_pVertexPosition(rhs.m_pVertexPosition)
+	, m_pVertexPositions(rhs.m_pVertexPositions)
+	, m_pIndices(rhs.m_pIndices)
+	, m_iNumVertexBuffers(rhs.m_iNumVertexBuffers)
 	, m_iNumVertices(rhs.m_iNumVertices)
 	, m_iVertexStride(rhs.m_iVertexStride)
 	, m_iNumIndices(rhs.m_iNumIndices)
 	, m_iIndexStride(rhs.m_iIndexStride)
+	, m_eIndexFormat(rhs.m_eIndexFormat)
+	, m_ePrimitive(rhs.m_ePrimitive)
 {
 	SAFE_ADDREF(m_pVB);
 	SAFE_ADDREF(m_pIB);
@@ -24,7 +28,7 @@ HRESULT CVIBuffer::Bind_Resources()
 {
 	ID3D11Buffer* VertexBuffers[] = {
 		m_pVB,
-	};
+	}; 
 
 	_uint		VertexStrides[] = {
 		m_iVertexStride,
@@ -38,20 +42,6 @@ HRESULT CVIBuffer::Bind_Resources()
 	m_pContext->IASetIndexBuffer(m_pIB, m_eIndexFormat, 0);
 	m_pContext->IASetPrimitiveTopology(m_ePrimitive);
 	
-	D3D11_INPUT_ELEMENT_DESC Elements[] = {
-		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-		{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-	};
-
-	//ID3D11InputLayout* pInputLayout = { nullptr };
-	//m_pDevice->CreateInputLayout(
-	//	Elements,
-	//	2,
-	//	,
-	//	2,
-	//	&pInputLayout
-	//);
-	//m_pContext->IASetInputLayout(pInputLayout);
 
 	return S_OK;
 }
@@ -67,7 +57,8 @@ void CVIBuffer::Free()
 	__super::Free();
 
 	if (false == m_bCloned) {
-		Safe_Delete_Array(m_pVertexPosition);
+		Safe_Delete_Array(m_pVertexPositions);
+		Safe_Delete_Array(m_pIndices);
 	}
 
 	SAFE_RELEASE(m_pVB);

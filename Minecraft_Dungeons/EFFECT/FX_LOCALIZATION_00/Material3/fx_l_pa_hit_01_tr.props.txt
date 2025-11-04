@@ -1,0 +1,75 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'tex.voyagehit.fx_l_hit_01_cl_loc_int'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_006'
+    ReferencedTextures[2] = Texture2D'fx_d_normal_020'
+    ReferencedTextures[3] = Texture2D'fx_m_caustic_001'
+    ReferencedTextures[4] = Texture2D'fx_m_atypical_n_001'
+    ReferencedTextures[5] = Texture2D'fx_e_noise_002'
+}
+Expressions[88] =
+{
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionscalarparameter_1'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionscalarparameter_0'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionscalarparameter_2'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionscalarparameter_3'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionscalarparameter_4'
+    Expressions[82] = MaterialExpressionVectorParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionvectorparameter_0'
+    Expressions[83] = MaterialExpressionTextureSampleParameter2D'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[84] = MaterialExpressionStaticSwitchParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.voyagehit.fx_l_pa_hit_01_tr.materialexpressionstaticswitchparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_atypical_n_001'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_atypical_n_001'
+        Name = normal_tex
+        Group = normal
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.voyagehit.fx_l_hit_01_cl_loc_int'
+        Name = main_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=normal_intensity, Group=normal }
+    CollectedScalarParameters[1] = { Value=1, Name=dissolve, Group=None }
+    CollectedScalarParameters[2] = { Value=1.25, Name=bright, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=dissolve, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=2, G=0.5, B=0.2, A=1 }
+        Name = tex_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

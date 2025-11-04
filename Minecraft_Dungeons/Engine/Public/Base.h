@@ -6,11 +6,13 @@ NS_BEGIN(Engine)
 
 class ENGINE_DLL CBase abstract
 {
+
 protected:
 	CBase();
 	virtual ~CBase() = default;
 
 public:
+	virtual string GetType() const { return "Base"; }
 	_uint AddRef();
 	_uint Release();
 

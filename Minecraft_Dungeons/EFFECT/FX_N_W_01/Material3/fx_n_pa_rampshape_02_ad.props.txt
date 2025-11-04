@@ -1,0 +1,105 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_flowsmoke_01_cl'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_043'
+}
+Expressions[126] =
+{
+    Expressions[13] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_1'
+    Expressions[19] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_4'
+    Expressions[21] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_6'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_0'
+    Expressions[30] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_rampshape_02_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[32] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_1'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_rampshape_02_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_12'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_15'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_14'
+    Expressions[55] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_2'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_11'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_10'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_3'
+    Expressions[65] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_17'
+    Expressions[66] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_18'
+    Expressions[67] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_20'
+    Expressions[68] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_21'
+    Expressions[69] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_rampshape_02_ad.materialexpressiontexturesampleparameter2d_5'
+    Expressions[70] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_19'
+    Expressions[103] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_11'
+    Expressions[115] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_23'
+    Expressions[116] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionstaticswitchparameter_9'
+    Expressions[119] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_20'
+    Expressions[120] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_n_pa_rampshape_02_ad.materialexpressiontexturesampleparameter2d_7'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_19'
+    Expressions[125] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_rampshape_02_ad.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_043'
+        Name = noise_texture
+        Group = noisesetting
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_atypical_043'
+        Name = uvnoise_texture
+        Group = uvnoise
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_j_flowsmoke_01_cl'
+        Name = rampshape_texture
+        Group = rampshape
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = upperemissivetexture
+        Group = rampshape
+    }
+}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=noise_str, Group=noisesetting }
+    CollectedScalarParameters[1] = { Value=0.2, Name=uvnoise_str, Group=uvnoise }
+    CollectedScalarParameters[2] = { Value=1, Name=uvnoise_panspeed, Group=uvnoise }
+    CollectedScalarParameters[3] = { Value=2.5, Name=uvnoise_y_size, Group=uvnoise }
+    CollectedScalarParameters[4] = { Value=1, Name=uvnoise_x_size, Group=uvnoise }
+    CollectedScalarParameters[5] = { Value=1, Name=noise_size, Group=noisesetting }
+    CollectedScalarParameters[6] = { Value=2.5, Name=noise_y_size, Group=noisesetting }
+    CollectedScalarParameters[7] = { Value=1, Name=noise_x_size, Group=noisesetting }
+    CollectedScalarParameters[8] = { Value=1, Name=ramp_str, Group=rampshape }
+    CollectedScalarParameters[9] =
+    {
+        Value = 1
+        Name = upperemissive_bright
+        Group = rampshape
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = emissivetexturecoordinate
+        Group = rampshape
+    }
+    CollectedScalarParameters[11] = { Value=0, Name=bumpoffset, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

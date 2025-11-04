@@ -1,0 +1,14 @@
+Diffuse=sk_gsc_dro_00_d
+Normal=sk_gsc_dro_00_n
+Specular=sk_gsc_dro_00_s
+SpecPower=brdf_beckmann_spec
+Emissive=sk_gsc_dro_00_e
+Other[0]=sk_gsc_dro_00_m
+Other[1]=diffuse
+Other[2]=normal
+Other[3]=spec
+Other[4]=fx_a_ice_003
+Other[5]=hdr07_1
+Other[6]=flat_red
+Other[7]=flat_black
+Other[8]=statefx_default

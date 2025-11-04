@@ -1,0 +1,44 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_003'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_055'
+    ReferencedTextures[2] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[3] = Texture2D'fx_i_environment_001'
+}
+Expressions[71] =
+{
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_circlespace_01_tr.materialexpressionscalarparameter_7'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_circlespace_01_tr.materialexpressionscalarparameter_8'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_o_pa_circlespace_01_tr.materialexpressionscalarparameter_9'
+    Expressions[47] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_o_pa_circlespace_01_tr.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_i_environment_001'
+        Name = space
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=0, Name=21.uv_offset.x, Group=05_uv }
+    CollectedScalarParameters[1] = { Value=0, Name=22.uv_offset.y, Group=05_uv }
+    CollectedScalarParameters[2] = { Value=-50, Name=01.depth, Group=05_uv }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

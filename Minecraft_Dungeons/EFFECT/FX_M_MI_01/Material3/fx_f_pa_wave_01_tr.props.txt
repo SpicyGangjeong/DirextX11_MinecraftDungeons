@@ -1,0 +1,50 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_f_blrot_001'
+    ReferencedTextures[1] = Texture2D'fx_f_shine_001'
+}
+Expressions[118] =
+{
+    Expressions[2] = MaterialExpressionStaticSwitchParameter'fx_m.fx_f_pa_wave_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_wave_01_tr.materialexpressionscalarparameter_0'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_wave_01_tr.materialexpressionscalarparameter_3'
+    Expressions[94] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_wave_01_tr.materialexpressiontexturesampleparameter2d_13'
+    Expressions[104] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_wave_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[117] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_wave_01_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_f_shine_001'
+        Name = mapb
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_f_blrot_001'
+        Name = mapa
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=$$$ $$, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=emissivealphapower, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=$$, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

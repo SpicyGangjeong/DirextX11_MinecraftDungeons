@@ -1,0 +1,94 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_066'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_069_ycl'
+    ReferencedTextures[2] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_108'
+}
+Expressions[53] =
+{
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[29] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressiontexturesampleparameter2d_3'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[33] = MaterialExpressionVectorParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionvectorparameter_0'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionscalarparameter_0'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionscalarparameter_2'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionscalarparameter_5'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionscalarparameter_6'
+    Expressions[51] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_glassbarrier_01_tr.materialexpressionstaticswitchparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = maintex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_atypical_004'
+        Name = maintex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_normal_066'
+        Name = normalmap
+        Group = dissolve
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_d_atypical_108'
+        Name = dissolvemap
+        Group = dissolve
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_d_atypical_069_ycl'
+        Name = highlight_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 10
+        Name = normal_dissolve_tile_u
+        Group = normal
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 10
+        Name = normal_dissolve_tile_v
+        Group = dissolve
+    }
+    CollectedScalarParameters[2] = { Value=1, Name=maintex_tile_u, Group=normal }
+    CollectedScalarParameters[3] = { Value=1, Name=maintex_tile_v, Group=dissolve }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=30, G=5, B=30, A=1 }
+        Name = highlight_color
+        Group = emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

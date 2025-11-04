@@ -1,0 +1,96 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_water_001'
+    ReferencedTextures[1] = Texture2D'fx_i_environment_002'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_110_xcl'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_109_xcl'
+}
+Expressions[160] =
+{
+    Expressions[11] = MaterialExpressionVectorParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionvectorparameter_6'
+    Expressions[23] = MaterialExpressionVectorParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionvectorparameter_7'
+    Expressions[31] = MaterialExpressionVectorParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionvectorparameter_8'
+    Expressions[62] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_14'
+    Expressions[67] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_15'
+    Expressions[105] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_16'
+    Expressions[122] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_17'
+    Expressions[124] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_18'
+    Expressions[148] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_19'
+    Expressions[151] = MaterialExpressionScalarParameter'bfx_m_sys.preset_oceanfence_trn.materialexpressionscalarparameter_27'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1e+07
+        Name = playerposition_x
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1e+07
+        Name = playerposition_y
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[2] = { Value=0.25, Name=01.timescale, Group=03_time }
+    CollectedScalarParameters[3] =
+    {
+        Value = 40
+        Name = 12.x_scale2
+        Group = 05_worldpositonoffset
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.00043
+        Name = 11.x_frequncy
+        Group = 05_worldpositonoffset
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 60
+        Name = 12.x_scale
+        Group = 05_worldpositonoffset
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.0007
+        Name = 12.x_frequncy2
+        Group = 05_worldpositonoffset
+    }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=6, G=12, B=3, A=0.2 }
+        Name = 01.outsidecolor
+        Group = 02_emissive
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.22, G=0.66, B=1, A=0.5 }
+        Name = 03.linecolor
+        Group = 02_emissive
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.22, G=0.66, B=1, A=25 }
+        Name = 02.insidecolor
+        Group = 02_emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

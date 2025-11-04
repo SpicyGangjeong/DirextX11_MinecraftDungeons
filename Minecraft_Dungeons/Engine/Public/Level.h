@@ -13,6 +13,7 @@ protected:
 
 public:
 			_uint	Get_LevelID() const { return m_iID; }
+	virtual _uint	Get_NextLevelID() { return m_iID; } // 로딩레벨일 때만 의미가 있음
 	virtual void	Update(_float fTimeDelta)PURE;
 	virtual HRESULT Render()PURE;
 protected:

@@ -1,0 +1,44 @@
+TwoSided = false
+bDisableDepthTest = true
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_moon_001_cl' }
+Expressions[37] =
+{
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_0'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_4'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_5'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_6'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_7'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_8'
+    Expressions[18] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_1'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_3'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_10'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_h_pa_moon_01_01_ad.materialexpressionscalarparameter_11'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[10] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=uv_scale_x, Group=uv }
+    CollectedScalarParameters[1] = { Value=1, Name=uv_scale_y, Group=uv }
+    CollectedScalarParameters[2] = { Value=0, Name=mask_hardness, Group=mask_control }
+    CollectedScalarParameters[3] = { Value=0, Name=uv_position_x, Group=uv }
+    CollectedScalarParameters[4] = { Value=0, Name=uv_position_y, Group=uv }
+    CollectedScalarParameters[5] = { Value=1, Name=mask_intensity, Group=mask_control }
+    CollectedScalarParameters[6] = { Value=1, Name=mask_power, Group=mask_control }
+    CollectedScalarParameters[7] = { Value=0, Name=mask_hardness, Group=mask_control }
+    CollectedScalarParameters[8] = { Value=0, Name=uv_position_y, Group=uv }
+    CollectedScalarParameters[9] = { Value=0, Name=uv_position_x, Group=uv }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

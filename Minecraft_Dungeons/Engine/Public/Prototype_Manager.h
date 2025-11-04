@@ -1,14 +1,27 @@
 ﻿#pragma once
+
 #include "Transform.h"
-#include "Texture.h"
-#include "Canvas.h"
-#include "Panel.h"
-#include "Text.h"
-#include "Button.h"
+#include "Texture.h"   
 #include "Shader.h"
 #include "VIBuffer_Rect.h"
+#include "Navigation.h"
+#include "VIBuffer_Cube.h"
+#include "UIButton.h"
+#include "UIProgressBar.h"
+#include "Model.h"
+#include "Model_Capture.h"
+#include "Mesh.h"
+#include "Bone.h"
+#include "Animation.h"
+#include "Channel.h"
+#include "VIBuffer_ChunkTerrain.h"
+#include "VIBuffer_Instance_Point.h"
+#include "VIBuffer_CellDot.h"
+#include "Collider.h"
+#include "Trail.h"
 
 NS_BEGIN(Engine)
+class CGameInstance;
 
 class CPrototype_Manager final : public CBase
 {
@@ -44,20 +57,29 @@ public:
 		T* pObject = { nullptr };
 		pObject = CPrototype_Manager::Find_Prototype<T>(_iLevelNumber);
 
-		if (pObject == nullptr)
+
+		if (pObject == nullptr) {
+			_string out = "Failed to Cloned : No_Prototype : ";
+			out.append(typeid(T).name());
+			MessageBox(NULL, CMyTools::ToWstring(out).c_str(), L"System Message", MB_OK);
+
 			return nullptr;
+		}
+
 
 		return dynamic_cast<T*>(pObject->Clone(_pArg, pOwner));
 	}
 private:
-	_uint										m_iLevelNumber = { };
-	ID3D11Device*								m_pDevice = { nullptr };
-	ID3D11DeviceContext*						m_pContext = { nullptr };
-	map<size_t, class CBase*>*					m_pPrototypes = { nullptr };
+	_uint								m_iLevelNumber = { };
+	ID3D11Device*						m_pDevice = { nullptr };
+	ID3D11DeviceContext*				m_pContext = { nullptr };
+	map<size_t, class CBase*>*			m_pPrototypes = { nullptr };
+	CGameInstance*						m_pGameInstance = { nullptr };
 
 private:
 	HRESULT Initialize(_uint iNumLevels);
 	HRESULT Ready_StaticComponents();
+	HRESULT Ready_EngineAssets();
 
 	template<typename T>
 	T* Find_Prototype(_uint _iLevelNumber)

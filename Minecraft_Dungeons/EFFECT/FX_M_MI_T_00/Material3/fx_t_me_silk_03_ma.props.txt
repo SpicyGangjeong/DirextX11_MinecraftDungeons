@@ -1,0 +1,160 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_grid_016'
+    ReferencedTextures[1] = Texture2D'fx_d_atypical_002_1_ycl'
+    ReferencedTextures[2] = Texture2D'fx_m_noise_003'
+    ReferencedTextures[3] = Texture2D'fx_t_silk_02'
+}
+Expressions[119] =
+{
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_me_silk_03_ma.materialexpressiontexturesampleparameter2d_3'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_14'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_15'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_16'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_17'
+    Expressions[51] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_18'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_19'
+    Expressions[53] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_me_silk_03_ma.materialexpressiontexturesampleparameter2d_4'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_20'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_21'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_22'
+    Expressions[90] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_23'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_5'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_7'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_9'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_11'
+    Expressions[103] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_t_me_silk_03_ma.materialexpressiontexturesampleparameter2d_2'
+    Expressions[107] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_26'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_27'
+    Expressions[109] = MaterialExpressionVectorParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionvectorparameter_0'
+    Expressions[118] = MaterialExpressionScalarParameter'fx_m.fx_t_me_silk_03_ma.materialexpressionscalarparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_002_1_ycl'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_noise_003'
+        Name = noise_tex_01
+        Group = uv_noise
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_t_silk_02'
+        Name = emissve_tex_02
+        Group = emissive
+    }
+}
+CollectedScalarParameters[17] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = emissive_tex_01_tile_u
+        Group = emissive
+    }
+    CollectedScalarParameters[1] = { Value=3, Name=emissive_01_pow, Group=emissive }
+    CollectedScalarParameters[2] = { Value=3, Name=emissive_01_str, Group=emissive }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = emissive_tex_01_tile_v
+        Group = emissive
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = emissve_tex_01_move_u
+        Group = emissive
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = noise_tex_01_tile_u
+        Group = uv_noise
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0
+        Name = emissive_tex_01_move_v
+        Group = emissive
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = noise_tex_01_tile_v
+        Group = uv_noise
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = worldpositionoffset_uvscale
+        Group = wpo
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 50
+        Name = worldpositionoffset_bias
+        Group = wpo
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = emissive_tex_02_tile_u
+        Group = emissive
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 1
+        Name = emissive_tex_02_tile_v
+        Group = emissive
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 1
+        Name = emissive_tex_02_move_u
+        Group = emissive
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 1
+        Name = emissive_tex_02_move_v
+        Group = emissive
+    }
+    CollectedScalarParameters[14] = { Value=3, Name=emissive_02_pow, Group=emissive }
+    CollectedScalarParameters[15] = { Value=1, Name=emissive_02_str, Group=emissive }
+    CollectedScalarParameters[16] =
+    {
+        Value = 1
+        Name = emissive_tex_02_move_u_str
+        Group = emissive
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=0.5, B=0.1, A=1 }
+        Name = emissive_02_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

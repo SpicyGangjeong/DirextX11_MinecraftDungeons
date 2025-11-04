@@ -1,0 +1,62 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'screenwaterdropnormal_01'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_009'
+    ReferencedTextures[2] = Texture2D'fx_m_flow_01_n'
+    ReferencedTextures[3] = Texture2D'screenwaterdropnormal_02'
+    ReferencedTextures[4] = Texture2D'fx_d_noise_002'
+}
+Expressions[148] =
+{
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_10'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_11'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_12'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_8'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_9'
+    Expressions[83] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_bardexpost_02.materialexpressiontexturesampleparameter2d_2'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_13'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_1'
+    Expressions[108] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_bardexpost_02.materialexpressiontexturesampleparameter2d_1'
+    Expressions[144] = MaterialExpressionScalarParameter'fx_m.fx_j_bardexpost_02.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_002'
+        Name = shafttexture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_flow_01_n'
+        Name = screennormal
+        Group = None
+    }
+}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[1] = { Value=0.3, Name=wvblur_strength, Group=None }
+    CollectedScalarParameters[2] = { Value=0.2, Name=disort_strenght, Group=None }
+    CollectedScalarParameters[3] = { Value=8, Name=x_coordinate, Group=None }
+    CollectedScalarParameters[4] = { Value=0.45, Name=y_coordinate, Group=None }
+    CollectedScalarParameters[5] = { Value=0.02, Name=zoomvectorpower, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=opacity, Group=None }
+    CollectedScalarParameters[7] = { Value=0.1, Name=bubledisrotstrength, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

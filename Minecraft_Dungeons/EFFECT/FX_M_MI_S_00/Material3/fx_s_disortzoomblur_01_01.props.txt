@@ -1,0 +1,47 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_atypical_043' }
+Expressions[55] =
+{
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_s_disortzoomblur_01_01.materialexpressiontexturesampleparameter2d_0'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_1'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_2'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_3'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_4'
+    Expressions[26] = MaterialExpressionStaticSwitchParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionstaticswitchparameter_0'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_5'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_10'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_s_disortzoomblur_01_01.materialexpressionscalarparameter_6'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_043'
+        Name = blur_texture
+        Group = None
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=8, Name=radial_coordinate, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=zoom_coordinate, Group=None }
+    CollectedScalarParameters[2] = { Value=8, Name=zoom_power, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=time_speed, Group=None }
+    CollectedScalarParameters[4] = { Value=1.25, Name=controltime, Group=None }
+    CollectedScalarParameters[5] = { Value=0.5, Name=mask_radius, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

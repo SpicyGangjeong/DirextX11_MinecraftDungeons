@@ -1,0 +1,73 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_noise_008'
+    ReferencedTextures[1] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_050'
+}
+Expressions[83] =
+{
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[24] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_34'
+    Expressions[25] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_33'
+    Expressions[26] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_32'
+    Expressions[27] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_31'
+    Expressions[28] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_18'
+    Expressions[29] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_19'
+    Expressions[30] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_16'
+    Expressions[31] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_17'
+    Expressions[55] = MaterialExpressionTextureSampleParameter2D'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[58] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_10'
+    Expressions[59] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_9'
+    Expressions[60] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_8'
+    Expressions[61] = MaterialExpressionScalarParameter'notuse.drp.fx_m_pp_disappearstate_03_tr.materialexpressionscalarparameter_4'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_noise_008'
+        Name = uvnoise_tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_noise_008'
+        Name = uvnoise2_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=uvnoise_tex_tile_y, Group=None }
+    CollectedScalarParameters[1] = { Value=3, Name=uvnoise_tex_tile_x, Group=None }
+    CollectedScalarParameters[2] = { Value=0.05, Name=uvnoise_tex_pan_y, Group=None }
+    CollectedScalarParameters[3] = { Value=-0.01, Name=uvnoise_tex_pan_x, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=polarnoise_tex_tile_y, Group=None }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1.5
+        Name = polarnoise_tex_tile_x
+        Group = None
+    }
+    CollectedScalarParameters[6] = { Value=0.1, Name=polarnoise_tex_pan_y, Group=None }
+    CollectedScalarParameters[7] = { Value=0, Name=polarnoise_tex_pan_x, Group=None }
+    CollectedScalarParameters[8] = { Value=1.5, Name=uvnoise2_tex_tile_y, Group=None }
+    CollectedScalarParameters[9] = { Value=2, Name=uvnoise2_tex_tile_x, Group=None }
+    CollectedScalarParameters[10] = { Value=0.2, Name=uvnoise2_tex_pan_y, Group=None }
+    CollectedScalarParameters[11] = { Value=-0.01, Name=uvnoise2_tex_pan_x, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

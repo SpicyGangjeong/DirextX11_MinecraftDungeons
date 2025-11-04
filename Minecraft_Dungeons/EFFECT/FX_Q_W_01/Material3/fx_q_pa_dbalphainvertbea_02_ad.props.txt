@@ -1,0 +1,52 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[1] = Texture2D'fx_g_symbol_13'
+}
+Expressions[29] =
+{
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_q_pa_dbalphainvertbea_02_ad.materialexpressionscalarparameter_0'
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_pa_dbalphainvertbea_02_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_q_pa_dbalphainvertbea_02_ad.materialexpressionscalarparameter_2'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_q_pa_dbalphainvertbea_02_ad.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_g_symbol_13'
+        Name = 01.specmap
+        Group = 05_specullar
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=height, Group=07_additionalalpha }
+    CollectedScalarParameters[1] =
+    {
+        Value = 10
+        Name = 05.specmap_uvscale.x
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 10
+        Name = 06.specmap_uvscale.y
+        Group = 05_specullar
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,101 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_cloud_014_n'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_017'
+    ReferencedTextures[2] = Texture2D'fx_c_cloud_002_cl'
+    ReferencedTextures[3] = Texture2D'fx_a_cloud_005'
+    ReferencedTextures[4] = Texture2D'fx_c_cloud_002_1_cl'
+}
+Expressions[71] =
+{
+    Expressions[34] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionvectorparameter_0'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_2'
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[40] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_7'
+    Expressions[53] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[55] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_8'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_9'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_10'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_11'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionscalarparameter_12'
+    Expressions[69] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_cloudlit_01_tr.materialexpressionstaticswitchparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_cloud_002_cl'
+        Name = clouds_tex
+        Group = tex
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = 06.map
+        Group = 08_uvdistort
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=-0.02, Name=distortion, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=11.direct, Group=05_uv }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.5
+        Name = 05.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = 10.map_d_panning_y
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = 07.map_d_uvscale_r
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = 08.map_d_uvscale_g
+        Group = 08_uvdistort
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = transmissioncolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,37 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_039'
+    ReferencedTextures[1] = Texture2D'fx_k_bubbletile_01'
+    ReferencedTextures[2] = Texture2D'fx_k_auraline_08'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_060_cl'
+    ReferencedTextures[4] = Texture2D'fx_d_gdhf_shadow_01_cl'
+    ReferencedTextures[5] = Texture2D'fx_d_atypical_081_xcl'
+}
+Expressions[173] =
+{
+    Expressions[166] = MaterialExpressionScalarParameter'fx_m.fx_d_de_gdhf_shadow_01.materialexpressionscalarparameter_0'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_m.fx_d_de_gdhf_shadow_01.materialexpressionscalarparameter_2'
+    Expressions[171] = MaterialExpressionScalarParameter'fx_m.fx_d_de_gdhf_shadow_01.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=01.wavestr, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=01.standshadowstr, Group=None }
+    CollectedScalarParameters[2] = { Value=0.3, Name=uvdistort_str, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

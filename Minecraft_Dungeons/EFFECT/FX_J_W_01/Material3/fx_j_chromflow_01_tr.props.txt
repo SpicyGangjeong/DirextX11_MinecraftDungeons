@@ -1,0 +1,115 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_002'
+    ReferencedTextures[1] = Texture2D'fx_i_atypical_03_1'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_031_cl'
+}
+Expressions[107] =
+{
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_106'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_107'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_108'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_109'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_110'
+    Expressions[56] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_chromflow_01_tr.materialexpressiontexturesampleparameter2d_16'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_128'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_129'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_130'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_131'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_135'
+    Expressions[80] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_chromflow_01_tr.materialexpressiontexturesampleparameter2d_37'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_chromflow_01_tr.materialexpressiontexturesampleparameter2d_39'
+    Expressions[82] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_chromflow_01_tr.materialexpressiontexturesampleparameter2d_41'
+    Expressions[83] = MaterialExpressionVectorParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionvectorparameter_1'
+    Expressions[86] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_199'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_200'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_202'
+    Expressions[93] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_chromflow_01_tr.materialexpressiontexturesampleparameter2d_42'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_204'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_205'
+    Expressions[98] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_207'
+    Expressions[99] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_208'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_m.fx_j_chromflow_01_tr.materialexpressionscalarparameter_209'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_atypical_031_cl'
+        Name = mask_tex
+        Group = 03_opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_1'
+        Name = chroma_texture
+        Group = 01_chroma
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_1'
+        Name = chroma_texture
+        Group = 01_chroma
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_1'
+        Name = chroma_texture
+        Group = 01_chroma
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_i_atypical_03_1'
+        Name = opacity_flow_texture
+        Group = 03_opacity
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] = { Value=3, Name=flow_tile_u, Group=02_flow }
+    CollectedScalarParameters[1] = { Value=0.2, Name=flow_bias, Group=02_flow }
+    CollectedScalarParameters[2] = { Value=1, Name=flow_tile_v, Group=02_flow }
+    CollectedScalarParameters[3] = { Value=0, Name=flow_pan_u, Group=02_flow }
+    CollectedScalarParameters[4] = { Value=0, Name=flow_pan_v, Group=02_flow }
+    CollectedScalarParameters[5] = { Value=0, Name=opacity_rot, Group=03_opacity }
+    CollectedScalarParameters[6] = { Value=3, Name=opacity_tile_u, Group=03_opacity }
+    CollectedScalarParameters[7] = { Value=0.8, Name=opacity_tile_v, Group=03_opacity }
+    CollectedScalarParameters[8] = { Value=5, Name=opacity_flow_str, Group=03_opacity }
+    CollectedScalarParameters[9] = { Value=-0.1, Name=opacity_pan_v, Group=03_opacity }
+    CollectedScalarParameters[10] = { Value=0, Name=chrom_pan_u, Group=01_chroma }
+    CollectedScalarParameters[11] = { Value=-0.1, Name=chrom_pan_v, Group=01_chroma }
+    CollectedScalarParameters[12] =
+    {
+        Value = 0
+        Name = chroma_desaturation
+        Group = 01_chroma
+    }
+    CollectedScalarParameters[13] = { Value=2, Name=opacity_flow_pow, Group=03_opacity }
+    CollectedScalarParameters[14] = { Value=1, Name=chrom_flow_str, Group=01_chroma }
+    CollectedScalarParameters[15] = { Value=2, Name=chrom_flow_pow, Group=01_chroma }
+    CollectedScalarParameters[16] = { Value=1, Name=flow_str, Group=02_flow }
+    CollectedScalarParameters[17] = { Value=0, Name=opacity_lerp, Group=03_opacity }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=4, G=0, B=0, A=1 }
+        Name = chrom_str
+        Group = 01_chroma
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

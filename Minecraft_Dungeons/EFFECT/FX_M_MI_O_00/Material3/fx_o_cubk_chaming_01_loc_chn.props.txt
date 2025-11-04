@@ -1,0 +1,49 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_cloud_022'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[2] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[4] = Texture2D'fx_k_fluidtile_01'
+    ReferencedTextures[5] = Texture2D'fx_d_decal_005'
+}
+Expressions[110] =
+{
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_o_cubk_chaming_01_loc_chn.materialexpressionscalarparameter_0'
+    Expressions[108] = MaterialExpressionVectorParameter'fx_m.fx_o_cubk_chaming_01_loc_chn.materialexpressionvectorparameter_0'
+    Expressions[109] = MaterialExpressionVectorParameter'fx_m.fx_o_cubk_chaming_01_loc_chn.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.7, G=0.2, B=3, A=1 }
+        Name = color_01
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=3, G=0.3, B=9, A=1 }
+        Name = color_02
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

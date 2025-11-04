@@ -1,0 +1,55 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_d_normal_083' }
+Expressions[97] =
+{
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flowgravity_01_tr.materialexpressiontexturesampleparameter2d_15'
+    Expressions[45] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flowgravity_01_tr.materialexpressionvectorparameter_7'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flowgravity_01_tr.materialexpressiontexturesampleparameter2d_14'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flowgravity_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_normal_083'
+        Name = 01.map
+        Group = 05_uvdistort
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_normal_083'
+        Name = 01.map
+        Group = 05_uvdistort
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.5
+        Name = 03.distort_str
+        Group = 05_uvdistort
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=2, B=0, A=-0.15 }
+        Name = 02.mapscale__panscale
+        Group = 05_uvdistort
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

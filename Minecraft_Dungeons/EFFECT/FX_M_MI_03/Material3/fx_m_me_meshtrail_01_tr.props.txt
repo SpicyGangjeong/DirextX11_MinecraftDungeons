@@ -1,0 +1,56 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_card_nomipmap_001'
+    ReferencedTextures[1] = Texture2D'fx_a_line_004'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_009'
+}
+Expressions[80] =
+{
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_0'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_1'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_10'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_7'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_6'
+    Expressions[38] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_3'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_2'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_5'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionscalarparameter_4'
+    Expressions[64] = MaterialExpressionVectorParameter'fx_m.fx_m_me_meshtrail_01_tr.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=card_y_coord_power, Group=None }
+    CollectedScalarParameters[1] = { Value=1500, Name=card_y_tile, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=card_x_tile, Group=None }
+    CollectedScalarParameters[3] = { Value=0, Name=card_move_y, Group=None }
+    CollectedScalarParameters[4] = { Value=-0.15, Name=card_move_x, Group=None }
+    CollectedScalarParameters[5] = { Value=13, Name=dissolve_tile_y, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=dissolve_tile_x, Group=None }
+    CollectedScalarParameters[7] = { Value=3, Name=dissolve02_tile_y, Group=None }
+    CollectedScalarParameters[8] = { Value=1, Name=dissolve02_tile_x, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=10, G=2, B=1, A=1 }
+        Name = dissolve_color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

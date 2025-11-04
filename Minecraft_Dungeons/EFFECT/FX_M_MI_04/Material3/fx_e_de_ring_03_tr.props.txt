@@ -1,0 +1,72 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_trail_003_ycl'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_022'
+}
+Expressions[75] =
+{
+    Expressions[2] = MaterialExpressionVectorParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionvectorparameter_1'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_2'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_3'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_4'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_5'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_0'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_1'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_7'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_8'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_10'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_14'
+    Expressions[72] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_16'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_17'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_e_de_ring_03_tr.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[13] =
+{
+    CollectedScalarParameters[0] = { Value=0.1, Name=inner_mask_size, Group=mask }
+    CollectedScalarParameters[1] = { Value=0.5, Name=inner_mask_hardness, Group=mask }
+    CollectedScalarParameters[2] = { Value=2, Name=alpa_power, Group=emissive }
+    CollectedScalarParameters[3] =
+    {
+        Value = 1
+        Name = emissive_tex_tiling
+        Group = emissive
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = emissive_desturation
+        Group = emissive
+    }
+    CollectedScalarParameters[5] = { Value=1, Name=alpha_intensity, Group=emissive }
+    CollectedScalarParameters[6] = { Value=-0.5, Name=noise_tex_paning_x, Group=noise }
+    CollectedScalarParameters[7] = { Value=0.25, Name=noise_tex_paning_y, Group=noise }
+    CollectedScalarParameters[8] = { Value=1, Name=info, Group=01-info }
+    CollectedScalarParameters[9] = { Value=1, Name=noise_tex_tiling_x, Group=noise }
+    CollectedScalarParameters[10] = { Value=1, Name=noise_tex_tiling_y, Group=noise }
+    CollectedScalarParameters[11] = { Value=1, Name=outer_mask_hardness, Group=mask }
+    CollectedScalarParameters[12] = { Value=0.5, Name=outer_mask_size, Group=mask }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1.5, G=1, B=0.8, A=1.5 }
+        Name = emissive_color&intensity
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

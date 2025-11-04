@@ -11,6 +11,9 @@ protected:
 	CComponent(const CComponent& rhs);
 	virtual ~CComponent() = default;
 
+public:
+	virtual HRESULT Render() { return S_OK; }
+
 protected:
 	virtual HRESULT Initialize_Prototype();
 	virtual HRESULT Initialize(void* pArg);

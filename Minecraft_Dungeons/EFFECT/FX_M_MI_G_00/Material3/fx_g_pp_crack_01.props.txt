@@ -1,0 +1,61 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_001'
+    ReferencedTextures[1] = Texture2D'fx_h_brokenglass_01_1'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_045'
+    ReferencedTextures[3] = Texture2D'fx_d_atypical_029'
+}
+Expressions[119] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_g_pp_crack_01.materialexpressionscalarparameter_0'
+    Expressions[6] = MaterialExpressionVectorParameter'fx_m.fx_g_pp_crack_01.materialexpressionvectorparameter_0'
+    Expressions[31] = MaterialExpressionVectorParameter'fx_m.fx_g_pp_crack_01.materialexpressionvectorparameter_1'
+    Expressions[113] = MaterialExpressionVectorParameter'fx_m.fx_g_pp_crack_01.materialexpressionvectorparameter_8'
+    Expressions[115] = MaterialExpressionVectorParameter'fx_m.fx_g_pp_crack_01.materialexpressionvectorparameter_10'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=opacity, Group=None }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.7, G=1, B=2, A=1 }
+        Name = backcolor
+        Group = color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.3, G=0.8, B=2, A=2 }
+        Name = color01
+        Group = color
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.8, G=2, B=5, A=1 }
+        Name = None
+        Group = color
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.8, G=3, B=10, A=1 }
+        Name = edgecolor
+        Group = color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

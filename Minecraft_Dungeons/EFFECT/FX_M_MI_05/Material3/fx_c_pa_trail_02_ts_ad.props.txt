@@ -1,0 +1,83 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_fire_004'
+    ReferencedTextures[1] = Texture2D'fx_a_fluid_007'
+    ReferencedTextures[2] = Texture2D'fx_a_trail_005'
+}
+Expressions[47] =
+{
+    Expressions[27] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressiontexturesampleparameter2d_8'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressionvectorparameter_3'
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressiontexturesampleparameter2d_11'
+    Expressions[40] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressiontexturesampleparameter2d_12'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressiontexturesampleparameter2d_19'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressionscalarparameter_16'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_c_pa_trail_02_ts_ad.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_fluid_007'
+        Name = diffusetexture
+        Group = common
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_trail_005'
+        Name = maskingtexture
+        Group = common
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = dissolveanddistotiont1
+        Group = common
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = dissolveanddistotiont2
+        Group = common
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_fire_004'
+        Name = distotioncombine
+        Group = distotion
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=10, Name=distotiondensity, Group=distotion }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.2
+        Name = maskingtexturedensity
+        Group = common
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.4, G=0.4, B=0, A=0 }
+        Name = dissolveanddistotionuv
+        Group = common
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

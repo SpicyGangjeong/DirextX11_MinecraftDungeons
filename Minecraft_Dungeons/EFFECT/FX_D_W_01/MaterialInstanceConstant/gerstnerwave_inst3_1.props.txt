@@ -1,0 +1,274 @@
+Parent = Material3'gerstner.gerstnerwave_3'
+ScalarParameterValues[24] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 7
+        ParameterName = 01.worldtexture.uvscale
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5000
+        ParameterName = 11.falloff_distance
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = 02.length
+    }
+    ScalarParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.01
+        ParameterName = 03.numwave
+    }
+    ScalarParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.6
+        ParameterName = 04.steepness
+    }
+    ScalarParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = 3
+        ParameterName = 05.peak
+    }
+    ScalarParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = 12.length
+    }
+    ScalarParameterValues[7] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.01
+        ParameterName = 13.numwave
+    }
+    ScalarParameterValues[8] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.7
+        ParameterName = 14.steepness
+    }
+    ScalarParameterValues[9] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 15.peak
+    }
+    ScalarParameterValues[10] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = 22.length
+    }
+    ScalarParameterValues[11] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.01
+        ParameterName = 23.numwave
+    }
+    ScalarParameterValues[12] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.7
+        ParameterName = 24.steepness
+    }
+    ScalarParameterValues[13] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 25.peak
+    }
+    ScalarParameterValues[14] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.15
+        ParameterName = 03.normalmapintensity
+    }
+    ScalarParameterValues[15] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = 11.wavenormalintensity
+    }
+    ScalarParameterValues[16] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = 04.rotation
+    }
+    ScalarParameterValues[17] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.2
+        ParameterName = 06.uvdistortionbynormalmap
+    }
+    ScalarParameterValues[18] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = 10.powerbycamvector
+    }
+    ScalarParameterValues[19] =
+    {
+        ParameterInfo = 
+        ParameterValue = 30
+        ParameterName = 01.depthbiasalpha
+    }
+    ScalarParameterValues[20] =
+    {
+        ParameterInfo = 
+        ParameterValue = 9
+        ParameterName = 25.skyrotation
+    }
+    ScalarParameterValues[21] =
+    {
+        ParameterInfo = 
+        ParameterValue = 3
+        ParameterName = 26.uv.curvature
+    }
+    ScalarParameterValues[22] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.8
+        ParameterName = 10.specularbias
+    }
+    ScalarParameterValues[23] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = 07.foamrangeformcoast
+    }
+}
+TextureParameterValues[4] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_d_normal_070'
+        ParameterName = 01.normaltexturemap
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'tex.floorsky_02'
+        ParameterName = 02.waterphasetexturemap
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'tex.lv_sky_0345_d'
+        ParameterName = 00.skytexturemap
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_c_water_001'
+        ParameterName = 01.foamtexturemap
+    }
+}
+VectorParameterValues[14] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0, G=0.5, B=0.5, A=0.5 }
+        ParameterName = 01.direct(x, y) amplitude(z) speed(a)
+    }
+    VectorParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=-0.2, G=0.5, B=0.5, A=0.1 }
+        ParameterName = 11.direct(x, y) amplitude(z) speed(a)
+    }
+    VectorParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.4, G=1, B=1, A=0.1 }
+        ParameterName = 21.direct(x, y) amplitude(z) speed(a)
+    }
+    VectorParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.3, G=0.1, B=40, A=1 }
+        ParameterName = tilingscale(r) speed(g) amplitude(b) seed(a)
+    }
+    VectorParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.15, G=0.15, B=-0.1, A=0.01 }
+        ParameterName = 02.normalmap_tiling_panning
+    }
+    VectorParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.0317543, G=0.504453, B=0.6, A=0.4 }
+        ParameterName = 01.higherwatercolor
+    }
+    VectorParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.05, G=0.1, B=0.5, A=0.1 }
+        ParameterName = 02.deepwatercolorr
+    }
+    VectorParameterValues[7] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=1, G=0.9, B=0.5, A=100 }
+        ParameterName = 03.surfacecolor
+    }
+    VectorParameterValues[8] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.1, G=1, B=0.8, A=2 }
+        ParameterName = 01.waterphasecolor
+    }
+    VectorParameterValues[9] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.07, G=0.07, B=0, A=0.05 }
+        ParameterName = 03.waterphasetiling_panning
+    }
+    VectorParameterValues[10] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.5, G=0.7, B=1, A=1.5 }
+        ParameterName = 01.skycolor
+    }
+    VectorParameterValues[11] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=5, G=2.5, B=0.9, A=0.25 }
+        ParameterName = 11.specularcolor
+    }
+    VectorParameterValues[12] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.9, G=0.95, B=1, A=0.6 }
+        ParameterName = 01.foamcolor
+    }
+    VectorParameterValues[13] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.3, G=0.3, B=0.2, A=0.2 }
+        ParameterName = 02.foam_tiling_panning
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

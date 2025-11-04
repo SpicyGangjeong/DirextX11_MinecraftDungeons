@@ -1,0 +1,90 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'tex.test_desertmap_n_05'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_005_n'
+    ReferencedTextures[2] = Texture2D'fx_j_desertbg_map_01'
+    ReferencedTextures[3] = Texture2D'fx_j_desertbg_heightmap_01'
+    ReferencedTextures[4] = Texture2D'fx_j_cloud_tile_03'
+}
+Expressions[44] =
+{
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_3'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_2'
+    Expressions[30] = MaterialExpressionVectorParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionvectorparameter_1'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_fakeground_01.materialexpressiontexturesampleparameter2d_4'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_4'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_5'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_fakeground_01.materialexpressiontexturesampleparameter2d_5'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_fakeground_01.materialexpressiontexturesampleparameter2d_6'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_fakeground_01.materialexpressiontexturesampleparameter2d_7'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_pa_fakeground_01.materialexpressiontexturesampleparameter2d_8'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_6'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_7'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_j_pa_fakeground_01.materialexpressionscalarparameter_8'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_j_desertbg_heightmap_01'
+        Name = height_tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_j_desertbg_map_01'
+        Name = diffuse_tex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_j_desertbg_map_01'
+        Name = diffuse_tex
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.test_desertmap_n_05'
+        Name = normal_tex
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_j_cloud_tile_03'
+        Name = heat_tex
+        Group = None
+    }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=2, Name=spec_str, Group=specular }
+    CollectedScalarParameters[1] = { Value=2, Name=spec_pow, Group=specular }
+    CollectedScalarParameters[2] = { Value=1, Name=height_str, Group=None }
+    CollectedScalarParameters[3] = { Value=2, Name=height_pow, Group=None }
+    CollectedScalarParameters[4] = { Value=0.2, Name=heat_str, Group=None }
+    CollectedScalarParameters[5] = { Value=3, Name=opacity_str, Group=None }
+    CollectedScalarParameters[6] = { Value=30, Name=normal_str, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.5, G=-0.5, B=-1, A=1 }
+        Name = spec_dir
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

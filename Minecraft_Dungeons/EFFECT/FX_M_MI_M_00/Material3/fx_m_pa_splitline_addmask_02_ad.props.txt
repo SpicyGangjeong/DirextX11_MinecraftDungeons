@@ -1,0 +1,54 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_atypical_045'
+    ReferencedTextures[1] = Texture2D'fx_a_blankwhite_01'
+}
+Expressions[56] =
+{
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_splitline_addmask_02_ad.materialexpressionscalarparameter_14'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_splitline_addmask_02_ad.materialexpressionscalarparameter_15'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_m_pa_splitline_addmask_02_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_splitline_addmask_02_ad.materialexpressionscalarparameter_16'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_m_pa_splitline_addmask_02_ad.materialexpressionscalarparameter_17'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_blankwhite_01'
+        Name = maskalpha01
+        Group = 1_alpha01
+    }
+}
+CollectedScalarParameters[4] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = 04_alpha01_uoffset
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[1] = { Value=1, Name=02_alpha01_utile, Group=1_alpha01 }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = 05_alpha01_voffset
+        Group = 1_alpha01
+    }
+    CollectedScalarParameters[3] = { Value=1, Name=03_alpha01_vtile, Group=1_alpha01 }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

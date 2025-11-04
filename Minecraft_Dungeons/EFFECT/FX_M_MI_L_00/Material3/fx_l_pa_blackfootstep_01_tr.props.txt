@@ -1,0 +1,38 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_l_footstep02_01' }
+Expressions[16] =
+{
+    Expressions[4] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressionscalarparameter_0'
+    Expressions[9] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[12] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_blackfootstep_01_tr.materialexpressionstaticswitchparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_footstep02_01'
+        Name = tex
+        Group = subtex
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=-20, Name=depthalpha, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

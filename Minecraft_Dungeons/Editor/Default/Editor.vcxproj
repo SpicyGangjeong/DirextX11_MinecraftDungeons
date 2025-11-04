@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{03d303e8-8343-47cd-a574-a4acb766c327}</ProjectGuid>
+    <RootNamespace>Editor</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>../Bin/\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>../Bin/\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>EDITOR_PROJECT;_DEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <LanguageStandard>Default</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>../../EngineSDK/Lib/$(ConfigurationName)/;../ThirdPartyLib/ZLib/$(ConfigurationName)/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Engine.lib;fmod_vc.lib;assimp-vc143-mtd.lib;zlibd.lib;%(AdditionalDependencies);Crypt32.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>EDITOR_PROJECT;NDEBUG;_WINDOWS;%(PreprocessorDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>../../EngineSDK/Inc/;../Public/;../../EngineSDK/Inc/DirectXTK/;../../EngineSDK/Inc/fMod/;../../EngineSDK/Inc/IMGUI/;../../EngineSDK/Inc/FX11/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <LanguageStandard>Default</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>../../EngineSDK/Lib/$(ConfigurationName)/;../ThirdPartyLib/ZLib/$(ConfigurationName)/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Engine.lib;fmod_vc.lib;assimp-vc143-mt.lib;zlib.lib;%(AdditionalDependencies);Crypt32.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\Public\CameraRail.h" />
+    <ClInclude Include="..\Public\Chunk.h" />
+    <ClInclude Include="..\Public\Chunk_Terrain.h" />
+    <ClInclude Include="..\Public\Chunk_Boundary.h" />
+    <ClInclude Include="..\Public\DebugCamera.h" />
+    <ClInclude Include="..\Public\Chunk_Block.h" />
+    <ClInclude Include="..\Public\DummyCamera.h" />
+    <ClInclude Include="..\Public\DummyCube.h" />
+    <ClInclude Include="..\Public\DummyObject.h" />
+    <ClInclude Include="..\Public\Editor_Define.h" />
+    <ClInclude Include="..\Public\Editor_Macro.h" />
+    <ClInclude Include="..\Public\Editor_Struct.h" />
+    <ClInclude Include="..\Public\EffectDummyObject.h" />
+    <ClInclude Include="..\Public\EffectGroup_DanceofFury.h" />
+    <ClInclude Include="..\Public\EffectGroup_Eclipse_Cadenza.h" />
+    <ClInclude Include="..\Public\EffectGroup_Explosion.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="..\Public\EffectGroup_FireBlock.h" />
+    <ClInclude Include="..\Public\EffectGroup_Flamed.h" />
+    <ClInclude Include="..\public\EffectGroup_GlowingBrand.h" />
+    <ClInclude Include="..\Public\EffectGroup_Healed.h" />
+    <ClInclude Include="..\Public\EffectGroup_MobSpawner_Spark.h" />
+    <ClInclude Include="..\Public\EffectGroup_Nightmare.h" />
+    <ClInclude Include="..\Public\EffectGroup_Player_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Portal.h" />
+    <ClInclude Include="..\Public\EffectGroup_RageSpear.h" />
+    <ClInclude Include="..\Public\EffectGroup_Razer.h" />
+    <ClInclude Include="..\Public\EffectGroup_ReviveZone.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowDot.h" />
+    <ClInclude Include="..\Public\EffectGroup_ShadowTrap.h" />
+    <ClInclude Include="..\Public\EffectGroup_SilentSmasher.h" />
+    <ClInclude Include="..\Public\EffectGroup_Skeleton_Attacked.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_AttSpin.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_BackBoneGas.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_FirePillar.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_HammerFall.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_Spin.h" />
+    <ClInclude Include="..\Public\EffectGroup_Valtan_StrikeField.h" />
+    <ClInclude Include="..\Public\EffectGroup_Zombie_Attacked.h" />
+    <ClInclude Include="..\Public\FixedCamera.h" />
+    <ClInclude Include="..\Public\InfoInstance.h" />
+    <ClInclude Include="..\Public\Level_EffectViewer.h" />
+    <ClInclude Include="..\Public\Level_LevelViewer.h" />
+    <ClInclude Include="..\Public\Level_MapViewer.h" />
+    <ClInclude Include="..\Public\Level_Loading.h" />
+    <ClInclude Include="..\Public\Level_Logo.h" />
+    <ClInclude Include="..\Public\Level_ObjectViewer.h" />
+    <ClInclude Include="..\Public\Level_ParticleViewer.h" />
+    <ClInclude Include="..\Public\Level_SkillStudio.h" />
+    <ClInclude Include="..\Public\Loader.h" />
+    <ClInclude Include="..\Public\MainApp.h" />
+    <ClInclude Include="..\Public\Marker.h" />
+    <ClInclude Include="..\Public\ParticleDummyObject.h" />
+    <ClInclude Include="..\Public\SliderCamera.h" />
+    <ClInclude Include="..\Public\Terrain.h" />
+    <ClInclude Include="..\Public\NaviDot.h" />
+    <ClInclude Include="..\Public\nLohmann\json.hpp" />
+    <ClInclude Include="..\Public\TriggerBox.h" />
+    <ClInclude Include="..\Public\ZLib\zconf.h" />
+    <ClInclude Include="..\Public\ZLib\zlib.h" />
+    <ClInclude Include="BlockBitMap.py" />
+    <ClInclude Include="Editor.h" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\Private\CameraRail.cpp" />
+    <ClCompile Include="..\Private\Chunk.cpp" />
+    <ClCompile Include="..\Private\Chunk_Terrain.cpp" />
+    <ClCompile Include="..\Private\Chunk_Boundary.cpp" />
+    <ClCompile Include="..\Private\DebugCamera.cpp" />
+    <ClCompile Include="..\Private\Chunk_Block.cpp" />
+    <ClCompile Include="..\Private\DummyCamera.cpp" />
+    <ClCompile Include="..\Private\DummyCube.cpp" />
+    <ClCompile Include="..\Private\DummyObject.cpp" />
+    <ClCompile Include="..\Private\EffectDummyObject.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_DanceofFury.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Eclipse_Cadenza.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Explosion.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+      </ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+      </ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\Private\EffectGroup_FireBlock.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Flamed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_GlowingBrand.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Healed.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_MobSpawner_Spark.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Nightmare.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Player_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Portal.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_RageSpear.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Razer.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ReviveZone.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowDot.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_ShadowTrap.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_SilentSmasher.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Skeleton_Attacked.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_AttSpin.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_BackBoneGas.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_FirePillar.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_HammerFall.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_Spin.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Valtan_StrikeField.cpp" />
+    <ClCompile Include="..\Private\EffectGroup_Zombie_Attacked.cpp" />
+    <ClCompile Include="..\Private\FixedCamera.cpp" />
+    <ClCompile Include="..\Private\InfoInstance.cpp" />
+    <ClCompile Include="..\Private\Level_EffectViewer.cpp" />
+    <ClCompile Include="..\Private\Level_LevelViewer.cpp" />
+    <ClCompile Include="..\Private\Level_MapViewer.cpp" />
+    <ClCompile Include="..\Private\Level_Loading.cpp" />
+    <ClCompile Include="..\Private\Level_Logo.cpp" />
+    <ClCompile Include="..\Private\Level_ObjectViewer.cpp" />
+    <ClCompile Include="..\Private\Level_ParticleViewer.cpp" />
+    <ClCompile Include="..\Private\Level_SkillStudio.cpp" />
+    <ClCompile Include="..\Private\Loader.cpp" />
+    <ClCompile Include="..\Private\MainApp.cpp" />
+    <ClCompile Include="..\Private\Marker.cpp" />
+    <ClCompile Include="..\Private\ParticleDummyObject.cpp" />
+    <ClCompile Include="..\Private\SliderCamera.cpp" />
+    <ClCompile Include="..\Private\Terrain.cpp" />
+    <ClCompile Include="..\Private\NaviDot.cpp" />
+    <ClCompile Include="..\Private\TriggerBox.cpp" />
+    <ClCompile Include="Editor.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Editor.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Editor.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\Bin\AnimIndex.txt" />
+    <Text Include="ObjectParse.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BlockBitMapHEADER.py" />
+    <None Include="BlockMap.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxAnimMesh.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxCube.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxMesh.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxNorTex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPointParticle.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+    <FxCompile Include="..\Bin\Resources\ShaderFiles\Shader_VtxPosTex.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Effect</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

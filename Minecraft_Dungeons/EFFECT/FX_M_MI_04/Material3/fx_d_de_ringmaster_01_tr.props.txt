@@ -1,0 +1,270 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_f_aura_004_1' }
+Expressions[190] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_140'
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_139'
+    Expressions[7] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_74'
+    Expressions[9] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_76'
+    Expressions[10] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_77'
+    Expressions[13] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_80'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_149'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_147'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_155'
+    Expressions[33] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_152'
+    Expressions[35] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_84'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_153'
+    Expressions[42] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_de_ringmaster_01_tr.materialexpressiontexturesampleparameter2d_13'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_154'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_151'
+    Expressions[47] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_150'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_148'
+    Expressions[49] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_72'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_141'
+    Expressions[60] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_73'
+    Expressions[68] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_131'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_132'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_75'
+    Expressions[88] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_de_ringmaster_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[89] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_16'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_143'
+    Expressions[97] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_142'
+    Expressions[102] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_71'
+    Expressions[105] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_136'
+    Expressions[106] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_70'
+    Expressions[108] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_138'
+    Expressions[109] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_137'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_135'
+    Expressions[116] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_133'
+    Expressions[122] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_5'
+    Expressions[124] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_67'
+    Expressions[126] = MaterialExpressionVectorParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionvectorparameter_8'
+    Expressions[129] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_126'
+    Expressions[131] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_127'
+    Expressions[132] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_66'
+    Expressions[135] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_134'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_130'
+    Expressions[137] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_129'
+    Expressions[138] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_128'
+    Expressions[141] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_64'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_125'
+    Expressions[146] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_124'
+    Expressions[147] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_123'
+    Expressions[148] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_122'
+    Expressions[152] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionstaticswitchparameter_63'
+    Expressions[157] = MaterialExpressionVectorParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionvectorparameter_7'
+    Expressions[159] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_119'
+    Expressions[161] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_117'
+    Expressions[162] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_de_ringmaster_01_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_0'
+    Expressions[169] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_121'
+    Expressions[172] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_120'
+    Expressions[173] = MaterialExpressionScalarParameter'fx_m.fx_d_de_ringmaster_01_tr.materialexpressionscalarparameter_118'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = 06.map
+        Group = 08_uvdistort
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_e_atypical_017_cl'
+        Name = 12.map_c
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_environ_001'
+        Name = 01.specmap
+        Group = 05_specullar
+    }
+}
+CollectedScalarParameters[38] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=96.power, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=2, Name=95.str, Group=01_alpha }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.1
+        Name = 25.map_a_panning_y
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.1
+        Name = 24.map_a_panning_x
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[4] = { Value=1, Name=23.map_a_uvscale_g, Group=01_alpha }
+    CollectedScalarParameters[5] = { Value=1, Name=22.map_a_uvscale_r, Group=01_alpha }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.5
+        Name = 05.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = 08.map_d_uvscale_g
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 1
+        Name = 07.map_d_uvscale_r
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0
+        Name = 10.map_d_panning_y
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[11] = { Value=3, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[12] = { Value=1, Name=22.str, Group=05_uv }
+    CollectedScalarParameters[13] = { Value=3, Name=21.curvature, Group=05_uv }
+    CollectedScalarParameters[14] = { Value=1, Name=14.uvscale.x, Group=01_alpha }
+    CollectedScalarParameters[15] = { Value=0, Name=19.cmap.direct, Group=01_alpha }
+    CollectedScalarParameters[16] = { Value=3, Name=09.power, Group=01_alpha }
+    CollectedScalarParameters[17] = { Value=0, Name=03.hardness, Group=01_alpha }
+    CollectedScalarParameters[18] = { Value=0.5, Name=02.radius, Group=01_alpha }
+    CollectedScalarParameters[19] = { Value=0, Name=07.hardness, Group=01_alpha }
+    CollectedScalarParameters[20] = { Value=0.45, Name=06.radius, Group=01_alpha }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = r : y.pan[1-2]  g : uv_sphery[1-x] b : dissolve[0-1]
+        Group = 00_contents
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 1
+        Name = 92.emissiion_power
+        Group = 02_emission
+    }
+    CollectedScalarParameters[23] = { Value=0, Name=91.desaturation, Group=02_emission }
+    CollectedScalarParameters[24] =
+    {
+        Value = 1
+        Name = 04.map_e_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[25] =
+    {
+        Value = 1
+        Name = 03.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[26] =
+    {
+        Value = 0
+        Name = 06.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[27] =
+    {
+        Value = 0
+        Name = 05.map_e_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[28] =
+    {
+        Value = 1
+        Name = 14.map_e_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[29] =
+    {
+        Value = 1
+        Name = 13.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[30] =
+    {
+        Value = 0
+        Name = 16.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[31] =
+    {
+        Value = 0
+        Name = 15.map_e_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[32] =
+    {
+        Value = 1
+        Name = 08.specmap_power
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[33] =
+    {
+        Value = 0
+        Name = 07.desaturation
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[34] =
+    {
+        Value = 0.5
+        Name = 03.distortionrate
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[35] =
+    {
+        Value = 0.25
+        Name = 02.specmap_str
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[36] =
+    {
+        Value = 1
+        Name = 06.specmap_uvscale.y
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[37] =
+    {
+        Value = 1
+        Name = 05.specmap_uvscale.x
+        Group = 05_specullar
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 93.emissiion_color
+        Group = 02_emission
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=2, G=2, B=2, A=1 }
+        Name = 09.specmap_color
+        Group = 05_specullar
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

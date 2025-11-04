@@ -1,22 +1,49 @@
 ﻿#pragma once
 
 #include <d3d11.h>
+
+#define DIRECTINPUT_VERSION	0x0800
+#include <dinput.h>
+#pragma warning(disable : 4251)
+
 #include <DirectXMath.h>
 #include <DirectXCollision.h>
 #include <d3dcompiler.h>
-#include "DDSTextureLoader.h"
-#include "WICTextureLoader.h"
-#include "d3dx11effect.h"
+
+// DXTK
+#include "DirectXTK/DDSTextureLoader.h"
+#include "DirectXTK/WICTextureLoader.h"
+#include "DirectXTK/VertexTypes.h"
+#include "DirectXTK/PrimitiveBatch.h"
+#include "DirectXTK/Effects.h"
+#include "DirectXTK/SpriteBatch.h"
+#include "DirectXTK/SpriteFont.h"
+
+
+// FX11
+#include "FX11/d3dx11effect.h"
+
+#ifdef EDITOR_PROJECT
+// assimp
+#include "assimp/scene.h"
+#include "assimp/postprocess.h"
+#include "assimp/Importer.hpp" 
+
+#endif // EDITOR_PROJECT
+
 using namespace DirectX;
 
-
+// STL
 #include <vector>
 #include <list>
+#include <array>
 #include <queue>
 #include <map>
 #include <unordered_map>
+#include <unordered_set>
 #include <set>
 #include <algorithm>
+#include <functional>
 #include <string>
 #include <ctime>
 #include <cassert>
@@ -25,22 +52,19 @@ using namespace DirectX;
 
 using namespace std;
 
-
-#include "imgui.h"
-#include "imgui_impl_dx11.h"
-#include "imgui_impl_win32.h"
+// IMGUI
+#include "IMGUI/imgui.h"
+#include "IMGUI/imgui_impl_dx11.h"
+#include "IMGUI/imgui_impl_win32.h"
 #include "tchar.h"
 
-#include "fmod.hpp"
-#include "fmod_errors.h"
+// FMOD
+#include "FMOD/fmod.hpp"
+#include "FMOD/fmod_errors.h"
 using namespace FMOD;
 
 
 
-#define DIRECTINPUT_VERSION	0x0800
-#include <dinput.h>
-
-#pragma warning(disable : 4251)
 
 #ifdef _DEBUG
 

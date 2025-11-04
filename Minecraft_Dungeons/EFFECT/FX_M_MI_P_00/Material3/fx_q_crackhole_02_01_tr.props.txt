@@ -1,0 +1,280 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_environ_008'
+    ReferencedTextures[1] = Texture2D'tex.a_inchente01_emis'
+    ReferencedTextures[2] = Texture2D'fx_d_normal_084_1'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_014'
+    ReferencedTextures[4] = Texture2D'fx_c_cloud_015'
+}
+Expressions[258] =
+{
+    Expressions[8] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_21'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_crackhole_02_01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_1'
+    Expressions[81] = MaterialExpressionVectorParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionvectorparameter_2'
+    Expressions[84] = MaterialExpressionVectorParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionvectorparameter_1'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_2'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_18'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_17'
+    Expressions[93] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_14'
+    Expressions[94] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_15'
+    Expressions[95] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_19'
+    Expressions[96] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_crackhole_02_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[99] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_14'
+    Expressions[101] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_28'
+    Expressions[103] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_13'
+    Expressions[105] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_26'
+    Expressions[107] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_10'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_2'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_189'
+    Expressions[122] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_20'
+    Expressions[123] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_0'
+    Expressions[128] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_19'
+    Expressions[129] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_15'
+    Expressions[134] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_23'
+    Expressions[135] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_8'
+    Expressions[137] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_9'
+    Expressions[148] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[151] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_67'
+    Expressions[152] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_29'
+    Expressions[155] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_71'
+    Expressions[156] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_70'
+    Expressions[157] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_69'
+    Expressions[158] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_68'
+    Expressions[162] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[165] = MaterialExpressionVectorParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionvectorparameter_0'
+    Expressions[167] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_6'
+    Expressions[168] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[171] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_11'
+    Expressions[176] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_30'
+    Expressions[177] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_24'
+    Expressions[178] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_188'
+    Expressions[179] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_187'
+    Expressions[180] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_186'
+    Expressions[181] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_185'
+    Expressions[185] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_184'
+    Expressions[186] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_183'
+    Expressions[187] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_182'
+    Expressions[188] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_181'
+    Expressions[192] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[195] = MaterialExpressionVectorParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionvectorparameter_7'
+    Expressions[197] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_20'
+    Expressions[201] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_21'
+    Expressions[206] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[210] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_132'
+    Expressions[212] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_131'
+    Expressions[213] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_31'
+    Expressions[216] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_13'
+    Expressions[218] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_12'
+    Expressions[220] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_11'
+    Expressions[221] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[227] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_12'
+    Expressions[230] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_10'
+    Expressions[234] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_7'
+    Expressions[240] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_5'
+    Expressions[242] = MaterialExpressionScalarParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionscalarparameter_4'
+    Expressions[253] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[257] = MaterialExpressionVectorParameter'fx_m.fx_q_crackhole_02_01_tr.materialexpressionvectorparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = 05.map_a
+        Group = 01_alpha
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = 05.map_a
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[36] =
+{
+    CollectedScalarParameters[0] = { Value=-0.8, Name=02.depth, Group=03_thickness }
+    CollectedScalarParameters[1] = { Value=1, Name=10.power, Group=01_alpha }
+    CollectedScalarParameters[2] = { Value=10, Name=09.str, Group=01_alpha }
+    CollectedScalarParameters[3] = { Value=5, Name=01.thickness, Group=03_thickness }
+    CollectedScalarParameters[4] = { Value=1, Name=02.curvartuer, Group=05_uv }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0
+        Name = 03.circleradius_offset
+        Group = 05_uv
+    }
+    CollectedScalarParameters[6] = { Value=-30, Name=01.depth, Group=05_uv }
+    CollectedScalarParameters[7] = { Value=0, Name=22.uv_offset.y, Group=05_uv }
+    CollectedScalarParameters[8] = { Value=0, Name=21.uv_offset.x, Group=05_uv }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.25
+        Name = 11.twirl_angle.toradians()
+        Group = 05_uv
+    }
+    CollectedScalarParameters[10] = { Value=0.5, Name=12.twirl_radius, Group=05_uv }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0.5
+        Name = 05.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 1
+        Name = 08.map_d_uvscale_g
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 1
+        Name = 07.map_d_uvscale_r
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 0
+        Name = 10.map_d_panning_y
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[16] = { Value=4, Name=01.lightpower, Group=07_light }
+    CollectedScalarParameters[17] =
+    {
+        Value = 1
+        Name = 08.map_f_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 1
+        Name = 07.map_f_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 0.1
+        Name = 10.map_f_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 0
+        Name = 09.map_f_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = 03.map_e_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 1
+        Name = 02.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[23] =
+    {
+        Value = 0.1
+        Name = 05.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[24] =
+    {
+        Value = 0
+        Name = 04.map_e_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[25] = { Value=1, Name=02.line_power, Group=11_boundry }
+    CollectedScalarParameters[26] =
+    {
+        Value = 20
+        Name = 01.line thickness
+        Group = 11_boundry
+    }
+    CollectedScalarParameters[27] = { Value=5, Name=02.str, Group=06_shadow }
+    CollectedScalarParameters[28] = { Value=2.5, Name=01.power, Group=06_shadow }
+    CollectedScalarParameters[29] =
+    {
+        Value = 2
+        Name = 16.emissiion_str
+        Group = 02_emission
+    }
+    CollectedScalarParameters[30] =
+    {
+        Value = 1
+        Name = 15.emissiion_power
+        Group = 02_emission
+    }
+    CollectedScalarParameters[31] = { Value=0, Name=12.desaturation, Group=02_emission }
+    CollectedScalarParameters[32] = { Value=1, Name=02.curvartuer, Group=05_uv }
+    CollectedScalarParameters[33] =
+    {
+        Value = 0
+        Name = 03.circleradius_offset
+        Group = 05_uv
+    }
+    CollectedScalarParameters[34] =
+    {
+        Value = 0.25
+        Name = 11.twirl_angle.toradians()
+        Group = 05_uv
+    }
+    CollectedScalarParameters[35] = { Value=0.5, Name=12.twirl_radius, Group=05_uv }
+}
+CollectedVectorParameters[5] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = 20.base_color
+        Group = 02_emission
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 19.emission_color
+        Group = 02_emission
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 03.lightcolor
+        Group = 07_light
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 03.linecolor
+        Group = 11_boundry
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=10, G=1, B=1, A=1 }
+        Name = 02_round_color
+        Group = 04_round_emission
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

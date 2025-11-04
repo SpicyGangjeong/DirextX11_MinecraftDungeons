@@ -13,14 +13,17 @@ private:
 
 public:
 	HRESULT Change_Level(class CLevel* pNewLevel);
+	_bool	Check_LevelShouldChange() const;
+	void	Set_LevelToChange();
 	_uint	Get_Current_LevelID();
+	_uint	Get_NextLevelID();
 	void	Update(_float fTimeDelta);
 	HRESULT Render();
 
 private:
 	class CLevel* m_pCurrentLevel = { nullptr };
 	class CGameInstance* m_pGameInstance = { nullptr };
-
+	_bool m_bIsChangeLevel = { false };
 
 public:
 	static CLevel_Manager* Create();

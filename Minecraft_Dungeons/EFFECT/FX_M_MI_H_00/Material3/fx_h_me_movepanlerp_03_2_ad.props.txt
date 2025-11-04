@@ -1,0 +1,48 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_f_shine_005'
+    ReferencedTextures[1] = Texture2D'fx_m_atypical_003'
+    ReferencedTextures[2] = Texture2D'fx_h_noise_001'
+    ReferencedTextures[3] = Texture2D'fx_m_flow_02_n'
+}
+Expressions[82] =
+{
+    Expressions[71] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[72] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_3'
+    Expressions[73] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_7'
+    Expressions[74] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_8'
+    Expressions[76] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_9'
+    Expressions[77] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_11'
+    Expressions[78] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_14'
+    Expressions[79] = MaterialExpressionStaticSwitchParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionstaticswitchparameter_15'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressionscalarparameter_0'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_h_me_movepanlerp_03_2_ad.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_m_atypical_003'
+        Name = texture
+        Group = None
+    }
+}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=6.28, Name=rotation, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

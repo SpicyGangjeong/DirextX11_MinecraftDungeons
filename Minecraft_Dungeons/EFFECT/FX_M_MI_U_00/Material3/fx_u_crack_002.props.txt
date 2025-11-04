@@ -1,0 +1,57 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_decal_013' }
+Expressions[72] =
+{
+    Expressions[4] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_crack_002.materialexpressionstaticswitchparameter_6'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_u_crack_002.materialexpressionscalarparameter_15'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_u_crack_002.materialexpressionscalarparameter_14'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_m.fx_u_crack_002.materialexpressionscalarparameter_13'
+    Expressions[60] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_crack_002.materialexpressionstaticswitchparameter_2'
+    Expressions[63] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_crack_002.materialexpressiontexturesampleparameter2d_13'
+    Expressions[65] = MaterialExpressionStaticSwitchParameter'fx_m.fx_u_crack_002.materialexpressionstaticswitchparameter_4'
+    Expressions[68] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_crack_002.materialexpressiontexturesampleparameter2d_11'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_u_crack_002.materialexpressionscalarparameter_0'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_u_crack_002.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_decal_013'
+        Name = opacitytexture
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_decal_013'
+        Name = diffusetexture
+        Group = diffuse_specular
+    }
+}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=7, Name=cyclenum02, Group=wavering }
+    CollectedScalarParameters[1] = { Value=10, Name=cyclenum01, Group=wavering }
+    CollectedScalarParameters[2] = { Value=0.7, Name=wave amplitude, Group=wavering }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = diffuse_pow
+        Group = diffuse_specular
+    }
+    CollectedScalarParameters[4] = { Value=4, Name=opacity_pow, Group=opacity }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

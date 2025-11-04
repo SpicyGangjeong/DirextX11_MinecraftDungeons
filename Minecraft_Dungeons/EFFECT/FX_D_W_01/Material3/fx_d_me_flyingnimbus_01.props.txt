@@ -1,0 +1,281 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_m_flow_03_n'
+    ReferencedTextures[1] = Texture2D'fx_a_cloud_016'
+}
+Expressions[142] =
+{
+    Expressions[11] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionstaticswitchparameter_41'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_106'
+    Expressions[13] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionstaticswitchparameter_42'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flyingnimbus_01.materialexpressiontexturesampleparameter2d_16'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_110'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_109'
+    Expressions[17] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_108'
+    Expressions[18] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_107'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_111'
+    Expressions[20] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionstaticswitchparameter_44'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_105'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_104'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_103'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_102'
+    Expressions[28] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionvectorparameter_0'
+    Expressions[30] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionvectorparameter_1'
+    Expressions[35] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flyingnimbus_01.materialexpressiontexturesampleparameter2d_29'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flyingnimbus_01.materialexpressiontexturesampleparameter2d_30'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_166'
+    Expressions[39] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_167'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_168'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_169'
+    Expressions[44] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionstaticswitchparameter_56'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_170'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flyingnimbus_01.materialexpressiontexturesampleparameter2d_31'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_171'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_172'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_173'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_174'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_175'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_176'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_177'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_178'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_191'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_192'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_193'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_194'
+    Expressions[73] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_flyingnimbus_01.materialexpressiontexturesampleparameter2d_35'
+    Expressions[77] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_6'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_7'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_8'
+    Expressions[93] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_10'
+    Expressions[95] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_11'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionscalarparameter_12'
+    Expressions[106] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionvectorparameter_2'
+    Expressions[115] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionvectorparameter_3'
+    Expressions[118] = MaterialExpressionVectorParameter'fx_m.fx_d_me_flyingnimbus_01.materialexpressionvectorparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=06.map, Group=08_uvdistort }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_m_flow_03_n'
+        Name = 02.map_normal_out
+        Group = 05_normal
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_m_flow_03_n'
+        Name = 12.map_normal_in
+        Group = 05_normal
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_d_noise_009'
+        Name = 06.map
+        Group = 08_uvdistort
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_a_cloud_016'
+        Name = 01.map_a
+        Group = 01_alpha
+    }
+}
+CollectedScalarParameters[33] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.5
+        Name = 05.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = 08.map_d_uvscale_g
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 1
+        Name = 07.map_d_uvscale_r
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = 10.map_d_panning_y
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[5] = { Value=1, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = 14.map_e_uvscale_g
+        Group = 02_emission
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1
+        Name = 13.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0
+        Name = 16.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0
+        Name = 15.map_e_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0
+        Name = 15.normal_in_panning_x
+        Group = 05_normal
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0
+        Name = 16.normal_in_panning_y
+        Group = 05_normal
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 3
+        Name = 13.normal_in_uvscale_r
+        Group = 05_normal
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 3
+        Name = 14.normal_in_uvscale_g
+        Group = 05_normal
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 0.5
+        Name = 05.distort_str
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[15] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[16] =
+    {
+        Value = 0
+        Name = 10.map_d_panning_y
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[17] =
+    {
+        Value = 1
+        Name = 07.map_d_uvscale_r
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[18] =
+    {
+        Value = 1
+        Name = 08.map_d_uvscale_g
+        Group = 08_uvdistort
+    }
+    CollectedScalarParameters[19] =
+    {
+        Value = 0
+        Name = 05.normal_out_panning_x
+        Group = 05_normal
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 0
+        Name = 06.normal_out_panning_y
+        Group = 05_normal
+    }
+    CollectedScalarParameters[21] =
+    {
+        Value = 1
+        Name = 03.normal_out_uvscale_r
+        Group = 05_normal
+    }
+    CollectedScalarParameters[22] =
+    {
+        Value = 1
+        Name = 04.normal_out_uvscale_g
+        Group = 05_normal
+    }
+    CollectedScalarParameters[23] = { Value=0, Name=04.map_a_panning_x, Group=01_alpha }
+    CollectedScalarParameters[24] = { Value=0, Name=05.map_a_panning_y, Group=01_alpha }
+    CollectedScalarParameters[25] = { Value=1, Name=02.map_a_uvscale_r, Group=01_alpha }
+    CollectedScalarParameters[26] = { Value=1, Name=03.map_a_uvscale_g, Group=01_alpha }
+    CollectedScalarParameters[27] = { Value=1, Name=36.str, Group=01_alpha }
+    CollectedScalarParameters[28] = { Value=1, Name=35.power, Group=01_alpha }
+    CollectedScalarParameters[29] =
+    {
+        Value = 1
+        Name = 91.camvector.alphadissolve
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[30] = { Value=1, Name=92.finalpha, Group=01_alpha }
+    CollectedScalarParameters[31] = { Value=1, Name=31.normal, Group=05_normal }
+    CollectedScalarParameters[32] = { Value=0.1, Name=34.minalpha, Group=01_alpha }
+}
+CollectedVectorParameters[5] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 11.lightcolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.25, G=0.3, B=0.4, A=0.2 }
+        Name = 12.daksidecolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.25, G=0.3, B=0.4, A=0.5 }
+        Name = 15.environmentcolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 02.backcolor
+        Group = 03_color
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 01.frontcolor
+        Group = 03_color
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

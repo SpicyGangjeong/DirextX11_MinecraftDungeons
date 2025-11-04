@@ -1,0 +1,47 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_noise_tile_11'
+    ReferencedTextures[1] = Texture2D'fx_j_cloud_tile_02'
+}
+Expressions[51] =
+{
+    Expressions[13] = MaterialExpressionVectorParameter'fx_m.fx_j_icedecal.materialexpressionvectorparameter_0'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_j_icedecal.materialexpressionscalarparameter_0'
+    Expressions[30] = MaterialExpressionVectorParameter'fx_m.fx_j_icedecal.materialexpressionvectorparameter_1'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_j_icedecal.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=0.01, Name=lerp, Group=None }
+    CollectedScalarParameters[1] = { Value=0.1, Name=end_lerp, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1.125, G=2, B=3.5, A=1 }
+        Name = color_in
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=9, G=11.5, B=13, A=0 }
+        Name = color_out
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

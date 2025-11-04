@@ -1,0 +1,93 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_009'
+    ReferencedTextures[1] = Texture2D'fx_bg_dustpanner_01'
+    ReferencedTextures[2] = Texture2D'fx_d_cloud_032'
+}
+Expressions[132] =
+{
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_9'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_10'
+    Expressions[23] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_11'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_12'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_13'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_14'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_15'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_16'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_17'
+    Expressions[86] = MaterialExpressionVectorParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionvectorparameter_1'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_2'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_3'
+    Expressions[107] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[115] = MaterialExpressionScalarParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionscalarparameter_4'
+    Expressions[116] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_me_clouds_01_tr.materialexpressionstaticswitchparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0
+        Name = 09.map_d_panning_x
+        Group = 2_emission
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 0.01
+        Name = 10.map_d_panning_y
+        Group = 2_emission
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 2
+        Name = 07.map_d_uvscale_r
+        Group = 2_emission
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 2
+        Name = 08.map_d_uvscale_g
+        Group = 2_emission
+    }
+    CollectedScalarParameters[4] = { Value=0, Name=04.map_c_panning_x, Group=1_alpha }
+    CollectedScalarParameters[5] = { Value=0, Name=05.map_c_panning_y, Group=1_alpha }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.15
+        Name = 02.map_c_uvscale_r
+        Group = 1_alpha
+    }
+    CollectedScalarParameters[7] = { Value=0, Name=01.rotateuv, Group=3_uv }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.15
+        Name = 03.map_c_uvscale_g
+        Group = 1_alpha
+    }
+    CollectedScalarParameters[9] = { Value=0, Name=02.shadow_offset, Group=03_shading }
+    CollectedScalarParameters[10] = { Value=0.5, Name=03.noisestr, Group=03_shading }
+    CollectedScalarParameters[11] = { Value=5, Name=str_top, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.0415135, G=0.0428252, B=0.0494335, A=0.5 }
+        Name = 01.ambient color
+        Group = 03_shading
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

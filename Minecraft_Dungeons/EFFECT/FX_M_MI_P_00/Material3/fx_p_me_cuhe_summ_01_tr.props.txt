@@ -1,0 +1,36 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'tex.sk_mn_cuhe_00_n'
+    ReferencedTextures[1] = Texture2D'fx_j_mirnoise_02'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_017'
+}
+Expressions[68] =
+{
+    Expressions[4] = MaterialExpressionStaticSwitchParameter'fx_m.fx_p_me_cuhe_summ_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[16] = MaterialExpressionScalarParameter'fx_m.fx_p_me_cuhe_summ_01_tr.materialexpressionscalarparameter_0'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_p_me_cuhe_summ_01_tr.materialexpressionscalarparameter_2'
+    Expressions[33] = MaterialExpressionStaticSwitchParameter'fx_m.fx_p_me_cuhe_summ_01_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_p_me_cuhe_summ_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=30, Name=edge_str, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=worldpooffset, Group=None }
+    CollectedScalarParameters[2] = { Value=0.1, Name=outline, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

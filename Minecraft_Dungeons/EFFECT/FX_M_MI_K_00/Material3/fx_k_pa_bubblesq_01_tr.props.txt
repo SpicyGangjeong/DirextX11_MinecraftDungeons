@@ -1,0 +1,70 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_bubblen_02'
+    ReferencedTextures[1] = Texture2D'fx_k_liquid_02'
+    ReferencedTextures[2] = Texture2D'fx_e_atypical_019'
+    ReferencedTextures[3] = Texture2D'fx_k_bubbled_02'
+}
+Expressions[39] =
+{
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_0'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_1'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_2'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_3'
+    Expressions[27] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_4'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_5'
+    Expressions[34] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_6'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_7'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressionscalarparameter_8'
+    Expressions[37] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[38] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_bubblesq_01_tr.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_bubbled_02'
+        Name = opacity_tex
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_bubblen_02'
+        Name = normal_tex
+        Group = diff
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_k_liquid_02'
+        Name = diff_tex
+        Group = diff
+    }
+}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=0.07, Name=noise_str, Group=None }
+    CollectedScalarParameters[1] = { Value=2, Name=line_tile, Group=opacity }
+    CollectedScalarParameters[2] = { Value=2, Name=line_pow, Group=opacity }
+    CollectedScalarParameters[3] = { Value=10, Name=distort_str, Group=opacity }
+    CollectedScalarParameters[4] = { Value=0.2, Name=normal_str, Group=diff }
+    CollectedScalarParameters[5] = { Value=-1, Name=diff_vpanner_speed, Group=diff }
+    CollectedScalarParameters[6] = { Value=1, Name=desaturation, Group=diff }
+    CollectedScalarParameters[7] = { Value=3.5, Name=diff_pow, Group=diff }
+    CollectedScalarParameters[8] = { Value=50, Name=diff_str, Group=diff }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

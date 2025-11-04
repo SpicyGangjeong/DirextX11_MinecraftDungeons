@@ -1,0 +1,78 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_k_hawkeyezoom_01' }
+Expressions[52] =
+{
+    Expressions[4] = MaterialExpressionVectorParameter'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressionvectorparameter_5'
+    Expressions[17] = MaterialExpressionVectorParameter'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressionvectorparameter_1'
+    Expressions[20] = MaterialExpressionVectorParameter'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressionvectorparameter_6'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressionscalarparameter_8'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressionscalarparameter_0'
+    Expressions[49] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[50] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[51] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_pa_s_gst_zoom_01_tr.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_hawkeyezoom_01'
+        Name = gtex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_hawkeyezoom_01'
+        Name = rtex
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_k_hawkeyezoom_01'
+        Name = btex
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = opacity
+        Group = donttouchthisparameter
+    }
+    CollectedScalarParameters[1] = { Value=1, Name=gagestr, Group=zoom }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.2, G=0.3, B=1, A=1 }
+        Name = subcolor
+        Group = zoom
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=2, G=3, B=5, A=1 }
+        Name = basecolor
+        Group = zoom
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=3, G=7, B=10, A=1 }
+        Name = gagecolor
+        Group = zoom
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,70 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_atypical_020'
+    ReferencedTextures[1] = Texture2D'fx_c_line_001'
+}
+Expressions[120] =
+{
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_21'
+    Expressions[51] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_22'
+    Expressions[52] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_24'
+    Expressions[54] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_26'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_11'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_12'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_13'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_14'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_15'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_16'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_17'
+    Expressions[63] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_28'
+    Expressions[64] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_30'
+    Expressions[65] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_32'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_22'
+    Expressions[69] = MaterialExpressionScalarParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionscalarparameter_0'
+    Expressions[74] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_1'
+    Expressions[83] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_3'
+    Expressions[93] = MaterialExpressionStaticSwitchParameter'fx_m.fx_m_po_filmnoise_dynamic_01.materialexpressionstaticswitchparameter_5'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[9] =
+{
+    CollectedScalarParameters[0] = { Value=1.5, Name=circleedge hardness, Group=alpha }
+    CollectedScalarParameters[1] = { Value=20, Name=circle radius, Group=alpha }
+    CollectedScalarParameters[2] = { Value=1, Name=noise speed, Group=all }
+    CollectedScalarParameters[3] = { Value=0, Name=channel spread range, Group=all }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.7
+        Name = r channel strength
+        Group = r_channel
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.9
+        Name = g channel strength
+        Group = g_channel
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 1
+        Name = b channel strength
+        Group = b_channel
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=desaturation value, Group=all }
+    CollectedScalarParameters[8] = { Value=1, Name=opacity, Group=alpha }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

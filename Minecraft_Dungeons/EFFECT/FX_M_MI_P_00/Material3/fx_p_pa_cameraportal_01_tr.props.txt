@@ -1,0 +1,67 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_snow_001'
+    ReferencedTextures[1] = Texture2D'tex.lv_matte_d_23b'
+    ReferencedTextures[2] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_017'
+}
+Expressions[131] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_100'
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_102'
+    Expressions[25] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_119'
+    Expressions[28] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_120'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_122'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_121'
+    Expressions[77] = MaterialExpressionVectorParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionvectorparameter_1'
+    Expressions[79] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_4'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_5'
+    Expressions[83] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_6'
+    Expressions[92] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_124'
+    Expressions[129] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_0'
+    Expressions[130] = MaterialExpressionScalarParameter'fx_m.fx_p_pa_cameraportal_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[12] =
+{
+    CollectedScalarParameters[0] = { Value=0.9, Name=fra_hardness, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=2200, Name=fra_distance2, Group=01_alpha }
+    CollectedScalarParameters[2] = { Value=-0.4, Name=flow_pan_v, Group=flow }
+    CollectedScalarParameters[3] = { Value=0, Name=flow_pan_u, Group=flow }
+    CollectedScalarParameters[4] = { Value=1, Name=flow_tile_v, Group=flow }
+    CollectedScalarParameters[5] = { Value=2, Name=flow_tile_u, Group=flow }
+    CollectedScalarParameters[6] = { Value=2, Name=background_str, Group=background }
+    CollectedScalarParameters[7] = { Value=0.7, Name=background_des, Group=background }
+    CollectedScalarParameters[8] = { Value=3, Name=background_pow, Group=background }
+    CollectedScalarParameters[9] =
+    {
+        Value = 100
+        Name = background_satar
+        Group = background
+    }
+    CollectedScalarParameters[10] = { Value=1, Name=coord_u, Group=None }
+    CollectedScalarParameters[11] = { Value=1, Name=coord_v, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=13, G=0, B=0, A=1 }
+        Name = background_color
+        Group = background
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

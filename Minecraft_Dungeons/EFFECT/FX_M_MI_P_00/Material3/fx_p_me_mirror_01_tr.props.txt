@@ -1,0 +1,51 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[1] = Texture2D'fx_l_mirror_sden_02_cl'
+    ReferencedTextures[2] = Texture2D'fx_d_fluid_010'
+}
+Expressions[34] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_p_me_mirror_01_tr.materialexpressionscalarparameter_4'
+    Expressions[4] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_me_mirror_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_me_mirror_01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_p_me_mirror_01_tr.materialexpressionscalarparameter_0'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_p_me_mirror_01_tr.materialexpressionscalarparameter_1'
+    Expressions[33] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p_me_mirror_01_tr.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_l_mirror_sden_02_cl'
+        Name = picture
+        Group = None
+    }
+    CollectedTextureParameters[1] = { Texture=None, Name=refl_map, Group=None }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_d_fluid_010'
+        Name = alpha_map
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=5, Name=alpha_power, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=map_scale, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=alpha_map_power, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

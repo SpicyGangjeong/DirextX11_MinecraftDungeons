@@ -1,0 +1,35 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_normaltile_01'
+    ReferencedTextures[1] = Texture2D'fx_k_auraline_02'
+    ReferencedTextures[2] = Texture2D'fx_k_fluidtile_02'
+}
+Expressions[66] =
+{
+    Expressions[65] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_k_pa_drawtrail_01_tr.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_auraline_02'
+        Name = main_tex
+        Group = diff
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

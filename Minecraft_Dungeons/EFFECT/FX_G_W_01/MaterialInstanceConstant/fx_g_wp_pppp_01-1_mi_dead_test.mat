@@ -1,0 +1,12 @@
+Diffuse=fx_g_fan_test_01
+Normal=normal
+Specular=spec
+SpecPower=brdf_beckmann_spec
+Emissive=fx_g_fan_test_01
+Other[0]=fx_a_noise_013
+Other[1]=diffuse
+Other[2]=fx_a_ice_003
+Other[3]=hdr07_1
+Other[4]=flat_red
+Other[5]=flat_black
+Other[6]=statefx_default

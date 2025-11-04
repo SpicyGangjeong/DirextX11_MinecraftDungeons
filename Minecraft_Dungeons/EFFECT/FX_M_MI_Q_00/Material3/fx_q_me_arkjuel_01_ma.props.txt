@@ -1,0 +1,202 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'tex.cp_ark_01-1_n'
+    ReferencedTextures[1] = Texture2D'fx_d_noise_003'
+    ReferencedTextures[2] = Texture2D'fx_d_atypical_028'
+    ReferencedTextures[3] = Texture2D'tex.ambientreflection_15'
+    ReferencedTextures[4] = Texture2D'tex.spec'
+    ReferencedTextures[5] = Texture2D'tex.cp_ark_01-1_s'
+}
+Expressions[116] =
+{
+    Expressions[4] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_14'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_23'
+    Expressions[6] = MaterialExpressionVectorParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionvectorparameter_9'
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_13'
+    Expressions[10] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_15'
+    Expressions[11] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_12'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_22'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_21'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_27'
+    Expressions[34] = MaterialExpressionVectorParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionvectorparameter_11'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_26'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_58'
+    Expressions[48] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_1'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_0'
+    Expressions[67] = MaterialExpressionVectorParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionvectorparameter_1'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_1'
+    Expressions[74] = MaterialExpressionVectorParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionvectorparameter_0'
+    Expressions[75] = MaterialExpressionVectorParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionvectorparameter_2'
+    Expressions[76] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_0'
+    Expressions[77] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_2'
+    Expressions[78] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_3'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_2'
+    Expressions[81] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_4'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_3'
+    Expressions[86] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionstaticswitchparameter_0'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_5'
+    Expressions[90] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionstaticswitchparameter_1'
+    Expressions[91] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_4'
+    Expressions[94] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_6'
+    Expressions[96] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_7'
+    Expressions[97] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_7'
+    Expressions[100] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionstaticswitchparameter_3'
+    Expressions[101] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_10'
+    Expressions[102] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_q_me_arkjuel_01_ma.materialexpressiontexturesampleparameter2d_8'
+    Expressions[104] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_11'
+    Expressions[106] = MaterialExpressionStaticSwitchParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionstaticswitchparameter_2'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_8'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.fx_q_me_arkjuel_01_ma.materialexpressionscalarparameter_9'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[11] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.spec'
+        Name = texture_specular
+        Group = specular
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.ambientreflection_15'
+        Name = texture_reflection
+        Group = reflection
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.cp_ark_01-1_n'
+        Name = texture_normal
+        Group = normal
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.cp_ark_01-1_s'
+        Name = texture_diffuse
+        Group = diffuse
+    }
+    CollectedTextureParameters[4] = { Texture=None, Name=texture_normal, Group=normal }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_d_atypical_028'
+        Name = insideglowmap_tex
+        Group = insideglow
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'fx_d_noise_003'
+        Name = insidesubmap_tex
+        Group = insideglow
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'fx_d_noise_003'
+        Name = insidesubmap_tex
+        Group = insideglow
+    }
+    CollectedTextureParameters[8] =
+    {
+        Texture = Texture2D'tex.cp_ark_01-1_n'
+        Name = texture_normal_2
+        Group = normal
+    }
+    CollectedTextureParameters[9] =
+    {
+        Texture = Texture2D'tex.cp_ark_01-1_n'
+        Name = texture_normal_2
+        Group = normal
+    }
+    CollectedTextureParameters[10] =
+    {
+        Texture = Texture2D'tex.cp_ark_01-1_n'
+        Name = texture_normal
+        Group = normal
+    }
+}
+CollectedScalarParameters[18] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 0.9
+        Name = reflection_intensity
+        Group = reflection
+    }
+    CollectedScalarParameters[1] = { Value=60, Name=specular_power, Group=specular }
+    CollectedScalarParameters[2] = { Value=3, Name=specular_intensity, Group=specular }
+    CollectedScalarParameters[3] = { Value=3, Name=rimlight_power, Group=rimlight }
+    CollectedScalarParameters[4] = { Value=1, Name=rimlight_intensity, Group=rimlight }
+    CollectedScalarParameters[5] = { Value=1, Name=diffuse_intensity, Group=diffuse }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.55
+        Name = insideglow_refrection
+        Group = insideglow
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 1.5
+        Name = insideglow_bright
+        Group = insideglow
+    }
+    CollectedScalarParameters[8] = { Value=1, Name=submap_coord, Group=insideglow }
+    CollectedScalarParameters[9] = { Value=1, Name=glowmap_coord, Group=insideglow }
+    CollectedScalarParameters[10] = { Value=1, Name=subpanningspeed, Group=insideglow }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0.15
+        Name = subglow_refrection
+        Group = insideglow
+    }
+    CollectedScalarParameters[12] = { Value=1, Name=normal_2_strength, Group=normal }
+    CollectedScalarParameters[13] = { Value=1, Name=normal_1_strength, Group=normal }
+    CollectedScalarParameters[14] = { Value=1, Name=normal_2_strength, Group=normal }
+    CollectedScalarParameters[15] = { Value=1, Name=normal_1_strength, Group=normal }
+    CollectedScalarParameters[16] = { Value=1, Name=fresnal_str, Group=insideglow }
+    CollectedScalarParameters[17] = { Value=1, Name=fresnal_power, Group=insideglow }
+}
+CollectedVectorParameters[5] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = reflection_color
+        Group = reflection
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.17, G=0.17, B=0.25, A=1 }
+        Name = rimlight_color
+        Group = rimlight
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=3, G=0.2, B=0.1, A=1 }
+        Name = insideglow_color
+        Group = insideglow
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=5, G=0.5, B=0.25, A=1 }
+        Name = sub_color
+        Group = insideglow
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=0.1, B=0.15, A=1 }
+        Name = overall_color
+        Group = diffuse
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,69 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_059'
+    ReferencedTextures[1] = Texture2D'fx_l_environment_001'
+}
+Expressions[73] =
+{
+    Expressions[26] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionstaticswitchparameter_2'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_7'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_8'
+    Expressions[34] = MaterialExpressionVectorParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionvectorparameter_1'
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionstaticswitchparameter_3'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_9'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_10'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_11'
+    Expressions[55] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_13'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionscalarparameter_12'
+    Expressions[69] = MaterialExpressionVectorParameter'fx_m.fx_n_me_worldposmove_test_01_op.materialexpressionvectorparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=10, Name=reflection_str, Group=None }
+    CollectedScalarParameters[1] = { Value=3, Name=reflection_power, Group=None }
+    CollectedScalarParameters[2] = { Value=0.1, Name=test4444, Group=None }
+    CollectedScalarParameters[3] = { Value=0.0001, Name=test3333, Group=None }
+    CollectedScalarParameters[4] = { Value=0.0001, Name=test3333, Group=None }
+    CollectedScalarParameters[5] =
+    {
+        Value = 4
+        Name = 06.specmap_uvscale.y
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 4
+        Name = 05.specmap_uvscale.x
+        Group = 05_specullar
+    }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=4, G=3, B=0.8, A=1 }
+        Name = reflection_color
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1.6, G=0.6, B=0.25, A=1 }
+        Name = reflection_color2
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

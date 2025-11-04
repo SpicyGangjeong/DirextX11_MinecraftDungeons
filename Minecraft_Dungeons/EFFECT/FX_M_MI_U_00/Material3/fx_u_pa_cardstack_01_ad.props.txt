@@ -1,0 +1,88 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_bg_clouds'
+    ReferencedTextures[1] = Texture2D'symbol.mar.fx_g_symbol_019_cl'
+    ReferencedTextures[2] = Texture2D'fx_d_symbol_016'
+    ReferencedTextures[3] = Texture2D'fx_c_ice_002'
+}
+Expressions[43] =
+{
+    Expressions[7] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_cardstack_01_ad.materialexpressiontexturesampleparameter2d_4'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_u_pa_cardstack_01_ad.materialexpressionscalarparameter_1'
+    Expressions[14] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_cardstack_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[22] = MaterialExpressionVectorParameter'fx_m.fx_u_pa_cardstack_01_ad.materialexpressionvectorparameter_3'
+    Expressions[27] = MaterialExpressionVectorParameter'fx_m.fx_u_pa_cardstack_01_ad.materialexpressionvectorparameter_1'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_u_pa_cardstack_01_ad.materialexpressionscalarparameter_0'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_cardstack_01_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[34] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_cardstack_01_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_u_pa_cardstack_01_ad.materialexpressionscalarparameter_3'
+    Expressions[41] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_u_pa_cardstack_01_ad.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[5] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_ice_002'
+        Name = opacitytex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_symbol_016'
+        Name = emissivetex_02
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'symbol.mar.fx_g_symbol_019_cl'
+        Name = maintex_02
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'symbol.mar.fx_g_symbol_019_cl'
+        Name = maintex_01
+        Group = None
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_bg_clouds'
+        Name = emissivetex_01
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=8, Name=transition num, Group=None }
+    CollectedScalarParameters[1] = { Value=0.8, Name=maintexstr, Group=main }
+    CollectedScalarParameters[2] = { Value=0.5, Name=desaturation, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=4, B=6, A=1 }
+        Name = pixelatecolor
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.7, G=1.2, B=2, A=1 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

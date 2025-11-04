@@ -1,0 +1,295 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'texture.fx_d_ocnnormal_02'
+    ReferencedTextures[1] = Texture2D'texture.fx_d_ocnnormal_03'
+    ReferencedTextures[2] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[4] = Texture2D'tex.lv_sky_0347_d'
+    ReferencedTextures[5] = Texture2D'tex.floorcloud_02_d'
+    ReferencedTextures[6] = Texture2D'texture.fx_d_ocnfoam_02'
+    ReferencedTextures[7] = Texture2D'texture.fx_d_ocnfoam_01'
+}
+Expressions[373] =
+{
+    Expressions[5] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_119'
+    Expressions[7] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_118'
+    Expressions[9] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_122'
+    Expressions[12] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_55'
+    Expressions[18] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_121'
+    Expressions[21] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_54'
+    Expressions[28] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_116'
+    Expressions[31] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_53'
+    Expressions[37] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_113'
+    Expressions[40] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_51'
+    Expressions[69] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_127'
+    Expressions[80] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_111'
+    Expressions[91] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_63'
+    Expressions[132] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_112'
+    Expressions[148] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_1'
+    Expressions[158] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_67'
+    Expressions[177] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_117'
+    Expressions[179] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_0'
+    Expressions[182] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_96'
+    Expressions[190] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_2'
+    Expressions[193] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_4'
+    Expressions[196] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_126'
+    Expressions[198] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_21'
+    Expressions[207] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_59'
+    Expressions[212] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_58'
+    Expressions[218] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_6'
+    Expressions[221] = MaterialExpressionTextureSampleParameter2D'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressiontexturesampleparameter2d_9'
+    Expressions[224] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_37'
+    Expressions[233] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_4'
+    Expressions[241] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_36'
+    Expressions[243] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_35'
+    Expressions[248] = MaterialExpressionTextureSampleParameter2D'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressiontexturesampleparameter2d_13'
+    Expressions[251] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_3'
+    Expressions[252] = MaterialExpressionTextureSampleParameter2D'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressiontexturesampleparameter2d_8'
+    Expressions[259] = MaterialExpressionTextureSampleParameter2D'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressiontexturesampleparameter2d_11'
+    Expressions[264] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_57'
+    Expressions[271] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_5'
+    Expressions[273] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_131'
+    Expressions[282] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_13'
+    Expressions[293] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_7'
+    Expressions[300] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_12'
+    Expressions[315] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_52'
+    Expressions[321] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_98'
+    Expressions[333] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_114'
+    Expressions[355] = MaterialExpressionScalarParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionscalarparameter_5'
+    Expressions[357] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_1'
+    Expressions[368] = MaterialExpressionVectorParameter'gerstnerwavetest.preset_gerstnerwave-test_trn.materialexpressionvectorparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.floorcloud_02_d'
+        Name = 02.waterphasetexturemap
+        Group = 12_underwater
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.floorcloud_02_d'
+        Name = 02.waterphasetexturemap
+        Group = 12_underwater
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.floorcloud_02_d'
+        Name = 02.waterphasetexturemap
+        Group = 12_underwater
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'tex.floorcloud_02_d'
+        Name = 02.waterphasetexturemap
+        Group = 12_underwater
+    }
+}
+CollectedScalarParameters[28] =
+{
+    CollectedScalarParameters[0] = { Value=1.2, Name=94.steepness, Group=99_wave_main }
+    CollectedScalarParameters[1] = { Value=0.05, Name=93.numwave, Group=99_wave_main }
+    CollectedScalarParameters[2] = { Value=2, Name=32.length, Group=99_wave_main }
+    CollectedScalarParameters[3] = { Value=3, Name=22.length, Group=99_wave_main }
+    CollectedScalarParameters[4] = { Value=4, Name=12.length, Group=99_wave_main }
+    CollectedScalarParameters[5] = { Value=5, Name=02.length, Group=99_wave_main }
+    CollectedScalarParameters[6] =
+    {
+        Value = 15000
+        Name = 03.distance
+        Group = 00_generalset
+    }
+    CollectedScalarParameters[7] =
+    {
+        Value = 0.2
+        Name = 02.farwavenormal_intemsity
+        Group = 06_displacement
+    }
+    CollectedScalarParameters[8] =
+    {
+        Value = 0.1
+        Name = 12.middlenormal_intemsity
+        Group = 06_displacement
+    }
+    CollectedScalarParameters[9] =
+    {
+        Value = 0.01
+        Name = 14.middlenormal_uvdistortion
+        Group = 06_displacement
+    }
+    CollectedScalarParameters[10] =
+    {
+        Value = 1
+        Name = 99.wholenormal_intemsity
+        Group = 06_displacement
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 10
+        Name = 01.screen_distortion_intensity
+        Group = 04_distortion
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = -100
+        Name = 13.depthbiasalpha
+        Group = 05_opacity
+    }
+    CollectedScalarParameters[13] = { Value=0.1, Name=05.minalpha, Group=05_opacity }
+    CollectedScalarParameters[14] = { Value=1, Name=04.opacity_power, Group=05_opacity }
+    CollectedScalarParameters[15] =
+    {
+        Value = -100
+        Name = 03.deepdepthbiasalpha
+        Group = 05_opacity
+    }
+    CollectedScalarParameters[16] = { Value=1, Name=01.opacity, Group=05_opacity }
+    CollectedScalarParameters[17] =
+    {
+        Value = 0.2
+        Name = 06.uvdistortionbynormalmap
+        Group = 12_underwater
+    }
+    CollectedScalarParameters[18] = { Value=1, Name=04.rotation, Group=12_underwater }
+    CollectedScalarParameters[19] =
+    {
+        Value = -5
+        Name = 21.bumpoffset
+        Group = 12_underwater
+    }
+    CollectedScalarParameters[20] =
+    {
+        Value = 0.2
+        Name = 05.uvdistortionbytexturemap
+        Group = 12_underwater
+    }
+    CollectedScalarParameters[21] = { Value=0, Name=02.skydesaturation, Group=14_sky }
+    CollectedScalarParameters[22] = { Value=3, Name=26.uv.curvature, Group=14_sky }
+    CollectedScalarParameters[23] = { Value=0, Name=25.skyrotation, Group=14_sky }
+    CollectedScalarParameters[24] =
+    {
+        Value = 0
+        Name = 24.skyrelectionoffset
+        Group = 14_sky
+    }
+    CollectedScalarParameters[25] =
+    {
+        Value = 3
+        Name = 03.farglitterdissolve
+        Group = 10_glitter
+    }
+    CollectedScalarParameters[26] =
+    {
+        Value = 50
+        Name = 02.nearglitterdissolve
+        Group = 10_glitter
+    }
+    CollectedScalarParameters[27] = { Value=0.5, Name=01.foamamount, Group=08_foam }
+}
+CollectedVectorParameters[15] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=-1, G=-1, B=0.5, A=0.1 }
+        Name = 31.direct(x, y) amplitude(z) speed(a)
+        Group = 99_wave_main
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=-1, G=1, B=1, A=0.1 }
+        Name = 21.direct(x, y) amplitude(z) speed(a)
+        Group = 99_wave_main
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=-0.5, B=2, A=0.15 }
+        Name = 11.direct(x, y) amplitude(z) speed(a)
+        Group = 99_wave_main
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=0.1, B=3, A=0.15 }
+        Name = 01.direct(x, y) amplitude(z) speed(a)
+        Group = 99_wave_main
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=1, G=1, B=0.01, A=0.01 }
+        Name = 03.farnormalmap_tiling_panning
+        Group = 06_displacement
+    }
+    CollectedVectorParameters[5] =
+    {
+        Value = { R=0.3, G=0.3, B=0.03, A=0.03 }
+        Name = 13.midnormalmap_tiling_panning
+        Group = 06_displacement
+    }
+    CollectedVectorParameters[6] =
+    {
+        Value = { R=0.222113, G=0.574808, B=0.6, A=1 }
+        Name = 11.colorenvironment
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[7] =
+    {
+        Value = { R=0.15, G=0.57, B=0.6, A=1 }
+        Name = 02.color_high
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[8] =
+    {
+        Value = { R=0.0169067, G=0.0995246, B=0.143641, A=20 }
+        Name = 01.color_waterphase
+        Group = 12_underwater
+    }
+    CollectedVectorParameters[9] =
+    {
+        Value = { R=0.01, G=0.01, B=0.01, A=0 }
+        Name = 03.waterphasetiling_panning
+        Group = 12_underwater
+    }
+    CollectedVectorParameters[10] =
+    {
+        Value = { R=0.0169067, G=0.0995246, B=0.143641, A=0.5 }
+        Name = 01.color_low
+        Group = 07_ocean
+    }
+    CollectedVectorParameters[11] =
+    {
+        Value = { R=1, G=1, B=1, A=5 }
+        Name = 02.skycolor
+        Group = 14_sky
+    }
+    CollectedVectorParameters[12] =
+    {
+        Value = { R=1.2, G=0.9, B=0.8, A=20 }
+        Name = 01.glittercolor
+        Group = 10_glitter
+    }
+    CollectedVectorParameters[13] =
+    {
+        Value = { R=1, G=0.95, B=0.9, A=1 }
+        Name = 02.color_foam
+        Group = 08_foam
+    }
+    CollectedVectorParameters[14] =
+    {
+        Value = { R=0.8, G=0.8, B=-0.03, A=-0.03 }
+        Name = 03.foam_tiling_panning
+        Group = 08_foam
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

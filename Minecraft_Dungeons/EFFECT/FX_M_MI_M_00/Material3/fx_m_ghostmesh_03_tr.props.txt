@@ -1,0 +1,48 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_noise_030'
+    ReferencedTextures[1] = Texture2D'fx_m_noise_001'
+    ReferencedTextures[2] = Texture2D'fx_m_flow_04_n'
+}
+Expressions[85] =
+{
+    Expressions[10] = MaterialExpressionScalarParameter'fx_mi.fx_m_ghostmesh_03_tr.materialexpressionscalarparameter_9'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_mi.fx_m_ghostmesh_03_tr.materialexpressionscalarparameter_7'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_mi.fx_m_ghostmesh_03_tr.materialexpressionscalarparameter_5'
+    Expressions[24] = MaterialExpressionScalarParameter'fx_mi.fx_m_ghostmesh_03_tr.materialexpressionscalarparameter_4'
+    Expressions[26] = MaterialExpressionScalarParameter'fx_mi.fx_m_ghostmesh_03_tr.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = twist_speed_02
+        Group = vertex_shader
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 8
+        Name = twist_count_02
+        Group = vertex_shader
+    }
+    CollectedScalarParameters[2] = { Value=1, Name=twist_speed, Group=vertex_shader }
+    CollectedScalarParameters[3] = { Value=4, Name=twist_count, Group=vertex_shader }
+    CollectedScalarParameters[4] = { Value=3, Name=twist_str, Group=vertex_shader }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

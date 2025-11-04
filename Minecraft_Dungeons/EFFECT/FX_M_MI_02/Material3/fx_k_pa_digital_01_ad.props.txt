@@ -1,0 +1,42 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_noise_008'
+    ReferencedTextures[1] = Texture2D'fx_l_environment_001'
+    ReferencedTextures[2] = Texture2D'fx_c_atypical_009'
+    ReferencedTextures[3] = Texture2D'fx_b_atypical_004'
+}
+Expressions[123] =
+{
+    Expressions[57] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_digital_01_ad.materialexpressionscalarparameter_3'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_digital_01_ad.materialexpressionscalarparameter_4'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_k_pa_digital_01_ad.materialexpressionscalarparameter_5'
+    Expressions[79] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_digital_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[80] = MaterialExpressionStaticSwitchParameter'fx_m.fx_k_pa_digital_01_ad.materialexpressionstaticswitchparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = polar_tiling
+        Group = polarcoordinate
+    }
+    CollectedScalarParameters[1] = { Value=0.3, Name=bias, Group=polarcoordinate }
+    CollectedScalarParameters[2] = { Value=1, Name=polar_scale, Group=polarcoordinate }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

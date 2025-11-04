@@ -18,9 +18,9 @@ HRESULT CVIBuffer_Rect::Initialize_Prototype()
 	m_iVertexStride = sizeof(VTXPOSTEX);
 
 	m_iNumIndices = 6;
-	m_iIndexStride = 2;
+	m_iIndexStride = 4;
 
-	m_eIndexFormat = DXGI_FORMAT_R16_UINT;
+	m_eIndexFormat = DXGI_FORMAT_R32_UINT;
 	m_ePrimitive = D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 #pragma region VTX_BUFFER
@@ -33,18 +33,18 @@ HRESULT CVIBuffer_Rect::Initialize_Prototype()
 	VBDesc.StructureByteStride = m_iVertexStride;
 
 	VTXPOSTEX* pVertices = new VTXPOSTEX[m_iNumVertices]{};
-	m_pVertexPosition = new _float3[m_iNumIndices]{};
+	m_pVertexPositions = new _float3[m_iNumIndices]{};
 
-	m_pVertexPosition[0] = pVertices[0].vPosition = _float3(-0.5f, 0.5f, 0.f);
+	m_pVertexPositions[0] = pVertices[0].vPosition = _float3(-0.5f, 0.5f, 0.f);
 	pVertices[0].vTexcoord = _float2(0.0f, 0.0f);
 
-	m_pVertexPosition[1] = pVertices[1].vPosition = _float3(0.5f, 0.5f, 0.f);
+	m_pVertexPositions[1] = pVertices[1].vPosition = _float3(0.5f, 0.5f, 0.f);
 	pVertices[1].vTexcoord = _float2(1.0f, 0.0f);
 
-	m_pVertexPosition[2] = pVertices[2].vPosition = _float3(0.5f, -0.5f, 0.f);
+	m_pVertexPositions[2] = pVertices[2].vPosition = _float3(0.5f, -0.5f, 0.f);
 	pVertices[2].vTexcoord = _float2(1.0f, 1.0f);
 
-	m_pVertexPosition[3] = pVertices[3].vPosition = _float3(-0.5f, -0.5f, 0.f);
+	m_pVertexPositions[3] = pVertices[3].vPosition = _float3(-0.5f, -0.5f, 0.f);
 	pVertices[3].vTexcoord = _float2(0.0f, 1.0f);
 
 	D3D11_SUBRESOURCE_DATA InitialVBDate{};

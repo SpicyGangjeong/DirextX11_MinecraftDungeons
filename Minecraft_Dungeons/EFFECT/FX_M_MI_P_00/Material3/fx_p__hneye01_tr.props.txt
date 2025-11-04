@@ -1,0 +1,88 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_environ_008'
+    ReferencedTextures[1] = Texture2D'tex.ambientlightsample09'
+    ReferencedTextures[2] = Texture2D'tex.mn_cdkfe_00_e_2'
+    ReferencedTextures[3] = Texture2D'fx_a_noise_014'
+}
+Expressions[155] =
+{
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p__hneye01_tr.materialexpressiontexturesampleparameter2d_6'
+    Expressions[39] = MaterialExpressionVectorParameter'fx_m.fx_p__hneye01_tr.materialexpressionvectorparameter_3'
+    Expressions[91] = MaterialExpressionVectorParameter'fx_m.fx_p__hneye01_tr.materialexpressionvectorparameter_0'
+    Expressions[95] = MaterialExpressionVectorParameter'fx_m.fx_p__hneye01_tr.materialexpressionvectorparameter_2'
+    Expressions[131] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p__hneye01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[132] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_p__hneye01_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[133] = MaterialExpressionVectorParameter'fx_m.fx_p__hneye01_tr.materialexpressionvectorparameter_1'
+    Expressions[134] = MaterialExpressionScalarParameter'fx_m.fx_p__hneye01_tr.materialexpressionscalarparameter_0'
+    Expressions[136] = MaterialExpressionScalarParameter'fx_m.fx_p__hneye01_tr.materialexpressionscalarparameter_1'
+    Expressions[137] = MaterialExpressionScalarParameter'fx_m.fx_p__hneye01_tr.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_environ_008'
+        Name = round_noise_tex
+        Group = 01_outline
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'tex.mn_cdkfe_00_e_2'
+        Name = eyes_pupil_tex
+        Group = 03_pupil
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.ambientlightsample09'
+        Name = refl_tex
+        Group = 02_reflection
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=0.002, Name=eyes_shake, Group=03_pupil }
+    CollectedScalarParameters[1] = { Value=1, Name=shake_speed, Group=03_pupil }
+    CollectedScalarParameters[2] = { Value=0.5, Name=outline_noise, Group=01_outline }
+}
+CollectedVectorParameters[4] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=0.5, B=0.5, A=1 }
+        Name = round_color
+        Group = 01_outline
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.1, G=0.03, B=0.1, A=1 }
+        Name = 02_eye_color
+        Group = 02_scler
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=0.2, B=0.2, A=0.3 }
+        Name = 02_eye_color02
+        Group = 02_scler
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=0.3, G=0.3, B=0.3, A=1 }
+        Name = refl_color
+        Group = 02_reflection
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

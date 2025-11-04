@@ -1,0 +1,29 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_o_ptck_alpha_03' }
+Expressions[59] =
+{
+    Expressions[0] = MaterialExpressionScalarParameter'fx_m.fx_w_pa_hitarea_01_tr.materialexpressionscalarparameter_91'
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_w_pa_hitarea_01_tr.materialexpressionscalarparameter_90'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_w_pa_hitarea_01_tr.materialexpressionscalarparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.25
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=fan_hardness, Group=fanshape }
+    CollectedScalarParameters[1] = { Value=0.25, Name=angle, Group=fanshape }
+    CollectedScalarParameters[2] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

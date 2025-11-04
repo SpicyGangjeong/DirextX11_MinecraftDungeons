@@ -16,16 +16,18 @@ private:
 
 public:
 	virtual void Update(_float fTimeDelta) override;
+	void Capture_TerrainShadow(Engine::SHADOW_LIGHT_DESC& ShadowDesc);
 	virtual HRESULT Render() override;
+	virtual _uint	Get_NextLevelID() override { return ENUM_CLASS(m_eNextLevelID); } ;
 
 private:
-	LEVEL				m_eNextLevelID = { LEVEL::END };
-	class CLoader* m_pLoader = { nullptr };
-
+	LEVEL			m_eNextLevelID = { LEVEL::END };
+	class CLoader*	m_pLoader = { nullptr };
+	_bool m_bSoundPlayed = { false };
 private:
 	virtual HRESULT Initialize(LEVEL eNextLevelID);
 	HRESULT Initialize() override;
-	HRESULT Ready_Layer_BackGround();
+	HRESULT Ready_Layer_BackGround(const _wstring& strLayerTag);
 
 
 

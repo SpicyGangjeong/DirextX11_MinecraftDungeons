@@ -1,0 +1,109 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[5] =
+{
+    ReferencedTextures[0] = Texture2D'tex.sk_fif_sps_00_n'
+    ReferencedTextures[1] = Texture2D'fx_a_fire_007'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_001_n'
+    ReferencedTextures[3] = Texture2D'fx_d_noise_006'
+    ReferencedTextures[4] = Texture2D'tex.sk_fif_sps_00_d'
+}
+Expressions[96] =
+{
+    Expressions[0] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[13] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_11'
+    Expressions[18] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_5'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_9'
+    Expressions[27] = MaterialExpressionVectorParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionvectorparameter_5'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_8'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_7'
+    Expressions[39] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_9'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_8'
+    Expressions[50] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_7'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_1'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_3'
+    Expressions[80] = MaterialExpressionScalarParameter'fx_m.fx_j_fifdrag_01_tr.materialexpressionscalarparameter_0'
+    Expressions[91] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_2'
+    Expressions[95] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_fifdrag_01_tr.materialexpressiontexturesampleparameter2d_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[8] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.sk_fif_sps_00_n'
+        Name = normaltexture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_c_noise_001_n'
+        Name = texture_distortion
+        Group = distortion
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'tex.sk_fif_sps_00_n'
+        Name = normaltexture
+        Group = None
+    }
+    CollectedTextureParameters[3] =
+    {
+        Texture = Texture2D'fx_d_noise_006'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[4] =
+    {
+        Texture = Texture2D'fx_d_noise_006'
+        Name = emissive_tex_01
+        Group = emissive
+    }
+    CollectedTextureParameters[5] =
+    {
+        Texture = Texture2D'fx_a_fire_007'
+        Name = emissive_tex_02
+        Group = emissive
+    }
+    CollectedTextureParameters[6] =
+    {
+        Texture = Texture2D'tex.sk_fif_sps_00_n'
+        Name = normaltexture
+        Group = None
+    }
+    CollectedTextureParameters[7] =
+    {
+        Texture = Texture2D'tex.sk_fif_sps_00_d'
+        Name = diffusetexture
+        Group = None
+    }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.8, Name=fresnel_opacity, Group=opacity }
+    CollectedScalarParameters[1] = { Value=2, Name=fresnel_intensity, Group=emissive }
+    CollectedScalarParameters[2] = { Value=5, Name=fresnel_power, Group=emissive }
+    CollectedScalarParameters[3] = { Value=0.55, Name=fire, Group=opacity }
+    CollectedScalarParameters[4] = { Value=3, Name=flamebright, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=bottombright, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=10, G=3, B=1, A=10 }
+        Name = emissive_color&intensity
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

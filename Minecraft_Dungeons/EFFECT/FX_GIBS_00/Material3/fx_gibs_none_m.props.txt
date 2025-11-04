@@ -1,0 +1,66 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_monster_d_001'
+    ReferencedTextures[1] = Texture2D'fx_c_monster_s_001'
+}
+Expressions[19] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'm_mi.fx_gibs_none_m.materialexpressionscalarparameter_0'
+    Expressions[3] = MaterialExpressionScalarParameter'm_mi.fx_gibs_none_m.materialexpressionscalarparameter_1'
+    Expressions[4] = MaterialExpressionTextureSampleParameter2D'm_mi.fx_gibs_none_m.materialexpressiontexturesampleparameter2d_1'
+    Expressions[8] = MaterialExpressionTextureSampleParameter2D'm_mi.fx_gibs_none_m.materialexpressiontexturesampleparameter2d_0'
+    Expressions[12] = MaterialExpressionStaticSwitchParameter'm_mi.fx_gibs_none_m.materialexpressionstaticswitchparameter_0'
+    Expressions[13] = MaterialExpressionVectorParameter'm_mi.fx_gibs_none_m.materialexpressionvectorparameter_2'
+    Expressions[15] = MaterialExpressionVectorParameter'm_mi.fx_gibs_none_m.materialexpressionvectorparameter_0'
+    Expressions[17] = MaterialExpressionScalarParameter'm_mi.fx_gibs_none_m.materialexpressionscalarparameter_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_monster_s_001'
+        Name = specular
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_c_monster_d_001'
+        Name = diffuse
+        Group = None
+    }
+}
+CollectedScalarParameters[3] =
+{
+    CollectedScalarParameters[0] = { Value=64, Name=specularpower, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=specularintensity, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=dead, Group=None }
+}
+CollectedVectorParameters[2] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = bloodcolor
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = gibscolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

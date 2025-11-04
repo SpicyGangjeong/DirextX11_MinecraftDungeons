@@ -1,0 +1,101 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_ice_003'
+    ReferencedTextures[1] = Texture2D'fx_c_ice_003'
+}
+Expressions[80] =
+{
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_13'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_14'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_16'
+    Expressions[20] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_0'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_3'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_4'
+    Expressions[32] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_5'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_0'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_6'
+    Expressions[46] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_7'
+    Expressions[52] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_5'
+    Expressions[53] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_6'
+    Expressions[63] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_8'
+    Expressions[65] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_7'
+    Expressions[66] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_8'
+    Expressions[68] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionstaticswitchparameter_9'
+    Expressions[73] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_15'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_17'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_19'
+    Expressions[77] = MaterialExpressionScalarParameter'fx_m.fx_l_po_ice_lens_01.materialexpressionscalarparameter_20'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[14] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=radius, Group=distortion }
+    CollectedScalarParameters[1] = { Value=0, Name=hardness, Group=distortion }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0.2
+        Name = screen fov strength
+        Group = distortion
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0.55
+        Name = vignetting radius
+        Group = vignetting
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.6
+        Name = vignetting hardness
+        Group = vignetting
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 1
+        Name = vignetting strength
+        Group = vignetting
+    }
+    CollectedScalarParameters[6] = { Value=2, Name=curvature, Group=distortion }
+    CollectedScalarParameters[7] = { Value=1, Name=22.str, Group=05_uv }
+    CollectedScalarParameters[8] = { Value=3, Name=21.curvature, Group=05_uv }
+    CollectedScalarParameters[9] = { Value=3, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[10] =
+    {
+        Value = 0
+        Name = 05.map_e_panning_x
+        Group = 02_emission
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0.12
+        Name = 06.map_e_panning_y
+        Group = 02_emission
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 10
+        Name = 03.map_e_uvscale_r
+        Group = 02_emission
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 0.3
+        Name = 04.map_e_uvscale_g
+        Group = 02_emission
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

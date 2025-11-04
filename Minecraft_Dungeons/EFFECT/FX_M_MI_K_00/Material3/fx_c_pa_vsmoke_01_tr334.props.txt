@@ -1,0 +1,60 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_bubblentile_01'
+    ReferencedTextures[1] = Texture2D'fx_k_cloudtilie_01'
+    ReferencedTextures[2] = Texture2D'fx_a_cloud_016'
+    ReferencedTextures[3] = Texture2D'fx_c_cloud_002_cl'
+}
+Expressions[72] =
+{
+    Expressions[15] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_14'
+    Expressions[16] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_15'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_14'
+    Expressions[20] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_16'
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_17'
+    Expressions[28] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_18'
+    Expressions[29] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_15'
+    Expressions[31] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_19'
+    Expressions[36] = MaterialExpressionTextureSampleParameter2D'fx_c_pa_vsmoke_01_tr334.materialexpressiontexturesampleparameter2d_20'
+    Expressions[41] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_16'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_17'
+    Expressions[48] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_18'
+    Expressions[57] = MaterialExpressionStaticSwitchParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionstaticswitchparameter_2'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_19'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_c_pa_vsmoke_01_tr334.materialexpressionscalarparameter_20'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[7] =
+{
+    CollectedTextureParameters[0] = { Texture=None, Name=test, Group=None }
+    CollectedTextureParameters[1] = { Texture=None, Name=desttex, Group=None }
+    CollectedTextureParameters[2] = { Texture=None, Name=bumptex, Group=bumpmap }
+    CollectedTextureParameters[3] = { Texture=None, Name=desttex2, Group=None }
+    CollectedTextureParameters[4] = { Texture=None, Name=bumptex, Group=bumpmap }
+    CollectedTextureParameters[5] = { Texture=None, Name=bumptex, Group=bumpmap }
+    CollectedTextureParameters[6] = { Texture=None, Name=bumptex, Group=bumpmap }
+}
+CollectedScalarParameters[7] =
+{
+    CollectedScalarParameters[0] = { Value=-0.005, Name=1, Group=None }
+    CollectedScalarParameters[1] = { Value=1, Name=roughness, Group=None }
+    CollectedScalarParameters[2] = { Value=0.005, Name=2, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=main_tileu, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=main_tilev, Group=None }
+    CollectedScalarParameters[5] = { Value=0, Name=main_tex_upanner, Group=main_tex }
+    CollectedScalarParameters[6] = { Value=0.5, Name=main_ucoord, Group=main_tex }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

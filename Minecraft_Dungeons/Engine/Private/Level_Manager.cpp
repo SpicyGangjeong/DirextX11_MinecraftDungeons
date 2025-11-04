@@ -18,10 +18,20 @@ HRESULT CLevel_Manager::Change_Level(CLevel* pNewLevel)
 
 		SAFE_RELEASE(m_pCurrentLevel);
 	}
-
+	m_bIsChangeLevel = false;
 	m_pCurrentLevel = pNewLevel;
 
 	return S_OK;
+}
+
+_bool CLevel_Manager::Check_LevelShouldChange() const
+{
+	return m_bIsChangeLevel;
+}
+
+void CLevel_Manager::Set_LevelToChange()
+{
+	m_bIsChangeLevel = true;;
 }
 
 _uint CLevel_Manager::Get_Current_LevelID()
@@ -30,6 +40,14 @@ _uint CLevel_Manager::Get_Current_LevelID()
 		return UINT_MAX;
 	}
 	return m_pCurrentLevel->Get_LevelID();
+}
+
+_uint CLevel_Manager::Get_NextLevelID()
+{
+	if (m_pCurrentLevel == nullptr) {
+		return UINT_MAX;
+	}
+	return m_pCurrentLevel->Get_NextLevelID();
 }
 
 void CLevel_Manager::Update(_float fTimeDelta)

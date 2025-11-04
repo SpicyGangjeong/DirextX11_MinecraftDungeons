@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Base.h"
 
@@ -11,29 +11,70 @@ private:
 	virtual ~CRenderer() = default;
 
 public:
-	HRESULT Initialize();
-	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject);
-	HRESULT Add_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void* pDesc);
-	HRESULT Set_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag);
-	void Render();
+	void	Refresh_Renderer();
+	void	Render();
+	HRESULT Add_RenderGroup(RENDER eRenderGroup, class CGameObject* pRenderObject, _float4& vPos, _float fCullRadius);
+	void Render_PreShadow();
+
+#ifdef _DEBUG
+private:
+	HRESULT Add_DebugComponent(class CComponent* pDebugCom);
+#endif
+private:
+	ID3D11Device*				m_pDevice = { nullptr };
+	ID3D11DeviceContext*		m_pContext = { nullptr };
+	class CGameInstance*		m_pGameInstance = { nullptr };
+	list<class CGameObject*>	m_RenderObjects[ENUM_CLASS(RENDER::END)];
+
+#ifdef _DEBUG
+private:
+	list<class CComponent*>				m_DebugComponents;
+#endif
+private:
+	class CShader* m_pShader = { nullptr };
+	class CVIBuffer_Rect* m_pVIBuffer = { nullptr };
 
 private:
-	HRESULT Find_RenderState(RENDERSTATE eRenderState, const _wstring& strRenderStateTag, void** ppOut);
+	_float4x4					m_WorldMatrix = {};
+	_float4x4					m_ViewMatrix = {};
+	_float4x4					m_ProjMatrix = {};
+	_float4						m_vPlanes[6] = {};
+	_float3						m_CubeViewFrustum[8] = {};
+	_float3						m_CubeNDC[8] = {
+		{ -1.f, -1.f, 0.f }, { 1.f, -1.f, 0.f }, { 1.f, 1.f, 0.f }, { -1.f, 1.f, 0.f },
+		{ -1.f, -1.f, 1.f }, { 1.f, -1.f, 1.f }, { 1.f, 1.f, 1.f }, { -1.f, 1.f, 1.f }
+	};
 
-private:
-	ID3D11Device*											m_pDevice = { nullptr };
-	ID3D11DeviceContext*									m_pContext = { nullptr };
-	list<class CGameObject*>								m_RenderObjects[ENUM_CLASS(RENDER::END)];
-	unordered_map<_wstring, ID3D11RasterizerState*>			m_mapRasterizerStates = {}; 
-	//unordered_map<const _wstring, ID3D11BlendState*> m_mapRasterizerStates= {};
-	//unordered_map<const _wstring, ID3D11DepthStencilState*> m_mapRasterizerStates= {};
+	ID3D11DepthStencilView* m_pShadowDSV = { nullptr };
+	ID3D11DepthStencilView* m_pPreShadowDSV = { nullptr };
+
+	SHADOW_LIGHT_DESC m_PreShadowDesc = {};
+	_float4x4 m_PreShadowMatrices[ENUM_CLASS(D3DTS::END)] = {};
+
 
 private:
 	void Render_Priority();
+	void Render_Shadow();
 	void Render_NonBlend();
+	void Render_LightAcc();
+	void Render_Blur();
+	void Render_Combined();
+	void Render_NonLight();
 	void Render_Blend();
 	void Render_UI();
 
+#ifdef _DEBUG
+private:
+	void Render_Debug();
+#endif
+
+private:
+	HRESULT Ready_DepthStencilView(_uint iSizeX, _uint iSizeY);
+
+
+
+private:
+	HRESULT Initialize();
 public:
 	static CRenderer* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual void Free();

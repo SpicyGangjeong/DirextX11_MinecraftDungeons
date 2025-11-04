@@ -1,0 +1,14 @@
+Diffuse=mn_pppp_00_d
+Normal=mn_pppp_00_n
+Specular=mn_pppp_00_d
+SpecPower=brdf_beckmann_spec
+Emissive=mn_pppp_00_d
+Other[0]=mn_pppp_00_cm
+Other[1]=diffuse
+Other[2]=normal
+Other[3]=spec
+Other[4]=fx_a_ice_003
+Other[5]=hdr07_1
+Other[6]=flat_red
+Other[7]=flat_black
+Other[8]=statefx_default

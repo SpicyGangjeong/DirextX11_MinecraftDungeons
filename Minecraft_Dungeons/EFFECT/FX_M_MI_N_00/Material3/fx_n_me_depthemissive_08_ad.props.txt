@@ -1,0 +1,32 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_atypical_034' }
+Expressions[14] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_n_me_depthemissive_08_ad.materialexpressionscalarparameter_16'
+    Expressions[7] = MaterialExpressionScalarParameter'fx_m.fx_n_me_depthemissive_08_ad.materialexpressionscalarparameter_17'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=02.line_power, Group=11_boundry }
+    CollectedScalarParameters[1] =
+    {
+        Value = 20
+        Name = 01.line thickness
+        Group = 11_boundry
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

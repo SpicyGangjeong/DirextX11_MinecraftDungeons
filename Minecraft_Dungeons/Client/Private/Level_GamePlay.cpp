@@ -1,147 +1,236 @@
 ﻿#include "pch.h"
 #include "Level_GamePlay.h"
 #include "GameInstance.h"
+#include "DebugCamera.h"
+#include "GamePlayCanvas.h"
+#include "Player.h"
+#include "RedStoneMonstrosity.h"
+#include "Skeleton.h"
+#include "Body_Skeleton.h"
+#include "Level_Loading.h"
+#include "Camera_Gaze.h"
+#include "Terrain.h"
+#include "Layer.h"
+#include "InfoInstance.h"
+#include "Marker.h"
+#include "Chunk.h"
+#include "TriggerBox.h"
+#include "SkyBox.h"
 
 
 
 CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
 	: CLevel{ pDevice, pContext, ENUM_CLASS(eLevelID) }
-
 {
 
 }
 
-HRESULT CLevel_GamePlay::Initialize()
+HRESULT CLevel_GamePlay::Initialize(void* pArg)
 {
-	if (FAILED(Ready_Lights()))
-		return E_FAIL;
+	CLIENT_LEVEL_DESC* pDesc = static_cast<CLIENT_LEVEL_DESC*>(pArg);
+	m_Chunks = *pDesc->pChunks;
+	m_Markers = *pDesc->pMarkers;
+	m_TriggerBox = *pDesc->pTriggerBox;
+	
 
-	if (FAILED(Ready_Layer_Camera(TEXT("Layer_Camera"))))
-		return E_FAIL;
+	// for (CMarker* pMarker : *m_pMarkers) {
+	//	SAFE_ADDREF(pMarker);
+	// } // 마커는 GameObject가 아니라서 addref 하면 안됨, 레벨에서 안지워주면 안지워짐
 
-	if (FAILED(Ready_Layer_BackGround(TEXT("Layer_BackGround"))))
-		return E_FAIL;
+	for (CChunk* pChunks : m_Chunks) {
+		SAFE_ADDREF(pChunks);
+	}
+	for (CTriggerBox* pTriggerBox : m_TriggerBox) {
+		SAFE_ADDREF(pTriggerBox);
+	}
 
-	if (FAILED(Ready_Layer_Player(TEXT("Layer_Player"))))
+	if (FAILED(Ready_Lights())) {
 		return E_FAIL;
+	}
 
-	if (FAILED(Ready_Layer_Monster(TEXT("Layer_Monster"))))
+	if (FAILED(Ready_Cells())) {
 		return E_FAIL;
-
-	if (FAILED(Ready_Layer_Effect(TEXT("Layer_Effect"))))
+	}
+	if (FAILED(Ready_Markers())) {
 		return E_FAIL;
+	}
+	if (FAILED(Ready_TriggerBox())) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Layer_UI(LAYER_UI))) {
+		return E_FAIL;
+	}
+	if (FAILED(Ready_Layer_Effect(LAYER_EFFECT))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
 
+HRESULT CLevel_GamePlay::Initialize()
+{
+	assert(false);
+	return E_FAIL;
+}
+
 void CLevel_GamePlay::Update(_float fTimeDelta)
 {
+	{
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::REGION));
+
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::TRIGGERBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::PLAYER), ENUM_CLASS(COLLIDABLEOBJECT::ITEM));
+
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::MONSTER), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::ALLY_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ENVIRIONMENT), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), ENUM_CLASS(COLLIDABLEOBJECT::NEUTRAL_HITBOX));
+		m_pGameInstance->Collide(ENUM_CLASS(COLLIDABLEOBJECT::ITEM), ENUM_CLASS(COLLIDABLEOBJECT::HOSTILE_HITBOX));
+
+		m_pGameInstance->Refresh_Collider_Manager();
+	}
+
+	CInfoInstance::GetInstance()->Update(fTimeDelta);
+
+	if (m_pGameInstance->Key_Down(DIK_INSERT)) {
+		m_pGameInstance->Set_LevelToChange();
+	}
+
+	if (true == m_pGameInstance->Check_LevelShouldChange()) {
+		if (FAILED(m_pGameInstance->Change_Level(CLevel_Loading::Create(m_pDevice, m_pContext, LEVEL::LOADING, LEVEL::WOODS)))) {
+			return;
+		}
+	}
 }
 
 HRESULT CLevel_GamePlay::Render()
 {
-	SetWindowText(g_hWnd, TEXT("게임플레이레벨이빈다"));
+	SetWindowText(g_hWnd, TEXT("게임플레이레벨입니다"));
 	return S_OK;
 }
 
 HRESULT CLevel_GamePlay::Ready_Lights()
 {
+	LIGHT_DESC			LightDesc{};
+
+	LightDesc.eType = LIGHT::DIRECTIONAL;
+	LightDesc.vDiffuse = _float4(0.8f, 0.8f, 0.8f, 0.f);
+	LightDesc.vAmbient = _float4(0.2f, 0.2f, 0.2f, 0.f);
+	LightDesc.vSpecular = _float4(0.f, 0.f, 0.f, 0.f);
+	LightDesc.vDirection = _float4(1.f, -1.f, 1.f, 0.f);
+
+	if (FAILED(m_pGameInstance->On_Light(NEXT_LEVEL, TEXT("Main_Light"), LightDesc, nullptr))) {
+		return E_FAIL;
+	}
 
 
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Ready_Layer_BackGround(const _wstring& strLayerTag)
+HRESULT CLevel_GamePlay::Ready_Cells()
 {
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Terrain"),
-	//	ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag)))
-	//	return E_FAIL;
-
-	//if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Sky"),
-	//	ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag)))
-	//	return E_FAIL;
-
+	m_pCells = *m_pGameInstance->Find_Cells(CMyTools::ToWstring(CInfoInstance::GetInstance()->m_szMapName[NEXT_LEVEL]));
+	CInfoInstance::GetInstance()->Push_Cells(&m_pCells);
+	
 	return S_OK;
-
 }
 
-HRESULT CLevel_GamePlay::Ready_Layer_Camera(const _wstring& strLayerTag)
+HRESULT CLevel_GamePlay::Ready_Layer_UI(const _wstring& strLayerTag)
 {
-	/*CCamera::CAMERA_DESC			CameraDesc{};
-	CameraDesc.fFov = D3DXToRadian(60.0f);
-	CameraDesc.fNear = 0.1f;
-	CameraDesc.fFar = 300.f;
-	CameraDesc.vEye = _float3(0.f, 10.f, -10.f);
-	CameraDesc.vAt = _float3(0.f, 0.f, 0.f);
-	CameraDesc.fSpeedPerSec = 5.f;
-	CameraDesc.fRotationPerSec = D3DXToRadian(90.0f);
-
-	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Camera"),
-		ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag, &CameraDesc)))
-		return E_FAIL;*/
+	CUIObject::UIOBJECT_DESC UIDesc = {};
+	UIDesc.fSizeX = (_float)g_iWinSizeX;
+	UIDesc.fSizeY = (_float)g_iWinSizeY;
+	UIDesc.fX = _float(g_iWinSizeX >> 1);
+	UIDesc.fY = _float(g_iWinSizeY >> 1);
+	UIDesc.fSpeedPerSec = 5.f;
+	UIDesc.fRotationPerSec = XMConvertToRadians(60.f);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CGamePlayCanvas>(g_iStaticLevel, NEXT_LEVEL, LAYER_UI, &UIDesc))) {
+		return E_FAIL;
+	}
 
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Ready_Layer_Player(const _wstring& strLayerTag)
+HRESULT CLevel_GamePlay::Ready_Layer_Camera()
 {
-	/*for (size_t i = 0; i < 1; i++)
-	{
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Player"),
-			ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag)))
+	m_pGameInstance->Bind_Camera(CURRENT_LEVEL, TEXT("CAM_TOPVIEW"), true);
+	if (FAILED(m_pGameInstance->Add_GameObject_ToLayer<CSkyBox>(g_iStaticLevel, CURRENT_LEVEL, LAYER_BACKGROUND))) {
+		return E_FAIL;
+	}
+	return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Layer_Sound()
+{
+	_uint iSound = SOUND::SD_KIND::BGM_ARENA0;
+	m_pGameInstance->Sound_Play((SOUND::SD_KIND)iSound, SD_CHANNEL_GROUP::BGM, true, false, 0.3f);
+	return S_OK;
+}
+
+HRESULT CLevel_GamePlay::Ready_Markers()
+{
+	vector<CMarker*>::iterator iter = m_Markers.begin();
+	for (; iter != m_Markers.end(); ++iter) {
+		if (FAILED((*iter)->Ready(&m_pCells, &m_TriggerBox))) {
 			return E_FAIL;
-	}*/
-
-
+		}
+	}
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Ready_Layer_Monster(const _wstring& strLayerTag)
+HRESULT CLevel_GamePlay::Ready_TriggerBox()
 {
-	/*for (size_t i = 0; i < 20; i++)
-	{
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Monster"),
-			ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag)))
-			return E_FAIL;
-	}*/
-
-
+	vector<CTriggerBox*>::iterator iter = m_TriggerBox.begin();
+	for (; iter != m_TriggerBox.end(); ++iter) {
+		_string* strBox = (*iter)->ReadBox();
+		if (strBox->compare("BEGIN_PLAYER") == 0) {
+			(*iter)->OnCollision(nullptr);
+		}
+		else if (strBox->compare("TURN_ON_LOCAL_LIGHT") == 0) {
+			(*iter)->OnCollision(nullptr);
+		}
+	}
 	return S_OK;
 }
-
 HRESULT CLevel_GamePlay::Ready_Layer_Effect(const _wstring& strLayerTag)
 {
-	/*for (size_t i = 0; i < 50; i++)
-	{
-		if (FAILED(m_pGameInstance->Add_GameObject_ToLayer(ENUM_CLASS(LEVEL::GAMEPLAY), TEXT("Prototype_GameObject_Effect"),
-			ENUM_CLASS(LEVEL::GAMEPLAY), strLayerTag)))
-			return E_FAIL;
-	}*/
 
 	return S_OK;
 }
 
-
-CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID)
+pair<CLevel*, function<void()>> CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, LEVEL eLevelID, void* pArg)
 {
 	CLevel_GamePlay* pInstance = new CLevel_GamePlay(pDevice, pContext, eLevelID);
 
-	if (FAILED(pInstance->Initialize()))
+	if (FAILED(pInstance->Initialize(pArg)))
 	{
 		MSG_BOX("Failed to Created : CLevel_GamePlay");
 		SAFE_RELEASE(pInstance);
 	}
 
-	return pInstance;
+	return { pInstance, [pInstance]() { pInstance->Ready_Layer_Camera(); pInstance->Ready_Layer_Sound(); } };
 }
-
-
-
-
 
 void CLevel_GamePlay::Free()
 {
 	__super::Free();
 
-
+	for (CMarker* pMarker : m_Markers) {
+		SAFE_RELEASE(pMarker);
+	} m_Markers.clear();
+	for (CChunk* pChunks : m_Chunks) {
+		SAFE_RELEASE(pChunks);
+	} m_Chunks.clear();
+	for (CTriggerBox* pTrigger : m_TriggerBox) {
+		SAFE_RELEASE(pTrigger);
+	} m_TriggerBox.clear();
 }

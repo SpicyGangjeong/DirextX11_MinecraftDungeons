@@ -1,0 +1,48 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_a_line_004_ycl' }
+Expressions[128] =
+{
+    Expressions[6] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_43'
+    Expressions[22] = MaterialExpressionVectorParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionvectorparameter_3'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_40'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_39'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_38'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_34'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_36'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_37'
+    Expressions[113] = MaterialExpressionScalarParameter'fx_m.fx_y_pa_scanedge_02_tr.materialexpressionscalarparameter_35'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[8] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=gra_pow, Group=opacity }
+    CollectedScalarParameters[1] = { Value=1000, Name=maxdistance, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=mindistance, Group=None }
+    CollectedScalarParameters[3] = { Value=2048, Name=res_y, Group=None }
+    CollectedScalarParameters[4] = { Value=0.7, Name=sobelpixels, Group=None }
+    CollectedScalarParameters[5] = { Value=2048, Name=res_x, Group=None }
+    CollectedScalarParameters[6] = { Value=0, Name=ambientdark, Group=None }
+    CollectedScalarParameters[7] = { Value=1, Name=ambientbright, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=10, G=1.5, B=0, A=1 }
+        Name = edge_color
+        Group = emissive
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

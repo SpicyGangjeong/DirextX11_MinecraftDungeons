@@ -1,0 +1,43 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = true
+ReferencedTextures[7] =
+{
+    ReferencedTextures[0] = Texture2D'tex.sk_fif_sps_00_n'
+    ReferencedTextures[1] = Texture2D'tex.sk_fif_sps_00_e'
+    ReferencedTextures[2] = Texture2D'fx_d_decal_023'
+    ReferencedTextures[3] = Texture2D'tex.sk_fif_sps_00_d'
+    ReferencedTextures[4] = Texture2D'fx_d_noise_030'
+    ReferencedTextures[5] = Texture2D'tex.sk_fif_sps_00_a'
+    ReferencedTextures[6] = Texture2D'fx_c_noise_001_n'
+}
+Expressions[57] =
+{
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_d_me_fifdragon_msk.materialexpressionscalarparameter_0'
+    Expressions[56] = MaterialExpressionVectorParameter'fx_m.fx_d_me_fifdragon_msk.materialexpressionvectorparameter_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Masked (1)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[1] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=fire, Group=None }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=5, G=3, B=0.3, A=2 }
+        Name = color
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

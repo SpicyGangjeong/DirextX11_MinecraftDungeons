@@ -1,0 +1,121 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[1] = { Texture2D'fx_j_caustic_tile_02' }
+Expressions[90] =
+{
+    Expressions[1] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_7'
+    Expressions[5] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_uvspherical_01.materialexpressiontexturesampleparameter2d_2'
+    Expressions[8] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_8'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_9'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_10'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_12'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_15'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_16'
+    Expressions[27] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_0'
+    Expressions[31] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_2'
+    Expressions[34] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_6'
+    Expressions[35] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_33'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_34'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_35'
+    Expressions[41] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_7'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_36'
+    Expressions[46] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_uvspherical_01.materialexpressiontexturesampleparameter2d_5'
+    Expressions[47] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_8'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_37'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_41'
+    Expressions[61] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_42'
+    Expressions[62] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_43'
+    Expressions[68] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_48'
+    Expressions[70] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_49'
+    Expressions[71] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_50'
+    Expressions[74] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_11'
+    Expressions[76] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_51'
+    Expressions[78] = MaterialExpressionStaticSwitchParameter'fx_m.fx_j_uvspherical_01.materialexpressionstaticswitchparameter_12'
+    Expressions[81] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_uvspherical_01.materialexpressiontexturesampleparameter2d_6'
+    Expressions[82] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_52'
+    Expressions[84] = MaterialExpressionVectorParameter'fx_m.fx_j_uvspherical_01.materialexpressionvectorparameter_0'
+    Expressions[87] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_53'
+    Expressions[89] = MaterialExpressionScalarParameter'fx_m.fx_j_uvspherical_01.materialexpressionscalarparameter_55'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[3] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_j_caustic_tile_02'
+        Name = spherical_tex
+        Group = spherical
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_j_gradient_01_cl'
+        Name = sub_texture
+        Group = sub
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_j_normal_02'
+        Name = subflow_texture
+        Group = subflow
+    }
+}
+CollectedScalarParameters[22] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=distortionpower, Group=spherical }
+    CollectedScalarParameters[1] = { Value=1, Name=scale, Group=spherical }
+    CollectedScalarParameters[2] = { Value=1, Name=distortionscale, Group=spherical }
+    CollectedScalarParameters[3] = { Value=1, Name=spherical_tile_u, Group=spherical }
+    CollectedScalarParameters[4] = { Value=1, Name=spherical_tile_v, Group=spherical }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0
+        Name = spherical_offset_x
+        Group = spherical
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0
+        Name = spherical_offset_y
+        Group = spherical
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=sub_tile_u, Group=sub }
+    CollectedScalarParameters[8] = { Value=1, Name=sub_tile_v, Group=sub }
+    CollectedScalarParameters[9] = { Value=0, Name=sub_offset_x, Group=sub }
+    CollectedScalarParameters[10] = { Value=0, Name=sub_offset_y, Group=sub }
+    CollectedScalarParameters[11] =
+    {
+        Value = 0
+        Name = spherical_desaturation
+        Group = spherical
+    }
+    CollectedScalarParameters[12] = { Value=1, Name=sub_distortionpower, Group=sub }
+    CollectedScalarParameters[13] = { Value=1, Name=sub_distortionscale, Group=sub }
+    CollectedScalarParameters[14] = { Value=1, Name=sub_scale, Group=sub }
+    CollectedScalarParameters[15] = { Value=1, Name=subflow_tile_u, Group=subflow }
+    CollectedScalarParameters[16] = { Value=1, Name=subflow_tile_v, Group=subflow }
+    CollectedScalarParameters[17] = { Value=0, Name=subflow_offset_x, Group=subflow }
+    CollectedScalarParameters[18] = { Value=0, Name=subflow_offset_y, Group=subflow }
+    CollectedScalarParameters[19] = { Value=0.2, Name=subflow_str, Group=subflow }
+    CollectedScalarParameters[20] = { Value=1, Name=spherical_pow, Group=spherical }
+    CollectedScalarParameters[21] = { Value=1, Name=spherical_str, Group=spherical }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = sub_color
+        Group = sub
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

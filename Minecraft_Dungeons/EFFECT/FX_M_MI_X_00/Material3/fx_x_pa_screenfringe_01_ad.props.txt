@@ -1,0 +1,68 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_c_cloud_018'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_002'
+}
+Expressions[57] =
+{
+    Expressions[3] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_8'
+    Expressions[9] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_13'
+    Expressions[13] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_12'
+    Expressions[14] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_11'
+    Expressions[15] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_10'
+    Expressions[16] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressiontexturesampleparameter2d_0'
+    Expressions[19] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_4'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_3'
+    Expressions[21] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_2'
+    Expressions[22] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_0'
+    Expressions[25] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionstaticswitchparameter_2'
+    Expressions[30] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionstaticswitchparameter_0'
+    Expressions[36] = MaterialExpressionStaticSwitchParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionstaticswitchparameter_5'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_20'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_m.fx_x_pa_screenfringe_01_ad.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_c_cloud_018'
+        Name = subtexture
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_002'
+        Name = maintexture
+        Group = None
+    }
+}
+CollectedScalarParameters[11] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=outer_mask_size, Group=mask }
+    CollectedScalarParameters[1] = { Value=1, Name=sub_tex_tilling_y, Group=None }
+    CollectedScalarParameters[2] = { Value=1, Name=sub_tex_tilling_x, Group=None }
+    CollectedScalarParameters[3] = { Value=0, Name=sub_tex_panning_y, Group=None }
+    CollectedScalarParameters[4] = { Value=0, Name=sub_tex_panning_x, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=main_tex_tiling_y, Group=None }
+    CollectedScalarParameters[6] = { Value=1, Name=main_tex_tiling_x, Group=None }
+    CollectedScalarParameters[7] = { Value=0, Name=main_tex_panning_y, Group=None }
+    CollectedScalarParameters[8] = { Value=0, Name=main_tex_panning_x, Group=None }
+    CollectedScalarParameters[9] = { Value=0.0015, Name=blur distance, Group=blur }
+    CollectedScalarParameters[10] = { Value=1, Name=channel spread range, Group=blur }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,13 @@
+Diffuse=bg_anh_tree_te_t46_01_s_old
+Normal=fx_j_normal_bc5_07
+Specular=bg_anh_tree_te_t46_01_s_old
+SpecPower=brdf_beckmann_spec
+Emissive=bg_anh_tree_te_t46_01_s_old
+Other[0]=fx_a_ice_003
+Other[1]=spec
+Other[2]=hdr07_1
+Other[3]=normal
+Other[4]=diffuse
+Other[5]=flat_red
+Other[6]=flat_black
+Other[7]=statefx_default

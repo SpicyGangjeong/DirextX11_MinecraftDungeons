@@ -1,0 +1,43 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[4] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_009'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_011'
+    ReferencedTextures[2] = Texture2D'fx_a_line_011'
+    ReferencedTextures[3] = Texture2D'fx_a_atypical_048_cl'
+}
+Expressions[34] =
+{
+    Expressions[21] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_me_hit_01_ad.materialexpressiontexturesampleparameter2d_3'
+    Expressions[23] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_c_me_hit_01_ad.materialexpressiontexturesampleparameter2d_2'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Additive (3)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_009'
+        Name = dissolvetexture2
+        Group = opacity
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_009'
+        Name = dissolvetexture1
+        Group = opacity
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,370 @@
+Parent = Material3'fx_m.fx_m_me_water_woffset_02_tr'
+ScalarParameterValues[51] =
+{
+    ScalarParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = camera_vector_fresnel_velue
+    }
+    ScalarParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = depthbias_velue
+    }
+    ScalarParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = 5
+        ParameterName = disslove_hardness
+    }
+    ScalarParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.3
+        ParameterName = dissolve_dynamicpan_y
+    }
+    ScalarParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = -1
+        ParameterName = dissolve_panspeed_y
+    }
+    ScalarParameterValues[5] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = dissolve_tile_x
+    }
+    ScalarParameterValues[6] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.2
+        ParameterName = dissolve_tile_y
+    }
+    ScalarParameterValues[7] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = bubble_panspeed_x
+    }
+    ScalarParameterValues[8] =
+    {
+        ParameterInfo = 
+        ParameterValue = -1
+        ParameterName = bubble_panspeed_y
+    }
+    ScalarParameterValues[9] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = bubble_power
+    }
+    ScalarParameterValues[10] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = bubble_ramp
+    }
+    ScalarParameterValues[11] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = bubble_strength
+    }
+    ScalarParameterValues[12] =
+    {
+        ParameterInfo = 
+        ParameterValue = 6
+        ParameterName = bubble_tile_x
+    }
+    ScalarParameterValues[13] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = bubble_tile_y
+    }
+    ScalarParameterValues[14] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.1
+        ParameterName = emissive_background_velue
+    }
+    ScalarParameterValues[15] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = emissive_desaturation
+    }
+    ScalarParameterValues[16] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = emissive_power
+    }
+    ScalarParameterValues[17] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.6
+        ParameterName = emissive_power_multiply
+    }
+    ScalarParameterValues[18] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.1
+        ParameterName = emissive_uvnoise
+    }
+    ScalarParameterValues[19] =
+    {
+        ParameterInfo = 
+        ParameterValue = -0.2
+        ParameterName = emissvecore_panspeed_x
+    }
+    ScalarParameterValues[20] =
+    {
+        ParameterInfo = 
+        ParameterValue = -1
+        ParameterName = emissvecore_panspeed_y
+    }
+    ScalarParameterValues[21] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2.5
+        ParameterName = emissvecore_power
+    }
+    ScalarParameterValues[22] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1000
+        ParameterName = emissvecore_strength
+    }
+    ScalarParameterValues[23] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1000
+        ParameterName = emissvecore_strength_max
+    }
+    ScalarParameterValues[24] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = emissvecore_strength_min
+    }
+    ScalarParameterValues[25] =
+    {
+        ParameterInfo = 
+        ParameterValue = 8
+        ParameterName = emissvecore_tile_x
+    }
+    ScalarParameterValues[26] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = emissvecore_tile_y
+    }
+    ScalarParameterValues[27] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = wave_power
+    }
+    ScalarParameterValues[28] =
+    {
+        ParameterInfo = 
+        ParameterValue = 50
+        ParameterName = alpha_strength
+    }
+    ScalarParameterValues[29] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = maintex_dynamicpan_x
+    }
+    ScalarParameterValues[30] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.5
+        ParameterName = maintex_dynamicpan_y
+    }
+    ScalarParameterValues[31] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.1
+        ParameterName = maintex_move_u
+    }
+    ScalarParameterValues[32] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.2
+        ParameterName = maintex_move_v
+    }
+    ScalarParameterValues[33] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = maintex_panspeed_x
+    }
+    ScalarParameterValues[34] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = maintex_panspeed_y
+    }
+    ScalarParameterValues[35] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = maintex_rotator
+    }
+    ScalarParameterValues[36] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = maintex_tile_x
+    }
+    ScalarParameterValues[37] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1
+        ParameterName = maintex_tile_y
+    }
+    ScalarParameterValues[38] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.8
+        ParameterName = outalpha_falloff_power
+    }
+    ScalarParameterValues[39] =
+    {
+        ParameterInfo = 
+        ParameterValue = 200
+        ParameterName = outalpha_falloff_velue
+    }
+    ScalarParameterValues[40] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = uv_noise_dynamicpan_x
+    }
+    ScalarParameterValues[41] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = uv_noise_dynamicpan_y
+    }
+    ScalarParameterValues[42] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0
+        ParameterName = uv_noise_panspeed_x
+    }
+    ScalarParameterValues[43] =
+    {
+        ParameterInfo = 
+        ParameterValue = -0.8
+        ParameterName = uv_noise_panspeed_y
+    }
+    ScalarParameterValues[44] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = uv_noise_tile_x
+    }
+    ScalarParameterValues[45] =
+    {
+        ParameterInfo = 
+        ParameterValue = 1.5
+        ParameterName = uv_noise_tile_y
+    }
+    ScalarParameterValues[46] =
+    {
+        ParameterInfo = 
+        ParameterValue = 0.2
+        ParameterName = uv_noise_velue
+    }
+    ScalarParameterValues[47] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = twist_count
+    }
+    ScalarParameterValues[48] =
+    {
+        ParameterInfo = 
+        ParameterValue = 4
+        ParameterName = twist_count_02
+    }
+    ScalarParameterValues[49] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = twist_speed
+    }
+    ScalarParameterValues[50] =
+    {
+        ParameterInfo = 
+        ParameterValue = 2
+        ParameterName = twist_speed_02
+    }
+}
+TextureParameterValues[5] =
+{
+    TextureParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_m_noise_001'
+        ParameterName = dissolve_tex
+    }
+    TextureParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_m_bubble_001'
+        ParameterName = bubble_tex
+    }
+    TextureParameterValues[2] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_k_turtlespec_01'
+        ParameterName = emissivecore_tex
+    }
+    TextureParameterValues[3] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_m_fluid_003'
+        ParameterName = maintex
+    }
+    TextureParameterValues[4] =
+    {
+        ParameterInfo = 
+        ParameterValue = Texture2D'fx_m_noise_001'
+        ParameterName = uv_noise_tex
+    }
+}
+VectorParameterValues[2] =
+{
+    VectorParameterValues[0] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.01, G=0.01, B=0.01, A=1 }
+        ParameterName = emissive_background_color
+    }
+    VectorParameterValues[1] =
+    {
+        ParameterInfo = 
+        ParameterValue = { R=0.1, G=0.15, B=0.2, A=1 }
+        ParameterName = innercolor
+    }
+}
+BasePropertyOverrides = 
+StaticParameters = 
+RuntimeVirtualTextureParameterValues[0] = {}
+FontParameterValues[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

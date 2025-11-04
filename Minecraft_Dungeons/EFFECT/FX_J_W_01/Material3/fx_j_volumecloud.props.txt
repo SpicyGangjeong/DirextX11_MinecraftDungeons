@@ -1,0 +1,87 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_j_cloud_tile_01'
+    ReferencedTextures[1] = Texture2D'tex.t_smoke_subuv'
+}
+Expressions[62] =
+{
+    Expressions[2] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_0'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_3'
+    Expressions[35] = MaterialExpressionVectorParameter'fx_m.fx_j_volumecloud.materialexpressionvectorparameter_0'
+    Expressions[36] = MaterialExpressionVectorParameter'fx_m.fx_j_volumecloud.materialexpressionvectorparameter_2'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_4'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_5'
+    Expressions[50] = MaterialExpressionVectorParameter'fx_m.fx_j_volumecloud.materialexpressionvectorparameter_3'
+    Expressions[53] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_7'
+    Expressions[54] = MaterialExpressionScalarParameter'fx_m.fx_j_volumecloud.materialexpressionscalarparameter_8'
+    Expressions[57] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_volumecloud.materialexpressiontexturesampleparameter2d_0'
+    Expressions[58] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_volumecloud.materialexpressiontexturesampleparameter2d_1'
+    Expressions[59] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_volumecloud.materialexpressiontexturesampleparameter2d_2'
+    Expressions[60] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_j_volumecloud.materialexpressiontexturesampleparameter2d_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[4] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.t_smoke_subuv'
+        Name = tex
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_j_cloud_tile_01'
+        Name = texmain
+        Group = None
+    }
+    CollectedTextureParameters[2] =
+    {
+        Texture = Texture2D'fx_j_cloud_tile_01'
+        Name = texmain
+        Group = None
+    }
+    CollectedTextureParameters[3] = { Texture=None, Name=texmain, Group=None }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=1, Name=texturescale, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=texturepos, Group=None }
+    CollectedScalarParameters[2] = { Value=0, Name=emissvescale, Group=None }
+    CollectedScalarParameters[3] = { Value=1, Name=power, Group=None }
+    CollectedScalarParameters[4] = { Value=1, Name=3dcloudscale, Group=None }
+    CollectedScalarParameters[5] = { Value=1, Name=opacity, Group=None }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0.795, G=0.795, B=0.795, A=1 }
+        Name = gradientcolorup
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = gradientcolordown
+        Group = None
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0, G=10, B=0, A=1 }
+        Name = cloudspeed
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

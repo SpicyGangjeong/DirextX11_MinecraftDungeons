@@ -1,0 +1,59 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[8] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_snow_001'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_003'
+    ReferencedTextures[2] = Texture2D'fx_c_noise_002'
+    ReferencedTextures[3] = Texture2D'fx_b_atypical_004'
+    ReferencedTextures[4] = Texture2D'tex.lv_matte_d_23b'
+    ReferencedTextures[5] = Texture2D'fx_i_environment_001'
+    ReferencedTextures[6] = Texture2D'fx_c_noise_008'
+    ReferencedTextures[7] = Texture2D'fx_e_atypical_017_1'
+}
+Expressions[132] =
+{
+    Expressions[4] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_100'
+    Expressions[5] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_102'
+    Expressions[54] = MaterialExpressionVectorParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionvectorparameter_1'
+    Expressions[56] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_4'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_5'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_6'
+    Expressions[85] = MaterialExpressionScalarParameter'fx_m.fx_n_pa_cameraportal_02_tr.materialexpressionscalarparameter_7'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.15, Name=fra_hardness, Group=01_alpha }
+    CollectedScalarParameters[1] = { Value=2300, Name=fra_distance2, Group=01_alpha }
+    CollectedScalarParameters[2] = { Value=2, Name=background_str, Group=background }
+    CollectedScalarParameters[3] = { Value=0.7, Name=background_des, Group=background }
+    CollectedScalarParameters[4] = { Value=3, Name=background_pow, Group=background }
+    CollectedScalarParameters[5] =
+    {
+        Value = 100
+        Name = background_satar
+        Group = background
+    }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=2, B=3, A=1 }
+        Name = background_color
+        Group = background
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

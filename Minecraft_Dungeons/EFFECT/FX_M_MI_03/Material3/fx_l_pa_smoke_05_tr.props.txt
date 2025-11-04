@@ -1,0 +1,55 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[6] =
+{
+    ReferencedTextures[0] = Texture2D'fx_k_bubblentile_01'
+    ReferencedTextures[1] = Texture2D'fx_k_cloudtilie_01'
+    ReferencedTextures[2] = Texture2D'fx_d_cloud_031'
+    ReferencedTextures[3] = Texture2D'fx_a_cloud_016'
+    ReferencedTextures[4] = Texture2D'fx_c_cloud_002_cl'
+    ReferencedTextures[5] = Texture2D'fx_c_cloud_002_1_cl'
+}
+Expressions[88] =
+{
+    Expressions[74] = MaterialExpressionStaticSwitchParameter'fx_m.fx_l_pa_smoke_05_tr.materialexpressionstaticswitchparameter_0'
+    Expressions[76] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_smoke_05_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[77] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_l_pa_smoke_05_tr.materialexpressiontexturesampleparameter2d_1'
+    Expressions[85] = MaterialExpressionVectorParameter'fx_m.fx_l_pa_smoke_05_tr.materialexpressionvectorparameter_1'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_k_cloudtilie_01'
+        Name = tex_tilling
+        Group = None
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_k_cloudtilie_01'
+        Name = tex_tilling
+        Group = None
+    }
+}
+CollectedScalarParameters[0] = {}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1.2, B=1.5, A=1 }
+        Name = transmissioncolor
+        Group = None
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

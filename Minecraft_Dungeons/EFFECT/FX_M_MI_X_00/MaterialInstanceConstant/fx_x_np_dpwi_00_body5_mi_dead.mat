@@ -1,0 +1,13 @@
+Diffuse=np_dpwi_00_body5_d
+Normal=np_dpwi_00_body5_n
+Specular=np_dpwi_00_body5_s
+SpecPower=brdf_beckmann_spec
+Other[0]=pc_ft_m_av_base_upper_cm
+Other[1]=diffuse
+Other[2]=normal
+Other[3]=spec
+Other[4]=fx_a_ice_003
+Other[5]=hdr07_1
+Other[6]=flat_red
+Other[7]=flat_black
+Other[8]=statefx_default

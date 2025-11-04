@@ -1,0 +1,93 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_normal_085'
+    ReferencedTextures[1] = Texture2D'fx_d_environ_067'
+    ReferencedTextures[2] = Texture2D'tex.lv_dynamicskypack01_02_d'
+}
+Expressions[147] =
+{
+    Expressions[26] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_0'
+    Expressions[31] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_7'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_10'
+    Expressions[38] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_8'
+    Expressions[39] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionstaticswitchparameter_7'
+    Expressions[66] = MaterialExpressionVectorParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionvectorparameter_2'
+    Expressions[69] = MaterialExpressionVectorParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionvectorparameter_1'
+    Expressions[70] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_splitsky_trn.materialexpressiontexturesampleparameter2d_0'
+    Expressions[129] = MaterialExpressionVectorParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionvectorparameter_0'
+    Expressions[143] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_1'
+    Expressions[145] = MaterialExpressionScalarParameter'fx_m.fx_d_me_splitsky_trn.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[1] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'tex.lv_dynamicskypack01_02_d'
+        Name = 01.texture_sky
+        Group = 01_sky
+    }
+}
+CollectedScalarParameters[6] =
+{
+    CollectedScalarParameters[0] = { Value=0.5, Name=00.cut, Group=02_alpha }
+    CollectedScalarParameters[1] = { Value=0, Name=05.direct[0-12], Group=03_splite }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = 02.offset.y[-0.5~0.5]
+        Group = 03_splite
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = 0
+        Name = 01.offset.x[-0.5~0.5]
+        Group = 03_splite
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.05
+        Name = 03.cutfalloffrange
+        Group = 02_alpha
+    }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.007
+        Name = 02.cutwidthrange
+        Group = 02_alpha
+    }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=3, G=0.1, B=0.03, A=3 }
+        Name = 03.color_skybrightness
+        Group = 01_sky
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=0.8, G=0.9, B=1, A=0.3 }
+        Name = 02.color_sky
+        Group = 01_sky
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=6, G=2, B=1, A=1 }
+        Name = 04.color_cutedge
+        Group = 01_sky
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

@@ -1,0 +1,101 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[3] =
+{
+    ReferencedTextures[0] = Texture2D'fx_a_noise_009'
+    ReferencedTextures[1] = Texture2D'fx_d_normal_083'
+    ReferencedTextures[2] = Texture2D'fx_a_noise_014'
+}
+Expressions[71] =
+{
+    Expressions[34] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_9'
+    Expressions[37] = MaterialExpressionVectorParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionvectorparameter_1'
+    Expressions[42] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_8'
+    Expressions[43] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_6'
+    Expressions[44] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_7'
+    Expressions[45] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_5'
+    Expressions[52] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_19'
+    Expressions[54] = MaterialExpressionTextureSampleParameter2D'fx_y_me_fresneloffset_01_1_ad.materialexpressiontexturesampleparameter2d_2'
+    Expressions[57] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_13'
+    Expressions[58] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_11'
+    Expressions[59] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_12'
+    Expressions[60] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_10'
+    Expressions[61] = MaterialExpressionTextureSampleParameter2D'fx_y_me_fresneloffset_01_1_ad.materialexpressiontexturesampleparameter2d_1'
+    Expressions[64] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_18'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_15'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_17'
+    Expressions[67] = MaterialExpressionScalarParameter'fx_y_me_fresneloffset_01_1_ad.materialexpressionscalarparameter_16'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_014'
+        Name = tex_main
+        Group = main
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_a_noise_009'
+        Name = tex_main1
+        Group = main
+    }
+}
+CollectedScalarParameters[14] =
+{
+    CollectedScalarParameters[0] = { Value=1.5, Name=fresnel, Group=fresnel_pow }
+    CollectedScalarParameters[1] =
+    {
+        Value = 2
+        Name = normal_ycoord
+        Group = fresnel_normal
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 4
+        Name = normal_xcoord
+        Group = fresnel_normal
+    }
+    CollectedScalarParameters[3] =
+    {
+        Value = -0.05
+        Name = normal_ypanner
+        Group = fresnel_normal
+    }
+    CollectedScalarParameters[4] =
+    {
+        Value = 0.05
+        Name = normal_xpanner
+        Group = fresnel_normal
+    }
+    CollectedScalarParameters[5] = { Value=0.5, Name=main_pow, Group=main }
+    CollectedScalarParameters[6] = { Value=3, Name=main2_ytile, Group=main }
+    CollectedScalarParameters[7] = { Value=4, Name=main2_xtile, Group=main }
+    CollectedScalarParameters[8] = { Value=-0.1, Name=main2_ypanner, Group=main }
+    CollectedScalarParameters[9] = { Value=0, Name=main2_xpanner, Group=main }
+    CollectedScalarParameters[10] = { Value=2, Name=main_ytile, Group=main }
+    CollectedScalarParameters[11] = { Value=4, Name=main_xtile, Group=main }
+    CollectedScalarParameters[12] = { Value=-0.25, Name=main_ypanner, Group=main }
+    CollectedScalarParameters[13] = { Value=0, Name=main_xpanner, Group=main }
+}
+CollectedVectorParameters[1] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = normal_str
+        Group = fresnel_normal
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

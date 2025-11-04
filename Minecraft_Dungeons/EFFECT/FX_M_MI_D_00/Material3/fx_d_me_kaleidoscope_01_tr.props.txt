@@ -1,0 +1,227 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_d_decal_041'
+    ReferencedTextures[1] = Texture2D'fx_d_environ_001'
+}
+Expressions[213] =
+{
+    Expressions[5] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_109'
+    Expressions[9] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_123'
+    Expressions[11] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_124'
+    Expressions[12] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_110'
+    Expressions[17] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_108'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_125'
+    Expressions[21] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_8'
+    Expressions[37] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_126'
+    Expressions[40] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_127'
+    Expressions[45] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_1'
+    Expressions[48] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_111'
+    Expressions[50] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_113'
+    Expressions[51] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_114'
+    Expressions[52] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_3'
+    Expressions[55] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_168'
+    Expressions[59] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_169'
+    Expressions[65] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_196'
+    Expressions[66] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_195'
+    Expressions[70] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_170'
+    Expressions[74] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_198'
+    Expressions[75] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_197'
+    Expressions[78] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_204'
+    Expressions[89] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_115'
+    Expressions[94] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressiontexturesampleparameter2d_0'
+    Expressions[99] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_5'
+    Expressions[100] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_24'
+    Expressions[102] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_23'
+    Expressions[103] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_22'
+    Expressions[104] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_4'
+    Expressions[110] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_21'
+    Expressions[111] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_20'
+    Expressions[115] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_9'
+    Expressions[120] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_112'
+    Expressions[123] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_142'
+    Expressions[124] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_127'
+    Expressions[126] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_144'
+    Expressions[127] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_143'
+    Expressions[133] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_146'
+    Expressions[134] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_145'
+    Expressions[136] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_7'
+    Expressions[140] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_6'
+    Expressions[145] = MaterialExpressionVectorParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionvectorparameter_1'
+    Expressions[149] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_0'
+    Expressions[162] = MaterialExpressionVectorParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionvectorparameter_11'
+    Expressions[164] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_4'
+    Expressions[166] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_93'
+    Expressions[168] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_94'
+    Expressions[171] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_53'
+    Expressions[185] = MaterialExpressionStaticSwitchParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionstaticswitchparameter_54'
+    Expressions[188] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_100'
+    Expressions[190] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_101'
+    Expressions[196] = MaterialExpressionVectorParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionvectorparameter_6'
+    Expressions[198] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_102'
+    Expressions[200] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_7'
+    Expressions[201] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressiontexturesampleparameter2d_10'
+    Expressions[205] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_104'
+    Expressions[207] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_2'
+    Expressions[209] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_1'
+    Expressions[210] = MaterialExpressionScalarParameter'fx_m.fx_d_me_kaleidoscope_01_tr.materialexpressionscalarparameter_3'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_d_decal_041'
+        Name = 01.texture.d
+        Group = 02_diffuse
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_d_environ_001'
+        Name = 01.specmap
+        Group = 05_specullar
+    }
+}
+CollectedScalarParameters[32] =
+{
+    CollectedScalarParameters[0] =
+    {
+        Value = 1
+        Name = 33.fresnal_str
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[1] =
+    {
+        Value = 1
+        Name = 32.fresnal_power
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[2] =
+    {
+        Value = 50
+        Name = 01.depthbiasdalpha_bias
+        Group = 07_alphaadditiveoption
+    }
+    CollectedScalarParameters[3] = { Value=1, Name=96.power, Group=01_alpha }
+    CollectedScalarParameters[4] = { Value=2, Name=95.str, Group=01_alpha }
+    CollectedScalarParameters[5] =
+    {
+        Value = 0.1
+        Name = 25.map_a_panning_y
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[6] =
+    {
+        Value = 0.1
+        Name = 24.map_a_panning_x
+        Group = 01_alpha
+    }
+    CollectedScalarParameters[7] = { Value=1, Name=23.map_a_uvscale_g, Group=01_alpha }
+    CollectedScalarParameters[8] = { Value=1, Name=22.map_a_uvscale_r, Group=01_alpha }
+    CollectedScalarParameters[9] = { Value=3, Name=11.uv.curvature, Group=05_uv }
+    CollectedScalarParameters[10] =
+    {
+        Value = 3
+        Name = 00.kaleidoscope.uvscale.d
+        Group = 02_diffuse
+    }
+    CollectedScalarParameters[11] =
+    {
+        Value = 1
+        Name = 04.map_d_uvscale_g
+        Group = 02_diffuse
+    }
+    CollectedScalarParameters[12] =
+    {
+        Value = 1
+        Name = 03.map_d_uvscale_r
+        Group = 02_diffuse
+    }
+    CollectedScalarParameters[13] =
+    {
+        Value = 0
+        Name = 06.map_d_panning_y
+        Group = 02_diffuse
+    }
+    CollectedScalarParameters[14] =
+    {
+        Value = 0.1
+        Name = 05.map_d_panning_x
+        Group = 02_diffuse
+    }
+    CollectedScalarParameters[15] = { Value=3, Name=09.power, Group=01_alpha }
+    CollectedScalarParameters[16] = { Value=0.9, Name=03.hardness, Group=01_alpha }
+    CollectedScalarParameters[17] = { Value=0.5, Name=02.radius, Group=01_alpha }
+    CollectedScalarParameters[18] = { Value=0, Name=07.hardness, Group=01_alpha }
+    CollectedScalarParameters[19] = { Value=0.45, Name=06.radius, Group=01_alpha }
+    CollectedScalarParameters[20] = { Value=3, Name=20.power.e, Group=03_emissive }
+    CollectedScalarParameters[21] = { Value=0, Name=20.desaturation, Group=02_diffuse }
+    CollectedScalarParameters[22] = { Value=1, Name=06.str, Group=10_fakelight }
+    CollectedScalarParameters[23] = { Value=3, Name=05.power, Group=10_fakelight }
+    CollectedScalarParameters[24] = { Value=1, Name=22.fresnal_str, Group=05_specullar }
+    CollectedScalarParameters[25] =
+    {
+        Value = 1
+        Name = 21.fresnal_power
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[26] =
+    {
+        Value = 1
+        Name = 08.specmap_power
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[27] =
+    {
+        Value = 0
+        Name = 07.specmap_desatiration
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[28] =
+    {
+        Value = 0.25
+        Name = 02.specmap_str
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[29] =
+    {
+        Value = 0.7
+        Name = 03.specmap_uvscale
+        Group = 05_specullar
+    }
+    CollectedScalarParameters[30] = { Value=30, Name=32.boundarypower, Group=01_alpha }
+    CollectedScalarParameters[31] = { Value=1, Name=33.boundarystr, Group=01_alpha }
+}
+CollectedVectorParameters[3] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=1, G=3, B=4, A=0.2 }
+        Name = 21.color.e
+        Group = 03_emissive
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 21.color.d
+        Group = 02_diffuse
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 09.specmap_color
+        Group = 05_specullar
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

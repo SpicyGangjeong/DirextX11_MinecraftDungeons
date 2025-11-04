@@ -1,0 +1,79 @@
+TwoSided = false
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_i_environment_002'
+    ReferencedTextures[1] = Texture2D'fx_c_water_001'
+}
+Expressions[56] =
+{
+    Expressions[7] = MaterialExpressionVectorParameter'fx_m.world_vortex_coordinate.materialexpressionvectorparameter_0'
+    Expressions[10] = MaterialExpressionScalarParameter'fx_m.world_vortex_coordinate.materialexpressionscalarparameter_21'
+    Expressions[20] = MaterialExpressionScalarParameter'fx_m.world_vortex_coordinate.materialexpressionscalarparameter_0'
+    Expressions[34] = MaterialExpressionVectorParameter'fx_m.world_vortex_coordinate.materialexpressionvectorparameter_21'
+    Expressions[36] = MaterialExpressionScalarParameter'fx_m.world_vortex_coordinate.materialexpressionscalarparameter_11'
+    Expressions[37] = MaterialExpressionVectorParameter'fx_m.world_vortex_coordinate.materialexpressionvectorparameter_22'
+    Expressions[38] = MaterialExpressionVectorParameter'fx_m.world_vortex_coordinate.materialexpressionvectorparameter_23'
+    Expressions[40] = MaterialExpressionVectorParameter'fx_m.world_vortex_coordinate.materialexpressionvectorparameter_25'
+    Expressions[49] = MaterialExpressionScalarParameter'fx_m.world_vortex_coordinate.materialexpressionscalarparameter_18'
+    Expressions[50] = MaterialExpressionScalarParameter'fx_m.world_vortex_coordinate.materialexpressionscalarparameter_19'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Opaque (0)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[0] = {}
+CollectedScalarParameters[5] =
+{
+    CollectedScalarParameters[0] = { Value=1024, Name=distance, Group=None }
+    CollectedScalarParameters[1] = { Value=0, Name=hole_height, Group=None }
+    CollectedScalarParameters[2] =
+    {
+        Value = 0
+        Name = 02.refectionmaprot
+        Group = reflection
+    }
+    CollectedScalarParameters[3] = { Value=1, Name=22.str, Group=05_uv }
+    CollectedScalarParameters[4] = { Value=1, Name=21.curvature, Group=05_uv }
+}
+CollectedVectorParameters[5] =
+{
+    CollectedVectorParameters[0] =
+    {
+        Value = { R=0, G=0, B=0, A=0 }
+        Name = None
+        Group = None
+    }
+    CollectedVectorParameters[1] =
+    {
+        Value = { R=1, G=1, B=1, A=1 }
+        Name = 03.skycolor
+        Group = reflection
+    }
+    CollectedVectorParameters[2] =
+    {
+        Value = { R=0.2, G=0.2, B=0.7, A=1 }
+        Name = 03.normal_multiply(3)
+        Group = displacement
+    }
+    CollectedVectorParameters[3] =
+    {
+        Value = { R=1, G=1, B=0.05, A=0 }
+        Name = 01.normalscale(2)_&_normalspeed(2)
+        Group = displacement
+    }
+    CollectedVectorParameters[4] =
+    {
+        Value = { R=2, G=1, B=0.3, A=-0.2 }
+        Name = 02.normalscale(2)_&_normalspeed(2)
+        Group = displacement
+    }
+}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}

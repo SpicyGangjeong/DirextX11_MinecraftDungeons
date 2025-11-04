@@ -7,6 +7,8 @@ typedef		bool						_bool;
 typedef		signed char					_byte;
 typedef		unsigned char				_ubyte;
 
+typedef		unsigned long long			_u64Flag;
+
 typedef		signed short				_short;
 typedef		unsigned short				_ushort;
 
@@ -18,6 +20,7 @@ typedef		unsigned long				_ulong;
 
 typedef		char						_char;
 typedef		wchar_t						_tchar;
+typedef		wchar_t						_wchar;
 
 typedef		float						_float;
 typedef		double						_double;
@@ -37,6 +40,8 @@ typedef		XMFLOAT4X4					_float4x4;
 typedef		XMMATRIX					_matrix;
 typedef		FXMMATRIX					_fmatrix;
 typedef		CXMMATRIX					_cmatrix;
+
+typedef		POINT						_point;
 
 
 NS_END

@@ -1,0 +1,52 @@
+TwoSided = true
+bDisableDepthTest = false
+bIsMasked = false
+ReferencedTextures[2] =
+{
+    ReferencedTextures[0] = Texture2D'fx_b_ring_004'
+    ReferencedTextures[1] = Texture2D'fx_a_noise_002'
+}
+Expressions[33] =
+{
+    Expressions[12] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_distorring_02_tr.materialexpressionscalarparameter_9'
+    Expressions[24] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_distorring_02_tr.materialexpressiontexturesampleparameter2d_4'
+    Expressions[30] = MaterialExpressionScalarParameter'fx_m.fx_f_pa_distorring_02_tr.materialexpressionscalarparameter_8'
+    Expressions[32] = MaterialExpressionTextureSampleParameter2D'fx_m.fx_f_pa_distorring_02_tr.materialexpressiontexturesampleparameter2d_0'
+}
+CachedExpressionData = 
+BlendMode = BLEND_Translucent (2)
+OpacityMaskClipValue = 0.333
+CollectedTextureParameters[2] =
+{
+    CollectedTextureParameters[0] =
+    {
+        Texture = Texture2D'fx_a_noise_002'
+        Name = detail texture
+        Group = detailtexture
+    }
+    CollectedTextureParameters[1] =
+    {
+        Texture = Texture2D'fx_b_ring_004'
+        Name = enissivetexture
+        Group = None
+    }
+}
+CollectedScalarParameters[2] =
+{
+    CollectedScalarParameters[0] = { Value=1.7, Name=scale, Group=detailtexture }
+    CollectedScalarParameters[1] =
+    {
+        Value = 2
+        Name = detail texture tiling
+        Group = detailtexture
+    }
+}
+CollectedVectorParameters[0] = {}
+FlattenedTexture = None
+MobileBaseTexture = None
+MobileNormalTexture = None
+bUseMobileSpecular = false
+MobileSpecularPower = 16
+MobileSpecularMask = MSM_Constant (0)
+MobileMaskTexture = None
+TextureStreamingData[0] = {}
