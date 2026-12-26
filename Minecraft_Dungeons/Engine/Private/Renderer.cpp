@@ -219,7 +219,7 @@ void CRenderer::Render_PreShadow()
 		SAFE_RELEASE(pRenderObject);
 	}
 
-	m_RenderObjects[ENUM_CLASS(RENDER::SHADOW)].clear();
+	m_RenderObjects[ENUM_CLASS(RENDER::PRESHADOW)].clear();
 
 	if (FAILED(m_pGameInstance->End_MRT())) {
 		return;
